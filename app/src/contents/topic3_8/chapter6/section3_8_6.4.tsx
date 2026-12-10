@@ -127,7 +127,7 @@ export default function NilpotentGroups() {
             </p>
 
             <ContentBox type="remark" title="冪零という名前とリー代数">
-                <p>Example 6.4-3 (2) の上三角単位行列は <InlineMath math="I + N" />（<InlineMath math="N" /> は対角成分が 0 の上三角行列）の形をしており、<InlineMath math="N" /> は <InlineMath math="N^3 = 0" /> を満たす冪零行列です。一般に <InlineMath math="n" /> 次の上三角単位行列全体は冪零群をなし、その冪零類は <InlineMath math="n - 1" /> です。対応する行列全体 <InlineMath math="\{N\}" /> は交換子 <InlineMath math="[A, B] = AB - BA" /> で冪零リー代数をなし、群の冪零性とリー代数の冪零性は指数写像で結びつきます。これは 5-16 リー群とリー代数で扱います。</p>
+                <p>Example 6.4-3 (2) の上三角単位行列は <InlineMath math="I + N" />（<InlineMath math="N" /> は対角成分が 0 の上三角行列）の形をしており、<InlineMath math="N" /> は <InlineMath math="N^3 = 0" /> を満たす冪零行列です。一般に <InlineMath math="n" /> 次の上三角単位行列全体は冪零群をなし、その冪零類は <InlineMath math="n - 1" /> です。対応する行列全体 <InlineMath math="\{N\}" /> は交換子 <InlineMath math="[A, B] = AB - BA" /> で冪零リー代数をなし、群の冪零性とリー代数の冪零性は指数写像で結びつきます。これはリー群とリー代数で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.4 のまとめ">

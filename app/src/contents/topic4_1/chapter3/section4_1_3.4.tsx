@@ -40,7 +40,7 @@ export default function OperatorConvergence() {
             <p className="leading-relaxed">逆はどちらも成り立ちません。弱収束するが強収束しない例は、右シフトの反復です。</p>
 
             <ContentBox type="example" title="Example 3.4-2 (右シフトの反復)">
-                <p><InlineMath math="\ell^2" /> の右シフト <InlineMath math="S_r" /> の <InlineMath math="n" /> 回反復 <InlineMath math="S_r^n" /> を考える。<InlineMath math="x \ne 0" /> では <InlineMath math="\|S_r^n x\| = \|x\|" /> なので、<InlineMath math="0" /> に強収束しない。一方、3-3 測度論のリースの表現定理（Theorem 4.6-3）より <InlineMath math="\varphi \in (\ell^2)^*" /> は <InlineMath math="\displaystyle \varphi(y) = \sum y_k \overline{z_k}" />（<InlineMath math="z \in \ell^2" />）と書け、</p>
+                <p><InlineMath math="\ell^2" /> の右シフト <InlineMath math="S_r" /> の <InlineMath math="n" /> 回反復 <InlineMath math="S_r^n" /> を考える。<InlineMath math="x \ne 0" /> では <InlineMath math="\|S_r^n x\| = \|x\|" /> なので、<InlineMath math="0" /> に強収束しない。一方、測度論のリースの表現定理（3-3 測度論の Theorem 4.6-3）より <InlineMath math="\varphi \in (\ell^2)^*" /> は <InlineMath math="\displaystyle \varphi(y) = \sum y_k \overline{z_k}" />（<InlineMath math="z \in \ell^2" />）と書け、</p>
                 <BlockMath math="|\varphi(S_r^n x)| \le \|x\| \Bigl(\sum_{k > n} |z_k|^2\Bigr)^{1/2} \to 0" />
                 <p>となる。よって <InlineMath math="S_r^n" /> は <InlineMath math="0" /> に弱収束する。</p>
             </ContentBox>

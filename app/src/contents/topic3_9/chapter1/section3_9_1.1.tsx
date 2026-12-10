@@ -6,7 +6,7 @@ export default function RingDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                整数の全体 <InlineMath math="\mathbb{Z}" /> では、足し算・引き算・掛け算が自由にでき、それらの間に分配法則が成り立ちます。群論では演算が 1 つの代数系を扱いましたが、この科目では和と積の 2 つの演算をもつ代数系である「環」を学びます。この節では環の公理を述べ、公理から直ちに従う基本性質と、部分環の概念を導入します。
+                整数の全体 <InlineMath math="\mathbb{Z}" /> では、足し算・引き算・掛け算が自由にでき、それらの間に分配法則が成り立ちます。群論は演算が 1 つの代数系を扱いますが、この科目では和と積の 2 つの演算をもつ代数系である「環」を学びます。この節では環の公理を述べ、公理から直ちに従う基本性質と、部分環の概念を導入します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,7 +14,7 @@ export default function RingDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">環の公理</h2>
 
             <p className="leading-relaxed">
-                環は、加法についてはアーベル群（2-8 群論I）であり、乗法については結合律と単位元をもつ集合で、2 つの演算が分配法則で結びついているものです。
+                環は、加法についてはアーベル群（群論）であり、乗法については結合律と単位元をもつ集合で、2 つの演算が分配法則で結びついているものです。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (環)">

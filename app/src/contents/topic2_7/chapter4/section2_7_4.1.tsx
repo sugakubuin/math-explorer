@@ -83,7 +83,7 @@ export default function CongruenceDefinitionAndArithmetic() {
             </ContentBox>
 
             <p>
-                この三つの性質をもつ関係を同値関係といいます（2-4 素朴集合論）。同値関係であることから、合同な数どうしを一つにまとめる §4.2 の剰余類の考え方が可能になります。
+                この三つの性質をもつ関係を同値関係といいます（素朴集合論）。同値関係であることから、合同な数どうしを一つにまとめる §4.2 の剰余類の考え方が可能になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

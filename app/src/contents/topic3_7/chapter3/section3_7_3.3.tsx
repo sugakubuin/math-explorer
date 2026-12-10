@@ -173,7 +173,7 @@ export default function VarianceAndCovariance() {
             </p>
 
             <ContentBox type="remark" title={<span>ヒルベルト空間としての <InlineMath math="L^2" /></span>}>
-                <p><InlineMath math="\langle X, Y\rangle = E[XY]" /> とおくと、これは <InlineMath math="L^2" /> 上の内積になり（a.s. で等しい確率変数を同一視する）、<InlineMath math="L^2" /> は完備な内積空間、すなわちヒルベルト空間になります（3-3 測度論 Theorem 4.6-1）。この見方では、標準偏差はノルム <InlineMath math="\|X - E[X]\|" />、相関係数は中心化したベクトルのなす角の余弦です。§5.3 では、条件付き期待値を <InlineMath math="L^2" /> の部分空間への直交射影として捉えます。ヒルベルト空間の一般論は 4-1 関数解析で学びます。</p>
+                <p><InlineMath math="\langle X, Y\rangle = E[XY]" /> とおくと、これは <InlineMath math="L^2" /> 上の内積になり（a.s. で等しい確率変数を同一視する）、<InlineMath math="L^2" /> は完備な内積空間、すなわちヒルベルト空間になります（3-3 測度論 Theorem 4.6-1）。この見方では、標準偏差はノルム <InlineMath math="\|X - E[X]\|" />、相関係数は中心化したベクトルのなす角の余弦です。§5.3 では、条件付き期待値を <InlineMath math="L^2" /> の部分空間への直交射影として捉えます。ヒルベルト空間の一般論は関数解析で学びます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">

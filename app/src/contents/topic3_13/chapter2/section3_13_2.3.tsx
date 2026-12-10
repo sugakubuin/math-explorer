@@ -146,7 +146,7 @@ export default function ChangeOfBasePointAndSimplyConnected() {
             </p>
 
             <ContentBox type="remark" title="単連結性と「穴」">
-                <p>直感的には、単連結な空間には「ループが引っかかる 1 次元の穴」がありません。<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> は、原点という穴をもつため単連結ではなく、基本群は <InlineMath math="\mathbb{Z}" /> になります（§3.1）。一方、<InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> は、ループを原点を避けて動かせるので単連結ですが、「2 次元の穴」をもちます（§5.1）。このような高次元の穴は、基本群では検出できず、高次ホモトピー群やホモロジー群（4-9 代数的トポロジー）が必要になります。</p>
+                <p>直感的には、単連結な空間には「ループが引っかかる 1 次元の穴」がありません。<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> は、原点という穴をもつため単連結ではなく、基本群は <InlineMath math="\mathbb{Z}" /> になります（§3.1）。一方、<InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> は、ループを原点を避けて動かせるので単連結ですが、「2 次元の穴」をもちます（§5.1）。このような高次元の穴は、基本群では検出できず、高次ホモトピー群やホモロジー群（代数的トポロジー）が必要になります。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.3 のまとめ">

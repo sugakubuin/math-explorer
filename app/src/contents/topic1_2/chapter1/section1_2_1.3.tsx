@@ -256,7 +256,7 @@ export default function FunctionLimits() {
                 証明は数列の Proposition 1.1-1 と並行です。関数の極限が <InlineMath math="L" /> であることは、
                 <InlineMath math="a" /> に収束する任意の点列 <InlineMath math="\{x_n\}" />（ただし <InlineMath math="x_n \neq a" />）に対して
                 <InlineMath math="f(x_n) \to L" /> が成り立つことと同値であり、その数列に四則演算を適用すればよい、というのが方針です。
-                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による証明は 2-3 実解析に譲ります。
+                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による証明は実解析に譲ります。
             </p>
 
             <ContentBox type="proof" title="Proof">

@@ -77,7 +77,7 @@ export default function LimsupLiminfOfSets() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="確率論での使い方">
-                <p>事象の列 <InlineMath math="A_n" /> について、<InlineMath math="\displaystyle \limsup A_n" /> は「<InlineMath math="A_n" /> が無限回起こる」という事象です。<InlineMath math="\displaystyle \sum P(A_n) < \infty" /> ならばこの事象の確率は <InlineMath math="0" /> になる、というのがボレル＝カンテリの補題です。詳しくは 3-3 測度論 と 3-7 確率論I で扱います。</p>
+                <p>事象の列 <InlineMath math="A_n" /> について、<InlineMath math="\displaystyle \limsup A_n" /> は「<InlineMath math="A_n" /> が無限回起こる」という事象です。<InlineMath math="\displaystyle \sum P(A_n) < \infty" /> ならばこの事象の確率は <InlineMath math="0" /> になる、というのがボレル＝カンテリの補題です。詳しくは測度論と確率論で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

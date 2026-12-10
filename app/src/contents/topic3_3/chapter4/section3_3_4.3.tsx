@@ -152,7 +152,7 @@ export default function LpHolderMinkowski() {
             </p>
 
             <ContentBox type="remark" title="イェンセンの不等式と凸性">
-                <p><InlineMath math="\mu" /> が確率測度で <InlineMath math="\varphi" /> が凸関数ならば、可積分関数 <InlineMath math="f" /> について <InlineMath math="\varphi(\int f \, d\mu) \le \int \varphi(f) \, d\mu" /> が成り立ちます（イェンセンの不等式）。<InlineMath math="\varphi(t) = |t|^{r/p}" /> を <InlineMath math="|f|^p" /> に適用すると、確率測度について <InlineMath math="\|f\|_p \le \|f\|_r" /> が得られ、Proposition 4.3-1 の特別な場合になります。ヤングの不等式も <InlineMath math="\log" /> の凹性（<InlineMath math="-\log" /> の凸性）の帰結であり、<InlineMath math="L^p" /> の不等式の多くは凸性に由来しています。確率論では、イェンセンの不等式は期待値の評価に頻繁に使われます（3-7 確率論I）。</p>
+                <p><InlineMath math="\mu" /> が確率測度で <InlineMath math="\varphi" /> が凸関数ならば、可積分関数 <InlineMath math="f" /> について <InlineMath math="\varphi(\int f \, d\mu) \le \int \varphi(f) \, d\mu" /> が成り立ちます（イェンセンの不等式）。<InlineMath math="\varphi(t) = |t|^{r/p}" /> を <InlineMath math="|f|^p" /> に適用すると、確率測度について <InlineMath math="\|f\|_p \le \|f\|_r" /> が得られ、Proposition 4.3-1 の特別な場合になります。ヤングの不等式も <InlineMath math="\log" /> の凹性（<InlineMath math="-\log" /> の凸性）の帰結であり、<InlineMath math="L^p" /> の不等式の多くは凸性に由来しています。確率論では、イェンセンの不等式は期待値の評価に頻繁に使われます（確率論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.3 のまとめ">

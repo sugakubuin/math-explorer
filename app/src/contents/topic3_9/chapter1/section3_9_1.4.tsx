@@ -28,7 +28,7 @@ export default function InvertibleElementsAndFields() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                単元全体は乗法について群をなします。群論で学んだ <InlineMath math="GL_n" /> や <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" /> は、この構成の例です。
+                単元全体は乗法について群をなします。群論でおなじみの <InlineMath math="GL_n" /> や <InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" /> は、この構成の例です。
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 1.4-1 (<InlineMath math="R^\times" /> は群)</span>}>
@@ -47,7 +47,7 @@ export default function InvertibleElementsAndFields() {
             </p>
 
             <ContentBox type="example" title={<span>Example 1.4-2 (<InlineMath math="(\mathbb{Z}/n\mathbb{Z})^\times" />)</span>}>
-                <p><InlineMath math="\gcd(a, n) = 1" /> ならベズーの等式（2-7 整数論I）より <InlineMath math="ax + ny = 1" /> となる整数 <InlineMath math="x, y" /> があり、<InlineMath math="\bar{a}\bar{x} = \bar{1}" /> である。逆に <InlineMath math="\bar{a}\bar{x} = \bar{1}" /> なら <InlineMath math="ax - 1" /> は <InlineMath math="n" /> の倍数なので、<InlineMath math="\gcd(a, n)" /> は <InlineMath math="1" /> を割り、<InlineMath math="1" /> である。よって</p>
+                <p><InlineMath math="\gcd(a, n) = 1" /> ならベズーの等式（整数論）より <InlineMath math="ax + ny = 1" /> となる整数 <InlineMath math="x, y" /> があり、<InlineMath math="\bar{a}\bar{x} = \bar{1}" /> である。逆に <InlineMath math="\bar{a}\bar{x} = \bar{1}" /> なら <InlineMath math="ax - 1" /> は <InlineMath math="n" /> の倍数なので、<InlineMath math="\gcd(a, n)" /> は <InlineMath math="1" /> を割り、<InlineMath math="1" /> である。よって</p>
                 <BlockMath math="(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \mid \gcd(a, n) = 1\}" />
                 <p>である。たとえば <InlineMath math="(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar{1}, \bar{3}, \bar{5}, \bar{7}\}" /> で、どの元も 2 乗すると <InlineMath math="\bar{1}" /> になる。<InlineMath math="(\mathbb{Z}/12\mathbb{Z})^\times = \{\bar{1}, \bar{5}, \bar{7}, \overline{11}\}" /> も同様である。</p>
             </ContentBox>

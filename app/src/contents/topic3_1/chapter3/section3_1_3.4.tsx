@@ -136,7 +136,7 @@ export default function ConservativeFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>被積分関数 <InlineMath math="\displaystyle g(t, \mathbf{x}) = \sum_j F_j(t\mathbf{x})\,x_j" /> と、その <InlineMath math="x_i" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続である。よって積分記号下の微分（2-3 実解析）ができ、連鎖律より</p>
+                <p>被積分関数 <InlineMath math="\displaystyle g(t, \mathbf{x}) = \sum_j F_j(t\mathbf{x})\,x_j" /> と、その <InlineMath math="x_i" /> による偏導関数は <InlineMath math="[0, 1] \times U" /> 上で連続である。よって積分記号下の微分（実解析）ができ、連鎖律より</p>
                 <BlockMath math="\frac{\partial\phi}{\partial x_i} = \int_0^1 \left(F_i(t\mathbf{x}) + \sum_{j=1}^3 t\,\frac{\partial F_j}{\partial x_i}(t\mathbf{x})\,x_j\right)dt" />
                 <p className="mt-2">である。<InlineMath math="\mathrm{rot}\,\mathbf{F} = \mathbf{0}" /> は、すべての <InlineMath math="i, j" /> について <InlineMath math="\partial F_j/\partial x_i = \partial F_i/\partial x_j" /> であることと同値である。これを代入すると、被積分関数は</p>
                 <BlockMath math="F_i(t\mathbf{x}) + t\sum_{j=1}^3 x_j\,\frac{\partial F_i}{\partial x_j}(t\mathbf{x}) = \frac{d}{dt}\Big(t\,F_i(t\mathbf{x})\Big)" />
@@ -171,7 +171,7 @@ export default function ConservativeFields() {
             </p>
 
             <ContentBox type="remark" title="領域の穴と位相">
-                <p>Example 3.4-6 の場は、<InlineMath math="z" /> 軸を除いた領域に「穴」があるために保存場になりません。実際、<InlineMath math="z" /> 軸と交わらない半空間 <InlineMath math="x > 0" /> に制限すると星形になり、ポテンシャル <InlineMath math="\arctan(y/x)" /> が存在します。一般に、領域内のどの閉曲線も領域内で1点に連続的に縮められる（単連結である）ならば、回転が <InlineMath math="\mathbf{0}" /> の <InlineMath math="C^1" /> 級ベクトル場は保存場になります。この一般化と、穴の個数を数える理論（ド・ラームコホモロジー）は、位相幾何学（3-13）や多様体論（4-6）で扱います。</p>
+                <p>Example 3.4-6 の場は、<InlineMath math="z" /> 軸を除いた領域に「穴」があるために保存場になりません。実際、<InlineMath math="z" /> 軸と交わらない半空間 <InlineMath math="x > 0" /> に制限すると星形になり、ポテンシャル <InlineMath math="\arctan(y/x)" /> が存在します。一般に、領域内のどの閉曲線も領域内で1点に連続的に縮められる（単連結である）ならば、回転が <InlineMath math="\mathbf{0}" /> の <InlineMath math="C^1" /> 級ベクトル場は保存場になります。この一般化と、穴の個数を数える理論（ド・ラームコホモロジー）は、位相幾何学や多様体論で扱います。</p>
 
             </ContentBox>
 

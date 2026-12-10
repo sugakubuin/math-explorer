@@ -2,153 +2,109 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function IdentityTheoremAndIsolatedZeros() {
+export default function IdentityTheoremRefined() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                複素解析における正則関数は、実変数の滑らかな関数とは比較にならないほどの「硬さ」を持っています。その象徴とも言えるのが「零点の孤立性」と「一致の定理」です。本節では、ある領域上で定義された正則関数の値が、ほんのわずかな情報の蓄積（集積点を持つ部分集合上での値）から一意に定まってしまうという驚くべき事実について学びます。
-            </p>
+            <p className="leading-relaxed">複素解析の一致の定理は、正則関数が局所的な情報だけで全体まで決まることを述べています。本講義はこの性質の帰結を追うところから始めます。本節では一致の定理を使いやすい形に整理し直し、等式が自動的に広がる仕組みを確認します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">零点の孤立性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">一致の定理の精密化</h2>
+            <p className="leading-relaxed">以下、領域とは複素平面 <InlineMath math="\mathbb{C}" /> の空でない連結開集合を指し、<InlineMath math="D" /> 上の正則関数全体を <InlineMath math="\mathcal{O}(D)" /> と書きます。一致の定理には、点列による条件のほかに、1点での微分係数による条件もあります。</p>
 
-            <p>
-                正則関数が恒等的に零でない場合、その零点（関数の値が <InlineMath math="0" /> となる点）は互いに離れて存在するというのが「零点の孤立性」です。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 1.1-1 (零点の孤立性)</span>}>
-                <p>
-                    領域 <InlineMath math="D" /> 上の正則関数 <InlineMath math="f" /> が恒等的に零でないならば、<InlineMath math="f" /> の零点は孤立する。すなわち、<InlineMath math="f(a) = 0" /> となる点 <InlineMath math="a \in D" /> に対して、ある半径 <InlineMath math="r > 0" /> が存在して、<InlineMath math="0 < |z - a| < r" /> を満たす任意の <InlineMath math="z" /> について <InlineMath math="f(z) \neq 0" /> となる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.1-1 (一致の定理)">
+                <p><InlineMath math="D" /> を領域、<InlineMath math="f, g \in \mathcal{O}(D)" /> とする。次の3条件は同値である。</p>
+                <p>(1) <InlineMath math="D" /> 全体で次が成り立つ。</p>
+                <BlockMath math="f = g" />
+                <p>(2) 集合 <InlineMath math="\{z \in D : f(z) = g(z)\}" /> は <InlineMath math="D" /> 内に集積点をもつ。</p>
+                <p>(3) ある <InlineMath math="a \in D" /> があって、すべての <InlineMath math="n \ge 0" /> で次が成り立つ。</p>
+                <BlockMath math="f^{(n)}(a) = g^{(n)}(a)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f" /> が定数関数 <InlineMath math="0" /> でないとする。<InlineMath math="a \in D" /> を <InlineMath math="f(a) = 0" /> なる点とする。<InlineMath math="f" /> は <InlineMath math="a" /> の近傍でテイラー展開可能であり、<InlineMath math="f" /> は恒等的に零ではないので、ある自然数 <InlineMath math="m \geq 1" /> が存在してテイラー級数の最初の非零項が <InlineMath math="m" /> 次の項となる。すなわち、ある <InlineMath math="a" /> の近傍で
-                </p>
-                <BlockMath math="f(z) = (z-a)^m g(z)" />
-                <p>
-                    と書ける。ここで <InlineMath math="g" /> は <InlineMath math="a" /> の近傍で正則な関数であり、<InlineMath math="g(a) \neq 0" /> を満たす。
-                </p>
-                <p>
-                    <InlineMath math="g" /> は連続であるため、<InlineMath math="g(a) \neq 0" /> より、<InlineMath math="a" /> を中心とするある十分小さな円板 <InlineMath math="0 < |z - a| < r" /> 内のすべての <InlineMath math="z" /> に対して <InlineMath math="g(z) \neq 0" /> となる。この円板内で <InlineMath math="z \neq a" /> ならば <InlineMath math="(z-a)^m \neq 0" /> であるから、<InlineMath math="f(z) = (z-a)^m g(z) \neq 0" /> が成り立つ。
-                </p>
-                <p>
-                    したがって、<InlineMath math="a" /> の十分小さな近傍には <InlineMath math="a" /> 以外の零点は存在しない。すなわち零点は孤立している。
-                </p>
+                <p><InlineMath math="h = f - g" /> とする。(1) から (2) は明らかである。</p>
+                <p>(2) から (3)。<InlineMath math="a \in D" /> を零点集合の集積点とする。連続性より <InlineMath math="h(a) = 0" /> である。ある微分係数 <InlineMath math="h^{(n)}(a)" /> が <InlineMath math="0" /> でないと仮定し、最小の <InlineMath math="n" /> を <InlineMath math="m" /> とする。テイラー展開より <InlineMath math="h(z) = (z-a)^m k(z)" />、<InlineMath math="k(a) \ne 0" /> と書ける。すると <InlineMath math="a" /> の近くの <InlineMath math="z \ne a" /> では <InlineMath math="h(z) \ne 0" /> となり、<InlineMath math="a" /> が零点の集積点であることに反する。</p>
+                <p>(3) から (1)。集合</p>
+                <BlockMath math="E = \{z \in D : h^{(n)}(z) = 0 \ (n \ge 0)\}" />
+                <p>は <InlineMath math="a" /> を含む。各 <InlineMath math="h^{(n)}" /> は連続なので <InlineMath math="E" /> は <InlineMath math="D" /> の閉集合である。<InlineMath math="b \in E" /> ならば <InlineMath math="b" /> を中心とする円板上で <InlineMath math="h" /> のテイラー級数は <InlineMath math="0" /> なので、<InlineMath math="E" /> は開集合でもある。<InlineMath math="D" /> は連結だから <InlineMath math="E = D" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">条件 (3) は、正則関数が1点での微分係数の列だけで決まることを述べています。実数の無限回微分可能な関数では成り立たない性質です。条件 (2) では、集積点が <InlineMath math="D" /> の中にあることが欠かせません。</p>
 
-            <p>
-                抽象的な定理を理解するために、具体例で確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.1-1">
-                <p>
-                    正則関数 <InlineMath math="f(z) = \sin z" /> の零点について考えます。<InlineMath math="\sin z = 0" /> となるのは、<InlineMath math="z = n\pi" /> (<InlineMath math="n \in \mathbb{Z}" />) のときです。
-                </p>
-                <p>
-                    各零点 <InlineMath math="a = n\pi" /> の近傍においてテーラー展開を考えると、<InlineMath math="\sin'(n\pi) = \cos(n\pi) = (-1)^n \neq 0" /> であるため、これらはすべて1位の零点（先ほどの証明における <InlineMath math="m=1" />）になります。<InlineMath math="(\sin z)^{'} \neq 0" /> より零点は孤立しています。
-                </p>
-                <p>
-                    実数直線上のグラフを思い浮かべても明らかなように、零点と零点の間隔は <InlineMath math="\pi" /> あり、互いに独立して（孤立して）点点と存在しています。
-                </p>
+            <ContentBox type="example" title="Example 1.1-1 (集積点が境界にある場合)">
+                <p>単位円板 <InlineMath math="\mathbb{D} = \{|z| < 1\}" /> 上の関数</p>
+                <BlockMath math="h(z) = \sin\frac{\pi}{1 - z}" />
+                <p>は正則で、恒等的に <InlineMath math="0" /> ではない。零点は <InlineMath math="1 - 1/n" />（<InlineMath math="n \ge 2" />）を含み、これらは <InlineMath math="1" /> に集積する。集積点 <InlineMath math="1" /> は <InlineMath math="\mathbb{D}" /> に属さないので、一致の定理に反しない。</p>
             </ContentBox>
+            <p className="leading-relaxed">連結性の仮定も省けません。2つの交わらない円板の和集合の上で、一方では <InlineMath math="0" />、他方では <InlineMath math="1" /> となる関数は正則ですが、定数ではありません。一致の定理は、正則関数全体の代数的な性質も決めます。</p>
 
-            <ContentBox type="remark" title="実解析関数の零点との違い">
-                <p>
-                    零点の孤立性は、無限回微分可能な実関数（滑らかな関数）には必ずしも成り立たない、正則関数ならではの特徴的な性質です。
-                </p>
-                <p>
-                    例えば、実関数 <InlineMath math="f(x)" /> として、<InlineMath math="x > 0" /> で <InlineMath math="e^{-1/x^2}" />、<InlineMath math="x \leq 0" /> で <InlineMath math="0" /> となる関数は無限回微分可能です。この場合、<InlineMath math="x \leq 0" /> のすべての点が零点となり、孤立しなくなります。正則関数ではこのような「局所的にだけ <InlineMath math="0" /> になる」という振る舞いは一切許されません。
-                </p>
-            </ContentBox>
-
-            <p>
-                この「零点の孤立性」を用いると、複素解析における最も重要な定理の一つである「一致の定理」を導くことができます。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">一致の定理</h2>
-
-            <p>
-                一致の定理によれば、2つの正則関数が「十分な数の点」で同じ値を取るならば、全体でも同じ関数であることが保証されます。この「十分な数の点」とは、集積点を持つような点集合のことです。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 1.1-2 (一致の定理)</span>}>
-                <p>
-                    領域 <InlineMath math="D" /> 上の正則関数 <InlineMath math="f, g" /> が、<InlineMath math="D" /> 内に集積点を持つある部分集合 <InlineMath math="S \subset D" /> 上のすべての点で <InlineMath math="f(z) = g(z)" /> を満たすならば、<InlineMath math="D" /> 全体で恒等的に <InlineMath math="f(z) = g(z)" /> である。
-                </p>
+            <ContentBox type="corollary" title="Corollary 1.1-1 (整域性)">
+                <p><InlineMath math="D" /> が領域ならば、環 <InlineMath math="\mathcal{O}(D)" /> は整域である。すなわち <InlineMath math="fg = 0" /> ならば、<InlineMath math="f = 0" /> または <InlineMath math="g = 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    新しい関数 <InlineMath math="h(z) = f(z) - g(z)" /> を定義する。<InlineMath math="h" /> は <InlineMath math="D" /> 上で正則であり、仮定より集合 <InlineMath math="S" /> 上で <InlineMath math="h(z) = 0" /> を満たす。<InlineMath math="S" /> は <InlineMath math="D" /> 内に集積点 <InlineMath math="a \in D" /> を持つため、<InlineMath math="a" /> に収束する <InlineMath math="S" /> 内の互いに異なる点列 <InlineMath math="\{z_n\}" /> が取れる。<InlineMath math="h" /> は連続であるから、
-                </p>
-                <BlockMath math="h(a) = \lim_{n \to \infty} h(z_n) = 0" />
-                <p>
-                    となり、<InlineMath math="a" /> も <InlineMath math="h" /> の零点である。このとき <InlineMath math="a" /> のいかなる近傍にも <InlineMath math="z_n" /> が存在し、それらは <InlineMath math="h(z_n) = 0" /> を満たすため、零点 <InlineMath math="a" /> は孤立していない。
-                </p>
-                <p>
-                    先ほど証明した Theorem 1.1-1 (零点の孤立性) の対偶をとれば、零点が孤立していない正則関数は恒等的に零であるしかない。厳密には、<InlineMath math="h" /> が恒等的に零で開集合と閉集合の性質を用いることで、領域 <InlineMath math="D" /> が連結であることと合わせて <InlineMath math="D" /> 全体で <InlineMath math="h(z) = 0" /> が導かれる。
-                </p>
-                <p>
-                    したがって、<InlineMath math="D" /> 全体で <InlineMath math="f(z) = g(z)" /> である。
-                </p>
+                <p><InlineMath math="f \ne 0" /> とすると、<InlineMath math="f(a) \ne 0" /> となる点 <InlineMath math="a" /> があり、連続性より <InlineMath math="a" /> の近傍で <InlineMath math="f \ne 0" /> である。その近傍で <InlineMath math="g = 0" /> となるので、Theorem 1.1-1 より <InlineMath math="D" /> 全体で <InlineMath math="g = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">整域なので、<InlineMath math="\mathcal{O}(D)" /> には商体が考えられます。第7章で、その商体が <InlineMath math="D = \mathbb{C}" /> のとき有理型関数全体になることを示します。</p>
 
-            <p>
-                一致の定理の強力さは、実数軸上だけで成り立っているような公式が、複素平面全体に即座に拡張できる点にあります。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title="Example 1.1-2">
-                <p>
-                    実数 <InlineMath math="x" /> について、三角関数の基本公式 <InlineMath math="\sin^2 x + \cos^2 x = 1" /> が成り立ちます。
-                </p>
-                <p>
-                    ここで、複素関数 <InlineMath math="F(z) = \sin^2 z + \cos^2 z" /> と <InlineMath math="G(z) = 1" /> を考えます。これらはともに複素平面全体（<InlineMath math="\mathbb{C}" />）で正則です。
-                </p>
-                <p>
-                    実数直線 <InlineMath math="\mathbb{R}" /> は <InlineMath math="\mathbb{C}" /> の部分集合であり、しかも集積点だらけ（連続な直線）です。実軸上のすべての点で <InlineMath math="F(x) = G(x)" /> が成り立っているため、一致の定理より複素平面全体 <InlineMath math="\mathbb{C}" /> のすべての <InlineMath math="z" /> について
-                </p>
-                <BlockMath math="\sin^2 z + \cos^2 z = 1" />
-                <p>
-                    が成立することがただちに証明されます。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">関数関係の持続</h2>
+            <p className="leading-relaxed">一致の定理の最も重要な使い方は、実軸などの小さな集合で知っている等式を、複素領域全体に広げることです。</p>
+
+            <ContentBox type="theorem" title="Theorem 1.1-2 (関数関係の持続)">
+                <p><InlineMath math="D" /> を領域、<InlineMath math="f_1, \ldots, f_m \in \mathcal{O}(D)" /> とし、<InlineMath math="P" /> を <InlineMath math="m + 1" /> 変数の多項式とする。</p>
+                <BlockMath math="P(z, f_1(z), \ldots, f_m(z)) = 0" />
+                <p>が <InlineMath math="D" /> 内に集積点をもつ集合の上で成り立てば、<InlineMath math="D" /> 全体で成り立つ。</p>
             </ContentBox>
 
-            <p>
-                一方で、一致の定理の前提条件である「領域 <InlineMath math="D" /> （連結であること）」が満たされていない場合は、定理は成立しません。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>左辺は <InlineMath math="D" /> 上の正則関数である。これと定数関数 <InlineMath math="0" /> に Theorem 1.1-1 を適用すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="f_j" /> として導関数をとることもできるので、微分方程式も同じように持続します。</p>
 
-            <ContentBox type="example" title="Example 1.1-3">
-                <p>
-                    定理が成立しない反例として、<InlineMath math="D" /> が2つの交わらない開集合 <InlineMath math="D_1, D_2" /> の和集合（つまり連結でない）である場合を考えます。
-                </p>
-                <p>
-                    例えば、 関数 <InlineMath math="f(z)" /> を <InlineMath math="D_1" /> 上では <InlineMath math="0" />、<InlineMath math="D_2" /> 上では <InlineMath math="1" /> となるように定義し、<InlineMath math="g(z)" /> を <InlineMath math="D_1 \cup D_2" /> 全体で <InlineMath math="0" /> となるように定義します。
-                </p>
-                <p>
-                    <InlineMath math="D_1" /> の中には集積点を持つ部分集合がいくらでもあります。そして <InlineMath math="D_1" /> 上では <InlineMath math="f(z) = g(z) = 0" /> が成り立っていますが、<InlineMath math="D_2" /> 上では <InlineMath math="f(z) = 1 \neq 0 = g(z)" /> です。連結性が欠けていると、情報が伝播していかないため一致の定理は適用できません。
-                </p>
+            <ContentBox type="example" title="Example 1.1-2 (三角関数の公式と微分方程式)">
+                <p><InlineMath math="\sin^2 z + \cos^2 z - 1" /> は整関数で実軸上 <InlineMath math="0" /> だから、<InlineMath math="\mathbb{C}" /> 全体で <InlineMath math="0" /> である。また、<InlineMath math="f \in \mathcal{O}(D)" /> が <InlineMath math="D" /> 内の線分上で <InlineMath math="f'' + f = 0" /> を満たせば、<InlineMath math="D" /> 全体で同じ方程式を満たす。</p>
+            </ContentBox>
+            <p className="leading-relaxed">2変数の等式も、1変数ずつ持続させれば広げられます。</p>
+
+            <ContentBox type="example" title="Example 1.1-3 (加法定理)">
+                <p><InlineMath math="w" /> を実数に固定すると、<InlineMath math="e^{z+w} - e^z e^w" /> は <InlineMath math="z" /> の整関数で実軸上 <InlineMath math="0" /> だから、すべての複素数 <InlineMath math="z" /> で <InlineMath math="0" /> である。次に <InlineMath math="z" /> を任意の複素数に固定して <InlineMath math="w" /> の関数と見れば、同じ理由ですべての <InlineMath math="w" /> で <InlineMath math="0" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">もう1つの応用は、実軸上で実数値をとる関数の対称性です。</p>
+
+            <ContentBox type="corollary" title="Corollary 1.1-2 (実軸に関する対称性)">
+                <p><InlineMath math="D" /> は実軸に関して対称な領域で、実軸と交わるとする。<InlineMath math="f \in \mathcal{O}(D)" /> が <InlineMath math="D \cap \mathbb{R}" /> で実数値をとれば、<InlineMath math="D" /> 全体で次が成り立つ。</p>
+                <BlockMath math="f(\overline{z}) = \overline{f(z)}" />
             </ContentBox>
 
-            <p>
-                以上で見てきたように、正則関数は領域内で非常に密接に結びついた構造を持っています。この結びつきを利用して、関数の定義域を押し広げていく「解析接続」という概念へと進んでいきます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g(z) = \overline{f(\overline{z})}" /> は <InlineMath math="D" /> 上で正則である（べき級数の係数を共役にしたものになる）。<InlineMath math="D \cap \mathbb{R}" /> は空でない開区間を含み、そこで <InlineMath math="g = f" /> である。Theorem 1.1-1 より <InlineMath math="g = f" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここまでの結果を振り返ると、正則関数には自由に動かせる部分がほとんどないことがわかります。</p>
+
+            <ContentBox type="remark" title="正則関数の「硬さ」">
+                <p>滑らかな実関数は、1点の近くだけを自由に作り替えることができます。正則関数ではそれができません。どこか小さな部分を決めた瞬間に、定義できる範囲のすべてが決まります。この硬さのおかげで、「定義域をできるだけ広げる」という問いに意味が生まれます。次節の解析接続は、この問いを扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>恒等的に零でない正則関数の零点は、密集することなく互いに離れて存在する（零点の孤立性）。</li>
-                    <li>領域上の正則関数は、集積点を持つ部分集合上の値だけで、領域全体の関数形が一意に決定される（一致の定理）。</li>
-                    <li>これらの定理は、正則関数の解析性の「硬さ」を示すものであり、実解析には見られない強力な性質である。</li>
+                    <li>一致の定理は、集積点をもつ集合での一致、または1点ですべての微分係数が一致することから成り立つ（Theorem 1.1-1）。</li>
+                    <li>領域上の正則関数の環は整域である（Corollary 1.1-1）。</li>
+                    <li>多項式で書ける関数関係や微分方程式は、小さな集合から領域全体へ持続する（Theorem 1.1-2）。</li>
+                    <li>実軸上で実数値の関数は、共役に関する対称性をもつ（Corollary 1.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

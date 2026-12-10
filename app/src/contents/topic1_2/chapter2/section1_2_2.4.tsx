@@ -92,7 +92,7 @@ export default function HyperbolicFunctions() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="オイラーの公式との対応">
-                <p>複素数まで考えると、<InlineMath math="\cos x = \cosh(ix)" />、<InlineMath math="i \sin x = \sinh(ix)" /> という関係があります。三角関数の公式と双曲線関数の公式がよく似ていて、符号だけが違うのはこのためです。詳しくは 3-2 複素解析I で扱います。</p>
+                <p>複素数まで考えると、<InlineMath math="\cos x = \cosh(ix)" />、<InlineMath math="i \sin x = \sinh(ix)" /> という関係があります。三角関数の公式と双曲線関数の公式がよく似ていて、符号だけが違うのはこのためです。詳しくは複素解析で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

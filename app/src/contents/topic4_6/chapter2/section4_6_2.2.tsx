@@ -2,123 +2,134 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function InverseFunctionTheoremManifolds() {
+export default function TangentSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                2-2 微分積分学IIで学んだ「逆写像定理」は、ヤコビアンが非零である点において局所的な逆関数の存在を保証するものでした。
-                多様体の枠組みにおいても、この定理は極めて重要な役割を果たします。本節では、接空間の間の線形写像（微分）を用いて、逆関数定理を多様体上に一般化します。
-            </p>
+            <p className="leading-relaxed">曲面の接平面は、曲面を <InlineMath math="\mathbb{R}^3" /> に置いて初めて意味をもつように見えます。しかし多様体は、外側の空間をもつとは限りません。そこで接ベクトルを、「関数をその方向に微分する操作」として内在的に定めます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">逆関数定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">導分としての接ベクトル</h2>
 
-            <p>
-                多様体間の写像 <InlineMath math="f : M \to N" /> に対し、各点 <InlineMath math="p \in M" /> における「微分」 <InlineMath math="df_p" /> は、接空間 <InlineMath math="T_pM" /> から接空間 <InlineMath math="T_{f(p)}N" /> への線形写像として定義されます（厳密な接空間と微分の定義は第3章で行いますが、ここでは局所座標におけるヤコビ行列のことだと理解してください）。
-            </p>
+            <ContentBox type="definition" title="Definition 2.2-1 (接ベクトルと接空間)">
+                <p>点 <InlineMath math="p \in M" /> に対し、線形写像 <InlineMath math="v : C^\infty(M) \to \mathbb{R}" /> で</p>
+                <BlockMath math="v(fg) = f(p)\,v(g) + g(p)\,v(f)" />
+                <p>を満たすものを、<InlineMath math="p" /> における<b>接ベクトル（tangent vector）</b>、または <InlineMath math="p" /> における導分という。その全体は実ベクトル空間をなし、<b>接空間（tangent space）</b> <InlineMath math="T_pM" /> という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 2.2-1 (逆関数定理の多様体版)">
-                <p>
-                    <InlineMath math="M, N" /> を同じ次元 <InlineMath math="n" /> の滑らかな多様体とし、<InlineMath math="f : M \to N" /> を滑らかな写像とする。
-                </p>
-                <p className="mt-2">
-                    ある点 <InlineMath math="p \in M" /> において、微分 <InlineMath math="df_p : T_pM \to T_{f(p)}N" /> が線形同型写像（すなわち、局所座標におけるヤコビ行列が正則）であるとする。
-                </p>
-                <p className="mt-2">
-                    このとき、<InlineMath math="p" /> のある開近傍 <InlineMath math="U \subset M" /> と <InlineMath math="f(p)" /> のある開近傍 <InlineMath math="V \subset N" /> が存在して、制限写像
-                </p>
-                <BlockMath math="f|_U : U \to V" />
-                <p className="mt-2">
-                    は微分同相写像となる。
-                </p>
+            <ContentBox type="example" title="Example 2.2-1 (方向微分)">
+                <p><InlineMath math="\mathbb{R}^n" /> の点 <InlineMath math="p" /> とベクトル <InlineMath math="a" /> に対し、<InlineMath math="\displaystyle v(f) = \sum a^i\,\partial f/\partial x^i(p)" /> は積の微分法則を満たすので、<InlineMath math="p" /> における接ベクトルである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">導分は関数全体に作用する形で定義しましたが、実際には <InlineMath math="p" /> の近くの値だけで決まります。</p>
+
+            <ContentBox type="lemma" title="Lemma 2.2-1 (局所性)">
+                <p><InlineMath math="v \in T_pM" /> とする。</p>
+                <p>(1) <InlineMath math="f" /> が定数ならば <InlineMath math="v(f) = 0" /> である。</p>
+                <p>(2) <InlineMath math="p" /> のある近傍で <InlineMath math="f = g" /> ならば <InlineMath math="v(f) = v(g)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    チャートを介して、ユークリッド空間における逆写像定理（Theorem 9.2-1）に帰着させる。
-                </p>
-                <p className="mt-2">
-                    点 <InlineMath math="p" /> の周りのチャート <InlineMath math="(U_0, \varphi)" /> と、点 <InlineMath math="f(p)" /> の周りのチャート <InlineMath math="(V_0, \psi)" /> をとる。
-                    座標表示 <InlineMath math="\tilde{f} = \psi \circ f \circ \varphi^{-1}" /> は、<InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="\varphi(U_0)" /> から <InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="\psi(V_0)" /> への <InlineMath math="C^\infty" /> 級写像である。
-                </p>
-                <p className="mt-2">
-                    仮定より、点 <InlineMath math="x_0 = \varphi(p)" /> における <InlineMath math="\tilde{f}" /> のヤコビ行列は正則（行列式が非零）である。
-                    したがって、ユークリッド空間における逆写像定理より、<InlineMath math="x_0" /> の開近傍 <InlineMath math="\tilde{U} \subset \varphi(U_0)" /> と <InlineMath math="\tilde{f}(x_0)" /> の開近傍 <InlineMath math="\tilde{V} \subset \psi(V_0)" /> が存在して、<InlineMath math="\tilde{f}|_{\tilde{U}} : \tilde{U} \to \tilde{V}" /> は <InlineMath math="C^\infty" /> 級微分同相写像となる。
-                </p>
-                <p className="mt-2">
-                    多様体上の開集合を <InlineMath math="U = \varphi^{-1}(\tilde{U})" /> および <InlineMath math="V = \psi^{-1}(\tilde{V})" /> と定義する。
-                    このとき <InlineMath math="f|_U = \psi^{-1} \circ \tilde{f}|_{\tilde{U}} \circ \varphi" /> であり、これは3つの微分同相写像（チャートとその逆、および <InlineMath math="\tilde{f}|_{\tilde{U}}" />）の合成であるため、<InlineMath math="f|_U : U \to V" /> も微分同相写像となる。
-                </p>
+                <p>(1) <InlineMath math="v(1) = v(1 \cdot 1) = 2v(1)" /> より <InlineMath math="v(1) = 0" /> で、線形性を使う。(2) <InlineMath math="h = f - g" /> が近傍 <InlineMath math="O" /> で <InlineMath math="0" /> とする。Corollary 1.5-1 より、<InlineMath math="\mathrm{supp}\,\rho \subset O" />、<InlineMath math="\rho(p) = 1" /> の滑らかな <InlineMath math="\rho" /> がある。<InlineMath math="\rho h = 0" /> なので <InlineMath math="0 = v(\rho h) = \rho(p)v(h) + h(p)v(\rho) = v(h)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この性質により、<InlineMath math="p" /> の近くだけで定義された関数にも <InlineMath math="v" /> を作用させられます。切断関数を掛けて全体に広げれば、値は広げ方によらないからです。次の補題は、滑らかな関数の1次の展開です。</p>
+
+            <ContentBox type="lemma" title="Lemma 2.2-2 (アダマールの補題)">
+                <p><InlineMath math="f" /> を <InlineMath math="a \in \mathbb{R}^n" /> を中心とする開球で滑らかとする。滑らかな <InlineMath math="g_i" /> で <InlineMath math="g_i(a) = \partial f/\partial x^i(a)" /> となり、次を満たすものがある。</p>
+                <BlockMath math="f(x) = f(a) + \sum_{i=1}^n(x^i - a^i)g_i(x)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>次のように定めればよい。</p>
+                <BlockMath math="g_i(x) = \int_0^1\frac{\partial f}{\partial x^i}(a + t(x-a))\,dt" />
+                <p>等式は <InlineMath math="t \mapsto f(a + t(x-a))" /> の微分を <InlineMath math="0" /> から <InlineMath math="1" /> まで積分したものである。被積分関数は滑らかなので、積分記号下の微分により <InlineMath math="g_i" /> は滑らかである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.2-1">
-                <p>
-                    <strong>極座標変換の局所微分同相性</strong>
-                </p>
-                <p className="mt-2">
-                    写像 <InlineMath math="f : \mathbb{R}^2 \to \mathbb{R}^2" /> を <InlineMath math="f(r, \theta) = (r\cos\theta, r\sin\theta)" /> で定義する。
-                    この写像のヤコビ行列式は <InlineMath math="\det J_f = r" /> である。
-                </p>
-                <p className="mt-2">
-                    したがって、<InlineMath math="r \neq 0" /> となる任意の点 <InlineMath math="p = (r_0, \theta_0)" /> において微分 <InlineMath math="df_p" /> は同型となる。
-                    逆関数定理より、点 <InlineMath math="p" /> の周りの十分小さな開近傍 <InlineMath math="U" /> をとれば、<InlineMath math="f|_U" /> は像 <InlineMath math="f(U)" /> の上への微分同相写像となる。
-                </p>
-                <p className="mt-2">
-                    しかし、<InlineMath math="f" /> は大域的には全単射ではない（<InlineMath math="f(r, \theta) = f(r, \theta + 2\pi)" />）。逆関数定理が保証するのは、あくまで「局所的な」微分同相性のみであることに注意が必要である。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">座標による基底</h2>
+            <p className="leading-relaxed">チャート <InlineMath math="(U,\varphi)" />、局所座標 <InlineMath math="x^i" /> に対し、次の接ベクトルを考えます。</p>
+
+            <ContentBox type="definition" title="Definition 2.2-2 (座標ベクトル)">
+                <p><InlineMath math="p \in U" /> に対し、次で定まる接ベクトルを<b>座標ベクトル</b>という。</p>
+                <BlockMath math="\Bigl(\frac{\partial}{\partial x^i}\Bigr)_p f = \frac{\partial(f \circ \varphi^{-1})}{\partial x^i}(\varphi(p))" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-2 (極座標)">
+                <p>平面の極座標では、<InlineMath math="(\partial/\partial r)f = f_x\cos\theta + f_y\sin\theta" /> である。すなわち <InlineMath math="\partial/\partial r = \cos\theta\,\partial/\partial x + \sin\theta\,\partial/\partial y" /> となる。同様に <InlineMath math="\partial/\partial\theta = -r\sin\theta\,\partial/\partial x + r\cos\theta\,\partial/\partial y" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">これらが接空間の基底になります。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.2-1 (接空間の基底)">
+                <p><InlineMath math="n" /> 次元多様体の接空間 <InlineMath math="T_pM" /> は <InlineMath math="n" /> 次元で、座標ベクトルが基底をなす。各 <InlineMath math="v \in T_pM" /> は次のように表される。</p>
+                <BlockMath math="v = \sum_{i=1}^n v(x^i)\Bigl(\frac{\partial}{\partial x^i}\Bigr)_p" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="a = \varphi(p)" /> とする。Lemma 2.2-2 を <InlineMath math="f \circ \varphi^{-1}" /> に使うと、<InlineMath math="p" /> の近くで <InlineMath math="\displaystyle f = f(p) + \sum(x^i - a^i)(g_i \circ \varphi)" /> である。Lemma 2.2-1 と積の法則より</p>
+                <BlockMath math="v(f) = \sum_i v(x^i)\,g_i(a)" />
+                <p>で、<InlineMath math="g_i(a)" /> は <InlineMath math="(\partial/\partial x^i)_pf" /> である。よって座標ベクトルは <InlineMath math="T_pM" /> を張る。<InlineMath math="(\partial/\partial x^i)_px^j" /> はクロネッカーのデルタなので、1次独立である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">2つの座標系の基底は、連鎖律で移り合います。<InlineMath math="y^j" /> を別の局所座標とすると、上の定理を <InlineMath math="v = \partial/\partial x^i" /> に使って次を得ます。</p>
+
+            <ContentBox type="corollary" title="Corollary 2.2-1 (基底の変換則)">
+                <p>2つの局所座標 <InlineMath math="x^i" />、<InlineMath math="y^j" /> の重なりで、次が成り立つ。</p>
+                <BlockMath math="\frac{\partial}{\partial x^i} = \sum_{j=1}^n\frac{\partial y^j}{\partial x^i} \frac{\partial}{\partial y^j}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 2.2-1 を座標 <InlineMath math="y^j" /> と <InlineMath math="v = \partial/\partial x^i" /> に適用する。<InlineMath math="v(y^j) = \partial y^j/\partial x^i" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">局所微分同相と大域的構造</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">曲線の速度ベクトル</h2>
+            <p className="leading-relaxed">接ベクトルは、曲線の速度としても表せます。開区間 <InlineMath math="I" /> から <InlineMath math="M" /> への滑らかな写像 <InlineMath math="\gamma" /> を曲線といい、<InlineMath math="0 \in I" />、<InlineMath math="\gamma(0) = p" /> とします。</p>
 
-            <p>
-                逆関数定理の条件が「すべての点」で満たされるような写像を特別に名付けます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.2-1 (局所微分同相)">
-                <p>
-                    滑らかな写像 <InlineMath math="f : M \to N" /> が <b>局所微分同相写像（local diffeomorphism）</b> であるとは、任意の点 <InlineMath math="p \in M" /> に対して、<InlineMath math="p" /> の開近傍 <InlineMath math="U" /> が存在して、<InlineMath math="f|_U : U \to f(U)" /> が微分同相写像となることをいう。
-                </p>
-                <p className="mt-2">
-                    逆関数定理より、<InlineMath math="f" /> が局所微分同相であることと、すべての点 <InlineMath math="p \in M" /> で <InlineMath math="df_p" /> が線形同型であることは同値である。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-3 (速度ベクトル)">
+                <p>曲線 <InlineMath math="\gamma" /> の <InlineMath math="t_0" /> における<b>速度ベクトル（velocity vector）</b> <InlineMath math="\gamma'(t_0) \in T_{\gamma(t_0)}M" /> を <InlineMath math="\gamma'(t_0)f = (f \circ \gamma)'(t_0)" /> で定める。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.2-2">
-                <p>
-                    <strong>被覆写像</strong>
-                </p>
-                <p className="mt-2">
-                    実数直線から円周への写像 <InlineMath math="\pi : \mathbb{R} \to S^1" /> を、<InlineMath math="\pi(t) = (\cos 2\pi t, \sin 2\pi t)" /> で定義する。
-                </p>
-                <p className="mt-2">
-                    任意の点 <InlineMath math="t \in \mathbb{R}" /> において、微分 <InlineMath math="d\pi_t" /> は <InlineMath math="(-2\pi \sin 2\pi t, 2\pi \cos 2\pi t)" /> という零でない接ベクトルを与え、これは1次元ベクトル空間間の同型写像である。
-                    したがって <InlineMath math="\pi" /> は局所微分同相写像である。
-                </p>
-                <p className="mt-2">
-                    実際、任意の開区間 <InlineMath math="U = (t_0, t_0 + 1/2)" /> に制限すれば、<InlineMath math="\pi|_U" /> は <InlineMath math="S^1" /> の半円弧上への微分同相となる。
-                    しかし、<InlineMath math="\pi" /> は周期関数であり大域的には無限対1の写像であるため、大域的な微分同相ではない。
-                </p>
+            <ContentBox type="example" title="Example 2.2-3 (円周上の運動)">
+                <p><InlineMath math="\gamma(t) = (\cos t, \sin t) \in \mathbb{R}^2" /> では <InlineMath math="\gamma'(0)f = f_y(1,0)" /> である。よって <InlineMath math="\gamma'(0) = (\partial/\partial y)_{(1,0)}" /> で、通常の速度 <InlineMath math="(0,1)" /> に対応する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">導分と速度ベクトルは、同じものを表しています。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.2-2 (2つの定義の同値性)">
+                <p>すべての接ベクトル <InlineMath math="v \in T_pM" /> は、ある曲線の速度ベクトルである。また2曲線の速度ベクトルが等しいことは、チャートで表した速度 <InlineMath math="(\varphi\circ\gamma)'(0)" /> が等しいことと同値である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="正則値定理への基盤">
-                <p>
-                    逆関数定理は、多様体論において最も強力な定理の一つである「正則値定理（§2.5）」の証明の基盤となります。
-                    正則値定理は、方程式の解集合が多様体になるための条件を与えるものであり、微分トポロジーにおける基本的な道具です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>座標で <InlineMath math="\gamma(t) = \varphi^{-1}(\varphi(p) + ta)" /> とおく。連鎖律より</p>
+                <BlockMath math="\gamma'(0)f = \sum_i a^i \Bigl(\frac{\partial}{\partial x^i}\Bigr)_pf" />
+                <p>である。Theorem 2.2-1 より、<InlineMath math="a" /> を選べば任意の <InlineMath math="v" /> が得られる。同じ計算から、一般の曲線の <InlineMath math="\gamma'(0)" /> の成分は <InlineMath math="(\varphi \circ \gamma)'(0)" /> の成分である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">したがって接空間は、「<InlineMath math="p" /> を通る曲線を、座標での速度が同じものどうし同一視した集合」としても定義できます。有限次元ベクトル空間 <InlineMath math="V" /> では、<InlineMath math="a \in V" /> に曲線 <InlineMath math="t \mapsto p + ta" /> の速度を対応させて <InlineMath math="T_pV" /> を <InlineMath math="V" /> と同一視します。</p>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="なぜ導分で定義するのか">
+                <p>導分による定義は、チャートを使わずに書けて、ベクトル空間の構造が最初から明らかです。一方、曲線による定義は直感的です。次章以降は、場面に応じて両方の見方を使い分けます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>多様体版の逆関数定理は、ある点で微分（ヤコビ行列）が同型ならば、その点の近傍で局所微分同相になることを保証する。</li>
-                    <li>局所微分同相写像は、各点の近傍では微分同相だが、大域的には全単射（微分同相）であるとは限らない。</li>
-                    <li>証明は、チャートを用いてユークリッド空間の逆写像定理に帰着させることで行われる。</li>
+                    <li>接ベクトルは、積の微分法則を満たす線形汎関数である（Definition 2.2-1）。</li>
+                    <li>座標ベクトルが基底をなし、接空間の次元は多様体の次元に等しい（Theorem 2.2-1）。</li>
+                    <li>接ベクトルは曲線の速度ベクトルとしても表せる（Theorem 2.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,114 +2,100 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ThetaFunctionTransformationFormulas() {
+export default function ModularTransformationOfTheta() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節ではテータ関数の準周期性や零点の位置といった基本的な性質を確認しました。本節では、パラメータ <InlineMath math="\tau" /> を <InlineMath math="-1/\tau" /> へと反転させるモジュラー変換に対するテータ関数の変換則について学びます。この変換公式はヤコビのイマジナリー変換と呼ばれ、後のモジュラー形式の理論へ繋がる極めて重要な結果です。
-            </p>
+            <p className="leading-relaxed">テータ関数には、<InlineMath math="\tau" /> を <InlineMath math="-1/\tau" /> に取り替える変換公式があります。格子の基底を入れ替える操作に対応し、<InlineMath math="|q|" /> が <InlineMath math="1" /> に近いときの値を、<InlineMath math="|q|" /> が小さいときの値に変換します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ヤコビのイマジナリー変換</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ポアソンの和公式</h2>
+            <p className="leading-relaxed">証明の道具は、関数の整数点での和を、積分の値を係数とする級数に書き換える公式です。係数に現れる <InlineMath math="\hat{f}" /> はフーリエ変換と呼ばれますが、ここでは定義の積分だけを使います。</p>
 
-            <p>
-                まずは基本となる <InlineMath math="\theta_3" /> 関数の変換公式を示します。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 6.3-1 (ヤコビのイマジナリー変換)</span>}>
-                <p>
-                    <InlineMath math="\text{Im}(\tau) > 0" /> を満たす任意の複素数 <InlineMath math="\tau" /> と任意の <InlineMath math="z \in \mathbb{C}" /> に対して、以下の関係式が成り立ちます。
-                </p>
-                <BlockMath math="\theta_3\left(z \middle| -\frac{1}{\tau}\right) = (-i\tau)^{1/2} e^{iz^2\tau/\pi} \theta_3(z\tau | \tau)" />
-                <p>
-                    ここで、平方根 <InlineMath math="(-i\tau)^{1/2}" /> の枝は、主値（実部が正となるもの）を選びます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.3-1 (ポアソンの和公式)">
+                <p><InlineMath math="f" /> は帯 <InlineMath math="|\mathrm{Im}\,z| < a" /> で正則で、定数 <InlineMath math="C" /> により帯の中で <InlineMath math="|f(x + iy)| \le C/(1 + x^2)" /> を満たすとする。<InlineMath math="\displaystyle \hat{f}(\xi) = \int_{-\infty}^\infty f(x)e^{-2\pi ix\xi}dx" /> とすると、実数 <InlineMath math="x" /> で次が成り立つ。</p>
+                <BlockMath math="\sum_{n \in \mathbb{Z}}f(n + x) = \sum_{k \in \mathbb{Z}}\hat{f}(k)\,e^{2\pi ikx}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    この公式は、フーリエ解析におけるポアソン和公式を応用することで導かれます。ポアソン和公式によれば、急減少関数 <InlineMath math="f(x)" /> に対して
-                </p>
-                <BlockMath math="\sum_{n=-\infty}^\infty f(n) = \sum_{n=-\infty}^\infty \hat{f}(n)" />
-                <p>
-                    が成り立ちます。ここで <InlineMath math="\hat{f}(y) = \int_{-\infty}^\infty f(x) e^{-2\pi i x y}\, dx" /> はフーリエ変換です。
-                    <InlineMath math="f(x) = e^{-\pi a x^2 + 2\pi i b x}" /> （ただし <InlineMath math="\text{Re}(a) > 0" />）というガウス関数を考えると、そのフーリエ変換は
-                </p>
-                <BlockMath math="\hat{f}(y) = a^{-1/2} e^{-\pi (y-b)^2 / a}" />
-                <p>
-                    となります。<InlineMath math="a = -i\tau" />、<InlineMath math="b = z/\pi" /> と置いてポアソン和公式を適用すると、左辺は <InlineMath math="\theta_3(z | \tau)" /> の定義級数そのものとなり、右辺を整理することでイマジナリー変換の式が得られます。
-                </p>
+                <p><InlineMath math="\displaystyle F(z) = \sum_n f(n + z)" /> は仮定より帯の中で広義一様収束し、周期 <InlineMath math="1" /> の正則関数になる。よって <InlineMath math="F(z) = G(e^{2\pi iz})" /> となる、円環の上の正則関数 <InlineMath math="G" /> がある。<InlineMath math="G" /> のローラン展開（3-2 複素解析I Theorem 6.1-1）より、<InlineMath math="F" /> は実軸上で一様収束する級数 <InlineMath math="\displaystyle \sum c_ke^{2\pi ikx}" /> に展開され、係数は次で与えられる。</p>
+                <BlockMath math="\begin{aligned} c_k &= \int_0^1F(x)e^{-2\pi ikx}dx \\ &= \int_{-\infty}^\infty f(x)e^{-2\pi ikx}dx \end{aligned}" />
+                <p>2行目では項別に積分し、<InlineMath math="n" /> ごとの区間をつなげた。よって <InlineMath math="c_k = \hat{f}(k)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この公式を、ガウス関数に適用します。</p>
 
-            <p>
-                この変換公式を利用することで、テータ関数の特定の値（例えば <InlineMath math="z = 0" /> の場合）に対する驚くべき関係式を導くことができます。
-            </p>
-
-            <ContentBox type="example" title="Example 6.3-1">
-                <p>
-                    Theorem 6.3-1 において <InlineMath math="z = 0" /> とすると、
-                </p>
-                <BlockMath math="\theta_3\left(0 \middle| -\frac{1}{\tau}\right) = (-i\tau)^{1/2} \theta_3(0 | \tau)" />
-                <p>
-                    となります。ここで <InlineMath math="\tau = i" /> を代入すると、<InlineMath math="-1/i = i" /> であり、
-                </p>
-                <BlockMath math="\theta_3(0 | i) = (-i \cdot i)^{1/2} \theta_3(0 | i) = \theta_3(0 | i)" />
-                <p>
-                    となり自明な結果になってしまいます。しかし、ヤコビの三重積公式などと組み合わせることで、<InlineMath math="\tau = i" /> における値をガンマ関数を用いて
-                </p>
-                <BlockMath math="\theta_3(0 | i) = \frac{\pi^{1/4}}{\Gamma(3/4)}" />
-                <p>
-                    と具体的に計算することができます。
-                </p>
+            <ContentBox type="example" title="Example 6.3-1 (ガウス関数)">
+                <p><InlineMath math="f(z) = e^{-\pi z^2/t}" />（<InlineMath math="t > 0" />）は Theorem 6.3-1 の仮定を満たす。指数を平方完成し、コーシーの定理で積分路を平行移動すると</p>
+                <BlockMath math="\begin{aligned} \hat{f}(\xi) &= e^{-\pi t\xi^2} \\ &\quad \times \int_{-\infty}^\infty e^{-\pi(x + it\xi)^2/t}dx \\ &= \sqrt{t}\,e^{-\pi t\xi^2} \end{aligned}" />
+                <p>となる。よって次の等式が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\sum_ne^{-\pi(n+x)^2/t} \\ &= \sqrt{t}\sum_ke^{-\pi tk^2 + 2\pi ikx} \end{aligned}" />
             </ContentBox>
+            <p className="leading-relaxed">右辺はテータ関数 <InlineMath math="\theta_3(x, it)" /> そのものです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">他のテータ関数の変換</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">変換公式</h2>
+            <p className="leading-relaxed">以下、<InlineMath math="\sqrt{-i\tau}" /> は、<InlineMath math="\tau = it" /> のとき <InlineMath math="\sqrt{t} > 0" /> となる分枝とします。</p>
 
-            <p>
-                <InlineMath math="\theta_3" /> についての公式が得られたので、これを元に他のテータ関数（<InlineMath math="\theta_1, \theta_2, \theta_4" />）の <InlineMath math="\tau \mapsto -1/\tau" /> に対する変換公式も導くことができます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.3-1">
-                <p>
-                    <InlineMath math="\tau \mapsto -1/\tau" /> の変換のもとで、各テータ関数は以下の関係を満たします（<InlineMath math="C = (-i\tau)^{1/2} e^{iz^2\tau/\pi}" /> とおきます）。
-                </p>
-                <ul>
-                    <li><InlineMath math="\theta_1\left(z \middle| -\frac{1}{\tau}\right) = -i C \, \theta_1(z\tau | \tau)" /></li>
-                    <li><InlineMath math="\theta_2\left(z \middle| -\frac{1}{\tau}\right) = C \, \theta_4(z\tau | \tau)" /></li>
-                    <li><InlineMath math="\theta_4\left(z \middle| -\frac{1}{\tau}\right) = C \, \theta_2(z\tau | \tau)" /></li>
-                </ul>
+            <ContentBox type="theorem" title={<span>Theorem 6.3-2 (<InlineMath math="\theta_3" /> の変換公式)</span>}>
+                <p><InlineMath math="v \in \mathbb{C}" />、<InlineMath math="\tau \in \mathbb{H}" /> に対して次が成り立つ。</p>
+                <BlockMath math="\theta_3\left(\frac{v}{\tau}, -\frac1\tau\right) = \sqrt{-i\tau}\;e^{\pi iv^2/\tau}\,\theta_3(v, \tau)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    前節で定義した各テータ関数は、<InlineMath math="\theta_3" /> に引数のシフト（半周期のズレ）を施すことで得られます。たとえば、<InlineMath math="\theta_4(z | \tau) = \theta_3(z + \pi/2 | \tau)" /> などの関係式にヤコビのイマジナリー変換（Theorem 6.3-1）を適用し、指数部分の整理を行うことで、これらの公式が直接導かれます。
-                </p>
+                <p>まず <InlineMath math="\tau = it" />、<InlineMath math="v" /> を実数とする。Example 6.3-1 の左辺の2乗を展開すると</p>
+                <BlockMath math="\sqrt{t}\,\theta_3(v, it) = e^{-\pi v^2/t}\sum_ne^{-\pi n^2/t - 2\pi nv/t}" />
+                <p>となる。右辺の和は <InlineMath math="\theta_3(v/\tau, -1/\tau)" /> に等しい。整理すると公式を得る。両辺は <InlineMath math="v" /> と <InlineMath math="\tau" /> の正則関数なので、一致の定理により一般の場合も成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">半周期のずらしと組み合わせると、他の3つの公式も得られます。</p>
 
-            <p>
-                ここで示されたように、モジュラー変換 <InlineMath math="\tau \mapsto -1/\tau" /> によって <InlineMath math="\theta_2" /> と <InlineMath math="\theta_4" /> は互いに入れ替わり、<InlineMath math="\theta_1" /> と <InlineMath math="\theta_3" /> は本質的に自分自身へと変換されることがわかります。
-            </p>
-
-            <ContentBox type="remark" title="モジュラー形式への展望">
-                <p>
-                    今回導入した <InlineMath math="\tau \mapsto -1/\tau" /> という変換は、並進変換 <InlineMath math="\tau \mapsto \tau + 1" /> （これは <InlineMath math="q = e^{i\pi\tau}" /> を考えると明らかです）とともに、モジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の生成元となっています。つまり、テータ関数はモジュラー群の作用に対して極めて統制の取れた変換則を持つ関数であり、この性質は後続の 5-10 モジュラー形式の理論における「重さ <InlineMath math="1/2" /> のモジュラー形式」としての位置付けを与えます。
-                </p>
+            <ContentBox type="corollary" title="Corollary 6.3-1 (他の変換公式)">
+                <p><InlineMath math="\tau' = -1/\tau" />、<InlineMath math="A = \sqrt{-i\tau}\,e^{\pi iv^2/\tau}" /> とすると、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \theta_1(v/\tau, \tau') &= -iA\,\theta_1(v, \tau) \\ \theta_2(v/\tau, \tau') &= A\,\theta_4(v, \tau) \\ \theta_4(v/\tau, \tau') &= A\,\theta_2(v, \tau) \end{aligned}" />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\theta_4(w) = \theta_3(w + 1/2)" /> より、Theorem 6.3-2 の <InlineMath math="v" /> を <InlineMath math="v + \tau/2" /> に置き換え、Proposition 6.1-1 を使うと第3式を得る。第3式の <InlineMath math="\tau" /> と <InlineMath math="\tau'" /> の役割を入れ替えると第2式になる。第1式は、第2式の <InlineMath math="v" /> を <InlineMath math="v - \tau/2" /> に置き換えて同様に計算する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\tau" /> を <InlineMath math="\tau + 1" /> にする変換は、級数からすぐにわかります。</p>
+
+            <ContentBox type="proposition" title="Proposition 6.3-1 (平行移動の変換)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \theta_3(v, \tau + 1) &= \theta_4(v, \tau) \\ \theta_2(v, \tau + 1) &= e^{\pi i/4}\,\theta_2(v, \tau) \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="q" /> が <InlineMath math="-q" />、<InlineMath math="q^{1/4}" /> が <InlineMath math="e^{\pi i/4}q^{1/4}" /> に変わる。<InlineMath math="n^2" /> と <InlineMath math="n" /> の偶奇が等しいので第1式が、<InlineMath math="(n + 1/2)^2 = n(n+1) + 1/4" /> で <InlineMath math="n(n+1)" /> が偶数なので第2式が従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\tau \mapsto -1/\tau" /> と <InlineMath math="\tau \mapsto \tau + 1" /> は <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> を生成するので、すべての基底変換の公式がこれで得られます。</p>
+
+            <ContentBox type="example" title="Example 6.3-2 (収束の加速)">
+                <p><InlineMath math="v = 0" />、<InlineMath math="\tau = it" /> とすると <InlineMath math="\theta_3(0, i/t) = \sqrt{t}\,\theta_3(0, it)" /> である。<InlineMath math="t = 0.01" /> では右辺の級数は多数の項が必要だが、左辺は <InlineMath math="1 + 2e^{-100\pi} + \cdots" /> で、<InlineMath math="\theta_3(0, 0.01i) \approx 10" /> とわかる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ゼータ関数の関数等式">
+                <p>Example 6.3-2 の等式をメリン変換すると、リーマンのゼータ関数の関数等式が得られます。リーマン自身が用いた証明です。テータ関数の変換則は、解析的数論の基本的な道具で、解析的数論で再び登場します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ポアソン和公式を用いることで、<InlineMath math="\tau \mapsto -1/\tau" /> に対するヤコビのイマジナリー変換 <InlineMath math="\theta_3(z|-1/\tau) = (-i\tau)^{1/2} e^{iz^2\tau/\pi} \theta_3(z\tau|\tau)" /> が証明される。</li>
-                    <li>他のテータ関数も同様の変換則を持ち、特に <InlineMath math="\theta_2" /> と <InlineMath math="\theta_4" /> は互いに入れ替わる。</li>
-                    <li>この変換則はテータ関数がモジュラー群の作用と深く結びついていることを示し、モジュラー形式論への出発点となる。</li>
+                    <li>ポアソンの和公式は、整数点での和とフーリエ変換の和を結ぶ（Theorem 6.3-1）。</li>
+                    <li><InlineMath math="\tau \mapsto -1/\tau" /> で、<InlineMath math="\theta_3" /> は <InlineMath math="\sqrt{-i\tau}" /> と指数関数の因子を除いて不変である（Theorem 6.3-2）。</li>
+                    <li>他のテータ関数の変換と <InlineMath math="\tau \mapsto \tau + 1" /> の変換も得られる（Corollary 6.3-1、Proposition 6.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

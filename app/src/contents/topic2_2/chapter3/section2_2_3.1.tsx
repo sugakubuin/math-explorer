@@ -6,7 +6,7 @@ export default function TaylorTheoremProof() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                微分積分学Iでは、関数を多項式で近似する「テイラー展開」を計算の道具として使ってきました。
+                1変数の微分積分では、関数を多項式で近似する「テイラー展開」を計算の道具として使ってきました。
                 しかし、「なぜ多項式で近似できるのか」「その近似はどの程度正確なのか」という問いに対し、
                 Chapter 2 で学んだ平均値の定理群を用いることで厳密な証明を与えることができます。
                 本節では、テイラーの定理をラグランジュ剰余項と積分剰余項の2つの形で証明します。

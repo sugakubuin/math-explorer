@@ -24,7 +24,7 @@ export default function EuclideanDomains() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 5.1-1 (<InlineMath math="\mathbb{Z}" /> はユークリッド整域)</span>}>
-                <p><InlineMath math="\mathbb{Z}" /> は <InlineMath math="\delta(n) = |n|" /> で ED である。実際 <InlineMath math="b \neq 0" /> について、<InlineMath math="a = qb + r" />、<InlineMath math="0 \leq r < |b|" /> となる整数が存在する（2-7 整数論I の除法の定理）。</p>
+                <p><InlineMath math="\mathbb{Z}" /> は <InlineMath math="\delta(n) = |n|" /> で ED である。実際 <InlineMath math="b \neq 0" /> について、<InlineMath math="a = qb + r" />、<InlineMath math="0 \leq r < |b|" /> となる整数が存在する（整数論の除法の定理）。</p>
                 <p className="mt-2">定義は余りの一意性を要求しない。たとえば <InlineMath math="a = 7" />、<InlineMath math="b = 3" /> では</p>
                 <BlockMath math="7 = 2 \cdot 3 + 1 = 3 \cdot 3 + (-2)" />
                 <p>であり、<InlineMath math="|1| < 3" />、<InlineMath math="|-2| < 3" /> なので、どちらの組 <InlineMath math="(q, r) = (2, 1), (3, -2)" /> も定義の条件を満たす。</p>

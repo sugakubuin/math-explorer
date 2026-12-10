@@ -14,7 +14,7 @@ export default function QuotientRings() {
             <h2 className="text-2xl font-bold mt-8 mb-6">剰余環の構成</h2>
 
             <p className="leading-relaxed">
-                両側イデアル <InlineMath math="I" /> は加法群 <InlineMath math="R" /> の部分群なので、剰余群 <InlineMath math="R/I" />（2-8 群論I）が定まり、その元は剰余類 <InlineMath math="a + I" /> です。問題は積が定まるかどうかで、ここでイデアルの条件が使われます。
+                両側イデアル <InlineMath math="I" /> は加法群 <InlineMath math="R" /> の部分群なので、剰余群 <InlineMath math="R/I" />（群論）が定まり、その元は剰余類 <InlineMath math="a + I" /> です。問題は積が定まるかどうかで、ここでイデアルの条件が使われます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.3-1 (剰余類の積の well-definedness)">
@@ -95,7 +95,7 @@ export default function QuotientRings() {
             </p>
 
             <ContentBox type="remark" title="剰余環は関係式を課す操作">
-                <p>剰余環 <InlineMath math="R/I" /> では、<InlineMath math="I" /> の元がすべて <InlineMath math="0" /> とみなされます。たとえば <InlineMath math="\mathbb{R}[x]/(x^2 + 1)" /> は「<InlineMath math="x^2 + 1 = 0" /> という関係式を課した多項式の世界」です。群の剰余群では正規部分群で割りましたが（2-8 群論I）、環では両側イデアルが正規部分群の役割を果たします。積が well-defined になるために両側イデアルの条件がちょうど必要であったことに注意してください。</p>
+                <p>剰余環 <InlineMath math="R/I" /> では、<InlineMath math="I" /> の元がすべて <InlineMath math="0" /> とみなされます。たとえば <InlineMath math="\mathbb{R}[x]/(x^2 + 1)" /> は「<InlineMath math="x^2 + 1 = 0" /> という関係式を課した多項式の世界」です。群の剰余群では正規部分群で割りましたが（群論）、環では両側イデアルが正規部分群の役割を果たします。積が well-defined になるために両側イデアルの条件がちょうど必要であったことに注意してください。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

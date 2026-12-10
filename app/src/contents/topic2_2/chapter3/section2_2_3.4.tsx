@@ -158,7 +158,7 @@ export default function TaylorExpansionApplications() {
             </p>
 
             <ContentBox type="remark" title="テイラー展開が使えない例">
-                <p><InlineMath math="f(x) = e^{-1/x^2}" />（<InlineMath math="x \neq 0" />）、<InlineMath math="f(0) = 0" /> は <InlineMath math="x = 0" /> で最小値をとりますが、<InlineMath math="x = 0" /> での微分係数はすべての階数で <InlineMath math="0" /> になることが知られています。このような関数ではテイラー多項式が恒等的に <InlineMath math="0" /> になり、高階導関数による判定法はまったく役に立ちません。関数が、そのテイラー級数に一致するとは限らないという事実は、複素解析（3-2）の解析関数の理論で整理されます。</p>
+                <p><InlineMath math="f(x) = e^{-1/x^2}" />（<InlineMath math="x \neq 0" />）、<InlineMath math="f(0) = 0" /> は <InlineMath math="x = 0" /> で最小値をとりますが、<InlineMath math="x = 0" /> での微分係数はすべての階数で <InlineMath math="0" /> になることが知られています。このような関数ではテイラー多項式が恒等的に <InlineMath math="0" /> になり、高階導関数による判定法はまったく役に立ちません。関数が、そのテイラー級数に一致するとは限らないという事実は、複素解析の解析関数の理論で整理されます。</p>
             </ContentBox>
 
 

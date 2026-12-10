@@ -6,7 +6,7 @@ export default function NonHomogeneousLinearSystems() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                外力を受ける振動子や入力のある電気回路は、非斉次の連立方程式 <InlineMath math="x' = Ax + f(t)" /> で表されます。この節では、2-6 微分方程式I で学んだ定数変化法を行列の形に拡張し、解の公式を導きます。さらに、共鳴と有界性という対照的な現象を調べます。
+                外力を受ける振動子や入力のある電気回路は、非斉次の連立方程式 <InlineMath math="x' = Ax + f(t)" /> で表されます。この節では、1階や2階の方程式で使う定数変化法を行列の形に拡張し、解の公式を導きます。さらに、共鳴と有界性という対照的な現象を調べます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -97,7 +97,7 @@ export default function NonHomogeneousLinearSystems() {
             </p>
 
             <ContentBox type="remark" title="工学的意味">
-                <p>共鳴は、橋や建物が外力の周期と固有振動数の一致によって大きく揺れる現象や、楽器の共鳴胴が音を増幅する仕組みに関わります。現実の系には減衰があるので振幅は無限大にはなりませんが、固有振動数の近くで大きくなります。線形系の入出力の関係は、Theorem 2.4-1 の積分核 <InlineMath math="e^{A(t-s)}" /> による畳み込みであり、ラプラス変換すると伝達関数 <InlineMath math="(sI - A)^{-1}" /> の積になります。正弦波入力への応答（周波数応答）は 3-4 フーリエ解析で扱いました。</p>
+                <p>共鳴は、橋や建物が外力の周期と固有振動数の一致によって大きく揺れる現象や、楽器の共鳴胴が音を増幅する仕組みに関わります。現実の系には減衰があるので振幅は無限大にはなりませんが、固有振動数の近くで大きくなります。線形系の入出力の関係は、Theorem 2.4-1 の積分核 <InlineMath math="e^{A(t-s)}" /> による畳み込みであり、ラプラス変換すると伝達関数 <InlineMath math="(sI - A)^{-1}" /> の積になります。正弦波入力への応答（周波数応答）はフーリエ解析の主題です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.4 のまとめ">

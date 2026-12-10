@@ -100,7 +100,7 @@ export default function DivergenceTheoremProof() {
             </p>
 
             <ContentBox type="remark" title="一般のストークスの定理への統一">
-                <p>グリーンの定理、発散定理、Chapter 7 のストークスの定理は、いずれも「領域上の微分の積分 = 境界上の積分」という形をしています。微分形式 <InlineMath math="\omega" /> と多様体 <InlineMath math="M" /> を用いると、これらはすべて <InlineMath math="\displaystyle \int_M d\omega = \int_{\partial M} \omega" /> という1つの式（一般のストークスの定理）の特別な場合になります。この統一的な理論は多様体論（4-6）で扱います。本章の証明が座標ごとの計算に頼っているのは、この一般論を使わずに済ませるためです。</p>
+                <p>グリーンの定理、発散定理、Chapter 7 のストークスの定理は、いずれも「領域上の微分の積分 = 境界上の積分」という形をしています。微分形式 <InlineMath math="\omega" /> と多様体 <InlineMath math="M" /> を用いると、これらはすべて <InlineMath math="\displaystyle \int_M d\omega = \int_{\partial M} \omega" /> という1つの式（一般のストークスの定理）の特別な場合になります。この統一的な理論は多様体論で扱います。本章の証明が座標ごとの計算に頼っているのは、この一般論を使わずに済ませるためです。</p>
 
             </ContentBox>
 

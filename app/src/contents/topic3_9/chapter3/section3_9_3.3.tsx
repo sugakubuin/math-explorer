@@ -33,7 +33,7 @@ export default function ZornsLemmaAndMaximalIdeals() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ツォルンの補題は 2-4 素朴集合論で選択公理から証明されています。ここでは主張を再掲します。
+                ツォルンの補題は素朴集合論で選択公理から証明されています。ここでは主張を再掲します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.3-1 (ツォルンの補題)">

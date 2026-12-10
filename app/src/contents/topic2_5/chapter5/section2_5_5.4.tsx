@@ -73,7 +73,7 @@ export default function QuotientSpaceExamples() {
             <ContentBox type="remark" title="群による商と被覆空間">
                 <p>
                     <InlineMath math="\mathbb{R}/\mathbb{Z}" /> は、整数全体の加法群 <InlineMath math="\mathbb{Z}" /> が平行移動 <InlineMath math="t \mapsto t + n" /> によって <InlineMath math="\mathbb{R}" /> に作用するとき、その軌道（同じ点に移り合う点の集まり）を1点とみなした空間です。
-                    写像 <InlineMath math="p: \mathbb{R} \to S^1" /> は、円周の各点の近くでは <InlineMath math="\mathbb{R}" /> の互いに交わらない開区間の和と見える、という性質をもちます。このような写像を被覆写像といい、3-13 位相幾何学で円周の基本群を計算する際の出発点になります。
+                    写像 <InlineMath math="p: \mathbb{R} \to S^1" /> は、円周の各点の近くでは <InlineMath math="\mathbb{R}" /> の互いに交わらない開区間の和と見える、という性質をもちます。このような写像を被覆写像といい、位相幾何学で円周の基本群を計算する際の出発点になります。
                 </p>
             </ContentBox>
 

@@ -57,7 +57,7 @@ export default function PropertiesOfFiniteFields() {
             <h2 className="text-2xl font-bold mt-8 mb-6">乗法群とフロベニウス自己同型</h2>
 
             <p className="leading-relaxed">
-                有限体の <InlineMath math="0" /> でない元は、乗法について有限群をなします。3-9 環論で示した「体の乗法群の有限部分群は巡回群」という定理から、その構造がわかります。
+                有限体の <InlineMath math="0" /> でない元は、乗法について有限群をなします。環論の「体の乗法群の有限部分群は巡回群」という定理から、その構造がわかります。
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-2 (有限体の乗法群)">
@@ -114,7 +114,7 @@ export default function PropertiesOfFiniteFields() {
             </p>
 
             <ContentBox type="remark" title="有限体の記号と応用">
-                <p>次節で示すように、位数 <InlineMath math="q" /> の有限体は同型を除いてただ 1 つなので、<InlineMath math="\mathbb{F}_q" /> または <InlineMath math="\mathrm{GF}(q)" /> と書きます。GF はガロア体（Galois field）の略で、有限体を最初に体系的に調べたガロアにちなみます。有限体は、QR コードや CD に使われる誤り訂正符号（リード＝ソロモン符号）、楕円曲線暗号などの基礎となっています。これらの応用は 4-11 体論II で扱います。</p>
+                <p>次節で示すように、位数 <InlineMath math="q" /> の有限体は同型を除いてただ 1 つなので、<InlineMath math="\mathbb{F}_q" /> または <InlineMath math="\mathrm{GF}(q)" /> と書きます。GF はガロア体（Galois field）の略で、有限体を最初に体系的に調べたガロアにちなみます。有限体は、QR コードや CD に使われる誤り訂正符号（リード＝ソロモン符号）、楕円曲線暗号などの基礎となっています。これらの応用はより進んだ体論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -6,7 +6,7 @@ export default function SigmaAlgebras() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                測度論の目的は、集合の「大きさ」を厳密に定義し、それに基づいて積分を構成することです。2-3 実解析で学んだリーマン積分は区間の分割に基づいていましたが、極限操作との相性に限界がありました。ルベーグ積分では、まず「どのような集合の大きさを測るのか」を決め、その集合の集まりに大きさを与えます。§1.5 で見るように、実数直線のすべての部分集合に矛盾なく長さを与えることはできません。そこでこの節では、大きさを測る集合の集まりがもつべき性質を定式化します。
+                測度論の目的は、集合の「大きさ」を厳密に定義し、それに基づいて積分を構成することです。リーマン積分は区間の分割に基づいていましたが、極限操作との相性に限界がありました。ルベーグ積分では、まず「どのような集合の大きさを測るのか」を決め、その集合の集まりに大きさを与えます。§1.5 で見るように、実数直線のすべての部分集合に矛盾なく長さを与えることはできません。そこでこの節では、大きさを測る集合の集まりがもつべき性質を定式化します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -130,7 +130,7 @@ export default function SigmaAlgebras() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ボレル集合族</h2>
 
             <p className="leading-relaxed">
-                位相空間では、開集合を可測にしたいのは自然な要請です。連続関数の性質は開集合で記述されるからです（2-5 位相空間論）。開集合系から生成される <InlineMath math="\sigma" />-加法族が、測度論で最も基本的な <InlineMath math="\sigma" />-加法族になります。
+                位相空間では、開集合を可測にしたいのは自然な要請です。連続関数の性質は開集合で記述されるからです（位相空間論）。開集合系から生成される <InlineMath math="\sigma" />-加法族が、測度論で最も基本的な <InlineMath math="\sigma" />-加法族になります。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-4 (ボレル集合族)">

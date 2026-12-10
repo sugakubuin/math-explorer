@@ -147,7 +147,7 @@ export default function LipschitzContinuity() {
 
 
             <ContentBox type="remark" title="リプシッツ条件と導関数">
-                <p>リプシッツ連続性は、導関数が有界であることと密接に関わっています。実際、微分可能な関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で <InlineMath math="|f'(x)| \le L" /> をみたせば、Chapter 6 で学ぶ平均値の定理から <InlineMath math="|f(x) - f(y)| \le L|x - y|" /> が従い、<InlineMath math="f" /> はリプシッツ連続になります。また、リプシッツ連続性は微分方程式の解の一意性の議論で重要な役割を果たします（2-6 微分方程式I）。</p>
+                <p>リプシッツ連続性は、導関数が有界であることと密接に関わっています。実際、微分可能な関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で <InlineMath math="|f'(x)| \le L" /> をみたせば、Chapter 6 で学ぶ平均値の定理から <InlineMath math="|f(x) - f(y)| \le L|x - y|" /> が従い、<InlineMath math="f" /> はリプシッツ連続になります。また、リプシッツ連続性は微分方程式の解の一意性の議論で重要な役割を果たします（微分方程式）。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">

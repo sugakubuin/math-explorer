@@ -96,7 +96,7 @@ export default function RieszRepresentationTheorem() {
             </p>
 
             <ContentBox type="remark" title={<span><InlineMath math="p = \infty" /> の特殊性と関数解析への展望</span>}>
-                <p>Proposition 7.5-1 より <InlineMath math="L^1" /> は <InlineMath math="(L^\infty)^*" /> の中にノルムを保って埋め込まれますが、一般にはこれで尽くされません。たとえば <InlineMath math="\ell^\infty" /> 上には、収束列に対しては極限値を与える有界線形汎関数（バナッハ極限など）がハーン＝バナッハの定理によって存在しますが、これは <InlineMath math="\ell^1" /> の元では表されません。証明の Step 1 で <InlineMath math="p < \infty" /> を使ったのは、まさに可算加法性を得るためでした。双対空間、ハーン＝バナッハの定理、弱位相などの一般論は、4-1 関数解析で扱います。</p>
+                <p>Proposition 7.5-1 より <InlineMath math="L^1" /> は <InlineMath math="(L^\infty)^*" /> の中にノルムを保って埋め込まれますが、一般にはこれで尽くされません。たとえば <InlineMath math="\ell^\infty" /> 上には、収束列に対しては極限値を与える有界線形汎関数（バナッハ極限など）がハーン＝バナッハの定理によって存在しますが、これは <InlineMath math="\ell^1" /> の元では表されません。証明の Step 1 で <InlineMath math="p < \infty" /> を使ったのは、まさに可算加法性を得るためでした。双対空間、ハーン＝バナッハの定理、弱位相などの一般論は、関数解析で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.5 のまとめ">

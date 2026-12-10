@@ -6,7 +6,7 @@ export default function ScalarFieldAndGradient() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                ベクトル解析は、空間の各点に量が割り当てられた「場」を微分・積分する理論です。2-2 微分積分学II では多変数関数の偏微分や重積分を学びましたが、本トピックではそれを物理的・幾何学的な意味をもつ演算子（勾配・発散・回転）として整理し、最後にはグリーン・ガウス・ストークスの積分定理に到達します。本節では、空間の各点に数を対応させるスカラー場と、その変化を表す勾配を扱います。
+                ベクトル解析は、空間の各点に量が割り当てられた「場」を微分・積分する理論です。多変数関数の偏微分や重積分は微分積分学の基本ですが、本トピックではそれを物理的・幾何学的な意味をもつ演算子（勾配・発散・回転）として整理し、最後にはグリーン・ガウス・ストークスの積分定理に到達します。本節では、空間の各点に数を対応させるスカラー場と、その変化を表す勾配を扱います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,7 +14,7 @@ export default function ScalarFieldAndGradient() {
             <h2 className="text-2xl font-bold mt-8 mb-6">内積・外積とスカラー場</h2>
 
             <p>
-                ベクトル解析の公式は、3次元ベクトルの内積と外積で書かれます。1-1 線形代数学I で学んだ内容ですが、記号と成分表示を確認しておきます。
+                ベクトル解析の公式は、3次元ベクトルの内積と外積で書かれます。線形代数学の基本事項ですが、記号と成分表示を確認しておきます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (内積と外積)">
@@ -126,7 +126,7 @@ export default function ScalarFieldAndGradient() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="U" /> は開集合なので、<InlineMath math="|h|" /> が十分小さいとき <InlineMath math="\mathbf{p} + h\mathbf{u} \in U" /> である。<InlineMath math="g(h) = f(\mathbf{p} + h\mathbf{u})" /> とおくと、<InlineMath math="f" /> は <InlineMath math="C^1" /> 級なので連鎖律（2-2 微分積分学II）より <InlineMath math="g" /> は微分可能で</p>
+                <p><InlineMath math="U" /> は開集合なので、<InlineMath math="|h|" /> が十分小さいとき <InlineMath math="\mathbf{p} + h\mathbf{u} \in U" /> である。<InlineMath math="g(h) = f(\mathbf{p} + h\mathbf{u})" /> とおくと、<InlineMath math="f" /> は <InlineMath math="C^1" /> 級なので連鎖律（微分積分学）より <InlineMath math="g" /> は微分可能で</p>
                 <BlockMath math="\begin{aligned} g'(h) &= \frac{\partial f}{\partial x}(\mathbf{p} + h\mathbf{u})\,u_1 + \frac{\partial f}{\partial y}(\mathbf{p} + h\mathbf{u})\,u_2 \\ &\quad + \frac{\partial f}{\partial z}(\mathbf{p} + h\mathbf{u})\,u_3 \end{aligned}" />
                 <p className="mt-2">である。方向微分の定義は <InlineMath math="g'(0)" /> そのものなので、<InlineMath math="D_{\mathbf{u}} f(\mathbf{p}) = g'(0) = \nabla f(\mathbf{p}) \cdot \mathbf{u}" /> を得る。</p>
                 <p className="mt-2">後半を示す。コーシー＝シュワルツの不等式より</p>

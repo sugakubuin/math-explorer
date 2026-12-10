@@ -2,152 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function HyperbolicMetricDefinition() {
+export default function SubharmonicFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で、単位円板上の正則写像は「縮小または回転」になることを見ました。この性質を「距離に関する定理」として最も自然に受け入れるためには、私たちが普段使っている平らな「ユークリッド距離」を捨て、単位円板に特化した新しい距離の測り方（計量）を導入する必要があります。これこそが、非ユークリッド幾何学の一種である「双曲幾何」の世界です。
-            </p>
+            <p className="leading-relaxed">1次元で2階微分が <InlineMath math="0" /> の関数は1次関数で、それより下にたわむ関数が凸関数でした。平面で調和関数の役割を1次関数に、凸関数の役割を担うのが劣調和関数です。本節ではその定義と性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレ計量</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定義と最大値原理</h2>
+            <p className="leading-relaxed">ここでは、値が <InlineMath math="[-\infty, \infty)" /> の連続関数を考えます。<InlineMath math="-\infty" /> への連続性は、その点の近くで値がいくらでも小さくなることです。積分は <InlineMath math="\max(u, -N)" /> の積分の <InlineMath math="N \to \infty" /> での極限と定めます。</p>
 
-            <p>
-                平らな紙の上での微小な長さは <InlineMath math="ds = |dz| = \sqrt{dx^2 + dy^2}" /> で表されます。しかし、単位円板 <InlineMath math="\mathbb{D}" /> を一つの宇宙と見なし、その縁（境界）に向かうほど「一歩の距離」が無限に短く感じられるような歪んだ空間を考えます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 5.2-1 (ポアンカレ計量)">
-                <p>
-                    単位円板 <InlineMath math="\mathbb{D} = \{z \mid |z| < 1\}" /> の各点に、以下の微分形式で定義される微小な長さ（リーマン計量）を入れる。これを<b>ポアンカレ計量（Poincaré metric）</b>と呼ぶ。
-                </p>
-                <BlockMath math="ds = \frac{2 |dz|}{1 - |z|^2}" />
-                <p>
-                    （係数 <InlineMath math="2" /> は曲率を <InlineMath math="-1" /> に規格化するための便宜的なものであり、外して定義することもある。）
-                </p>
+            <ContentBox type="definition" title="Definition 5.2-1 (劣調和関数)">
+                <p>領域 <InlineMath math="D" /> 上の連続関数 <InlineMath math="u : D \to [-\infty, \infty)" /> が、各点 <InlineMath math="a" /> と十分小さいすべての <InlineMath math="r > 0" /> で</p>
+                <BlockMath math="u(a) \le \frac{1}{2\pi}\int_0^{2\pi} u(a + re^{it})\,dt" />
+                <p>を満たすとき、<InlineMath math="u" /> を<b>劣調和（subharmonic）</b>という。<InlineMath math="-u" /> が劣調和のとき <InlineMath math="u" /> を<b>優調和（superharmonic）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ポアンカレ計量の直感的意味">
-                <p>
-                    分母の <InlineMath math="1 - |z|^2" /> に注目してください。原点 <InlineMath math="z = 0" /> 付近では <InlineMath math="1 - |z|^2 \approx 1" /> なので、<InlineMath math="ds \approx 2|dz|" /> となり、通常の距離の2倍で測られます。
-                </p>
-                <p>
-                    しかし、点の位置が円の縁に近づく（<InlineMath math="|z| \to 1" />）と、分母は限りなく <InlineMath math="0" /> に近づきます。つまり、<InlineMath math="ds" /> は無限に引き伸ばされます。縁の近くにいる小人にとっては、1ミリ進むのも何万キロ歩いたような途方もない距離に感じられるのです。実際、境界まではどれだけ歩いても辿り着けません。
-                </p>
+            <ContentBox type="example" title="Example 5.2-1 (正則関数から作る例)">
+                <p><InlineMath math="f \in \mathcal{O}(D)" />（<InlineMath math="f \ne 0" />）に対し <InlineMath math="\log|f|" /> は劣調和である。<InlineMath math="f(a) \ne 0" /> なら <InlineMath math="a" /> の近くで調和なので等号が成り立つ。<InlineMath math="f(a) = 0" /> なら左辺が <InlineMath math="-\infty" /> で不等式は自明である。</p>
             </ContentBox>
+            <p className="leading-relaxed">名前の由来は、調和関数より下にあるという次の性質です。まず最大値原理を示します。</p>
 
-            <ContentBox type="example" title="Example 5.2-1">
-                <p>
-                    原点 <InlineMath math="0" /> から、実軸上の点 <InlineMath math="r" /> （<InlineMath math="0 < r < 1" />）まで歩いたときの「双曲的な距離（長さ）」を積分で計算してみます。
-                    経路として <InlineMath math="z = t" /> （<InlineMath math="t: 0 \to r" />）をとると、<InlineMath math="|dz| = dt" />、<InlineMath math="|z|^2 = t^2" /> なので
-                </p>
-                <BlockMath math="\text{Distance} = \int_0^r \frac{2 \,dt}{1 - t^2} = \int_0^r \left( \frac{1}{1+t} + \frac{1}{1-t} \right) dt" />
-                <BlockMath math="= \left[ \log(1+t) - \log(1-t) \right]_0^r = \log \frac{1+r}{1-r}" />
-                <p>
-                    となります。<InlineMath math="r \to 1" /> の極限をとると、この長さは <InlineMath math="\infty" /> に発散します。数学的には有限に見える単位円板が、この計量から見れば「境界の果てが見えない無限の世界」になっていることが分かります。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">等長群</h2>
-
-            <p>
-                ポアンカレ計量の真価は、複素解析の基本的な武器である「メビウス変換」と驚くほど美しく調和する点にあります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 5.2-1 (メビウス変換の等長性)">
-                <p>
-                    単位円板 <InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> 自身への写像（メビウス自己同型）である
-                </p>
-                <BlockMath math="\varphi(z) = e^{i\theta} \frac{z - a}{1 - \bar{a}z} \quad (|a| < 1, \theta \in \mathbb{R})" />
-                <p>
-                    は、ポアンカレ計量における「等長変換（距離を一切変えない変換）」である。すなわち、空間がぐにゃりと曲がって見えても、内包される双曲的な距離感はそのまま保たれる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 5.2-1 (劣調和関数の最大値原理)">
+                <p>領域 <InlineMath math="D" /> の劣調和関数 <InlineMath math="u" /> が <InlineMath math="D" /> の内部で最大値をとれば、<InlineMath math="u" /> は定数である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    計量が等長に保たれることを示すには、<InlineMath math="w = \varphi(z)" /> としたとき、<InlineMath math="\frac{|dw|}{1 - |w|^2} = \frac{|dz|}{1 - |z|^2}" /> が成り立つこと、すなわち
-                </p>
-                <BlockMath math="\frac{|\varphi'(z)|}{1 - |\varphi(z)|^2} = \frac{1}{1 - |z|^2}" />
-                <p>
-                    であることを直接証明すればよい。
-                </p>
-                <p>
-                    関数の微分と絶対値の2乗の計算（実直な腕力）を行う。
-                    <InlineMath math="|\varphi(z)|^2 = \left|\frac{z-a}{1-\bar{a}z}\right|^2 = \frac{(z-a)(\bar{z}-\bar{a})}{(1-\bar{a}z)(1-a\bar{z})}" /> なので、
-                </p>
-                <BlockMath math="\begin{aligned} &1 - |\varphi(z)|^2 \\ &= \frac{(1-a\bar{z}-\bar{a}z + |a|^2|z|^2) - (|z|^2 -a\bar{z}-\bar{a}z + |a|^2)}{|1-\bar{a}z|^2}\\ &= \frac{1 - |z|^2 - |a|^2 + |a|^2|z|^2}{|1-\bar{a}z|^2}\\ &= \frac{(1-|a|^2)(1-|z|^2)}{|1-\bar{a}z|^2} \end{aligned}" />
-                <p>
-                    一方、商の微分法則により、
-                </p>
-                <BlockMath math="\varphi'(z) = e^{i\theta} \frac{1 \cdot (1-\bar{a}z) - (z-a)(-\bar{a})}{(1-\bar{a}z)^2} = e^{i\theta} \frac{1 - |a|^2}{(1-\bar{a}z)^2}" />
-                <p>
-                    よって、両者の比を取ると
-                </p>
-                <BlockMath math="\frac{|\varphi'(z)|}{1 - |\varphi(z)|^2} = \frac{\frac{1-|a|^2}{|1-\bar{a}z|^2}}{\frac{(1-|a|^2)(1-|z|^2)}{|1-\bar{a}z|^2}} = \frac{1}{1-|z|^2}" />
-                <p>
-                    となり、完全に一致する。
-                </p>
+                <p>最大値を <InlineMath math="M" /> とし、<InlineMath math="E = \{u = M\}" /> とする。<InlineMath math="M = -\infty" /> なら定数である。<InlineMath math="a \in E" /> では</p>
+                <BlockMath math="M = u(a) \le \frac{1}{2\pi}\int_0^{2\pi} u(a + re^{it})\,dt \le M" />
+                <p>で、被積分関数は <InlineMath math="M" /> 以下の連続関数だから、円周上で恒等的に <InlineMath math="M" /> である。<InlineMath math="r" /> は任意に小さくとれるので <InlineMath math="E" /> は開集合である。連続性より閉集合でもあるから <InlineMath math="E = D" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">調和関数との大小比較で、劣調和性を特徴づけられます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.2-2 (調和関数との比較)">
+                <p>連続な <InlineMath math="u : D \to [-\infty, \infty)" /> が劣調和であることと、次の性質は同値である。任意の閉円板 <InlineMath math="\overline{B} \subset D" /> と、<InlineMath math="\overline{B}" /> で連続かつ <InlineMath math="B" /> で調和な <InlineMath math="h" /> に対し、<InlineMath math="\partial B" /> で <InlineMath math="u \le h" /> ならば <InlineMath math="B" /> で次が成り立つ。</p>
+                <BlockMath math="u \le h" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="u" /> が劣調和なら <InlineMath math="u - h" /> も劣調和である。<InlineMath math="\overline{B}" /> での最大値が内部で正の値をとれば Theorem 5.2-1 より定数となり、境界で <InlineMath math="0" /> 以下に反する。</p>
+                <p>逆に性質を仮定し、<InlineMath math="B = D(a,r)" /> とする。境界上の連続関数 <InlineMath math="\max(u, -N)" /> のポアソン積分を <InlineMath math="h_N" /> とすると、境界で <InlineMath math="u \le h_N" /> だから <InlineMath math="u(a) \le h_N(a)" /> である。右辺は境界上の <InlineMath math="\max(u,-N)" /> の平均なので、<InlineMath math="N \to \infty" /> として定義の不等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="theorem" title={<span>Theorem 5.2-1 (等長群 <InlineMath math="\text{Aut}(\mathbb{D})" />)</span>}>
-                <p>
-                    単位円板にポアンカレ計量を与えた空間（双曲平面の円板モデル）を考えたとき、距離を保つような等長変換の群の全体は、ちょうどメビウス自己同型群 <InlineMath math="\text{Aut}(\mathbb{D})" /> （およびその共役からなる反正則変換）と完全に一致する。これを行列で表現すると <b><InlineMath math="\text{PSU}(1,1)" /></b> となる。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">劣調和関数を作る操作</h2>
+
+            <ContentBox type="proposition" title="Proposition 5.2-1 (演算で閉じていること)">
+                <p><InlineMath math="u, v" /> を劣調和とする。</p>
+                <p>(1) <InlineMath math="c \ge 0" /> に対し <InlineMath math="cu + v" /> は劣調和である。</p>
+                <p>(2) <InlineMath math="\max(u, v)" /> は劣調和である。</p>
+                <p>(3) <InlineMath math="\varphi" /> が実数上の単調増加な凸関数で <InlineMath math="u" /> が実数値ならば、<InlineMath math="\varphi \circ u" /> は劣調和である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    等長変換 <InlineMath math="f" /> が滑らかであるとする。ポアンカレ計量は等方的（方向によらない）であるため、<InlineMath math="f" /> は局所的に角度の大きさを保つ（すなわち等角または反正角である）。
-                </p>
-                <p>
-                    まず、向きを保つ（等角な）等長変換について考える。等角であるため、<InlineMath math="f" /> または <InlineMath math="\bar{f}" /> のいずれかが正則関数となる。向きを保つので <InlineMath math="f" /> は <InlineMath math="\mathbb{D}" /> 上の全単射な正則関数、つまり <InlineMath math="\mathbb{D}" /> の自己同型（<InlineMath math="\in \text{Aut}(\mathbb{D})" />）である。
-                </p>
-                <p>
-                    <InlineMath math="f(0) = a" /> とする。メビウス自己同型 <InlineMath math="\varphi_a(z) = \frac{z-a}{1-\bar{a}z}" /> は等長変換であり、これを用いて合成関数 <InlineMath math="g = \varphi_a \circ f" /> を作ると、<InlineMath math="g" /> は等長かつ <InlineMath math="g(0) = 0" /> を満たす自己同型となる。
-                </p>
-                <p>
-                    <InlineMath math="g" /> は等長変換であるため、原点での微分係数の絶対値は <InlineMath math="|g'(0)| = 1" /> となる。シュワルツの補題の等号成立条件より、<InlineMath math="g" /> は単なる回転 <InlineMath math="g(z) = e^{i\theta}z" /> に限られる。これはメビウス変換の一種である。
-                </p>
-                <p>
-                    したがって <InlineMath math="f(z) = \varphi_a^{-1}(e^{i\theta}z)" /> と書け、向きを保つ等長変換はすべてメビウス変換に帰着する。
-                </p>
-                <p>
-                    一方、向きを逆転させる反正角な等長変換は、正則なメビウス変換にただ一つの複素共役 <InlineMath math="z \mapsto \bar{z}" />（これも等長変換である）を合成したものになる。
-                    これにより、等長群の全体がメビウス変換とその共役で尽くされることが示された。
-                </p>
+                <p>(1) 不等式を <InlineMath math="c" /> 倍して加える。</p>
+                <p>(2) <InlineMath math="a" /> で <InlineMath math="\max(u,v) = u(a)" /> とすると、<InlineMath math="u(a)" /> は <InlineMath math="u" /> の平均以下、したがって <InlineMath math="\max(u,v)" /> の平均以下である。</p>
+                <p>(3) 凸関数のイェンセンの不等式（2-3 実解析 Proposition 4.5-1）をリーマン和に適用して極限をとると、積分の形の不等式が得られる。これと <InlineMath math="\varphi" /> の単調性より</p>
+                <BlockMath math="\begin{aligned} \varphi(u(a)) &\le \varphi\left(\frac{1}{2\pi}\int u\,dt\right) \\ &\le \frac{1}{2\pi}\int \varphi(u)\,dt \end{aligned}" />
+                <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">滑らかな場合は、ラプラシアンの符号で判定できます。</p>
 
-            <p>
-                円板だけでなく、上半平面にも双曲幾何を入れることができます。
-            </p>
-
-            <ContentBox type="example" title="Example 5.2-2 (上半平面モデル)">
-                <p>
-                    リーマンの写像定理で見たように、単位円板 <InlineMath math="\mathbb{D}" /> と上半平面 <InlineMath math="\mathbb{H}" /> は、メビウス変換を通じて全く同じ形（双正則）です。この写像を通じて計量を上半平面に持ち込むと、上半平面モデルでのポアンカレ計量は、
-                </p>
-                <BlockMath math="ds = \frac{|dz|}{\text{Im}(z)} = \frac{\sqrt{dx^2 + dy^2}}{y}" />
-                <p>
-                    という極めて美しい式になります（これは実軸 <InlineMath math="y=0" /> に近づくほど巨大になる距離です）。
-                </p>
-                <p>
-                    そしてこの場合の等長群（合同変換群）は、実数を成分とし行列式が 1 の <InlineMath math="2\times 2" /> 行列から定まる変換群 <b><InlineMath math="\text{PSL}(2, \mathbb{R})" /></b> になります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 5.2-2 (滑らかな場合の判定)">
+                <p><InlineMath math="C^2" /> 級の実関数 <InlineMath math="u" /> が劣調和であることと、<InlineMath math="D" /> で次が成り立つことは同値である。</p>
+                <BlockMath math="\Delta u \ge 0" />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="M(r) = \frac{1}{2\pi}\int u(a + re^{it})\,dt" /> とおくと、グリーンの定理より</p>
+                <BlockMath math="M'(r) = \frac{1}{2\pi r}\iint_{|z-a|<r}\Delta u\,dxdy" />
+                <p>である。<InlineMath math="\Delta u \ge 0" /> なら <InlineMath math="M" /> は単調増加で、<InlineMath math="u(a) = M(0) \le M(r)" /> となる。逆に <InlineMath math="\Delta u(a) < 0" /> なら、近くで <InlineMath math="\Delta u < 0" /> だから <InlineMath math="M(r) < u(a)" /> となり、劣調和性に反する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">これらを組み合わせると、多くの例が作れます。</p>
+
+            <ContentBox type="example" title="Example 5.2-2 (基本的な劣調和関数)">
+                <p><InlineMath math="|z|^2" /> は <InlineMath math="\Delta = 4" /> なので劣調和である。<InlineMath math="f" /> が正則で <InlineMath math="p > 0" /> のとき、<InlineMath math="f" /> が零点をもたなければ <InlineMath math="|f|^p = e^{p\log|f|}" /> は Proposition 5.2-1 (3) より劣調和である。零点では値が <InlineMath math="0" /> で平均は非負だから、一般にも劣調和である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">劣調和性の最大値原理は、正則関数の評価に直接使えます。</p>
+
+            <ContentBox type="example" title="Example 5.2-3 (複数の関数の和の最大値)">
+                <p><InlineMath math="f_1, \ldots, f_n" /> が正則ならば <InlineMath math="|f_1| + \cdots + |f_n|" /> は劣調和で、内部で最大値をとるのは定数の場合に限る。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ポテンシャル論の視点">
+                <p>劣調和関数は、一般には滑らかでなくてもラプラシアンが超関数の意味で非負の測度になります。<InlineMath math="\log|f|" /> の場合、その測度は零点に集中した点質量の和で、零点の分布を表します。第7章のイェンセンの公式は、この事実を円周上の平均として表したものです。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>境界に行くほど距離が発散する特殊な計量 <InlineMath math="ds = 2|dz|/(1-|z|^2)" /> を<b>ポアンカレ計量</b>と呼ぶ。</li>
-                    <li>単位円板のメビウス自己同型 <InlineMath math="\varphi(z) = e^{i\theta}(z-a)/(1-\bar{a}z)" /> は、この空間の距離を一切変化させない等長変換である。</li>
-                    <li>上半平面においては計量は <InlineMath math="ds = |dz|/\text{Im}(z)" /> となり、等長群は <InlineMath math="\text{PSL}(2, \mathbb{R})" /> となる。</li>
+                    <li>劣調和関数は、円周平均以下の値をとる関数である（Definition 5.2-1）。</li>
+                    <li>最大値原理が成り立ち、調和関数との比較で特徴づけられる（Theorem 5.2-1、Theorem 5.2-2）。</li>
+                    <li>和、最大値、凸単調な合成で閉じる（Proposition 5.2-1）。</li>
+                    <li><InlineMath math="C^2" /> 級では <InlineMath math="\Delta u \ge 0" /> と同値である（Proposition 5.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

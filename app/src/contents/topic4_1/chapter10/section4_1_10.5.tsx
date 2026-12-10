@@ -40,12 +40,12 @@ export default function SpectralTheoremNormal() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\displaystyle f(s,t) = \sum_i g_i(s)h_i(t)" />（<InlineMath math="g_i, h_i" /> は連続）に <InlineMath math="\displaystyle \Phi(f) = \sum g_i(A)h_i(B)" /> を対応させる。<InlineMath math="\sigma(A)" /> と <InlineMath math="\sigma(B)" /> を直径の小さいボレル集合 <InlineMath math="\Delta_j" />、<InlineMath math="\Delta'_k" /> に分割し、点 <InlineMath math="s_j, t_k" /> を選ぶ。<InlineMath math="P_{jk} = E_A(\Delta_j)E_B(\Delta'_k)" /> は互いに直交する射影で和が <InlineMath math="I" /> なので</p>
                 <BlockMath math="\Bigl\|\sum_{j,k} f(s_j,t_k)P_{jk}\Bigr\| \le \max_R |f|" />
-                <p>である。分割を細かくすると左辺の作用素は <InlineMath math="\Phi(f)" /> にノルム収束するので、<InlineMath math="\displaystyle \|\Phi(f)\| \le \max_R|f|" /> となり、<InlineMath math="\Phi" /> は矛盾なく定まる。このような <InlineMath math="f" /> は <InlineMath math="C(R)" /> で稠密なので、<InlineMath math="\Phi" /> は <InlineMath math="C(R)" /> に拡張され、積と随伴を保つ。<InlineMath math="f \ge 0" /> ならば <InlineMath math="\Phi(f) = \Phi(\sqrt f)^2 \ge 0" /> である。よって <InlineMath math="f \mapsto \langle\Phi(f)x,x\rangle" /> は <InlineMath math="C(R)" /> 上の正の汎関数で、リース＝マルコフ＝角谷の表現定理により測度 <InlineMath math="\mu_x" /> の積分になる。あとは Theorem 10.3-3 と Theorem 10.4-1 と同じ手順で射影値測度 <InlineMath math="E" /> が得られる。<InlineMath math="f = g(s)h(t)" /> に対する等式を有界ボレル関数に広げれば、積の公式が従う。一意性は、長方形がボレル集合族を生成することによる。</p>
+                <p>である。分割を細かくすると左辺の作用素は <InlineMath math="\Phi(f)" /> にノルム収束するので、<InlineMath math="\displaystyle \|\Phi(f)\| \le \max_R|f|" /> となり、<InlineMath math="\Phi" /> は矛盾なく定まる。このような <InlineMath math="f" /> は <InlineMath math="C(R)" /> で稠密なので、<InlineMath math="\Phi" /> は <InlineMath math="C(R)" /> に拡張され、積と随伴を保つ。<InlineMath math="f \ge 0" /> ならば <InlineMath math="\Phi(f) = \Phi(\sqrt f)^2 \ge 0" /> である。よって <InlineMath math="f \mapsto \langle\Phi(f)x,x\rangle" /> は <InlineMath math="C(R)" /> 上の正の汎関数で、Theorem 5.2-4 により有限なボレル測度 <InlineMath math="\mu_x" /> の積分になる。あとは Theorem 10.3-3 と Theorem 10.4-1 と同じ手順で射影値測度 <InlineMath math="E" /> が得られる。<InlineMath math="f = g(s)h(t)" /> に対する等式を有界ボレル関数に広げれば、積の公式が従う。一意性は、長方形がボレル集合族を生成することによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">ここで使った表現定理は、コンパクトな空間の正の線形汎関数が測度の積分で表されることを述べる定理です（§5.2 備考）。区間の場合の Theorem 5.2-3 の一般化で、証明は省略します。</p>
+            <p className="leading-relaxed">得られた射影値測度が具体的に何になるかを、掛け算作用素で見ます。</p>
 
             <ContentBox type="example" title="Example 10.5-2 (2変数の掛け算)">
                 <p><InlineMath math="L^2((0,1)^2)" /> で <InlineMath math="A" /> を <InlineMath math="s" /> の、<InlineMath math="B" /> を <InlineMath math="t" /> の掛け算とすると、<InlineMath math="E(Q)" /> は <InlineMath math="1_Q(s,t)" /> の掛け算である。</p>

@@ -159,7 +159,7 @@ export default function DistributionDetermination() {
             </p>
 
             <ContentBox type="remark" title="特性関数の積への分解は独立性を意味しない">
-                <p><InlineMath math="X" /> を標準コーシー分布に従う確率変数とし、<InlineMath math="Y = X" /> とします。<InlineMath math="X + Y = 2X" /> の特性関数は <InlineMath math="e^{-2|t|} = e^{-|t|} \cdot e^{-|t|} = \varphi_X(t)\varphi_Y(t)" /> ですが、<InlineMath math="X" /> と <InlineMath math="Y" /> はもちろん独立ではありません。独立性を特性関数で判定するには、2 変数の特性関数 <InlineMath math="E[e^{i(sX + tY)}]" /> が <InlineMath math="\varphi_X(s)\varphi_Y(t)" /> に分解することを調べる必要があります（多次元の一意性定理、確率論II（4-18））。</p>
+                <p><InlineMath math="X" /> を標準コーシー分布に従う確率変数とし、<InlineMath math="Y = X" /> とします。<InlineMath math="X + Y = 2X" /> の特性関数は <InlineMath math="e^{-2|t|} = e^{-|t|} \cdot e^{-|t|} = \varphi_X(t)\varphi_Y(t)" /> ですが、<InlineMath math="X" /> と <InlineMath math="Y" /> はもちろん独立ではありません。独立性を特性関数で判定するには、2 変数の特性関数 <InlineMath math="E[e^{i(sX + tY)}]" /> が <InlineMath math="\varphi_X(s)\varphi_Y(t)" /> に分解することを調べる必要があります（多次元の一意性定理、発展的な確率論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">

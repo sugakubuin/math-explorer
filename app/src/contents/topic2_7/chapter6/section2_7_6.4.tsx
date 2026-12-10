@@ -180,7 +180,7 @@ export default function EulerPhiSumFormula() {
             <ContentBox type="remark" title="メビウス関数とゼータ関数">
                 <p>§3.5 のリーマンのゼータ関数 <InlineMath math="\displaystyle \zeta(s) = \sum_{n=1}^{\infty} n^{-s}" /> について、その逆数は</p>
                 <BlockMath math="\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s} \quad (s > 1)" />
-                <p className="mt-2">と表されます。これは Lemma 6.4-1 を級数の掛け算の言葉で言い換えたものです。素数定理（Theorem 3.5-1）は「<InlineMath math="\mu(1) + \mu(2) + \cdots + \mu(N)" /> が <InlineMath math="N" /> に比べて十分小さい（<InlineMath math="N \to \infty" /> で <InlineMath math="N" /> で割ると <InlineMath math="0" /> に収束する）」ことと同値であり、この和の大きさの精密な評価はリーマン予想と同値であることが知られています。こうした関係は 5-9 解析的数論で学びます。</p>
+                <p className="mt-2">と表されます。これは Lemma 6.4-1 を級数の掛け算の言葉で言い換えたものです。素数定理（Theorem 3.5-1）は「<InlineMath math="\mu(1) + \mu(2) + \cdots + \mu(N)" /> が <InlineMath math="N" /> に比べて十分小さい（<InlineMath math="N \to \infty" /> で <InlineMath math="N" /> で割ると <InlineMath math="0" /> に収束する）」ことと同値であり、この和の大きさの精密な評価はリーマン予想と同値であることが知られています。こうした関係は解析的数論で学びます。</p>
 
             </ContentBox>
 

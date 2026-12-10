@@ -79,7 +79,7 @@ export default function DefinitionOfFunctors() {
             <p className="leading-relaxed">特に一方の変数を固定すると、<InlineMath math="h^A" /> と <InlineMath math="h_X" /> が関手であることがわかります。2つの圏の積から出る関手を<b>双関手（bifunctor）</b>と呼びます。</p>
 
             <ContentBox type="remark" title="反変関手の書き方">
-                <p>反変関手を「<InlineMath math="\mathcal{C}^{\mathrm{op}} \to \mathcal{D}" /> の共変関手」と書くことで、関手の定義は一つで済みます。ある圏の言明を反変関手に適用するときは、どちらの圏の射の向きで書いているかに注意してください。代数幾何では、可換環の圏の反対圏が、アフィンスキームの圏と対応します（4-13 代数幾何I）。</p>
+                <p>反変関手を「<InlineMath math="\mathcal{C}^{\mathrm{op}} \to \mathcal{D}" /> の共変関手」と書くことで、関手の定義は一つで済みます。ある圏の言明を反変関手に適用するときは、どちらの圏の射の向きで書いているかに注意してください。代数幾何では、可換環の圏の反対圏が、アフィンスキームの圏と対応します（代数幾何）。</p>
             </ContentBox>
             <p className="leading-relaxed">次節では、これまで学んだ数学に現れる関手を具体的に調べます。</p>
 

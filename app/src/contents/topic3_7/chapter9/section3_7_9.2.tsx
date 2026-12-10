@@ -141,7 +141,7 @@ export default function CentralLimitTheoremProof() {
             </p>
 
             <ContentBox type="remark" title="分散が無限大の場合と安定分布">
-                <p>分散が無限大の場合には、中心極限定理は成り立ちません。たとえば、コーシー分布の i.i.d. 列では、Example 7.3-5 で見たように、標本平均 <InlineMath math="S_n/n" /> は <InlineMath math="n" /> によらずもとのコーシー分布に従います。つまり、<InlineMath math="\sqrt{n}" /> ではなく <InlineMath math="n" /> で割ったときに非自明な極限が現れ、その極限は正規分布ではありません。一般に、分布の裾が <InlineMath math="|x|^{-\alpha}" />（<InlineMath math="0 < \alpha < 2" />）のように重い場合、和を <InlineMath math="n^{1/\alpha}" /> で割ったものは<b>安定分布</b>と呼ばれる分布族に収束します。正規分布は <InlineMath math="\alpha = 2" /> の安定分布です。この理論は確率論II（4-18）で扱います。</p>
+                <p>分散が無限大の場合には、中心極限定理は成り立ちません。たとえば、コーシー分布の i.i.d. 列では、Example 7.3-5 で見たように、標本平均 <InlineMath math="S_n/n" /> は <InlineMath math="n" /> によらずもとのコーシー分布に従います。つまり、<InlineMath math="\sqrt{n}" /> ではなく <InlineMath math="n" /> で割ったときに非自明な極限が現れ、その極限は正規分布ではありません。一般に、分布の裾が <InlineMath math="|x|^{-\alpha}" />（<InlineMath math="0 < \alpha < 2" />）のように重い場合、和を <InlineMath math="n^{1/\alpha}" /> で割ったものは<b>安定分布</b>と呼ばれる分布族に収束します。正規分布は <InlineMath math="\alpha = 2" /> の安定分布です。この理論はより進んだ確率論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§9.2 のまとめ">

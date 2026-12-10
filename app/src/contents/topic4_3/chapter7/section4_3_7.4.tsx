@@ -2,112 +2,116 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function JacobiEllipticFunctionsApplications() {
+export default function ApplicationsOfJacobiFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、これまで学んできたヤコビの楕円関数が、物理学や微分方程式の具体的な問題においてどのように応用されるかを見ていきます。とくに、古典力学における単振り子の厳密解や、非線形波動を記述する微分方程式の解としての役割に焦点を当てます。
-            </p>
+            <p className="leading-relaxed">楕円関数は、非線形の運動方程式の厳密な解を与えます。本節では、大きく振れる振り子、非線形の復元力をもつ振動子、浅い水の波という3つの例を扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">振り子の周期</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">振り子</h2>
+            <p className="leading-relaxed">運動方程式の解を1つ見つけたとき、それが求める解だと言うには、解の一意性が必要です。</p>
 
-            <p>
-                Chapter 1 (§1.1) において、単振り子の運動方程式が初等関数では解けず、その周期が楕円積分を用いて表されることを見ました。ヤコビの楕円関数を用いることで、この振り子の運動方程式の厳密な解を時間の関数として陽に書き下すことができます。
-            </p>
-
-            <ContentBox type="example" title="Example 7.4-1 (単振り子の厳密解)">
-                <p>
-                    長さ <InlineMath math="l" /> の糸の先に質量 <InlineMath math="m" /> の質点が吊るされた単振り子を考えます。鉛直下向きからの角度を <InlineMath math="\theta" /> とすると、運動方程式は以下で与えられます。
-                </p>
-                <BlockMath math="\ddot{\theta} = -\frac{g}{l}\sin\theta" />
-                <p>
-                    初期条件として、時刻 <InlineMath math="t=0" /> において最大振幅 <InlineMath math="\theta(0) = \alpha" />、初期角速度 <InlineMath math="\dot{\theta}(0) = 0" /> とします。エネルギー積分を行うと、
-                </p>
-                <BlockMath math="\frac{1}{2}\dot{\theta}^2 - \frac{g}{l}\cos\theta = -\frac{g}{l}\cos\alpha" />
-                <p>
-                    ここで、半角の公式 <InlineMath math="\cos\theta = 1 - 2\sin^2(\theta/2)" /> を用い、変数変換 <InlineMath math="\sin(\theta/2) = k\sin\varphi" /> を行います。ただし、母数 <InlineMath math="k" /> は <InlineMath math="k = \sin(\alpha/2)" /> で定義します。
-                    この変換により、運動方程式はヤコビの楕円関数の定義式に帰着され、以下の厳密解が得られます。
-                </p>
-                <BlockMath math="\theta(t) = 2\arcsin\left(k\,\text{sn}\left(\sqrt{\frac{g}{l}}\,t,\, k\right)\right)" />
+            <ContentBox type="lemma" title="Lemma 7.4-1 (解の一意性)">
+                <p><InlineMath math="f" /> を実数全体で <InlineMath math="C^1" /> 級の関数とする。<InlineMath math="y'' = f(y)" /> の2つの解が <InlineMath math="t = 0" /> で同じ値と同じ微分係数をもてば、定義されている区間全体で一致する。</p>
             </ContentBox>
 
-            <p>
-                この結果から、振り子の角度 <InlineMath math="\theta" /> はヤコビの <InlineMath math="\text{sn}" /> 関数を通じて時間に対して周期的に変化することが明確にわかります。次に、この厳密解に基づく周期と、よく知られた小振幅近似による周期との比較を行います。
-            </p>
-
-            <ContentBox type="example" title="Example 7.4-2 (振り子の厳密周期と近似周期の比較)">
-                <p>
-                    厳密解から、単振り子の周期 <InlineMath math="T" /> は第一種完全楕円積分 <InlineMath math="K(k)" /> を用いて次のように表されます。
-                </p>
-                <BlockMath math="T = 4K(k)\sqrt{\frac{l}{g}}" />
-                <p>
-                    振幅が非常に小さい（<InlineMath math="\alpha \ll 1" />）とき、<InlineMath math="k \approx 0" /> となり <InlineMath math="K(0) = \pi/2" /> であるため、近似周期 <InlineMath math="T_0 = 2\pi\sqrt{l/g}" /> に帰着します。
-                    振幅 <InlineMath math="\alpha" /> が大きくなると、厳密周期 <InlineMath math="T" /> は <InlineMath math="T_0" /> からずれ始めます。具体的に計算すると以下のようになります。
-                </p>
-                <ul>
-                    <li><InlineMath math="\alpha = \pi/6" />（30度）のとき：<InlineMath math="k = \sin(\pi/12) \approx 0.2588" /> であり、<InlineMath math="K(k) \approx 1.596" />。したがって <InlineMath math="T / T_0 = 2K(k)/\pi \approx 1.017" />。約1.7%のずれが生じます。</li>
-                    <li><InlineMath math="\alpha = \pi/2" />（90度）のとき：<InlineMath math="k = \sin(\pi/4) = 1/\sqrt{2} \approx 0.707" /> であり、<InlineMath math="K(k) \approx 1.854" />。したがって <InlineMath math="T / T_0 \approx 1.180" />。約18%も周期が長くなります。</li>
-                </ul>
+            <ContentBox type="proof" title="Proof">
+                <p>2つの解を <InlineMath math="y_1, y_2" /> とし、<InlineMath math="w = y_1 - y_2" /> とする。区間 <InlineMath math="[0, T]" /> では解の値は有界なので、平均値の定理より <InlineMath math="|f(y_1) - f(y_2)| \le L|w|" /> となる定数 <InlineMath math="L" /> がある。<InlineMath math="w(0) = w'(0) = 0" /> より次が成り立つ。</p>
+                <BlockMath math="w(t) = \int_0^t(t - s)\bigl(f(y_1) - f(y_2)\bigr)ds" />
+                <p><InlineMath math="M" /> を <InlineMath math="[0, T]" /> での <InlineMath math="|w|" /> の最大値とする。この式の評価をくり返し代入すると、すべての <InlineMath math="n" /> で</p>
+                <BlockMath math="|w(t)| \le M\,\frac{(LTt)^n}{n!}" />
+                <p>となる。<InlineMath math="n \to \infty" /> として <InlineMath math="w = 0" /> を得る。<InlineMath math="t < 0" /> も同様である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
-            <p>
-                このように、振幅が大きくなるにつれて振り子の動きは「ゆっくり」になり、楕円積分による厳密な取り扱いが不可欠になります。
-            </p>
+            <p className="leading-relaxed">第1章で周期を求めた振り子の運動そのものを、<InlineMath math="\mathrm{sn}" /> で表せます。<InlineMath math="\kappa = \sqrt{g/l}" /> とします。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.4-1 (振り子の厳密解)">
+                <p><InlineMath math="\theta'' + \kappa^2\sin\theta = 0" /> の解で、<InlineMath math="\theta(0) = 0" />、最大の振れ角が <InlineMath math="\alpha \in (0, \pi)" /> のものは、<InlineMath math="k = \sin(\alpha/2)" /> として次で与えられる（初速度は正）。</p>
+                <BlockMath math="\theta(t) = 2\arcsin\bigl(k\,\mathrm{sn}(\kappa t, k)\bigr)" />
+                <p>周期は <InlineMath math="4K(k)/\kappa" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\sin(\theta/2) = k\,\mathrm{sn}" /> とすると <InlineMath math="\cos(\theta/2) = \mathrm{dn}" /> である。微分すると <InlineMath math="(\theta'/2)\,\mathrm{dn} = k\kappa\,\mathrm{cn}\,\mathrm{dn}" />、よって <InlineMath math="\theta' = 2k\kappa\,\mathrm{cn}" /> である。もう一度微分すると</p>
+                <BlockMath math="\theta'' = -2k\kappa^2\,\mathrm{sn}\,\mathrm{dn} = -\kappa^2\sin\theta" />
+                <p>となる。<InlineMath math="\theta(0) = 0" />、<InlineMath math="\theta'(0) = 2k\kappa > 0" /> で、振れの最大は <InlineMath math="2\arcsin k = \alpha" /> である。Lemma 7.4-1 より解はこれに限る。周期は <InlineMath math="\mathrm{sn}" /> の周期 <InlineMath math="4K" /> による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">振幅を大きくしたときの周期の伸びを、数値で見てみます。</p>
+
+            <ContentBox type="example" title="Example 7.4-1 (振幅と周期)">
+                <p><InlineMath math="\alpha = 90^\circ" /> では周期は小振幅の約 <InlineMath math="1.180" /> 倍、<InlineMath math="\alpha = 179^\circ" /> では約 <InlineMath math="3.9" /> 倍になる。<InlineMath math="\alpha \to 180^\circ" /> では <InlineMath math="k \to 1" /> で周期は無限大に発散し、解は <InlineMath math="\theta = 2\arcsin(\tanh\kappa t)" /> に近づく。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">非線形微分方程式の求積</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ダフィング振動子</h2>
+            <p className="leading-relaxed">復元力に3次の項を加えた振動子も、<InlineMath math="\mathrm{cn}" /> で解けます。</p>
 
-            <p>
-                楕円関数は単なる積分計算の道具にとどまらず、さまざまな非線形微分方程式の厳密解（解析解）を与える強力な手段でもあります。ここでは代表的な物理方程式を二つ紹介します。
-            </p>
-
-            <ContentBox type="example" title="Example 7.4-3 (ダフィング方程式)">
-                <p>
-                    非線形振動子を記述するダフィング方程式を考えます。
-                </p>
-                <BlockMath math="\ddot{x} + x + \varepsilon x^3 = 0" />
-                <p>
-                    この方程式はエネルギー保存則 <InlineMath math="\frac{1}{2}\dot{x}^2 + \frac{1}{2}x^2 + \frac{\varepsilon}{4}x^4 = E" />（<InlineMath math="E" /> は定数）を持ちます。この式は楕円積分の定義式と同じ形をしており、初期条件を適切に選ぶことで、その解はヤコビの楕円関数 <InlineMath math="\text{cn}" /> を用いて次のように表すことができます。
-                </p>
-                <BlockMath math="x(t) = A\,\text{cn}(\omega t, k)" />
-                <p>
-                    ここで、振幅 <InlineMath math="A" />、角振動数 <InlineMath math="\omega" />、および母数 <InlineMath math="k" /> は非線形パラメータ <InlineMath math="\varepsilon" /> とエネルギー <InlineMath math="E" /> に依存して決定されます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.4-2 (ダフィング方程式の解)">
+                <p><InlineMath math="a, b > 0" /> とする。<InlineMath math="x'' + ax + bx^3 = 0" />、<InlineMath math="x(0) = A > 0" />、<InlineMath math="x'(0) = 0" /> の解は次で与えられる。</p>
+                <BlockMath math="x(t) = A\,\mathrm{cn}(\Omega t, k)" />
+                <p>ここで定数は次で与えられる。</p>
+                <BlockMath math="\Omega^2 = a + bA^2, \quad k^2 = \frac{bA^2}{2\Omega^2}" />
             </ContentBox>
 
-            <p>
-                常微分方程式だけでなく、偏微分方程式の進行波解（ソリトン）を求める際にも楕円関数が現れます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="w = \mathrm{cn}(u, k)" /> は、微分公式と関係式から次を満たす。</p>
+                <BlockMath math="\frac{d^2w}{du^2} = (2k^2 - 1)w - 2k^2w^3" />
+                <p><InlineMath math="x = Aw(\Omega t)" /> を方程式に代入し、<InlineMath math="w" /> と <InlineMath math="w^3" /> の係数を比べると、上の <InlineMath math="\Omega^2" /> と <InlineMath math="k^2" /> が得られる。初期条件は <InlineMath math="\mathrm{cn}\,0 = 1" />、<InlineMath math="\mathrm{cn}'0 = 0" /> から従う。解がこれに限ることは Lemma 7.4-1 による。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">周期は <InlineMath math="4K(k)/\Omega" /> で、振幅が大きいほど短くなります。</p>
 
-            <ContentBox type="example" title="Example 7.4-4 (KdV方程式の進行波解)">
-                <p>
-                    浅水波などの非線形波動を記述するKorteweg-de Vries (KdV) 方程式は次のように書かれます。
-                </p>
-                <BlockMath math="\frac{\partial u}{\partial t} + 6u\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0" />
-                <p>
-                    この方程式に対し、形を変えずに一定の速度 <InlineMath math="c" /> で進む進行波解 <InlineMath math="u(x,t) = f(x - ct)" /> を仮定し、<InlineMath math="\xi = x - ct" /> とおいて代入すると、<InlineMath math="f(\xi)" /> に関する常微分方程式が得られます。これを2回積分すると、ワイエルシュトラスの <InlineMath math="\wp" /> 関数の微分方程式 <InlineMath math="(\wp')^2 = 4\wp^3 - g_2\wp - g_3" /> に帰着され、以下の形の厳密解が得られます。
-                </p>
-                <BlockMath math="u(x,t) = -2\wp(x - ct - x_0) + C" />
-                <p>
-                    この解は周期的な波（クノイダル波と呼ばれます）を表し、周期が無限大になる極限（<InlineMath math="k \to 1" />）をとることで、孤立波（ソリトン）解が得られます。
-                </p>
+            <ContentBox type="example" title="Example 7.4-2 (線形の極限)">
+                <p><InlineMath math="b \to 0" /> では <InlineMath math="\Omega \to \sqrt{a}" />、<InlineMath math="k \to 0" /> となり、<InlineMath math="x = A\cos\sqrt{a}\,t" /> に戻る。<InlineMath math="a = 1" />、<InlineMath math="b = 1" />、<InlineMath math="A = 1" /> では <InlineMath math="\Omega = \sqrt2" />、<InlineMath math="k^2 = 1/4" /> で、周期は <InlineMath math="4K(1/2)/\sqrt2 \approx 4.768" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="微分方程式と楕円関数の深い関係">
-                <p>
-                    これまでの例で見たように、楕円関数は非線形積分可能系の解法において中心的な役割を果たします。あるクラスの非線形微分方程式の解が楕円関数やその拡張であるアーベル関数で表されるという事実は、これらの関数がもつ代数的な付加構造（加法定理など）と微分方程式の対称性が深く結びついていることを示しています。このように、楕円関数論は純粋数学のみならず、数理物理学や工学への応用という豊かな側面を持っています。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">浅水波</h2>
+            <p className="leading-relaxed">浅い水の波を記述する KdV 方程式は <InlineMath math="f_t + 6ff_x + f_{xxx} = 0" /> です。一定の速さ <InlineMath math="c" /> で進む波 <InlineMath math="f(x - ct)" /> を探します。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.4-3 (クノイダル波)">
+                <p>定数 <InlineMath math="b > 0" />、<InlineMath math="d" />、<InlineMath math="k \in (0, 1)" /> に対し、次の関数は速さ <InlineMath math="c = 6d + 4b^2(2k^2 - 1)" /> の進行波解である。</p>
+                <BlockMath math="f(\xi) = d + 2b^2k^2\,\mathrm{cn}^2(b\xi, k) \quad (\xi = x - ct)" />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>進行波では方程式は <InlineMath math="-cf' + 6ff' + f''' = 0" /> で、1回積分すると <InlineMath math="f'' + 3f^2 - cf" /> が定数となる。<InlineMath math="w = \mathrm{cn}^2(s, k)" /> は</p>
+                <BlockMath math="\frac{d^2w}{ds^2} = 2k'^2 + (8k^2 - 4)w - 6k^2w^2" />
+                <p>を満たす。<InlineMath math="f = d + aw(b\xi)" /> を代入すると、<InlineMath math="w^2" /> の係数が消える条件は <InlineMath math="a = 2b^2k^2" />、<InlineMath math="w" /> の係数が消える条件は <InlineMath math="c" /> の式である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">「cn」にちなんでクノイダル波と呼ばれます。波の山は鋭く、谷は平らになります。</p>
+
+            <ContentBox type="example" title="Example 7.4-3 (孤立波)">
+                <p><InlineMath math="d = 0" /> で <InlineMath math="k \to 1" /> とすると、Proposition 7.2-1 より</p>
+                <BlockMath math="f(\xi) = \frac{2b^2}{\cosh^2b\xi}, \quad c = 4b^2" />
+                <p>となる。これは1つの山だけが形を保って進む孤立波（ソリトン）である。高い波ほど速く進む。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="解ける理由">
+                <p>3つの例はどれも、エネルギーの式が <InlineMath math="(y')^2 = " /> （3次または4次の多項式）の形になります。第1章で見たように、この方程式の解は楕円積分の逆関数です。保存量を1つもつ1自由度の系で、ポテンシャルが4次以下の多項式なら、解は楕円関数で書けます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>単振り子の運動方程式の厳密解は、ヤコビの楕円関数 <InlineMath math="\text{sn}" /> を用いて表される。</li>
-                    <li>振り子の厳密な周期は完全楕円積分 <InlineMath math="K(k)" /> で与えられ、振幅が大きくなるにつれて小振幅近似とのずれが顕著になる。</li>
-                    <li>ダフィング方程式のような非線形常微分方程式の解も、楕円関数 <InlineMath math="\text{cn}" /> などを用いて厳密に構成できる。</li>
-                    <li>KdV方程式のような非線形偏微分方程式の進行波解は、ワイエルシュトラスの <InlineMath math="\wp" /> 関数を通じて記述される。</li>
+                    <li>振り子の解は <InlineMath math="\mathrm{sn}" /> で表され、周期は <InlineMath math="4K/\kappa" /> である（Theorem 7.4-1）。</li>
+                    <li>ダフィング方程式の解は <InlineMath math="\mathrm{cn}" /> で表される（Theorem 7.4-2）。</li>
+                    <li>KdV 方程式にはクノイダル波の解があり、極限で孤立波になる（Theorem 7.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

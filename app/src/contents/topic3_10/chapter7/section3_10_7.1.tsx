@@ -6,7 +6,7 @@ export default function SolvableGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                この章の目標は、「5 次以上の方程式には、係数の四則演算と冪根だけで書ける解の公式が存在しない」ことを、ガロア理論で証明することです。鍵となるのは、方程式が冪根で解けることが、ガロア群が「可解群」であることと同値になるというガロアの定理です。この節では、2-8 群論I と 3-8 群論II で学んだ可解群の性質を整理し、5 次以上の対称群が可解でないことを、交換子の計算による短い議論で示します。
+                この章の目標は、「5 次以上の方程式には、係数の四則演算と冪根だけで書ける解の公式が存在しない」ことを、ガロア理論で証明することです。鍵となるのは、方程式が冪根で解けることが、ガロア群が「可解群」であることと同値になるというガロアの定理です。この節では、群論の可解群の性質を整理し、5 次以上の対称群が可解でないことを、交換子の計算による短い議論で示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -62,7 +62,7 @@ export default function SolvableGroups() {
             <h2 className="text-2xl font-bold mt-8 mb-6">5 次以上の対称群は可解でない</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="n \geq 5" /> の <InlineMath math="S_n" /> が可解でないことは、2-8 群論I で <InlineMath math="A_n" /> の単純性から導きました。ここでは、交換子の計算だけを使う別証明を紹介します。アーベル群による商では、交換子 <InlineMath math="aba^{-1}b^{-1}" /> は単位元に移ることに注意します。
+                <InlineMath math="n \geq 5" /> の <InlineMath math="S_n" /> が可解でないことは、群論で <InlineMath math="A_n" /> の単純性から導きました。ここでは、交換子の計算だけを使う別証明を紹介します。アーベル群による商では、交換子 <InlineMath math="aba^{-1}b^{-1}" /> は単位元に移ることに注意します。
             </p>
 
             <ContentBox type="lemma" title="Lemma 7.1-1 (3-巡回置換と交換子)">

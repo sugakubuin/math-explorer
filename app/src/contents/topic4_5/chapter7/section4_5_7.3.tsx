@@ -2,156 +2,112 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ProximalOperatorExamples() {
+export default function MintyTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では近接作用素の理論的な性質とモローの分解定理について学びました。本節では、実際の凸最適化アルゴリズムで頻出する具体的な関数に対する近接作用素の計算例を見ていきます。
-                近接作用素が閉形式（解析的な式）で書けるかどうかは、アルゴリズムの実用性を大きく左右します。
-            </p>
+            <p className="leading-relaxed">極大性は、グラフの包含で定義されていて、直接は確かめにくい条件です。ミンティの定理は、これが「<InlineMath math="x + Tx \ni w" /> がいつでも解ける」ことと同じだと述べます。方程式の解の存在定理として使えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">L1ノルムと二次関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">フィッツパトリック関数</h2>
+            <p className="leading-relaxed">作用素を凸関数に翻訳すると、前章までの道具が使えます。</p>
 
-            <p>
-                スパースモデリングなどで極めて重要な役割を果たす <InlineMath math="\ell_1" /> ノルムと、基本的な二次関数の近接作用素を計算します。
-            </p>
-
-            <ContentBox type="example" title="Example 7.3-1（L1ノルムの近接作用素と軟閾値作用素）">
-                <p>
-                    関数 <InlineMath math="f(x) = \lambda \|x\|_1" /> （ただし <InlineMath math="\lambda > 0" />）の近接作用素を求める。<br />
-                    <InlineMath math="f(x)" /> は変数 <InlineMath math="x_i" /> ごとに分離可能であるため、近接作用素の最適化問題も各成分ごとに独立して解くことができる。すなわち、各 <InlineMath math="i" /> について以下の最小化問題を解けばよい。
-                </p>
-                <BlockMath math="p_i = \arg\min_{y_i \in \mathbb{R}} \left\{ \lambda |y_i| + \frac{1}{2} (y_i - x_i)^2 \right\}" />
-                <p>
-                    フェルマの規則（Theorem 3.5-1）より、<InlineMath math="y_i = p_i" /> が最適解であるための必要十分条件は、劣微分の和の公式を用いて次のように書ける。
-                </p>
-                <BlockMath math="0 \in \lambda \partial |\cdot|(p_i) + (p_i - x_i)" />
-                <p>
-                    絶対値関数の劣微分は、<InlineMath math="p_i > 0" /> のとき <InlineMath math="\{1\}" />、<InlineMath math="p_i < 0" /> のとき <InlineMath math="\{-1\}" />、<InlineMath math="p_i = 0" /> のとき <InlineMath math="[-1, 1]" /> である。これを用いて場合分けを行う。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="x_i > \lambda" /> のとき：<InlineMath math="p_i > 0" /> と仮定すると、<InlineMath math="0 = \lambda \cdot 1 + p_i - x_i" /> より <InlineMath math="p_i = x_i - \lambda > 0" /> となり矛盾しない。
-                    </li>
-                    <li>
-                        <InlineMath math="x_i < -\lambda" /> のとき：<InlineMath math="p_i < 0" /> と仮定すると、<InlineMath math="0 = \lambda \cdot (-1) + p_i - x_i" /> より <InlineMath math="p_i = x_i + \lambda < 0" /> となり矛盾しない。
-                    </li>
-                    <li>
-                        <InlineMath math="|x_i| \le \lambda" /> のとき：<InlineMath math="p_i = 0" /> と仮定すると、<InlineMath math="0 \in \lambda [-1, 1] - x_i" /> すなわち <InlineMath math="x_i \in [-\lambda, \lambda]" /> となり条件を満たす。
-                    </li>
-                </ul>
-                <p>
-                    以上をまとめると、近接作用素の第 <InlineMath math="i" /> 成分は次のように表される。
-                </p>
-                <BlockMath math="p_i = \begin{cases} x_i - \lambda & (x_i > \lambda) \\ 0 & (|x_i| \le \lambda) \\ x_i + \lambda & (x_i < -\lambda) \end{cases}" />
-                <p>
-                    これは<b>軟閾値作用素（soft-thresholding operator）</b>と呼ばれ、次のように簡潔に書くこともできる。
-                </p>
-                <BlockMath math="p_i = \mathrm{sign}(x_i)\max(|x_i| - \lambda, 0)" />
+            <ContentBox type="definition" title="Definition 7.3-1 (フィッツパトリック関数)">
+                <p>グラフが空でない単調作用素 <InlineMath math="T" /> に対し</p>
+                <BlockMath math="\begin{aligned} F_T(x,u) = \sup_{(y,v)\in\mathrm{gra}\,T} \bigl(&\langle x, v\rangle + \langle y, u\rangle \\ &- \langle y, v\rangle\bigr) \end{aligned}" />
+                <p>を <InlineMath math="T" /> の<b>フィッツパトリック関数（Fitzpatrick function）</b>という。</p>
             </ContentBox>
 
-            <p>
-                この結果から分かるように、<InlineMath math="\ell_1" /> ノルムの近接作用素は、絶対値が <InlineMath math="\lambda" /> 以下の成分を完全にゼロに押し潰す性質を持っています。これがスパース性をもたらす本質的な理由です。
-            </p>
+            <ContentBox type="example" title="Example 7.3-1 (恒等作用素)">
+                <p><InlineMath math="T = I" /> では、上限の中身は <InlineMath math="\langle x + u, y\rangle - \|y\|^2" /> で、<InlineMath math="y = (x+u)/2" /> で最大になる。よって <InlineMath math="F_I(x,u) = \|x + u\|^2/4" /> である。<InlineMath math="F_I(x,u) - \langle x,u\rangle = \|x - u\|^2/4" /> は非負で、<InlineMath math="u = x" /> のとき <InlineMath math="0" /> になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この例の性質は、極大単調作用素で一般に成り立ちます。</p>
 
-            <ContentBox type="example" title="Example 7.3-2（二次関数の近接作用素）">
-                <p>
-                    関数 <InlineMath math="f(x) = \frac{1}{2} x^T A x + b^T x" /> （ただし <InlineMath math="A" /> は正定値対称行列、<InlineMath math="b \in \mathbb{R}^n" />）の近接作用素を求める。
-                </p>
-                <p>
-                    <InlineMath math="f" /> は微分可能であるため、近接作用素の定義における最適化問題の目的関数
-                </p>
-                <BlockMath math="g(y) = \frac{1}{2} y^T A y + b^T y + \frac{1}{2} \|y - x\|^2" />
-                <p>
-                    の勾配をゼロとおけばよい。最適解 <InlineMath math="y = p" /> における一階の最適性条件は以下の通りである。
-                </p>
-                <BlockMath math="\nabla g(p) = A p + b + (p - x) = 0"
-                />
-                <p>
-                    これを <InlineMath math="p" /> について解く。
-                </p>
-                <BlockMath math="\begin{aligned} (I + A)p &= x - b \\ p &= (I + A)^{-1}(x - b) \end{aligned}" />
-                <p>
-                    したがって、<InlineMath math="\mathrm{prox}_f(x) = (I + A)^{-1}(x - b)" /> となる。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-1 (フィッツパトリックの不等式)">
+                <p><InlineMath math="T" /> が極大単調ならば、<InlineMath math="F_T \in \Gamma_0(\mathbb{R}^{2n})" /> で、すべての <InlineMath math="(x,u)" /> で <InlineMath math="F_T(x,u) \ge \langle x,u\rangle" /> が成り立つ。等号は <InlineMath math="(x,u) \in \mathrm{gra}\,T" /> のとき、かつそのときに限る。</p>
             </ContentBox>
 
-            <p>
-                二次関数の近接作用素を計算するには、連立一次方程式を解く（あるいは逆行列を掛ける）必要があることがわかります。<InlineMath math="A" /> が対角行列であれば計算は容易ですが、一般の正定値行列の場合は計算コストがかかる点に注意が必要です。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>次の恒等式が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &F_T(x,u) - \langle x,u\rangle \\ &\quad = \sup_{(y,v)}\bigl(-\langle x - y, u - v\rangle\bigr) \end{aligned}" />
+                <p><InlineMath math="(x,u) \in \mathrm{gra}\,T" /> ならば、単調性より右辺は <InlineMath math="0" /> 以下で、<InlineMath math="(y,v) = (x,u)" /> で <InlineMath math="0" /> になる。<InlineMath math="(x,u) \notin \mathrm{gra}\,T" /> ならば、極大性より右辺は正である。<InlineMath math="F_T" /> はアフィン関数の上限なので下半連続な凸関数で、グラフ上で有限なので真である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数と射影</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ミンティの定理</h2>
 
-            <p>
-                次に、凸集合の指示関数の近接作用素を考えます。前節のモローの分解定理の系（Corollary 7.2-1）で確認したように、指示関数の近接作用素は集合への直交射影に他なりません。
-            </p>
-
-            <ContentBox type="example" title="Example 7.3-3（閉球への射影）">
-                <p>
-                    半径 <InlineMath math="r" /> の閉球 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \|x\|_2 \le r\}" /> への射影 <InlineMath math="\mathrm{proj}_C(x)" /> を求める。これは指示関数 <InlineMath math="\delta_C" /> の近接作用素に等しい。
-                </p>
-                <p>
-                    <InlineMath math="x \in C" /> の場合は、明らかに <InlineMath math="p = x" /> が最小値を与える。そうでない場合、すなわち <InlineMath math="\|x\|_2 > r" /> の場合を考える。<br />
-                    幾何学的に、原点から <InlineMath math="x" /> へ向かう半直線と球面の交点が最近傍点となる。これを示す。
-                </p>
-                <p>
-                    候補点として <InlineMath math="p = r \frac{x}{\|x\|_2}" /> をとる。任意の <InlineMath math="y \in C" /> に対して、射影の特徴づけ（Proposition 1.5-1）である <InlineMath math="\langle x - p, y - p \rangle \le 0" /> が成り立つか確認する。
-                </p>
-                <BlockMath math="\begin{aligned} \langle x - p, y - p \rangle &= \left\langle x - r\frac{x}{\|x\|_2}, y - r\frac{x}{\|x\|_2} \right\rangle \\ &= \left(1 - \frac{r}{\|x\|_2}\right) \left\langle x, y - r\frac{x}{\|x\|_2} \right\rangle \\ &= \left(1 - \frac{r}{\|x\|_2}\right) \left( \langle x, y \rangle - r\|x\|_2 \right) \end{aligned}" />
-                <p>
-                    コーシー・シュワルツの不等式より <InlineMath math="\langle x, y \rangle \le \|x\|_2 \|y\|_2 \le \|x\|_2 r" /> であるため、<InlineMath math="\langle x, y \rangle - r\|x\|_2 \le 0" /> となる。また仮定より <InlineMath math="1 - r/\|x\|_2 > 0" /> である。したがって <InlineMath math="\langle x - p, y - p \rangle \le 0" /> が示された。
-                </p>
-                <p>
-                    以上より、射影の明示公式は以下のようになる。
-                </p>
-                <BlockMath math="\mathrm{proj}_C(x) = \begin{cases} x & (\|x\|_2 \le r) \\ r \frac{x}{\|x\|_2} & (\|x\|_2 > r) \end{cases}" />
+            <ContentBox type="theorem" title="Theorem 7.3-1 (ミンティの定理)">
+                <p>単調作用素 <InlineMath math="T" /> が極大単調であることは、<InlineMath math="\mathrm{ran}(I + T) = \mathbb{R}^n" /> と同値である。</p>
             </ContentBox>
 
-            <p>
-                アフィン集合への射影は、線形代数における直交射影の概念と直接的に対応します。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>値域が全体とする。<InlineMath math="(x,u)" /> が <InlineMath math="\mathrm{gra}\,T" /> と単調性の不等式を満たせば、<InlineMath math="x + u \in y + Ty" /> となる <InlineMath math="y" /> がある。<InlineMath math="v = x + u - y \in Ty" /> で、<InlineMath math="\langle u - v, x - y\rangle = -\|x - y\|^2 \ge 0" /> より <InlineMath math="y = x" />、<InlineMath math="v = u" /> である。</p>
+                <p>逆に <InlineMath math="T" /> を極大単調とする。<InlineMath math="T - w" /> も極大単調なので、<InlineMath math="0 \in \mathrm{ran}(I+T)" /> を示せばよい。</p>
+                <BlockMath math="h(x,u) = F_T(x,u) + \frac12(\|x\|^2 + \|u\|^2)" />
+                <p>は閉真で <InlineMath math="1" />-強凸なので、最小点 <InlineMath math="(a,b)" /> がある。Theorem 4.5-1 と Theorem 4.3-1 より <InlineMath math="(-a,-b) \in \partial F_T(a,b)" /> である。<InlineMath math="(z,w) \in \mathrm{gra}\,T" /> では <InlineMath math="F_T(z,w) = \langle z,w\rangle" /> なので、劣勾配不等式と <InlineMath math="F_T(a,b) \ge \langle a,b\rangle" /> より</p>
+                <BlockMath math="\begin{aligned} \langle z,w\rangle &\ge \langle a,b\rangle - \langle a, z - a\rangle \\ &\quad - \langle b, w - b\rangle \end{aligned}" />
+                <p>である。整理すると</p>
+                <BlockMath math="\langle z + b, w + a\rangle \ge \|a + b\|^2" />
+                <p>となる。右辺は非負なので、極大性より <InlineMath math="(-b,-a) \in \mathrm{gra}\,T" /> である。<InlineMath math="(z,w) = (-b,-a)" /> を代入すると左辺は <InlineMath math="0" /> になるので <InlineMath math="b = -a" /> である。よって <InlineMath math="-a \in Ta" />、すなわち <InlineMath math="0 \in (I+T)a" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">定理を定数倍した作用素に適用すると、次が得られます。</p>
 
-            <ContentBox type="example" title="Example 7.3-4（アフィン集合への射影）">
-                <p>
-                    アフィン集合 <InlineMath math="C = \{x \in \mathbb{R}^n \mid Ax = b\}" /> への射影を求める。ここで行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> は行フルランク（<InlineMath math="AA^T" /> が正則）とする。
-                </p>
-                <p>
-                    最適化問題 <InlineMath math="\min_{p} \frac{1}{2}\|p - x\|^2 \quad \text{subject to} \quad Ap = b" /> を解くためにラグランジュ関数を導入する。
-                </p>
-                <BlockMath math="\mathcal{L}(p, \nu) = \frac{1}{2}\|p - x\|^2 + \nu^T (Ap - b)" />
-                <p>
-                    <InlineMath math="p" /> に関する一階条件は <InlineMath math="\nabla_p \mathcal{L} = (p - x) + A^T \nu = 0" /> であり、これから <InlineMath math="p = x - A^T \nu" /> を得る。<br />
-                    これを制約条件 <InlineMath math="Ap = b" /> に代入する。
-                </p>
-                <BlockMath math="\begin{aligned} A(x - A^T \nu) &= b \\ Ax - A A^T \nu &= b \\ \nu &= (A A^T)^{-1}(Ax - b) \end{aligned}" />
-                <p>
-                    したがって、求める射影は以下のようになる。
-                </p>
-                <BlockMath math="\mathrm{proj}_C(x) = x - A^T(A A^T)^{-1}(Ax - b)" />
-                <p>
-                    これは、Chapter 2-1「線形代数学II」で学ぶ正規方程式による射影の一般化となっている。
-                </p>
+            <ContentBox type="corollary" title="Corollary 7.3-1 (レゾルベント)">
+                <p><InlineMath math="T" /> を極大単調、<InlineMath math="\gamma > 0" /> とする。<InlineMath math="J_{\gamma T} = (I + \gamma T)^{-1}" /> は全体で定義された1価写像で、堅非拡大である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="近接作用素の計算効率とアルゴリズム">
-                <p>
-                    これまでに見てきた例のように、近接作用素が閉形式（明示的な数式）で記述できる場合、アルゴリズムの1ステップを非常に高速に実行することができます。しかし、一般的な凸関数に対しては必ずしも閉形式が存在するとは限りません。
-                </p>
-                <p>
-                    閉形式が得られない場合、近接作用素を求めるための部分問題（内部ループ）をニュートン法などの反復法を用いて近似的に解く必要があります。近接作用素の効率的な計算（あるいは評価）が可能かどうかが、実用的な最適化アルゴリズムを選択する上での決定的な要因となります。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\gamma T" /> は極大単調なので、Theorem 7.3-1 より定義域は全体である。<InlineMath math="p \in J_{\gamma T}x" />、<InlineMath math="q \in J_{\gamma T}y" /> とすると、<InlineMath math="x - p \in \gamma Tp" />、<InlineMath math="y - q \in \gamma Tq" /> で、単調性より</p>
+                <BlockMath math="\langle (x - p) - (y - q), p - q\rangle \ge 0" />
+                <p>となる。すなわち <InlineMath math="\|p - q\|^2 \le \langle x - y, p - q\rangle" /> である。<InlineMath math="x = y" /> なら <InlineMath math="p = q" /> なので1価である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="J_{\gamma T}" /> を <InlineMath math="T" /> の<b>レゾルベント（resolvent）</b>といいます。<InlineMath math="T = N_C" /> のときは射影 <InlineMath math="P_C" /> です。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">解の存在定理</h2>
+            <p className="leading-relaxed">ミンティの定理から、<InlineMath math="0 \in Tx" /> や <InlineMath math="w \in Tx" /> の解の存在が導けます。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.3-2 (値域に関する存在定理)">
+                <p><InlineMath math="T" /> を極大単調とする。<InlineMath math="\mathrm{dom}\,T" /> が有界であるか、<InlineMath math="T" /> が強単調ならば、<InlineMath math="\mathrm{ran}\,T = \mathbb{R}^n" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="T - w" /> を考えれば、<InlineMath math="0 \in \mathrm{ran}\,T" /> を示せばよい。<InlineMath math="\varepsilon > 0" /> に対し、Theorem 7.3-1 を <InlineMath math="T/\varepsilon" /> に使うと、<InlineMath math="-\varepsilon x_\varepsilon \in Tx_\varepsilon" /> となる <InlineMath math="x_\varepsilon" /> がある。<InlineMath math="\mathrm{dom}\,T" /> が有界なら <InlineMath math="x_\varepsilon" /> は有界である。<InlineMath math="\mu" />-強単調なら、固定した <InlineMath math="(x_0,u_0) \in \mathrm{gra}\,T" /> との不等式</p>
+                <BlockMath math="\begin{aligned} &\langle -\varepsilon x_\varepsilon - u_0, x_\varepsilon - x_0\rangle \\ &\quad \ge \mu\|x_\varepsilon - x_0\|^2 \end{aligned}" />
+                <p>から、やはり有界である。部分列で <InlineMath math="x_\varepsilon \to \bar{x}" />（<InlineMath math="\varepsilon \to 0" />）とすると、<InlineMath math="-\varepsilon x_\varepsilon \to 0" /> で、グラフは閉（Proposition 7.2-1）なので <InlineMath math="0 \in T\bar{x}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">有界な定義域をもつ場合の応用を見ます。</p>
+
+            <ContentBox type="example" title="Example 7.3-2 (変分不等式の解)">
+                <p><InlineMath math="C" /> を空でないコンパクト凸集合、<InlineMath math="F" /> を単調でリプシッツ連続な写像とする。<InlineMath math="T = F + N_C" /> は極大単調である（後述の Theorem 7.4-1）。定義域は <InlineMath math="C" /> で有界なので、<InlineMath math="0 \in T\bar{x}" /> の解がある。すなわち、すべての <InlineMath math="z \in C" /> で <InlineMath math="\langle F(\bar{x}), z - \bar{x}\rangle \ge 0" /> となる <InlineMath math="\bar{x} \in C" /> が存在する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="無限次元と偏微分方程式">
+                <p>ミンティの定理は、本来ヒルベルト空間で成り立ちます。非線形の楕円型方程式や発展方程式の解の存在は、この定理を使って示されます。非線形半群の理論では、極大単調作用素が生成作用素の役割を果たします。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\ell_1" /> ノルムの近接作用素は、各成分に対する軟閾値作用素となる。これがスパース性を生む要因である。</li>
-                    <li>二次関数の近接作用素は連立一次方程式を解くことに帰着される。</li>
-                    <li>指示関数の近接作用素は凸集合への射影に一致し、球やアフィン集合については明示的な射影公式が存在する。</li>
-                    <li>近接作用素を閉形式で計算できるかどうかが、アルゴリズムの実用性に直結する。</li>
+                    <li>極大単調作用素は、凸関数 <InlineMath math="F_T \ge \langle x,u\rangle" /> の等号集合である（Lemma 7.3-1）。</li>
+                    <li>極大単調性は <InlineMath math="\mathrm{ran}(I+T) = \mathbb{R}^n" /> と同値である（Theorem 7.3-1）。</li>
+                    <li>レゾルベントは全体で定義された堅非拡大写像である（Corollary 7.3-1）。</li>
+                    <li>定義域が有界か強単調ならば、全射である（Theorem 7.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -118,7 +118,7 @@ export default function IndexOfSubgroups() {
             </ContentBox>
 
             <p>
-                整数の例では、この評価が等号になるかどうかが、2-7 整数論I の中国剰余定理と結びつきます。
+                整数の例では、この評価が等号になるかどうかが、整数論の中国剰余定理と結びつきます。
             </p>
 
             <ContentBox type="example" title={<span>Example 3.4-4 (<InlineMath math="\mathbb{Z}" /> での共通部分の指数)</span>}>

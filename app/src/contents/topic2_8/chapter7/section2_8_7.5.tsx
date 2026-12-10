@@ -131,7 +131,7 @@ export default function MatrixGroups() {
             <h2 className="text-2xl font-bold mt-8 mb-6">有限体上の行列群</h2>
 
             <p>
-                行列の成分は、実数でなくてもかまいません。素数 <InlineMath math="p" /> について、<InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> では <InlineMath math="\overline{0}" /> でないすべての元が乗法の逆元をもつので（2-7 整数論I）、実数と同じように行列式や逆行列が計算できます。
+                行列の成分は、実数でなくてもかまいません。素数 <InlineMath math="p" /> について、<InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> では <InlineMath math="\overline{0}" /> でないすべての元が乗法の逆元をもつので（整数論）、実数と同じように行列式や逆行列が計算できます。
             </p>
 
             <ContentBox type="definition" title="Definition 7.5-2 (有限体上の行列群)">
@@ -183,7 +183,7 @@ export default function MatrixGroups() {
             </p>
 
             <ContentBox type="remark" title="連続群と有限単純群への入口">
-                <p><InlineMath math="O_n(\mathbb{R})" />、<InlineMath math="SO_n(\mathbb{R})" />、<InlineMath math="SL_n(\mathbb{R})" /> は、群であると同時に滑らかな図形（多様体）でもあるリー群の代表例であり、5-16 リー群とリー代数で扱います。一方、有限体上の行列群からは有限単純群の重要な系列が得られます。たとえば <InlineMath math="SL_2(\mathbb{F}_p)" /> をその中心 <InlineMath math="\{\pm I\}" /> で割った群は <InlineMath math="p \geq 5" /> で単純群になることが知られており、<InlineMath math="p = 5" /> のときは位数 <InlineMath math="60" /> で <InlineMath math="A_5" /> と同型です。</p>
+                <p><InlineMath math="O_n(\mathbb{R})" />、<InlineMath math="SO_n(\mathbb{R})" />、<InlineMath math="SL_n(\mathbb{R})" /> は、群であると同時に滑らかな図形（多様体）でもあるリー群の代表例であり、リー群とリー代数で扱います。一方、有限体上の行列群からは有限単純群の重要な系列が得られます。たとえば <InlineMath math="SL_2(\mathbb{F}_p)" /> をその中心 <InlineMath math="\{\pm I\}" /> で割った群は <InlineMath math="p \geq 5" /> で単純群になることが知られており、<InlineMath math="p = 5" /> のときは位数 <InlineMath math="60" /> で <InlineMath math="A_5" /> と同型です。</p>
 
             </ContentBox>
 

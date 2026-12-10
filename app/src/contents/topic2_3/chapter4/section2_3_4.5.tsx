@@ -258,7 +258,7 @@ export default function MonotoneAndConvexFunctions() {
             </p>
 
             <ContentBox type="remark" title="凸関数の微分による特徴づけ">
-                <p>微分可能な凸関数は、2階導関数が非負であることと同値になります（Proposition 6.2-3）。また、凸関数の理論は、関数解析や最適化の基礎となる凸解析（4-5 凸解析）に発展します。</p>
+                <p>微分可能な凸関数は、2階導関数が非負であることと同値になります（Proposition 6.2-3）。また、凸関数の理論は、関数解析や最適化の基礎となる凸解析に発展します。</p>
             </ContentBox>
 
             <p>

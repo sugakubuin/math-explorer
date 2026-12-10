@@ -75,7 +75,7 @@ export default function PrimeIdealsInPID() {
             </p>
 
             <ContentBox type="remark" title="素イデアルの鎖の長さ">
-                <p>PID の素イデアルは <InlineMath math="(0)" /> と極大イデアルだけなので、素イデアルの真の包含の鎖は <InlineMath math="(0) \subsetneq (p)" /> が最長です。素イデアルの鎖の長さの最大値をクルル次元といい、体でない PID のクルル次元は 1 です。一方 <InlineMath math="\mathbb{Z}[x]" /> では <InlineMath math="(0) \subsetneq (x) \subsetneq (2, x)" /> という長さ 2 の鎖があり、次元は 2 です。これは「<InlineMath math="\mathbb{Z}[x]" /> は 2 次元的な対象である」という幾何学的な見方につながります（4-12 可換環論）。</p>
+                <p>PID の素イデアルは <InlineMath math="(0)" /> と極大イデアルだけなので、素イデアルの真の包含の鎖は <InlineMath math="(0) \subsetneq (p)" /> が最長です。素イデアルの鎖の長さの最大値をクルル次元といい、体でない PID のクルル次元は 1 です。一方 <InlineMath math="\mathbb{Z}[x]" /> では <InlineMath math="(0) \subsetneq (x) \subsetneq (2, x)" /> という長さ 2 の鎖があり、次元は 2 です。これは「<InlineMath math="\mathbb{Z}[x]" /> は 2 次元的な対象である」という幾何学的な見方につながります（可換環論）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

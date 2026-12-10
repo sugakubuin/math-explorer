@@ -46,7 +46,7 @@ export default function MultidimensionalFourierSeries() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>トネリの定理（3-3 測度論）より <InlineMath math="\displaystyle \int_Q|f| = \int|g|\cdot\int|h| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{T}^2)" /> である。<InlineMath math="e^{-i(mx + ny)} = e^{-imx}e^{-iny}" /> なので、フビニの定理より</p>
+                <p>トネリの定理（測度論）より <InlineMath math="\displaystyle \int_Q|f| = \int|g|\cdot\int|h| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{T}^2)" /> である。<InlineMath math="e^{-i(mx + ny)} = e^{-imx}e^{-iny}" /> なので、フビニの定理より</p>
                 <BlockMath math="\begin{aligned} c_{(m,n)}(f) &= \frac{1}{2\pi}\int_{-\pi}^{\pi}g(x)e^{-imx}dx \\ &\quad \times \frac{1}{2\pi}\int_{-\pi}^{\pi}h(y)e^{-iny}dy \\ &= c_m(g)\,c_n(h) \end{aligned}" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -83,7 +83,7 @@ export default function MultidimensionalFourierSeries() {
                 <p>であり、これは <InlineMath math="\mathbf{m} = \mathbf{n}" /> のとき 1、それ以外で 0 である。</p>
                 <p><b>最良近似</b>：<InlineMath math="\max_j|n_j| \le N" /> の指数関数の一次結合全体を <InlineMath math="T_N" /> とすると、Proposition 1.3-1 と同じ議論で、<InlineMath math="S_N f" /> は <InlineMath math="T_N" /> の中で <InlineMath math="f" /> に最も近く、<InlineMath math="\displaystyle \|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{\max|n_j|\le N}|c_{\mathbf{n}}|^2" /> である。</p>
                 <p><b>一様近似</b>：Lemma 1.3-1 の証明の核 <InlineMath math="k_N" /> を用いて <InlineMath math="K_N(\mathbf{t}) = k_N(t_1)\cdots k_N(t_d)" /> とおく。<InlineMath math="K_N \ge 0" />、平均値は 1 であり、<InlineMath math="K_N" /> は各変数について <InlineMath math="N" /> 次の三角多項式である。各変数について周期的な連続関数 <InlineMath math="g" /> に対して <InlineMath math="\displaystyle P_N(\mathbf{x}) = (2\pi)^{-d}\int_Q g(\mathbf{x} - \mathbf{t})K_N(\mathbf{t})\,d\mathbf{t}" /> は <InlineMath math="T_N" /> に属する。<InlineMath math="\max_j|t_j| \ge \delta" /> となる領域では、ある <InlineMath math="j" /> で <InlineMath math="|t_j| \ge \delta" /> なので、他の因子の平均値が 1 であることから、その領域上の <InlineMath math="(2\pi)^{-d}\int K_N" /> は <InlineMath math="d\cdot\sup_{\delta\le|t|\le\pi}k_N(t)" /> 以下であり、0 に収束する。あとは Lemma 1.3-1 と同様に、<InlineMath math="g" /> の一様連続性を使って <InlineMath math="P_N \to g" />（一様）を得る。</p>
-                <p><b>結論</b>：<InlineMath math="(-\pi, \pi)^d" /> にコンパクトな台を持つ連続関数は <InlineMath math="L^2(Q)" /> で稠密であり（3-3 測度論）、その周期延長は連続である。Theorem 1.3-1 の証明と同様に、一様近似と最良近似を組み合わせて <InlineMath math="\|f - S_N f\|_2 \to 0" /> を得る。これから完全性が従い、誤差の公式で <InlineMath math="N \to \infty" /> としてパーセバルの等式を得る。</p>
+                <p><b>結論</b>：<InlineMath math="(-\pi, \pi)^d" /> にコンパクトな台を持つ連続関数は <InlineMath math="L^2(Q)" /> で稠密であり（測度論）、その周期延長は連続である。Theorem 1.3-1 の証明と同様に、一様近似と最良近似を組み合わせて <InlineMath math="\|f - S_N f\|_2 \to 0" /> を得る。これから完全性が従い、誤差の公式で <InlineMath math="N \to \infty" /> としてパーセバルの等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

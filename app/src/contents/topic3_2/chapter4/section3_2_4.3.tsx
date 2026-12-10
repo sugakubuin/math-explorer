@@ -67,7 +67,7 @@ export default function CauchyIntegralTheorem() {
             </p>
 
             <ContentBox type="remark" title="グリーンの定理による証明との比較">
-                <p><InlineMath math="f = u + iv" /> の導関数 <InlineMath math="f'" /> が連続であると仮定すれば、<InlineMath math="u" />、<InlineMath math="v" /> は <InlineMath math="C^1" /> 級です。§4.1 で見た実の線積分による表示とグリーンの定理（3-1 ベクトル解析）を用いると、閉曲線 <InlineMath math="\gamma" /> が囲む領域 <InlineMath math="D" /> について</p>
+                <p><InlineMath math="f = u + iv" /> の導関数 <InlineMath math="f'" /> が連続であると仮定すれば、<InlineMath math="u" />、<InlineMath math="v" /> は <InlineMath math="C^1" /> 級です。§4.1 で見た実の線積分による表示とグリーンの定理（ベクトル解析）を用いると、閉曲線 <InlineMath math="\gamma" /> が囲む領域 <InlineMath math="D" /> について</p>
                 <BlockMath math="\begin{aligned} \oint_\gamma f\,dz &= \iint_D (-v_x - u_y)\,dx\,dy \\ &\quad + i\iint_D (u_x - v_y)\,dx\,dy \end{aligned}" />
                 <p className="mt-2">となり、C-R 方程式より両方の被積分関数は <InlineMath math="0" /> です。これは見通しのよい議論ですが、<InlineMath math="f'" /> の連続性を仮定しなければなりません。グルサの方法はこの仮定を必要とせず、複素微分可能性だけから出発します。その結果、§5.1 で「正則関数は自動的に何回でも微分できる」ことが導かれます。</p>
 

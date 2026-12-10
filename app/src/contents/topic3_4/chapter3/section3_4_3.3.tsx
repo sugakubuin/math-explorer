@@ -40,7 +40,7 @@ export default function ConvolutionTheoremSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="(x, y) \mapsto f(x - y)g(y)" /> は可測である（3-3 測度論）。トネリの定理と、<InlineMath math="x" /> についての平行移動不変性から</p>
+                <p>(1) <InlineMath math="(x, y) \mapsto f(x - y)g(y)" /> は可測である（測度論）。トネリの定理と、<InlineMath math="x" /> についての平行移動不変性から</p>
                 <BlockMath math="\begin{aligned} \iint|f(x - y)g(y)|\,dx\,dy &= \int|g(y)|\left(\int|f(x - y)|\,dx\right)dy \\ &= \|f\|_1\|g\|_1 < \infty \end{aligned}" />
                 <p>である。よってほとんどすべての <InlineMath math="x" /> で <InlineMath math="\int|f(x-y)g(y)|\,dy < \infty" /> であり、<InlineMath math="\|f * g\|_1 \le \iint|f(x-y)g(y)|\,dx\,dy = \|f\|_1\|g\|_1" /> である。絶対値を外して同じ計算をフビニの定理で行えば <InlineMath math="\int f * g = \int f\int g" /> を得る。</p>
                 <p>(2) <InlineMath math="y \mapsto x - y" /> と置換すると <InlineMath math="(f * g)(x) = \int f(y)g(x - y)\,dy = (g * f)(x)" /> である。結合律は、三重積分 <InlineMath math="\iint f(x - y - z)g(z)h(y)\,dz\,dy" /> が (1) と同じ評価で絶対収束することから、フビニの定理で積分の順序を交換し、変数を置換して示される。</p>
@@ -106,11 +106,11 @@ export default function ConvolutionTheoremSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="F(x, y) = |f(x - y) - f(x)|" /> とする。<InlineMath math="p > 1" /> のとき、測度 <InlineMath math="|K_\varepsilon(y)|dy" /> に関するヘルダーの不等式（3-3 測度論）から</p>
+                <p>(1) <InlineMath math="F(x, y) = |f(x - y) - f(x)|" /> とする。<InlineMath math="p > 1" /> のとき、測度 <InlineMath math="|K_\varepsilon(y)|dy" /> に関するヘルダーの不等式（測度論）から</p>
                 <BlockMath math="\begin{aligned} &\left(\int F(x, y)|K_\varepsilon(y)|\,dy\right)^p \\ &\quad\le \|K\|_1^{p-1}\int F(x, y)^p|K_\varepsilon(y)|\,dy \end{aligned}" />
                 <p>である（<InlineMath math="p = 1" /> では等号）。<InlineMath math="\int K_\varepsilon = 1" /> から <InlineMath math="|(K_\varepsilon * f)(x) - f(x)| \le \int F(x, y)|K_\varepsilon(y)|\,dy" /> なので、<InlineMath math="x" /> で積分してトネリの定理を使い、<InlineMath math="y = \varepsilon z" /> と置換すると</p>
                 <BlockMath math="\begin{aligned} &\|K_\varepsilon * f - f\|_p^p \\ &\quad\le \|K\|_1^{p-1}\int\|\tau_{\varepsilon z}f - f\|_p^p\,|K(z)|\,dz \end{aligned}" />
-                <p>を得る（<InlineMath math="\tau_yf(x) = f(x - y)" />）。被積分関数は <InlineMath math="2^p\|f\|_p^p|K(z)|" /> で抑えられ、平行移動の <InlineMath math="L^p" /> 連続性（3-3 測度論）より各 <InlineMath math="z" /> で 0 に収束するので、優収束定理より右辺は 0 に収束する。同じ計算を <InlineMath math="F(x, y) = |f(x - y)|" /> で行えば <InlineMath math="K_\varepsilon * f" /> がほとんど至るところ定まることと <InlineMath math="\|K_\varepsilon * f\|_p \le \|K\|_1\|f\|_p" /> が得られる。</p>
+                <p>を得る（<InlineMath math="\tau_yf(x) = f(x - y)" />）。被積分関数は <InlineMath math="2^p\|f\|_p^p|K(z)|" /> で抑えられ、平行移動の <InlineMath math="L^p" /> 連続性（測度論）より各 <InlineMath math="z" /> で 0 に収束するので、優収束定理より右辺は 0 に収束する。同じ計算を <InlineMath math="F(x, y) = |f(x - y)|" /> で行えば <InlineMath math="K_\varepsilon * f" /> がほとんど至るところ定まることと <InlineMath math="\|K_\varepsilon * f\|_p \le \|K\|_1\|f\|_p" /> が得られる。</p>
                 <p>(2) <InlineMath math="M = \sup|f|" /> とし、<InlineMath math="\eta > 0" /> とする。連続性から <InlineMath math="|y| < \delta" /> で <InlineMath math="|f(x_0 - y) - f(x_0)| < \eta" /> となる <InlineMath math="\delta" /> を取ると</p>
                 <BlockMath math="\begin{aligned} &|(K_\varepsilon * f)(x_0) - f(x_0)| \\ &\quad\le \eta\|K\|_1 + 2M\int_{|y|\ge\delta}|K_\varepsilon(y)|\,dy \\ &\quad= \eta\|K\|_1 + 2M\int_{|z|\ge\delta/\varepsilon}|K(z)|\,dz \end{aligned}" />
                 <p>である。最後の積分は <InlineMath math="\varepsilon \to 0" /> で 0 に収束する（優収束定理）。<InlineMath math="\eta" /> は任意なので主張が従う。一様連続なら <InlineMath math="\delta" /> を <InlineMath math="x_0" /> によらずに取れるので、収束は一様である。</p>

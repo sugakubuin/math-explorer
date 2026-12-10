@@ -140,7 +140,7 @@ export default function LegendreEquationsAndPolynomials() {
             <ContentBox type="remark" title="ルジャンドル多項式の応用">
                 <p>軸対称なラプラス方程式の解は、球座標で <InlineMath math="r^nP_n(\cos\theta)" /> と <InlineMath math="r^{-n-1}P_n(\cos\theta)" /> の重ね合わせで表されます。たとえば点 <InlineMath math="z = 1" /> にある単位電荷のポテンシャルは、<InlineMath math="r < 1" /> で</p>
                 <BlockMath math="\frac{1}{\sqrt{1 - 2r\cos\theta + r^2}} = \sum_{n=0}^{\infty}r^nP_n(\cos\theta)" />
-                <p>と展開されます（多重極展開）。<InlineMath math="P_n" /> を一般化した球面調和関数は、量子力学の角運動量や地球の重力場の記述に使われます（特殊関数論（4-4））。</p>
+                <p>と展開されます（多重極展開）。<InlineMath math="P_n" /> を一般化した球面調和関数は、量子力学の角運動量や地球の重力場の記述に使われます（特殊関数論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.5 のまとめ">

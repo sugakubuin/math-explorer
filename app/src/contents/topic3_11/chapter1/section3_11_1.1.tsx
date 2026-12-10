@@ -6,7 +6,7 @@ export default function DualSpaceAndDualBasis() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                多重線形代数は、複数のベクトルを変数とする線形な対象を扱う理論です。その出発点は、ベクトルを数に変える線形写像、すなわち線形形式の空間（双対空間）です。この章では 2-1 線形代数学II の Chapter 4 で学んだ双対空間を復習し、以後の章で使う記号（上付き添字と下付き添字）を整えます。本トピックを通して、<InlineMath math="K" /> は体、ベクトル空間は特に断らない限り <InlineMath math="K" /> 上の有限次元ベクトル空間とします。
+                多重線形代数は、複数のベクトルを変数とする線形な対象を扱う理論です。その出発点は、ベクトルを数に変える線形写像、すなわち線形形式の空間（双対空間）です。この章では双対空間（2-1 線形代数学II Chapter 4）を復習し、以後の章で使う記号（上付き添字と下付き添字）を整えます。本トピックを通して、<InlineMath math="K" /> は体、ベクトル空間は特に断らない限り <InlineMath math="K" /> 上の有限次元ベクトル空間とします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -2,130 +2,130 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SchwarzLemma() {
+export default function PoissonIntegralAndHarnack() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                複素解析において、単位円板から単位円板への正則写像の振る舞いを極めて強力に制限する基本定理があります。それが「シュワルツの補題（Schwarz Lemma）」です。この定理は、直感的に言えば「単位円板上の正則写像は、中心を固定する限り、絶対に外側へ膨張することができない（縮小写像である）」という幾何学的な事実を述べており、本章で学ぶ「双曲幾何」の出発点となります。
-            </p>
+            <p className="leading-relaxed">調和関数は正則関数の実部として現れ、定常な温度や静電ポテンシャルを表します。この章では、境界値を指定して調和関数を求めるディリクレ問題を扱います。本節ではまず円板の場合を解き、調和関数の列の性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツの補題</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">円板のディリクレ問題</h2>
+            <p className="leading-relaxed">領域 <InlineMath math="D" /> 上の <InlineMath math="C^2" /> 級の実関数 <InlineMath math="u" /> が <InlineMath math="\Delta u = 0" /> を満たすとき調和というのでした。円板では局所的に <InlineMath math="u = \mathrm{Re}\,f" />（<InlineMath math="f" /> は正則）と書けるので、平均値の性質と最大値原理が成り立ちます。</p>
 
-            <p>
-                「補題」という謙虚な名前がついていますが、その応用範囲と影響力は計り知れません。
-            </p>
+            <ContentBox type="definition" title="Definition 5.1-1 (ポアソン核)">
+                <p><InlineMath math="0 \le r < 1" /> と実数 <InlineMath math="\theta" /> に対し</p>
+                <BlockMath math="P_r(\theta) = \frac{1 - r^2}{1 - 2r\cos\theta + r^2}" />
+                <p>を<b>ポアソン核（Poisson kernel）</b>という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title={<span>Theorem 5.1-1 (シュワルツの補題)</span>}>
-                <p>
-                    <InlineMath math="f : \mathbb{D} \to \mathbb{D}" /> を、単位円板 <InlineMath math="\mathbb{D} = \{z \mid |z| < 1\}" /> から <InlineMath math="\mathbb{D}" /> 自身への正則写像とする。
-                    さらに、原点を固定する（<InlineMath math="f(0) = 0" />）と仮定する。このとき、以下の2つの不等式が必ず成り立つ。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><InlineMath math="\mathbb{D}" /> 内のすべての点 <InlineMath math="z" /> において、<InlineMath math="|f(z)| \leq |z|" />。</li>
-                    <li>原点における微分係数について、<InlineMath math="|f'(0)| \leq 1" />。</li>
-                </ol>
-                <p>
-                    さらに、もしある <InlineMath math="z_0 \neq 0" /> において <InlineMath math="|f(z_0)| = |z_0|" /> が成り立つか、あるいは原点で <InlineMath math="|f'(0)| = 1" /> が成り立つならば、<InlineMath math="f" /> は単なる回転（すなわち、ある実数 <InlineMath math="\theta" /> が存在して <InlineMath math="f(z) = e^{i\theta}z" />）に厳密に限られる。
-                </p>
+            <ContentBox type="example" title="Example 5.1-1 (核の値)">
+                <p><InlineMath math="r = 0" /> では <InlineMath math="P_0 \equiv 1" /> である。<InlineMath math="r = 1/2" /> では <InlineMath math="P_{1/2}(0) = 3" />、<InlineMath math="P_{1/2}(\pi) = 1/3" /> である。<InlineMath math="r \to 1" /> で <InlineMath math="\theta = 0" /> の値は発散し、他の <InlineMath math="\theta" /> では <InlineMath math="0" /> に近づく。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ポアソン核は正則関数の実部です。これが調和性の理由になります。</p>
+
+            <ContentBox type="proposition" title="Proposition 5.1-1 (ポアソン核の性質)">
+                <p><InlineMath math="z = re^{i\phi}" /> とすると次が成り立つ。</p>
+                <p>(1) 次の表示をもち、とくに正の値をとる。</p>
+                <BlockMath math="P_r(\phi - t) = \mathrm{Re}\,\frac{e^{it} + z}{e^{it} - z}" />
+                <p>(2) 平均は <InlineMath math="1" /> である。</p>
+                <BlockMath math="\frac{1}{2\pi}\int_0^{2\pi} P_r(t)\,dt = 1" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f(0) = 0" /> であることから、<InlineMath math="f(z)" /> のマクローリン展開は <InlineMath math="f(z) = a_1 z + a_2 z^2 + \cdots" /> のように定数項を持たない。
-                    したがって、新しい関数 <InlineMath math="g(z)" /> を次のように定義する。
-                </p>
-                <BlockMath math="g(z) = \begin{cases} \frac{f(z)}{z} & (z \neq 0) \\ f'(0) & (z = 0) \end{cases}" />
-                <p>
-                    <InlineMath math="z=0" /> で除去可能特異点を持つため、<InlineMath math="g(z)" /> は <InlineMath math="\mathbb{D}" /> 全体で正則な関数となる。
-                </p>
-                <p>
-                    <InlineMath math="0 < r < 1" /> なる任意の半径 <InlineMath math="r" /> をとり、閉円板 <InlineMath math="|z| \leq r" /> 上で最大値原理を適用する。境界 <InlineMath math="|z| = r" /> 上において、仮定より <InlineMath math="|f(z)| < 1" /> なので、
-                </p>
-                <BlockMath math="|g(z)| = \frac{|f(z)|}{|z|} < \frac{1}{r}" />
-                <p>
-                    が成り立つ。最大値原理より、内部 <InlineMath math="|z| \leq r" /> でも <InlineMath math="|g(z)| < 1/r" /> である。
-                    ここで <InlineMath math="r \to 1" /> の極限をとると、<InlineMath math="\mathbb{D}" /> 内のすべての点において
-                </p>
-                <BlockMath math="|g(z)| \leq 1" />
-                <p>
-                    が得られる。これに <InlineMath math="|z|" /> をかければ <InlineMath math="|f(z)| \leq |z|" /> を得て、<InlineMath math="z=0" /> を代入すれば <InlineMath math="|f'(0)| \leq 1" /> を得る。
-                </p>
-                <p>
-                    等号成立条件について：もしある <InlineMath math="z_0 \in \mathbb{D}" /> で <InlineMath math="|f(z_0)| = |z_0|" /> または <InlineMath math="|f'(0)| = 1" /> ならば、それは <InlineMath math="g(z)" /> が領域内部のどこかで最大値 <InlineMath math="1" /> を取ったことを意味する。
-                    最大値原理により、内部で最大値を取る正則関数は定数関数しかないので、<InlineMath math="g(z) \equiv c" /> （定数）であり、かつ <InlineMath math="|c| = 1" /> となる。よって <InlineMath math="c = e^{i\theta}" /> と書け、<InlineMath math="f(z) = e^{i\theta}z" /> が結論される。
-                </p>
+                <p>(1) 分母に <InlineMath math="e^{-it} - \overline{z}" /> を掛けると、実部は <InlineMath math="(1 - r^2)/|e^{it} - z|^2" /> で、<InlineMath math="|e^{it} - z|^2 = 1 - 2r\cos(\phi - t) + r^2" /> である。</p>
+                <p>(2) <InlineMath math="\displaystyle (e^{it}+z)/(e^{it}-z) = 1 + 2\sum_{n \ge 1} z^n e^{-int}" /> は <InlineMath math="t" /> について一様収束する。項別に積分すると定数項 <InlineMath math="1" /> だけが残る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">これで境界値問題が解けます。</p>
 
-            <ContentBox type="example" title="Example 5.1-1">
-                <p>
-                    関数 <InlineMath math="f(z) = z^2" /> を考えます。これは <InlineMath math="|z| < 1" /> のとき <InlineMath math="|z|^2 < 1" /> なので <InlineMath math="\mathbb{D} \to \mathbb{D}" /> の正則写像であり、<InlineMath math="f(0) = 0" /> を満たします。
-                </p>
-                <p>
-                    定理の不等式を確認すると、確かに <InlineMath math="|z|^2 \leq |z|" /> （<InlineMath math="|z| < 1" />のとき）が成り立っています。<InlineMath math="|z| \neq 0" /> では必ず <InlineMath math="|z|^2 < |z|" /> と真に小さくなるため、この写像は「回転」ではなく、各点をより原点に近い側へと「縮小」させていることがわかります。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツの補題の系</h2>
-
-            <p>
-                「原点が原点に移る」という条件は特定の状況に限られるように見えますが、§4.2 で学んだ「メビウス変換」を使って好きな点を原点に持ってきてからシュワルツの補題を適用し、また戻すという操作を行うことで、任意の点に関する強力な不等式に一般化できます。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Corollary 5.1-1 (一般の2点の距離評価)</span>}>
-                <p>
-                    <InlineMath math="f : \mathbb{D} \to \mathbb{D}" /> が正則で、ある点 <InlineMath math="a \in \mathbb{D}" /> を <InlineMath math="f(a) = 0" /> へ写す（零点である）とする。このとき、任意の点 <InlineMath math="z \in \mathbb{D}" /> において
-                </p>
-                <BlockMath math="|f(z)| \leq \left| \frac{z - a}{1 - \bar{a}z} \right|" />
-                <p>
-                    が成り立つ。
-                </p>
+            <ContentBox type="theorem" title="Theorem 5.1-1 (ポアソン積分)">
+                <p><InlineMath math="g" /> を単位円周上の連続な実関数とする。</p>
+                <BlockMath math="u(re^{i\phi}) = \frac{1}{2\pi}\int_0^{2\pi} P_r(\phi - t)\,g(e^{it})\,dt" />
+                <p>は <InlineMath math="\mathbb{D}" /> で調和で、円周上で <InlineMath math="g" /> とすると <InlineMath math="\overline{\mathbb{D}}" /> で連続になる。そのような調和関数は一意である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="a" /> を原点に移す <InlineMath math="\mathbb{D}" /> の自己同型（メビウス変換）を
-                </p>
-                <BlockMath math="\varphi_a(z) = \frac{z - a}{1 - \bar{a}z}" />
-                <p>
-                    とする。この変換は逆変換 <InlineMath math="\varphi_{-a}" /> を持ち、双正則である。合成関数 <InlineMath math="F(w) = f(\varphi_{-a}(w))" /> を考える。（ここで <InlineMath math="w = \varphi_a(z)" /> すなわち <InlineMath math="z = \varphi_{-a}(w)" />）。
-                </p>
-                <p>
-                    <InlineMath math="F : \mathbb{D} \to \mathbb{D}" /> であり、<InlineMath math="F(0) = f(a) = 0" /> を満たす。ここへシュワルツの補題を適用すれば、<InlineMath math="|F(w)| \leq |w|" /> となる。<InlineMath math="w = \varphi_a(z)" /> を元に戻せば、
-                </p>
-                <BlockMath math="|f(z)| \leq |\varphi_a(z)| = \left| \frac{z - a}{1 - \bar{a}z} \right|" />
-                <p>
-                    が得られる。
-                </p>
+                <p>Proposition 5.1-1 (1) より <InlineMath math="u" /> は <InlineMath math="z" /> の正則関数の実部だから調和である。境界点 <InlineMath math="e^{i\phi_0}" /> で連続性を示す。(2) より</p>
+                <BlockMath math="u(z) - g(e^{i\phi_0}) = \frac{1}{2\pi}\int P_r(\phi - t)\,(g(e^{it}) - g(e^{i\phi_0}))\,dt" />
+                <p>である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="|t - \phi_0| < \delta" /> で差は <InlineMath math="\varepsilon" /> 未満である。この範囲の寄与は <InlineMath math="\varepsilon" /> 以下である。残りの範囲では、<InlineMath math="\phi" /> が <InlineMath math="\phi_0" /> に近いとき <InlineMath math="|\phi - t| \ge \delta/2" /> で、<InlineMath math="P_r(\phi - t)" /> は <InlineMath math="r \to 1" /> で一様に <InlineMath math="0" /> に近づく。</p>
+                <p>一意性は、2つの解の差が境界で <InlineMath math="0" /> の調和関数なので、最大値原理と最小値原理より <InlineMath math="0" /> となることによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="z = a + R\zeta" /> と変数を変えれば、任意の円板 <InlineMath math="|z - a| < R" /> でも同様です。</p>
 
-            <ContentBox type="example" title="Example 5.1-2">
-                <p>
-                    単位円板上で正則な <InlineMath math="f(z)" /> が、<InlineMath math="|f(z)| < 1" /> を満たし、かつ <InlineMath math="f(1/2) = 0" /> であると分かっているとします。このとき、原点 <InlineMath math="z = 0" /> における関数値の絶対値はどう抑えられるでしょうか。
-                </p>
-                <p>
-                    Corollary 5.1-1 に <InlineMath math="a = 1/2" />, <InlineMath math="z = 0" /> を代入すると、
-                </p>
-                <BlockMath math="|f(0)| \leq \left| \frac{0 - 1/2}{1 - (1/2)(0)} \right| = \frac{1}{2}" />
-                <p>
-                    となります。つまり、「<InlineMath math="1/2" /> で <InlineMath math="0" /> になる関数は、<InlineMath math="0" /> の場所で急に <InlineMath math="1" /> に近い値を取ることは不可能（<InlineMath math="1/2" /> 以下にしかなれない）」という非常に強い制限がかかっていることが計算からわかります。
-                </p>
+            <ContentBox type="example" title="Example 5.1-2 (単純な境界値)">
+                <p>境界値 <InlineMath math="g(e^{it}) = \cos 2t" /> の解は <InlineMath math="u = \mathrm{Re}\,z^2 = r^2\cos 2\phi" /> である。一般に有限和 <InlineMath math="\displaystyle g = \sum_{|n| \le N} c_n e^{int}" /> の解は <InlineMath math="\displaystyle \sum_{|n| \le N} c_n r^{|n|}e^{in\phi}" /> となる。</p>
             </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">平均値の性質による特徴づけ</h2>
+            <p className="leading-relaxed">調和性は、微分を使わずに平均値の性質で表せます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.1-2 (平均値の性質の逆)">
+                <p><InlineMath math="D" /> 上の連続な実関数 <InlineMath math="u" /> が、<InlineMath math="\overline{D(a,r)} \subset D" /> となる十分小さいすべての <InlineMath math="r" /> で</p>
+                <BlockMath math="u(a) = \frac{1}{2\pi}\int_0^{2\pi} u(a + re^{it})\,dt" />
+                <p>を満たせば、<InlineMath math="u" /> は調和である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>閉円板 <InlineMath math="\overline{B} \subset D" /> をとり、境界値 <InlineMath math="u" /> をもつポアソン積分を <InlineMath math="v" /> とする。<InlineMath math="w = u - v" /> は <InlineMath math="B" /> で小さい半径の平均値の性質をもち、<InlineMath math="\partial B" /> で <InlineMath math="0" /> である。<InlineMath math="w" /> の最大値 <InlineMath math="M" /> が正だとすると、<InlineMath math="M" /> をとる点の集合は内部にあり、平均値の性質より開集合である。連続性より閉でもあるので <InlineMath math="B" /> 全体で <InlineMath math="w = M" /> となり、境界値 <InlineMath math="0" /> に反する。よって <InlineMath math="w \le 0" /> で、<InlineMath math="-w" /> にも同じ議論をして <InlineMath math="w = 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">したがって、調和関数の広義一様極限は調和です。平均値の等式は一様収束で保たれるからです。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ハルナックの原理</h2>
+            <p className="leading-relaxed">正の調和関数は、値の変動が強く制限されます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.1-3 (ハルナックの不等式)">
+                <p><InlineMath math="u \ge 0" /> が <InlineMath math="|z - a| < R" /> で調和ならば、<InlineMath math="|z - a| = r < R" /> で次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \frac{R - r}{R + r}\,u(a) &\le u(z) \\ &\le \frac{R + r}{R - r}\,u(a) \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>半径 <InlineMath math="\rho" />（<InlineMath math="r < \rho < R" />）の円板のポアソン積分で <InlineMath math="u" /> を表すと、核は <InlineMath math="(\rho - r)/(\rho + r)" /> 以上 <InlineMath math="(\rho + r)/(\rho - r)" /> 以下である。<InlineMath math="u \ge 0" /> だから、<InlineMath math="u(z)" /> は境界値の平均 <InlineMath math="u(a)" /> の対応する定数倍で上下から抑えられる。<InlineMath math="\rho \to R" /> とする。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この不等式から、単調な列の著しい性質が出ます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.1-4 (ハルナックの原理)">
+                <p><InlineMath math="u_n" /> を領域 <InlineMath math="D" /> の調和関数で <InlineMath math="u_1 \le u_2 \le \cdots" /> とする。このとき <InlineMath math="u_n" /> は調和関数に広義一様収束するか、各点で <InlineMath math="+\infty" /> に発散する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="v_{n,m} = u_n - u_m \ge 0" />（<InlineMath math="n > m" />）に Theorem 5.1-3 を使う。円板 <InlineMath math="D(a, R) \subset D" /> の半径 <InlineMath math="R/2" /> の部分で <InlineMath math="v(a)/3 \le v(z) \le 3v(a)" /> である。よって <InlineMath math="\displaystyle \lim u_n(a)" /> が有限なら近くの点でも有限で、収束は一様である。無限なら近くでも無限である。両者の集合はともに開で、<InlineMath math="D" /> は連結だから一方が全体になる。有限の場合、極限は調和関数の一様極限として調和である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">次節以降では、調和関数より小さい関数の上限として解を作ります。その際、この原理が決定的な役割を果たします。</p>
+
+            <ContentBox type="example" title="Example 5.1-3 (ハルナックの不等式の応用)">
+                <p><InlineMath math="\mathbb{C}" /> 全体で正の調和関数は定数である。実際、Theorem 5.1-3 で <InlineMath math="R \to \infty" /> とすると <InlineMath math="u(z) \le u(a)" /> かつ <InlineMath math="u(z) \ge u(a)" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="フーリエ級数との関係">
+                <p>ポアソン積分は、フーリエ級数の第 <InlineMath math="n" /> 項に <InlineMath math="r^{|n|}" /> を掛けて足し合わせることと同じです。これはアーベルの総和法と呼ばれます。連続関数のフーリエ級数はそのままでは各点収束しないことがありますが、アーベル和は常に元の関数に一様収束します。Theorem 5.1-1 はその主張を含んでいます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><b>シュワルツの補題</b>：<InlineMath math="\mathbb{D} \to \mathbb{D}" /> で原点を保つ正則写像は、円板を縮小させる（<InlineMath math="|f(z)| \leq |z|" />）。</li>
-                    <li>等式が成り立つのは、写像が単なる回転（等長変換）である場合に限られる。</li>
-                    <li>メビウス変換と組み合わせることで、原点以外の点に対する評価へと一般化できる。この評価が非ユークリッド幾何の距離概念へと直結する。</li>
+                    <li>円板のディリクレ問題はポアソン積分で一意に解ける（Theorem 5.1-1）。</li>
+                    <li>平均値の性質をもつ連続関数は調和である（Theorem 5.1-2）。</li>
+                    <li>正の調和関数はハルナックの不等式を満たす（Theorem 5.1-3）。</li>
+                    <li>調和関数の単調増加列は収束するか <InlineMath math="+\infty" /> に発散する（Theorem 5.1-4）。</li>
                 </ul>
             </ContentBox>
         </section>

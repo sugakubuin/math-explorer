@@ -130,7 +130,7 @@ export default function SectionVolumeForms() {
             <ContentBox type="remark" title="重積分の変数変換との関係">
                 <p>重積分の変数変換公式</p>
                 <BlockMath math="\int_{\Phi(D)} g(y)\, dy = \int_D g(\Phi(x))\, |\det J_\Phi(x)|\, dx" />
-                <p>（2-2 微分積分学II）に現れる <InlineMath math="|\det J_\Phi|" /> は、Theorem 5.2-1 の局所版です。滑らかな写像 <InlineMath math="\Phi" /> は各点の近くでヤコビ行列 <InlineMath math="J_\Phi(x)" /> による線形写像で近似され、微小な平行体の体積は <InlineMath math="|\det J_\Phi(x)|" /> 倍されます。また、ルベーグ測度 <InlineMath math="\mu" /> が可逆な線形変換 <InlineMath math="T" /> で <InlineMath math="\mu(T(E)) = |\det T|\, \mu(E)" /> と変化すること（3-3 測度論）も、同じ事実を測度論の言葉で述べたものです。</p>
+                <p>に現れる <InlineMath math="|\det J_\Phi|" /> は、Theorem 5.2-1 の局所版です。滑らかな写像 <InlineMath math="\Phi" /> は各点の近くでヤコビ行列 <InlineMath math="J_\Phi(x)" /> による線形写像で近似され、微小な平行体の体積は <InlineMath math="|\det J_\Phi(x)|" /> 倍されます。また、ルベーグ測度 <InlineMath math="\mu" /> が可逆な線形変換 <InlineMath math="T" /> で <InlineMath math="\mu(T(E)) = |\det T|\, \mu(E)" /> と変化すること（測度論）も、同じ事実を測度論の言葉で述べたものです。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.2 のまとめ">

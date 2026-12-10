@@ -153,7 +153,7 @@ export default function DivisibilityBasics() {
             </p>
 
             <ContentBox type="remark" title="整除関係は順序に近い">
-                <p>正の整数だけを考えると、整除関係 <InlineMath math="a \mid b" /> は、反射律（<InlineMath math="a \mid a" />）、推移律（Proposition 1.1-1）、反対称律（<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="a = b" />、Proposition 1.1-4）をみたします。このような関係を半順序といい、2-4 素朴集合論で学ぶ順序集合の典型例です。ただし大小関係 <InlineMath math="\leq" /> と違い、<InlineMath math="2" /> と <InlineMath math="3" /> のようにどちらもどちらを割り切らない組があります。負の数まで含めると反対称律は「符号を除いて」しか成り立たない点にも注意してください。</p>
+                <p>正の整数だけを考えると、整除関係 <InlineMath math="a \mid b" /> は、反射律（<InlineMath math="a \mid a" />）、推移律（Proposition 1.1-1）、反対称律（<InlineMath math="a \mid b" /> かつ <InlineMath math="b \mid a" /> ならば <InlineMath math="a = b" />、Proposition 1.1-4）をみたします。このような関係を半順序といい、素朴集合論で学ぶ順序集合の典型例です。ただし大小関係 <InlineMath math="\leq" /> と違い、<InlineMath math="2" /> と <InlineMath math="3" /> のようにどちらもどちらを割り切らない組があります。負の数まで含めると反対称律は「符号を除いて」しか成り立たない点にも注意してください。</p>
 
             </ContentBox>
 

@@ -1,110 +1,106 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function PicardAndMontelTheorems() {
+export default function RungeApproximationTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                ピカールの定理（特に大ピカール）の証明には、解析関数の驚異的な均一性を保証する「モンテルの定理」が深く関わっています。本節では、ピカールの定理が「正規族」の概念からどのように導かれるかの論理的な枠組みを概観し、その背後にある幾何学的な定理（ブロッホの定理）についても触れておきます。
-            </p>
+            <p className="leading-relaxed">円板上の正則関数はべき級数の部分和、つまり多項式で近似できます。円板でない領域ではどうでしょうか。ルンゲの定理は、有理関数ならば常に近似でき、多項式で近似できるかは領域の「穴」で決まることを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">正規族による証明の枠組み</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">有理関数による近似</h2>
+            <p className="leading-relaxed">まず、コンパクト集合の外側を通る経路でコーシーの積分公式を作ります。</p>
 
-            <p>
-                ピカールの定理の両方（大・小）は、「2つの値を避ける正則関数の族は正規族である」という強力な事実（モンテルの定理の強化形、§4.3）から統一的に導き出すことができます。この統一的な視点を持つことで、定理が魔法のような飛躍から、解析学の自然な帰結へと姿を変えます。
-            </p>
-
-            <p>
-                この議論を支えるもう一つの重要な幾何学的結果が、関数の「像の大きさ」を下から見積もる「ブロッホ（Bloch）の定理」です。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 7.3-1 (ブロッホの定理)">
-                <p>
-                    単位円板 <InlineMath math="\mathbb{D}" /> 上で正則な関数 <InlineMath math="f(z)" /> が、正規化条件 <InlineMath math="f(0) = 0" /> かつ <InlineMath math="f'(0) = 1" /> を満たすとする。
-                </p>
-                <p>
-                    このとき、<InlineMath math="f(z)" /> の像 <InlineMath math="f(\mathbb{D})" /> は、ある普遍的な定数 <InlineMath math="B > 0" /> （<b>ブロッホ定数</b>）を半径とする円板を必ず（完全な形で）内部に含む。
-                </p>
-                <p>
-                    すなわち、関数 <InlineMath math="f" /> は、どのような形であれ、少なくとも半径 <InlineMath math="B" /> の「的」を完全に覆い尽くすほどの広がりを必ず持つ。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-1 (コンパクト集合を囲む積分公式)">
+                <p><InlineMath math="K" /> を開集合 <InlineMath math="U" /> に含まれるコンパクト集合とする。<InlineMath math="U \setminus K" /> 内の有限個の線分 <InlineMath math="\sigma_1, \ldots, \sigma_N" /> があって、すべての <InlineMath math="f \in \mathcal{O}(U)" /> と <InlineMath math="z \in K" /> に対して次が成り立つ。</p>
+                <BlockMath math="f(z) = \sum_{j=1}^N \frac{1}{2\pi i}\int_{\sigma_j}\frac{f(\zeta)}{\zeta - z}\,d\zeta" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （証明の概略）<InlineMath math="f'(0) = 1" /> という条件から、原点の近くでは <InlineMath math="f" /> は局所的に単射（等角）であり、微小面積をほとんど変化させない。
-                </p>
-                <p>
-                    ここから、円板内の適当な点を選んで像の面積の拡大率を評価し、関数が単射となる最大の円板を切り出す面積的・幾何学的な議論を行う。正規族の議論（アスコリ-アルツェラの定理）を用いて極限操作を正当化することで、像の中に確実に含まれる円板の最大半径の「下限」<InlineMath math="B" /> が <InlineMath math="0" /> より真に大きいことが証明される。
-                </p>
+                <p>1辺 <InlineMath math="d" /> の正方形の格子をとり、<InlineMath math="\sqrt2\,d" /> が <InlineMath math="K" /> と <InlineMath math="\mathbb{C}\setminus U" /> の距離より小さいとする。<InlineMath math="K" /> と交わる閉正方形 <InlineMath math="Q_k" /> は有限個で、<InlineMath math="U" /> に含まれる。各 <InlineMath math="Q_k" /> の周を正の向きにたどる積分を足すと、2つの正方形が共有する辺は打ち消し合う。残る辺を <InlineMath math="\sigma_j" /> とする。残る辺は片側の正方形が <InlineMath math="K" /> と交わらないので、<InlineMath math="K" /> と交わらない。<InlineMath math="z" /> がある <InlineMath math="Q_k" /> の内部にあれば、コーシーの積分公式とコーシーの定理より和は <InlineMath math="f(z)" /> になる。格子線上の <InlineMath math="z" /> については連続性による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">積分をリーマン和で置き換えると、有理関数が現れます。残る問題は極の位置を動かすことです。</p>
 
-            <ContentBox type="example" title="Example 7.3-1">
-                <p>
-                    ブロッホ定数 <InlineMath math="B" /> の正確な値は現在でもわかっていませんが、下限としては <InlineMath math="B \geq \sqrt{3}/4 \approx 0.433" /> であることが知られています。上限については <InlineMath math="B \leq \Gamma(1/3)\Gamma(11/12) / (\sqrt{3}\Gamma(1/4)) \approx 0.4719" /> （アールフォルスらによる計算）と見積もられており、おそらくこれが真の値だろうと予想されています。単なる存在定理でありながら、この定数が現代数学の未解決問題として残っているのは非常に興味深い点です。
-                </p>
+            <ContentBox type="lemma" title="Lemma 7.3-2 (極の移動)">
+                <p><InlineMath math="V" /> を <InlineMath math="\hat{\mathbb{C}} \setminus K" /> の連結成分、<InlineMath math="b \in V" /> とする。任意の <InlineMath math="a \in V" /> に対し、<InlineMath math="1/(z-a)" /> は <InlineMath math="K" /> 上で、極が <InlineMath math="b" /> のみの有理関数で一様近似できる（<InlineMath math="b = \infty" /> のときは多項式）。</p>
             </ContentBox>
 
-            <p>
-                「微分が1である以上、どうしてもこれだけの領域を塗りつぶしてしまう（避けることができない）」というこの幾何学的な「硬さ」が、ピカールの定理の「値を避けることができない」という性質の直接的な原動力となります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="A" /> を主張が成り立つ有限の <InlineMath math="a \in V" /> の全体とする。近似できる関数の全体は、和、積、一様極限で閉じる。<InlineMath math="a \in A" /> と <InlineMath math="|c - a| < \mathrm{dist}(a, K)" /> なる <InlineMath math="c" /> に対し</p>
+                <BlockMath math="\frac{1}{z - c} = \sum_{n=0}^\infty \frac{(c-a)^n}{(z-a)^{n+1}}" />
+                <p>は <InlineMath math="K" /> 上一様収束するので <InlineMath math="c \in A" /> である。逆に <InlineMath math="c \in V" /> が <InlineMath math="A" /> の点の極限なら、十分近い <InlineMath math="a \in A" /> について <InlineMath math="|c - a| < \mathrm{dist}(a,K)" /> だから <InlineMath math="c \in A" /> である。よって <InlineMath math="A" /> は <InlineMath math="V \setminus \{\infty\}" /> で開かつ閉である。</p>
+                <p>空でないことを示す。<InlineMath math="b \ne \infty" /> なら <InlineMath math="b \in A" /> である。<InlineMath math="b = \infty" /> なら、<InlineMath math="\displaystyle |a| > \max_K|z|" /> のとき <InlineMath math="\displaystyle 1/(z-a) = -\sum z^n/a^{n+1}" /> が <InlineMath math="K" /> 上一様収束するので <InlineMath math="a \in A" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">2つの補題を合わせます。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.3-1 (ルンゲの定理)">
+                <p><InlineMath math="K" /> をコンパクト集合、<InlineMath math="E \subset \hat{\mathbb{C}} \setminus K" /> は <InlineMath math="\hat{\mathbb{C}} \setminus K" /> のすべての連結成分と交わるとする。<InlineMath math="K" /> の近傍で正則な <InlineMath math="f" /> は、極が <InlineMath math="E" /> に含まれる有理関数により <InlineMath math="K" /> 上で一様近似できる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Lemma 7.3-1 の各積分は、<InlineMath math="\zeta" /> と <InlineMath math="z" /> の距離が下から抑えられるので、リーマン和により <InlineMath math="z \in K" /> について一様に近似できる。リーマン和は <InlineMath math="c/(\zeta_k - z)" /> の和である。各 <InlineMath math="\zeta_k" /> は <InlineMath math="\hat{\mathbb{C}} \setminus K" /> のある成分に属し、そこに <InlineMath math="E" /> の点 <InlineMath math="b" /> がある。Lemma 7.3-2 より極を <InlineMath math="b" /> に移せる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">穴がなければ、極をすべて無限遠に追いやれます。</p>
+
+            <ContentBox type="corollary" title="Corollary 7.3-1 (多項式近似)">
+                <p><InlineMath math="\hat{\mathbb{C}} \setminus K" /> が連結ならば、<InlineMath math="K" /> の近傍で正則な関数は <InlineMath math="K" /> 上で多項式により一様近似できる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="E = \{\infty\}" /> として Theorem 7.3-1 を適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">穴があると、多項式では近似できません。</p>
+
+            <ContentBox type="example" title={<span>Example 7.3-1 (円周上の <InlineMath math="1/z" />)</span>}>
+                <p><InlineMath math="K = \{|z| = 1\}" /> では、<InlineMath math="\oint 1/z\,dz = 2\pi i" /> だが、多項式の積分は <InlineMath math="0" /> である。一様近似できれば積分も収束するはずなので、<InlineMath math="1/z" /> は多項式で近似できない。極 <InlineMath math="0" /> を許せば、<InlineMath math="1/z" /> 自身がある。</p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">証明の論理的構造</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">単連結性との関係</h2>
+            <p className="leading-relaxed">領域全体での近似可能性は、単連結性を特徴づけます。</p>
 
-            <p>
-                正規族の概念を軸としたとき、ピカールの定理の対偶的な証明の流れは次のように美しく整理されます。
-            </p>
-
-            <ContentBox type="remark" title="証明の論理的フロー">
-                <p>
-                    <b>小ピカールの定理への流れ：</b>
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li>関数 <InlineMath math="f" /> が全平面 <InlineMath math="\mathbb{C}" /> で <InlineMath math="0" /> と <InlineMath math="1" /> の2つの値を避ける整関数だと仮定する。</li>
-                    <li>関数族 <InlineMath math="\{f_n(z) = f(nz)\}" /> を考える。これらはすべて <InlineMath math="0, 1" /> を避けるため、モンテルの定理の強化形により正規族となる。</li>
-                    <li>正規族であることから、全平面上で有界な部分列を得るか（この場合リューヴィルの定理より定数）、あるいは一様に無限大へ発散するか（この場合 <InlineMath math="1/f" /> に対してリューヴィルを適用し定数）のどちらかしかない。</li>
-                    <li>いずれにせよ、<InlineMath math="f" /> は定数になる。</li>
-                </ol>
-                <p>
-                    <b>大ピカールの定理への流れ：</b>
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li>関数 <InlineMath math="f" /> が真性特異点 <InlineMath math="z=0" /> の近傍で <InlineMath math="0" /> と <InlineMath math="1" /> を避けると仮定する。</li>
-                    <li>穴あき円板をスケーリングした関数族 <InlineMath math="\{f_n(z) = f(z/2^n)\}" /> も <InlineMath math="0, 1" /> を避けるため正規族である。</li>
-                    <li>正規族の極限の振る舞いを通じて、元の関数 <InlineMath math="f" /> が原点に向かって「有界なままで近づく」か「確定的な速度で無限大に発散する」ことのいずれかが導かれる。</li>
-                    <li>これは原点が除去可能特異点か極であることを意味し、真性特異点であることに矛盾する。よって避けられる値は1つ以下である。</li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 7.3-2 (単連結領域の多項式近似)">
+                <p><InlineMath math="D" /> が単連結領域ならば、任意の <InlineMath math="f \in \mathcal{O}(D)" /> は多項式の列で <InlineMath math="D" /> 上広義一様近似できる。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.3-2">
-                <p>
-                    より直接的にブロッホの定理から小ピカールをイメージしてみましょう。もし整関数 <InlineMath math="f" /> が定数でなく（<InlineMath math="f'(z_0) \neq 0" />）、かつ多くの値を避けるとします。
-                </p>
-                <p>
-                    全平面で定義されているため、無限に広がる定義域から切り出した大きな円板上でブロッホの定理などをスケーリングして適用すると、<InlineMath math="f" /> の像のなかに「いくらでも大きな半径の完全な（穴の空いていない）円盤」が含まれなければならなくなります。
-                </p>
-                <p>
-                    しかし、もし <InlineMath math="f" /> が <InlineMath math="0, 1" /> といった特定の「点」を像として持たない場合、像に含まれる円盤の大きさがその「穴」の間隔によって制限されてしまい、「いくらでも大きな円盤を含める」ことと矛盾します。結果として、2つの値を避けたままで空間全域に正則に広がることは位相幾何学的に不可能となります。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>まず <InlineMath math="\hat{\mathbb{C}} \setminus D" /> は連結である。そうでなければ、<InlineMath math="\infty" /> を含まない側のコンパクトな部分 <InlineMath math="A \subset \mathbb{C}\setminus D" /> がある。Lemma 7.3-1 の格子の構成を <InlineMath math="A" /> に適用すると、<InlineMath math="D" /> 内の閉折れ線の組で <InlineMath math="A" /> の点 <InlineMath math="a" /> を回転数 <InlineMath math="1" /> で回るものが得られ、<InlineMath math="\oint dz/(z-a) \ne 0" /> となる。これは単連結領域のコーシーの定理に反する。</p>
+                <p>次に <InlineMath math="K_n = \{|z| \le n, \mathrm{dist}(z, \mathbb{C}\setminus D) \ge 1/n\}" /> とする。<InlineMath math="\hat{\mathbb{C}}\setminus K_n" /> の各成分は <InlineMath math="\hat{\mathbb{C}} \setminus D" /> の点を含む。実際、除かれる点は <InlineMath math="|z| > n" /> か、<InlineMath math="D" /> の外の点を中心とする半径 <InlineMath math="1/n" /> の円板にあり、その円板や外部は <InlineMath math="K_n" /> と交わらない。<InlineMath math="\hat{\mathbb{C}}\setminus D" /> は連結なので、成分はただ1つである。Corollary 7.3-1 より、<InlineMath math="|f - q_n| < 1/n" />（<InlineMath math="K_n" /> 上）となる多項式 <InlineMath math="q_n" /> がある。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">逆に、多項式近似がすべての <InlineMath math="f" /> でできれば、閉曲線の積分が常に <InlineMath math="0" /> となり、単連結性が従います。ルンゲの定理は、直感に反する例も生み出します。</p>
 
-            <p>
-                このように、「値を避ける」という代数的な問題が、「像の大きさ」「正規性（まとまりの良さ）」という位相・幾何的な問題に帰着されるのが、複素解析の醍醐味です。この定性的な結果を、さらに「どのくらいの頻度で値を取るのか」と定量化したものが次節のネヴァンリンナ理論です。
-            </p>
+            <ContentBox type="example" title="Example 7.3-2 (各点収束の病理)">
+                <p>各点で次の極限をもつ多項式の列 <InlineMath math="q_n" /> が存在する。<InlineMath math="q_n(0) \to 1" />、<InlineMath math="z \ne 0" /> では <InlineMath math="q_n(z) \to 0" />。実際、次の3つの部分の和を <InlineMath math="K_n" /> とする。原点1点、線分 <InlineMath math="[1/n, n]" />、そして <InlineMath math="|z| \le n" /> のうち半直線 <InlineMath math="[0,\infty)" /> から <InlineMath math="1/n" /> 以上離れた部分である。3つは互いに離れ、<InlineMath math="\hat{\mathbb{C}} \setminus K_n" /> は連結である。原点の近くで <InlineMath math="1" />、残りの近くで <InlineMath math="0" /> となる正則関数に Corollary 7.3-1 を使い、<InlineMath math="K_n" /> 上の誤差が <InlineMath math="1/n" /> 未満の <InlineMath math="q_n" /> をとる。各点 <InlineMath math="z \ne 0" /> は大きな <InlineMath math="n" /> で後の2つの部分に入る。極限関数は原点で不連続で、収束は広義一様でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="メルゲリャンの定理">
+                <p>ルンゲの定理は <InlineMath math="K" /> の近傍で正則な関数を扱いました。メルゲリャンは1951年に、補集合が連結なコンパクト集合上で連続かつ内部で正則な関数なら、多項式で一様近似できることを示しました。<InlineMath math="K" /> が線分の場合はワイエルシュトラスの多項式近似定理になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ピカールの定理は大・小ともに、モンテルの定理の強化形（2値を避ける族は正規族）への帰着によって統一的かつ見通しよく証明される。</li>
-                    <li>ブロッホの定理は、正則関数（微分が <InlineMath math="0" /> でない点において）の像が常に一定サイズ以上の完全な円板を含むことを保証し、正則関数の「硬さ」を幾何学的に表現している。</li>
-                    <li>正規族という枠組みを得ることで、関数の極限操作が解析的に正当化され、特異点や全平面といった極端な状況下での決定的な論理（リューヴィルへの帰着など）が機能する。</li>
+                    <li>コンパクト集合上の正則関数は有理関数で一様近似でき、極の位置は成分ごとに選べる（Theorem 7.3-1）。</li>
+                    <li>補集合が連結なら多項式で近似できる（Corollary 7.3-1）。</li>
+                    <li>単連結領域では多項式が広義一様収束の意味で稠密である（Theorem 7.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -146,7 +146,7 @@ export default function Section2_2_8_4() {
             </p>
 
             <ContentBox type="remark" title="曲面のグラフ表示との関係">
-                <p>勾配が等位面に直交するという性質は、グラフ <InlineMath math="z = f(x,y)" /> の接平面の公式を含んでいます。<InlineMath math="F(x,y,z) = z - f(x,y)" /> とおくと <InlineMath math="\nabla F = (-f_x, -f_y, 1)" /> であり、接平面の方程式は <InlineMath math="z - f(a,b) = f_x(a,b)(x - a) + f_y(a,b)(y - b)" /> となって、全微分可能性の定義で現れた接平面に一致します。この考え方は、3-14 微分幾何I における曲面論の出発点になります。</p>
+                <p>勾配が等位面に直交するという性質は、グラフ <InlineMath math="z = f(x,y)" /> の接平面の公式を含んでいます。<InlineMath math="F(x,y,z) = z - f(x,y)" /> とおくと <InlineMath math="\nabla F = (-f_x, -f_y, 1)" /> であり、接平面の方程式は <InlineMath math="z - f(a,b) = f_x(a,b)(x - a) + f_y(a,b)(y - b)" /> となって、全微分可能性の定義で現れた接平面に一致します。この考え方は、微分幾何における曲面論の出発点になります。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">

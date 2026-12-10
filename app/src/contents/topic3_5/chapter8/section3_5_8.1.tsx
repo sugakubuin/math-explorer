@@ -64,7 +64,7 @@ export default function HarmonicFunctionsIntro() {
             </p>
 
             <ContentBox type="remark" title="複素解析との接続">
-                <p>正則関数 <InlineMath math="f = u + iv" /> の実部と虚部はコーシー＝リーマンの方程式 <InlineMath math="u_x = v_y" />、<InlineMath math="u_y = -v_x" /> を満たすので、<InlineMath math="u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0" /> となり調和です（複素解析I（3-2））。<InlineMath math="x^2 - y^2 = \mathrm{Re}\,z^2" />、<InlineMath math="\log(x^2 + y^2) = 2\,\mathrm{Re}\log z" /> はその例です。等角写像で領域を変形しても調和性が保たれるので、2 次元の境界値問題の多くは複素解析で解けます。</p>
+                <p>正則関数 <InlineMath math="f = u + iv" /> の実部と虚部はコーシー＝リーマンの方程式 <InlineMath math="u_x = v_y" />、<InlineMath math="u_y = -v_x" /> を満たすので、<InlineMath math="u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0" /> となり調和です（複素解析）。<InlineMath math="x^2 - y^2 = \mathrm{Re}\,z^2" />、<InlineMath math="\log(x^2 + y^2) = 2\,\mathrm{Re}\log z" /> はその例です。等角写像で領域を変形しても調和性が保たれるので、2 次元の境界値問題の多くは複素解析で解けます。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -81,7 +81,7 @@ export default function HarmonicFunctionsIntro() {
 
             <ContentBox type="proof" title="Proof">
                 <p><b>共役調和関数。</b> <InlineMath math="P = -u_y" />、<InlineMath math="Q = u_x" /> とおくと <InlineMath math="Q_x - P_y = u_{xx} + u_{yy} = 0" /> である。円板 <InlineMath math="D" /> の中心 <InlineMath math="z_0" /> から点 <InlineMath math="(x, y)" /> まで、まず横に、次に縦に進む折れ線に沿って <InlineMath math="P\,dx + Q\,dy" /> を積分した値を <InlineMath math="v(x, y)" /> とする。<InlineMath math="Q_x = P_y" /> から、先に縦、次に横の順に進んでも同じ値になり（グリーンの定理）、<InlineMath math="v_x = P = -u_y" />、<InlineMath math="v_y = Q = u_x" /> である。</p>
-                <p><b>正則関数。</b> <InlineMath math="f = u + iv" /> は <InlineMath math="C^1" /> 級でコーシー＝リーマンの方程式を満たすので、<InlineMath math="D" /> で正則である（3-2 複素解析I）。</p>
+                <p><b>正則関数。</b> <InlineMath math="f = u + iv" /> は <InlineMath math="C^1" /> 級でコーシー＝リーマンの方程式を満たすので、<InlineMath math="D" /> で正則である（複素解析）。</p>
                 <p><b>展開。</b> 正則関数は <InlineMath math="D" /> でべき級数 <InlineMath math="f = \sum a_k(z - z_0)^k" /> に展開され、無限回微分可能である。<InlineMath math="u = \mathrm{Re}\,f" /> なので <InlineMath math="u" /> も <InlineMath math="C^\infty" /> 級である。また <InlineMath math="(z - z_0)^k = ((x - x_0) + i(y - y_0))^k" /> を二項展開すると、<InlineMath math="|x - x_0| + |y - y_0|" /> が収束半径より小さい範囲で級数は絶対収束するので、並べ替えて <InlineMath math="x - x_0" />、<InlineMath math="y - y_0" /> のべき級数が得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>

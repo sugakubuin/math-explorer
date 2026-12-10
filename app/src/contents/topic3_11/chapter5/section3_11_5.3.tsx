@@ -6,7 +6,7 @@ export default function SectionGramDeterminant() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                §5.2 の体積形式には定数倍の自由度があり、「単位体積」はどれか一つに決まりませんでした。内積があると、正規直交基底が張る立方体の体積を <InlineMath math="1" /> とすることで、体積形式が一つに定まります。この節では、計量から定まる体積形式を構成し、グラム行列式を使って体積を内積だけで表します。これにより、<InlineMath math="\mathbb{R}^3" /> の中の平行四辺形の面積のような、空間の次元より低い次元の体積も計算できるようになります。この節では <InlineMath math="V" /> を <InlineMath math="n" /> 次元実内積空間（2-1 Chapter 8）とし、内積を <InlineMath math="\langle \cdot, \cdot \rangle" /> と書きます。
+                §5.2 の体積形式には定数倍の自由度があり、「単位体積」はどれか一つに決まりませんでした。内積があると、正規直交基底が張る立方体の体積を <InlineMath math="1" /> とすることで、体積形式が一つに定まります。この節では、計量から定まる体積形式を構成し、グラム行列式を使って体積を内積だけで表します。これにより、<InlineMath math="\mathbb{R}^3" /> の中の平行四辺形の面積のような、空間の次元より低い次元の体積も計算できるようになります。この節では <InlineMath math="V" /> を <InlineMath math="n" /> 次元実内積空間（2-1 線形代数学II Chapter 8）とし、内積を <InlineMath math="\langle \cdot, \cdot \rangle" /> と書きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -149,7 +149,7 @@ export default function SectionGramDeterminant() {
             </p>
 
             <ContentBox type="remark" title="曲面積と体積要素">
-                <p>パラメータ表示された曲面 <InlineMath math="p(u, v)" /> の面積は <InlineMath math="\displaystyle \iint \sqrt{EG - F^2}\, du\, dv" /> で計算されます（3-1 ベクトル解析）。ここで <InlineMath math="E = \langle p_u, p_u \rangle" />、<InlineMath math="F = \langle p_u, p_v \rangle" />、<InlineMath math="G = \langle p_v, p_v \rangle" /> であり、<InlineMath math="EG - F^2" /> は接ベクトル <InlineMath math="p_u, p_v" /> のグラム行列式です。つまり、微小な平行四辺形の面積 <InlineMath math="\mathrm{vol}_2(p_u, p_v)" /> を足し合わせています。同様に、リーマン多様体の体積要素 <InlineMath math="\sqrt{\det g}\, dx^1 \wedge \cdots \wedge dx^n" /> は、Theorem 5.3-2 の後半を各点の接空間に適用したものです（微分幾何II（4-7））。</p>
+                <p>パラメータ表示された曲面 <InlineMath math="p(u, v)" /> の面積は <InlineMath math="\displaystyle \iint \sqrt{EG - F^2}\, du\, dv" /> で計算されます（ベクトル解析）。ここで <InlineMath math="E = \langle p_u, p_u \rangle" />、<InlineMath math="F = \langle p_u, p_v \rangle" />、<InlineMath math="G = \langle p_v, p_v \rangle" /> であり、<InlineMath math="EG - F^2" /> は接ベクトル <InlineMath math="p_u, p_v" /> のグラム行列式です。つまり、微小な平行四辺形の面積 <InlineMath math="\mathrm{vol}_2(p_u, p_v)" /> を足し合わせています。同様に、リーマン多様体の体積要素 <InlineMath math="\sqrt{\det g}\, dx^1 \wedge \cdots \wedge dx^n" /> は、Theorem 5.3-2 の後半を各点の接空間に適用したものです（微分幾何）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.3 のまとめ">

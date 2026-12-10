@@ -111,7 +111,7 @@ export default function ExactEquations() {
             </p>
 
             <ContentBox type="remark" title="領域の形と完全性">
-                <p>原点を除いた平面上で <InlineMath math="M = -y/(x^2 + y^2)" />、<InlineMath math="N = x/(x^2 + y^2)" /> とすると、計算により <InlineMath math="M_y = N_x" /> が成り立ちます。しかしこの方程式は、原点を除いた平面全体では完全ではありません。<InlineMath math="F" /> があれば、単位円を1周する線積分は <InlineMath math="F" /> の始点と終点の値の差、つまり 0 になるはずですが、実際に計算すると <InlineMath math="2\pi" /> になるからです。局所的には偏角 <InlineMath math="\theta = \arctan(y/x)" /> がポテンシャル関数になりますが、偏角は1周すると <InlineMath math="2\pi" /> だけずれてしまいます。Theorem 1.3-1 は長方形に限らず、穴のない領域（単連結領域）で成り立つことが知られており、この現象は 3-1 ベクトル解析で詳しく扱います。</p>
+                <p>原点を除いた平面上で <InlineMath math="M = -y/(x^2 + y^2)" />、<InlineMath math="N = x/(x^2 + y^2)" /> とすると、計算により <InlineMath math="M_y = N_x" /> が成り立ちます。しかしこの方程式は、原点を除いた平面全体では完全ではありません。<InlineMath math="F" /> があれば、単位円を1周する線積分は <InlineMath math="F" /> の始点と終点の値の差、つまり 0 になるはずですが、実際に計算すると <InlineMath math="2\pi" /> になるからです。局所的には偏角 <InlineMath math="\theta = \arctan(y/x)" /> がポテンシャル関数になりますが、偏角は1周すると <InlineMath math="2\pi" /> だけずれてしまいます。Theorem 1.3-1 は長方形に限らず、穴のない領域（単連結領域）で成り立つことが知られており、この現象はベクトル解析で詳しく扱います。</p>
 
             </ContentBox>
 

@@ -190,7 +190,7 @@ export default function CyclicGroups() {
             </ContentBox>
 
             <p>
-                この系は、2-7 整数論I の最大公約数・最小公倍数と次のように結びつきます。
+                この系は、整数論の最大公約数・最小公倍数と次のように結びつきます。
             </p>
 
             <ContentBox type="example" title="Example 2.2-5 (部分群と最大公約数・最小公倍数)">

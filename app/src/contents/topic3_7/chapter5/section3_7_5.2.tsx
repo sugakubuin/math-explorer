@@ -83,7 +83,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">存在と一意性</h2>
 
             <p className="leading-relaxed">
-                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、3-3 測度論のラドン＝ニコディムの定理（3-3 Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\displaystyle \nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
+                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、測度論のラドン＝ニコディムの定理（3-3 Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\displaystyle \nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (条件付き期待値の存在と一意性)">

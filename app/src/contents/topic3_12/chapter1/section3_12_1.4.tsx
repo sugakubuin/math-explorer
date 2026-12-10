@@ -6,7 +6,7 @@ export default function CoordinateModelsOfAxioms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                公理系が「意味をもつ」ことを保証するには、モデルを構成して公理がすべて成り立つことを確かめる必要があります（Proposition 1.1-1）。ユークリッド幾何の標準的なモデルは、デカルトの座標平面 <InlineMath math="\mathbb{R}^2" /> です。この節では、まず体 <InlineMath math="K" /> 上の座標平面を一般に定義して結合の公理と平行線の公理を確かめ、次に <InlineMath math="\mathbb{R}^2" /> で順序と合同の公理を確かめます。線形代数（2-1 線形代数学II の内積と直交性）がここで幾何学の公理系を実現する道具として働きます。
+                公理系が「意味をもつ」ことを保証するには、モデルを構成して公理がすべて成り立つことを確かめる必要があります（Proposition 1.1-1）。ユークリッド幾何の標準的なモデルは、デカルトの座標平面 <InlineMath math="\mathbb{R}^2" /> です。この節では、まず体 <InlineMath math="K" /> 上の座標平面を一般に定義して結合の公理と平行線の公理を確かめ、次に <InlineMath math="\mathbb{R}^2" /> で順序と合同の公理を確かめます。線形代数（線形代数学の内積と直交性）がここで幾何学の公理系を実現する道具として働きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -90,7 +90,7 @@ export default function CoordinateModelsOfAxioms() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                合同の公理のうち、最も内容が深い (III5)（SAS）は、余弦定理から従います。余弦定理は、内積の双線形性（2-1 線形代数学II）だけから得られる定理です。
+                合同の公理のうち、最も内容が深い (III5)（SAS）は、余弦定理から従います。余弦定理は、内積の双線形性（線形代数学）だけから得られる定理です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (余弦定理と SAS)">

@@ -2,133 +2,100 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ComplexTorusIsomorphismClass() {
+export default function IsomorphismClassification() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までに、任意の複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> がワイエルシュトラスの <InlineMath math="\wp" /> 関数を通じて楕円曲線と同型になることを見ました。本節では、どのようなときに二つの複素トーラスが（複素多様体として）同型になるのか、そしてその同型類を完全に決定する不変量は何かを明らかにします。
-            </p>
+            <p className="leading-relaxed">ここまでの結果をまとめると、楕円曲線の同型類を完全に分類できます。分類を与えるのは <InlineMath math="j" /> 不変量、1つの複素数です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">格子の相似と <InlineMath math="j" /> 不変量</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">同型の条件</h2>
 
-            <p>
-                まず、複素トーラスの同型という幾何学的な概念が、格子という代数的な対象のどのような関係に対応するのかを定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 5.4-1 (格子の相似)">
-                <p>
-                    二つの格子 <InlineMath math="\Lambda" /> と <InlineMath math="\Lambda'" /> が<b>相似（similar）</b>であるとは、ある非零複素数 <InlineMath math="\alpha \in \mathbb{C}^*" /> が存在して、
-                </p>
-                <BlockMath math="\Lambda' = \alpha\Lambda" />
-                <p>
-                    が成り立つことをいう。このとき <InlineMath math="\Lambda \sim \Lambda'" /> と書く。
-                </p>
-            </ContentBox>
-
-            <p>
-                格子の相似は、複素平面全体における回転と拡大・縮小に対応します。直感的には、形が同じ格子から作られる複素トーラスは同じ形（同型）になりそうです。実際、この幾何学的な直感は正しく、さらに Chapter 3 で導入した <InlineMath math="j" /> 不変量がこの同型類を完全に分類します。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 5.4-1 (<InlineMath math="j" /> 不変量による完全分類)</span>}>
-                <p>
-                    二つの格子 <InlineMath math="\Lambda, \Lambda'" /> について、以下の3条件は互いに同値である。
-                </p>
-                <ol className="list-decimal list-inside space-y-2">
-                    <li>複素多様体として <InlineMath math="\mathbb{C}/\Lambda \cong \mathbb{C}/\Lambda'" /> である。</li>
-                    <li>格子として相似である（<InlineMath math="\Lambda \sim \Lambda'" />）。</li>
-                    <li><InlineMath math="j" /> 不変量が一致する（<InlineMath math="j(\Lambda) = j(\Lambda')" />）。</li>
-                </ol>
+            <ContentBox type="theorem" title="Theorem 5.4-1 (同型類の対応)">
+                <p>格子 <InlineMath math="\Lambda_1, \Lambda_2" /> に対し、次の3条件は同値である。</p>
+                <p>(1) <InlineMath math="\mathbb{C}/\Lambda_1" /> と <InlineMath math="\mathbb{C}/\Lambda_2" /> は双正則である。</p>
+                <p>(2) <InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> となる <InlineMath math="\alpha \ne 0" /> がある。</p>
+                <p>(3) <InlineMath math="j(\Lambda_1) = j(\Lambda_2)" /> である。</p>
+                <p>このとき曲線の同型は <InlineMath math="(x, y) \mapsto (\alpha^{-2}x, \alpha^{-3}y)" /> で与えられる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    (1 <InlineMath math="\implies" /> 2) 同型写像 <InlineMath math="F : \mathbb{C}/\Lambda \to \mathbb{C}/\Lambda'" /> が与えられたとする。この写像は普遍被覆である複素平面 <InlineMath math="\mathbb{C}" /> 上の正則写像 <InlineMath math="\tilde{F} : \mathbb{C} \to \mathbb{C}" /> にリフトでき、<InlineMath math="\tilde{F}(0) = 0" /> としてよい。<InlineMath math="F" /> がトーラス上の同型であることから、<InlineMath math="\tilde{F}(z + \omega) - \tilde{F}(z)" /> は格子 <InlineMath math="\Lambda'" /> の元となる。これが連続的に変化しないことから微分すると <InlineMath math="\tilde{F}'(z+\omega) = \tilde{F}'(z)" /> となり、<InlineMath math="\tilde{F}'" /> は二重周期を持つ整関数、すなわちリウヴィルの定理より定数 <InlineMath math="\alpha" /> となる。よって <InlineMath math="\tilde{F}(z) = \alpha z" /> であり、これが格子を保つ全単射であるため <InlineMath math="\Lambda' = \alpha\Lambda" /> を得る。
-                </p>
-                <p>
-                    (2 <InlineMath math="\implies" /> 3) §3.5 で示した通り、<InlineMath math="j" /> 不変量は格子のスカラー倍に関して不変であるため、<InlineMath math="\Lambda' = \alpha\Lambda" /> ならば <InlineMath math="j(\Lambda') = j(\alpha\Lambda) = j(\Lambda)" /> となる。
-                </p>
-                <p>
-                    (3 <InlineMath math="\implies" /> 1) <InlineMath math="j(\Lambda) = j(\Lambda')" /> とする。<InlineMath math="\wp" /> 関数の微分方程式を考えることで、<InlineMath math="j" /> の定義から適当なスカラー <InlineMath math="\alpha \in \mathbb{C}^*" /> を選べば <InlineMath math="g_2(\Lambda') = g_2(\alpha\Lambda)" /> かつ <InlineMath math="g_3(\Lambda') = g_3(\alpha\Lambda)" /> とできる。格子は <InlineMath math="g_2, g_3" /> により一意に定まるため <InlineMath math="\Lambda' = \alpha\Lambda" /> となり、<InlineMath math="z \mapsto \alpha z" /> が同型を与える。
-                </p>
+                <p>(1) と (2) の同値は Corollary 2.2-1、(2) と (3) の同値は Theorem 3.5-1 である。<InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> なら、同次性 <InlineMath math="\wp(\alpha z; \Lambda_2) = \alpha^{-2}\wp(z; \Lambda_1)" /> と、その微分から座標の変換式が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">残る問題は、どんな値が <InlineMath math="j" /> になりうるかです。</p>
 
-            <p>
-                この定理は、楕円曲線の世界において <InlineMath math="j" /> 不変量が「モジュライ（パラメータ）」として機能することを示しています。具体的な格子で確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 5.4-1">
-                <p>
-                    ガウス格子 <InlineMath math="\Lambda_G = \mathbb{Z} + i\mathbb{Z}" /> とアイゼンシュタイン格子 <InlineMath math="\Lambda_E = \mathbb{Z} + e^{2\pi i/3}\mathbb{Z}" /> を考える。
-                </p>
-                <p>
-                    §3.5 で計算した通り、ガウス格子の <InlineMath math="j" /> 不変量は <InlineMath math="j(\Lambda_G) = 1728" /> であり、アイゼンシュタイン格子のそれは <InlineMath math="j(\Lambda_E) = 0" /> である。
-                </p>
-                <p>
-                    これらは値が異なるため、Theorem 5.4-1 より、これら二つの格子から作られる複素トーラスは複素多様体として同型ではない。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">自己同型群</h2>
-
-            <p>
-                複素トーラスの同型類を分類できたので、次に一つの複素トーラスが持つ「自己同型」について考えます。自己同型とは、複素トーラスから自分自身への同型写像のことです。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 5.4-1">
-                <p>
-                    一般の（大多数の）楕円曲線 <InlineMath math="\mathbb{C}/\Lambda" /> の自己同型群は <InlineMath math="\{\pm 1\}" /> に同型である。すなわち、恒等写像 <InlineMath math="z \mapsto z" /> と反転 <InlineMath math="z \mapsto -z" /> のみからなる。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 5.4-2 (<InlineMath math="j" /> の全射性)</span>}>
+                <p>任意の <InlineMath math="j_0 \in \mathbb{C}" /> に対し、<InlineMath math="j" /> 不変量が <InlineMath math="j_0" /> の楕円曲線が存在する。したがって、楕円曲線の同型類は <InlineMath math="j" /> により <InlineMath math="\mathbb{C}" /> と1対1に対応する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    Theorem 5.4-1 の証明と同様に、自己同型は <InlineMath math="\mathbb{C}" /> の自己同型 <InlineMath math="z \mapsto \alpha z" /> にリフトされ、これが自己同型であるための必要十分条件は <InlineMath math="\alpha\Lambda = \Lambda" /> となることである。
-                </p>
-                <p>
-                    格子 <InlineMath math="\Lambda" /> において、絶対値が最小の非零ベクトルを <InlineMath math="\omega" /> とする。<InlineMath math="\alpha\Lambda = \Lambda" /> ならば <InlineMath math="\alpha\omega \in \Lambda" /> であり、<InlineMath math="|\alpha\omega| = |\alpha||\omega|" /> となる。<InlineMath math="|\alpha| < 1" /> であれば <InlineMath math="\omega" /> より小さな非零ベクトルが存在することになり矛盾。逆写像を考えれば <InlineMath math="|\alpha| = 1" /> でなければならない。
-                </p>
-                <p>
-                    一般の格子では、長さが等しいベクトルは <InlineMath math="\pm\omega" /> のみであるため、<InlineMath math="\alpha = \pm 1" /> に限られる。
-                </p>
+                <p><InlineMath math="j_0 = 0" /> なら <InlineMath math="(g_2, g_3) = (0, 1)" />、<InlineMath math="j_0 = 1728" /> なら <InlineMath math="(1, 0)" /> とする。それ以外では</p>
+                <BlockMath math="g_2 = g_3 = \frac{27\,j_0}{j_0 - 1728}" />
+                <p>とする。このとき <InlineMath math="\Delta \ne 0" /> で、<InlineMath math="j = 1728g/(g - 27) = j_0" /> となる（<InlineMath math="g" /> は共通の値）。Theorem 5.2-2 により対応する格子がある。単射性は Theorem 5.4-1 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">具体的な値で、構成の式を確かめます。</p>
 
-            <p>
-                しかし、特別な形状をした格子では、より多くの対称性を持つことがあります。これが「例外的な自己同型」です。
-            </p>
-
-            <ContentBox type="example" title="Example 5.4-2">
-                <p>
-                    <b>ガウス格子 (<InlineMath math="j=1728" />):</b> <InlineMath math="\Lambda_G = \mathbb{Z} + i\mathbb{Z}" /> の場合、<InlineMath math="i\Lambda_G = i\mathbb{Z} + i^2\mathbb{Z} = \Lambda_G" /> となり、<InlineMath math="\alpha = \pm i" /> も自己同型を与える。よって自己同型群は <InlineMath math="\{\pm 1, \pm i\} \cong \mathbb{Z}/4\mathbb{Z}" />（4次の巡回群）となる。
-                </p>
-                <p>
-                    <b>アイゼンシュタイン格子 (<InlineMath math="j=0" />):</b> <InlineMath math="\rho = e^{2\pi i/3}" /> とする。<InlineMath math="\Lambda_E = \mathbb{Z} + \rho\mathbb{Z}" /> において、<InlineMath math="\rho\Lambda_E = \Lambda_E" /> となるため、自己同型群は <InlineMath math="\{\pm 1, \pm \rho, \pm \rho^2\} \cong \mathbb{Z}/6\mathbb{Z}" />（6次の巡回群）となる。
-                </p>
+            <ContentBox type="example" title={<span>Example 5.4-1 (<InlineMath math="j = 8000" />)</span>}>
+                <p><InlineMath math="j_0 = 8000" /> では <InlineMath math="g_2 = g_3 = 27\cdot 8000/6272" /> である。分数の形は大きいが、座標変換で整数係数の簡単な式にできる。この値は8.4節の虚数乗法に現れる。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="自己同型と虚数乗法">
-                <p>
-                    自己同型環 <InlineMath math="\text{End}(\mathbb{C}/\Lambda)" /> は通常 <InlineMath math="\mathbb{Z}" /> と同型ですが、上記の特別な格子のように <InlineMath math="\text{End}(\mathbb{C}/\Lambda)" /> が <InlineMath math="\mathbb{Z}" /> より真に大きくなる（虚二次体の整数環のオーダーとなる）場合があります。これを<b>虚数乗法（Complex Multiplication, CM）</b>を持つといいます。
-                </p>
-                <p>
-                    虚数乗法を持つ楕円曲線は、整数論において極めて重要な役割を果たします。例えば、その <InlineMath math="j" /> 不変量は常に代数的整数となり、クロネッカーの青春の夢（類体論の構成）の解決に用いられます。この話題については後の展望（§8.3）で触れます。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">上半平面による記述</h2>
+            <p className="leading-relaxed">格子は相似により <InlineMath math="\mathbb{Z} + \tau\mathbb{Z}" />（<InlineMath math="\mathrm{Im}\,\tau > 0" />）の形にできます。上半平面を <InlineMath math="\mathbb{H}" /> と書き、この格子を <InlineMath math="\Lambda_\tau" /> と書きます。</p>
+
+            <ContentBox type="proposition" title={<span>Proposition 5.4-1 (<InlineMath math="\tau" /> の同値)</span>}>
+                <p><InlineMath math="\mathbb{C}/\Lambda_\tau" /> と <InlineMath math="\mathbb{C}/\Lambda_{\tau'}" /> が双正則であることは、<InlineMath math="ad - bc = 1" /> の整数 <InlineMath math="a, b, c, d" /> を用いて次のように書けることと同値である。</p>
+                <BlockMath math="\tau' = \frac{a\tau + b}{c\tau + d}" />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\Lambda_{\tau'} = \alpha\Lambda_\tau" /> は、<InlineMath math="(\alpha\tau, \alpha)" /> と <InlineMath math="(\tau', 1)" /> が同じ格子の規格化された基底であることを意味する。Proposition 2.1-1 より行列式 <InlineMath math="1" /> の整数行列で移り合う。比をとると <InlineMath math="\alpha" /> が消えて上の式になる。逆も同様である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">分類の空間は、<InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> の作用で割った空間です。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">自己同型</h2>
+            <p className="leading-relaxed">特別な <InlineMath math="j" /> の値では、曲線は余分な対称性をもちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.4-3 (自己同型群)">
+                <p><InlineMath math="O" /> を保つ <InlineMath math="\mathbb{C}/\Lambda" /> の自己同型の群は、<InlineMath math="j \ne 0, 1728" /> なら位数 <InlineMath math="2" />、<InlineMath math="j = 1728" /> なら位数 <InlineMath math="4" />、<InlineMath math="j = 0" /> なら位数 <InlineMath math="6" /> の巡回群である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>自己同型は <InlineMath math="\alpha\Lambda = \Lambda" /> となる <InlineMath math="z \mapsto \alpha z" /> である。面積の比較から <InlineMath math="|\alpha| = 1" /> である。基底に関する整数行列の固有値が <InlineMath math="\alpha, \overline{\alpha}" /> なので、<InlineMath math="\alpha + \overline{\alpha}" /> は整数で絶対値 <InlineMath math="2" /> 以下である。よって <InlineMath math="\alpha" /> は1の <InlineMath math="2, 3, 4, 6" /> 乗根または <InlineMath math="1" /> である。<InlineMath math="\alpha = \pm i" /> が可能なのは正方格子の相似、1の3乗根や6乗根が可能なのは六角格子の相似のときに限る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">余分な自己同型は、曲線の座標でも簡単に書けます。</p>
+
+            <ContentBox type="example" title="Example 5.4-2 (曲線の上の作用)">
+                <p><InlineMath math="j = 1728" /> の曲線 <InlineMath math="y^2 = 4x^3 - 4x" /> は、<InlineMath math="(x, y) \mapsto (-x, iy)" /> という位数 <InlineMath math="4" /> の自己同型をもつ。<InlineMath math="j = 0" /> の曲線 <InlineMath math="y^2 = 4x^3 - 1" /> は <InlineMath math="(x, y) \mapsto (\rho x, -y)" /> という位数 <InlineMath math="6" /> の自己同型をもつ。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="モジュライ空間">
+                <p>同型類の全体を、それ自体の幾何学的な空間とみたものをモジュライ空間といいます。楕円曲線のモジュライ空間は、<InlineMath math="j" /> を座標とする直線です。ただし <InlineMath math="j = 0, 1728" /> では自己同型が増えるため、曲線の族を扱うときには注意が必要になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>複素トーラスの同型類は、格子の相似類と一対一に対応する。</li>
-                    <li><InlineMath math="j" /> 不変量は、複素トーラスの同型類を完全に分類するパラメータである。</li>
-                    <li>一般の楕円曲線の自己同型群は <InlineMath math="\{\pm 1\}" /> であるが、<InlineMath math="j=1728" /> や <InlineMath math="j=0" /> のような特別な楕円曲線はより大きな自己同型群を持つ。</li>
+                    <li>トーラスの同型、格子の相似、<InlineMath math="j" /> の一致は同値である（Theorem 5.4-1）。</li>
+                    <li>すべての複素数が <InlineMath math="j" /> の値になる（Theorem 5.4-2）。</li>
+                    <li><InlineMath math="\tau" /> は <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> の作用を除いて定まる（Proposition 5.4-1）。</li>
+                    <li><InlineMath math="j = 0, 1728" /> の曲線は余分な自己同型をもつ（Theorem 5.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

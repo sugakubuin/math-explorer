@@ -22,7 +22,7 @@ export default function SubgroupsOfFreeGroups() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>概略を述べる。<InlineMath math="F = F(S)" /> は、1 つの頂点に <InlineMath math="S" /> の元ごとに 1 本のループを付けたグラフ <InlineMath math="X" />（<InlineMath math="|S| = 2" /> なら 8 の字形）の基本群と同型である。部分群 <InlineMath math="H" /> に対しては、<InlineMath math="X" /> の被覆グラフ <InlineMath math="\tilde{X}" /> で基本群が <InlineMath math="H" /> と同型になるものがある。その頂点は右剰余類 <InlineMath math="Hg" /> であり、各頂点から <InlineMath math="s \in S" /> の辺が <InlineMath math="Hg" /> から <InlineMath math="Hgs" /> へ出ている。グラフの全域木 <InlineMath math="T" /> を 1 つとると、<InlineMath math="T" /> に含まれない各辺は、<InlineMath math="T" /> を通ってその辺を渡り <InlineMath math="T" /> を通って戻る閉路を定め、これらの閉路がグラフの基本群の自由基底になる。よって <InlineMath math="H" /> は自由群である。被覆空間と基本群の対応は 3-13 位相幾何学で扱う。</p>
+                <p>概略を述べる。<InlineMath math="F = F(S)" /> は、1 つの頂点に <InlineMath math="S" /> の元ごとに 1 本のループを付けたグラフ <InlineMath math="X" />（<InlineMath math="|S| = 2" /> なら 8 の字形）の基本群と同型である。部分群 <InlineMath math="H" /> に対しては、<InlineMath math="X" /> の被覆グラフ <InlineMath math="\tilde{X}" /> で基本群が <InlineMath math="H" /> と同型になるものがある。その頂点は右剰余類 <InlineMath math="Hg" /> であり、各頂点から <InlineMath math="s \in S" /> の辺が <InlineMath math="Hg" /> から <InlineMath math="Hgs" /> へ出ている。グラフの全域木 <InlineMath math="T" /> を 1 つとると、<InlineMath math="T" /> に含まれない各辺は、<InlineMath math="T" /> を通ってその辺を渡り <InlineMath math="T" /> を通って戻る閉路を定め、これらの閉路がグラフの基本群の自由基底になる。よって <InlineMath math="H" /> は自由群である。被覆空間と基本群の対応は位相幾何学で扱う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

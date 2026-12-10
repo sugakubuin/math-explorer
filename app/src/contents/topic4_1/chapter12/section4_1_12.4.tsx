@@ -19,7 +19,7 @@ export default function StoneTheoremCauchyProblem() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 12.4-1 (平行移動群)">
-                <p><InlineMath math="L^2(\mathbb{R})" /> の <InlineMath math="(U(t)f)(x) = f(x+t)" /> は強連続ユニタリ群である。生成元は <InlineMath math="d/dx = iP" />（<InlineMath math="P = -id/dx" /> は運動量作用素）である。</p>
+                <p>周期 <InlineMath math="2\pi" /> の関数とみた <InlineMath math="L^2(0,2\pi)" /> の <InlineMath math="(U(t)f)(x) = f(x+t)" /> は強連続ユニタリ群である。生成元は <InlineMath math="d/dx = iP" />（<InlineMath math="P" /> は Example 10.7-3 の運動量作用素）である。</p>
             </ContentBox>
             <p className="leading-relaxed">強連続ユニタリ群は、自己共役作用素の指数関数にほかなりません。</p>
 
@@ -89,7 +89,8 @@ export default function StoneTheoremCauchyProblem() {
             <p className="leading-relaxed">同じラプラシアンに <InlineMath math="i" /> を掛けると、性質は一変します。</p>
 
             <ContentBox type="example" title="Example 12.4-5 (シュレーディンガー方程式)">
-                <p><InlineMath math="i u_t = Ku" />（<InlineMath math="K = -\Delta" /> は自己共役）の解は <InlineMath math="u(t) = e^{-itK}x" /> である。ストーンの定理より時間は両方向に進められ、<InlineMath math="\|u(t)\| = \|x\|" /> が保たれる。<InlineMath math="\mathbb{R}" /> 上ではフーリエ変換により <InlineMath math="\hat u(t,\xi) = e^{-it\xi^2}\hat x(\xi)" /> となる。</p>
+                <p><InlineMath math="i u_t = Ku" />（<InlineMath math="K" /> は自己共役）の解は <InlineMath math="u(t) = e^{-itK}x" /> である。ストーンの定理より時間は両方向に進められ、<InlineMath math="\|u(t)\| = \|x\|" /> が保たれる。<InlineMath math="K" /> が Example 10.7-4 のディリクレ・ラプラシアンならば、次のように書ける。</p>
+                <BlockMath math="u(t) = \sum_{n=1}^\infty e^{-in^2\pi^2 t}\langle x, e_n\rangle e_n" />
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

@@ -131,7 +131,7 @@ export default function FundamentalGroupOfCircle() {
             </p>
 
             <ContentBox type="remark" title="巻き数と複素積分">
-                <p>巻き数は、3-2 複素解析I の周回積分とも結びついています。原点を通らない閉曲線 <InlineMath math="\gamma" /> に対し、<InlineMath math="\dfrac{1}{2\pi i}\displaystyle\oint_\gamma \dfrac{dz}{z}" /> は、<InlineMath math="\gamma/|\gamma|" /> の巻き数と一致します。ここで示した持ち上げによる定義は、微分可能性を仮定せず、連続な道に対して巻き数が定まる点が特徴です。この考え方は、Chapter 6 で、一般の被覆空間の道の持ち上げ（Theorem 6.2-1）に拡張されます。</p>
+                <p>巻き数は、複素解析の周回積分とも結びついています。原点を通らない閉曲線 <InlineMath math="\gamma" /> に対し、<InlineMath math="\dfrac{1}{2\pi i}\displaystyle\oint_\gamma \dfrac{dz}{z}" /> は、<InlineMath math="\gamma/|\gamma|" /> の巻き数と一致します。ここで示した持ち上げによる定義は、微分可能性を仮定せず、連続な道に対して巻き数が定まる点が特徴です。この考え方は、Chapter 6 で、一般の被覆空間の道の持ち上げ（Theorem 6.2-1）に拡張されます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.1 のまとめ">

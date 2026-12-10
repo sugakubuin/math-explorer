@@ -124,7 +124,7 @@ export default function EulersTheorem() {
             </p>
 
             <ContentBox type="remark" title="オイラーの定理と群論">
-                <p><InlineMath math="(\mathbb{Z}/m\mathbb{Z})^\times" /> は掛け算について閉じており、各元が逆元をもちます。このような構造を群といい、元の個数 <InlineMath math="\phi(m)" /> をその群の位数といいます。群論には「有限群の元 <InlineMath math="g" /> について、<InlineMath math="g^k" /> が単位元となる最小の正の整数 <InlineMath math="k" />（元の位数）は群の位数を割り切る」というラグランジュの定理があり、オイラーの定理はその特別な場合です。Example 6.3-2 で <InlineMath math="5^2 \equiv 1" /> となったのは、<InlineMath math="\overline{5}" /> の位数が <InlineMath math="2" /> で、これが <InlineMath math="4" /> を割り切るからです。この一般論は 2-8 群論I で学びます。</p>
+                <p><InlineMath math="(\mathbb{Z}/m\mathbb{Z})^\times" /> は掛け算について閉じており、各元が逆元をもちます。このような構造を群といい、元の個数 <InlineMath math="\phi(m)" /> をその群の位数といいます。群論には「有限群の元 <InlineMath math="g" /> について、<InlineMath math="g^k" /> が単位元となる最小の正の整数 <InlineMath math="k" />（元の位数）は群の位数を割り切る」というラグランジュの定理があり、オイラーの定理はその特別な場合です。Example 6.3-2 で <InlineMath math="5^2 \equiv 1" /> となったのは、<InlineMath math="\overline{5}" /> の位数が <InlineMath math="2" /> で、これが <InlineMath math="4" /> を割り切るからです。この一般論は群論で学びます。</p>
 
             </ContentBox>
 

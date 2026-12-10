@@ -76,7 +76,7 @@ export default function KolmogorovThreeSeries() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="強大数の法則との関係">
-                <p><InlineMath math="\displaystyle \sum X_n / n" /> が収束すれば、クロネッカーの補題により <InlineMath math="S_n / n \to 0" /> が従います。そのため、三級数定理は強大数の法則の証明にも使えます。コルモゴロフの不等式は、マルチンゲールに対するドゥーブの最大不等式へ一般化されます（4-18 確率論II）。</p>
+                <p><InlineMath math="\displaystyle \sum X_n / n" /> が収束すれば、クロネッカーの補題により <InlineMath math="S_n / n \to 0" /> が従います。そのため、三級数定理は強大数の法則の証明にも使えます。コルモゴロフの不等式は、マルチンゲールに対するドゥーブの最大不等式へ一般化されます（発展的な確率論）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

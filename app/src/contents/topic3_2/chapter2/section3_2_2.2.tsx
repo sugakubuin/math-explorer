@@ -41,7 +41,7 @@ export default function LimitsAndContinuity() {
                 <p>(1) Proposition 1.2-1 (3) と三角不等式より</p>
                 <BlockMath math="\begin{aligned} |x_n - a| &\le |z_n - \alpha|, \\ |y_n - b| &\le |z_n - \alpha| \le |x_n - a| + |y_n - b| \end{aligned}" />
                 <p className="mt-2">が成り立つ。左の2つの不等式から必要性が、右の不等式から十分性が従う。</p>
-                <p className="mt-2">(2) <InlineMath math="z_n \to \alpha" /> なら、<InlineMath math="n, m \ge N" /> で <InlineMath math="|z_n - \alpha| < \varepsilon/2" /> となる <InlineMath math="N" /> をとると <InlineMath math="|z_m - z_n| < \varepsilon" /> である。逆に <InlineMath math="z_n" /> がコーシー列なら、<InlineMath math="|x_m - x_n| \le |z_m - z_n|" /> より <InlineMath math="x_n" /> は実数のコーシー列であり、実数の完備性（2-3 実解析）より収束する。<InlineMath math="y_n" /> も同様なので、(1) より <InlineMath math="z_n" /> は収束する。</p>
+                <p className="mt-2">(2) <InlineMath math="z_n \to \alpha" /> なら、<InlineMath math="n, m \ge N" /> で <InlineMath math="|z_n - \alpha| < \varepsilon/2" /> となる <InlineMath math="N" /> をとると <InlineMath math="|z_m - z_n| < \varepsilon" /> である。逆に <InlineMath math="z_n" /> がコーシー列なら、<InlineMath math="|x_m - x_n| \le |z_m - z_n|" /> より <InlineMath math="x_n" /> は実数のコーシー列であり、実数の完備性（実解析）より収束する。<InlineMath math="y_n" /> も同様なので、(1) より <InlineMath math="z_n" /> は収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -193,7 +193,7 @@ export default function LimitsAndContinuity() {
             </p>
 
             <ContentBox type="remark" title="一様収束と積分">
-                <p>実数の区間上の連続関数の列が一様収束すれば、積分と極限が交換できることを 2-3 実解析で学びました。同じことが Chapter 4 で定義する複素積分についても成り立ちます（Proposition 4.1-3）。この性質により、冪級数を項別に積分したり、積分の中の関数を級数に展開したりできます。これは Chapter 5 のテイラー展開や Chapter 6 のローラン展開の証明の鍵になります。</p>
+                <p>実数の区間上の連続関数の列が一様収束すれば、積分と極限が交換できることは、実解析の基本事項です。同じことが Chapter 4 で定義する複素積分についても成り立ちます（Proposition 4.1-3）。この性質により、冪級数を項別に積分したり、積分の中の関数を級数に展開したりできます。これは Chapter 5 のテイラー展開や Chapter 6 のローラン展開の証明の鍵になります。</p>
 
             </ContentBox>
 

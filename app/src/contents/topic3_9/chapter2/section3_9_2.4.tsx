@@ -46,7 +46,7 @@ export default function FirstIsomorphismTheorem() {
                 <p>(1) <InlineMath math="f" /> は加法群の準同型なので <InlineMath math="\ker f" /> は加法部分群である。<InlineMath math="a \in \ker f" />、<InlineMath math="r \in R" /> なら <InlineMath math="f(ra) = f(r) \cdot 0 = 0" />、<InlineMath math="f(ar) = 0 \cdot f(r) = 0" /> なので両側イデアルである。</p>
                 <p className="mt-2">(2) <InlineMath math="f(a) - f(b) = f(a - b)" />、<InlineMath math="f(a)f(b) = f(ab)" />、<InlineMath math="1 = f(1)" /> より部分環である。</p>
                 <p className="mt-2">(3) <InlineMath math="f(u)f(u^{-1}) = f(uu^{-1}) = f(1) = 1" /> であり、逆順も同様である。</p>
-                <p className="mt-2">(4) 加法群の準同型についての同じ主張（2-8 群論I）である。</p>
+                <p className="mt-2">(4) 加法群の準同型についての同じ主張（群論）である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -130,7 +130,7 @@ export default function FirstIsomorphismTheorem() {
             </p>
 
             <ContentBox type="remark" title={<span>標数 <InlineMath math="p" /> の世界</span>}>
-                <p>標数 <InlineMath math="p" />（素数）の可換環では、二項係数 <InlineMath math="\binom{p}{k}" />（<InlineMath math="0 < k < p" />）が <InlineMath math="p" /> の倍数であることから <InlineMath math="(a + b)^p = a^p + b^p" /> が成り立ちます。したがって <InlineMath math="a \mapsto a^p" /> は環準同型になり、フロベニウス準同型と呼ばれます。体の標数は体の分類の出発点であり、3-10 体論I で中心的な役割を果たします。</p>
+                <p>標数 <InlineMath math="p" />（素数）の可換環では、二項係数 <InlineMath math="\binom{p}{k}" />（<InlineMath math="0 < k < p" />）が <InlineMath math="p" /> の倍数であることから <InlineMath math="(a + b)^p = a^p + b^p" /> が成り立ちます。したがって <InlineMath math="a \mapsto a^p" /> は環準同型になり、フロベニウス準同型と呼ばれます。体の標数は体の分類の出発点であり、体論で中心的な役割を果たします。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

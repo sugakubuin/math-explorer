@@ -129,7 +129,7 @@ export default function HelmholtzDecomposition() {
             </p>
 
             <ContentBox type="remark" title="分解の一意性と一般化">
-                <p>Example 7.4-4 のように、ヘルムホルツの分解は一般には一意ではありません。<InlineMath math="\mathbb{R}^3" /> 全体で考え、場が無限遠で十分速く <InlineMath math="0" /> に減衰することを要求すると、調和関数の勾配のような成分が排除され、分解は一意になります。このときポアソン方程式の解は <InlineMath math="\phi(\mathbf{x}) = -(1/(4\pi))\iiint \mathrm{div}\,\mathbf{F}(\mathbf{y})/|\mathbf{x} - \mathbf{y}|\,d\mathbf{y}" /> という積分で与えられ、§6.4 の逆二乗則の場と結びつきます。この分解は、関数解析（4-1）ではヒルベルト空間の直交分解として、多様体論（4-6）では微分形式のホッジ分解として一般化されます。</p>
+                <p>Example 7.4-4 のように、ヘルムホルツの分解は一般には一意ではありません。<InlineMath math="\mathbb{R}^3" /> 全体で考え、場が無限遠で十分速く <InlineMath math="0" /> に減衰することを要求すると、調和関数の勾配のような成分が排除され、分解は一意になります。このときポアソン方程式の解は <InlineMath math="\phi(\mathbf{x}) = -(1/(4\pi))\iiint \mathrm{div}\,\mathbf{F}(\mathbf{y})/|\mathbf{x} - \mathbf{y}|\,d\mathbf{y}" /> という積分で与えられ、§6.4 の逆二乗則の場と結びつきます。この分解は、関数解析ではヒルベルト空間の直交分解として、多様体論では微分形式のホッジ分解として一般化されます。</p>
 
             </ContentBox>
 

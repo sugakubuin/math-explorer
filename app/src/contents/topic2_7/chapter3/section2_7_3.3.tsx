@@ -79,7 +79,7 @@ export default function LegendreFormula() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="クンマーの定理とp進数">
-                <p>上の計算を一般化すると、<InlineMath math="\binom{a+b}{a}" /> の <InlineMath math="p" /> の指数は、<InlineMath math="a" /> と <InlineMath math="b" /> を <InlineMath math="p" /> 進法で足すときの繰り上がりの回数に等しくなります（クンマーの定理）。また、<InlineMath math="v_p" /> が小さいほど「大きい」とみなす距離を入れて有理数を完備化すると、<InlineMath math="p" /> 進数が得られます（4-16 整数論II）。</p>
+                <p>上の計算を一般化すると、<InlineMath math="\binom{a+b}{a}" /> の <InlineMath math="p" /> の指数は、<InlineMath math="a" /> と <InlineMath math="b" /> を <InlineMath math="p" /> 進法で足すときの繰り上がりの回数に等しくなります（クンマーの定理）。また、<InlineMath math="v_p" /> が小さいほど「大きい」とみなす距離を入れて有理数を完備化すると、<InlineMath math="p" /> 進数が得られます（発展的な整数論）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

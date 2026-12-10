@@ -52,7 +52,7 @@ export default function CategoryAxioms() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">この命題により、恒等射は圏のデータというより、合成から定まるものだといえます。次に、対象や射の「個数」に関する注意を述べます。すべての集合の集まりは集合ではありません（2-4 素朴集合論のラッセルのパラドックス）。そこで次の区別をします。</p>
+            <p className="leading-relaxed">この命題により、恒等射は圏のデータというより、合成から定まるものだといえます。次に、対象や射の「個数」に関する注意を述べます。すべての集合の集まりは集合ではありません（素朴集合論のラッセルのパラドックス）。そこで次の区別をします。</p>
 
             <ContentBox type="definition" title="Definition 1.1-2 (小圏)">
                 <p>対象の全体 <InlineMath math="\mathrm{Ob}(\mathcal{C})" /> が集合である圏を<b>小圏（small category）</b>という。小圏でない圏を<b>大きな圏（large category）</b>という。</p>

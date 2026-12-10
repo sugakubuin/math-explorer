@@ -2,119 +2,99 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DefinitionOfRiemannSurface() {
+export default function RiemannSurfaceDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                Chapter 2 までで、多価関数を自然な一価関数として扱うためには、複素平面そのものではなく、より適切な「拡がった定義域」を考える必要があることを見ました。本章では、そのような「複素解析を行うための自然な舞台」である<b>リーマン面（Riemann surface）</b>を厳密に定義し、その性質を探っていきます。リーマン面とは、局所的には複素平面と同じ構造を持つ曲面（多様体）のことです。
-            </p>
+            <p className="leading-relaxed">前章で作った芽の空間は、各点の近くが平面の開集合と同じ形をしていました。この性質を取り出して公理にしたものがリーマン面です。本節では定義と基本例を与え、その上で正則関数を考えられることを確かめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リーマン面の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">局所座標と適合条件</h2>
+            <p className="leading-relaxed">曲面上の点を複素数で表すための道具を用意します。</p>
 
-            <p>
-                リーマン面は「複素1次元の多様体」とも呼ばれます。まずは、その基礎となる「多様体（幾何学的な構造を持つ空間）」の概念を確認し、そこに「正則性」という複素解析の要請を組み込んで定義していきます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.1-1 (多様体と局所座標)">
-                <p>
-                    空間 <InlineMath math="S" /> が <InlineMath math="n" /> 次元の<b>多様体（manifold）</b>であるとは、<InlineMath math="S" /> の各点の周りが <InlineMath math="n" /> 次元のユークリッド空間（または複素空間）の一部と同一視できることをいう。
-                </p>
-                <p>
-                    具体的には、<InlineMath math="S" /> 上の開集合 <InlineMath math="U" /> からユークリッド空間の開集合への同相写像 <InlineMath math="\varphi" /> の組 <InlineMath math="(U, \varphi)" /> を<b>座標チャート（局所座標）</b>と呼び、これらが <InlineMath math="S" /> 全体を覆っている（被覆している）ことが要請される。<InlineMath math="S" /> 全体は、地球儀をたくさんの平面の地図でつなぎ合わせるようにして構成される。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-1 (チャートと複素アトラス)">
+                <p>位相空間 <InlineMath math="X" /> の開集合 <InlineMath math="U" /> から <InlineMath math="\mathbb{C}" /> の開集合への同相写像 <InlineMath math="\varphi" /> の組 <InlineMath math="(U, \varphi)" /> を<b>チャート（chart）</b>、または局所座標という。2つのチャートが<b>適合する</b>とは、重なりが空であるか、座標変換</p>
+                <BlockMath math="\psi \circ \varphi^{-1} : \varphi(U \cap V) \to \psi(U \cap V)" />
+                <p>が正則であることをいう。<InlineMath math="X" /> を覆い、どの2つも適合するチャートの族を<b>複素アトラス（complex atlas）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.1-1">
-                <p>
-                    身近な多様体の例としては、地球の表面（2次元球面）が挙げられます。地球全体を1枚の平らな地図で表すことは不可能ですが、日本周辺の地図やアメリカ周辺の地図など、複数の「局所的な地図（チャート）」を用意し、それらをうまく重ね合わせることで地球の表面全体を記述することができます。
-                </p>
+            <ContentBox type="example" title="Example 3.1-1 (平面の2つの座標)">
+                <p><InlineMath math="\mathbb{C}" /> では恒等写像 <InlineMath math="z" /> だけで1つのアトラスになる。上半平面上の <InlineMath math="w = z^2" /> はチャートで、座標変換 <InlineMath math="z \mapsto z^2" /> とその逆 <InlineMath math="\sqrt{w}" /> はともに正則なので恒等写像と適合する。一方 <InlineMath math="\varphi(z) = \overline{z}" /> は恒等写像と適合しない。</p>
             </ContentBox>
+            <p className="leading-relaxed">適合するチャートをすべて加えた極大なアトラスを、<b>複素構造（complex structure）</b>といいます。</p>
 
             <ContentBox type="definition" title="Definition 3.1-2 (リーマン面)">
-                <p>
-                    連結なハウスドルフ空間 <InlineMath math="S" /> が<b>リーマン面</b>であるとは、複素1次元（実2次元）の多様体であって、以下の条件を満たす座標チャートの族（アトラス） <InlineMath math="\{(U_\alpha, \varphi_\alpha)\}_{\alpha \in A}" /> を備えていることをいう。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li>各 <InlineMath math="U_\alpha" /> は <InlineMath math="S" /> の開集合であり、<InlineMath math="S = \bigcup_{\alpha \in A} U_\alpha" /> と被覆される。</li>
-                    <li>各 <InlineMath math="\varphi_\alpha : U_\alpha \to \varphi_\alpha(U_\alpha) \subset \mathbb{C}" /> は、<InlineMath math="U_\alpha" /> から <InlineMath math="\mathbb{C}" /> のある開集合への同相写像（座標チャート）である。</li>
-                    <li><InlineMath math="U_\alpha \cap U_\beta \neq \emptyset" /> となる任意の <InlineMath math="\alpha, \beta" /> に対して、座標変換写像
-                    <BlockMath math="\varphi_\beta \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha \cap U_\beta) \to \varphi_\beta(U_\alpha \cap U_\beta)" />
-                    が正則（holomorphic）である。</li>
-                </ul>
+                <p>複素構造をもつ連結なハウスドルフ空間を<b>リーマン面（Riemann surface）</b>という。複素1次元多様体ともいう。</p>
             </ContentBox>
 
-            <ContentBox type="definition" title="Definition 3.1-3 (正則アトラス)">
-                <p>
-                    Definition 3.1-2 の条件を満たすチャートの族 <InlineMath math="\{(U_\alpha, \varphi_\alpha)\}" /> を<b>正則アトラス（holomorphic atlas）</b>と呼ぶ。
-                    2つの正則アトラスは、それらの和集合が再び正則アトラスとなるときに同値であるとされ、リーマン面の構造は極大な正則アトラスを指定することによって完全に定まる。
-                </p>
+            <ContentBox type="example" title="Example 3.1-2 (領域と芽の空間)">
+                <p><InlineMath math="\mathbb{C}" /> の領域は、恒等写像をチャートとするリーマン面である。Definition 2.3-3 の成分 <InlineMath math="X" /> は、シート上の射影 <InlineMath math="p" /> をチャートとするリーマン面で、座標変換は恒等写像である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義に可算基の条件を含めていませんが、連結なリーマン面は自動的に可算基をもつことが知られています（ラドーの定理）。次の例は、本講義で繰り返し現れます。<b>格子（lattice）</b>とは、実数上1次独立な <InlineMath math="\omega_1, \omega_2" /> による <InlineMath math="\Lambda = \mathbb{Z}\omega_1 + \mathbb{Z}\omega_2" /> のことです。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.1-1 (複素トーラス)">
+                <p>格子 <InlineMath math="\Lambda" /> による商空間 <InlineMath math="\mathbb{C}/\Lambda" /> は、コンパクトなリーマン面である。</p>
             </ContentBox>
 
-            <p>
-                この定義は、各点の付近では複素平面 <InlineMath math="\mathbb{C}" /> の一部とみなせ（局所同相）、しかも異なる「地図」が重なる部分では、「複素解析的に滑らか（正則）に繋がっている」ことを要請しています。これにより、「複素1次元多様体」としての構造が備わります。
-            </p>
-
-            <ContentBox type="example" title="Example 3.1-2">
-                <p>
-                    最も自明なリーマン面は、複素平面 <InlineMath math="\mathbb{C}" /> 自身です。
-                </p>
-                <p>
-                    ただ1つのチャート <InlineMath math="(U, \varphi)" /> を <InlineMath math="U = \mathbb{C}" />、<InlineMath math="\varphi(z) = z" /> （恒等写像）と定義します。これだけで <InlineMath math="\mathbb{C}" /> 全体を被覆し、座標変換は恒等写像のままであり明らかに正則です。よって <InlineMath math="\mathbb{C}" /> はリーマン面です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>商写像を <InlineMath math="\pi" /> とする。<InlineMath math="\pi" /> は開写像で、閉平行四辺形 <InlineMath math="\{s\omega_1 + t\omega_2 : s, t \in [0,1]\}" /> の像が全体だから、<InlineMath math="\mathbb{C}/\Lambda" /> はコンパクトかつ連結である。<InlineMath math="\Lambda" /> は離散なので、<InlineMath math="\displaystyle \delta = \min_{\omega \in \Lambda \setminus \{0\}} |\omega| > 0" /> がある。半径 <InlineMath math="\delta/2" /> 未満の円板 <InlineMath math="V" /> 上で <InlineMath math="\pi" /> は単射なので、<InlineMath math="(\pi|_V)^{-1}" /> がチャートになる。2つのチャートの座標変換は、重なりの各連結成分で <InlineMath math="z \mapsto z + \omega" />（<InlineMath math="\omega \in \Lambda" />）だから正則である。ハウスドルフ性は、<InlineMath math="\pi(a) \ne \pi(b)" /> のとき <InlineMath math="a" /> と <InlineMath math="b + \Lambda" /> の距離が正であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
-
-            <ContentBox type="remark" title="多様体としての意味合い">
-                <p>
-                    一般的な実多様体の定義と比べると、単なる連続関数や微分可能関数の代わりに「剛性の高い」正則関数が座標変換として要求されている点が根本的に異なります。この正則性の制約が極めて強いため、実多様体のような自在な変形（例えば局所的な盛り上がりや歪み）が許されなくなり、結果として大域的な幾何学（トポロジー）と解析的性質が密接に結びつくことになります。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">位相的には <InlineMath math="\mathbb{C}/\Lambda" /> はドーナツの表面です。格子の形が違うと、同じ位相でも複素構造が異なる場合があります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">リーマン面上の正則関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">曲面上の正則関数</h2>
+            <p className="leading-relaxed">座標変換が正則なので、「正則」という性質は座標の選び方によりません。</p>
 
-            <p>
-                リーマン面という舞台が整ったところで、その上で「正則関数」をどのように定義するかを考えます。座標チャートを使って複素平面上の関数に焼き直すことで、自然に定義できます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 3.1-4 (リーマン面上の正則関数)">
-                <p>
-                    <InlineMath math="S" /> をリーマン面とする。関数 <InlineMath math="f : S \to \mathbb{C}" /> が点 <InlineMath math="p \in S" /> において<b>正則である</b>とは、<InlineMath math="p" /> を含む任意のチャート <InlineMath math="(U_\alpha, \varphi_\alpha)" /> に対して、合成関数
-                </p>
-                <BlockMath math="f \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha) \to \mathbb{C}" />
-                <p>
-                    が <InlineMath math="\varphi_\alpha(p)" /> の近傍で（通常の意味で）正則であることをいう。<InlineMath math="S" /> のすべての点で正則な関数を、単に <InlineMath math="S" /> 上の正則関数と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 3.1-3 (正則関数と正則写像)">
+                <p>リーマン面の間の連続写像 <InlineMath math="f : X \to Y" /> が、任意のチャート <InlineMath math="\varphi, \psi" /> に対して <InlineMath math="\psi \circ f \circ \varphi^{-1}" /> が正則となるとき、<InlineMath math="f" /> を<b>正則写像（holomorphic map）</b>という。<InlineMath math="Y = \mathbb{C}" /> の場合を<b>正則関数</b>という。逆も正則な全単射を<b>双正則写像（biholomorphism）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 3.1-3">
-                <p>
-                    <InlineMath math="\mathbb{C}" /> 自身を自明なリーマン面（<InlineMath math="\varphi(z) = z" />）とみなしたとき、<InlineMath math="\mathbb{C}" /> 上のリーマン面としての正則関数 <InlineMath math="f" /> は、
-                </p>
-                <BlockMath math="f \circ \varphi^{-1}(z) = f(\varphi^{-1}(z)) = f(z)" />
-                <p>
-                    が正則であることと同値になります。つまり、従来の「複素平面上の正則関数」と全く同一のものになります。
-                </p>
+            <ContentBox type="example" title="Example 3.1-3 (トーラス上の関数)">
+                <p><InlineMath math="\mathbb{C}/\Lambda" /> 上の関数は、<InlineMath math="\Lambda" /> を周期にもつ <InlineMath math="\mathbb{C}" /> 上の関数 <InlineMath math="F" /> と同じである。<InlineMath math="F" /> が正則なら対応する関数も正則である。また <InlineMath math="z \mapsto 2z" /> は <InlineMath math="2\Lambda \subset \Lambda" /> なので正則写像 <InlineMath math="\mathbb{C}/\Lambda \to \mathbb{C}/\Lambda" /> を定める。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義が実際にチャートの選び方によらないことを確認します。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.1-2 (座標によらないこと)">
+                <p><InlineMath math="f : X \to Y" /> が、<InlineMath math="X" /> と <InlineMath math="Y" /> を覆うあるチャートの組について正則な表示をもてば、すべての適合するチャートについて正則な表示をもつ。</p>
             </ContentBox>
 
-            <p>
-                定義がチャートの選び方に依存しないことは非常に重要です。もし点 <InlineMath math="p" /> を含む別のチャート <InlineMath math="U_\beta" /> があった場合、
-            </p>
-            <BlockMath math="f \circ \varphi_\beta^{-1} = (f \circ \varphi_\alpha^{-1}) \circ (\varphi_\alpha \circ \varphi_\beta^{-1})" />
-            <p>
-                と分解できます。<InlineMath math="f \circ \varphi_\alpha^{-1}" /> が正則であり、かつ座標変換 <InlineMath math="\varphi_\alpha \circ \varphi_\beta^{-1}" /> もリーマン面の定義から正則であるため、正則関数同士の合成関数として <InlineMath math="f \circ \varphi_\beta^{-1}" /> も自動的に正則になります。
-            </p>
-            <p>
-                このように「座標変換の正則性」が、リーマン面上での解析を可能にする接着剤となっているのです。次節では、実際に多価関数を基にして、非自明なリーマン面を構成していく手順を見ていきます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>別のチャート <InlineMath math="\varphi_1, \psi_1" /> に対し、各点の近くで</p>
+                <BlockMath math="\begin{aligned} \psi_1 \circ f \circ \varphi_1^{-1} &= (\psi_1 \circ \psi^{-1}) \circ (\psi \circ f \circ \varphi^{-1}) \\ &\quad \circ (\varphi \circ \varphi_1^{-1}) \end{aligned}" />
+                <p>と分解できる。3つの因子はすべて正則だから、合成も正則である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">平面で成り立った局所的な性質は、そのまま曲面に移ります。代表が一致の定理です。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.1-1 (リーマン面の一致の定理)">
+                <p><InlineMath math="X, Y" /> をリーマン面、<InlineMath math="f, g : X \to Y" /> を正則写像とする。<InlineMath math="\{x : f(x) = g(x)\}" /> が集積点をもてば、次が成り立つ。</p>
+                <BlockMath math="f = g" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="E" /> を、ある近傍で <InlineMath math="f = g" /> となる点の全体とする。<InlineMath math="E" /> は開集合である。集積点 <InlineMath math="a" /> では <InlineMath math="f(a) = g(a)" /> で、<InlineMath math="a" /> と <InlineMath math="f(a)" /> のチャートで表示すると Theorem 1.1-1 より <InlineMath math="a" /> の近傍で <InlineMath math="f = g" /> となる。よって <InlineMath math="E" /> は空でない。<InlineMath math="b" /> が <InlineMath math="E" /> の閉包に属すれば、<InlineMath math="b" /> も一致する点の集積点なので、同じ理由で <InlineMath math="b \in E" /> である。<InlineMath math="X" /> は連結だから <InlineMath math="E = X" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="何が移り、何が移らないか">
+                <p>正則性、零点の位数、孤立特異点の種類は、座標によらないので曲面上で意味をもちます。一方、導関数の値 <InlineMath math="f'(a)" /> や留数は、座標を替えると変化します。第9章では、座標によらない留数をもつ対象として微分形式を導入します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>リーマン面は、局所的に <InlineMath math="\mathbb{C}" /> の開集合と同相であり、互いの貼り合わせ（座標変換）が正則写像となっている空間である。</li>
-                    <li>リーマン面上の正則関数は、チャートを経由して複素平面上の関数に落とし込んだとき、それが通常の意味で正則であるものとして矛盾なく定義される。</li>
-                    <li>座標変換の正則性により、正則関数の概念がチャートの取り方によらずに「well-defined」となる。</li>
+                    <li>リーマン面は、座標変換が正則なアトラスをもつ連結ハウスドルフ空間である（Definition 3.1-2）。</li>
+                    <li>複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> はコンパクトなリーマン面である（Proposition 3.1-1）。</li>
+                    <li>正則性はチャートによらず、一致の定理が成り立つ（Proposition 3.1-2、Theorem 3.1-1）。</li>
                 </ul>
             </ContentBox>
         </section>

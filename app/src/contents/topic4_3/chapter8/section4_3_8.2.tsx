@@ -2,102 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function JFunctionModularity() {
+export default function ModularityOfJ() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節ではモジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> が上半平面 <InlineMath math="\mathbb{H}" /> にどのように作用するか、そして基本領域の概念について学びました。本節では、楕円曲線の同型類を完全に分類する <InlineMath math="j" /> 不変量を上半平面上の関数 <InlineMath math="j(\tau)" /> とみなしたとき、それがモジュラー群の作用に対してどのような性質を持つかを探ります。この <InlineMath math="j" /> 関数の持つ「モジュラー性」は、のちにモジュラー形式の理論へとつながる重要な足掛かりとなります。
-            </p>
+            <p className="leading-relaxed">格子 <InlineMath math="\Lambda_\tau = \mathbb{Z} + \tau\mathbb{Z}" /> の <InlineMath math="j" /> 不変量を、<InlineMath math="\tau" /> の関数 <InlineMath math="j(\tau)" /> とみます。基底の取り替えで格子の相似類は変わらないので、この関数はモジュラー群で不変です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="j" /> 関数の性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">不変性と正則性</h2>
 
-            <p>
-                Chapter 3 および Chapter 5 で定義したように、格子 <InlineMath math="\Lambda = \mathbb{Z} + \tau\mathbb{Z}" /> に対する <InlineMath math="j" /> 不変量は <InlineMath math="j(\tau)" /> と書くことができます。この関数がモジュラー変換に対して不変であることを示します。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 8.2-1 (<InlineMath math="j(\tau)" /> の <InlineMath math="\text{SL}_2(\mathbb{Z})" />-不変性)</span>}>
-                <p>
-                    関数 <InlineMath math="j(\tau)" /> はモジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の作用に関して不変である。すなわち、任意の <InlineMath math="\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \text{SL}_2(\mathbb{Z})" /> に対して次が成り立つ：
-                </p>
-                <BlockMath math="j\left(\frac{a\tau+b}{c\tau+d}\right) = j(\tau)" />
+            <ContentBox type="theorem" title={<span>Theorem 8.2-1 (<InlineMath math="j" /> 関数のモジュラー性)</span>}>
+                <p><InlineMath math="j(\tau)" /> は <InlineMath math="\mathbb{H}" /> 上の正則関数で、すべての <InlineMath math="\gamma \in \mathrm{SL}_2(\mathbb{Z})" /> に対して次を満たす。</p>
+                <BlockMath math="j(\gamma\tau) = j(\tau)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    モジュラー群の元 <InlineMath math="\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> による変換 <InlineMath math="\tau' = \frac{a\tau+b}{c\tau+d}" /> は、格子 <InlineMath math="\Lambda = \mathbb{Z} + \tau\mathbb{Z}" /> の基底の取り替えに対応する。具体的には、新しい格子 <InlineMath math="\Lambda' = \mathbb{Z} + \tau'\mathbb{Z}" /> は元の格子 <InlineMath math="\Lambda" /> と相似（定数倍の違い）である：
-                </p>
-                <BlockMath math="\Lambda' = \frac{1}{c\tau+d} \Lambda"
-                />
-                <p>
-                    §5.4の Theorem 5.4-1 で示したように、<InlineMath math="j" /> 不変量は格子の相似類のみに依存する。したがって、<InlineMath math="j(\Lambda') = j(\Lambda)" /> であり、これはすなわち <InlineMath math="j(\tau') = j(\tau)" /> を意味する。
-                </p>
+                <p><InlineMath math="G_4, G_6" /> の級数は <InlineMath math="\mathbb{H}" /> のコンパクト集合上で一様収束するので、<InlineMath math="\tau" /> の正則関数である。Proposition 3.5-1 より <InlineMath math="\Delta \ne 0" /> だから <InlineMath math="j" /> は正則である。Proposition 5.4-1 より <InlineMath math="\Lambda_{\gamma\tau}" /> は <InlineMath math="\Lambda_\tau" /> に相似なので、<InlineMath math="j" /> の値は等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">とくに <InlineMath math="j(\tau + 1) = j(\tau)" /> なので、<InlineMath math="Q = e^{2\pi i\tau}" /> の関数として展開できます。</p>
+
+            <ContentBox type="proposition" title="Proposition 8.2-1 (アイゼンシュタイン級数の展開)">
+                <p><InlineMath math="\displaystyle \sigma_m(n) = \sum_{d \mid n}d^m" /> とすると、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} g_2 &= \frac{4\pi^4}{3}\Bigl(1 + 240\sum_{n \ge 1}\sigma_3(n)Q^n\Bigr) \\ g_3 &= \frac{8\pi^6}{27}\Bigl(1 - 504\sum_{n \ge 1}\sigma_5(n)Q^n\Bigr) \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>4-2 複素解析II の Theorem 7.4-2 のコタンジェントの展開をくり返し微分すると、<InlineMath math="k \ge 2" /> で</p>
+                <BlockMath math="\sum_{m \in \mathbb{Z}}\frac{1}{(\tau + m)^{2k}} = \frac{(2\pi i)^{2k}}{(2k - 1)!}\sum_{d \ge 1}d^{2k-1}Q^d" />
+                <p>を得る。<InlineMath math="G_{2k}" /> の和を、<InlineMath math="m\tau + n" /> の <InlineMath math="m = 0" /> の部分（<InlineMath math="2\zeta(2k)" />、<InlineMath math="\zeta" /> はリーマンのゼータ関数）と <InlineMath math="m \ne 0" /> の部分に分け、後者にこの式を使う。<InlineMath math="\zeta(4) = \pi^4/90" />、<InlineMath math="\zeta(6) = \pi^6/945" /> を代入する。この2つの値は、展開 <InlineMath math="\displaystyle \pi z\cot\pi z = 1 - 2\sum_{k \ge 1}\zeta(2k)z^{2k}" /> と、<InlineMath math="x\cot x = 1 - x^2/3 - x^4/45 - 2x^6/945 - \cdots" /> の係数を比べて得られる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この展開から、<InlineMath math="j" /> の主要な項が得られます。</p>
+
+            <ContentBox type="corollary" title={<span>Corollary 8.2-1 (<InlineMath math="j" /> の <InlineMath math="Q" /> 展開)</span>}>
+                <p><InlineMath math="\mathrm{Im}\,\tau" /> が大きいとき、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} j(\tau) &= \frac1Q + 744 \\ &\quad + 196884\,Q + O(Q^2) \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Proposition 8.2-1 の括弧内を <InlineMath math="E_4, E_6" /> とすると <InlineMath math="\Delta = (64\pi^{12}/27)(E_4^3 - E_6^2)" /> である。展開すると</p>
+                <BlockMath math="\begin{aligned} E_4^3 &= 1 + 720Q + 179280Q^2 + \cdots \\ \frac{E_4^3 - E_6^2}{1728} &= Q - 24Q^2 + 252Q^3 + \cdots \end{aligned}" />
+                <p>となる。<InlineMath math="j" /> は上の式を下の式で割ったものなので、割り算を実行すれば結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                この不変性により、<InlineMath math="j" /> 関数は商空間 <InlineMath math="\mathbb{H}/\text{SL}_2(\mathbb{Z})" /> 上の関数とみなすことができます。さらに、この関数は商空間と複素数平面の間に全単射を与えます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="proposition" title={<span>Proposition 8.2-2 (<InlineMath math="j" /> 関数の全単射性)</span>}>
-                <p>
-                    写像 <InlineMath math="j : \mathbb{H}/\text{SL}_2(\mathbb{Z}) \to \mathbb{C}" /> は全単射である。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">値の取り方</h2>
+
+            <ContentBox type="theorem" title={<span>Theorem 8.2-2 (<InlineMath math="j" /> の全単射性)</span>}>
+                <p><InlineMath math="j" /> は、<InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> の軌道の全体と <InlineMath math="\mathbb{C}" /> の間の全単射を与える。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <b>全射性：</b> §5.4 の分類定理より、任意の複素数 <InlineMath math="c \in \mathbb{C}" /> に対して、<InlineMath math="j(\Lambda) = c" /> となる格子 <InlineMath math="\Lambda" /> が存在する。適当なスカラー倍により <InlineMath math="\Lambda = \omega_1\mathbb{Z} + \omega_2\mathbb{Z}" /> を <InlineMath math="\mathbb{Z} + \tau\mathbb{Z}" />（<InlineMath math="\text{Im}(\tau) > 0" />）の形に規格化できるため、<InlineMath math="j(\tau) = c" /> となる <InlineMath math="\tau \in \mathbb{H}" /> が存在する。
-                </p>
-                <p>
-                    <b>単射性：</b> <InlineMath math="j(\tau_1) = j(\tau_2)" /> と仮定する。このとき、対応する格子 <InlineMath math="\Lambda_1 = \mathbb{Z} + \tau_1\mathbb{Z}" /> と <InlineMath math="\Lambda_2 = \mathbb{Z} + \tau_2\mathbb{Z}" /> は相似である。すなわち、ある <InlineMath math="\alpha \in \mathbb{C}^*" /> が存在して <InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> となる。これは <InlineMath math="\tau_1" /> と <InlineMath math="\tau_2" /> が <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の作用で移り合うことを意味する。したがって、商空間 <InlineMath math="\mathbb{H}/\text{SL}_2(\mathbb{Z})" /> において <InlineMath math="[\tau_1] = [\tau_2]" /> となる。
-                </p>
+                <p>単射性は Theorem 3.5-1 と Proposition 5.4-1 による。全射性を示す。<InlineMath math="j" /> は定数でない正則関数なので、像 <InlineMath math="j(\mathbb{H})" /> は開集合である。像が閉であることを示す。<InlineMath math="j(\tau_n) \to w" /> とし、<InlineMath math="\tau_n \in \mathcal{F}" /> としてよい。Corollary 8.2-1 より <InlineMath math="\mathrm{Im}\,\tau \to \infty" /> で <InlineMath math="|j| \to \infty" /> だから、<InlineMath math="\tau_n" /> は有界で、<InlineMath math="\mathcal{F}" /> の点に収束する部分列がある。よって <InlineMath math="w" /> は像に属する。<InlineMath math="\mathbb{C}" /> は連結なので像は <InlineMath math="\mathbb{C}" /> 全体である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">これは、一意化定理（Theorem 5.2-2）の別の証明にもなっています。</p>
 
-            <p>
-                <InlineMath math="j(\tau)" /> は <InlineMath math="\tau \mapsto \tau+1" /> に対して不変であるため、<InlineMath math="q = e^{i\pi\tau}" />（または <InlineMath math="q = e^{2\pi i\tau}" />）による Fourier 展開（<InlineMath math="q" />-展開）を持ちます。この展開係数には驚くべき性質が隠されています。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 8.2-1 (<InlineMath math="j" /> の <InlineMath math="q" />-展開とムーンシャイン現象)</span>}>
-                <p>
-                    <InlineMath math="j(\tau)" /> を <InlineMath math="q = e^{2\pi i\tau}" /> を用いて展開すると、次のような級数が得られます（定義によっては定数倍やシフトが異なりますが、標準的な正規化では以下のようになります）：
-                </p>
-                <BlockMath math="j(\tau) = \frac{1}{q} + 744 + 196884q + 21493760q^2 + \cdots" />
-                <p>
-                    ここで現れる係数 <InlineMath math="196884" /> に注目してください。有限単純群の最大の散在型群である「モンスター群」の最小の非自明な既約表現の次元は <InlineMath math="196883" /> です。自明表現の次元 <InlineMath math="1" /> を足すと、<InlineMath math="196883 + 1 = 196884" /> となり、<InlineMath math="j" /> 関数の係数と完全に一致します。この信じがたい偶然の一致は「モンストラス・ムーンシャイン（Monstrous Moonshine）」と呼ばれ、後に R. Borcherds によって頂点作用素代数を用いて証明されました。
-                </p>
+            <ContentBox type="example" title="Example 8.2-1 (虚軸上の値)">
+                <p><InlineMath math="\tau = it" />（<InlineMath math="t \ge 1" />）では <InlineMath math="Q" /> が実数なので <InlineMath math="j" /> も実数である。Theorem 8.2-2 より単射だから単調で、<InlineMath math="t = 1" /> の <InlineMath math="1728" /> から <InlineMath math="\infty" /> まで増加する。<InlineMath math="t = 2" /> では <InlineMath math="Q = e^{-4\pi}" /> で、展開の3項から <InlineMath math="j(2i) \approx 287496" /> となる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">モジュラー形式への展望</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">モジュラー関数</h2>
 
-            <p>
-                <InlineMath math="j" /> 関数の不変性は非常に強力ですが、一般のアイゼンシュタイン級数 <InlineMath math="G_{2k}(\tau)" /> などは完全に不変ではなく、変換に際して一定の因子（保型因子）が掛かります。このような関数を系統的に扱うのが「モジュラー形式」の理論です。
-            </p>
-
-            <ContentBox type="remark" title="モジュラー関数とモジュラー形式">
-                <p>
-                    <InlineMath math="j(\tau)" /> のように、<InlineMath math="\text{SL}_2(\mathbb{Z})" /> の作用で完全に不変な有理型関数を（重さ0の）<b>モジュラー関数</b>と呼びます。一方で、アイゼンシュタイン級数 <InlineMath math="G_{2k}(\tau)" /> は、変換 <InlineMath math="\tau \mapsto \frac{a\tau+b}{c\tau+d}" /> に対して <InlineMath math="(c\tau+d)^{2k}" /> という因子が掛かります。
-                </p>
-                <BlockMath math="G_{2k}\left(\frac{a\tau+b}{c\tau+d}\right) = (c\tau+d)^{2k} G_{2k}(\tau)" />
-                <p>
-                    このような変換則を満たす正則関数を<b>重さ <InlineMath math="2k" /> のモジュラー形式</b>と呼びます。5-10 モジュラー形式 は、楕円関数論の自然な延長線上にあるだけでなく、数論や表現論と深く結びつく現代数学の中心的なテーマの一つです。
-                </p>
+            <ContentBox type="definition" title="Definition 8.2-1 (モジュラー関数)">
+                <p><InlineMath math="\mathbb{H}" /> 上の有理型関数 <InlineMath math="f" /> が <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> で不変で、<InlineMath math="Q" /> の関数として <InlineMath math="Q = 0" /> で有理型であるとき、<InlineMath math="f" /> を<b>モジュラー関数</b>という。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 8.2-2 (基本の例)">
+                <p><InlineMath math="j" /> はモジュラー関数で、<InlineMath math="Q = 0" /> に1位の極をもつ。<InlineMath math="j" /> の有理式もすべてモジュラー関数である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">実は、これで尽きます。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.2-3 (モジュラー関数の決定)">
+                <p>すべてのモジュラー関数は、<InlineMath math="j" /> の有理式である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> は軌道上で定数なので、Theorem 8.2-2 により <InlineMath math="F(w) = f(j^{-1}(w))" /> が定まる。<InlineMath math="j'(\tau) \ne 0" /> の点の近くで <InlineMath math="F" /> は有理型である。<InlineMath math="i, \rho" /> の軌道の像 <InlineMath math="1728, 0" /> では、<InlineMath math="F" /> は穴あき近傍で有理型で、増大が高々べきの程度だから有理型に延びる。<InlineMath math="w = \infty" /> では <InlineMath math="1/w" /> が <InlineMath math="Q" /> と同程度の局所座標になるので、<InlineMath math="Q = 0" /> で有理型という条件から <InlineMath math="F" /> は <InlineMath math="\infty" /> でも有理型である。球面上の有理型関数は有理関数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="モジュラー形式へ">
+                <p><InlineMath math="g_2(\tau)" /> や <InlineMath math="\Delta(\tau)" /> は不変ではなく、<InlineMath math="f(\gamma\tau) = (c\tau + d)^wf(\tau)" /> という重さ <InlineMath math="w" /> の変換則に従います。このような正則関数がモジュラー形式で、有限次元の空間をなします。その理論と数論への応用は、モジュラー形式で扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="j(\tau)" /> はモジュラー群 <InlineMath math="\text{SL}_2(\mathbb{Z})" /> の作用に関して不変である。</li>
-                    <li><InlineMath math="j" /> 関数は商空間 <InlineMath math="\mathbb{H}/\text{SL}_2(\mathbb{Z})" /> から複素数平面 <InlineMath math="\mathbb{C}" /> への全単射を与える。</li>
-                    <li><InlineMath math="j(\tau)" /> の <InlineMath math="q" />-展開係数はモンスター群の表現の次元と密接に関わる（ムーンシャイン現象）。</li>
-                    <li><InlineMath math="j" /> 関数は重さ <InlineMath math="0" /> のモジュラー関数であり、モジュラー形式の理論への入口となる。</li>
+                    <li><InlineMath math="j(\tau)" /> はモジュラー群で不変な正則関数である（Theorem 8.2-1）。</li>
+                    <li><InlineMath math="j = Q^{-1} + 744 + 196884Q + \cdots" /> と展開できる（Proposition 8.2-1、Corollary 8.2-1）。</li>
+                    <li><InlineMath math="j" /> は軌道の全体と <InlineMath math="\mathbb{C}" /> を1対1に対応させる（Theorem 8.2-2）。</li>
+                    <li>モジュラー関数は <InlineMath math="j" /> の有理式である（Definition 8.2-1、Theorem 8.2-3）。</li>
                 </ul>
             </ContentBox>
         </section>

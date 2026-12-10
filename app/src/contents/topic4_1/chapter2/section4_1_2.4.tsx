@@ -40,7 +40,7 @@ export default function SchauderBases() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ハメル基底が使いにくい理由</h2>
-            <p className="leading-relaxed">無限次元バナッハ空間のハメル基底は、可算にはなりえません。ここで、2-5 位相空間論のベールのカテゴリー定理を使います。</p>
+            <p className="leading-relaxed">無限次元バナッハ空間のハメル基底は、可算にはなりえません。ここで、位相空間論のベールのカテゴリー定理を使います。</p>
 
             <ContentBox type="theorem" title="Theorem 2.4-1 (ハメル基底の非可算性)">
                 <p>無限次元バナッハ空間のハメル基底は非可算である。</p>
@@ -74,7 +74,7 @@ export default function SchauderBases() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">一般のシャウダー基底でも、部分和の作用素は一様に評価できます。その証明には Chapter 4 の開写像定理を使うので、ここでは述べるにとどめます。</p>
+            <p className="leading-relaxed">一般のシャウダー基底でも、部分和の作用素は一様に評価できます。証明には Chapter 4 の逆作用素定理を使うので、そこで扱います（Proposition 4.5-1）。</p>
 
             <ContentBox type="example" title="Example 2.4-3 (単項式は基底でない)">
                 <p><InlineMath math="C[0,1]" /> で多項式は稠密だが（2-3 実解析 Theorem 8.4-1）、<InlineMath math="1, t, t^2, \ldots" /> はシャウダー基底ではない。もし基底なら、すべての <InlineMath math="f" /> が <InlineMath math="\displaystyle \sum \alpha_n t^n" /> と一様収束する級数で書けるので、<InlineMath math="f" /> は <InlineMath math="[0,1)" /> でべき級数となり無限回微分可能になる。<InlineMath math="f(t) = |t - 1/2|" /> はそうでない。稠密であることと基底であることは異なる。</p>
@@ -90,7 +90,7 @@ export default function SchauderBases() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>シャウダー基底は、すべての元を収束級数として一意に表す点列である（Definition 2.4-1）。</li>
                     <li><InlineMath math="\ell^p" />（<InlineMath math="p<\infty" />）と <InlineMath math="c_0" /> では標準単位ベクトルが基底になる。</li>
-                    <li>基底をもつ空間は可分である。逆は成り立たない（エンフロの反例）。</li>
+                    <li>基底をもつ空間は可分である（Proposition 2.4-1）。</li>
                     <li>無限次元バナッハ空間のハメル基底は非可算である（Theorem 2.4-1）。</li>
                 </ul>
             </ContentBox>

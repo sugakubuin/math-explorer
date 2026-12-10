@@ -80,7 +80,7 @@ export default function DistributionFunctions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">分布関数による分布の決定</h2>
 
             <p className="leading-relaxed">
-                分布関数は半直線の確率しか記録していませんが、それだけで分布全体が決まります。証明には 3-3 測度論の測度の一意性定理を使います。これは「共通部分で閉じた生成系の上で一致する 2 つの確率測度は、生成された <InlineMath math="\sigma" />-加法族の上で一致する」という主張です。
+                分布関数は半直線の確率しか記録していませんが、それだけで分布全体が決まります。証明には測度論の測度の一意性定理を使います。これは「共通部分で閉じた生成系の上で一致する 2 つの確率測度は、生成された <InlineMath math="\sigma" />-加法族の上で一致する」という主張です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.2-2 (分布関数は分布を決める)">

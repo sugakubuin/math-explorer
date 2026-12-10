@@ -37,7 +37,7 @@ export default function LaplaceInverseSection() {
             <ContentBox type="example" title="Example 6.3-1 (留数定理によるブロムウィッチ積分の計算)">
                 <p><InlineMath math="F(s) = 1/(s + 1)^2" /> とし、<InlineMath math="\sigma > -1" />、<InlineMath math="t > 0" /> とする。<InlineMath math="|F(\sigma + i\omega)| = 1/((\sigma + 1)^2 + \omega^2)" /> は可積分なので Theorem 6.3-1 が使える。<InlineMath math="R > |\sigma + 1|" /> とし、線分 <InlineMath math="[\sigma - iR, \sigma + iR]" /> と、<InlineMath math="\sigma" /> を中心とする半径 <InlineMath math="R" /> の左半円 <InlineMath math="C_R" /> からなる閉曲線を考える。<InlineMath math="C_R" /> 上では <InlineMath math="\mathrm{Re}\,s \le \sigma" />、<InlineMath math="|s + 1| \ge R - |\sigma + 1|" /> なので</p>
                 <BlockMath math="\left|\int_{C_R}F(s)e^{st}\,ds\right| \le \frac{\pi Re^{\sigma t}}{(R - |\sigma + 1|)^2} \to 0 \qquad (R \to \infty)" />
-                <p>である。閉曲線の内部の極は2位の極 <InlineMath math="s = -1" /> だけで、その留数は <InlineMath math="\frac{d}{ds}e^{st}\big|_{s=-1} = te^{-t}" /> である。留数定理（3-2 複素解析I）より</p>
+                <p>である。閉曲線の内部の極は2位の極 <InlineMath math="s = -1" /> だけで、その留数は <InlineMath math="\frac{d}{ds}e^{st}\big|_{s=-1} = te^{-t}" /> である。留数定理（複素解析）より</p>
                 <BlockMath math="f(t) = \lim_{R\to\infty}\frac{1}{2\pi i}\int_{\sigma - iR}^{\sigma + iR}F(s)e^{st}\,ds = te^{-t}" />
                 <p>となり、Example 6.1-6 と一致する。</p>
             </ContentBox>

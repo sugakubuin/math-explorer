@@ -122,7 +122,7 @@ export default function SectionContraction() {
             <ContentBox type="remark" title="幾何学と物理での縮約">
                 <p>リーマン幾何学では、曲率を表すリッチテンソル <InlineMath math="R_{ij}" /> を計量の逆行列 <InlineMath math="g^{ij}" /> と縮約して、スカラー曲率</p>
                 <BlockMath math="R = \sum_{i, j} g^{ij} R_{ij}" />
-                <p>を作ります。これは座標系によらない一つの関数で、曲面の場合にはガウス曲率の <InlineMath math="2" /> 倍になります（微分幾何II（4-7））。また電磁気学では、電磁場テンソル <InlineMath math="F_{\mu\nu}" /> から添字を上げた <InlineMath math="F^{\mu\nu}" /> と縮約した <InlineMath math="\displaystyle \sum_{\mu, \nu} F_{\mu\nu} F^{\mu\nu}" /> が、ローレンツ変換で不変な量になります。物理の文献では、アインシュタインの縮約記法（§2.4）により和の記号を省いて <InlineMath math="R = g^{ij} R_{ij}" /> のように書くのが普通です。</p>
+                <p>を作ります。これは座標系によらない一つの関数で、曲面の場合にはガウス曲率の <InlineMath math="2" /> 倍になります（微分幾何）。また電磁気学では、電磁場テンソル <InlineMath math="F_{\mu\nu}" /> から添字を上げた <InlineMath math="F^{\mu\nu}" /> と縮約した <InlineMath math="\displaystyle \sum_{\mu, \nu} F_{\mu\nu} F^{\mu\nu}" /> が、ローレンツ変換で不変な量になります。物理の文献では、アインシュタインの縮約記法（§2.4）により和の記号を省いて <InlineMath math="R = g^{ij} R_{ij}" /> のように書くのが普通です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.3 のまとめ">

@@ -104,7 +104,7 @@ export default function PrimeIdeals() {
             </p>
 
             <ContentBox type="remark" title="素イデアルと空間">
-                <p>可換環 <InlineMath math="R" /> の素イデアル全体の集合を <InlineMath math="R" /> のスペクトルといい、<InlineMath math="\mathrm{Spec}\, R" /> と書きます。たとえば <InlineMath math="\mathrm{Spec}\, \mathbb{Z}" /> は <InlineMath math="(0)" /> と各素数 <InlineMath math="(p)" /> からなり、素数を「点」とみなす空間と考えられます。Proposition 3.1-1 は、環準同型 <InlineMath math="R \to S" /> が逆向きの写像 <InlineMath math="\mathrm{Spec}\, S \to \mathrm{Spec}\, R" /> を与えることを意味します。この見方は 4-13 代数幾何I で展開されます。</p>
+                <p>可換環 <InlineMath math="R" /> の素イデアル全体の集合を <InlineMath math="R" /> のスペクトルといい、<InlineMath math="\mathrm{Spec}\, R" /> と書きます。たとえば <InlineMath math="\mathrm{Spec}\, \mathbb{Z}" /> は <InlineMath math="(0)" /> と各素数 <InlineMath math="(p)" /> からなり、素数を「点」とみなす空間と考えられます。Proposition 3.1-1 は、環準同型 <InlineMath math="R \to S" /> が逆向きの写像 <InlineMath math="\mathrm{Spec}\, S \to \mathrm{Spec}\, R" /> を与えることを意味します。この見方は代数幾何で展開されます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

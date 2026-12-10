@@ -37,7 +37,7 @@ export default function SqueezeTheoremAndBasicLimits() {
             <p className="leading-relaxed">
                 証明の骨格は数列の場合と同じです。上下の関数が同じ極限に収束するなら、
                 その隙間はいくらでも小さくなり、間に閉じ込められた <InlineMath math="f(x)" /> も同じ値へ追い込まれます。
-                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による記述は 2-3 実解析で扱います。
+                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による記述は実解析で扱います。
             </p>
 
             <ContentBox type="proof" title="Proof">
@@ -151,12 +151,12 @@ export default function SqueezeTheoremAndBasicLimits() {
 
             <p className="leading-relaxed">
                 この定理の完全な証明は、実数をどう構成するかに依存します。
-                1-2 微分積分学Iではこれを実数の基本性質として用い、根拠の詳細は 2-3 実解析に譲ります。
+                微分積分学ではこれを実数の基本性質として用い、根拠の詳細は実解析に譲ります。
             </p>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    単調増加かつ上に有界な場合を述べる。上に有界な実数の集合は上限（最小上界）を持つ、というのが実数の完備性である（2-3 実解析）。
+                    単調増加かつ上に有界な場合を述べる。上に有界な実数の集合は上限（最小上界）を持つ、というのが実数の完備性である（実解析）。
                     <InlineMath math="\alpha = \sup\{a_n \mid n \in \mathbb{N}\}" /> とおく。
                 </p>
                 <p className="mt-2">

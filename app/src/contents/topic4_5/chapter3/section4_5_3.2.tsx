@@ -2,122 +2,111 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SubdifferentialExamples() {
+export default function EpigraphAndLowerSemicontinuity() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では劣微分と劣勾配の基本的な定義を学びました。本節では、凸解析において頻繁に現れる代表的な凸関数（ノルム、最大値関数、指示関数など）に対する劣微分の具体的な計算例を見ていきます。
-                これらの具体例を通じて、微分不可能な点における劣微分の振る舞いや、幾何学的な意味合いについての理解を深めていきましょう。
-            </p>
+            <p className="leading-relaxed">関数の凸性は、グラフより上の部分の集合の凸性に翻訳できます。すると第1章と第2章の集合の理論が、そのまま関数に使えます。ここから、関数は値 <InlineMath math="+\infty" /> もとれることにします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ノルムの劣微分</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">エピグラフ</h2>
+            <p className="leading-relaxed">「定義されない点」を値 <InlineMath math="+\infty" /> で表すと、すべての関数を <InlineMath math="\mathbb{R}^n" /> 全体で扱えます。</p>
 
-            <p>
-                まずは、最適化問題の正則化項としてもよく用いられるノルム関数の劣微分を計算します。ノルムは原点において微分不可能ですが、凸関数であるため全空間で劣微分を持ちます。
-            </p>
-
-            <ContentBox type="example" title="Example 3.2-1">
-                <p>
-                    ユークリッドノルム <InlineMath math="f(x) = \|x\|_2" /> の劣微分を考えます。
-                </p>
-                <p>
-                    <InlineMath math="x \neq 0" /> のとき、<InlineMath math="f(x)" /> は微分可能であり、その勾配は劣勾配と一致します。
-                </p>
-                <BlockMath math="\partial f(x) = \left\{ \frac{x}{\|x\|_2} \right\}" />
-                <p>
-                    一方、<InlineMath math="x = 0" /> のとき、劣勾配の定義より、任意の <InlineMath math="y \in \mathbb{R}^n" /> に対して以下の不等式を満たす <InlineMath math="g" /> の集合を求めます。
-                </p>
-                <BlockMath math="f(y) \geq f(0) + \langle g, y - 0 \rangle \iff \|y\|_2 \geq \langle g, y \rangle"
-                />
-                <p>
-                    コーシー・シュワルツの不等式 <InlineMath math="\langle g, y \rangle \leq \|g\|_2 \|y\|_2" /> を用いると、この不等式がすべての <InlineMath math="y" /> で成り立つための必要十分条件は <InlineMath math="\|g\|_2 \leq 1" /> であることがわかります。したがって、原点での劣微分は単位球となります。
-                </p>
-                <BlockMath math="\partial f(0) = \{ g \in \mathbb{R}^n \mid \|g\|_2 \leq 1 \}" />
+            <ContentBox type="definition" title="Definition 3.2-1 (エピグラフ)">
+                <p><InlineMath math="f : \mathbb{R}^n \to (-\infty, +\infty]" /> に対し</p>
+                <BlockMath math="\mathrm{epi}\,f = \{(x, t) \in \mathbb{R}^{n+1} \mid f(x) \le t\}" />
+                <p>を <InlineMath math="f" /> の<b>エピグラフ（epigraph）</b>という。</p>
             </ContentBox>
 
-            <p>
-                次に、スパースモデリングなどで重要な役割を果たす <InlineMath math="\ell_1" />-ノルムの劣微分を見てみましょう。
-            </p>
+            <ContentBox type="example" title="Example 3.2-1 (定義域をもつ関数)">
+                <p><InlineMath math="x > 0" /> で <InlineMath math="f(x) = 1/x" />、<InlineMath math="x \le 0" /> で <InlineMath math="f(x) = +\infty" /> とする。<InlineMath math="\mathrm{epi}\,f" /> は第1象限の双曲線の上側で、凸な閉集合である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">凸関数の定義を、この集合の言葉で言い換えられることを確かめます。</p>
 
-            <ContentBox type="example" title="Example 3.2-2">
-                <p>
-                    <InlineMath math="\ell_1" />-ノルム <InlineMath math="f(x) = \|x\|_1 = \sum_{i=1}^n |x_i|" /> の劣微分を計算します。
-                    この関数は各成分ごとに独立して考えることができます。各成分 <InlineMath math="x_i" /> に関する絶対値関数 <InlineMath math="|x_i|" /> の劣勾配 <InlineMath math="g_i" /> は、前節の計算例から次のように与えられます。
-                </p>
-                <ul>
-                    <li><InlineMath math="x_i > 0" /> のとき、<InlineMath math="g_i = 1" /></li>
-                    <li><InlineMath math="x_i < 0" /> のとき、<InlineMath math="g_i = -1" /></li>
-                    <li><InlineMath math="x_i = 0" /> のとき、<InlineMath math="g_i \in [-1, 1]" /></li>
-                </ul>
-                <p>
-                    したがって、<InlineMath math="\partial f(x)" /> はこれらの各成分の条件を満たすベクトル <InlineMath math="g = (g_1, \dots, g_n)^T" /> の集合として表現されます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.2-1 (エピグラフによる特徴づけ)">
+                <p><InlineMath math="C" /> を凸集合、<InlineMath math="f : C \to \mathbb{R}" /> とし、<InlineMath math="C" /> の外で <InlineMath math="f = +\infty" /> とする。<InlineMath math="f" /> が <InlineMath math="C" /> 上で凸であることと、<InlineMath math="\mathrm{epi}\,f" /> が凸集合であることは同値である。</p>
             </ContentBox>
 
-            <p>
-                これらの例からわかるように、ノルム関数の劣微分は、原点においては単位球（あるいはその変種）となり、関数の形状を特徴づける重要な情報を含んでいます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> が凸で <InlineMath math="(x, s), (y, r) \in \mathrm{epi}\,f" /> ならば、<InlineMath math="f((1-t)x + ty) \le (1-t)f(x) + tf(y) \le (1-t)s + tr" /> である。逆に <InlineMath math="\mathrm{epi}\,f" /> が凸ならば、<InlineMath math="(x, f(x))" /> と <InlineMath math="(y, f(y))" /> を結ぶ線分がエピグラフに含まれることが、定義の不等式になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">そこで以下では、<InlineMath math="f : \mathbb{R}^n \to (-\infty, +\infty]" /> はエピグラフが凸のとき凸関数と呼びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">最大値関数と指示関数の劣微分</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">下半連続性</h2>
+            <p className="leading-relaxed">最小値の存在を考えるには、連続性より弱い条件がちょうどよく働きます。値が「下に跳ぶ」ことは許し、「上に跳ぶ」ことだけを許さない条件です。</p>
 
-            <p>
-                続いて、複数の関数の最大値をとって作られる最大値関数と、集合の制約を表現する指示関数の劣微分について考えます。
-            </p>
-
-            <ContentBox type="example" title="Example 3.2-3">
-                <p>
-                    最大値関数 <InlineMath math="f(x) = \max(f_1(x), f_2(x))" /> を考えます（<InlineMath math="f_1, f_2" /> は凸関数）。
-                    点 <InlineMath math="x" /> における劣微分は、その点で「活性」な（すなわち <InlineMath math="f_i(x) = f(x)" /> となる）関数の劣微分の凸包として表されます。
-                </p>
-                <p>
-                    例えば、<InlineMath math="f(x) = \max(x, -x) = |x|" /> の <InlineMath math="x = 0" /> での計算を考えてみましょう。<InlineMath math="x = 0" /> では両方の関数が活性です（<InlineMath math="0 = -0 = 0" />）。
-                    <InlineMath math="f_1(x) = x" /> の劣微分は <InlineMath math="\{1\}" />、<InlineMath math="f_2(x) = -x" /> の劣微分は <InlineMath math="\{-1\}" /> です。
-                </p>
-                <BlockMath math="\partial f(0) = \mathrm{conv}\{1, -1\} = [-1, 1]"
-                />
-                <p>
-                    これは、前節で直接計算した絶対値関数の原点での劣微分と完全に一致しています。
-                </p>
+            <ContentBox type="definition" title="Definition 3.2-2 (下半連続性)">
+                <p><InlineMath math="f : \mathbb{R}^n \to [-\infty, +\infty]" /> が、任意の <InlineMath math="x" /> と <InlineMath math="x_k \to x" /> に対し</p>
+                <BlockMath math="f(x) \le \liminf_{k\to\infty} f(x_k)" />
+                <p>を満たすとき、<InlineMath math="f" /> は<b>下半連続（lower semicontinuous、lsc）</b>であるという。<InlineMath math="-f" /> が下半連続のとき、上半連続（upper semicontinuous、usc）という。</p>
             </ContentBox>
 
-            <p>
-                次に、凸集合 <InlineMath math="C" /> の指示関数 <InlineMath math="\delta_C(x)" /> の劣微分を計算します。これは制約付き最適化において非常に重要な意味を持ちます。
-            </p>
+            <ContentBox type="example" title="Example 3.2-2 (段差のある関数)">
+                <p><InlineMath math="x \le 0" /> で <InlineMath math="0" />、<InlineMath math="x > 0" /> で <InlineMath math="1" /> の関数は下半連続である。<InlineMath math="x < 0" /> で <InlineMath math="0" />、<InlineMath math="x \ge 0" /> で <InlineMath math="1" /> の関数は、<InlineMath math="x_k = -1/k" /> で不等式が破れるので下半連続でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">下半連続性は、集合が閉じていることと同じです。</p>
 
-            <ContentBox type="example" title="Example 3.2-4">
-                <p>
-                    凸集合 <InlineMath math="C" /> の指示関数 <InlineMath math="\delta_C(x)" /> の劣微分 <InlineMath math="\partial \delta_C(x)" /> を考えます。
-                </p>
-                <p>
-                    <InlineMath math="x \notin C" /> のとき、関数値は <InlineMath math="+\infty" /> なので劣微分は定義されません（空集合）。
-                    <InlineMath math="x \in C" /> のとき、劣勾配の定義 <InlineMath math="\delta_C(y) \geq \delta_C(x) + \langle g, y - x \rangle" /> を考えます。<InlineMath math="y \notin C" /> の場合は左辺が <InlineMath math="+\infty" /> となり自明に成立します。
-                    <InlineMath math="y \in C" /> の場合、<InlineMath math="\delta_C(y) = 0" /> および <InlineMath math="\delta_C(x) = 0" /> なので、条件は以下のようになります。
-                </p>
-                <BlockMath math="0 \geq \langle g, y - x \rangle \quad (\forall y \in C)" />
-                <p>
-                    これはまさに、点 <InlineMath math="x" /> における集合 <InlineMath math="C" /> の<b>正規錐（normal cone）</b> <InlineMath math="N_C(x)" /> の定義に他なりません。したがって、以下の関係が成り立ちます。
-                </p>
-                <BlockMath math="\partial \delta_C(x) = N_C(x) = \{ g \in \mathbb{R}^n \mid \langle g, y - x \rangle \leq 0 \ \forall y \in C \}" />
-                <p>
-                    具体的な例として、半直線 <InlineMath math="C = [0, \infty)" /> で <InlineMath math="x = 0" /> のときを考えると、任意の <InlineMath math="y \geq 0" /> に対して <InlineMath math="g(y - 0) \leq 0" /> となるため、<InlineMath math="g \leq 0" /> となり、<InlineMath math="N_C(0) = (-\infty, 0]" /> と計算できます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 3.2-2 (下半連続性の特徴づけ)">
+                <p><InlineMath math="f : \mathbb{R}^n \to (-\infty, +\infty]" /> に対し、次は同値である。</p>
+                <p>(1) <InlineMath math="f" /> は下半連続である。</p>
+                <p>(2) <InlineMath math="\mathrm{epi}\,f" /> は閉集合である。</p>
+                <p>(3) すべての <InlineMath math="\alpha \in \mathbb{R}" /> で、レベル集合 <InlineMath math="\{f \le \alpha\}" /> は閉集合である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="指示関数と正規錐の対応の重要性">
-                <p>
-                    指示関数の劣微分が正規錐 <InlineMath math="N_C(x)" /> に一致するという事実は、制約付き最適化問題における最適性条件（§3.5 で解説します）を導出する上で中心的な役割を果たします。制約付き問題 <InlineMath math="\min_{x \in C} f(x)" /> を無制約問題 <InlineMath math="\min_x f(x) + \delta_C(x)" /> に書き換えることで、劣微分の枠組みだけで制約の幾何学的性質（正規錐）を自然に抽出できるようになるためです。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1)<InlineMath math="\Rightarrow" />(2): <InlineMath math="(x_k, t_k) \in \mathrm{epi}\,f" /> が <InlineMath math="(x, t)" /> に収束すれば、<InlineMath math="\displaystyle f(x) \le \liminf f(x_k) \le \lim t_k = t" /> である。</p>
+                <p>(2)<InlineMath math="\Rightarrow" />(3): <InlineMath math="x_k \to x" />、<InlineMath math="f(x_k) \le \alpha" /> ならば <InlineMath math="(x_k, \alpha) \in \mathrm{epi}\,f" /> の極限が <InlineMath math="(x, \alpha)" /> なので、<InlineMath math="f(x) \le \alpha" /> である。</p>
+                <p>(3)<InlineMath math="\Rightarrow" />(1): <InlineMath math="\displaystyle \alpha > \liminf f(x_k)" /> とすると、無限個の <InlineMath math="k" /> で <InlineMath math="f(x_k) \le \alpha" /> となるので、<InlineMath math="f(x) \le \alpha" /> である。<InlineMath math="\alpha" /> は任意なので不等式を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">集合の演算に対応して、次の安定性が得られます。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-1 (上限の安定性)">
+                <p>下半連続な凸関数の任意の族 <InlineMath math="f_i" /> に対し、<InlineMath math="\displaystyle f(x) = \sup_i f_i(x)" /> は下半連続な凸関数である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\displaystyle \mathrm{epi}\,f = \bigcap_i \mathrm{epi}\,f_i" /> である。閉凸集合の共通部分は閉凸である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">最小値の存在</h2>
+            <p className="leading-relaxed">下半連続性があれば、最大値・最小値の定理の半分が成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.2-3 (ワイエルシュトラスの定理)">
+                <p><InlineMath math="f : \mathbb{R}^n \to (-\infty, +\infty]" /> は下半連続で、恒等的に <InlineMath math="+\infty" /> ではないとする。<InlineMath math="\|x\| \to \infty" /> で <InlineMath math="f(x) \to +\infty" /> ならば、<InlineMath math="f" /> は最小値をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f(x_0) < \infty" /> となる <InlineMath math="x_0" /> をとる。レベル集合 <InlineMath math="L = \{f \le f(x_0)\}" /> は、Theorem 3.2-2 より閉で、仮定より有界である。下限 <InlineMath math="m = \inf f" /> に対し <InlineMath math="f(x_k) \to m" /> となる <InlineMath math="x_k \in L" /> をとり、収束する部分列の極限を <InlineMath math="\bar{x}" /> とすると、<InlineMath math="\displaystyle f(\bar{x}) \le \liminf f(x_k) = m" /> である。とくに <InlineMath math="m > -\infty" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\|x\| \to \infty" /> で <InlineMath math="f(x) \to \infty" /> という性質を<b>強圧的（coercive）</b>といいます。コンパクト集合上の下半連続関数も、集合の外で <InlineMath math="+\infty" /> とすれば、この定理の対象になります。</p>
+
+            <ContentBox type="remark" title="上限はよい性質を保つが下限は保たない">
+                <p>凸関数の上限は凸ですが、下限は一般に凸ではありません。<InlineMath math="\min\{x^2, (x-2)^2\}" /> は2つの谷をもちます。ただし、2変数の凸関数を片方の変数について下限をとる操作は凸性を保ちます。これは次節で扱います。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\|x\|_2" /> や <InlineMath math="\|x\|_1" /> などのノルムの劣微分は、原点においてそれぞれ単位球、あるいは成分ごとの区間の直積として具体的に計算できる。</li>
-                    <li>最大値関数の微分不可能点での劣微分は、そこで活性となっている関数の劣微分の凸包となる。</li>
-                    <li>凸集合の指示関数 <InlineMath math="\delta_C(x)" /> の劣微分は、その点における正規錐 <InlineMath math="N_C(x)" /> に一致する。</li>
+                    <li>エピグラフは、グラフより上の点の集合である（Definition 3.2-1）。</li>
+                    <li>凸性はエピグラフの凸性と同値である（Theorem 3.2-1）。</li>
+                    <li>下半連続性は、エピグラフやレベル集合の閉性と同値である（Theorem 3.2-2）。</li>
+                    <li>下半連続で強圧的な関数は最小値をもつ（Theorem 3.2-3）。</li>
                 </ul>
             </ContentBox>
         </section>

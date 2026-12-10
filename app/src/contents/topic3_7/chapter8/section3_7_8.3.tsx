@@ -109,7 +109,7 @@ export default function StrongLawOfLargeNumbers() {
             </p>
 
             <ContentBox type="remark" title="グリヴェンコ＝カンテリの定理">
-                <p>Example 8.3-2 では、各 <InlineMath math="x" /> ごとに例外の零集合が異なるので、すべての <InlineMath math="x" /> で同時に収束するとはすぐには言えません。グリヴェンコ＝カンテリの定理は、ほとんど確実に <InlineMath math="\sup_x |F_n(x) - F(x)| \to 0" />、すなわち収束が <InlineMath math="x" /> について一様であることを主張します。証明は、有限個の点での収束と分布関数の単調性を組み合わせるもので、「統計学の基本定理」ともよばれます。数理統計学（4-20）で扱います。</p>
+                <p>Example 8.3-2 では、各 <InlineMath math="x" /> ごとに例外の零集合が異なるので、すべての <InlineMath math="x" /> で同時に収束するとはすぐには言えません。グリヴェンコ＝カンテリの定理は、ほとんど確実に <InlineMath math="\sup_x |F_n(x) - F(x)| \to 0" />、すなわち収束が <InlineMath math="x" /> について一様であることを主張します。証明は、有限個の点での収束と分布関数の単調性を組み合わせるもので、「統計学の基本定理」ともよばれます。数理統計学で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§8.3 のまとめ">

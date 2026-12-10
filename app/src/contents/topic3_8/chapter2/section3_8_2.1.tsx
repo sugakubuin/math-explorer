@@ -92,7 +92,7 @@ export default function FixedPointSet() {
             </p>
 
             <ContentBox type="remark" title="不動点の個数と指標">
-                <p>関数 <InlineMath math="\chi(g) = |X^g|" /> は、置換表現 <InlineMath math="\rho : G \to S_X" /> を置換行列の表現とみたときの行列のトレース（対角成分の和）に等しくなります。置換行列の対角成分は、点が固定されるところだけ 1 になるからです。Proposition 2.1-1 は、この関数が共役類の上で一定であること（類関数であること）を述べています。表現のトレースを並べたものを<b>指標</b>といい、群の表現を調べる最も強力な道具です。指標の理論は表現論I（4-15）で扱います。</p>
+                <p>関数 <InlineMath math="\chi(g) = |X^g|" /> は、置換表現 <InlineMath math="\rho : G \to S_X" /> を置換行列の表現とみたときの行列のトレース（対角成分の和）に等しくなります。置換行列の対角成分は、点が固定されるところだけ 1 になるからです。Proposition 2.1-1 は、この関数が共役類の上で一定であること（類関数であること）を述べています。表現のトレースを並べたものを<b>指標</b>といい、群の表現を調べる最も強力な道具です。指標の理論は表現論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.1 のまとめ">

@@ -170,7 +170,7 @@ export default function LHopitalsRule() {
             </ContentBox>
 
             <ContentBox type="remark" title="多変数関数の微分">
-                <p>偏微分や全微分といった多変数関数の微分の理論は 2-2 微分積分学II で扱い、ベクトル解析への応用は 3-1 ベクトル解析で扱います。</p>
+                <p>偏微分や全微分といった多変数関数の微分の理論は微分積分学で扱い、ベクトル解析への応用はベクトル解析で扱います。</p>
             </ContentBox>
 
             <p>

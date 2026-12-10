@@ -123,7 +123,7 @@ export default function ExactSequences() {
             </p>
 
             <ContentBox type="remark" title="群の拡大とホモロジー代数">
-                <p>群の短完全系列 <InlineMath math="1 \to N \to G \to Q \to 1" /> は、<InlineMath math="G" /> が <InlineMath math="N" /> の <InlineMath math="Q" /> による拡大であることを表します（3-8 群論II §4.4）。非可換な群では、切断があっても <InlineMath math="G" /> は直積ではなく半直積になり、Theorem 10.5-1 の (1) と (2) は同値ではなくなります。加群は可換なので、両者が一致して直和分解が得られるのです。分裂しない拡大がどれだけあるかは、5-13 ホモロジー代数で導入される <InlineMath math="\mathrm{Ext}" /> 群によって測られます。</p>
+                <p>群の短完全系列 <InlineMath math="1 \to N \to G \to Q \to 1" /> は、<InlineMath math="G" /> が <InlineMath math="N" /> の <InlineMath math="Q" /> による拡大であることを表します（3-8 群論II §4.4）。非可換な群では、切断があっても <InlineMath math="G" /> は直積ではなく半直積になり、Theorem 10.5-1 の (1) と (2) は同値ではなくなります。加群は可換なので、両者が一致して直和分解が得られるのです。分裂しない拡大がどれだけあるかは、ホモロジー代数で導入される <InlineMath math="\mathrm{Ext}" /> 群によって測られます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -53,6 +53,35 @@ export default function UnboundedOperatorsBasics() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">微分作用素の定義域を調べるために、2つの事実を準備します。1つ目は、滑らかな関数による近似です。</p>
+
+            <ContentBox type="lemma" title="Lemma 10.6-1 (滑らかな関数の稠密性)">
+                <p>コンパクトな台をもつ滑らかな関数の空間 <InlineMath math="C_c^\infty(0,1)" /> は <InlineMath math="L^2(0,1)" /> で稠密である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="C_c(\mathbb{R})" /> は <InlineMath math="L^2(\mathbb{R})" /> で稠密であり（3-3 測度論 Theorem 4.5-2）、両端の近くで <InlineMath math="0" /> になる連続な切り落とし関数を掛ければ、台が <InlineMath math="(0,1)" /> に含まれる連続関数 <InlineMath math="h" /> で近似できる。次に <InlineMath math="\rho(t) = c\,e^{-1/(1-t^2)}" />（<InlineMath math="|t| < 1" />、他では <InlineMath math="0" />）を積分が <InlineMath math="1" /> になるようにとり、<InlineMath math="\rho_\varepsilon(t) = \rho(t/\varepsilon)/\varepsilon" /> とする。</p>
+                <BlockMath math="h_\varepsilon(x) = \int h(y)\,\rho_\varepsilon(x-y)\,dy" />
+                <p>は積分記号下の微分により滑らかで、<InlineMath math="\varepsilon" /> が小さければ台は <InlineMath math="(0,1)" /> に含まれる。<InlineMath math="h" /> の一様連続性より <InlineMath math="h_\varepsilon \to h" /> は一様収束である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">2つ目は、部分積分の形の等式から導関数の存在を導くものです。</p>
+
+            <ContentBox type="lemma" title="Lemma 10.6-2 (弱い導関数と絶対連続性)">
+                <p><InlineMath math="u, w \in L^2(0,1)" /> が、すべての <InlineMath math="\varphi \in C_c^\infty(0,1)" /> で</p>
+                <BlockMath math="\int_0^1 u\,\varphi'\,dx = -\int_0^1 w\,\varphi\,dx" />
+                <p>を満たすならば、<InlineMath math="u" /> は <InlineMath math="H^1(0,1)" /> の元とほとんど至るところ一致し、<InlineMath math="u' = w" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\displaystyle W(x) = \int_0^x w" /> は絶対連続で <InlineMath math="W' = w" /> である（3-3 測度論 Theorem 6.4-2）。部分積分により、<InlineMath math="v = u - W" /> はすべての <InlineMath math="\varphi" /> で <InlineMath math="\displaystyle \int v\varphi' = 0" /> を満たす。積分が <InlineMath math="1" /> の <InlineMath math="\eta \in C_c^\infty(0,1)" /> を固定すると、<InlineMath math="\varphi - (\int \varphi)\eta" /> は積分が <InlineMath math="0" /> なので、ある <InlineMath math="C_c^\infty(0,1)" /> の関数の導関数である。よって <InlineMath math="c = \int v\eta" /> とすれば、<InlineMath math="\displaystyle \int (v - c)\varphi = 0" /> がすべての <InlineMath math="\varphi" /> で成り立つ。Lemma 10.6-1 より <InlineMath math="v = c" />（a.e.）であり、<InlineMath math="u = c + W" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">対称作用素と自己共役作用素</h2>
@@ -65,7 +94,7 @@ export default function UnboundedOperatorsBasics() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 10.6-3 (定義域で変わる性質)">
-                <p><InlineMath math="L^2(0,1)" /> で <InlineMath math="Tu = -iu'" /> を考える。定義域を <InlineMath math="\{u \in H^1 \mid u(0) = u(1) = 0\}" /> とすると対称だが、<InlineMath math="T^\ast" /> の定義域は境界条件のない <InlineMath math="H^1" /> になるので自己共役でない。定義域を <InlineMath math="\{u \in H^1 \mid u(0) = u(1)\}" /> にすると自己共役になる。</p>
+                <p><InlineMath math="L^2(0,1)" /> で <InlineMath math="Tu = -iu'" /> を考える。定義域を <InlineMath math="\{u \in H^1 \mid u(0) = u(1) = 0\}" /> とすると対称だが、<InlineMath math="T^\ast" /> の定義域は境界条件のない <InlineMath math="H^1" /> になる（<InlineMath math="v \in D(T^\ast)" /> に Lemma 10.6-2 を使う）ので自己共役でない。定義域を <InlineMath math="\{u \in H^1 \mid u(0) = u(1)\}" /> にすると自己共役になる。</p>
             </ContentBox>
             <p className="leading-relaxed">対称作用素が自己共役かどうかは、<InlineMath math="T \pm i" /> の値域で判定できます。</p>
 

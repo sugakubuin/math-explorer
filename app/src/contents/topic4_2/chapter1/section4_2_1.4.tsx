@@ -5,135 +5,108 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MultivaluedFunctionsAndBranches() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までで見てきたように、解析接続は「同じ経路」に沿う限りにおいて一意ですが、経路が異なれば異なる関数値に行き着くことがあります。この結果として、複素平面上の1つの点に対して複数の関数値が対応してしまう現象が生じます。これが「多価関数」と呼ばれるものです。
-            </p>
+            <p className="leading-relaxed">対数や平方根は、接続の道筋によって値が変わります。本節では、このような「多価関数」の扱い方を整理し、一価な関数を取り出すための分枝、分枝点、分枝切断を説明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">多価関数の例</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">多価関数と分枝</h2>
+            <p className="leading-relaxed">「値がいくつもある関数」は、写像としての関数ではありません。解析接続の言葉を使うと、正確に述べられます。</p>
 
-            <p>
-                「関数」という言葉は、本来「1つの入力（点）に対してただ1つの出力（値）を返す対応規則」を意味する（一価関数）ため、「多価関数」という名称は一種の矛盾を含んでいます。しかし、解析接続の結果として自然に立ち現れるこの概念は、複素解析特有の豊かな構造を示しています。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.4-1 (多価関数)">
-                <p>
-                    複素平面あるいはある領域上の1つの点 <InlineMath math="z" /> に対して、複数の複素数値を対応させる対応を<b>多価関数（multivalued function）</b>と呼ぶ。
-                    これは、ある初期の関数要素から様々な経路を通じて解析接続を試みたとき、接続先の領域が重なっていても経路に依存して異なる関数要素が得られる場合に生じる。
-                </p>
+            <ContentBox type="definition" title="Definition 1.4-1 (多価関数と分枝)">
+                <p>1つの関数要素から曲線に沿う解析接続で得られる関数要素の全体を<b>大域解析関数（global analytic function）</b>、通称<b>多価関数（multivalued function）</b>という。この族に属する要素 <InlineMath math="(f, U)" /> を、<InlineMath math="U" /> 上の<b>分枝（branch）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.4-1">
-                <p>
-                    最も代表的な多価関数である複素対数関数 <InlineMath math="\log z" /> を考えます。<InlineMath math="z \neq 0" /> に対して、
-                </p>
-                <BlockMath math="\log z = \ln|z| + i\arg z" />
-                <p>
-                    と表されます。ここで偏角 <InlineMath math="\arg z" /> は <InlineMath math="2\pi" /> の整数倍の不定性を持っています。原点の周りを反時計回りに1周する経路に沿って解析接続を行うと、偏角は <InlineMath math="2\pi" /> 増えるため、元の位置に戻っても関数値は <InlineMath math="2\pi i" /> だけずれてしまいます。
-                </p>
-                <p>
-                    したがって、例えば <InlineMath math="z = 1" /> に対しては <InlineMath math="\ln 1 = 0" /> であり、関数値として
-                </p>
-                <BlockMath math="\log 1 \in \{2n\pi i \mid n \in \mathbb{Z}\}" />
-                <p>
-                    という可算無限個の値をもつことになります。<InlineMath math="\log z" /> は<b>無限多価関数</b>です。
-                </p>
+            <ContentBox type="example" title="Example 1.4-1 (対数の分枝)">
+                <p>主値 <InlineMath math="\mathrm{Log}\,z" /> を切れ目のある平面 <InlineMath math="\mathbb{C} \setminus (-\infty, 0]" /> で考えた要素から出発すると、得られる大域解析関数が <InlineMath math="\log z" /> である。同じ領域上の分枝は <InlineMath math="\mathrm{Log}\,z + 2\pi ik" />（<InlineMath math="k" /> は整数）の無限個ある。</p>
+            </ContentBox>
+            <p className="leading-relaxed">分枝がいつ領域全体で定義できるかは、領域の形で決まります。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.4-1 (単連結領域での対数)">
+                <p><InlineMath math="U" /> を <InlineMath math="0" /> を含まない単連結領域とする。<InlineMath math="U" /> 上に正則関数 <InlineMath math="L" /> で</p>
+                <BlockMath math="e^{L(z)} = z" />
+                <p>を満たすものが存在し、そのような <InlineMath math="L" /> は定数 <InlineMath math="2\pi ik" /> の差を除いて一意である。</p>
             </ContentBox>
 
-            <p>
-                対数関数の多価性は、指数関数を利用して定義される「一般の累乗」にも波及します。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="1/z" /> は <InlineMath math="U" /> で正則なので、単連結領域のコーシーの積分定理より原始関数 <InlineMath math="L" /> をもつ。<InlineMath math="(ze^{-L})' = e^{-L}(1 - zL') = 0" /> だから <InlineMath math="ze^{-L}" /> は定数で、<InlineMath math="L" /> に定数を加えて <InlineMath math="1" /> にできる。2つの解 <InlineMath math="L_1, L_2" /> の差は <InlineMath math="e^{L_1 - L_2} = 1" /> より <InlineMath math="2\pi i\mathbb{Z}" /> に値をとる連続関数で、定数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">べき関数は対数を通して定義されます。<InlineMath math="z^\alpha = e^{\alpha L(z)}" /> の値の種類は、指数 <InlineMath math="\alpha" /> の性質で決まります。</p>
 
-            <ContentBox type="example" title="Example 1.4-2">
-                <p>
-                    一般の複素数の累乗 <InlineMath math="z^\alpha" /> （ただし <InlineMath math="\alpha \notin \mathbb{Z}" />）は、対数関数を用いて
-                </p>
-                <BlockMath math="z^\alpha = e^{\alpha \log z}" />
-                <p>
-                    定義されます。<InlineMath math="\log z = \ln|z| + i(\theta + 2n\pi)" /> と書けば、
-                </p>
-                <BlockMath math="z^\alpha = e^{\alpha (\ln|z| + i(\theta + 2n\pi))} = e^{\alpha \ln|z|} e^{i\alpha\theta} e^{i \cdot 2n\pi\alpha}" />
-                <p>
-                    となります。この最後の因子 <InlineMath math="e^{i \cdot 2n\pi\alpha}" /> が多価性の原因です。
-                </p>
-                <p>
-                    <InlineMath math="\alpha = 1/2" /> の場合（すなわち <InlineMath math="\sqrt{z}" />）：
-                    <InlineMath math="e^{i \cdot n\pi}" /> は <InlineMath math="n" /> が偶数なら <InlineMath math="1" />、奇数なら <InlineMath math="-1" /> となるため、値は2つに限られます。よって <InlineMath math="\sqrt{z}" /> は<b>2価関数</b>です。
-                </p>
-                <p>
-                    一方で <InlineMath math="\alpha" /> が無理数の場合：
-                    <InlineMath math="e^{i \cdot 2n\pi\alpha}" /> はすべての整数 <InlineMath math="n" /> に対して異なる値を取るため、<InlineMath math="z^\alpha" /> は<b>無限多価関数</b>となります。
-                </p>
+            <ContentBox type="example" title="Example 1.4-2 (べき関数の分枝の個数)">
+                <p>原点を一周すると <InlineMath math="L" /> は <InlineMath math="L + 2\pi i" /> になるので、<InlineMath math="z^\alpha" /> は <InlineMath math="e^{2\pi i\alpha}" /> 倍になる。<InlineMath math="\alpha" /> が整数なら一価である。<InlineMath math="\alpha = p/q" />（既約、<InlineMath math="q \ge 2" />）なら分枝は <InlineMath math="q" /> 個である。<InlineMath math="\alpha" /> が有理数でなければ分枝は無限個ある。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">分枝点と分枝切断</h2>
-
-            <p>
-                多価関数を扱いやすくするためには、「関数の振る舞いが変わってしまうような厄介な点」を見つけ出し、その点の周りをぐるぐる回るような自由な移動を禁止するという強硬手段をとります。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">分枝点</h2>
+            <p className="leading-relaxed">一周すると別の分枝に移る点には、名前が付いています。</p>
 
             <ContentBox type="definition" title="Definition 1.4-2 (分枝点)">
-                <p>
-                    ある点 <InlineMath math="z_0" /> の周りを1周するような十分小さな閉曲線をとり、その閉曲線に沿って関数要素の解析接続を行う。1周して戻ってきたときの関数要素が元の関数要素と異なる場合、この点 <InlineMath math="z_0" /> をその多価関数の<b>分枝点（branch point）</b>と呼ぶ。
-                </p>
+                <p>点 <InlineMath math="a" /> のまわりの穴あき円板 <InlineMath math="\Delta^* = \{0 < |z - a| < r\}" /> 内のどの曲線に沿っても接続できる要素を考える。円周を1周した結果が元と異なるとき、<InlineMath math="a" /> を<b>分枝点（branch point）</b>という。何周かして初めて元に戻るとき、その最小の回数 <InlineMath math="n" /> を用いて<b>位数 <InlineMath math="n - 1" /> の代数分枝点</b>という。何周しても戻らないとき<b>対数分枝点</b>という。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 1.4-3 (代表的な分枝点)">
+                <p><InlineMath math="\sqrt{z}" /> は2周で元に戻るので、原点は代数分枝点である。<InlineMath math="\log z" /> は <InlineMath math="n" /> 周で <InlineMath math="2\pi in" /> 増えるので、原点は対数分枝点である。<InlineMath math="\sqrt{z(z-1)}" /> は <InlineMath math="0" /> と <InlineMath math="1" /> を分枝点にもつが、両方を囲む大きな円を1周すると符号が2回変わり、元に戻る。</p>
+            </ContentBox>
+            <p className="leading-relaxed">代数分枝点の近くは、変数変換で一価にできます。</p>
+
+            <ContentBox type="theorem" title="Theorem 1.4-1 (ピュイズー展開)">
+                <p><InlineMath math="a" /> が Definition 1.4-2 の分枝点で <InlineMath math="n" /> 周で元に戻るとする。このとき、穴あき円板上の正則関数 <InlineMath math="g" /> があって、分枝は</p>
+                <BlockMath math="f(z) = g((z - a)^{1/n})" />
+                <p>と表される。したがって次の級数に展開できる。</p>
+                <BlockMath math="f(z) = \sum_{k=-\infty}^{\infty} c_k (z - a)^{k/n}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="z = a + \zeta^n" />、<InlineMath math="0 < |\zeta| < r^{1/n}" /> とおく。<InlineMath math="\zeta" /> の曲線に対応する <InlineMath math="z" /> の曲線に沿って <InlineMath math="f" /> を接続する。<InlineMath math="\zeta" /> が原点を1周すると <InlineMath math="z" /> は <InlineMath math="n" /> 周するので、結果は元に戻る。<InlineMath math="\zeta" /> の穴あき円板の閉曲線は、円周を何周かするものに連続変形でき、接続は区間ごとに局所的に定まるから、<InlineMath math="g(\zeta) = f(a + \zeta^n)" /> は一価な正則関数になる。<InlineMath math="g" /> をローラン展開し、<InlineMath math="\zeta = (z-a)^{1/n}" /> を代入すれば級数を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">負のべきが有限個なら、<InlineMath math="a" /> での値（有限または無限大）が定まります。第3章では、このような点を曲面に付け加えます。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">分枝切断</h2>
+            <p className="leading-relaxed">実際の計算では、平面に切れ目を入れて分枝を固定します。</p>
 
             <ContentBox type="definition" title="Definition 1.4-3 (分枝切断)">
-                <p>
-                    多価関数を一価正則関数に制限する（一価化する）ために、分枝点を結ぶよう（あるいは分枝点から無限遠点へ）人為的に複素平面に取り除いた曲線を<b>分枝切断（branch cut）</b>と呼ぶ。
-                    分枝切断をまたぐような経路は許されないため、分枝点の周りを1周することができなくなり、関数は一価となる。こうして取り出されたひと続きの一価関数を<b>分枝（branch）</b>あるいは主値という。
-                </p>
+                <p>分枝が一価な正則関数として定まるように平面から取り除く曲線を<b>分枝切断（branch cut）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.4-3">
-                <p>
-                    <InlineMath math="\log z" /> の分枝点を考えます。<InlineMath math="z=0" /> を囲むように1周すると関数値は <InlineMath math="2\pi i" /> 増えるため、<InlineMath math="z=0" /> は分枝点です。（また、<InlineMath math="z=\infty" /> も分枝点です）。
-                </p>
-                <p>
-                    この多価性を解消するために、原点 <InlineMath math="0" /> から負の実軸 <InlineMath math="(-\infty, 0]" /> をごっそり切り離す操作をします。<InlineMath math="\mathbb{C} \setminus (-\infty, 0]" /> という、左側に切れ目の入った平面を考えます。この切れ目が<b>分枝切断</b>です。
-                </p>
-                <p>
-                    この切り開かれた平面上では偏角の範囲を <InlineMath math="-\pi < \arg z < \pi" /> とただ1つに定めることができ、対数関数は一価正則関数となります。このようにして定義された <InlineMath math="\text{Log}\, z" /> （大文字のL）を<b>主値（principal value）</b>と呼びます。
-                </p>
-                <p>
-                    なお、主値 <InlineMath math="\text{Log}\, z" /> は分枝切断上（負の実軸）に近づく際、上から近づくか下から近づくかによって偏角が <InlineMath math="\pi" /> または <InlineMath math="-\pi" /> に近づき異なる極限を持つため、<b>分枝切断の真上では関数として不連続</b>になります。
-                </p>
+            <ContentBox type="example" title="Example 1.4-4 (主値の切断)">
+                <p><InlineMath math="\mathrm{Log}\,z" /> と <InlineMath math="\sqrt{z}" /> の主値は、負の実軸 <InlineMath math="(-\infty, 0]" /> を分枝切断としている。切断の上側と下側で、<InlineMath math="\mathrm{Log}" /> の値は <InlineMath math="2\pi i" /> だけ異なり、<InlineMath math="\sqrt{z}" /> は符号が異なる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">分枝点が複数あるときは、分枝点どうしを結ぶ切断が使えます。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.4-2 (2つの分枝点を結ぶ切断)">
+                <p><InlineMath math="\mathbb{C} \setminus [-1, 1]" /> 上に、正則関数 <InlineMath math="w" /> で</p>
+                <BlockMath math="w(z)^2 = z^2 - 1" />
+                <p>を満たすものが存在する。</p>
             </ContentBox>
 
-            <p>
-                より複雑な分枝構造を持つ例も見ておきましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.4-4">
-                <p>
-                    関数 <InlineMath math="f(z) = \sqrt{z^2 - 1}" /> を考えます。<InlineMath math="z^2 - 1 = 0" /> を解くと <InlineMath math="z = \pm 1" /> です。これらが分枝点としての候補になります。
-                </p>
-                <p>
-                    <InlineMath math="f(z) = \sqrt{z - 1} \sqrt{z + 1}" /> と分解して考えます。例えば <InlineMath math="z = 1" /> の周りを微小な円で1周すると、<InlineMath math="\sqrt{z-1}" /> の因子から <InlineMath math="-1" /> の符号反転が生じ、<InlineMath math="\sqrt{z+1}" /> の因子は符号が変わりません。全体として符号が反転するため、<InlineMath math="z = 1" /> は分枝点です。同様に <InlineMath math="z = -1" /> も分枝点です。
-                </p>
-                <p>
-                    この関数を一価にするためには、分枝点 <InlineMath math="z=1" /> と <InlineMath math="z=-1" /> を結ぶ線分 <InlineMath math="[-1, 1]" /> を分枝切断として取り除き、領域 <InlineMath math="\mathbb{C} \setminus [-1, 1]" /> を考えれば十分です。<InlineMath math="[-1, 1]" /> を囲むような大きな円周経路を通った場合、<InlineMath math="z=1" /> と <InlineMath math="z=-1" /> による両方の因子の符号が反転し、<InlineMath math="(-1) \times (-1) = 1" /> となって元に戻るため、問題はありません。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\mu(z) = (z-1)/(z+1)" /> とおく。<InlineMath math="\mu(z)" /> が <InlineMath math="0" /> 以下の実数になるのは <InlineMath math="z \in (-1, 1]" /> のときに限る。よって <InlineMath math="z \notin [-1,1]" /> では <InlineMath math="\mu(z) \notin (-\infty, 0]" /> で、主値の平方根 <InlineMath math="\sqrt{\mu(z)}" /> は正則である。<InlineMath math="w(z) = (z+1)\sqrt{\mu(z)}" /> とすれば <InlineMath math="w^2 = (z+1)^2\mu(z) = z^2 - 1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\mathbb{C} \setminus [-1,1]" /> は単連結ではありません。それでも分枝がとれるのは、切断を一周する曲線が2つの分枝点を同時に回るからです。</p>
 
-            <ContentBox type="remark" title="ハサミからリーマン面へ">
-                <p>
-                    分枝切断を入れて平面をハサミで切り開く操作は、関数を一価の正則関数として手軽に扱えるようにする便利で実用的な方法です。しかし、分枝切断上で関数が不連続になって「壁」ができてしまうという不自然さが残ります。
-                </p>
-                <p>
-                    切り取って捨てるのではなく、「階層構造」を持つ別の層と繋ぎ合わせることで多価性を本質的に解消し、しかも全体として滑らかな幾何学的な空間を作り出す美しいアイデアがあります。これこそが、後の第3章で学ぶ「リーマン面」の概念です。
-                </p>
+            <ContentBox type="remark" title="切断は人工的な線">
+                <p>分枝切断の位置は自由に選べます。負の実軸の代わりに虚軸の下半分を切っても同じように分枝が作れます。関数そのものが不連続なのではなく、一価にするために私たちが線を引いているのです。この不自然さを取り除くには、定義域の側を作り直すのが自然です。それがリーマン面の考え方です。</p>
             </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>解析接続の経路依存性により、1つの点に複数の値が対応する<b>多価関数</b>が生じる。（例：<InlineMath math="\log z, \sqrt{z}" />）</li>
-                    <li>関数の周りを1周すると関数値が変わってしまう特異な点を<b>分枝点</b>と呼ぶ。</li>
-                    <li>分枝点を結ぶ<b>分枝切断</b>で平面を切り開くことで、多価関数の1つの枝分かれ（<b>分枝</b>・一価正則関数）を切り出すことができる。</li>
-                    <li>分枝切断による一価化は人工的であり、関数の自然な全体像（リーマン面）を理解するための前段階とも言える。</li>
+                    <li>多価関数は解析接続で得られる関数要素の全体で、分枝はその一価な代表である（Definition 1.4-1）。</li>
+                    <li><InlineMath math="0" /> を含まない単連結領域では対数の分枝がとれる（Proposition 1.4-1）。</li>
+                    <li>代数分枝点の近くでは、分数べきの級数に展開できる（Theorem 1.4-1）。</li>
+                    <li>分枝切断により <InlineMath math="\sqrt{z^2-1}" /> は <InlineMath math="\mathbb{C} \setminus [-1,1]" /> で一価になる（Proposition 1.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

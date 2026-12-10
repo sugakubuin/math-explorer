@@ -127,7 +127,7 @@ export default function InverseExistenceCondition() {
             </p>
 
             <ContentBox type="remark" title="有限体とその広がり">
-                <p>有限体 <InlineMath math="\mathbb{F}_p" /> は、有限個の元しかもたないのに四則演算が自由にできるという著しい性質をもちます。このため、データの誤りを検出・訂正する符号理論や、楕円曲線暗号などの現代暗号（A-7 暗号理論）の基盤として使われています。元の個数が素数 <InlineMath math="p" /> でなく素数のべき <InlineMath math="p^n" /> である有限体 <InlineMath math="\mathbb{F}_{p^n}" /> も存在しますが、それは <InlineMath math="\mathbb{Z}/p^n\mathbb{Z}" /> とは別物で（<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> は体でない）、多項式を使って構成します。その構成は 3-10 体論I で学びます。</p>
+                <p>有限体 <InlineMath math="\mathbb{F}_p" /> は、有限個の元しかもたないのに四則演算が自由にできるという著しい性質をもちます。このため、データの誤りを検出・訂正する符号理論や、楕円曲線暗号などの現代暗号（暗号理論）の基盤として使われています。元の個数が素数 <InlineMath math="p" /> でなく素数のべき <InlineMath math="p^n" /> である有限体 <InlineMath math="\mathbb{F}_{p^n}" /> も存在しますが、それは <InlineMath math="\mathbb{Z}/p^n\mathbb{Z}" /> とは別物で（<InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> は体でない）、多項式を使って構成します。その構成は体論で学びます。</p>
 
             </ContentBox>
 

@@ -55,8 +55,30 @@ export default function StronglyContinuousSemigroups() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 12.1-2 (平行移動の生成元)">
-                <p><InlineMath math="L^2(\mathbb{R})" /> の平行移動の生成元は <InlineMath math="Af = f'" /> で、<InlineMath math="D(A) = H^1(\mathbb{R})" /> である。掛け算半群 <InlineMath math="T(t)f = e^{-tm}f" />（<InlineMath math="m \ge 0" />）の生成元は <InlineMath math="-m" /> の掛け算で、定義域は <InlineMath math="\{f \mid mf \in L^2\}" /> である。</p>
+                <p>周期 <InlineMath math="2\pi" /> の関数とみた <InlineMath math="L^2(0,2\pi)" /> の平行移動 <InlineMath math="(T(t)f)(x) = f(x+t)" /> は、フーリエ係数 <InlineMath math="c_n" /> に <InlineMath math="e^{int}" /> を掛ける。差商の極限が存在するのは <InlineMath math="\sum n^2|c_n|^2 < \infty" /> のときに限るので、生成元は <InlineMath math="Af = f'" /> で、定義域は Example 10.7-3 の <InlineMath math="D(P)" /> である。</p>
+                <p>掛け算半群 <InlineMath math="T(t)f = e^{-tm}f" />（<InlineMath math="m \ge 0" />）の生成元は <InlineMath math="-m" /> の掛け算で、定義域は <InlineMath math="\{f \mid mf \in L^2\}" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">生成作用素を調べるには、バナッハ空間に値をとる関数の微積分が必要です。基本的な性質をまとめます。</p>
+
+            <ContentBox type="proposition" title="Proposition 12.1-1 (ベクトル値関数の積分)">
+                <p><InlineMath math="X" /> をバナッハ空間、<InlineMath math="u : [a,b] \to X" /> を連続とする。</p>
+                <p>(1) リーマン和は分割の幅を <InlineMath math="0" /> に近づけると収束し、極限 <InlineMath math="\displaystyle \int_a^b u" /> は <InlineMath math="\displaystyle \|\int_a^b u\| \le \int_a^b \|u(t)\|\,dt" /> を満たす。</p>
+                <p>(2) <InlineMath math="A" /> が閉作用素で、<InlineMath math="u(t) \in D(A)" /> かつ <InlineMath math="Au" /> が連続ならば、<InlineMath math="\displaystyle \int_a^b u \in D(A)" /> で次が成り立つ。有界作用素もこれに含まれる。</p>
+                <BlockMath math="A\int_a^b u(t)\,dt = \int_a^b Au(t)\,dt" />
+                <p>(3) <InlineMath math="\displaystyle \frac{d}{dt}\int_a^t u(s)\,ds = u(t)" /> である。</p>
+                <p>(4) <InlineMath math="u" /> が連続微分可能ならば <InlineMath math="\displaystyle \int_a^b u' = u(b) - u(a)" /> である。特に <InlineMath math="u' = 0" /> ならば <InlineMath math="u" /> は定数である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="u" /> は一様連続なので、Proposition 5.2-1 と同じ細分の比較により、リーマン和はコーシー条件を満たす。<InlineMath math="X" /> は完備なので収束する。評価は和に対する三角不等式の極限である。</p>
+                <p>(2) リーマン和 <InlineMath math="S_n" /> は <InlineMath math="D(A)" /> に属し、<InlineMath math="S_n \to \int u" />、<InlineMath math="AS_n \to \int Au" /> である。<InlineMath math="A" /> は閉なので結論を得る。</p>
+                <p>(3) 差商と <InlineMath math="u(t)" /> の差のノルムは、<InlineMath math="t" /> と <InlineMath math="t+h" /> の間の <InlineMath math="\|u(s) - u(t)\|" /> の最大値以下で、<InlineMath math="0" /> に収束する。</p>
+                <p>(4) <InlineMath math="\displaystyle v(t) = u(t) - \int_a^t u'" /> は (3) より <InlineMath math="v' = 0" /> を満たす。任意の <InlineMath math="F \in X^*" /> に対し、<InlineMath math="F(v(t))" /> の導関数は <InlineMath math="0" /> なので定数である。Corollary 4.2-1 より <InlineMath math="v" /> は定数で、<InlineMath math="v(a) = u(a)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p className="leading-relaxed">生成作用素は一般に非有界ですが、よい性質をもちます。</p>
 
             <ContentBox type="theorem" title="Theorem 12.1-2 (生成作用素の性質)">
@@ -71,8 +93,8 @@ export default function StronglyContinuousSemigroups() {
                 <p>(1) <InlineMath math="(T(h) - I)T(t)x/h = T(t)(T(h)x - x)/h \to T(t)Ax" /> なので右微分が得られる。左微分は <InlineMath math="T(t-h)" /> の一様有界性と <InlineMath math="T(t)Ax" /> の連続性から同じ値になる。</p>
                 <p>(2) <InlineMath math="\displaystyle x_t = \int_0^tT(s)x\,ds" /> とすると</p>
                 <BlockMath math="\frac{T(h)x_t - x_t}{h} = \frac1h\int_t^{t+h}T(s)x\,ds - \frac1h\int_0^hT(s)x\,ds" />
-                <p>は <InlineMath math="T(t)x - x" /> に収束する。よって <InlineMath math="x_t \in D(A)" /> で、<InlineMath math="x_t/t \to x" /> より <InlineMath math="D(A)" /> は稠密である。<InlineMath math="x_n \to x" />、<InlineMath math="Ax_n \to y" /> とすると、(1) より <InlineMath math="\displaystyle T(t)x_n - x_n = \int_0^tT(s)Ax_n\,ds" /> である。極限をとって <InlineMath math="t" /> で割り、<InlineMath math="t \to 0" /> とすると <InlineMath math="Ax = y" /> を得る。</p>
-                <p>(3) <InlineMath math="S" /> も生成作用素 <InlineMath math="A" /> をもつとする。<InlineMath math="x \in D(A)" /> に対し <InlineMath math="s \mapsto T(t-s)S(s)x" /> の導関数は <InlineMath math="-T(t-s)AS(s)x + T(t-s)AS(s)x = 0" /> なので、<InlineMath math="s = 0" /> と <InlineMath math="s = t" /> の値は等しい。稠密性より <InlineMath math="T(t) = S(t)" /> である。</p>
+                <p>は <InlineMath math="T(t)x - x" /> に収束する。よって <InlineMath math="x_t \in D(A)" /> で、<InlineMath math="x_t/t \to x" /> より <InlineMath math="D(A)" /> は稠密である。<InlineMath math="x_n \to x" />、<InlineMath math="Ax_n \to y" /> とすると、(1) と Proposition 12.1-1 (4) より <InlineMath math="\displaystyle T(t)x_n - x_n = \int_0^tT(s)Ax_n\,ds" /> である。極限をとって <InlineMath math="t" /> で割り、<InlineMath math="t \to 0" /> とすると <InlineMath math="Ax = y" /> を得る。</p>
+                <p>(3) <InlineMath math="S" /> も生成作用素 <InlineMath math="A" /> をもつとする。<InlineMath math="x \in D(A)" /> に対し <InlineMath math="s \mapsto T(t-s)S(s)x" /> の導関数は <InlineMath math="-T(t-s)AS(s)x + T(t-s)AS(s)x = 0" /> なので、<InlineMath math="s = 0" /> と <InlineMath math="s = t" /> の値は等しい（Proposition 12.1-1 (4)）。稠密性より <InlineMath math="T(t) = S(t)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

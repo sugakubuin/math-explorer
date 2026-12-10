@@ -132,7 +132,7 @@ export default function SimpleGroups() {
             </p>
 
             <ContentBox type="remark" title="非可換単純群と有限単純群の分類">
-                <p>もっとも小さい非可換単純群は、位数 <InlineMath math="60" /> の交代群 <InlineMath math="A_5" /> です（§7.2 で <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）の単純性を証明します）。有限単純群は、素数位数の巡回群、交代群 <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）、行列群から作られるリー型の群の系列と、どの系列にも属さない 26 個の散在型単純群に分類されることが知られています。この分類定理は 20 世紀後半に多くの数学者の共同作業で完成した、数学史上もっとも長い証明の一つです。単純群を「素数」にたとえると、有限群を単純群に分解する理論（ジョルダン＝ヘルダーの定理）は 3-8 群論II で扱います。</p>
+                <p>もっとも小さい非可換単純群は、位数 <InlineMath math="60" /> の交代群 <InlineMath math="A_5" /> です（§7.2 で <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）の単純性を証明します）。有限単純群は、素数位数の巡回群、交代群 <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）、行列群から作られるリー型の群の系列と、どの系列にも属さない 26 個の散在型単純群に分類されることが知られています。この分類定理は 20 世紀後半に多くの数学者の共同作業で完成した、数学史上もっとも長い証明の一つです。単純群を「素数」にたとえると、有限群を単純群に分解する理論（ジョルダン＝ヘルダーの定理）はより進んだ群論で扱います。</p>
 
             </ContentBox>
 

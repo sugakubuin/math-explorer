@@ -6,7 +6,7 @@ export default function EpsilonDeltaLimitDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                高校数学や微分積分学Iでは、「<InlineMath math="x" /> が <InlineMath math="a" /> に近づくとき、<InlineMath math="f(x)" /> は <InlineMath math="L" /> に近づく」という極限の概念を直感的に扱ってきました。
+                高校数学や1変数の微分積分では、「<InlineMath math="x" /> が <InlineMath math="a" /> に近づくとき、<InlineMath math="f(x)" /> は <InlineMath math="L" /> に近づく」という極限の概念を直感的に扱ってきました。
                 しかし、「近づく」とは一体どの程度のことを指すのでしょうか？ この曖昧さを排除し、極限を厳密に定義するのが
                 <strong><InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> 論法</strong>です。
                 本節では、この論法の根幹にある極限の定義を学び、具体例を通じてその使い方を確認します。
@@ -168,7 +168,7 @@ export default function EpsilonDeltaLimitDefinition() {
             </p>
 
             <ContentBox type="remark" title="片側極限と極限の関係">
-                <p><InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> であることは、右側極限と左側極限がともに存在して <InlineMath math="L" /> に等しいことと同値です。実際、通常の極限が <InlineMath math="L" /> なら条件の範囲を片側に狭めても成り立ちます。逆に両側の極限が <InlineMath math="L" /> なら、右側と左側の <InlineMath math="\delta" /> のうち小さい方をとれば <InlineMath math="0 < |x - a| < \delta" /> の範囲全体で <InlineMath math="|f(x) - L| < \varepsilon" /> となります。この同値は、1-2 微分積分学I で扱った「左右の極限が一致すること」を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> で厳密に言い直したものです。</p>
+                <p><InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> であることは、右側極限と左側極限がともに存在して <InlineMath math="L" /> に等しいことと同値です。実際、通常の極限が <InlineMath math="L" /> なら条件の範囲を片側に狭めても成り立ちます。逆に両側の極限が <InlineMath math="L" /> なら、右側と左側の <InlineMath math="\delta" /> のうち小さい方をとれば <InlineMath math="0 < |x - a| < \delta" /> の範囲全体で <InlineMath math="|f(x) - L| < \varepsilon" /> となります。この同値は、高校や微分積分学の初歩で扱う「左右の極限が一致すること」を <InlineMath math="\varepsilon" />-<InlineMath math="\delta" /> で厳密に言い直したものです。</p>
             </ContentBox>
 
             <p>

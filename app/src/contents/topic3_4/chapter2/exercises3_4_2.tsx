@@ -120,7 +120,7 @@ export default function Exercises3_4_Chapter2() {
                     <p>(1) <InlineMath math="F" /> は周期 <InlineMath math="2\pi" /> の連続関数であり、<InlineMath math="n \neq 0" /> について <InlineMath math="c_n(F) = c_n(f)/(in)" /> である。</p>
                     <p>(2) <InlineMath math="F" /> のフーリエ級数は絶対収束し、<InlineMath math="F" /> に一様収束する。</p>
                     <ExerciseSolution>
-                        <p><b>Step 1（周期性と連続性）</b>：<InlineMath math="f" /> は <InlineMath math="[-\pi, \pi]" /> 上可積分なので、<InlineMath math="F" /> は連続である（積分の絶対連続性、3-3 測度論）。周期性から <InlineMath math="\displaystyle F(x + 2\pi) - F(x) = \int_x^{x+2\pi}f - 2\pi c_0 = 2\pi c_0 - 2\pi c_0 = 0" /> である。</p>
+                        <p><b>Step 1（周期性と連続性）</b>：<InlineMath math="f" /> は <InlineMath math="[-\pi, \pi]" /> 上可積分なので、<InlineMath math="F" /> は連続である（積分の絶対連続性、測度論）。周期性から <InlineMath math="\displaystyle F(x + 2\pi) - F(x) = \int_x^{x+2\pi}f - 2\pi c_0 = 2\pi c_0 - 2\pi c_0 = 0" /> である。</p>
                         <p className="mt-4"><b>Step 2（係数の計算）</b>：項別積分の定理（Theorem 2.3-1）を使う。<InlineMath math="x \in [-\pi, \pi]" /> で</p>
                         <BlockMath math="F(x) = \lim_{N\to\infty}\sum_{0 < |m| \le N}c_m(f)\,\frac{e^{imx} - 1}{im}" />
                         <p>が一様に成り立つ（<InlineMath math="m = 0" /> の項 <InlineMath math="c_0x" /> は打ち消される）。一様収束なので、<InlineMath math="e^{-inx}" /> を掛けて積分したものも極限と交換できる。<InlineMath math="n \neq 0" /> のとき、<InlineMath math="m = n" /> の項だけが残り、定数項 <InlineMath math="-1/(im)" /> の寄与は 0 なので</p>

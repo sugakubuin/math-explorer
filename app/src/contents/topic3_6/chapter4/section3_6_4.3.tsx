@@ -20,7 +20,7 @@ export default function JacobiEquationAndConjugatePoints() {
             <ContentBox type="definition" title="Definition 4.3-1 (ヤコビ方程式)">
                 <p><InlineMath math="[a, b]" /> で <InlineMath math="P > 0" /> とする。線形の 2 階常微分方程式</p>
                 <BlockMath math="-(Ph')' + Qh = 0" />
-                <p>を、極値曲線 <InlineMath math="u" /> に沿った<b>ヤコビ方程式（Jacobi equation）</b>という。これは 2 次汎関数 <InlineMath math="\int(Ph'^2 + Qh^2)\,dx" /> の E-L 方程式である。<InlineMath math="P > 0" /> なので、初期値 <InlineMath math="h(a)" />、<InlineMath math="h'(a)" /> を与えると <InlineMath math="[a, b]" /> 全体で解がただ一つ存在する（線形常微分方程式の解の存在と一意性、2-6 微分方程式I）。</p>
+                <p>を、極値曲線 <InlineMath math="u" /> に沿った<b>ヤコビ方程式（Jacobi equation）</b>という。これは 2 次汎関数 <InlineMath math="\int(Ph'^2 + Qh^2)\,dx" /> の E-L 方程式である。<InlineMath math="P > 0" /> なので、初期値 <InlineMath math="h(a)" />、<InlineMath math="h'(a)" /> を与えると <InlineMath math="[a, b]" /> 全体で解がただ一つ存在する（線形常微分方程式の解の存在と一意性、微分方程式）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.3-1 (ヤコビ方程式の計算)">
@@ -133,7 +133,7 @@ export default function JacobiEquationAndConjugatePoints() {
             </p>
 
             <ContentBox type="remark" title="共役点と焦点">
-                <p>一点から出た光線がレンズを通って再び一点に集まるとき、その点を焦点といいます。共役点はまさに極値曲線（光線）の焦点で、焦点を越えた光線は光路長が最小でなくなります。なお、強化されたルジャンドル条件と <InlineMath math="(a, b]" /> に共役点がないことを合わせると、極値曲線は実際に弱極小になることが知られています（ヤコビの十分条件）。その証明には、Theorem 4.3-2 の平方完成を極値曲線の近くで一様に行う評価が必要です。共役点の個数は、測地線の長さを減らす変分の方向の数（指数）に等しいというモースの指数定理につながり、微分幾何学やシンプレクティック幾何学（5-24 シンプレクティック幾何学）で一般化されます。</p>
+                <p>一点から出た光線がレンズを通って再び一点に集まるとき、その点を焦点といいます。共役点はまさに極値曲線（光線）の焦点で、焦点を越えた光線は光路長が最小でなくなります。なお、強化されたルジャンドル条件と <InlineMath math="(a, b]" /> に共役点がないことを合わせると、極値曲線は実際に弱極小になることが知られています（ヤコビの十分条件）。その証明には、Theorem 4.3-2 の平方完成を極値曲線の近くで一様に行う評価が必要です。共役点の個数は、測地線の長さを減らす変分の方向の数（指数）に等しいというモースの指数定理につながり、微分幾何学やシンプレクティック幾何学で一般化されます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.3 のまとめ">

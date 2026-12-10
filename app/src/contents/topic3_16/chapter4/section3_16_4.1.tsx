@@ -46,7 +46,7 @@ export default function RepresentableFunctors() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-4 (テンソル積)">
-                <p>ベクトル空間 <InlineMath math="V, W" /> に対し、<InlineMath math="F(Z)" /> を双線形写像 <InlineMath math="V \times W \to Z" /> の全体とする。<InlineMath math="f \colon Z \to Z'" /> は <InlineMath math="b \mapsto f b" /> に送る。このとき普遍元は、<b>テンソル積（tensor product）</b> <InlineMath math="V \otimes W" /> と、双線形写像 <InlineMath math="(v, w) \mapsto v \otimes w" /> の組である（3-11 多重線形代数学I）。どの双線形写像も、これを経由する線形写像にただ一通りに表せる。</p>
+                <p>ベクトル空間 <InlineMath math="V, W" /> に対し、<InlineMath math="F(Z)" /> を双線形写像 <InlineMath math="V \times W \to Z" /> の全体とする。<InlineMath math="f \colon Z \to Z'" /> は <InlineMath math="b \mapsto f b" /> に送る。このとき普遍元は、<b>テンソル積（tensor product）</b> <InlineMath math="V \otimes W" /> と、双線形写像 <InlineMath math="(v, w) \mapsto v \otimes w" /> の組である（多重線形代数学）。どの双線形写像も、これを経由する線形写像にただ一通りに表せる。</p>
             </ContentBox>
             <p className="leading-relaxed">表現と普遍元は、同じものの2つの見方です。</p>
 

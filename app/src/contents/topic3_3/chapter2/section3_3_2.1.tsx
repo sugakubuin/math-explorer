@@ -115,7 +115,7 @@ export default function MeasurableFunctionBasics() {
             </p>
 
             <ContentBox type="remark" title="確率変数との関係">
-                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の可測関数 <InlineMath math="X: \Omega \to \mathbb{R}" /> を、確率論では<b>確率変数（random variable）</b>と呼びます。可測性の条件は「<InlineMath math="X \le a" /> となる確率 <InlineMath math="P(X \le a)" />」が意味をもつための条件です。像測度 <InlineMath math="X_*P" /> は <InlineMath math="\mathbb{R}" /> 上の確率測度で、<InlineMath math="X" /> の<b>分布（distribution）</b>と呼ばれます。分布関数 <InlineMath math="F(a) = X_*P((-\infty, a])" /> は Theorem 1.2-2 により分布を一意に決定します（3-7 確率論I）。</p>
+                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の可測関数 <InlineMath math="X: \Omega \to \mathbb{R}" /> を、確率論では<b>確率変数（random variable）</b>と呼びます。可測性の条件は「<InlineMath math="X \le a" /> となる確率 <InlineMath math="P(X \le a)" />」が意味をもつための条件です。像測度 <InlineMath math="X_*P" /> は <InlineMath math="\mathbb{R}" /> 上の確率測度で、<InlineMath math="X" /> の<b>分布（distribution）</b>と呼ばれます。分布関数 <InlineMath math="F(a) = X_*P((-\infty, a])" /> は Theorem 1.2-2 により分布を一意に決定します（確率論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.1 のまとめ">

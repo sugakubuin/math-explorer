@@ -10,7 +10,7 @@ export default function InnerProductSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">内積の公理</h2>
-            <p className="leading-relaxed">2-1 線形代数学II で扱った内積を、無限次元の場合も含めて改めて定義します。</p>
+            <p className="leading-relaxed">線形代数学の内積を、無限次元の場合も含めて改めて定義します。</p>
 
             <ContentBox type="definition" title="Definition 6.1-1 (内積空間)">
                 <p><InlineMath math="\mathbb{K}" /> 上のベクトル空間 <InlineMath math="H" /> の関数 <InlineMath math="\langle \cdot, \cdot \rangle : H \times H \to \mathbb{K}" /> が次の3条件を満たすとき、<b>内積（inner product）</b>といい、<InlineMath math="H" /> を<b>内積空間（inner product space）</b>、または<b>前ヒルベルト空間（pre-Hilbert space）</b>という。内積は <InlineMath math="(x, y)" /> とも書く。</p>

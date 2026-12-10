@@ -43,7 +43,7 @@ export default function GreensTheoremProof() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>フビニの定理（2-2 微分積分学II）で <InlineMath math="y" /> について先に積分し、微分積分学の基本定理を用いると</p>
+                <p>フビニの定理（微分積分学）で <InlineMath math="y" /> について先に積分し、微分積分学の基本定理を用いると</p>
                 <BlockMath math="\begin{aligned} \iint_D \frac{\partial P}{\partial y}\,dx\,dy &= \int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}\,dy\right)dx \\ &= \int_a^b \Big(P(x, g_2(x)) - P(x, g_1(x))\Big)\,dx \end{aligned}" />
                 <p className="mt-2">である。一方、正の向きの境界 <InlineMath math="\partial D" /> は次の4つの部分からなる：下の境界 <InlineMath math="C_1" />（グラフ <InlineMath math="y = g_1(x)" /> を左から右へ）、右の線分 <InlineMath math="C_2" />（<InlineMath math="x = b" /> を下から上へ）、上の境界 <InlineMath math="C_3" />（グラフ <InlineMath math="y = g_2(x)" /> を右から左へ）、左の線分 <InlineMath math="C_4" />（<InlineMath math="x = a" /> を上から下へ）。<InlineMath math="C_2" />、<InlineMath math="C_4" /> は点に退化していてもよい。</p>
                 <p className="mt-2"><InlineMath math="C_2" />、<InlineMath math="C_4" /> 上では <InlineMath math="x" /> が一定なので <InlineMath math="x'(t) = 0" /> であり、<InlineMath math="P\,dx" /> の積分は <InlineMath math="0" /> である。<InlineMath math="C_1" /> を区分的に滑らかなパラメータ表示 <InlineMath math="(x(t), g_1(x(t)))" />（<InlineMath math="\alpha \le t \le \beta" />、<InlineMath math="x(\alpha) = a" />、<InlineMath math="x(\beta) = b" />）で表すと、<InlineMath math="x \mapsto P(x, g_1(x))" /> は連続なので、置換積分より</p>
@@ -125,7 +125,7 @@ export default function GreensTheoremProof() {
             </p>
 
             <ContentBox type="remark" title="ジョルダン曲線定理">
-                <p>「平面上の単純閉曲線は、平面を内側と外側の2つに分ける」という事実は直感的には明らかに見えますが、一般の連続な単純閉曲線に対する証明は難しく、ジョルダン曲線定理と呼ばれます。さらに、内側の領域が有限個の単純領域に分割できるとは限りません。本トピックでは、扱う領域を単純領域やそれに分割できる領域に限ることで、この問題を避けています。ジョルダン曲線定理は位相幾何学（3-13）で扱います。</p>
+                <p>「平面上の単純閉曲線は、平面を内側と外側の2つに分ける」という事実は直感的には明らかに見えますが、一般の連続な単純閉曲線に対する証明は難しく、ジョルダン曲線定理と呼ばれます。さらに、内側の領域が有限個の単純領域に分割できるとは限りません。本トピックでは、扱う領域を単純領域やそれに分割できる領域に限ることで、この問題を避けています。ジョルダン曲線定理は位相幾何学で扱います。</p>
 
             </ContentBox>
 

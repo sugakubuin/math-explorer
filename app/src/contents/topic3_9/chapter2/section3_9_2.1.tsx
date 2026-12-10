@@ -33,7 +33,7 @@ export default function IdealDefinition() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                イデアルであることを確かめるには、次の判定法が便利です。加法部分群の判定法（2-8 群論I）と、積についての条件を組み合わせたものです。
+                イデアルであることを確かめるには、次の判定法が便利です。加法部分群の判定法（群論）と、積についての条件を組み合わせたものです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (イデアルの判定法)">
@@ -107,7 +107,7 @@ export default function IdealDefinition() {
             </p>
 
             <ContentBox type="remark" title="イデアルの由来と行列環">
-                <p>19 世紀にクンマーは、素因数分解の一意性が成り立たない数の環で一意性を回復するために「理想数」（ideal number）を導入しました。デデキントはこれを数の集合として捉え直し、イデアルの概念を確立しました（§7.2、5-18 代数数論）。また、体 <InlineMath math="F" /> 上の行列環 <InlineMath math="M_n(F)" /> は、Example 2.1-1 のように多くの左イデアルをもちますが、両側イデアルは <InlineMath math="(0)" /> と全体しかありません。このような環を単純環といい、第 12 章で扱います。</p>
+                <p>19 世紀にクンマーは、素因数分解の一意性が成り立たない数の環で一意性を回復するために「理想数」（ideal number）を導入しました。デデキントはこれを数の集合として捉え直し、イデアルの概念を確立しました（§7.2、代数数論）。また、体 <InlineMath math="F" /> 上の行列環 <InlineMath math="M_n(F)" /> は、Example 2.1-1 のように多くの左イデアルをもちますが、両側イデアルは <InlineMath math="(0)" /> と全体しかありません。このような環を単純環といい、第 12 章で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

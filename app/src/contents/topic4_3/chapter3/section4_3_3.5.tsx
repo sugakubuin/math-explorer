@@ -5,157 +5,77 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function DiscriminantAndJInvariant() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では、ワイエルシュトラスの <InlineMath math="\wp" /> 関数が満たす微分方程式と、半周期点での値 <InlineMath math="e_1, e_2, e_3" /> について学びました。本節では、格子から定まる重要な不変量である「判別式」と「<InlineMath math="j" /> 不変量」について解説します。これらは、楕円関数の性質や格子の同型分類を考える上で不可欠な概念です。
-            </p>
+            <p className="leading-relaxed"><InlineMath math="g_2, g_3" /> は格子を決定しますが、相似な格子では値が変わります。相似で変わらない量を作ると、格子の形、つまり複素トーラスの同型類を1つの数で表せます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">判別式</h2>
 
-            <p>
-                まず、格子の不変量 <InlineMath math="g_2, g_3" /> を用いて構成される判別式を定義します。これは対応する3次方程式の根の重なり具合を測る量です。
-            </p>
-
             <ContentBox type="definition" title="Definition 3.5-1 (判別式)">
-                <p>
-                    アイゼンシュタイン級数から定まる不変量 <InlineMath math="g_2, g_3" /> に対して、<b>判別式（discriminant）</b> <InlineMath math="\Delta" /> を次のように定義する。
-                </p>
+                <p>次の数を格子 <InlineMath math="\Lambda" /> の<b>判別式（discriminant）</b>という。</p>
                 <BlockMath math="\Delta = g_2^3 - 27g_3^2" />
             </ContentBox>
 
-            <p>
-                この抽象的な定義が具体的にどのような値を取るのか、代表的な格子であるガウス格子を例に見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 3.5-1">
-                <p>
-                    ガウス格子 <InlineMath math="\Lambda = \mathbb{Z} + i\mathbb{Z}" /> を考える。対称性より <InlineMath math="G_6 = 0" /> であり、したがって <InlineMath math="g_3 = 0" /> となる。
-                    このとき、判別式は以下のようになる。
-                </p>
-                <BlockMath math="\Delta = g_2^3 - 27(0)^2 = g_2^3" />
-                <p>
-                    <InlineMath math="g_2 = 60 \sum_{\omega \neq 0} \omega^{-4}" /> は直接計算により <InlineMath math="0" /> ではないことが確認できるため、ガウス格子において <InlineMath math="\Delta \neq 0" /> となる。
-                </p>
+            <ContentBox type="example" title="Example 3.5-1 (対称な格子)">
+                <p>正方格子では <InlineMath math="g_3 = 0" /> なので <InlineMath math="\Delta = g_2^3" />、六角格子では <InlineMath math="g_2 = 0" /> なので <InlineMath math="\Delta = -27g_3^2" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">この組み合わせは、3次式の根が重ならないことを表しています。</p>
 
-            <p>
-                上の例で見たように、ガウス格子では判別式は <InlineMath math="0" /> になりません。実は、これは任意の格子について成り立つ極めて重要な性質です。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 3.5-1 (<InlineMath math="\Delta \neq 0" />)</span>}>
-                <p>
-                    任意の格子 <InlineMath math="\Lambda" /> に対して、その判別式は <InlineMath math="\Delta \neq 0" /> を満たす。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.5-1 (判別式は消えない)">
+                <p>次の等式が成り立ち、とくに <InlineMath math="\Delta \ne 0" /> である。</p>
+                <BlockMath math="\Delta = 16\,(e_1 - e_2)^2(e_2 - e_3)^2(e_3 - e_1)^2" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    前節で示したように、<InlineMath math="\wp" /> 関数の半周期点での値 <InlineMath math="e_1, e_2, e_3" /> を用いると、右辺の多項式は <InlineMath math="4z^3 - g_2 z - g_3 = 4(z - e_1)(z - e_2)(z - e_3)" /> と因数分解される。
-                    3次方程式の判別式の公式を用いると、<InlineMath math="\Delta" /> は根の差の2乗積を用いて次のように表される。
-                </p>
-                <BlockMath math="\Delta = 16(e_1-e_2)^2(e_2-e_3)^2(e_3-e_1)^2" />
-                <p>
-                    リウヴィルの定理より、<InlineMath math="e_1, e_2, e_3" /> は互いに相異なる値をとる。したがって、右辺の各因子は <InlineMath math="0" /> にならず、<InlineMath math="\Delta \neq 0" /> が従う。
-                </p>
+                <p>モニックな3次式 <InlineMath math="f(x) = x^3 + px + q" /> の根を <InlineMath math="r_i" /> とすると、差の積の2乗は <InlineMath math="-f'(r_1)f'(r_2)f'(r_3)" /> に等しい。<InlineMath math="\displaystyle \sum r_i = 0" />、<InlineMath math="\displaystyle \sum_{i<j} r_ir_j = p" />、<InlineMath math="r_1r_2r_3 = -q" /> を使って <InlineMath math="\displaystyle \prod(3r_i^2 + p)" /> を展開すると、差の積の2乗は <InlineMath math="-4p^3 - 27q^2" /> となる。<InlineMath math="p = -g_2/4" />、<InlineMath math="q = -g_3/4" /> を代入すると <InlineMath math="(g_2^3 - 27g_3^2)/16" /> となる。Corollary 3.4-1 より根は <InlineMath math="e_j" /> で、Theorem 3.2-2 より相異なる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <p>
-                <InlineMath math="\Delta \neq 0" /> であることは、後ほど Chapter 5 で学ぶ楕円曲線が「特異点を持たない（非特異である）」ための必要十分条件と対応しており、幾何学的にも非常に深い意味を持っています。
-            </p>
+            <p className="leading-relaxed">とくに、どの格子でも <InlineMath math="g_2, g_3" /> が同時に <InlineMath math="0" /> になることはありません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">j 不変量</h2>
-
-            <p>
-                判別式 <InlineMath math="\Delta \neq 0" /> であることが保証されたため、これを分母に持つ新しい不変量を定義することができます。それが <InlineMath math="j" /> 不変量です。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="j" /> 不変量</h2>
 
             <ContentBox type="definition" title={<span>Definition 3.5-2 (<InlineMath math="j" /> 不変量)</span>}>
-                <p>
-                    格子 <InlineMath math="\Lambda" /> に対する <b><InlineMath math="j" /> 不変量（j-invariant）</b> を次のように定義する。
-                </p>
-                <BlockMath math="j(\Lambda) = 1728 \frac{g_2^3}{\Delta} = 1728 \frac{g_2^3}{g_2^3 - 27g_3^2}" />
+                <p>次の数を格子 <InlineMath math="\Lambda" /> の<b><InlineMath math="j" /> 不変量</b>という。</p>
+                <BlockMath math="j(\Lambda) = \frac{1728\,g_2^3}{\Delta}" />
             </ContentBox>
 
-            <p>
-                この定数 <InlineMath math="1728 = 12^3" /> は歴史的な理由や、<InlineMath math="q" />-展開した際の係数を整数にするための正規化因子として付けられています。それでは、この <InlineMath math="j" /> 不変量の具体例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 3.5-2">
-                <p>
-                    代表的な格子について <InlineMath math="j" /> 不変量を計算する。
-                </p>
-                <ul>
-                    <li>
-                        <b>ガウス格子</b>（<InlineMath math="\Lambda = \mathbb{Z} + i\mathbb{Z}" />）：<br />
-                        <InlineMath math="g_3 = 0" /> であるため、<InlineMath math="\Delta = g_2^3" />。したがって、
-                        <BlockMath math="j = 1728 \frac{g_2^3}{g_2^3} = 1728" />
-                    </li>
-                    <li>
-                        <b>アイゼンシュタイン格子</b>（<InlineMath math="\Lambda = \mathbb{Z} + e^{2\pi i/3}\mathbb{Z}" />）：<br />
-                        対称性より <InlineMath math="g_2 = 0" /> となる。したがって分子が <InlineMath math="0" /> となり、
-                        <BlockMath math="j = 0" />
-                    </li>
-                </ul>
+            <ContentBox type="example" title="Example 3.5-2 (特別な値)">
+                <p>正方格子では <InlineMath math="\Delta = g_2^3" /> より <InlineMath math="j = 1728" /> である。六角格子では <InlineMath math="g_2 = 0" /> より <InlineMath math="j = 0" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">分子と分母の重さが等しいので、<InlineMath math="j" /> は相似で変わりません。逆も成り立ちます。</p>
 
-            <p>
-                <InlineMath math="j" /> 不変量の最も重要な性質は、格子を複素定数倍（スケーリング）しても値が変化しないという点にあります。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 3.5-2 (<InlineMath math="j" /> 不変量のスカラー不変性)</span>}>
-                <p>
-                    <InlineMath math="j" /> 不変量は格子のスカラー倍に関して不変である。すなわち、任意の <InlineMath math="\alpha \in \mathbb{C}^*" /> に対して以下が成り立つ。
-                </p>
-                <BlockMath math="j(\alpha\Lambda) = j(\Lambda)" />
+            <ContentBox type="theorem" title={<span>Theorem 3.5-1 (<InlineMath math="j" /> による相似の判定)</span>}>
+                <p>格子 <InlineMath math="\Lambda_1, \Lambda_2" /> が相似であることと、<InlineMath math="j(\Lambda_1) = j(\Lambda_2)" /> は同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    格子のスカラー倍 <InlineMath math="\alpha\Lambda" /> に対するアイゼンシュタイン級数の変化を考える。
-                    定義より、<InlineMath math="g_2" /> と <InlineMath math="g_3" /> は次のようにスケーリングされる。
-                </p>
-                <BlockMath math="g_2(\alpha\Lambda) = \alpha^{-4}g_2(\Lambda)" />
-                <BlockMath math="g_3(\alpha\Lambda) = \alpha^{-6}g_3(\Lambda)" />
-                <p>
-                    これを用いて判別式 <InlineMath math="\Delta(\alpha\Lambda)" /> を計算すると、
-                </p>
-                <BlockMath math="\begin{aligned} \Delta(\alpha\Lambda) &= (\alpha^{-4}g_2)^3 - 27(\alpha^{-6}g_3)^2 \\ &= \alpha^{-12}(g_2^3 - 27g_3^2) \\ &= \alpha^{-12}\Delta(\Lambda) \end{aligned}" />
-                <p>
-                    したがって、<InlineMath math="j" /> 不変量は
-                </p>
-                <BlockMath math="\begin{aligned} j(\alpha\Lambda) &= 1728 \frac{(\alpha^{-4}g_2)^3}{\alpha^{-12}\Delta} \\ &= 1728 \frac{\alpha^{-12}g_2^3}{\alpha^{-12}\Delta} \\ &= 1728 \frac{g_2^3}{\Delta} \\ &= j(\Lambda) \end{aligned}" />
-                <p>
-                    となり、スカラー倍に依存しないことが示された。
-                </p>
+                <p>必要性は Proposition 3.3-1 より、<InlineMath math="g_2^3" /> と <InlineMath math="\Delta" /> がともに <InlineMath math="\alpha^{-12}" /> 倍されることによる。十分性を示す。<InlineMath math="g_2(\alpha\Lambda_1) = g_2(\Lambda_2)" />、<InlineMath math="g_3(\alpha\Lambda_1) = g_3(\Lambda_2)" /> となる <InlineMath math="\alpha" /> を作る。<InlineMath math="j = 0" /> なら <InlineMath math="g_2 = 0" /> なので <InlineMath math="g_3" /> だけを <InlineMath math="\alpha^{-6}" /> で合わせる。<InlineMath math="j = 1728" /> なら <InlineMath math="g_3 = 0" /> なので <InlineMath math="g_2" /> だけを <InlineMath math="\alpha^{-4}" /> で合わせる。それ以外では <InlineMath math="A = g_2(\Lambda_2)/g_2(\Lambda_1)" />、<InlineMath math="B = g_3(\Lambda_2)/g_3(\Lambda_1)" /> とおくと、<InlineMath math="j" /> の一致より <InlineMath math="A^3 = B^2" /> である。<InlineMath math="\alpha^{-2} = B/A" /> とすれば <InlineMath math="\alpha^{-4} = A" />、<InlineMath math="\alpha^{-6} = B" /> となる。</p>
+                <p>すると Corollary 3.4-2 より <InlineMath math="\wp(z; \alpha\Lambda_1)" /> と <InlineMath math="\wp(z; \Lambda_2)" /> のローラン係数がすべて一致する。2つの関数は等しく、極の集合である格子も一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">Corollary 2.2-1 と合わせると、<InlineMath math="j" /> は複素トーラスの同型類を区別する量です。</p>
 
-            <p>
-                このスカラー不変性は、格子の「形」のみに依存する量であることを意味しています。
-            </p>
-
-            <ContentBox type="remark" title="格子の同型分類とモジュライ空間への展望">
-                <p>
-                    Proposition 3.5-2 で示されたように、<InlineMath math="j" /> 不変量は格子の相似類（スカラー倍で移り合う格子の集まり）に対して一定の値を持ちます。さらに驚くべきことに、逆も成り立ちます。すなわち、2つの格子が同じ <InlineMath math="j" /> 不変量を持つならば、それらは必ず互いに相似となります。
-                </p>
-                <p>
-                    この事実は、<InlineMath math="j" /> 不変量が格子の相似類、ひいては複素トーラスや楕円曲線の「同型類」を<b>完全に分類する</b>パラメータであることを意味しています。この深い事実については、Chapter 5 の §5.4 で詳しく扱います。
-                </p>
+            <ContentBox type="example" title="Example 3.5-3 (長方形の格子)">
+                <p><InlineMath math="\Lambda = \mathbb{Z} + it\mathbb{Z}" />（<InlineMath math="t > 0" />）では <InlineMath math="e_j" /> はすべて実数で <InlineMath math="\Delta > 0" />、<InlineMath math="g_2 > 0" /> なので <InlineMath math="j \ge 1728" /> となる。<InlineMath math="t = 1" /> が正方格子で、最小値 <InlineMath math="1728" /> を与える。<InlineMath math="t \to \infty" /> で <InlineMath math="j \to \infty" /> となることは第8章で確認する。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="1728 という係数">
+                <p>係数 <InlineMath math="1728 = 12^3" /> は、<InlineMath math="j" /> を <InlineMath math="\tau" /> の関数として展開したときに、最初の項の係数が <InlineMath math="1" /> になるように選ばれています。この規格化により、展開の係数はすべて整数になります。第8章で、最初の2項を計算します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>判別式 <InlineMath math="\Delta = g_2^3 - 27g_3^2" /> は任意の格子に対して <InlineMath math="\Delta \neq 0" /> を満たす。</li>
-                    <li><InlineMath math="j" /> 不変量 <InlineMath math="j(\Lambda) = 1728 g_2^3 / \Delta" /> は格子のスカラー倍に対して不変である（<InlineMath math="j(\alpha\Lambda) = j(\Lambda)" />）。</li>
-                    <li>ガウス格子の <InlineMath math="j" /> 不変量は <InlineMath math="1728" />、アイゼンシュタイン格子の <InlineMath math="j" /> 不変量は <InlineMath math="0" /> である。</li>
+                    <li>判別式 <InlineMath math="\Delta = g_2^3 - 27g_3^2" /> は <InlineMath math="0" /> にならない（Definition 3.5-1、Proposition 3.5-1）。</li>
+                    <li><InlineMath math="j = 1728g_2^3/\Delta" /> は相似不変である（Definition 3.5-2）。</li>
+                    <li><InlineMath math="j" /> が一致することと、格子が相似であることは同値である（Theorem 3.5-1）。</li>
                 </ul>
             </ContentBox>
         </section>

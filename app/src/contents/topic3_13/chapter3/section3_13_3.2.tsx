@@ -6,7 +6,7 @@ export default function FundamentalTheoremOfAlgebraProof() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                代数学の基本定理「定数でない複素係数の多項式は、複素数の根をもつ」は、代数学の定理ですが、3-2 複素解析I では、リウヴィルの定理などを用いて証明されます。この節では、円周の巻き数（§3.1）だけを使う、位相幾何学的な証明を与えます。アイデアは、半径 <InlineMath math="r" /> の円周の像として得られる閉曲線の、原点のまわりの巻き数を調べ、<InlineMath math="r" /> を動かしたときに巻き数が連続的に変化できないことを使うものです。
+                代数学の基本定理「定数でない複素係数の多項式は、複素数の根をもつ」は、代数学の定理ですが、複素解析では、リウヴィルの定理などを用いて証明されます。この節では、円周の巻き数（§3.1）だけを使う、位相幾何学的な証明を与えます。アイデアは、半径 <InlineMath math="r" /> の円周の像として得られる閉曲線の、原点のまわりの巻き数を調べ、<InlineMath math="r" /> を動かしたときに巻き数が連続的に変化できないことを使うものです。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

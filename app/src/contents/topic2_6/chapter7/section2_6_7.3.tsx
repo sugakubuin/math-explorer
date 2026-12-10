@@ -149,7 +149,7 @@ export default function LyapunovFunctions() {
             </p>
 
             <ContentBox type="remark" title="リャプノフの方法の歴史と発展">
-                <p>リャプノフは1892年の学位論文で、運動の安定性の一般理論を確立しました。本節の方法は、解を求めずに関数 <InlineMath math="V" /> だけで安定性を判定するので「直接法（第二の方法）」と呼ばれます。Example 7.3-6 のように <InlineMath math="\dot{V} \leq 0" /> しか成り立たない場合でも、<InlineMath math="\dot{V} = 0" /> となる集合に解がとどまれないことを示せば漸近安定性が結論できます。これはラサールの不変性原理と呼ばれ、3-5 微分方程式II で扱います。リャプノフ関数を見つける一般的な方法はなく、物理的なエネルギーや二次形式 <InlineMath math="V = \boldsymbol{y}^\top P\boldsymbol{y}" /> を試すのが基本です。</p>
+                <p>リャプノフは1892年の学位論文で、運動の安定性の一般理論を確立しました。本節の方法は、解を求めずに関数 <InlineMath math="V" /> だけで安定性を判定するので「直接法（第二の方法）」と呼ばれます。Example 7.3-6 のように <InlineMath math="\dot{V} \leq 0" /> しか成り立たない場合でも、<InlineMath math="\dot{V} = 0" /> となる集合に解がとどまれないことを示せば漸近安定性が結論できます。これはラサールの不変性原理と呼ばれ、より進んだ微分方程式論で扱います。リャプノフ関数を見つける一般的な方法はなく、物理的なエネルギーや二次形式 <InlineMath math="V = \boldsymbol{y}^\top P\boldsymbol{y}" /> を試すのが基本です。</p>
 
             </ContentBox>
 

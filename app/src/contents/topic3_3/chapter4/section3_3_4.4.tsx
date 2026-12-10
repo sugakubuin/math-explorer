@@ -25,7 +25,7 @@ export default function LpCompleteness() {
                 <p><b>必要性</b>：<InlineMath math="\sum \|g_k\| < \infty" /> ならば、部分和 <InlineMath math="\displaystyle S_n = \sum_{k \le n} g_k" /> は <InlineMath math="m > n" /> のとき <InlineMath math="\displaystyle \|S_m - S_n\| \le \sum_{k = n+1}^m \|g_k\|" /> を満たすのでコーシー列であり、完備性より収束する。</p>
                 <p><b>十分性</b>：<InlineMath math="(f_n)" /> をコーシー列とする。<InlineMath math="n_1 < n_2 < \cdots" /> を、<InlineMath math="m, n \ge n_k" /> ならば <InlineMath math="\|f_m - f_n\| < 2^{-k}" /> となるように選ぶ。級数</p>
                 <BlockMath math="f_{n_1} + \sum_{k=1}^\infty (f_{n_{k+1}} - f_{n_k})" />
-                <p>は <InlineMath math="\sum \|f_{n_{k+1}} - f_{n_k}\| < \sum 2^{-k} < \infty" /> より絶対収束するので、仮定よりある <InlineMath math="f" /> に収束する。その部分和は <InlineMath math="f_{n_{k+1}}" /> なので <InlineMath math="f_{n_k} \to f" /> である。コーシー列が収束する部分列をもてば列全体も同じ極限に収束する（2-5 位相空間論）ので、<InlineMath math="f_n \to f" /> である。</p>
+                <p>は <InlineMath math="\sum \|f_{n_{k+1}} - f_{n_k}\| < \sum 2^{-k} < \infty" /> より絶対収束するので、仮定よりある <InlineMath math="f" /> に収束する。その部分和は <InlineMath math="f_{n_{k+1}}" /> なので <InlineMath math="f_{n_k} \to f" /> である。コーシー列が収束する部分列をもてば列全体も同じ極限に収束する（位相空間論）ので、<InlineMath math="f_n \to f" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -130,7 +130,7 @@ export default function LpCompleteness() {
             </p>
 
             <ContentBox type="remark" title={<span>バナッハ空間としての <InlineMath math="L^p" /> と関数解析への繋がり</span>}>
-                <p>完備なノルム空間をバナッハ空間といいます。<InlineMath math="L^p" /> がバナッハ空間であることにより、関数方程式の解を逐次近似の極限として構成したり（縮小写像の原理）、作用素の性質を調べたりすることが可能になります。また、<InlineMath math="1 \le p < \infty" /> のとき、<InlineMath math="L^p" /> 上の有界線形汎関数は共役指数 <InlineMath math="q" /> の <InlineMath math="L^q" /> の元で表されること（双対性 <InlineMath math="(L^p)^* \cong L^q" />、<InlineMath math="\sigma" />-有限の仮定のもとで <InlineMath math="p = 1" /> も含む）が知られています。これらは 4-1 関数解析で扱います。</p>
+                <p>完備なノルム空間をバナッハ空間といいます。<InlineMath math="L^p" /> がバナッハ空間であることにより、関数方程式の解を逐次近似の極限として構成したり（縮小写像の原理）、作用素の性質を調べたりすることが可能になります。また、<InlineMath math="1 \le p < \infty" /> のとき、<InlineMath math="L^p" /> 上の有界線形汎関数は共役指数 <InlineMath math="q" /> の <InlineMath math="L^q" /> の元で表されること（双対性 <InlineMath math="(L^p)^* \cong L^q" />、<InlineMath math="\sigma" />-有限の仮定のもとで <InlineMath math="p = 1" /> も含む）が知られています。これらは関数解析で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">

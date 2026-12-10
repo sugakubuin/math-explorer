@@ -141,7 +141,7 @@ export default function ImproperIntegralsUnboundedFunctions() {
 
 
             <ContentBox type="remark" title="無限区間と特異点、主値積分">
-                <p><InlineMath math="\displaystyle \int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（3-4 フーリエ解析）で重要であり、複素積分の留数計算（3-2 複素解析I）にも現れます。</p>
+                <p><InlineMath math="\displaystyle \int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（フーリエ解析）で重要であり、複素積分の留数計算（複素解析）にも現れます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.2 のまとめ">

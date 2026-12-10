@@ -59,7 +59,7 @@ export default function DoubleDualSpace() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 1.1-1 を <InlineMath math="V" /> と <InlineMath math="V^*" /> に適用すると <InlineMath math="\dim V^{**} = \dim V^* = \dim V" /> である。Proposition 1.2-1 より <InlineMath math="\iota_V" /> は単射なので、次元定理（2-1 §3.3）により <InlineMath math="\dim \mathrm{Im}\, \iota_V = \dim V = \dim V^{**}" /> となり、<InlineMath math="\iota_V" /> は全射でもある。よって同型である。また</p>
+                <p>Theorem 1.1-1 を <InlineMath math="V" /> と <InlineMath math="V^*" /> に適用すると <InlineMath math="\dim V^{**} = \dim V^* = \dim V" /> である。Proposition 1.2-1 より <InlineMath math="\iota_V" /> は単射なので、次元定理（2-1 線形代数学II §3.3）により <InlineMath math="\dim \mathrm{Im}\, \iota_V = \dim V = \dim V^{**}" /> となり、<InlineMath math="\iota_V" /> は全射でもある。よって同型である。また</p>
                 <BlockMath math="\mathrm{ev}_{e_i}(e^j) = e^j(e_i) = \delta^j_i" />
                 <p>なので、<InlineMath math="\mathrm{ev}_{e_i}" /> は <InlineMath math="e^1, \ldots, e^n" /> の双対基底の条件を満たす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -110,7 +110,7 @@ export default function DoubleDualSpace() {
             </p>
 
             <ContentBox type="remark" title="無限次元の場合と「自然」の意味">
-                <p>Proposition 1.2-1 の単射性は無限次元でも成り立ちます（基底の延長には選択公理を用います）が、全射性は成り立ちません。たとえば多項式の空間 <InlineMath math="V = K[x]" /> は可算次元ですが、線形形式は基底 <InlineMath math="1, x, x^2, \ldots" /> での値を自由に選べるので <InlineMath math="V^*" /> は数列全体 <InlineMath math="K^{\mathbb{N}}" /> と同一視でき、<InlineMath math="V^{**}" /> はさらに大きくなります。関数解析（4-1）では位相を考えた双対空間で同じ問題を扱い、<InlineMath math="\iota_V" /> が全射になる空間を回帰的（reflexive）と呼びます。また、Proposition 1.2-2 のような「すべての線形写像と両立する」という意味の自然性は、圏論（3-16）で自然変換として定式化されます。</p>
+                <p>Proposition 1.2-1 の単射性は無限次元でも成り立ちます（基底の延長には選択公理を用います）が、全射性は成り立ちません。たとえば多項式の空間 <InlineMath math="V = K[x]" /> は可算次元ですが、線形形式は基底 <InlineMath math="1, x, x^2, \ldots" /> での値を自由に選べるので <InlineMath math="V^*" /> は数列全体 <InlineMath math="K^{\mathbb{N}}" /> と同一視でき、<InlineMath math="V^{**}" /> はさらに大きくなります。関数解析では位相を考えた双対空間で同じ問題を扱い、<InlineMath math="\iota_V" /> が全射になる空間を回帰的（reflexive）と呼びます。また、Proposition 1.2-2 のような「すべての線形写像と両立する」という意味の自然性は、圏論で自然変換として定式化されます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.2 のまとめ">

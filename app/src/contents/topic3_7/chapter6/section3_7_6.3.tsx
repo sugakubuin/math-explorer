@@ -14,7 +14,7 @@ export default function LpConvergence() {
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="L^p" /> 収束の定義</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="E|X|^p < \infty" /> となる確率変数の全体を <InlineMath math="L^p" /> と書きます（3-3 測度論の <InlineMath math="L^p" /> 空間を確率空間で考えたものです）。
+                <InlineMath math="E|X|^p < \infty" /> となる確率変数の全体を <InlineMath math="L^p" /> と書きます（測度論の <InlineMath math="L^p" /> 空間を確率空間で考えたものです）。
             </p>
 
             <ContentBox type="definition" title={<span>Definition 6.3-1 (<InlineMath math="L^p" /> 収束)</span>}>
@@ -134,7 +134,7 @@ export default function LpConvergence() {
             </p>
 
             <ContentBox type="remark" title="支配関数の代わりとしての一様可積分性">
-                <p>優収束定理は、すべての <InlineMath math="X_n" /> を 1 つの可積分な関数で抑えることを要求しますが、そのような関数が見つからない場合も多くあります。一様可積分性は、支配関数がなくても期待値と極限を交換できる、ちょうど必要十分な条件です（Theorem 6.3-2）。マルチンゲールの収束定理では、マルチンゲールが <InlineMath math="L^1" /> 収束するための条件として一様可積分性が中心的な役割を果たします。これは確率論II（4-18）で扱います。</p>
+                <p>優収束定理は、すべての <InlineMath math="X_n" /> を 1 つの可積分な関数で抑えることを要求しますが、そのような関数が見つからない場合も多くあります。一様可積分性は、支配関数がなくても期待値と極限を交換できる、ちょうど必要十分な条件です（Theorem 6.3-2）。マルチンゲールの収束定理では、マルチンゲールが <InlineMath math="L^1" /> 収束するための条件として一様可積分性が中心的な役割を果たします。これはより進んだ確率論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.3 のまとめ">

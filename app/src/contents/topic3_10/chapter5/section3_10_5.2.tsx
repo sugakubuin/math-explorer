@@ -146,7 +146,7 @@ export default function FixedFieldsAndArtinsTheorem() {
             </p>
 
             <ContentBox type="remark" title="無限次ガロア拡大">
-                <p>ガロア拡大を「有限次で自己同型が拡大次数だけある」と定義しましたが、条件 (3)「正規かつ分離的」は無限次の代数拡大にも意味をもちます。たとえば <InlineMath math="\overline{\mathbb{F}_p}/\mathbb{F}_p" /> や <InlineMath math="\overline{\mathbb{Q}}/\mathbb{Q}" /> は正規かつ分離的な無限次拡大です。こうした拡大では、ガロア群に位相（クルル位相）を入れることで、本章の基本定理が「閉部分群と中間体の対応」として成り立ちます。これは 4-11 体論II で扱います。</p>
+                <p>ガロア拡大を「有限次で自己同型が拡大次数だけある」と定義しましたが、条件 (3)「正規かつ分離的」は無限次の代数拡大にも意味をもちます。たとえば <InlineMath math="\overline{\mathbb{F}_p}/\mathbb{F}_p" /> や <InlineMath math="\overline{\mathbb{Q}}/\mathbb{Q}" /> は正規かつ分離的な無限次拡大です。こうした拡大では、ガロア群に位相（クルル位相）を入れることで、本章の基本定理が「閉部分群と中間体の対応」として成り立ちます。これはより進んだ体論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

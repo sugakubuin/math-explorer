@@ -2,100 +2,103 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ApplicationsOfConformalMappings() {
+export default function BoundaryAndSchwarzChristoffel() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                リーマンの写像定理は「写像の存在」を保証してくれますが、その具体的な形まで教えてくれるわけではありません。しかし実際には、初等的な関数の組み合わせによって、様々な基本的な領域から半平面や単位円板への等角写像を具体的に構成することができます。本節ではその実例と、ラプラス方程式を解くという物理・工学への応用について概観します。
-            </p>
+            <p className="leading-relaxed">リーマンの写像定理は、領域の内部の対応だけを述べています。境界値問題に使うには、写像が境界でどう振る舞うかを知る必要があります。本節では、境界対応の定理、鏡像の原理、そして多角形領域への写像の公式を扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">基本的な領域の等角写像</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">境界対応</h2>
+            <p className="leading-relaxed">単純閉曲線（ジョルダン曲線）で囲まれた有界領域を<b>ジョルダン領域</b>といいます。</p>
 
-            <p>
-                基本的な関数の「扇形を広げる」「円弧を直線に伸ばす」といった性質を順次繋ぎ合わせる（関数の合成）ことで、目的の領域を単位円板（あるいは上半平面）へと変形していきます。
-            </p>
-
-            <ContentBox type="example" title="Example 4.5-1 (扇形領域からの写像)">
-                <p>
-                    原点を頂点とする、中心角 <InlineMath math="\pi/n" /> の扇形領域 <InlineMath math="D = \{z \mid 0 < \arg z < \pi/n\}" /> を考えます。<InlineMath math="n" /> は実数とします。
-                </p>
-                <p>
-                    この領域に対して関数の <InlineMath math="n" /> 乗、すなわち <InlineMath math="w = z^n" /> を適用します。極座標 <InlineMath math="z = r e^{i\theta}" /> で考えれば、
-                </p>
-                <BlockMath math="w = r^n e^{i n\theta}" />
-                <p>
-                    となります。偏角 <InlineMath math="\theta" /> が <InlineMath math="0" /> から <InlineMath math="\pi/n" /> まで動く間、写像後の偏角 <InlineMath math="n\theta" /> は <InlineMath math="0" /> から <InlineMath math="\pi" /> まで動きます。
-                </p>
-                <p>
-                    したがって、この単純なベキ乗関数によって、細い扇形はガバッと <InlineMath math="180^\circ" /> に開かれ、上半平面 <InlineMath math="\mathbb{H} = \{w \mid \text{Im}(w) > 0\}" /> へと等角に写されます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.5-1 (カラテオドリの定理)">
+                <p><InlineMath math="D" /> をジョルダン領域、<InlineMath math="f : \mathbb{D} \to D" /> を双正則写像とする。<InlineMath math="f" /> は閉包の間の同相写像</p>
+                <BlockMath math="\overline{\mathbb{D}} \to \overline{D}" />
+                <p>に一意に拡張される。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.5-2 (半円板からの写像)">
-                <p>
-                    上半分の単位半円板 <InlineMath math="D = \{z \mid |z| < 1, \text{Im}(z) > 0\}" /> を単位円板 <InlineMath math="\mathbb{D}" /> へ写す手順を考えましょう。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4">
-                    <li>まず、角を無限の彼方に追いやるメビウス変換 <InlineMath math="w_1 = \frac{1+z}{1-z}" /> を適用します。これにより、<InlineMath math="-1" /> と <InlineMath math="1" /> の間にある半円板は、第1象限（<InlineMath math="x>0, y>0" />）に展開されます。</li>
-                    <li>次に、第1象限の角 <InlineMath math="90^\circ" />（<InlineMath math="\pi/2" />）を <InlineMath math="180^\circ" />（<InlineMath math="\pi" />）に広げるため、Example 4.5-1 と同様に二乗 <InlineMath math="w_2 = w_1^2" /> を適用します。これで上半平面に出ます。</li>
-                    <li>最後に、上半平面から単位円板へ移す標準的なメビウス変換 <InlineMath math="w = \frac{w_2 - i}{w_2 + i}" /> を使います。</li>
-                </ol>
-                <p>
-                    これらをすべて合成したものが、半円板から円板への解析的な等角写像となります。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>概略を述べる。<InlineMath math="\zeta" /> を単位円周の点とする。<InlineMath math="\zeta" /> を中心とする半径 <InlineMath math="r" /> の円弧の像の長さ <InlineMath math="L(r)" /> は、コーシー＝シュワルツの不等式と面積公式（Theorem 4.1-2）より</p>
+                <BlockMath math="\int_0^1 \frac{L(r)^2}{r}\,dr \le \pi\,\mathrm{Area}(D)" />
+                <p>を満たす。左辺が有限だから、<InlineMath math="L(r_n) \to 0" /> となる <InlineMath math="r_n \to 0" /> がある。像の弧は境界の2点を結び、ジョルダン曲線の性質から、弧で切り取られる小さい側の直径は <InlineMath math="0" /> に近づく。これより <InlineMath math="f" /> は <InlineMath math="\zeta" /> で極限をもち、連続に拡張される。同じ議論を逆写像に適用すると、拡張が単射であることがわかる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">境界がジョルダン曲線でない場合は、拡張できないことがあります。たとえば切れ目のある円板では、切れ目の両側が円周の別々の点に対応します。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">鏡像の原理</h2>
+            <p className="leading-relaxed">境界の一部が線分や円弧で、そこに沿って写像が実数値などの条件を満たせば、境界を越えて解析接続できます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.5-2 (シュワルツの鏡像の原理)">
+                <p><InlineMath math="U" /> を実軸に関して対称な領域とし、<InlineMath math="U^+ = U \cap \mathbb{H}" />、<InlineMath math="I = U \cap \mathbb{R}" /> とする。<InlineMath math="f" /> が <InlineMath math="U^+ \cup I" /> で連続、<InlineMath math="U^+" /> で正則、<InlineMath math="I" /> で実数値ならば、</p>
+                <BlockMath math="F(z) = \overline{f(\overline{z})} \quad (\mathrm{Im}\,z < 0)" />
+                <p>で下半分を定めると、<InlineMath math="f" /> と合わせて <InlineMath math="U" /> 上の正則関数になる。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="多角形の写像（シュワルツ-クリストッフェル変換）">
-                <p>
-                    「三角形や四角形などの多角形の内部」を上半平面へ移す、という極めて実用的な問題に対しては、<b>シュワルツ-クリストッフェル変換 (Schwarz-Christoffel mapping)</b> という強力な積分公式が知られています。
-                </p>
-                <p>
-                    多角形の頂点の内角を <InlineMath math="\alpha_k \pi" /> としたとき、等角写像の微分が <InlineMath math="\prod (z - x_k)^{\alpha_k - 1}" /> という形で表されることを利用して、積分形
-                    <BlockMath math="f(z) = A \int_0^z \frac{d\zeta}{(\zeta - x_1)^{1-\alpha_1} \dots (\zeta - x_n)^{1-\alpha_n}} + B" />
-                    によって多角形を半平面に切り開く関数が構成できます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>下半分で <InlineMath math="F" /> は正則である。<InlineMath math="I" /> 上では <InlineMath math="f" /> が実数値だから上下の定義が連続につながる。<InlineMath math="U" /> 内の三角形の周に沿う積分は、実軸で分割すると、上側と下側の多角形の積分の和になる。各々は実軸から <InlineMath math="\varepsilon" /> 離した曲線の積分の極限で、コーシーの定理より <InlineMath math="0" /> である。モレラの定理より正則である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">円周や一般の直線に関する鏡像は、メビウス変換で実軸の場合に帰着します。</p>
+
+            <ContentBox type="example" title="Example 4.5-1 (単位円に関する鏡像)">
+                <p><InlineMath math="\mathbb{D}" /> から <InlineMath math="\mathbb{D}" /> への双正則写像 <InlineMath math="f" /> は、境界まで連続で円周を円周に写すので、</p>
+                <BlockMath math="F(z) = \frac{1}{\overline{f(1/\overline{z})}} \quad (|z| > 1)" />
+                <p>により <InlineMath math="\hat{\mathbb{C}}" /> の有理型関数に接続される。したがって <InlineMath math="f" /> はメビウス変換である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">応用への接続</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツ＝クリストッフェル変換</h2>
+            <p className="leading-relaxed">上半平面から多角形の内部への写像は、積分で表せます。</p>
 
-            <p>
-                なぜ「領域の形を円板や半平面に整える」ことにこれほどこだわるのでしょうか？それは、物理現象を支配する微分方程式が「等角写像によって形が変わらない」という奇跡的な性質を持っているからです。
-            </p>
-
-            <ContentBox type="remark" title="ラプラス方程式と調和関数">
-                <p>
-                    静電場の電位、定常状態の熱伝導の温度分布、理想的な流体の速度ポテンシャルなどはすべて、2次元平面上で次の「ラプラス方程式」を満たす実数値関数 <InlineMath math="u(x,y)" />（調和関数）として記述されます。
-                </p>
-                <BlockMath math="\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0" />
-                <p>
-                    驚くべきことに、関数 <InlineMath math="f" /> が等角写像であるとき、新しい領域上の調和関数 <InlineMath math="U" /> に <InlineMath math="f" /> を合成した <InlineMath math="u = U \circ f" /> も、元の領域で必ずラプラス方程式を満たす調和関数になります（等角不変性）。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.5-3 (シュワルツ＝クリストッフェルの公式)">
+                <p><InlineMath math="P" /> を内角が <InlineMath math="\alpha_k\pi" />（<InlineMath math="0 < \alpha_k < 2" />）の多角形の内部とし、<InlineMath math="f : \mathbb{H} \to P" /> を双正則で、頂点に対応する点 <InlineMath math="x_1 < \cdots < x_n" /> がすべて有限とする。このとき定数 <InlineMath math="A, C" /> があって次が成り立つ。</p>
+                <BlockMath math="f(z) = A + C\int_{z_0}^z \prod_{k=1}^n (\zeta - x_k)^{\alpha_k - 1}\,d\zeta" />
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.5-4 (ディリクレ問題)">
-                <p>
-                    領域の境界で指定された温度分布から、内部の温度分布を求める問題を「ディリクレ問題」と言います。
-                </p>
-                <p>
-                    単位円板 <InlineMath math="\mathbb{D}" /> の場合、境界（円周）上の条件から中心部の 값을決定する「ポアソン積分公式」という具体的な解法が確立しています。
-                </p>
-                <p>
-                    したがって、どんなに複雑な形をした金属板 <InlineMath math="D" /> 上の熱伝導問題を解きたくても、リーマンの写像定理に従って <InlineMath math="D" /> から単位円板 <InlineMath math="\mathbb{D}" /> への等角写像 <InlineMath math="f" /> を見つけさえすればよいのです。方程式を直接解く代わりに、問題を「丸い世界」に持ち込み、そこで公式を使って解を出し、写像 <InlineMath math="f" /> で元の世界に逆算して引き戻す、というスマートな手順で複雑な物理問題が解決されます。
-                </p>
-                <p>
-                    これが、偏微分方程式論（5-2）などにおいても複素解析の等角写像が必須のツールとして活用される最大の理由です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 4.5-1 より <InlineMath math="f" /> は実軸と <InlineMath math="\infty" /> まで連続で、各区間 <InlineMath math="(x_k, x_{k+1})" /> を辺に写す。辺を含む直線に関する鏡像により、<InlineMath math="f" /> は区間を越えて下半平面へ接続できる。別の区間を通って戻ると、結果は <InlineMath math="af + b" />（鏡映2回の合成）の形になるので、<InlineMath math="g = f''/f'" /> は一価である。<InlineMath math="f' \ne 0" /> だから <InlineMath math="g" /> は区間の内部で正則である。</p>
+                <p><InlineMath math="x_k" /> の近くでは、<InlineMath math="(f(z) - f(x_k))^{1/\alpha_k}" /> が角を平らな角に直すので、鏡像の原理で <InlineMath math="x_k" /> を中心に正則かつ <InlineMath math="1" /> 位の零点をもつ。よって <InlineMath math="f(z) - f(x_k) = (z - x_k)^{\alpha_k}h(z)" />、<InlineMath math="h(x_k) \ne 0" /> となり、<InlineMath math="g" /> は <InlineMath math="x_k" /> に留数 <InlineMath math="\alpha_k - 1" /> の1位の極をもつ。</p>
+                <p><InlineMath math="\infty" /> は辺の内部に対応するので <InlineMath math="f" /> は <InlineMath math="\infty" /> で正則であり、<InlineMath math="g(z) = O(1/z)" /> で <InlineMath math="0" /> に近づく。したがって</p>
+                <BlockMath math="g(z) - \sum_{k=1}^n \frac{\alpha_k - 1}{z - x_k}" />
+                <p>は有界な整関数で、<InlineMath math="\infty" /> で <InlineMath math="0" /> だから恒等的に <InlineMath math="0" /> である。2回積分して公式を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">外角の和が <InlineMath math="2\pi" /> であることから <InlineMath math="\displaystyle \sum(1 - \alpha_k) = 2" /> です。1つの頂点を <InlineMath math="\infty" /> に対応させる場合は、その因子を除いた式になります。</p>
+
+            <ContentBox type="example" title="Example 4.5-2 (半帯状領域)">
+                <p>頂点を <InlineMath math="x_1 = -1" />、<InlineMath math="x_2 = 1" /> にとり、内角を <InlineMath math="\pi/2" />、<InlineMath math="\pi/2" />、第3の頂点を <InlineMath math="\infty" /> に対応させると</p>
+                <BlockMath math="f(z) = \int_0^z \frac{d\zeta}{\sqrt{1 - \zeta^2}} = \arcsin z" />
+                <p>となり、<InlineMath math="\mathbb{H}" /> は半帯状領域 <InlineMath math="\{|\mathrm{Re}\,w| < \pi/2, \mathrm{Im}\,w > 0\}" /> に写る。</p>
+            </ContentBox>
+            <p className="leading-relaxed">長方形の場合は、初等関数では表せない積分になります。</p>
+
+            <ContentBox type="example" title="Example 4.5-3 (長方形と楕円積分)">
+                <p><InlineMath math="0 < k < 1" /> とし、頂点に対応する点を <InlineMath math="\pm 1, \pm 1/k" />、内角をすべて <InlineMath math="\pi/2" /> とすると</p>
+                <BlockMath math="f(z) = \int_0^z \frac{d\zeta}{\sqrt{(1-\zeta^2)(1-k^2\zeta^2)}}" />
+                <p>で、像は長方形である。これは第1種楕円積分で、逆関数は2重周期をもつ楕円関数になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="楕円関数への入口">
+                <p>長方形の写像の逆関数を鏡像の原理で繰り返し接続すると、平面全体の有理型関数が得られ、2つの方向の周期をもちます。こうして楕円関数は等角写像から自然に現れます。楕円関数論では、この2重周期性を出発点に理論を組み立てます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>扇形、半円板などの基本的な領域は、ベキ乗やメビウス変換を組み合わせることで単位円板や上半平面へ等角に写すことができる。</li>
-                    <li>多角形領域への等角写像はシュワルツ-クリストッフェルの積分公式により構成される。</li>
-                    <li>等角写像は「ラプラス方程式」の解（調和関数）を保存するため、複雑な境界を持つ熱伝導や電磁気学の問題を解くための強力な理論的基礎を提供する。</li>
+                    <li>ジョルダン領域への双正則写像は境界まで同相に拡張される（Theorem 4.5-1）。</li>
+                    <li>実軸で実数値の正則関数は、鏡像により接続される（Theorem 4.5-2）。</li>
+                    <li>上半平面から多角形への写像は、べきの積の積分で表される（Theorem 4.5-3）。</li>
                 </ul>
             </ContentBox>
         </section>

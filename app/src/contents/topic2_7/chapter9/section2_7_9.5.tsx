@@ -62,7 +62,7 @@ export default function PythagoreanTriples() {
             <p className="leading-relaxed">フェルマーの最終定理の指数 <InlineMath math="4" /> の場合が、これで証明されました。</p>
 
             <ContentBox type="remark" title="単位円の有理点">
-                <p><InlineMath math="x^2 + y^2 = z^2" /> の解は、単位円上の有理点 <InlineMath math="(x/z, y/z)" /> に対応します。点 <InlineMath math="(-1, 0)" /> を通る傾き <InlineMath math="n/m" /> の直線と円との交点を計算しても、同じ公式が得られます。曲線の有理点を幾何学的に調べるこの考え方は、楕円曲線の研究へと発展します。2つの平方数の和で表せる整数の問題は、4-16 整数論II で扱います。</p>
+                <p><InlineMath math="x^2 + y^2 = z^2" /> の解は、単位円上の有理点 <InlineMath math="(x/z, y/z)" /> に対応します。点 <InlineMath math="(-1, 0)" /> を通る傾き <InlineMath math="n/m" /> の直線と円との交点を計算しても、同じ公式が得られます。曲線の有理点を幾何学的に調べるこの考え方は、楕円曲線の研究へと発展します。2つの平方数の和で表せる整数の問題は、より進んだ整数論で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

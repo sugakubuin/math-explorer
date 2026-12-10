@@ -41,6 +41,8 @@ function headingToMathText(header: HTMLElement): string {
 
 const LABEL_KINDS = 'Definition|Theorem|Proposition|Lemma|Corollary|Example|Axiom';
 const LABEL_PATTERN = `(${LABEL_KINDS})\\s+(\\d+\\.\\d+-\\d+)`;
+/** ラベル直前の「2-1」「2-1 の」「2-1 線形代数学II」「2-1 線形代数学IIの」。名前は空白を含まない一塊。直前の「.」は「1.1-1」の一部なのでトピック番号にしない。 */
+const TOPIC_CITE_BEFORE_LABEL = /(?:^|[^\d.])(\d+-\d+)(?:\s+[^\sの]+)?\s*の?\s*$/;
 const SCROLL_OFFSET = 160;
 const TERM_SKIP = '.katex, script, style, [data-search-ignore]';
 
@@ -191,8 +193,14 @@ function scrollToElement(element: HTMLElement) {
     window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
+/** 同じテキスト内で、ラベルの直前に書かれた他トピック番号。無ければ null。 */
+function citedTopicId(textBeforeLabel: string): string | null {
+    return textBeforeLabel.match(TOPIC_CITE_BEFORE_LABEL)?.[1] ?? null;
+}
+
 /**
  * 本文中の "Definition 1.1-1" などを、同じページのボックス、またはそのボックスがある節へのリンクにする。
+ * 直前が "2-1 線形代数学IIの" のようなトピック指定なら、そのトピックの一覧を使う。
  * コンテンツ側の文言は書き換えず、描画後のテキストノードだけを包む。
  */
 export function linkContentLabels(
@@ -249,9 +257,12 @@ export function linkContentLabels(
         for (const match of matches) {
             const start = match.index ?? 0;
             const key = `${match[1]} ${match[2]}`;
-            const onPage = local.get(key);
-            const elsewhere = catalog.get(key);
-            const sameSection = elsewhere?.sectionId === currentSectionId;
+            const cited = citedTopicId(text.slice(0, start));
+            const targetTopic = cited ?? topicId;
+            const targetCatalog = cited && cited !== topicId ? labelsForTopic(cited) : catalog;
+            const onPage = targetTopic === topicId ? local.get(key) : undefined;
+            const elsewhere = targetCatalog.get(key);
+            const sameSection = targetTopic === topicId && elsewhere?.sectionId === currentSectionId;
             if (!onPage && (!elsewhere || sameSection)) continue;
 
             fragment.append(text.slice(cursor, start));
@@ -266,7 +277,7 @@ export function linkContentLabels(
                     scrollToElement(onPage.element);
                 });
             } else if (elsewhere) {
-                const href = `/roadmap/${topicId}/${elsewhere.chapterId}/${elsewhere.sectionId}#${elsewhere.anchorId}`;
+                const href = `/roadmap/${targetTopic}/${elsewhere.chapterId}/${elsewhere.sectionId}#${elsewhere.anchorId}`;
                 link.href = href;
                 link.addEventListener('click', (event) => {
                     event.preventDefault();

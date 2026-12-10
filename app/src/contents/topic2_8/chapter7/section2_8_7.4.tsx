@@ -130,7 +130,7 @@ export default function SmallGroups() {
             </p>
 
             <ContentBox type="remark" title="位数 8 の群と四元数">
-                <p>位数 <InlineMath math="8" /> の群は、同型を除いて Example 7.4-5 の 3 個のアーベル群と、非可換な <InlineMath math="D_4" />、<InlineMath math="Q_8" /> の 5 種類であることが知られています（3-8 群論II）。<InlineMath math="Q_8" /> の名前は、ハミルトンが 1843 年に発見した四元数 <InlineMath math="a + bi + cj + dk" />（<InlineMath math="i^2 = j^2 = k^2 = ijk = -1" />）に由来し、<InlineMath math="Q_8" /> はその単位 <InlineMath math="\pm 1, \pm i, \pm j, \pm k" /> からなる群です。四元数は 3 次元の回転の計算に使われ、コンピュータグラフィックスや量子力学のスピンの記述にも現れます。</p>
+                <p>位数 <InlineMath math="8" /> の群は、同型を除いて Example 7.4-5 の 3 個のアーベル群と、非可換な <InlineMath math="D_4" />、<InlineMath math="Q_8" /> の 5 種類であることが知られています（発展的な群論）。<InlineMath math="Q_8" /> の名前は、ハミルトンが 1843 年に発見した四元数 <InlineMath math="a + bi + cj + dk" />（<InlineMath math="i^2 = j^2 = k^2 = ijk = -1" />）に由来し、<InlineMath math="Q_8" /> はその単位 <InlineMath math="\pm 1, \pm i, \pm j, \pm k" /> からなる群です。四元数は 3 次元の回転の計算に使われ、コンピュータグラフィックスや量子力学のスピンの記述にも現れます。</p>
 
             </ContentBox>
 

@@ -157,7 +157,7 @@ export default function DiagonalizationProcedureAndApplication() {
 
 
             <ContentBox type="remark" title="行列のべき乗の応用">
-                <p>行列のべき乗は、漸化式の一般項を求める計算や、後続科目の微分方程式（2-6）における行列指数関数の計算の基礎となる。</p>
+                <p>行列のべき乗は、漸化式の一般項を求める計算や、後続科目の微分方程式における行列指数関数の計算の基礎となる。</p>
             </ContentBox>
 
             {/* まとめ */}

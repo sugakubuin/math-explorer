@@ -137,7 +137,7 @@ export default function QuadricSurfacesAndRuledSurfaces() {
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>非退化な二次曲面は、楕円面・一葉双曲面・二葉双曲面・楕円放物面・双曲放物面のいずれかである（Theorem 3.4-1）。</li>
-                    <li>分類は、2-1 の対角化（Theorem 12.3-1）と平方完成による。</li>
+                    <li>分類は、対称行列の対角化（2-1 線形代数学II の Theorem 12.3-1）と平方完成による。</li>
                     <li>一葉双曲面と双曲放物面は、二重線織面である（Theorem 3.4-2、Proposition 3.4-1）。</li>
                     <li>楕円面・二葉双曲面・楕円放物面は直線を含まない。</li>
                 </ul>

@@ -99,7 +99,7 @@ export default function GammaBetaDistributions() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ベイズ統計の共役事前分布">
-                <p>表の出る確率 <InlineMath math="p" /> の事前分布を <InlineMath math="\mathrm{Be}(a, b)" /> とし、<InlineMath math="n" /> 回中 <InlineMath math="k" /> 回表が出たとします。ベイズの定理で計算すると、事後分布は <InlineMath math="\mathrm{Be}(a+k, b+n-k)" /> になります。分布の型が変わらないので、ベータ分布は二項分布の共役事前分布と呼ばれます（4-20 数理統計学）。</p>
+                <p>表の出る確率 <InlineMath math="p" /> の事前分布を <InlineMath math="\mathrm{Be}(a, b)" /> とし、<InlineMath math="n" /> 回中 <InlineMath math="k" /> 回表が出たとします。ベイズの定理で計算すると、事後分布は <InlineMath math="\mathrm{Be}(a+k, b+n-k)" /> になります。分布の型が変わらないので、ベータ分布は二項分布の共役事前分布と呼ばれます（数理統計学）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

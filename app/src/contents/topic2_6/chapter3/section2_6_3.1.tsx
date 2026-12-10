@@ -6,7 +6,7 @@ export default function LinearEquationsAndSolutionSpace() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                Chapter 2 では、一般の1階方程式について解の存在と一意性を調べました。Chapter 3 では、未知関数とその導関数について1次式になっている線形微分方程式に話を絞ります。線形方程式の解全体はベクトル空間をなすので、2-1 線形代数学II の道具がそのまま使えます。本節では、重ね合わせの原理と、解空間の次元が方程式の階数に等しいという基本定理を学びます。
+                Chapter 2 では、一般の1階方程式について解の存在と一意性を調べました。Chapter 3 では、未知関数とその導関数について1次式になっている線形微分方程式に話を絞ります。線形方程式の解全体はベクトル空間をなすので、線形代数学の道具がそのまま使えます。本節では、重ね合わせの原理と、解空間の次元が方程式の階数に等しいという基本定理を学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -2,92 +2,118 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ConvexSetTopologicalProperties() {
+export default function CaratheodoryRadonHelly() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>本節では、ユークリッド空間における凸集合の位相的性質について学びます。とくに、凸集合の内部や閉包が再び凸集合となること、そして「相対的内部」という凸解析特有の重要な概念を導入します。これらの性質は、後続の章で分離定理や双対性を厳密に扱うための不可欠な基礎となります。</p>
+            <p className="leading-relaxed">凸包の点は、凸結合で表せました。では、いくつの点があれば足りるでしょうか。この問いから出発して、有限次元の凸集合に特有の3つの定理を導きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">内部と閉包</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">カラテオドリの定理</h2>
+            <p className="leading-relaxed">まず錐の場合を示します。1次従属な生成元があれば、係数を調整して1つ減らせる、というのが証明の考え方です。</p>
 
-            <p>まず、凸集合に対する基本的な位相操作である閉包（closure）と内部（interior）について考えます。集合が凸であるという幾何学的な性質は、これらの位相的な操作を行っても保存されます。</p>
-
-            <ContentBox type="proposition" title="Proposition 1.3-1">
-                <p>凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> の閉包 <InlineMath math="\overline{C}" /> と内部 <InlineMath math="\mathrm{int}(C)" /> は、ともに凸集合である。</p>
+            <ContentBox type="theorem" title="Theorem 1.3-1 (錐のカラテオドリの定理)">
+                <p><InlineMath math="x \in \mathrm{cone}\,S" /> は、<InlineMath math="S" /> の1次独立な有限個の点の非負係数の結合で表せる。とくに、点の個数は <InlineMath math="n" /> 以下にできる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>まず、閉包 <InlineMath math="\overline{C}" /> が凸であることを示す。任意の <InlineMath math="x, y \in \overline{C}" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。閉包の定義より、<InlineMath math="x_k \to x" /> および <InlineMath math="y_k \to y" /> となる <InlineMath math="C" /> 内の点列 <InlineMath math="(x_k)" />, <InlineMath math="(y_k)" /> が存在する。<InlineMath math="C" /> は凸集合であるため、すべての <InlineMath math="k" /> に対して <InlineMath math="\lambda x_k + (1-\lambda)y_k \in C" /> が成り立つ。極限をとると、</p>
-                <BlockMath math="\lim_{k \to \infty} (\lambda x_k + (1-\lambda)y_k) = \lambda x + (1-\lambda)y" />
-                <p>となり、極限点は閉包に含まれるため、<InlineMath math="\lambda x + (1-\lambda)y \in \overline{C}" /> である。したがって、<InlineMath math="\overline{C}" /> は凸である。</p>
-                
-                <p>次に、内部 <InlineMath math="\mathrm{int}(C)" /> が凸であることを示す。任意の <InlineMath math="x, y \in \mathrm{int}(C)" /> と <InlineMath math="\lambda \in (0,1)" /> をとる（<InlineMath math="\lambda=0, 1" /> の場合は自明）。<InlineMath math="x, y" /> は内部の点なので、ある <InlineMath math="r > 0" /> が存在して、開球 <InlineMath math="B(x, r) \subseteq C" /> および <InlineMath math="B(y, r) \subseteq C" /> が成り立つ。任意の <InlineMath math="v \in B(0, r)" /> に対して、</p>
-                <BlockMath math="(\lambda x + (1-\lambda)y) + v = \lambda(x + v) + (1-\lambda)(y + v)" />
-                <p>と書ける。<InlineMath math="x + v \in B(x, r) \subseteq C" /> かつ <InlineMath math="y + v \in B(y, r) \subseteq C" /> であり、<InlineMath math="C" /> は凸であるから、この凸結合も <InlineMath math="C" /> に属する。すなわち、<InlineMath math="B(\lambda x + (1-\lambda)y, r) \subseteq C" /> となり、<InlineMath math="\lambda x + (1-\lambda)y \in \mathrm{int}(C)" /> である。よって <InlineMath math="\mathrm{int}(C)" /> も凸である。</p>
+                <p><InlineMath math="\displaystyle x = \sum_{i=1}^m \lambda_i x_i" />（<InlineMath math="\lambda_i > 0" />）を、点の個数 <InlineMath math="m" /> が最小の表示とする。<InlineMath math="x_1, \ldots, x_m" /> が1次従属ならば、すべては <InlineMath math="0" /> でない <InlineMath math="\mu_i" /> で <InlineMath math="\displaystyle \sum \mu_i x_i = 0" /> となる。必要なら符号を変えて、ある <InlineMath math="\mu_i > 0" /> とする。<InlineMath math="\tau = \min\{\lambda_i/\mu_i \mid \mu_i > 0\}" /> とおくと、</p>
+                <BlockMath math="x = \sum_{i=1}^m (\lambda_i - \tau\mu_i)\,x_i" />
+                <p>の係数はすべて非負で、少なくとも1つは <InlineMath math="0" /> になる。これは <InlineMath math="m" /> の最小性に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">凸包の場合は、次元を1つ上げて錐の場合に帰着します。</p>
 
-            <p>この命題により、凸集合を扱う際に、その境界を含めるか除外するかに関わらず、凸性が保たれることが保証されます。</p>
-
-            <ContentBox type="example" title="Example 1.3-1">
-                <p>開半空間 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \langle a, x \rangle < b\}" /> （ただし <InlineMath math="a \neq 0" />）を考える。これは定義から凸集合である。</p>
-                <p>その閉包は、閉半空間 <InlineMath math="\overline{C} = \{x \in \mathbb{R}^n \mid \langle a, x \rangle \leq b\}" /> となる。また、この閉半空間の内部をとると、元の開半空間 <InlineMath math="\mathrm{int}(\overline{C}) = \{x \in \mathbb{R}^n \mid \langle a, x \rangle < b\} = C" /> に一致する。開半空間も閉半空間も、どちらも凸集合であることが確認できる。</p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">相対的内部</h2>
-
-            <p>前項で「内部」の概念を見ましたが、空間の次元に対して「薄い」凸集合（たとえば3次元空間内の2次元の円盤や1次元の線分）を考えると、通常の意味での内部は空集合になってしまいます。しかし、凸解析においては、集合が「実質的に存在している空間」の中での内部を考えることが非常に重要です。そこで導入されるのが<b>アフィン包</b>と<b>相対的内部</b>です。</p>
-
-            <ContentBox type="definition" title="Definition 1.3-1">
-                <p>集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> を含む最小のアフィン部分空間（すなわち、<InlineMath math="C" /> の元のアフィン結合全体からなる集合）を、<InlineMath math="C" /> の<b>アフィン包（affine hull）</b>と呼び、<InlineMath math="\mathrm{aff}(C)" /> で表す。</p>
-            </ContentBox>
-
-            <p>アフィン包 <InlineMath math="\mathrm{aff}(C)" /> を用いることで、<InlineMath math="C" /> が本来属している次元の部分空間を特定することができます。</p>
-
-            <ContentBox type="example" title="Example 1.3-2">
-                <p><InlineMath math="\mathbb{R}^3" /> 内の線分 <InlineMath math="C = \{(t, 0, 0) \mid 0 \leq t \leq 1\}" /> を考える。</p>
-                <p>この集合 <InlineMath math="C" /> は <InlineMath math="\mathbb{R}^3" /> においては体積を持たないため、通常の内部は空集合である（<InlineMath math="\mathrm{int}(C) = \emptyset" />）。</p>
-                <p>一方、<InlineMath math="C" /> を含む最小のアフィン部分空間は <InlineMath math="x" />-軸全体である。すなわち、<InlineMath math="\mathrm{aff}(C) = \{(x, 0, 0) \mid x \in \mathbb{R}\}" /> となる。</p>
-            </ContentBox>
-
-            <p>アフィン包の位相を考えることで、空集合にならない有用な「内部」を定義できます。</p>
-
-            <ContentBox type="definition" title="Definition 1.3-2">
-                <p>凸集合 <InlineMath math="C" /> の<b>相対的内部（relative interior）</b>とは、アフィン包 <InlineMath math="\mathrm{aff}(C)" /> の相対位相に関する <InlineMath math="C" /> の内部のことであり、<InlineMath math="\mathrm{ri}(C)" /> と表記する。</p>
-                <p>すなわち、<InlineMath math="x \in \mathrm{ri}(C)" /> とは、ある <InlineMath math="r > 0" /> が存在して、<InlineMath math="B(x, r) \cap \mathrm{aff}(C) \subseteq C" /> が成り立つことである。</p>
-            </ContentBox>
-
-            <p>Example 1.3-2 の線分 <InlineMath math="C = \{(t, 0, 0) \mid 0 \leq t \leq 1\}" /> の場合、アフィン包（<InlineMath math="x" />-軸）における相対的内部は端点を除いた開線分 <InlineMath math="\mathrm{ri}(C) = \{(t, 0, 0) \mid 0 < t < 1\}" /> となります。</p>
-
-            <ContentBox type="proposition" title="Proposition 1.3-2">
-                <p>空でない凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> に対して、その相対的内部は空ではない。すなわち、<InlineMath math="\mathrm{ri}(C) \neq \emptyset" />。</p>
+            <ContentBox type="theorem" title="Theorem 1.3-2 (カラテオドリの定理)">
+                <p><InlineMath math="x \in \mathrm{conv}\,S" /> は、<InlineMath math="S" /> の <InlineMath math="n+1" /> 個以下の点の凸結合で表せる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="C" /> のアフィン包 <InlineMath math="\mathrm{aff}(C)" /> の次元を <InlineMath math="k" /> とする（<InlineMath math="0 \leq k \leq n" />）。必要であれば平行移動を行うことで、<InlineMath math="0 \in C" /> と仮定してよく、このとき <InlineMath math="\mathrm{aff}(C)" /> は <InlineMath math="k" /> 次元の線形部分空間となる。<InlineMath math="k = 0" /> のときは <InlineMath math="C = \{0\}" /> であり、<InlineMath math="\mathrm{aff}(C) = \{0\}" /> の相対位相で <InlineMath math="\mathrm{ri}(C) = \{0\} \neq \emptyset" /> となり成立する。</p>
-                <p><InlineMath math="k > 0" /> とする。<InlineMath math="\mathrm{aff}(C)" /> は <InlineMath math="C" /> の点で張られるため、<InlineMath math="C" /> から <InlineMath math="k" /> 個の線形独立なベクトル <InlineMath math="v_1, \dots, v_k" /> を選ぶことができる。<InlineMath math="0 \in C" /> も含め、これら <InlineMath math="k+1" /> 個の点はアフィン独立である。これらを頂点とする <InlineMath math="k" /> 次元の単体（simplex）<InlineMath math="S" /> を考える：</p>
-                <BlockMath math="S = \left\{ \sum_{i=1}^k \lambda_i v_i \,\middle|\, \lambda_i \geq 0, \sum_{i=1}^k \lambda_i \leq 1 \right\}" />
-                <p><InlineMath math="C" /> は凸集合であり、<InlineMath math="0, v_1, \dots, v_k \in C" /> なので、<InlineMath math="S \subseteq C" /> である。ここで、単体 <InlineMath math="S" /> のすべての係数が正となる点（例えば重心 <InlineMath math="x^* = \frac{1}{k+1}\sum_{i=1}^k v_i" />）をとると、この点は <InlineMath math="\mathrm{aff}(C)" /> 内で <InlineMath math="S" /> の内点となる。したがって、ある <InlineMath math="r > 0" /> について <InlineMath math="B(x^*, r) \cap \mathrm{aff}(C) \subseteq S \subseteq C" /> となり、<InlineMath math="x^* \in \mathrm{ri}(C)" /> を得る。よって <InlineMath math="\mathrm{ri}(C) \neq \emptyset" /> である。</p>
+                <p><InlineMath math="S' = \{(s, 1) \mid s \in S\} \subset \mathbb{R}^{n+1}" /> とする。Theorem 1.2-1 より <InlineMath math="(x, 1) \in \mathrm{cone}\,S'" /> である。Theorem 1.3-1 より、<InlineMath math="\displaystyle (x,1) = \sum \lambda_i (x_i, 1)" /> と <InlineMath math="n+1" /> 個以下の点で書ける。第 <InlineMath math="n+1" /> 成分から <InlineMath math="\displaystyle \sum\lambda_i = 1" /> となり、これは凸結合である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">具体的な図形で、点の個数が減らせることを確かめます。</p>
 
-            <ContentBox type="remark" title="凸最適化と相対的内部の重要性">
-                <p>相対的内部の概念は、凸解析において極めて重要です。通常の位相では「潰れて」しまって内部が空になる集合であっても、相対的内部を考えることで常に「内点」を持つことが保証されます。この性質は、後続の章で学ぶ劣微分の和の公式（§3.3）やフェンシェル双対性の強双対定理（§5.2）における<b>スレーターの条件（制約想定）</b>を記述する際に不可欠な役割を果たします。</p>
+            <ContentBox type="example" title="Example 1.3-1 (正方形の中の点)">
+                <p>正方形の4頂点 <InlineMath math="(\pm1, \pm1)" /> の凸包の点は、3頂点の凸結合で表せる。たとえば <InlineMath math="(0, 1/2)" /> は、<InlineMath math="(1,1)" />、<InlineMath math="(-1,1)" />、<InlineMath math="(1,-1)" /> に係数 <InlineMath math="1/4" />、<InlineMath math="1/2" />、<InlineMath math="1/4" /> を与えた結合である。</p>
             </ContentBox>
+            <p className="leading-relaxed">この定理の大事な帰結は、コンパクト性が保たれることです。</p>
+
+            <ContentBox type="corollary" title="Corollary 1.3-1 (コンパクト集合の凸包)">
+                <p><InlineMath math="S \subset \mathbb{R}^n" /> がコンパクトならば、<InlineMath math="\mathrm{conv}\,S" /> もコンパクトである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 1.3-2 より、<InlineMath math="\mathrm{conv}\,S" /> は、連続写像 <InlineMath math="\displaystyle (\lambda, x_1, \ldots, x_{n+1}) \mapsto \sum\lambda_i x_i" /> による <InlineMath math="\Delta_{n+1} \times S^{n+1}" /> の像である。定義域はコンパクトなので、像もコンパクトである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">閉集合の凸包は閉とは限りません。直線 <InlineMath math="x_2 = 0" /> と点 <InlineMath math="(0,1)" /> の和集合の凸包は、帯 <InlineMath math="0 \le x_2 < 1" /> に点 <InlineMath math="(0,1)" /> を加えた集合です。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ラドンの定理とヘリーの定理</h2>
+            <p className="leading-relaxed">点が多すぎると、凸包が必ず重なります。</p>
+
+            <ContentBox type="theorem" title="Theorem 1.3-3 (ラドンの定理)">
+                <p><InlineMath math="\mathbb{R}^n" /> の <InlineMath math="m \ge n+2" /> 個の点は、凸包が交わる2つの組に分割できる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="n+1" /> 個の未知数より多い <InlineMath math="m" /> 個のベクトル <InlineMath math="(x_i, 1) \in \mathbb{R}^{n+1}" /> は1次従属である。よって、すべては <InlineMath math="0" /> でない <InlineMath math="\mu_i" /> で <InlineMath math="\displaystyle \sum\mu_i x_i = 0" />、<InlineMath math="\displaystyle \sum \mu_i = 0" /> となる。<InlineMath math="I = \{i \mid \mu_i > 0\}" />、<InlineMath math="J" /> をその補集合とすると、<InlineMath math="I, J" /> は空でない。<InlineMath math="\displaystyle s = \sum_{i\in I}\mu_i > 0" /> とおくと</p>
+                <BlockMath math="\sum_{i \in I}\frac{\mu_i}{s}x_i = \sum_{j \in J}\frac{-\mu_j}{s}x_j" />
+                <p>で、両辺はそれぞれの組の凸結合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">平面の場合に、2つの組の取り方を見ておきます。</p>
+
+            <ContentBox type="example" title="Example 1.3-2 (平面の4点)">
+                <p>平面の4点は、1点が他の3点の三角形に含まれるか、4点が凸四角形をなして2本の対角線が交わるかである。同一直線上にある場合も含めて、いずれも2組の凸包が交わる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ラドンの定理から、凸集合の族の共通部分に関する定理が得られます。</p>
+
+            <ContentBox type="theorem" title="Theorem 1.3-4 (ヘリーの定理)">
+                <p><InlineMath math="C_1, \ldots, C_m" />（<InlineMath math="m \ge n+1" />）を <InlineMath math="\mathbb{R}^n" /> の凸集合とする。どの <InlineMath math="n+1" /> 個も共通点をもつならば、<InlineMath math="m" /> 個すべてが共通点をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="m" /> に関する帰納法で示す。<InlineMath math="m = n+1" /> は仮定そのものである。<InlineMath math="m \ge n+2" /> とする。帰納法の仮定より、<InlineMath math="C_i" /> を除いた <InlineMath math="m-1" /> 個は共通点 <InlineMath math="x_i" /> をもつ。Theorem 1.3-3 により、<InlineMath math="x_1, \ldots, x_m" /> は凸包が点 <InlineMath math="z" /> で交わる2組 <InlineMath math="I, J" /> に分かれる。任意の番号 <InlineMath math="k" /> は、<InlineMath math="I" /> か <InlineMath math="J" /> の少なくとも一方に属さない。たとえば <InlineMath math="k \notin I" /> ならば、<InlineMath math="i \in I" /> の <InlineMath math="x_i" /> はすべて <InlineMath math="C_k" /> に属するので、<InlineMath math="z \in C_k" /> である。よって <InlineMath math="z" /> はすべての <InlineMath math="C_k" /> に属する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">無限個の場合は、コンパクト性を補います。</p>
+
+            <ContentBox type="corollary" title="Corollary 1.3-2 (無限族のヘリーの定理)">
+                <p><InlineMath math="\mathbb{R}^n" /> のコンパクト凸集合の族（<InlineMath math="n+1" /> 個以上）で、どの <InlineMath math="n+1" /> 個も共通点をもつならば、族全体が共通点をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 1.3-4 より、任意の有限個は共通点をもつ。コンパクト集合の閉部分集合の族が有限交叉性をもてば、全体の共通部分は空でない（位相空間論）。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="組合せ的な凸幾何">
+                <p>カラテオドリ、ラドン、ヘリーの3定理は、いずれも次元 <InlineMath math="n" /> だけで決まる個数が現れます。これらは離散幾何や計算幾何の出発点で、色つき版やトヴェルベリの定理など、多くの一般化が研究されています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>凸集合の閉包と内部は、ふたたび凸集合になる（Proposition 1.3-1）。</li>
-                    <li><b>アフィン包 <InlineMath math="\mathrm{aff}(C)" /></b>は、<InlineMath math="C" /> を含む最小のアフィン部分空間である。</li>
-                    <li><b>相対的内部 <InlineMath math="\mathrm{ri}(C)" /></b>は、アフィン包の位相に関する内部であり、低次元の凸集合に対しても適切に「内点」を捉えることができる。</li>
-                    <li>空でない凸集合の相対的内部は、常に空ではない（Proposition 1.3-2）。</li>
+                    <li>凸包の点は <InlineMath math="n+1" /> 個以下の点の凸結合で表せる（Theorem 1.3-2）。</li>
+                    <li>コンパクト集合の凸包はコンパクトである（Corollary 1.3-1）。</li>
+                    <li><InlineMath math="n+2" /> 個の点は、凸包が交わる2組に分けられる（Theorem 1.3-3）。</li>
+                    <li>どの <InlineMath math="n+1" /> 個も交わる凸集合族は、全体で交わる（Theorem 1.3-4）。</li>
                 </ul>
             </ContentBox>
         </section>

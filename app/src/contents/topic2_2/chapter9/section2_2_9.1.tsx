@@ -28,7 +28,7 @@ export default function Section2_2_9_1() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>フビニの定理（3-3 測度論）を用いる。まず <InlineMath math="A" /> が正則でない場合を考える。このとき <InlineMath math="A(\mathbb{R}^n)" /> は <InlineMath math="\mathbb{R}^n" /> の真部分空間に含まれ、その体積は <InlineMath math="0" /> である。よって <InlineMath math="\mathrm{vol}(A(E)) = 0 = |\det A|\,\mathrm{vol}(E)" /> が成り立つ。</p>
+                <p>フビニの定理（測度論）を用いる。まず <InlineMath math="A" /> が正則でない場合を考える。このとき <InlineMath math="A(\mathbb{R}^n)" /> は <InlineMath math="\mathbb{R}^n" /> の真部分空間に含まれ、その体積は <InlineMath math="0" /> である。よって <InlineMath math="\mathrm{vol}(A(E)) = 0 = |\det A|\,\mathrm{vol}(E)" /> が成り立つ。</p>
                 <p className="mt-2">次に <InlineMath math="A" /> が基本行列の場合を確かめる。</p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>2つの座標を入れ替える行列：フビニの定理により積分の順序を入れ替えるだけであるから、体積は変わらない。このとき <InlineMath math="|\det A| = 1" /> である。</li>

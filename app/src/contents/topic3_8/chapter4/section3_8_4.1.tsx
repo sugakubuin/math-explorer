@@ -129,7 +129,7 @@ export default function DirectProductDecomposition() {
             </p>
 
             <ContentBox type="remark" title="有限アーベル群の基本定理">
-                <p>有限アーベル群は、素数冪位数の巡回群 <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> の直積に分解され、現れる因子は並べ方を除いて一意的です。Example 4.1-4 (1) より <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> は直既約なので、これは有限アーベル群の直既約分解を与えます。たとえば位数 8 のアーベル群は <InlineMath math="\mathbb{Z}/8\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/2\mathbb{Z})^3" /> の 3 種類です。この定理は単項イデアル整域上の加群の構造定理の特別な場合として、3-9 環論で証明します。</p>
+                <p>有限アーベル群は、素数冪位数の巡回群 <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> の直積に分解され、現れる因子は並べ方を除いて一意的です。Example 4.1-4 (1) より <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> は直既約なので、これは有限アーベル群の直既約分解を与えます。たとえば位数 8 のアーベル群は <InlineMath math="\mathbb{Z}/8\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/2\mathbb{Z})^3" /> の 3 種類です。この定理は単項イデアル整域上の加群の構造定理の特別な場合として、環論で証明します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.1 のまとめ">

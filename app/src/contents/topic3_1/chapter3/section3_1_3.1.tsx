@@ -6,7 +6,7 @@ export default function ParametricCurves() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                Chapter 1・2 では場の微分を扱いました。本章からは場の積分に進みます。最初に扱うのは、曲線に沿った積分である線積分です。2-2 微分積分学II でも曲線と線積分を学びましたが、本章ではそれをベクトル解析の立場から整理し直し、保存場とポテンシャルの理論まで進めます。本節では、その土台となる曲線のパラメータ表示と弧長を確認します。
+                Chapter 1・2 では場の微分を扱いました。本章からは場の積分に進みます。最初に扱うのは、曲線に沿った積分である線積分です。曲線と線積分は微分積分学にも現れますが、本章ではそれをベクトル解析の立場から整理し直し、保存場とポテンシャルの理論まで進めます。本節では、その土台となる曲線のパラメータ表示と弧長を確認します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -147,7 +147,7 @@ export default function ParametricCurves() {
             </p>
 
             <ContentBox type="remark" title="曲率と捩率への展開">
-                <p>弧長パラメータ表示 <InlineMath math="\boldsymbol{\gamma}(s)" /> では、単位接ベクトル <InlineMath math="\mathbf{T} = \boldsymbol{\gamma}'(s)" /> の変化の速さ <InlineMath math="|\mathbf{T}'(s)|" /> が曲がり具合（曲率）を表します。空間曲線ではさらに、曲線が平面からねじれる度合い（捩率）が定義されます。2-2 微分積分学II で学んだフルネ＝セレの公式はこれらを結ぶ関係式であり、曲線や曲面の形の理論は微分幾何I（3-14）で本格的に扱います。本トピックでは弧長を積分の道具として使います。</p>
+                <p>弧長パラメータ表示 <InlineMath math="\boldsymbol{\gamma}(s)" /> では、単位接ベクトル <InlineMath math="\mathbf{T} = \boldsymbol{\gamma}'(s)" /> の変化の速さ <InlineMath math="|\mathbf{T}'(s)|" /> が曲がり具合（曲率）を表します。空間曲線ではさらに、曲線が平面からねじれる度合い（捩率）が定義されます。フルネ＝セレの公式はこれらを結ぶ関係式であり、曲線や曲面の形の理論は微分幾何で本格的に扱います。本トピックでは弧長を積分の道具として使います。</p>
 
             </ContentBox>
 

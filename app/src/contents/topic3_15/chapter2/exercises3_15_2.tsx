@@ -96,7 +96,7 @@ export default function Exercises3_15_Chapter2() {
                     <p>可算な言語の理論は高々可算個の公理しかもたないが、可算な言語の理論全体は非可算個あることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>可算な言語の文は、論理式の一部なので高々可算個である（Proposition 2.2-1）。理論は文の集合なので、その要素は高々可算個である。</p>
-                        <p>一方、文 <InlineMath math="\lambda_n" />（異なる元が少なくとも <InlineMath math="n" /> 個ある、Example 2.4-4）は <InlineMath math="n \geq 2" /> ごとに異なる文なので、文全体は可算無限集合である。理論全体は文全体のべき集合であり、カントールの定理により可算無限集合のべき集合は非可算である（2-4 素朴集合論）。よって理論全体は非可算である。</p>
+                        <p>一方、文 <InlineMath math="\lambda_n" />（異なる元が少なくとも <InlineMath math="n" /> 個ある、Example 2.4-4）は <InlineMath math="n \geq 2" /> ごとに異なる文なので、文全体は可算無限集合である。理論全体は文全体のべき集合であり、カントールの定理により可算無限集合のべき集合は非可算である（素朴集合論）。よって理論全体は非可算である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

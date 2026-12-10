@@ -38,7 +38,7 @@ export default function ZeroDivisorsAndDomains() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="d = \gcd(a, n) > 1" /> とすると、<InlineMath math="b = n/d" /> は <InlineMath math="0 < b < n" /> なので <InlineMath math="\bar{b} \neq \bar{0}" /> であり、<InlineMath math="ab = (a/d)n" /> は <InlineMath math="n" /> の倍数である。よって <InlineMath math="\bar{a}\bar{b} = \bar{0}" /> で、<InlineMath math="\bar{a}" /> は零因子である。</p>
-                <p className="mt-2">逆に <InlineMath math="\gcd(a, n) = 1" /> とし、<InlineMath math="\bar{a}\bar{b} = \bar{0}" /> とする。<InlineMath math="n \mid ab" /> かつ <InlineMath math="n" /> と <InlineMath math="a" /> は互いに素なので、<InlineMath math="n \mid b" />（2-7 整数論I のユークリッドの補題）、すなわち <InlineMath math="\bar{b} = \bar{0}" /> である。よって <InlineMath math="\bar{a}" /> は零因子でない。</p>
+                <p className="mt-2">逆に <InlineMath math="\gcd(a, n) = 1" /> とし、<InlineMath math="\bar{a}\bar{b} = \bar{0}" /> とする。<InlineMath math="n \mid ab" /> かつ <InlineMath math="n" /> と <InlineMath math="a" /> は互いに素なので、<InlineMath math="n \mid b" />（整数論のユークリッドの補題）、すなわち <InlineMath math="\bar{b} = \bar{0}" /> である。よって <InlineMath math="\bar{a}" /> は零因子でない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

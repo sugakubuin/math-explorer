@@ -78,7 +78,7 @@ export default function OpenMappingTheorem() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="シャウダー基底の部分和">
-                <p>2.4 節で予告した事実は開写像定理から従います。基底 <InlineMath math="(e_n)" /> をもつバナッハ空間に、新しいノルム <InlineMath math="\displaystyle \sup_N \|\sum_{n \le N}\alpha_n e_n\|" /> を与えると完備になり、もとのノルムより大きくなります。次節の逆作用素定理により2つのノルムは同値なので、部分和の作用素は一様に有界です。</p>
+                <p>2.4 節で触れた、一般のシャウダー基底の部分和の評価は、次節の逆作用素定理から従います（Proposition 4.5-1）。部分和のノルムの上限を新しいノルムにとるのが要点です。完備性を仮定する定理が、基底の定量的な性質を自動的に与えます。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

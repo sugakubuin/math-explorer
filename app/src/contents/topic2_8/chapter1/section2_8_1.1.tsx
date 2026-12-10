@@ -14,7 +14,7 @@ export default function BinaryOperationsAndGroupAxioms() {
             <h2 className="text-2xl font-bold mt-8 mb-6">二項演算</h2>
 
             <p>
-                足し算は二つの整数から一つの整数を作ります。この「二つの元から一つの元を作る規則」を、集合と写像の言葉で定式化します。写像や直積集合については 2-4 素朴集合論の用語を使います。
+                足し算は二つの整数から一つの整数を作ります。この「二つの元から一つの元を作る規則」を、集合と写像の言葉で定式化します。写像や直積集合については素朴集合論の用語を使います。
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (二項演算)">
@@ -92,7 +92,7 @@ export default function BinaryOperationsAndGroupAxioms() {
                 <p>(1) <InlineMath math="(\mathbb{N}, +)" /> はモノイドではない。<InlineMath math="e \in \mathbb{N}" /> が単位元なら <InlineMath math="1 + e = 1" /> となるが、<InlineMath math="e \geq 1" /> なので <InlineMath math="1 + e \geq 2" /> であり矛盾する。</p>
                 <p className="mt-2">(2) <InlineMath math="0" /> を加えた <InlineMath math="\mathbb{Z}_{\geq 0} = \{0, 1, 2, \ldots\}" /> では、<InlineMath math="(\mathbb{Z}_{\geq 0}, +)" /> は <InlineMath math="0" /> を単位元とするモノイドである。</p>
                 <p className="mt-2">(3) <InlineMath math="(\mathbb{N}, \times)" /> は <InlineMath math="1" /> を単位元とするモノイドである。</p>
-                <p className="mt-2">(4) 集合 <InlineMath math="X" /> から <InlineMath math="X" /> への写像全体は、写像の合成について恒等写像 <InlineMath math="\mathrm{id}_X" /> を単位元とするモノイドである。写像の合成が結合律をみたすことは 2-4 素朴集合論で確かめた。</p>
+                <p className="mt-2">(4) 集合 <InlineMath math="X" /> から <InlineMath math="X" /> への写像全体は、写像の合成について恒等写像 <InlineMath math="\mathrm{id}_X" /> を単位元とするモノイドである。写像の合成が結合律をみたすことは素朴集合論で確かめた。</p>
 
             </ContentBox>
 

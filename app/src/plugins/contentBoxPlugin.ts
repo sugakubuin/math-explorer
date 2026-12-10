@@ -1,10 +1,11 @@
-import type { Plugin } from 'vite';
+import type { Plugin, ViteDevServer } from 'vite';
 import * as fs from 'fs';
 import * as path from 'path';
 
 /**
  * ビルド時にコンテンツファイルをスキャンし、
  * ContentBox のメタデータを仮想モジュール virtual:content-box-data として提供する Vite プラグイン。
+ * 開発中に節ファイルが変わったら、仮想モジュールを破棄してページを再読み込みする。
  */
 
 const VIRTUAL_MODULE_ID = 'virtual:content-box-data';
@@ -138,6 +139,19 @@ function scanContentDir(contentsDir: string): ExtractedMeta[] {
     return allMeta;
 }
 
+let catalogReloadTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** 一覧の仮想モジュールを破棄し、ブラウザを再読み込みしてラベルリンクを作り直す。 */
+function reloadContentBoxCatalog(server: ViteDevServer) {
+    const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_MODULE_ID);
+    if (!mod) return;
+    server.moduleGraph.invalidateModule(mod);
+    clearTimeout(catalogReloadTimer);
+    catalogReloadTimer = setTimeout(() => {
+        server.ws.send({ type: 'full-reload' });
+    }, 40);
+}
+
 export default function contentBoxPlugin(): Plugin {
     let contentsDir = '';
 
@@ -145,6 +159,19 @@ export default function contentBoxPlugin(): Plugin {
         name: 'vite-plugin-content-box-data',
         configResolved(config) {
             contentsDir = path.resolve(config.root, 'src/contents');
+        },
+        configureServer(server) {
+            const onAddOrUnlink = (file: string) => {
+                if (!parseFilePath(file)) return;
+                reloadContentBoxCatalog(server);
+            };
+            server.watcher.on('add', onAddOrUnlink);
+            server.watcher.on('unlink', onAddOrUnlink);
+        },
+        handleHotUpdate(ctx) {
+            if (!parseFilePath(ctx.file)) return;
+            // 節ファイル自体の HMR はそのまま通し、一覧だけ破棄してページを読み直す。
+            reloadContentBoxCatalog(ctx.server);
         },
         resolveId(id) {
             if (id === VIRTUAL_MODULE_ID) {

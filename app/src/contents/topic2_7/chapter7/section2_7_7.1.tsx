@@ -82,7 +82,7 @@ export default function OrderAndPrimitiveRoots() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="原始根をもつ法と暗号">
-                <p>原始根をもつ法は、<InlineMath math="2" />、<InlineMath math="4" />、<InlineMath math="p^k" />、<InlineMath math="2p^k" />（<InlineMath math="p" /> は奇素数）に限ることが知られています。<InlineMath math="g^k" /> から指数 <InlineMath math="k" /> を求める離散対数問題は、大きな素数では計算が難しいと考えられており、鍵共有などの暗号に使われます。群の言葉では、定理は有限体の乗法群が巡回群であることを述べています（3-9 環論）。</p>
+                <p>原始根をもつ法は、<InlineMath math="2" />、<InlineMath math="4" />、<InlineMath math="p^k" />、<InlineMath math="2p^k" />（<InlineMath math="p" /> は奇素数）に限ることが知られています。<InlineMath math="g^k" /> から指数 <InlineMath math="k" /> を求める離散対数問題は、大きな素数では計算が難しいと考えられており、鍵共有などの暗号に使われます。群の言葉では、定理は有限体の乗法群が巡回群であることを述べています（環論）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

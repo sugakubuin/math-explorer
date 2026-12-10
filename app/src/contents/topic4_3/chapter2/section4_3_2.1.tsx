@@ -2,115 +2,93 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LatticeAndFundamentalParallelogram() {
+export default function LatticesAndPeriodParallelograms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                楕円関数論において、複素平面上で二重の周期を持つ関数を扱うための基礎となるのが「格子」という概念です。本節では、格子の厳密な定義と、格子を基準として複素平面を分割する際に現れる「基本周期平行四辺形」について解説します。これらは、後続の章で複素トーラスや楕円関数を構成する際の最も根幹となる幾何学的な枠組みを与えます。
-            </p>
+            <p className="leading-relaxed">第1章では、楕円積分の逆関数が2つの周期をもつことを見ました。2つの周期の整数結合の全体は、平面上の格子をなします。本節では、格子とその基本領域を整理します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">格子の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">格子</h2>
 
-            <p>
-                まず、複素平面上に規則的に並ぶ点の集合である格子を定義します。格子は、実数体上では独立な2つの複素数を基底として、その整数係数の線形結合全体として表されます。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 2.1-1 (<b>格子</b>)</span>}>
-                <p>
-                    2つの複素数 <InlineMath math="\omega_1, \omega_2 \in \mathbb{C}" /> が実数上で一次独立である、すなわち <InlineMath math="\omega_2/\omega_1 \notin \mathbb{R}" /> を満たすとする。このとき、集合
-                </p>
-                <BlockMath math="\Lambda = \{m\omega_1 + n\omega_2 \mid m, n \in \mathbb{Z}\}" />
-                <p>
-                    を複素平面上の<b>格子（lattice）</b>という。また、<InlineMath math="\omega_1, \omega_2" /> をこの格子の<b>基底</b>と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 2.1-1 (格子)">
+                <p><InlineMath math="\omega_1, \omega_2 \in \mathbb{C}" /> が実数体上1次独立のとき、次の集合を<b>格子（lattice）</b>という。</p>
+                <BlockMath math="\Lambda = \omega_1\mathbb{Z} + \omega_2\mathbb{Z}" />
+                <p><InlineMath math="(\omega_1, \omega_2)" /> をその<b>基底</b>という。順序を入れ替えて <InlineMath math="\mathrm{Im}(\omega_2/\omega_1) > 0" /> となるように規格化し、<InlineMath math="\tau = \omega_2/\omega_1" /> と書く。</p>
             </ContentBox>
 
-            <p>
-                同じ格子を生成する基底の選び方は一通りではありません。そこで、議論を簡明にするために、基底の順序に対して一定の向き付けを行うのが通例です。
-            </p>
+            <ContentBox type="example" title="Example 2.1-1 (正方格子と六角格子)">
+                <p><InlineMath math="\mathbb{Z} + i\mathbb{Z}" /> はガウス整数の全体で、<b>正方格子</b>という。<InlineMath math="\rho = e^{2\pi i/3}" /> とした <InlineMath math="\mathbb{Z} + \rho\mathbb{Z}" /> は、正三角形を敷き詰めた頂点の全体で、<b>六角格子</b>という。</p>
+            </ContentBox>
+            <p className="leading-relaxed">同じ格子に、基底の取り方は無数にあります。次の命題はその関係を述べます。</p>
 
-            <ContentBox type="definition" title="Definition 2.1-2 (規格化条件)">
-                <p>
-                    格子の基底 <InlineMath math="\omega_1, \omega_2" /> に対して、
-                </p>
-                <BlockMath math="\text{Im}\left(\frac{\omega_2}{\omega_1}\right) > 0" />
-                <p>
-                    を満たすように順序を選ぶ。これを<b>規格化条件</b>と呼ぶ。このとき、比 <InlineMath math="\tau = \omega_2/\omega_1" /> を格子の<b>モジュラス（modulus）</b>と呼ぶ。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.1-1 (基底の変換)">
+                <p>規格化された基底 <InlineMath math="(\omega_1, \omega_2)" /> と <InlineMath math="(\omega_1', \omega_2')" /> が同じ格子を生成することは、行列式が <InlineMath math="1" /> の整数行列を用いて次のように書けることと同値である。</p>
+                <BlockMath math="\begin{pmatrix}\omega_2' \\ \omega_1'\end{pmatrix} = \begin{pmatrix}a & b \\ c & d\end{pmatrix} \begin{pmatrix}\omega_2 \\ \omega_1\end{pmatrix}" />
             </ContentBox>
 
-            <p>
-                この規格化条件は、複素平面上で <InlineMath math="\omega_1" /> から <InlineMath math="\omega_2" /> へ向かう角が正の向き（反時計回り）であることを意味します。では、具体的な格子の例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-1">
-                <p>
-                    <InlineMath math="\omega_1 = 1" />、<InlineMath math="\omega_2 = i" /> と選ぶと、格子は <InlineMath math="\Lambda = \mathbb{Z} + i\mathbb{Z}" /> となる。これを<b>ガウス格子</b>と呼ぶ。
-                    このとき、<InlineMath math="\text{Im}(i/1) = 1 > 0" /> であり規格化条件を満たす。モジュラスは <InlineMath math="\tau = i" /> である。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>同じ格子を生成するなら、整数行列 <InlineMath math="M" /> で新しい基底が書け、逆も整数行列 <InlineMath math="N" /> で書ける。<InlineMath math="MN = I" /> より <InlineMath math="\det M = \pm1" /> である。<InlineMath math="\tau' = (a\tau + b)/(c\tau + d)" /> について</p>
+                <BlockMath math="\mathrm{Im}\,\tau' = \frac{(ad - bc)\,\mathrm{Im}\,\tau}{|c\tau + d|^2}" />
+                <p>なので、両方が規格化されていれば <InlineMath math="\det M = 1" /> である。逆に <InlineMath math="\det M = 1" /> なら <InlineMath math="M^{-1}" /> も整数行列で、2つの基底は同じ格子を生成する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">行列式が <InlineMath math="1" /> の整数行列のなす群を <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> と書きます。この群の作用は第8章で詳しく調べます。</p>
 
-            <ContentBox type="example" title="Example 2.1-2">
-                <p>
-                    <InlineMath math="\omega_1 = 1" />、<InlineMath math="\omega_2 = e^{2\pi i/3} = -1/2 + i\sqrt{3}/2" /> と選ぶと、格子は正三角形の頂点の集まりとなる。これを<b>アイゼンシュタイン格子</b>と呼ぶ。
-                    このときも <InlineMath math="\text{Im}(e^{2\pi i/3}/1) = \sqrt{3}/2 > 0" /> であり、規格化条件を満たす。モジュラスは <InlineMath math="\tau = e^{2\pi i/3}" /> である。
-                </p>
+            <ContentBox type="example" title="Example 2.1-2 (別の基底)">
+                <p>正方格子では、<InlineMath math="(1, i)" /> の代わりに <InlineMath math="(1, 1 + i)" /> や <InlineMath math="(i, -1)" /> をとれる。どちらも行列式 <InlineMath math="1" /> の変換で得られる。</p>
             </ContentBox>
-
-            <p>
-                ガウス格子は正方形を並べたような配置を、アイゼンシュタイン格子は正六角形（または正三角形）の敷き詰めを構成する最も対称性の高い格子です。これらは今後の議論でも頻繁に登場します。
-            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本周期平行四辺形</h2>
 
-            <p>
-                格子 <InlineMath math="\Lambda" /> が与えられたとき、複素平面全体は格子点を頂点とする平行四辺形の網の目によって覆い尽くされます。その基本単位となる領域を定義します。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 2.1-3 (<b>基本周期平行四辺形</b>)</span>}>
-                <p>
-                    格子 <InlineMath math="\Lambda" /> の基底 <InlineMath math="\omega_1, \omega_2" /> に対して、
-                </p>
-                <BlockMath math="\Pi = \{s\omega_1 + t\omega_2 \mid 0 \leq s, t < 1\}" />
-                <p>
-                    で定義される集合を、この基底に関する<b>基本周期平行四辺形</b>（fundamental period parallelogram）と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 2.1-2 (基本周期平行四辺形)">
+                <p><InlineMath math="a \in \mathbb{C}" /> に対し、次の集合を<b>基本周期平行四辺形（fundamental parallelogram）</b>という。</p>
+                <BlockMath math="P_a = \{a + s\omega_1 + t\omega_2 : 0 \le s, t < 1\}" />
             </ContentBox>
 
-            <p>
-                基本周期平行四辺形は、境界の2辺を含み、残りの2辺を含まない「半開」の領域として定義されています。これにより、複素平面上の任意の点は、ある格子点からの平行移動によってただ一つだけ <InlineMath math="\Pi" /> 内の点と対応づけられます。
-            </p>
+            <ContentBox type="example" title="Example 2.1-3 (正方格子の場合)">
+                <p><InlineMath math="\mathbb{Z} + i\mathbb{Z}" /> では、<InlineMath math="P_0" /> は半開の単位正方形である。<InlineMath math="a" /> を少しずらすと、境界に特定の点が乗らないようにできる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">平行移動すると、平行四辺形は平面を隙間も重なりもなく覆います。</p>
 
-            <ContentBox type="remark" title="基本領域としての役割">
-                <p>
-                    基本周期平行四辺形 <InlineMath math="\Pi" /> は、商空間 <InlineMath math="\mathbb{C}/\Lambda" /> の代表元の集合、すなわち<b>基本領域</b>を与えます。楕円関数（二重周期関数）は格子 <InlineMath math="\Lambda" /> による平行移動で不変であるため、そのすべての性質や振る舞いは、単一の基本周期平行四辺形 <InlineMath math="\Pi" /> 上の挙動を調べるだけで完全に決定されます。次節以降で学ぶ留数や零点・極の個数も、この <InlineMath math="\Pi" /> 内での積分を通じて解析されます。
-                </p>
+            <ContentBox type="proposition" title="Proposition 2.1-2 (代表元の一意性)">
+                <p>任意の <InlineMath math="z \in \mathbb{C}" /> に対し、<InlineMath math="z - \omega \in P_a" /> となる <InlineMath math="\omega \in \Lambda" /> がただ1つ存在する。また <InlineMath math="P_a" /> の面積は <InlineMath math="|\mathrm{Im}(\overline{\omega_1}\omega_2)|" /> で、基底の取り方によらない。</p>
             </ContentBox>
 
-            <p>
-                先ほど挙げた例について、対応する基本周期平行四辺形の形状を確認しておきましょう。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="z - a = s\omega_1 + t\omega_2" />（<InlineMath math="s, t" /> は実数）とただ1通りに書ける。<InlineMath math="s, t" /> の整数部分を <InlineMath math="m, n" /> として <InlineMath math="\omega = m\omega_1 + n\omega_2" /> とすればよく、一意性も整数部分の一意性による。面積は2辺のベクトルの外積の絶対値である。基底を変換すると面積は <InlineMath math="|\det M| = 1" /> 倍になる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">格子は、次の意味で「離散的」な部分群の典型です。</p>
 
-            <ContentBox type="example" title="Example 2.1-3">
-                <p>
-                    ガウス格子（<InlineMath math="\omega_1 = 1, \omega_2 = i" />）の基本周期平行四辺形は、頂点 <InlineMath math="0, 1, 1+i, i" /> を持つ一辺の長さが1の<b>正方形</b>（の半開領域）となる。
-                    一方、アイゼンシュタイン格子（<InlineMath math="\omega_1 = 1, \omega_2 = e^{2\pi i/3}" />）の基本周期平行四辺形は、頂点 <InlineMath math="0, 1, 1+e^{2\pi i/3}, e^{2\pi i/3}" /> を持つ、内角が <InlineMath math="\pi/3, 2\pi/3" /> の<b>菱形</b>となる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.1-1 (離散部分群の分類)">
+                <p><InlineMath math="\mathbb{C}" /> の加法に関する離散部分群は、<InlineMath math="\{0\}" />、<InlineMath math="\omega\mathbb{Z}" />（<InlineMath math="\omega \ne 0" />）、格子のいずれかである。</p>
             </ContentBox>
 
-            <p>
-                このように、格子の基底の選び方によって基本領域の幾何学的な形状が定まります。次節では、この基本周期平行四辺形の対辺を貼り合わせることで得られる「複素トーラス」という幾何学的対象について解説します。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="G \ne \{0\}" /> を離散部分群とする。有界な範囲の元は有限個だから、絶対値が最小の <InlineMath math="0" /> でない元 <InlineMath math="\omega_1" /> がある。<InlineMath math="G \subset \mathbb{R}\omega_1" /> なら、割り算の余りの最小性より <InlineMath math="G = \omega_1\mathbb{Z}" /> である。そうでなければ、<InlineMath math="\mathbb{R}\omega_1" /> に属さない元のうち、直線 <InlineMath math="\mathbb{R}\omega_1" /> との距離が最小の <InlineMath math="\omega_2" /> がとれる。任意の <InlineMath math="\omega \in G" /> を <InlineMath math="s\omega_1 + t\omega_2" /> と書き、<InlineMath math="t" /> の小数部分を引くと、距離の最小性より <InlineMath math="t" /> は整数である。残りは <InlineMath math="\mathbb{R}\omega_1" /> の元だから <InlineMath math="\omega_1" /> の整数倍となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="周期は3つ以上にならない">
+                <p>Theorem 2.1-1 は、独立な周期は高々2つであることを意味します。たとえば <InlineMath math="1" /> と <InlineMath math="\sqrt2" /> をともに含む部分群は <InlineMath math="\mathbb{R}" /> で稠密になり、離散ではありません。2.3節で見るように、定数でない有理型関数の周期の全体は離散なので、二重周期が最大の周期性です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>格子 <InlineMath math="\Lambda = \omega_1\mathbb{Z} + \omega_2\mathbb{Z}" /> は実数上で独立な2つの複素数を基底とする点群である。</li>
-                    <li>基底には通常 <InlineMath math="\text{Im}(\omega_2/\omega_1) > 0" /> という規格化条件を課す。</li>
-                    <li>基本周期平行四辺形 <InlineMath math="\Pi" /> は、楕円関数の挙動を調べるための基本領域として機能する。</li>
+                    <li>格子は <InlineMath math="\mathbb{R}" /> 上独立な2数の整数結合で、基底は <InlineMath math="\mathrm{SL}_2(\mathbb{Z})" /> で移り合う（Definition 2.1-1、Proposition 2.1-1）。</li>
+                    <li>基本周期平行四辺形は、各剰余類の代表をちょうど1つ含む（Definition 2.1-2、Proposition 2.1-2）。</li>
+                    <li>離散部分群の階数は高々 <InlineMath math="2" /> である（Theorem 2.1-1）。</li>
                 </ul>
             </ContentBox>
         </section>

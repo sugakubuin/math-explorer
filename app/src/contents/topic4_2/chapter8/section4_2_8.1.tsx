@@ -2,157 +2,117 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MeromorphicFunctionsAndDivisors() {
+export default function LittlePicardTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                複素解析IIの最後のテーマとして、コンパクトリーマン面上の代数的な構造を特徴づける「リーマン-ロッホの定理（Riemann-Roch theorem）」へと進みます。この定理は、与えられた極を持つ有理型関数がどれだけ自由に存在できるかを、面の位相的性質（種数）から計算する壮大な公式です。本節では、まず極や零点の分布を代数的に扱うための「除数（Divisor）」の概念を定義します。
-            </p>
+            <p className="leading-relaxed">指数関数 <InlineMath math="e^z" /> は値 <InlineMath math="0" /> をとりません。では、2つの値をとらない整関数はあるでしょうか。ピカールの小定理は、定数以外にはないと答えます。本節では、正規族を球面の距離で扱う方法を整え、この定理を証明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">除数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">球面微分とマルティの定理</h2>
+            <p className="leading-relaxed">有理型関数の列を扱うには、値を <InlineMath math="\hat{\mathbb{C}}" /> にとり、球面の距離で収束を測ります。球面上の長さの要素は <InlineMath math="2|dw|/(1+|w|^2)" /> です。</p>
 
-            <p>
-                関数がどこに何位の零点を持ち、どこに何位の極を持つかという情報は、点に対する整数の割り当てとして簡潔に表現することができます。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 8.1-1 (<b>除数</b>)</span>}>
-                <p>
-                    コンパクトリーマン面 <InlineMath math="S" /> 上の<b>除数（Divisor）</b> <InlineMath math="D" /> とは、<InlineMath math="S" /> 上の点 <InlineMath math="p" /> の形式的な整数係数の有限和のことである。
-                </p>
-                <BlockMath math="D = \sum_{p \in S} n_p \cdot p" />
-                <p>
-                    ここで、<InlineMath math="n_p \in \mathbb{Z}" /> であり、有限個の点を除いて <InlineMath math="n_p = 0" /> であるとする。
-                </p>
+            <ContentBox type="definition" title="Definition 8.1-1 (球面微分)">
+                <p>有理型関数 <InlineMath math="f" /> に対し</p>
+                <BlockMath math="f^{\#}(z) = \frac{|f'(z)|}{1 + |f(z)|^2}" />
+                <p>を<b>球面微分（spherical derivative）</b>という。極では連続性により定める。有理型関数の族が、球面距離に関して広義一様収束する部分列を常にもつとき、正規であるという。</p>
             </ContentBox>
 
-            <p>
-                形式的な和とは、例えば「点 <InlineMath math="p_1" /> を <InlineMath math="2" /> 個、点 <InlineMath math="p_2" /> を <InlineMath math="-3" /> 個」といった情報の組をそのまま <InlineMath math="2p_1 - 3p_2" /> と足し算の形で書く便宜的な記法です。<InlineMath math="n_p" /> は点 <InlineMath math="p" /> における極や零点の重複度を表現するために使われます。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 8.1-2 (<b>除数の次数と除数群</b>)</span>}>
-                <p>
-                    除数 <InlineMath math="D = \sum n_p \cdot p" /> の<b>次数（Degree）</b>を、整数係数の総和として定義する。
-                </p>
-                <BlockMath math="\deg D = \sum_{p \in S} n_p" />
-                <p>
-                    2つの除数は各点の係数ごとに足し合わせることができ、この加法によって <InlineMath math="S" /> 上の除数全体はアーベル群をなす。これを除数群と呼び <InlineMath math="\mathrm{Div}(S)" /> と表す。
-                </p>
+            <ContentBox type="example" title="Example 8.1-1 (逆数との関係)">
+                <p><InlineMath math="(1/f)^{\#} = f^{\#}" /> が成り立つ。<InlineMath math="f(z) = z" /> では <InlineMath math="f^{\#} = 1/(1+|z|^2)" /> である。<InlineMath math="f_n(z) = nz" /> では <InlineMath math="f_n^{\#}(0) = n" /> となる。</p>
             </ContentBox>
+            <p className="leading-relaxed">このような収束の極限がどんな関数になるかを、はじめに確認します。</p>
 
-            <ContentBox type="example" title="Example 8.1-1">
-                <p>
-                    リーマン球面（拡張複素平面）<InlineMath math="\hat{\mathbb{C}}" /> 上の有理関数
-                </p>
-                <BlockMath math="f(z) = \frac{z^2(z-1)}{(z+1)^3}" />
-                <p>
-                    の零点と極の配置を除数として書き下してみます。
-                </p>
-                <p>
-                    零点は <InlineMath math="z = 0" />（2位）と <InlineMath math="z = 1" />（1位）です。極は分母から <InlineMath math="z = -1" />（3位）です。また無限遠点 <InlineMath math="z = \infty" /> については、分子の次数 <InlineMath math="3" /> と分母の次数 <InlineMath math="3" /> が等しいため極も零点も持ちません。したがって、<InlineMath math="\infty" /> での係数は <InlineMath math="0" /> です。
-                </p>
-                <p>
-                    これを関数 <InlineMath math="f" /> から定まる除数として <InlineMath math="(f)" /> と書くと、
-                </p>
-                <BlockMath math="(f) = 2 \cdot 0 + 1 \cdot 1 - 3 \cdot (-1) + 0 \cdot \infty" />
-                <p>
-                    となります（点 <InlineMath math="-1" /> を <InlineMath math="(-1)" /> と表記しています）。各点でのゼロや極の位数をそのまま並べただけです。
-                </p>
-            </ContentBox>
-
-            <p>
-                このように、有理型関数から自然に得られる除数には特別な名前がついています。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">主除数と線形同値</h2>
-
-            <p>
-                有理型関数の中身の情報（零点と極の位数の配置）を除数として抽出します。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 8.1-3 (<b>主除数</b>)</span>}>
-                <p>
-                    コンパクトリーマン面 <InlineMath math="S" /> 上の <InlineMath math="0" /> でない有理型関数 <InlineMath math="f" /> に対して、点 <InlineMath math="p" /> での零点または極の位数を <InlineMath math="\mathrm{ord}_p(f)" /> とする（<InlineMath math="m" /> 位の零点なら <InlineMath math="m" />、<InlineMath math="m" /> 位の極なら <InlineMath math="-m" />、正則で <InlineMath math="\neq 0" /> なら <InlineMath math="0" />）。
-                </p>
-                <p>
-                    これを用いて作られる除数
-                </p>
-                <BlockMath math="(f) = \sum_{p \in S} \mathrm{ord}_p(f) \cdot p" />
-                <p>
-                    を、関数 <InlineMath math="f" /> の<b>主除数（Principal divisor）</b>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p>
-                コンパクト面上では、特異点が集積できないため有理型関数の極や零点は有限個しかありません。したがって主除数は確かに有限和となり、除数の定義を満たします。主除数について、極めて重要な基本定理があります。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 8.1-1">
-                <p>
-                    コンパクトリーマン面上の任意の有理型関数の主除数の次数は <InlineMath math="0" /> である。
-                </p>
-                <BlockMath math="\deg(f) = 0" />
-                <p>
-                    すなわち、コンパクトリーマン面上の有理型関数は、重複度を込めて数えると「零点の個数と極の個数が必ず等しくなる」。
-                </p>
+            <ContentBox type="proposition" title="Proposition 8.1-1 (有理型関数の極限)">
+                <p>領域 <InlineMath math="D" /> の有理型関数 <InlineMath math="f_n" /> が球面距離で <InlineMath math="f" /> に広義一様収束するとする。</p>
+                <p>(1) <InlineMath math="f" /> は有理型関数か、恒等的に <InlineMath math="\infty" /> である。</p>
+                <p>(2) すべての <InlineMath math="f_n" /> が値 <InlineMath math="c \in \hat{\mathbb{C}}" /> をとらず、<InlineMath math="f" /> が定数でなければ、<InlineMath math="f" /> も <InlineMath math="c" /> をとらない。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    複素解析Iで学んだ偏角の原理（あるいは留数定理の応用）によれば、有理型関数 <InlineMath math="f" /> の対数微分 <InlineMath math="f'/f" /> の周回積分は、領域内の零点の個数（重複度込み）から極の個数（重複度込み）を引いたものに <InlineMath math="2\pi i" /> を掛けた値に等しい。
-                </p>
-                <p>
-                    コンパクトリーマン面 <InlineMath math="S" /> は境界を持たない閉曲面である。適当な三角形分割を行い、各三角形の境界上で（特異点を避けて）<InlineMath math="f'/f \, dz" /> を積分して全て足し合わせると、隣り合う辺の積分が逆向きに行われて互いに完全に打ち消し合う。
-                </p>
-                <p>
-                    その結果、全積分は <InlineMath math="0" /> となる。一方でこの全積分の値は各領域のローラン展開の主部からの寄与、すなわち全平面における（零点の個数 <InlineMath math="-" /> 極の個数）の総和の <InlineMath math="2\pi i" /> 倍にほかならない。
-                </p>
-                <p>
-                    したがって、（零点の個数）<InlineMath math="-" />（極の個数）＝ <InlineMath math="0" /> となり、<InlineMath math="\deg(f) = \sum \mathrm{ord}_p(f) = 0" /> が証明される。
-                </p>
+                <p>(1) <InlineMath math="f(a) \ne \infty" /> ならば、<InlineMath math="a" /> の近くで大きな <InlineMath math="n" /> の <InlineMath math="f_n" /> は有界な正則関数となり、一様極限 <InlineMath math="f" /> は正則である。<InlineMath math="f(a) = \infty" /> ならば <InlineMath math="1/f_n" /> に同じ議論をして、<InlineMath math="1/f" /> が正則である。<InlineMath math="1/f" /> が恒等的に <InlineMath math="0" /> となる点の近傍全体は開かつ閉なので、<InlineMath math="f \equiv \infty" /> でなければ <InlineMath math="f" /> は有理型である。</p>
+                <p>(2) <InlineMath math="c \ne \infty" /> で <InlineMath math="f(a) = c" /> とする。<InlineMath math="a" /> の近くで <InlineMath math="f_n - c" /> は零点のない正則関数で、<InlineMath math="f - c" /> に収束する。フルヴィッツの定理（Theorem 4.3-4）より <InlineMath math="f - c" /> は <InlineMath math="a" /> の近くで恒等的に <InlineMath math="0" /> となり、一致の定理より <InlineMath math="f" /> は定数で矛盾する。<InlineMath math="c = \infty" /> の場合は <InlineMath math="1/f_n" /> に同じ議論をする。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">収束する部分列がいつ取れるかは、球面微分で判定できます。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.1-1 (マルティの定理)">
+                <p><InlineMath math="D" /> 上の有理型関数の族 <InlineMath math="\mathcal{F}" /> が正規であることと、<InlineMath math="\{f^{\#}\}" /> が局所一様有界であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f^{\#}" /> が円板上で <InlineMath math="M" /> 以下なら、2点を結ぶ線分の像の球面長は <InlineMath math="2M|z - w|" /> 以下である。よって <InlineMath math="\mathcal{F}" /> は球面距離で同程度連続で、<InlineMath math="\hat{\mathbb{C}}" /> はコンパクトだから Theorem 4.3-2 より正規である。</p>
+                <p>逆に正規で、<InlineMath math="f_n^{\#}(z_n) \to \infty" />、<InlineMath math="z_n \to a \in D" /> となる列があるとする。部分列は <InlineMath math="g" /> に球面距離で収束する。<InlineMath math="g(a) \ne \infty" /> なら <InlineMath math="a" /> の近くで <InlineMath math="f_n \to g" /> が一様で導関数も収束するので <InlineMath math="f_n^{\#}" /> は有界である。<InlineMath math="g(a) = \infty" /> なら <InlineMath math="1/f_n" /> に同じ議論をし、<InlineMath math="(1/f_n)^{\#} = f_n^{\#}" /> を使う。いずれも矛盾する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 8.1-2">
-                <p>
-                    Example 8.1-1 に戻って次数を確認しましょう。
-                </p>
-                <BlockMath math="(f) = 2 \cdot 0 + 1 \cdot 1 - 3 \cdot (-1) + 0 \cdot \infty" />
-                <p>
-                    次数は各係数の和なので、<InlineMath math="\deg(f) = 2 + 1 + (-3) + 0 = 0" /> となります。確かに Theorem 8.1-1 が成り立っています。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ザルツマンの補題</h2>
+            <p className="leading-relaxed">正規でない族は、うまく拡大すると定数でない整った極限をもちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.1-2 (ザルツマンの補題)">
+                <p><InlineMath math="\mathbb{D}" /> 上の有理型関数の族が正規でなければ、族の列 <InlineMath math="f_n" />、点 <InlineMath math="z_n" />、正数 <InlineMath math="\rho_n \to 0" /> があって</p>
+                <BlockMath math="g_n(\zeta) = f_n(z_n + \rho_n\zeta)" />
+                <p>は <InlineMath math="\mathbb{C}" /> 上で、定数でない有理型関数 <InlineMath math="g" /> に球面距離で広義一様収束し、</p>
+                <BlockMath math="g^{\#} \le g^{\#}(0) = 1" />
+                <p>となる。</p>
             </ContentBox>
 
-            <p>
-                主除数群を <InlineMath math="\mathrm{Div}(S)" /> の部分群と見なすことで、除数に同値関係を入れることができます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 8.1-1 より、<InlineMath math="r < 1" /> と <InlineMath math="f_n" />、<InlineMath math="|w_n| \le r" /> で <InlineMath math="f_n^{\#}(w_n) \to \infty" /> となるものがある。<InlineMath math="r < R < 1" /> をとり、<InlineMath math="|z| \le R" /> での</p>
+                <BlockMath math="M_n = \max\left(1 - \frac{|z|^2}{R^2}\right)f_n^{\#}(z)" />
+                <p>を実現する点を <InlineMath math="z_n" /> とする。<InlineMath math="M_n \to \infty" /> である。<InlineMath math="\rho_n = 1/f_n^{\#}(z_n)" /> とおくと <InlineMath math="\rho_n \le 1/M_n \to 0" /> である。<InlineMath math="M_n" /> の定義より</p>
+                <BlockMath math="g_n^{\#}(\zeta) = \rho_nf_n^{\#}(z_n + \rho_n\zeta) \le \frac{R^2 - |z_n|^2}{R^2 - |z_n + \rho_n\zeta|^2}" />
+                <p>である。<InlineMath math="\rho_n/(R - |z_n|) \to 0" /> なので、右辺は <InlineMath math="\zeta" /> の有界な範囲で一様に <InlineMath math="1" /> に近づく。よって Theorem 8.1-1 と Proposition 8.1-1 より部分列は有理型関数 <InlineMath math="g" /> に収束し、<InlineMath math="g^{\#} \le 1" />、<InlineMath math="\displaystyle g^{\#}(0) = \lim g_n^{\#}(0) = 1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="g^{\#}(0) = 1" /> なので、<InlineMath math="g" /> は定数ではありません。この拡大の手法が、ピカールの定理の鍵になります。</p>
 
-            <ContentBox type="definition" title={<span>Definition 8.1-4 (<b>線形同値</b>)</span>}>
-                <p>
-                    2つの除数 <InlineMath math="D_1, D_2" /> が<b>線形同値（linearly equivalent）</b>であるとは、ある有理型関数 <InlineMath math="f" /> が存在して
-                </p>
-                <BlockMath math="D_1 - D_2 = (f)" />
-                <p>
-                    と書けることをいい、<InlineMath math="D_1 \sim D_2" /> と表す。
-                </p>
+            <ContentBox type="example" title="Example 8.1-2 (拡大の例)">
+                <p><InlineMath math="f_n(z) = e^{nz}" /> は原点の近くで正規でない。<InlineMath math="z_n = 0" />、<InlineMath math="\rho_n = 2/n" /> とすると <InlineMath math="g_n(\zeta) = e^{2\zeta}" /> は <InlineMath math="n" /> によらず、<InlineMath math="g^{\#}(0) = 1" /> の整関数が得られる。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="線形同値の意味">
-                <p>
-                    線形同値 <InlineMath math="D_1 \sim D_2" /> は、ある意味で「<InlineMath math="D_1" /> の極や零点の配置を、有理型関数を掛けたり割ったりすることで <InlineMath math="D_2" /> の極や零点の配置へ『連続的に変形』できる」という関係を表します。定理 8.1-1 より主除数の次数は <InlineMath math="0" /> なので、線形同値な除数は必ず同じ次数を持ちます。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">小定理の証明</h2>
+            <p className="leading-relaxed">累乗根をとって、除外される値を増やすのがアイデアです。</p>
+
+            <ContentBox type="theorem" title="Theorem 8.1-3 (ピカールの小定理)">
+                <p>定数でない整関数がとらない複素数は、高々1つである。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>2つの値をとらないとすると、1次変換で <InlineMath math="0" /> と <InlineMath math="1" /> をとらない定数でない整関数 <InlineMath math="f" /> としてよい。各 <InlineMath math="k" /> で <InlineMath math="f_k^{2^k} = f" /> となる整関数 <InlineMath math="f_k" /> がある（Corollary 2.1-2）。<InlineMath math="f_k" /> は <InlineMath math="0" /> と、<InlineMath math="1" /> の <InlineMath math="2^k" /> 乗根をすべてとらない。</p>
+                <p>リウヴィルの定理と開写像定理より、<InlineMath math="|f(a)| = 1" />、<InlineMath math="f'(a) \ne 0" /> となる点 <InlineMath math="a" /> がある。このとき <InlineMath math="f_k^{\#}(a) = 2^{-k}|f'(a)|/2" /> である。<InlineMath math="h_k(z) = f_k(a + k2^kz)" /> とすると <InlineMath math="h_k^{\#}(0) = k|f'(a)|/2 \to \infty" /> なので、<InlineMath math="\{h_k\}" /> は <InlineMath math="\mathbb{D}" /> で正規でない。</p>
+                <p>Theorem 8.1-2 より、<InlineMath math="h_k" /> を拡大した列の極限として定数でない <InlineMath math="g" /> を得る。<InlineMath math="h_k" /> は <InlineMath math="\infty" />、<InlineMath math="0" /> をとらず、<InlineMath math="k \ge m" /> なら <InlineMath math="1" /> の <InlineMath math="2^m" /> 乗根もとらないので、Proposition 8.1-1 より <InlineMath math="g" /> もこれらをとらない。したがって <InlineMath math="g" /> は整関数である。<InlineMath math="1" /> の <InlineMath math="2^m" /> 乗根全体は単位円周で稠密で、<InlineMath math="g(\mathbb{C})" /> は開集合だから、<InlineMath math="g" /> は円周上の値をとらない。連結性から <InlineMath math="|g| < 1" /> か <InlineMath math="|g| > 1" /> で、<InlineMath math="g" /> か <InlineMath math="1/g" /> が有界な整関数となる。リウヴィルの定理より定数で、矛盾する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">除外値が1つある例は、指数関数です。</p>
+
+            <ContentBox type="example" title="Example 8.1-3 (定理の使い方)">
+                <p><InlineMath math="e^z" /> は <InlineMath math="0" /> だけをとらない。整関数 <InlineMath math="h" /> で、<InlineMath math="e^{h(z)} = 1" /> となる <InlineMath math="z" /> が存在しないものを考える。<InlineMath math="e^h" /> は <InlineMath math="0, 1" /> をとらないので定数であり、<InlineMath math="h" /> も定数である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="有理型関数の場合">
+                <p>有理型関数は <InlineMath math="\infty" /> も値に含むので、とらない値は高々2つになります。<InlineMath math="\tan z" /> は <InlineMath math="\pm i" /> をとりません。球面から3点を除いた面が双曲型であることが、この「2」と「3」の境目の幾何学的な理由です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>コンパクトリーマン面上の点への整数係数の形式的な和を「除数」として定義し、その和を「次数」と呼ぶ。</li>
-                    <li>有理型関数の零点や極の重複度から自然に定まる除数を「主除数」と呼び、コンパクト面上ではその次数は必ず <InlineMath math="0" /> になる。</li>
-                    <li>ある有理型関数の主除数を足し引きして移り変わる関係を「線形同値」といい、これがリーマン面上の代数構造を分類する基本となる。</li>
+                    <li>有理型関数の族の正規性は、球面微分の局所一様有界性と同値である（Theorem 8.1-1）。</li>
+                    <li>正規でない族は、拡大すると定数でない極限をもつ（Theorem 8.1-2）。</li>
+                    <li>定数でない整関数の除外値は高々1つである（Theorem 8.1-3）。</li>
                 </ul>
             </ContentBox>
         </section>

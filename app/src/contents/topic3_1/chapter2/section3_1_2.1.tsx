@@ -99,7 +99,7 @@ export default function CurvilinearCoordinates() {
                 <p className="mt-2">である。<InlineMath math="\hat{\mathbf{e}}_i" /> は正規直交なので、大きさの2乗は各成分の2乗の和 <InlineMath math="\displaystyle \sum_i h_i^2 (du_i/dt)^2" /> になる。</p>
                 <p className="mt-2">(2) 行列式は各列について線形なので</p>
                 <BlockMath math="\det\left(\frac{\partial\mathbf{r}}{\partial u_1}, \frac{\partial\mathbf{r}}{\partial u_2}, \frac{\partial\mathbf{r}}{\partial u_3}\right) = h_1 h_2 h_3 \det(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3)" />
-                <p className="mt-2">である。Proposition 1.4-1 より <InlineMath math="\det(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3) = \hat{\mathbf{e}}_1 \cdot (\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3)" /> であり、右手系の正規直交基底では <InlineMath math="\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3 = \hat{\mathbf{e}}_1" /> なのでこれは <InlineMath math="1" /> である。後半は、重積分の変数変換公式（2-2 微分積分学II）にこのヤコビ行列式を代入したものである。</p>
+                <p className="mt-2">である。Proposition 1.4-1 より <InlineMath math="\det(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3) = \hat{\mathbf{e}}_1 \cdot (\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3)" /> であり、右手系の正規直交基底では <InlineMath math="\hat{\mathbf{e}}_2 \times \hat{\mathbf{e}}_3 = \hat{\mathbf{e}}_1" /> なのでこれは <InlineMath math="1" /> である。後半は、重積分の変数変換公式（微分積分学）にこのヤコビ行列式を代入したものである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -119,7 +119,7 @@ export default function CurvilinearCoordinates() {
             </p>
 
             <ContentBox type="remark" title="非直交座標と計量テンソル">
-                <p>自然基底が直交しない座標系では、線素は <InlineMath math="\displaystyle ds^2 = \sum_{i,j} g_{ij}\,du_i\,du_j" />（<InlineMath math="g_{ij} = (\partial\mathbf{r}/\partial u_i) \cdot (\partial\mathbf{r}/\partial u_j)" />）となり、交差項 <InlineMath math="du_i\,du_j" /> が現れます。この <InlineMath math="g_{ij}" /> を計量テンソルといいます。直交系は <InlineMath math="g_{ij}" /> が対角行列 <InlineMath math="\mathrm{diag}(h_1^2, h_2^2, h_3^2)" /> になる特別な場合です。曲面上の幾何では一般に直交座標がとれないため、計量テンソルを使った理論が必要になります。これは微分幾何I（3-14）で扱います。</p>
+                <p>自然基底が直交しない座標系では、線素は <InlineMath math="\displaystyle ds^2 = \sum_{i,j} g_{ij}\,du_i\,du_j" />（<InlineMath math="g_{ij} = (\partial\mathbf{r}/\partial u_i) \cdot (\partial\mathbf{r}/\partial u_j)" />）となり、交差項 <InlineMath math="du_i\,du_j" /> が現れます。この <InlineMath math="g_{ij}" /> を計量テンソルといいます。直交系は <InlineMath math="g_{ij}" /> が対角行列 <InlineMath math="\mathrm{diag}(h_1^2, h_2^2, h_3^2)" /> になる特別な場合です。曲面上の幾何では一般に直交座標がとれないため、計量テンソルを使った理論が必要になります。これは微分幾何で扱います。</p>
 
             </ContentBox>
 

@@ -2,76 +2,67 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function DifferentialOfFunctionsAndOneForms() {
+export default function TangentBundleAndVectorFields() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前節で余接空間の基底として <InlineMath math="dx^i" /> という記号を用いましたが、これは単なる記号ではなく、座標関数 <InlineMath math="x^i" /> の「微分」として自然に定まるものです。
-                この節では、一般の滑らかな関数 <InlineMath math="f" /> の微分 <InlineMath math="df" /> を余接ベクトルとして定義し、さらに多様体全体で定義された余接ベクトル場である「1-形式」を導入します。
-            </p>
+            <p className="leading-relaxed">すべての接空間を集めると、それ自身が <InlineMath math="2n" /> 次元の多様体になります。その切断が、各点に滑らかに接ベクトルを配るベクトル場です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">関数の微分 <InlineMath math="df" /></h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">接束</h2>
 
-            <p className="leading-relaxed">
-                関数 <InlineMath math="f \in C^\infty(M)" /> が与えられたとき、各点 <InlineMath math="p \in M" /> において、接ベクトル <InlineMath math="v \in T_pM" /> を「<InlineMath math="v" /> 方向の <InlineMath math="f" /> の方向微分 <InlineMath math="v(f)" />」に写す対応を考えることができます。
-                この対応は <InlineMath math="v" /> について線形であるため、余接空間の元（余接ベクトル）を定めます。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 4.2-1 (関数の微分 <InlineMath math="df" />)</span>}>
-                <p>
-                    <InlineMath math="f \in C^\infty(M)" /> を多様体 <InlineMath math="M" /> 上の滑らかな関数とする。
-                    点 <InlineMath math="p \in M" /> における <InlineMath math="f" /> の<strong>微分（differential）</strong> <InlineMath math="df_p \in T_p^*M" /> を、任意の接ベクトル <InlineMath math="v \in T_pM" /> に対して
-                </p>
-                <BlockMath math="df_p(v) = v(f)" />
-                <p className="mt-2">
-                    で定義する。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この定義は、§3.2 で導入した「写像の接写像」の特別な場合（<InlineMath math="N = \mathbb{R}" /> の場合）とみなすこともできます。
-                関数の微分 <InlineMath math="df" /> を局所座標で表示すると、偏微分係数が現れます。
-            </p>
-
-            <ContentBox type="example" title="Example 4.2-1">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> 上の関数 <InlineMath math="f(x,y) = x^2 + y" /> の微分 <InlineMath math="df" /> を計算する。
-                </p>
-                <p className="mt-2">
-                    局所座標 <InlineMath math="(x,y)" /> における基底 <InlineMath math="\partial/\partial x, \partial/\partial y" /> への作用は、それぞれ偏微分 <InlineMath math="\partial f/\partial x = 2x" />、<InlineMath math="\partial f/\partial y = 1" /> である。
-                    したがって、双対基底 <InlineMath math="dx, dy" /> を用いると、
-                </p>
-                <BlockMath math="df = \frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy = 2x\,dx + dy" />
-                <p className="mt-2">
-                    となる。例えば、点 <InlineMath math="p = (1,0)" /> においては <InlineMath math="df_{(1,0)} = 2\,dx + dy" /> である。
-                    この余接ベクトルを接ベクトル <InlineMath math="v = 3\frac{\partial}{\partial x}" /> に作用させると、
-                </p>
-                <BlockMath math="df_{(1,0)}(v) = (2\,dx + dy)\left(3\frac{\partial}{\partial x}\right) = 2 \cdot 3 + 1 \cdot 0 = 6" />
-                <p className="mt-2">
-                    となり、これは <InlineMath math="v(f) = 3\frac{\partial f}{\partial x}(1,0) = 3 \cdot 2 = 6" /> と一致する。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                この例から予想されるように、座標関数 <InlineMath math="x^i" /> の微分 <InlineMath math="dx^i" /> は、前節で天下り的に定義した「双対基底」と完全に一致します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.2-1">
-                <p>
-                    局所座標系 <InlineMath math="(x^1, \ldots, x^n)" /> の座標関数 <InlineMath math="x^i : U \to \mathbb{R}" /> の微分 <InlineMath math="dx^i" /> は、Definition 4.1-2 で定義した双対基底に一致する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (接束)">
+                <p><InlineMath math="n" /> 次元多様体 <InlineMath math="M" /> に対し、<InlineMath math="\displaystyle TM = \bigsqcup_pT_pM" /> は階数 <InlineMath math="n" /> のベクトル束で、<InlineMath math="2n" /> 次元の滑らかな多様体である。これを<b>接束（tangent bundle）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    関数の微分の定義（Definition 4.2-1）より、<InlineMath math="dx^i" /> を接空間の基底 <InlineMath math="\partial/\partial x^j" /> に作用させると、
-                </p>
-                <BlockMath math="dx^i \left( \frac{\partial}{\partial x^j} \right) = \frac{\partial}{\partial x^j} (x^i) = \frac{\partial x^i}{\partial x^j} = \delta^i_j" />
-                <p className="mt-2">
-                    となる。これはまさに双対基底の定義式である。
-                </p>
+                <p>チャート <InlineMath math="(U, \varphi)" /> の上で、<InlineMath math="v \in T_pM" /> に座標ベクトルに関する成分 <InlineMath math="(v^1, \ldots, v^n)" /> を対応させる線形同型を <InlineMath math="\Phi_{\varphi,p}" /> とする。Corollary 2.2-1 より、2つのチャートの間の変換はヤコビ行列 <InlineMath math="\partial y^j/\partial x^i" /> で、<InlineMath math="p" /> について滑らかである。Theorem 4.1-1 を適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">最も簡単な円周の場合を調べます。</p>
+
+            <ContentBox type="example" title="Example 4.2-1 (円周の接束)">
+                <p><InlineMath math="S^1" /> の各点 <InlineMath math="(x,y)" /> に接ベクトル <InlineMath math="(-y, x)" /> をとると、どこでも <InlineMath math="0" /> でない。Proposition 4.1-2 より <InlineMath math="TS^1" /> は自明束 <InlineMath math="S^1 \times \mathbb{R}" /> と同型である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">滑らかな写像 <InlineMath math="F" /> の微分は、まとめて <InlineMath math="dF : TM \to TN" /> という写像になります。座標では <InlineMath math="(x, v) \mapsto (F(x), DF(x)v)" /> なので滑らかです。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル場</h2>
+
+            <ContentBox type="definition" title="Definition 4.2-1 (ベクトル場)">
+                <p>接束の切断を<b>ベクトル場（vector field）</b>という。その全体を <InlineMath math="\mathfrak{X}(M)" /> と書く。局所座標では次のように表される。</p>
+                <BlockMath math="X = \sum_{i=1}^n X^i\frac{\partial}{\partial x^i}" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-2 (回転のベクトル場)">
+                <p><InlineMath math="\mathbb{R}^3" /> の <InlineMath math="X = -y\,\partial/\partial x + x\,\partial/\partial y" /> は、<InlineMath math="z" /> 軸まわりの回転の速度場である。各点で <InlineMath math="X(x^2+y^2+z^2) = 0" /> なので、<InlineMath math="S^2" /> に接し、<InlineMath math="S^2" /> のベクトル場を定める。南北の極で <InlineMath math="0" /> になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ベクトル場は関数に作用し、<InlineMath math="(Xf)(p) = X_pf" /> となります。この作用で滑らかさを判定でき、さらにベクトル場は作用だけで特徴づけられます。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-1 (関数への作用)">
+                <p>各点に接ベクトルを対応させる <InlineMath math="X" /> について、次は同値である。</p>
+                <p>(1) <InlineMath math="X" /> は滑らかなベクトル場である。</p>
+                <p>(2) 局所座標の成分 <InlineMath math="X^i" /> はすべて滑らかである。</p>
+                <p>(3) すべての <InlineMath math="f \in C^\infty(M)" /> で <InlineMath math="Xf" /> は滑らかである。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) と (2) は接束の座標の定義から同値である。(2) ならば <InlineMath math="\displaystyle Xf = \sum X^i\,\partial f/\partial x^i" /> は滑らかである。(3) のとき、点の近くで座標関数 <InlineMath math="x^i" /> と一致する全体の滑らかな関数 <InlineMath math="f" /> を切断関数でつくると、そこで <InlineMath math="X^i = Xf" /> は滑らかである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">逆向きの対応も成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.2-2 (導分との対応)">
+                <p>線形写像 <InlineMath math="D : C^\infty(M) \to C^\infty(M)" /> が <InlineMath math="D(fg) = fDg + gDf" /> を満たすならば、<InlineMath math="D = X" /> となるベクトル場 <InlineMath math="X" /> がただ1つ存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>各点で <InlineMath math="X_pf = (Df)(p)" /> とおくと、<InlineMath math="X_p" /> は <InlineMath math="p" /> における導分である。<InlineMath math="Xf = Df" /> は滑らかなので、Proposition 4.2-1 より <InlineMath math="X" /> は滑らかである。一意性は、<InlineMath math="X_p" /> が <InlineMath math="Xf" /> の <InlineMath math="p" /> での値から定まることによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -79,70 +70,30 @@ export default function DifferentialOfFunctionsAndOneForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">滑らかな1-形式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">写像で関係するベクトル場</h2>
+            <p className="leading-relaxed">写像 <InlineMath math="F" /> でベクトル場を移すことは、一般にはできません。そこで次の関係を考えます。</p>
 
-            <p className="leading-relaxed">
-                ベクトル場が接束の切断であったように、余接束の切断を考えることができます。
-                これを「1-形式（1-form）」と呼びます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.2-2 (1-形式)">
-                <p>
-                    多様体 <InlineMath math="M" /> 上の<strong>滑らかな1-形式（smooth 1-form）</strong>とは、余接束 <InlineMath math="T^*M" /> の滑らかな切断 <InlineMath math="\omega : M \to T^*M" /> のことである。
-                    すなわち、各点 <InlineMath math="p \in M" /> に対して余接ベクトル <InlineMath math="\omega_p \in T_p^*M" /> を滑らかに割り当てる写像である。
-                </p>
-                <p className="mt-2">
-                    局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> を用いると、1-形式 <InlineMath math="\omega" /> は滑らかな関数 <InlineMath math="\omega_i(x)" /> を用いて
-                </p>
-                <BlockMath math="\omega = \sum_{i=1}^n \omega_i(x) \, dx^i" />
-                <p className="mt-2">
-                    と一意に表される。
-                </p>
+            <ContentBox type="definition" title="Definition 4.2-2 (F関係)">
+                <p><InlineMath math="F : M \to N" /> について、<InlineMath math="X \in \mathfrak{X}(M)" /> と <InlineMath math="Y \in \mathfrak{X}(N)" /> がすべての点で</p>
+                <BlockMath math="dF_p(X_p) = Y_{F(p)}" />
+                <p>を満たすとき、<InlineMath math="X" /> と <InlineMath math="Y" /> は <b><InlineMath math="F" /> 関係</b>にあるという。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                関数の微分 <InlineMath math="df" /> は、各点 <InlineMath math="p" /> に <InlineMath math="df_p" /> を対応させることで、自然に1-形式を定めます。
-                このような関数の微分として書ける1-形式を「完全形式（exact form）」と呼びますが、すべての1-形式が完全形式であるとは限りません。
-            </p>
-
-            <ContentBox type="example" title="Example 4.2-2 (完全でない1-形式)">
-                <p>
-                    <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> 上の1-形式 <InlineMath math="\omega" /> を次のように定義する。
-                </p>
-                <BlockMath math="\omega = \frac{-y\,dx + x\,dy}{x^2 + y^2}" />
-                <p className="mt-2">
-                    極座標 <InlineMath math="(r, \theta)" /> に変換すると、<InlineMath math="x = r\cos\theta, y = r\sin\theta" /> より
-                </p>
-                <BlockMath math="dx = \cos\theta\,dr - r\sin\theta\,d\theta, \quad dy = \sin\theta\,dr + r\cos\theta\,d\theta" />
-                <p className="mt-2">
-                    これを代入して計算すると、
-                </p>
-                <BlockMath math="\omega = \frac{-r\sin\theta(\cos\theta\,dr - r\sin\theta\,d\theta) + r\cos\theta(\sin\theta\,dr + r\cos\theta\,d\theta)}{r^2} = d\theta" />
-                <p className="mt-2">
-                    となる。局所的には <InlineMath math="\omega = d\theta" />（関数 <InlineMath math="\theta" /> の微分）と書けるため完全形式のように見える。
-                    しかし、角度 <InlineMath math="\theta" /> は原点の周りを一周すると <InlineMath math="2\pi" /> だけ値が変わるため、<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> 全体で定義された一価の滑らかな関数にはならない。
-                    したがって、大域的には <InlineMath math="\omega = df" /> となる関数 <InlineMath math="f" /> は存在せず、この1-形式は完全形式ではない。
-                </p>
+            <ContentBox type="example" title="Example 4.2-3 (直線と円周)">
+                <p><InlineMath math="F(t) = (\cos t, \sin t)" /> とする。<InlineMath math="\partial/\partial t" /> は、円周の回転場 <InlineMath math="-y\,\partial/\partial x + x\,\partial/\partial y" /> と <InlineMath math="F" /> 関係にある。</p>
             </ContentBox>
+            <p className="leading-relaxed">定義を関数への作用で書くと、<InlineMath math="g \in C^\infty(N)" /> に対して <InlineMath math="X(g \circ F) = (Yg) \circ F" /> となります。<InlineMath math="F" /> が微分同相写像の場合は、<InlineMath math="Y" /> は <InlineMath math="X" /> から一意に定まります。これを <InlineMath math="F_*X" /> と書き、<b>押し出し</b>といいます。</p>
 
-            <ContentBox type="remark" title="ベクトル解析の勾配場との関係">
-                <p>
-                    3-1 ベクトル解析 において、スカラー関数 <InlineMath math="f" /> の勾配（gradient）<InlineMath math="\nabla f" /> はベクトル場として定義されました。
-                    しかし、多様体論の枠組みでは、関数の自然な微分はベクトル場ではなく、1-形式 <InlineMath math="df" />（余接ベクトル場）となります。
-                </p>
-                <p className="mt-2">
-                    1-形式 <InlineMath math="df" /> をベクトル場 <InlineMath math="\nabla f" /> と同一視するためには、接空間と余接空間を結びつける「内積（リーマン計量）」という追加の構造が必要になります。
-                    計量を持たない一般の多様体上では、関数の微分はあくまで「等高線の密度」を表す1-形式として扱うのが本質的です。
-                    この1-形式は、第5章でより一般の <InlineMath math="k" />-形式へと拡張されます。
-                </p>
+            <ContentBox type="remark" title="球面の毛はとかせない">
+                <p><InlineMath math="S^2" /> には、いたるところ <InlineMath math="0" /> でないベクトル場がありません。地球上の風は、どこかで必ず無風になります。したがって <InlineMath math="TS^2" /> は自明束ではありません。この事実の証明は §8.4 で扱います。</p>
             </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>関数 <InlineMath math="f" /> の微分 <InlineMath math="df_p" /> は、接ベクトル <InlineMath math="v" /> を方向微分 <InlineMath math="v(f)" /> に写す余接ベクトルとして定義される。</li>
-                    <li>座標関数 <InlineMath math="x^i" /> の微分 <InlineMath math="dx^i" /> は、余接空間の双対基底に一致する。</li>
-                    <li>1-形式は余接束 <InlineMath math="T^*M" /> の滑らかな切断であり、局所座標では <InlineMath math="\omega = \sum \omega_i(x) \, dx^i" /> と表される。</li>
-                    <li>関数の微分 <InlineMath math="df" /> は1-形式であるが、すべての1-形式が関数の微分として書けるわけではない。</li>
+                    <li>接空間の全体は接束という階数 <InlineMath math="n" /> のベクトル束になる（Theorem 4.2-1）。</li>
+                    <li>ベクトル場は接束の切断で、関数の導分と同じものである（Theorem 4.2-2）。</li>
+                    <li>写像で対応するベクトル場は、<InlineMath math="F" /> 関係として扱う（Definition 4.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

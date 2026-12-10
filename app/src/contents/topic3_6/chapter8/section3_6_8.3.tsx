@@ -98,7 +98,7 @@ export default function MotivationForWeakFormulation() {
             <ContentBox type="example" title="Example 8.3-3 (最良定数)">
                 <p><InlineMath math="(0, \pi)" /> 上の <InlineMath math="u = \sin x" /> では</p>
                 <BlockMath math="\int_0^\pi u^2\,dx = \int_0^\pi u'^2\,dx = \frac{\pi}{2}" />
-                <p>なので、比 <InlineMath math="\int u^2/\int u'^2" /> は 1 で、Proposition 8.3-2 の定数 <InlineMath math="\pi^2/2 \approx 4.93" /> よりかなり小さい。実際、<InlineMath math="u(0) = u(\pi) = 0" /> を満たす <InlineMath math="C^1" /> 級関数を正弦級数 <InlineMath math="u = \sum b_n\sin nx" /> に展開すると、パーセバルの等式（3-4 フーリエ解析）から</p>
+                <p>なので、比 <InlineMath math="\int u^2/\int u'^2" /> は 1 で、Proposition 8.3-2 の定数 <InlineMath math="\pi^2/2 \approx 4.93" /> よりかなり小さい。実際、<InlineMath math="u(0) = u(\pi) = 0" /> を満たす <InlineMath math="C^1" /> 級関数を正弦級数 <InlineMath math="u = \sum b_n\sin nx" /> に展開すると、パーセバルの等式（フーリエ解析）から</p>
                 <BlockMath math="\begin{aligned} \int_0^\pi u^2\,dx &= \frac{\pi}{2}\sum_{n \ge 1}b_n^2 \\ &\le \frac{\pi}{2}\sum_{n \ge 1}n^2b_n^2 = \int_0^\pi u'^2\,dx \end{aligned}" />
                 <p>である。よって最良定数は 1 で、<InlineMath math="\sin x" /> で等号が成り立つ。</p>
             </ContentBox>
@@ -108,7 +108,7 @@ export default function MotivationForWeakFormulation() {
             </p>
 
             <ContentBox type="remark" title="ラックス＝ミルグラムの定理と本コースの位置づけ">
-                <p>ポアンカレの不等式から、<InlineMath math="\langle u, v\rangle = \int\nabla u \cdot \nabla v\,dx" /> は <InlineMath math="H^1_0(\Omega)" /> の内積で、そのノルムは <InlineMath math="\|\cdot\|_{H^1}" /> と同等です。弱形式の右辺 <InlineMath math="\eta \mapsto \int f\eta" /> はこの内積について連続な線形汎関数なので、リースの表現定理（より一般にはラックス＝ミルグラムの定理）により、弱解がただ 1 つ存在します（4-1 関数解析）。こうして得た弱解が実際には滑らかであることは、ワイルの補題（3-5 微分方程式II Theorem 9.2-1）などの正則性理論で示されます。この「弱解の存在と正則性」の方法は偏微分方程式（5-2 偏微分方程式）の基本であり、最適化理論（A-9 最適化理論）や、弱形式を有限次元で近似する有限要素法（A-11 数値解析）にもつながっています。</p>
+                <p>ポアンカレの不等式から、<InlineMath math="\langle u, v\rangle = \int\nabla u \cdot \nabla v\,dx" /> は <InlineMath math="H^1_0(\Omega)" /> の内積で、そのノルムは <InlineMath math="\|\cdot\|_{H^1}" /> と同等です。弱形式の右辺 <InlineMath math="\eta \mapsto \int f\eta" /> はこの内積について連続な線形汎関数なので、リースの表現定理（より一般にはラックス＝ミルグラムの定理）により、弱解がただ 1 つ存在します（関数解析）。こうして得た弱解が実際には滑らかであることは、ワイルの補題（3-5 微分方程式II Theorem 9.2-1）などの正則性理論で示されます。この「弱解の存在と正則性」の方法は偏微分方程式の基本であり、最適化理論や、弱形式を有限次元で近似する有限要素法（数値解析）にもつながっています。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§8.3 のまとめ">

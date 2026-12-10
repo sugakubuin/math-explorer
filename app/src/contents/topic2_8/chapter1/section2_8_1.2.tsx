@@ -6,7 +6,7 @@ export default function ExamplesOfGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §1.1 で群を定義しました。抽象的な定義を使いこなすには、具体例を手元にたくさん持っておくことが大切です。本節では、数の加法群と乗法群、2-7 整数論I で学んだ剰余類から作られる群、行列の群、置換の群、そして既存の群から新しい群を作る直積を紹介します。ここで挙げた例は、以後の章でくり返し使います。
+                §1.1 で群を定義しました。抽象的な定義を使いこなすには、具体例を手元にたくさん持っておくことが大切です。本節では、数の加法群と乗法群、剰余類から作られる群、行列の群、置換の群、そして既存の群から新しい群を作る直積を紹介します。ここで挙げた例は、以後の章でくり返し使います。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -57,11 +57,11 @@ export default function ExamplesOfGroups() {
             <h2 className="text-2xl font-bold mt-8 mb-6">剰余類のなす群</h2>
 
             <p>
-                2-7 整数論I では、<InlineMath math="n" /> を法とする剰余類全体 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> に加法と乗法を定めました。加法だけに注目すると、これは有限群の重要な例になります。
+                整数論では、<InlineMath math="n" /> を法とする剰余類全体 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> に加法と乗法を定めました。加法だけに注目すると、これは有限群の重要な例になります。
             </p>
 
             <ContentBox type="example" title="Example 1.2-4 (剰余類の加法群)">
-                <p><InlineMath math="n" /> を正の整数とする。<InlineMath math="\mathbb{Z}/n\mathbb{Z} = \{\overline{0}, \overline{1}, \ldots, \overline{n-1}\}" /> は加法 <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> について位数 <InlineMath math="n" /> の群である。加法が代表の選び方によらないこと（well-defined であること）は 2-7 整数論I で示した。結合律は整数の加法から従い、<InlineMath math="\overline{0}" /> が単位元、<InlineMath math="\overline{a}" /> の逆元は <InlineMath math="\overline{-a}" /> である。<InlineMath math="n = 4" /> の演算表は次のとおりである。</p>
+                <p><InlineMath math="n" /> を正の整数とする。<InlineMath math="\mathbb{Z}/n\mathbb{Z} = \{\overline{0}, \overline{1}, \ldots, \overline{n-1}\}" /> は加法 <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> について位数 <InlineMath math="n" /> の群である。加法が代表の選び方によらないこと（well-defined であること）は合同式の基本性質である。結合律は整数の加法から従い、<InlineMath math="\overline{0}" /> が単位元、<InlineMath math="\overline{a}" /> の逆元は <InlineMath math="\overline{-a}" /> である。<InlineMath math="n = 4" /> の演算表は次のとおりである。</p>
                 <BlockMath math="\begin{array}{c|cccc} + & \overline{0} & \overline{1} & \overline{2} & \overline{3} \\ \hline \overline{0} & \overline{0} & \overline{1} & \overline{2} & \overline{3} \\ \overline{1} & \overline{1} & \overline{2} & \overline{3} & \overline{0} \\ \overline{2} & \overline{2} & \overline{3} & \overline{0} & \overline{1} \\ \overline{3} & \overline{3} & \overline{0} & \overline{1} & \overline{2} \end{array}" />
 
             </ContentBox>
@@ -71,7 +71,7 @@ export default function ExamplesOfGroups() {
             </p>
 
             <p>
-                次に乗法を考えます。<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> 全体は乗法で群になりませんが、逆元をもつ類だけを集めると群が得られます。2-7 整数論I で示したように、<InlineMath math="\overline{a}" /> が乗法の逆元をもつのは <InlineMath math="\gcd(a, n) = 1" /> のときです。
+                次に乗法を考えます。<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> 全体は乗法で群になりませんが、逆元をもつ類だけを集めると群が得られます。整数論でよく知られているように、<InlineMath math="\overline{a}" /> が乗法の逆元をもつのは <InlineMath math="\gcd(a, n) = 1" /> のときです。
             </p>
 
             <ContentBox type="definition" title="Definition 1.2-2 (既約剰余類群)">
@@ -99,8 +99,8 @@ export default function ExamplesOfGroups() {
 
             <ContentBox type="proof" title="Proof">
                 <p>まず、条件 <InlineMath math="\gcd(a, n) = 1" /> は代表の選び方によらない。<InlineMath math="a' = a + kn" /> なら、<InlineMath math="a'" /> と <InlineMath math="n" /> の公約数は <InlineMath math="a = a' - kn" /> も割り切り、逆も同様なので <InlineMath math="\gcd(a', n) = \gcd(a, n)" /> である。</p>
-                <p className="mt-2">演算で閉じていること：<InlineMath math="\gcd(a, n) = \gcd(b, n) = 1" /> なら <InlineMath math="\gcd(ab, n) = 1" /> である（2-7 整数論I の互いに素な整数の性質）。よって <InlineMath math="\overline{a}\,\overline{b} = \overline{ab} \in (\mathbb{Z}/n\mathbb{Z})^{\times}" /> である。</p>
-                <p className="mt-2">結合律：<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の乗法は結合的である（2-7 整数論I）。</p>
+                <p className="mt-2">演算で閉じていること：<InlineMath math="\gcd(a, n) = \gcd(b, n) = 1" /> なら <InlineMath math="\gcd(ab, n) = 1" /> である（整数論の互いに素な整数の性質）。よって <InlineMath math="\overline{a}\,\overline{b} = \overline{ab} \in (\mathbb{Z}/n\mathbb{Z})^{\times}" /> である。</p>
+                <p className="mt-2">結合律：<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の乗法は結合的である（整数論）。</p>
                 <p className="mt-2">単位元：<InlineMath math="\gcd(1, n) = 1" /> より <InlineMath math="\overline{1} \in (\mathbb{Z}/n\mathbb{Z})^{\times}" /> であり、これが単位元である。</p>
                 <p className="mt-2">逆元：<InlineMath math="\gcd(a, n) = 1" /> なら、ベズーの等式により <InlineMath math="ax + ny = 1" /> となる整数 <InlineMath math="x, y" /> がある。このとき <InlineMath math="\overline{a}\,\overline{x} = \overline{1 - ny} = \overline{1}" /> である。さらに <InlineMath math="x" /> と <InlineMath math="n" /> の公約数は <InlineMath math="ax + ny = 1" /> を割り切るので <InlineMath math="\gcd(x, n) = 1" />、すなわち <InlineMath math="\overline{x} \in (\mathbb{Z}/n\mathbb{Z})^{\times}" /> であり、<InlineMath math="\overline{x}" /> が <InlineMath math="\overline{a}" /> の逆元である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -113,7 +113,7 @@ export default function ExamplesOfGroups() {
             <h2 className="text-2xl font-bold mt-8 mb-6">一般線形群と対称群</h2>
 
             <p>
-                これまでの例はすべて、演算の順序を入れ替えても結果が変わりませんでした。ここからは、演算の順序が意味をもつ群を二つ紹介します。一つ目は行列の群です。行列式の性質は 1-1 線形代数学I の結果を使います。
+                これまでの例はすべて、演算の順序を入れ替えても結果が変わりませんでした。ここからは、演算の順序が意味をもつ群を二つ紹介します。一つ目は行列の群です。行列式の性質は線形代数学の結果を使います。
             </p>
 
             <ContentBox type="definition" title="Definition 1.2-3 (一般線形群)">
@@ -166,7 +166,7 @@ export default function ExamplesOfGroups() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>全単射の合成は全単射なので、合成は <InlineMath math="S_X" /> 上の二項演算である。写像の合成は結合的であり、恒等写像 <InlineMath math="\mathrm{id}_X" /> は全単射で <InlineMath math="\sigma \circ \mathrm{id}_X = \mathrm{id}_X \circ \sigma = \sigma" /> をみたす。全単射 <InlineMath math="\sigma" /> には逆写像 <InlineMath math="\sigma^{-1}" /> があり、これも全単射で <InlineMath math="\sigma \circ \sigma^{-1} = \sigma^{-1} \circ \sigma = \mathrm{id}_X" /> をみたす（以上は 2-4 素朴集合論の結果）。よって <InlineMath math="S_X" /> は群である。</p>
+                <p>全単射の合成は全単射なので、合成は <InlineMath math="S_X" /> 上の二項演算である。写像の合成は結合的であり、恒等写像 <InlineMath math="\mathrm{id}_X" /> は全単射で <InlineMath math="\sigma \circ \mathrm{id}_X = \mathrm{id}_X \circ \sigma = \sigma" /> をみたす。全単射 <InlineMath math="\sigma" /> には逆写像 <InlineMath math="\sigma^{-1}" /> があり、これも全単射で <InlineMath math="\sigma \circ \sigma^{-1} = \sigma^{-1} \circ \sigma = \mathrm{id}_X" /> をみたす（以上は素朴集合論の結果）。よって <InlineMath math="S_X" /> は群である。</p>
                 <p className="mt-2"><InlineMath math="\sigma \in S_n" /> を定めるには、<InlineMath math="\sigma(1)" /> を <InlineMath math="n" /> 通り、<InlineMath math="\sigma(2)" /> を <InlineMath math="\sigma(1)" /> 以外の <InlineMath math="n - 1" /> 通り、と順に選べばよい。<InlineMath math="\sigma(n)" /> は残りの 1 通りに決まり、こうして選んだ写像は単射なので全単射である。したがって <InlineMath math="|S_n| = n(n-1) \cdots 1 = n!" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

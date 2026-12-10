@@ -151,7 +151,7 @@ export default function BezoutsIdentityProof() {
             </p>
 
             <ContentBox type="remark" title="ベズーの等式の名前と一般化">
-                <p>この等式は18世紀フランスの数学者ベズーの名で呼ばれますが、整数についての主張は17世紀にバシェがすでに述べていました。ベズーの功績は、同じ主張を多項式に拡張したことです。整数の集合 <InlineMath math="a\mathbb{Z} + b\mathbb{Z} = \{ax + by \mid x, y \in \mathbb{Z}\}" /> を考えると、ベズーの等式と Corollary 2.1-1 は、この集合が <InlineMath math="\gcd(a, b)" /> の倍数全体 <InlineMath math="\gcd(a, b)\mathbb{Z}" /> に一致することを意味します。このような「足し算と整数倍で閉じた集合」はイデアルと呼ばれ、3-9 環論で中心的な役割を果たします。</p>
+                <p>この等式は18世紀フランスの数学者ベズーの名で呼ばれますが、整数についての主張は17世紀にバシェがすでに述べていました。ベズーの功績は、同じ主張を多項式に拡張したことです。整数の集合 <InlineMath math="a\mathbb{Z} + b\mathbb{Z} = \{ax + by \mid x, y \in \mathbb{Z}\}" /> を考えると、ベズーの等式と Corollary 2.1-1 は、この集合が <InlineMath math="\gcd(a, b)" /> の倍数全体 <InlineMath math="\gcd(a, b)\mathbb{Z}" /> に一致することを意味します。このような「足し算と整数倍で閉じた集合」はイデアルと呼ばれ、環論で中心的な役割を果たします。</p>
 
             </ContentBox>
 

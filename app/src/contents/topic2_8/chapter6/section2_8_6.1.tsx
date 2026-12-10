@@ -152,7 +152,7 @@ export default function FirstIsomorphismTheorem() {
             <ContentBox type="remark" title="準同型定理を図式で見る">
                 <p>Theorem 6.1-1 の分解 <InlineMath math="f = \iota \circ \bar{f} \circ \pi" /> は、</p>
                 <BlockMath math="G \xrightarrow{\ \pi\ } G/\mathrm{Ker}\, f \xrightarrow{\ \bar{f}\ } \mathrm{Im}\, f \xrightarrow{\ \iota\ } G'" />
-                <p className="mt-2">という三段階の写像の合成として表せます。一段目は「核をつぶす全射」、二段目は「同型」、三段目は「単射な埋め込み」です。どんな準同型も、全射・同型・単射の三つに分解できるわけです。この形の定理は、ベクトル空間の線形写像（次元定理）、環の準同型（3-9 環論）など、代数のあらゆる場面で同じ形で現れます。</p>
+                <p className="mt-2">という三段階の写像の合成として表せます。一段目は「核をつぶす全射」、二段目は「同型」、三段目は「単射な埋め込み」です。どんな準同型も、全射・同型・単射の三つに分解できるわけです。この形の定理は、ベクトル空間の線形写像（次元定理）、環の準同型（環論）など、代数のあらゆる場面で同じ形で現れます。</p>
 
             </ContentBox>
 

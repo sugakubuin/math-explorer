@@ -6,7 +6,7 @@ export default function ApplicationsOfLagrangeTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §3.2 のラグランジュの定理は、群の位数という一つの数から群の構造について多くの情報を引き出します。本節では、位数が素数の群や位数 <InlineMath math="4" /> の群の構造を決定し、位数が偶数の群には位数 <InlineMath math="2" /> の元があることを示します。さらに、2-7 整数論I で学んだオイラーの定理とフェルマーの小定理が、ラグランジュの定理の帰結として一行で証明できることを見ます。
+                §3.2 のラグランジュの定理は、群の位数という一つの数から群の構造について多くの情報を引き出します。本節では、位数が素数の群や位数 <InlineMath math="4" /> の群の構造を決定し、位数が偶数の群には位数 <InlineMath math="2" /> の元があることを示します。さらに、整数論のオイラーの定理とフェルマーの小定理が、ラグランジュの定理の帰結として一行で証明できることを見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -116,7 +116,7 @@ export default function ApplicationsOfLagrangeTheorem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">フェルマーの小定理とオイラーの定理</h2>
 
             <p>
-                2-7 整数論I では、剰余の並べ替えという巧妙な議論でオイラーの定理を証明しました。群論の言葉では、これは既約剰余類群にラグランジュの定理を適用しただけのことになります。
+                オイラーの定理には、剰余の並べ替えという巧妙な議論による証明があります。群論の言葉では、これは既約剰余類群にラグランジュの定理を適用しただけのことになります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.3-2 (オイラーの定理)">
@@ -176,7 +176,7 @@ export default function ApplicationsOfLagrangeTheorem() {
             </p>
 
             <ContentBox type="remark" title="群論から見た合同式">
-                <p>2-7 整数論I では、オイラーの定理を「既約剰余系の各元に <InlineMath math="a" /> を掛けても既約剰余系が並べ替わるだけ」という議論で示しました。この並べ替えは、Proposition 1.4-8 で見た演算表の行がラテン方陣になる性質そのものです。ラグランジュの定理を経由すると、この議論は「有限群の元の位数は群の位数を割り切る」という一般的な事実の特別な場合になります。整数論の具体的な計算が、群という抽象的な枠組みで統一的に理解できるのです。</p>
+                <p>整数論では、オイラーの定理を「既約剰余系の各元に <InlineMath math="a" /> を掛けても既約剰余系が並べ替わるだけ」という議論で示しました。この並べ替えは、Proposition 1.4-8 で見た演算表の行がラテン方陣になる性質そのものです。ラグランジュの定理を経由すると、この議論は「有限群の元の位数は群の位数を割り切る」という一般的な事実の特別な場合になります。整数論の具体的な計算が、群という抽象的な枠組みで統一的に理解できるのです。</p>
 
             </ContentBox>
 

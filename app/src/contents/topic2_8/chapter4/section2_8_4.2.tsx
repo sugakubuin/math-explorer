@@ -6,7 +6,7 @@ export default function QuotientGroups() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                2-7 整数論I では、整数を <InlineMath math="n" /> で割った余りで分類し、剰余類どうしの和を <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> と定めて <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> を作りました。本節では、この構成を一般の群に拡張します。正規部分群 <InlineMath math="N" /> の剰余類全体 <InlineMath math="G/N" /> に、代表元の積で演算を定めると群になります。この群を商群といい、§4.1 で導入した正規性がまさにこの構成のための条件であることがわかります。
+                整数論では、整数を <InlineMath math="n" /> で割った余りで分類し、剰余類どうしの和を <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> と定めて <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> を作りました。本節では、この構成を一般の群に拡張します。正規部分群 <InlineMath math="N" /> の剰余類全体 <InlineMath math="G/N" /> に、代表元の積で演算を定めると群になります。この群を商群といい、§4.1 で導入した正規性がまさにこの構成のための条件であることがわかります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -78,7 +78,7 @@ export default function QuotientGroups() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 4.2-2 (<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> は商群)</span>}>
-                <p><InlineMath math="\mathbb{Z}" /> はアーベル群なので、<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" /> である（Proposition 4.1-2）。商群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の元は剰余類 <InlineMath math="a + n\mathbb{Z} = \overline{a}" /> であり、演算は <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> である。これは 2-7 整数論I で定めた剰余類の加法と一致する。たとえば <InlineMath math="n = 5" /> では <InlineMath math="\overline{3} + \overline{4} = \overline{7} = \overline{2}" /> である。</p>
+                <p><InlineMath math="\mathbb{Z}" /> はアーベル群なので、<InlineMath math="n\mathbb{Z} \trianglelefteq \mathbb{Z}" /> である（Proposition 4.1-2）。商群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の元は剰余類 <InlineMath math="a + n\mathbb{Z} = \overline{a}" /> であり、演算は <InlineMath math="\overline{a} + \overline{b} = \overline{a + b}" /> である。これは通常の剰余類の加法と一致する。たとえば <InlineMath math="n = 5" /> では <InlineMath math="\overline{3} + \overline{4} = \overline{7} = \overline{2}" /> である。</p>
 
             </ContentBox>
 

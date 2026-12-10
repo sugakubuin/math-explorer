@@ -114,7 +114,7 @@ export default function CorrespondenceAndChineseRemainder() {
             </p>
 
             <ContentBox type="remark" title="ラグランジュ補間とオイラー関数">
-                <p>体 <InlineMath math="F" /> の相異なる元 <InlineMath math="c_1, \ldots, c_n" /> について、イデアル <InlineMath math="(x - c_i)" /> は互いに素です。中国剰余定理を <InlineMath math="F[x]" /> に適用すると、任意の値 <InlineMath math="b_i" /> について <InlineMath math="f(c_i) = b_i" /> となる多項式が存在することが分かります。これはラグランジュ補間に他なりません。また <InlineMath math="\gcd(m, n) = 1" /> のとき、<InlineMath math="\mathbb{Z}/mn\mathbb{Z} \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}" /> の単元群を比べると、オイラー関数の乗法性 <InlineMath math="\varphi(mn) = \varphi(m)\varphi(n)" />（2-7 整数論I）が得られます。</p>
+                <p>体 <InlineMath math="F" /> の相異なる元 <InlineMath math="c_1, \ldots, c_n" /> について、イデアル <InlineMath math="(x - c_i)" /> は互いに素です。中国剰余定理を <InlineMath math="F[x]" /> に適用すると、任意の値 <InlineMath math="b_i" /> について <InlineMath math="f(c_i) = b_i" /> となる多項式が存在することが分かります。これはラグランジュ補間に他なりません。また <InlineMath math="\gcd(m, n) = 1" /> のとき、<InlineMath math="\mathbb{Z}/mn\mathbb{Z} \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}" /> の単元群を比べると、オイラー関数の乗法性 <InlineMath math="\varphi(mn) = \varphi(m)\varphi(n)" />（整数論）が得られます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

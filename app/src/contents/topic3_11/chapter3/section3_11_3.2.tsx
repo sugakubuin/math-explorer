@@ -117,7 +117,7 @@ export default function TensorAlgebra() {
                     <li><InlineMath math="v \otimes v" /> で割ると外積代数 <InlineMath math="\Lambda(V)" />（Chapter 4）。</li>
                     <li>二次形式 <InlineMath math="q" /> について <InlineMath math="v \otimes v - q(v)" /> で割るとクリフォード代数 <InlineMath math="\mathrm{Cl}(V, q)" />。</li>
                 </ul>
-                <p className="mt-2">対称代数とクリフォード代数は多重線形代数学II（4-14）で詳しく扱います。それぞれの代数の普遍性は、Theorem 3.2-1 の普遍性から「関係式を満たす写像に限る」ことで導かれます。</p>
+                <p className="mt-2">対称代数とクリフォード代数はより進んだ多重線形代数学で詳しく扱います。それぞれの代数の普遍性は、Theorem 3.2-1 の普遍性から「関係式を満たす写像に限る」ことで導かれます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.2 のまとめ">

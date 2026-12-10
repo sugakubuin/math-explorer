@@ -45,7 +45,7 @@ export default function CompletenessAndBanachSpaces() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.1-2 (一様ノルムでの絶対収束)">
-                <p><InlineMath math="C[0,1]" /> で <InlineMath math="x_k(t) = t^k / k^2" /> とする。<InlineMath math="\|x_k\|_\infty = 1/k^2" /> なので <InlineMath math="\displaystyle \sum_k \|x_k\|_\infty < \infty" /> であり、級数 <InlineMath math="\displaystyle \sum_k x_k" /> は絶対収束する。これは 2-3 実解析のワイエルシュトラスの <InlineMath math="M" /> 判定法の状況である。</p>
+                <p><InlineMath math="C[0,1]" /> で <InlineMath math="x_k(t) = t^k / k^2" /> とする。<InlineMath math="\|x_k\|_\infty = 1/k^2" /> なので <InlineMath math="\displaystyle \sum_k \|x_k\|_\infty < \infty" /> であり、級数 <InlineMath math="\displaystyle \sum_k x_k" /> は絶対収束する。これは実解析のワイエルシュトラスの <InlineMath math="M" /> 判定法の状況である。</p>
             </ContentBox>
             <p className="leading-relaxed">次の定理は、<InlineMath math="L^p" /> などの完備性を示すときの標準的な道具になります。</p>
 

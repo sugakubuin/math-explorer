@@ -119,7 +119,7 @@ export default function IsometryGroupAndSymmetry() {
             </p>
 
             <ContentBox type="remark" title="二面体群の記号と無限離散群">
-                <p>この章では位数 <InlineMath math="2n" /> の二面体群を <InlineMath math="D_n" /> と書きます（本によっては <InlineMath math="D_{2n}" /> と書きます）。図形が有界でなければ対称性群は無限群になりえます。平行移動を含む無限離散群の分類には、帯模様（フリーズ群，7 種類）、壁紙模様（壁紙群，17 種類）、結晶（空間群，230 種類）があります。群論の基礎は 2-8 群論I で学びます。</p>
+                <p>この章では位数 <InlineMath math="2n" /> の二面体群を <InlineMath math="D_n" /> と書きます（本によっては <InlineMath math="D_{2n}" /> と書きます）。図形が有界でなければ対称性群は無限群になりえます。平行移動を含む無限離散群の分類には、帯模様（フリーズ群，7 種類）、壁紙模様（壁紙群，17 種類）、結晶（空間群，230 種類）があります。群論の基礎は群論で学びます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

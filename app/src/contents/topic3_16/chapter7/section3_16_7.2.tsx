@@ -44,7 +44,7 @@ export default function MonadsFromAdjunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.2-3 (ガロア接続の閉包)">
-                <p>ガロア接続 <InlineMath math="(f, g)" /> のモナドは、閉包作用素 <InlineMath math="g f" /> である。体の拡大のガロア対応（3-10 体論I）では、中間体や部分群を2回対応させる操作がこれにあたり、ガロア拡大では恒等写像になる。</p>
+                <p>ガロア接続 <InlineMath math="(f, g)" /> のモナドは、閉包作用素 <InlineMath math="g f" /> である。体の拡大のガロア対応（体論）では、中間体や部分群を2回対応させる操作がこれにあたり、ガロア拡大では恒等写像になる。</p>
             </ContentBox>
             <p className="leading-relaxed">異なる随伴が、同じモナドを与えることもあります。たとえば、<InlineMath math="\mathcal{D}" /> を、<InlineMath math="FA" /> の形の対象からなる充満部分圏に取り替えても、<InlineMath math="GF" /> は変わりません。では、与えられたモナドは、すべて随伴から得られるのでしょうか。</p>
 

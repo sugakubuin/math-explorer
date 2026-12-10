@@ -93,7 +93,7 @@ export default function PermutationDeterminant() {
             <p className="leading-relaxed">この命題により、列についての余因子展開も正しいことがわかります。</p>
 
             <ContentBox type="remark" title="定義の選び方">
-                <p>多くの教科書は、置換の和 <InlineMath math="D(A)" /> を行列式の定義とします。計算には余因子展開や掃き出し法が便利で、理論には置換の公式が便利です。項は <InlineMath math="n!" /> 個あるので、大きな行列の計算にこの公式を直接使うことはありません。置換と符号は、2-8 群論I の対称群と交代群で改めて扱います。</p>
+                <p>多くの教科書は、置換の和 <InlineMath math="D(A)" /> を行列式の定義とします。計算には余因子展開や掃き出し法が便利で、理論には置換の公式が便利です。項は <InlineMath math="n!" /> 個あるので、大きな行列の計算にこの公式を直接使うことはありません。置換と符号は、群論の対称群と交代群で改めて扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

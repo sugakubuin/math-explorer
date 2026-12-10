@@ -85,7 +85,7 @@ export default function SubmodulesAndQuotients() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>加法群についての第一同型定理（2-8 群論I）より、<InlineMath math="\bar{f}" /> は well-defined な加法群の同型である。スカラー倍については</p>
+                <p>加法群についての第一同型定理（群論）より、<InlineMath math="\bar{f}" /> は well-defined な加法群の同型である。スカラー倍については</p>
                 <BlockMath math="\bar{f}(r(m + \ker f)) = \bar{f}(rm + \ker f) = f(rm) = rf(m)" />
                 <p>なので、<InlineMath math="\bar{f}" /> は <InlineMath math="R" />-加群の同型である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

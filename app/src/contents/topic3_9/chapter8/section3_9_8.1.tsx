@@ -96,7 +96,7 @@ export default function MultivariablePolynomialRings() {
             </p>
 
             <ContentBox type="remark" title="多項式と図形">
-                <p>多項式の組 <InlineMath math="f_1, \ldots, f_k \in \mathbb{C}[x_1, \ldots, x_n]" /> の共通零点の集合を代数多様体といいます。たとえば <InlineMath math="x^2 + y^2 - 1" /> の零点集合は円です。零点集合は多項式そのものではなく、それらが生成するイデアル <InlineMath math="(f_1, \ldots, f_k)" /> だけで決まるので、図形の性質をイデアルの性質として調べることができます。Example 8.1-3 のイデアル <InlineMath math="(x, y)" /> は原点に対応する極大イデアルです。この方向は 4-13 代数幾何I で展開されます。</p>
+                <p>多項式の組 <InlineMath math="f_1, \ldots, f_k \in \mathbb{C}[x_1, \ldots, x_n]" /> の共通零点の集合を代数多様体といいます。たとえば <InlineMath math="x^2 + y^2 - 1" /> の零点集合は円です。零点集合は多項式そのものではなく、それらが生成するイデアル <InlineMath math="(f_1, \ldots, f_k)" /> だけで決まるので、図形の性質をイデアルの性質として調べることができます。Example 8.1-3 のイデアル <InlineMath math="(x, y)" /> は原点に対応する極大イデアルです。この方向は代数幾何で展開されます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

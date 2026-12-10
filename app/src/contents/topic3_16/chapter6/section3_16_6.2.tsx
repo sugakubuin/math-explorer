@@ -23,7 +23,7 @@ export default function ExamplesOfAdjunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-2 (商体)">
-                <p>整域と単射な環準同型の圏をとり、体の圏からこの圏への包含関手を考える。整域 <InlineMath math="R" /> から商体への埋め込み <InlineMath math="R \to \mathrm{Frac}(R)" /> は普遍射である。体 <InlineMath math="K" /> への単射準同型は、<InlineMath math="a / b \mapsto f(a) f(b)^{-1}" /> としてただ一通りに拡張できる（3-9 環論）。よって商体をとる操作は、包含の左随伴である。単射に限らないと、この式が定義できない。</p>
+                <p>整域と単射な環準同型の圏をとり、体の圏からこの圏への包含関手を考える。整域 <InlineMath math="R" /> から商体への埋め込み <InlineMath math="R \to \mathrm{Frac}(R)" /> は普遍射である。体 <InlineMath math="K" /> への単射準同型は、<InlineMath math="a / b \mapsto f(a) f(b)^{-1}" /> としてただ一通りに拡張できる（環論）。よって商体をとる操作は、包含の左随伴である。単射に限らないと、この式が定義できない。</p>
             </ContentBox>
             <p className="leading-relaxed">忘却関手が、左と右の両方の随伴をもつこともあります。</p>
 
@@ -78,7 +78,7 @@ export default function ExamplesOfAdjunctions() {
                 <p>射影 <InlineMath math="p \colon X \times Y \to X" /> の逆像 <InlineMath math="p^{-1} \colon \mathcal{P}(X) \to \mathcal{P}(X \times Y)" /> を考える。<InlineMath math="R \subset X \times Y" /> に対し、<InlineMath math="\exists R = \{x \mid \exists y\, (x, y) \in R\}" />、<InlineMath math="\forall R = \{x \mid \forall y\, (x, y) \in R\}" /> とおく。次の同値により <InlineMath math="\exists \dashv p^{-1} \dashv \forall" /> である。</p>
                 <BlockMath math="\begin{aligned} \exists R \subset S &\iff R \subset p^{-1} S, \\ S \subset \forall R &\iff p^{-1} S \subset R \end{aligned}" />
             </ContentBox>
-            <p className="leading-relaxed">存在量化子と全称量化子（3-15 数理論理学I）は、変数を増やす操作の左右の随伴だったのです。</p>
+            <p className="leading-relaxed">存在量化子と全称量化子（数理論理学）は、変数を増やす操作の左右の随伴だったのです。</p>
             <p className="leading-relaxed">極限と余極限も随伴の言葉で表せます。直積をもつ圏では、<InlineMath math="X" /> を <InlineMath math="(X, X)" /> に送る対角関手 <InlineMath math="\Delta \colon \mathcal{C} \to \mathcal{C} \times \mathcal{C}" /> について、次の全単射が普遍性そのものです。</p>
             <BlockMath math="\begin{aligned} &\mathrm{Hom}_{\mathcal{C} \times \mathcal{C}}(\Delta X, (A, B)) \\ &\quad \cong \mathrm{Hom}_{\mathcal{C}}(X, A \times B) \end{aligned}" />
             <p className="leading-relaxed">すなわち直積は <InlineMath math="\Delta" /> の右随伴であり、余積は左随伴です。</p>

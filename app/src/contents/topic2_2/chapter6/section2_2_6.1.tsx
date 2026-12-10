@@ -95,7 +95,7 @@ export default function HessianMatrixDefinition() {
             <ContentBox type="remark" title="対称行列であることの絶大な恩恵">
                 <p className="leading-relaxed">
                     ヘッセ行列が対称行列になることは、線形代数学の観点から決定的な意味を持ちます。
-                    2-1 線形代数学II で学ぶ「<strong>実対称行列のスペクトル定理</strong>」（Theorem 11.3-1）により、
+                    線形代数学の「<strong>実対称行列のスペクトル定理</strong>」（2-1 線形代数学II の Theorem 11.3-1）により、
                     要素が実数の対称行列は、<strong>必ず直交行列によって対角化可能であり、すべての固有値が実数になる</strong>ことが保証されているからです。
                 </p>
                 <p className="leading-relaxed mt-2">

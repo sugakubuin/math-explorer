@@ -50,7 +50,7 @@ export default function EllipticRegularity() {
             </p>
 
             <ContentBox type="remark" title="一般の楕円型正則性">
-                <p>ポアソン方程式 <InlineMath math="\Delta u = f" /> では、<InlineMath math="f \in H^k" /> なら局所的に <InlineMath math="u \in H^{k+2}" /> となり、解は右辺より 2 階分滑らかです。ただし <InlineMath math="f" /> が連続というだけでは <InlineMath math="u \in C^2" /> とは限らず、<InlineMath math="f" /> にヘルダー連続性を仮定する必要があります（シャウダー理論）。これらは偏微分方程式（5-2）で扱います。</p>
+                <p>ポアソン方程式 <InlineMath math="\Delta u = f" /> では、<InlineMath math="f \in H^k" /> なら局所的に <InlineMath math="u \in H^{k+2}" /> となり、解は右辺より 2 階分滑らかです。ただし <InlineMath math="f" /> が連続というだけでは <InlineMath math="u \in C^2" /> とは限らず、<InlineMath math="f" /> にヘルダー連続性を仮定する必要があります（シャウダー理論）。これらは偏微分方程式で扱います。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

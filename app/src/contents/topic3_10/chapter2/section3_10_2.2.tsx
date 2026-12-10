@@ -99,7 +99,7 @@ export default function SeparablePolynomialsAndExtensions() {
             </p>
 
             <ContentBox type="remark" title="分離性の推移性">
-                <p><InlineMath math="K/E" /> と <InlineMath math="E/F" /> がともに分離拡大なら <InlineMath math="K/F" /> も分離拡大である、という推移性も成り立ちます。また、分離的な元 <InlineMath math="\alpha_1, \ldots, \alpha_n" /> を添加した <InlineMath math="F(\alpha_1, \ldots, \alpha_n)/F" /> は分離拡大になります。これらの証明には「分離次数」という概念が必要なので、4-11 体論II で扱います。標数 0 や有限体の上ではすべての代数拡大が分離的なので（§2.3）、本コースで扱う例ではこれらの事実を使わずに済みます。</p>
+                <p><InlineMath math="K/E" /> と <InlineMath math="E/F" /> がともに分離拡大なら <InlineMath math="K/F" /> も分離拡大である、という推移性も成り立ちます。また、分離的な元 <InlineMath math="\alpha_1, \ldots, \alpha_n" /> を添加した <InlineMath math="F(\alpha_1, \ldots, \alpha_n)/F" /> は分離拡大になります。これらの証明には「分離次数」という概念が必要なので、より進んだ体論で扱います。標数 0 や有限体の上ではすべての代数拡大が分離的なので（§2.3）、本コースで扱う例ではこれらの事実を使わずに済みます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

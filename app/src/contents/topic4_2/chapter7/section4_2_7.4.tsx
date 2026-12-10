@@ -2,145 +2,102 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function NevanlinnaTheory() {
+export default function MittagLefflerTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                ピカールの定理は「各値を無限回取るか、全く取らないか」という定性的な（有無に関する）結果でした。しかし、「ある値は他の値よりも頻繁に取るのではないか？」という疑問が自然に湧きます。1920年代にロルフ・ネヴァンリンナ（Rolf Nevanlinna）によって構築された値分布理論（ネヴァンリンナ理論）は、この「値を取る頻度」を定量的に測り、ピカールの定理を計算可能な等式や不等式の形へと飛躍的に発展させました。本コースでの詳細は割愛しますが、その思想の入り口だけを展望します。
-            </p>
+            <p className="leading-relaxed">ワイエルシュトラスの定理は零点を指定しました。今度は極と、その近くでの発散の仕方（主要部）を指定します。ミッタク＝レフラーの定理は、そのような有理型関数がいつでも作れることを述べます。有理関数の部分分数分解の無限版です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ネヴァンリンナの特性関数</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定理と証明</h2>
 
-            <p>
-                有理型関数 <InlineMath math="f(z)" /> が値 <InlineMath math="a" /> （方程式 <InlineMath math="f(z) = a" /> の解）にどれだけ執着するかを測るために、ネヴァンリンナは2つの測定基準を導入し、それらを足し合わせて関数の全体的な「複雑さ」である特性関数を定義しました。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 7.4-1 (<b>ネヴァンリンナの特性関数</b>)</span>}>
-                <p>
-                    有理型関数 <InlineMath math="f(z)" /> と複素数 <InlineMath math="a \in \mathbb{C}" />（および <InlineMath math="a = \infty" />）に対して、半径 <InlineMath math="r" /> の円板に対する以下の量を定義する。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li>
-                        <b>計数関数（Counting function）</b> <InlineMath math="N(r, a)" />：<br/>
-                        円板 <InlineMath math="|z| \leq r" /> 内にある <InlineMath math="f(z) = a" /> の根の数を、原点からの距離で対数的に重み付けして足し合わせたもの（ジェンセンの公式の右辺に現れる量）。これは「<InlineMath math="f(z)" /> が厳密に値 <InlineMath math="a" /> を取る頻度」を測る。
-                    </li>
-                    <li>
-                        <b>近接関数（Proximity function）</b> <InlineMath math="m(r, a)" />：<br/>
-                        円周 <InlineMath math="|z| = r" /> 上において、<InlineMath math="f(z)" /> が値 <InlineMath math="a" /> に「どれだけ接近しているか」の度合いを、特異なログ積分を用いて測る。
-                    </li>
-                </ol>
-                <p>
-                    これらを足し合わせたものを、<b>ネヴァンリンナの特性関数（Nevanlinna characteristic function）</b>という。
-                </p>
-                <BlockMath math="T(r, f) = m(r, \infty) + N(r, \infty)" />
-                <p>
-                    （一般的には <InlineMath math="a = \infty" /> を基準の特性関数とする）。この <InlineMath math="T(r, f)" /> は半径 <InlineMath math="r" /> と共に単調増加し、関数の発散・増大の度合いを正確に記述する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.4-1">
-                <p>
-                    指数関数 <InlineMath math="f(z) = e^z" /> について計算すると、漸近的に
-                </p>
-                <BlockMath math="T(r, e^z) \sim \frac{r}{\pi}" />
-                <p>
-                    となります。関数が複雑（位数が高い）であるほど、この <InlineMath math="T(r, f)" /> は <InlineMath math="r \to \infty" /> で速く増大します。
-                </p>
-            </ContentBox>
-
-            <p>
-                重要なのは、特定の点に命中しなくても「かすって」いれば近接関数 <InlineMath math="m(r, a)" /> が大きくなり、逆に命中していれば計数関数 <InlineMath math="N(r, a)" /> が大きくなるため、和をとるとどんな <InlineMath math="a" /> を狙っても結果的に総量が変わらないように見える点です。
-            </p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">ネヴァンリンナの基本定理</h2>
-
-            <p>
-                この直感を厳密な等式と不等式に落とし込んだものが、2つの基本定理です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.4-1 (ネヴァンリンナの第一基本定理)">
-                <p>
-                    任意の定数でない有理型関数 <InlineMath math="f(z)" /> と任意の複素数 <InlineMath math="a \in \hat{\mathbb{C}}" /> について、
-                </p>
-                <BlockMath math="m(r, a) + N(r, a) = T(r, f) + O(1)" />
-                <p>
-                    が成り立つ（<InlineMath math="O(1)" /> は <InlineMath math="r" /> に依存しない有界な誤差項）。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.4-1 (ミッタク＝レフラーの定理)">
+                <p>相異なる点 <InlineMath math="b_n" /> が <InlineMath math="|b_n| \to \infty" /> を満たし、<InlineMath math="P_n" /> を定数項のない多項式とする。<InlineMath math="\mathbb{C}" /> 上の有理型関数で、極が <InlineMath math="b_n" /> のみで、<InlineMath math="b_n" /> における主要部が</p>
+                <BlockMath math="P_n\left(\frac{1}{z - b_n}\right)" />
+                <p>となるものが存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （概略）この定理は、関数 <InlineMath math="f(z) - a" /> に対してジェンセンの公式（対数関数の周回積分に関する公式）を適用するだけで直接的に導出されます。本質的には「関数の最大値の増大」と「零点や極の数」を結びつける等式であると言えます。
-                </p>
+                <p><InlineMath math="b_n \ne 0" /> としてよい（原点の分は最後に加える）。<InlineMath math="R_n(z) = P_n(1/(z-b_n))" /> は <InlineMath math="|z| < |b_n|" /> で正則だから、テイラー多項式 <InlineMath math="Q_n" /> を、<InlineMath math="|z| \le |b_n|/2" /> で <InlineMath math="|R_n - Q_n| < 2^{-n}" /> となるようにとれる。</p>
+                <BlockMath math="f = \sum_{n=1}^\infty (R_n - Q_n)" />
+                <p>とする。<InlineMath math="|z| \le r" /> では、<InlineMath math="|b_n| \ge 2r" /> となる項の和は一様収束して正則で、残りは有限個の有理関数である。よって <InlineMath math="f" /> は求める主要部をもつ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="Q_n" /> は収束を作るための補正項です。主要部は変えません。与えられた主要部をもつ関数は、整関数の差を除いて一意です。</p>
 
-            <ContentBox type="remark" title="第一基本定理の意味">
-                <p>
-                    この定理は「関数 <InlineMath math="f(z)" /> は、<b>すべての値を全く等しい頻度（総量 <InlineMath math="T(r,f)" />）で追いかけている</b>」という衝撃的な事実を示しています。厳密に命中しなかった分（<InlineMath math="N" /> が少ない）は、カスリ続けた分（<InlineMath math="m" /> が大きい）で完全に補われます。
-                </p>
+            <ContentBox type="example" title="Example 7.4-1 (整数点の2位の極)">
+                <p><InlineMath math="b_n = n" />、主要部 <InlineMath math="1/(z-n)^2" /> の場合は補正なしで収束し、<InlineMath math="\displaystyle \sum_{n \in \mathbb{Z}} (z-n)^{-2}" /> が解である。</p>
             </ContentBox>
+            <p className="leading-relaxed">この級数は、三角関数で表せます。</p>
 
-            <p>
-                では、ピカールの定理のように「完全に命中しない（例外値）」はどうなっているのでしょうか。それを制御するのが第二基本定理です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.4-2 (ネヴァンリンナの第二基本定理)">
-                <p>
-                    相異なる任意の <InlineMath math="q" /> 個の値 <InlineMath math="a_1, a_2, \dots, a_q \in \hat{\mathbb{C}}" /> を選んだとき、
-                </p>
-                <BlockMath math="(q - 2) T(r, f) \leq \sum_{k=1}^q N(r, a_k) + S(r, f)" />
-                <p>
-                    が成り立つ。ここで <InlineMath math="S(r, f)" /> は <InlineMath math="T(r, f)" /> に比べて十分遅く増大する誤差項（「対数微分の補題」により制御されるもの）である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 7.4-1 (部分分数展開)">
+                <p>整数でない <InlineMath math="z" /> で次が成り立つ。</p>
+                <BlockMath math="\frac{\pi^2}{\sin^2\pi z} = \sum_{n=-\infty}^{\infty}\frac{1}{(z-n)^2}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    証明はこの分野のハイライトであり、対数微分 <InlineMath math="f'/f" /> の近接関数を注意深く評価すること（対数微分の補題）から構成されますが、専門的すぎるため本コースの範囲外とします。
-                </p>
+                <p>右辺を <InlineMath math="S(z)" />、差を <InlineMath math="h = \pi^2/\sin^2\pi z - S" /> とする。両辺とも周期 <InlineMath math="1" /> をもち、整数点での主要部は <InlineMath math="1/(z-n)^2" /> で一致するから、<InlineMath math="h" /> は整関数である。<InlineMath math="0 \le \mathrm{Re}\,z \le 1" />、<InlineMath math="|\mathrm{Im}\,z| \to \infty" /> では、左辺は <InlineMath math="0" /> に近づき、<InlineMath math="S(z)" /> の各項は <InlineMath math="0" /> に近づいて級数は一様に抑えられるので <InlineMath math="S \to 0" /> である。よって <InlineMath math="h" /> は有界で、リウヴィルの定理より定数、極限より <InlineMath math="0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">これを積分すると、コタンジェントの展開と正弦の無限積が得られます。</p>
 
-            <ContentBox type="example" title="小ピカールの定理の導出">
-                <p>
-                    第二基本定理から小ピカールの定理が即座に従うことを見てみましょう。整関数 <InlineMath math="f(z)" /> がもし <InlineMath math="q=3" /> 個の値（例えば <InlineMath math="\infty" /> も含めて3個）を例外値として一切取らないと仮定します。
-                </p>
-                <p>
-                    このとき、一切取らないので計数関数 <InlineMath math="N(r, a_1) = N(r, a_2) = N(r, a_3) = 0" /> になります。<InlineMath math="q=3" /> を定理に代入すると
-                </p>
-                <BlockMath math="(3-2) T(r, f) \leq 0 + S(r, f)" />
-                <p>
-                    すなわち <InlineMath math="T(r, f) \leq S(r, f)" /> となります。しかし <InlineMath math="S" /> は <InlineMath math="T" /> よりはるかに小さい（漸近的に無視できる）ため、この不等式が満たされるためには <InlineMath math="T" /> 自体が有界、すなわち <InlineMath math="f" /> が定数でなければならなくなります。
-                </p>
-                <p>
-                    よって、例外値は高々 <InlineMath math="2" /> 個（整関数の場合は自明な例外値である <InlineMath math="\infty" /> を含めて2個なので、有限値の例外は高々1個）に限られることが証明されます。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.4-2 (コタンジェントと正弦の展開)">
+                <p>次の2式が成り立つ。第1式は整数でない <InlineMath math="z" />、第2式はすべての <InlineMath math="z" /> で成り立つ。</p>
+                <BlockMath math="\pi\cot\pi z = \frac1z + \sum_{n=1}^\infty\frac{2z}{z^2 - n^2}" />
+                <BlockMath math="\sin\pi z = \pi z\prod_{n=1}^\infty\left(1 - \frac{z^2}{n^2}\right)" />
             </ContentBox>
 
-            <ContentBox type="remark" title="数論・ディオファントス近似との不思議な符号">
-                <p>
-                    ネヴァンリンナ理論の第二基本定理の形は、整数論（ディオファントス近似）における「ロス・定理（Roth's theorem）」や「シュミットの部分空間定理」といった代数方程式の有理数解の個数を制限する定理と、構造的（不等式の形そのもの）に完全に一致することが後年（1980年代）に発見されました（ヴォイタの辞書、Vojta's Dictionary）。
-                </p>
-                <p>
-                    「有理型関数が特定の値を取りにくいこと」と「代数的数が有理数で近似されにくいこと」が同じ数学的原理で動いているという事実は、現代数学における最大のミステリーの一つであり、解析学と代数幾何・数論の深いつながり（アラケロフ幾何学など）を示唆しています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>第1式の右辺を <InlineMath math="T" /> とする。広義一様収束するので項別微分でき、<InlineMath math="T' = -S" /> である。左辺の導関数も <InlineMath math="-\pi^2/\sin^2\pi z" /> だから、差は定数である。両辺は奇関数なので定数は <InlineMath math="0" /> である。</p>
+                <p>第2式の右辺を <InlineMath math="F" /> とすると、Theorem 7.1-3 より <InlineMath math="F'/F = T = \pi\cot\pi z" /> である。よって <InlineMath math="F/\sin\pi z" /> の対数微分は <InlineMath math="0" /> で定数である。<InlineMath math="z \to 0" /> で <InlineMath math="F/\sin\pi z \to 1" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">特別な値を代入すると、有名な公式が現れます。</p>
+
+            <ContentBox type="example" title="Example 7.4-2 (バーゼル問題とウォリス積)">
+                <p>コタンジェントの展開を原点で比べると <InlineMath math="\pi z\cot\pi z = 1 - (\pi z)^2/3 - \cdots" /> と <InlineMath math="\displaystyle 1 - 2z^2\sum n^{-2} - \cdots" /> より <InlineMath math="\displaystyle \sum n^{-2} = \pi^2/6" /> である。正弦の積で <InlineMath math="z = 1/2" /> とすると</p>
+                <BlockMath math="\frac{2}{\pi} = \prod_{n=1}^\infty\left(1 - \frac{1}{4n^2}\right)" />
+                <p>となる。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">一般の領域</h2>
+            <p className="leading-relaxed">ルンゲの定理を使うと、任意の領域で同じことができます。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.4-3 (領域上のミッタク＝レフラー定理)">
+                <p><InlineMath math="D" /> を領域、<InlineMath math="b_n \in D" /> は <InlineMath math="D" /> 内に集積点をもたない相異なる点列とする。指定した主要部をもつ <InlineMath math="D" /> 上の有理型関数が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>コンパクト集合の増大列 <InlineMath math="K_m" /> で <InlineMath math="D" /> を覆い、<InlineMath math="\hat{\mathbb{C}} \setminus K_m" /> の各成分が <InlineMath math="\hat{\mathbb{C}} \setminus D" /> の点を含むようにする（Theorem 7.3-2 の証明の集合）。<InlineMath math="K_m \setminus K_{m-1}" /> にある <InlineMath math="b_n" /> は有限個で、その主要部の和を <InlineMath math="g_m" /> とする。<InlineMath math="g_m" /> は <InlineMath math="K_{m-1}" /> の近傍で正則なので、Theorem 7.3-1 より、極が <InlineMath math="D" /> の外にある有理関数 <InlineMath math="q_m" /> で <InlineMath math="|g_m - q_m| < 2^{-m}" />（<InlineMath math="K_{m-1}" /> 上）となるものがある。<InlineMath math="\displaystyle \sum (g_m - q_m)" /> が求める関数である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">零点と極の指定を組み合わせると、正則関数の値の補間もできます。</p>
+
+            <ContentBox type="example" title="Example 7.4-3 (補間)">
+                <p>整数点で任意の値 <InlineMath math="c_n" /> をとる整関数を作る。<InlineMath math="s(z) = \sin\pi z" /> は整数で1位の零点をもつ。主要部 <InlineMath math="c_n/(s'(n)(z-n))" /> をもつ有理型関数 <InlineMath math="m" /> を Theorem 7.4-1 で作ると、<InlineMath math="s\,m" /> は整関数で <InlineMath math="n" /> での値は <InlineMath math="c_n" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="コホモロジーの言葉">
+                <p>局所的に与えた主要部を、1つの大域的な関数にまとめる問題は、クザンの第1問題と呼ばれます。多変数では、領域の形によって解けないことがあります。この障害を測るために発展したのが層のコホモロジーです。第9章のリーマン＝ロッホの定理でも、コンパクト面の上で同じ障害が主役になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ネヴァンリンナ理論は、解の数 <InlineMath math="N" /> と接近度 <InlineMath math="m" /> の合計である特性関数 <InlineMath math="T" /> を導入し、関数の値分布を定量的に測る理論である。</li>
-                    <li>第一基本定理は、どんな値を狙ってもその頻度（<InlineMath math="N+m" />）の合計が特性関数 <InlineMath math="T" /> に一致することを示し、すべての値が公平に追いかけられていることを保証する。</li>
-                    <li>第二基本定理は例外値の個数に対して厳しい不等式を課し、そこからはピカールの定理が単なる系として、より定量的な精度の下で導出される。</li>
-                    <li>この理論はディオファントス近似との驚異的な相似性（ヴォイタの辞書）を持っており、数論への新たな視点を与えている。</li>
+                    <li>指定した主要部をもつ有理型関数が構成できる（Theorem 7.4-1、Theorem 7.4-3）。</li>
+                    <li><InlineMath math="\pi^2/\sin^2\pi z" /> と <InlineMath math="\pi\cot\pi z" /> は部分分数に展開できる（Proposition 7.4-1、Theorem 7.4-2）。</li>
+                    <li>正弦関数は無限積 <InlineMath math="\displaystyle \pi z\prod(1 - z^2/n^2)" /> で表される（Theorem 7.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

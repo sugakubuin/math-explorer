@@ -136,7 +136,7 @@ export default function Section2_2_12_2() {
             </p>
 
             <ContentBox type="remark" title="平面における保存力場の判定">
-                <p><InlineMath math="\boldsymbol{F} = (P, Q)" /> が <InlineMath math="C^1" /> 級で <InlineMath math="f" /> のポテンシャルをもつならば、<InlineMath math="P = f_x" />、<InlineMath math="Q = f_y" /> であり、<InlineMath math="f" /> が <InlineMath math="C^2" /> 級であれば偏微分の順序が交換できて <InlineMath math="Q_x = f_{yx} = f_{xy} = P_y" /> が成り立ちます。逆に、領域 <InlineMath math="D" /> が単連結であれば、<InlineMath math="Q_x = P_y" /> ならば <InlineMath math="\boldsymbol{F}" /> は保存力場になります。これは、グリーンの定理（Theorem 12.4-1）から閉曲線に沿った線積分が <InlineMath math="0" /> になることが従うためで、3-1 ベクトル解析で一般化されます。</p>
+                <p><InlineMath math="\boldsymbol{F} = (P, Q)" /> が <InlineMath math="C^1" /> 級で <InlineMath math="f" /> のポテンシャルをもつならば、<InlineMath math="P = f_x" />、<InlineMath math="Q = f_y" /> であり、<InlineMath math="f" /> が <InlineMath math="C^2" /> 級であれば偏微分の順序が交換できて <InlineMath math="Q_x = f_{yx} = f_{xy} = P_y" /> が成り立ちます。逆に、領域 <InlineMath math="D" /> が単連結であれば、<InlineMath math="Q_x = P_y" /> ならば <InlineMath math="\boldsymbol{F}" /> は保存力場になります。これは、グリーンの定理（Theorem 12.4-1）から閉曲線に沿った線積分が <InlineMath math="0" /> になることが従うためで、ベクトル解析で一般化されます。</p>
             </ContentBox>
 
             {/* まとめ */}

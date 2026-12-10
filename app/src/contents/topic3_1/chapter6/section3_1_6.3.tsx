@@ -47,7 +47,7 @@ export default function PhysicalApplicationsOfDivergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\partial\rho/\partial t" /> は連続で <InlineMath math="B" /> はコンパクトなので、積分記号下の微分（2-3 実解析）により左辺は <InlineMath math="\displaystyle \iiint_B \partial\rho/\partial t\,dV" /> に等しい。球 <InlineMath math="B" /> は標準領域であり（Example 6.2-1）、<InlineMath math="\rho\mathbf{v}" /> は各時刻で <InlineMath math="C^1" /> 級なので、発散定理より右辺は <InlineMath math="\displaystyle -\iiint_B \mathrm{div}(\rho\mathbf{v})\,dV" /> に等しい。よって (1) は、すべての閉球 <InlineMath math="B" /> と <InlineMath math="t" /> について</p>
+                <p><InlineMath math="\partial\rho/\partial t" /> は連続で <InlineMath math="B" /> はコンパクトなので、積分記号下の微分（実解析）により左辺は <InlineMath math="\displaystyle \iiint_B \partial\rho/\partial t\,dV" /> に等しい。球 <InlineMath math="B" /> は標準領域であり（Example 6.2-1）、<InlineMath math="\rho\mathbf{v}" /> は各時刻で <InlineMath math="C^1" /> 級なので、発散定理より右辺は <InlineMath math="\displaystyle -\iiint_B \mathrm{div}(\rho\mathbf{v})\,dV" /> に等しい。よって (1) は、すべての閉球 <InlineMath math="B" /> と <InlineMath math="t" /> について</p>
                 <BlockMath math="\iiint_B \left(\frac{\partial\rho}{\partial t} + \mathrm{div}(\rho\mathbf{v})\right)dV = 0" />
                 <p className="mt-2">であることと同値である。(2) ならば被積分関数が <InlineMath math="0" /> なのでこれが成り立ち、逆にこれが成り立てば、各 <InlineMath math="t" /> で被積分関数は <InlineMath math="\mathbf{x}" /> の連続関数なので、Lemma 6.3-1 より (2) が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -69,7 +69,7 @@ export default function PhysicalApplicationsOfDivergence() {
             </p>
 
             <ContentBox type="remark" title="非圧縮流体と熱方程式">
-                <p>密度が一定の流体（非圧縮流体）では、連続の方程式は <InlineMath math="\mathrm{div}\,\mathbf{v} = 0" /> になります。§1.2 で述べた「非圧縮流体では発散が <InlineMath math="0" />」という性質は、こうして正当化されます。また、温度 <InlineMath math="u" /> の物体中を流れる熱の流れはフーリエの法則により <InlineMath math="-\kappa\nabla u" />（<InlineMath math="\kappa > 0" /> は熱伝導率）で与えられます。熱エネルギーの密度を <InlineMath math="cu" /> として同じ議論を行うと、<InlineMath math="c\,\partial u/\partial t = \kappa\Delta u" /> という熱方程式が導かれます。熱方程式の解法は微分方程式II（3-5）やフーリエ解析（3-4）で扱います。</p>
+                <p>密度が一定の流体（非圧縮流体）では、連続の方程式は <InlineMath math="\mathrm{div}\,\mathbf{v} = 0" /> になります。§1.2 で述べた「非圧縮流体では発散が <InlineMath math="0" />」という性質は、こうして正当化されます。また、温度 <InlineMath math="u" /> の物体中を流れる熱の流れはフーリエの法則により <InlineMath math="-\kappa\nabla u" />（<InlineMath math="\kappa > 0" /> は熱伝導率）で与えられます。熱エネルギーの密度を <InlineMath math="cu" /> として同じ議論を行うと、<InlineMath math="c\,\partial u/\partial t = \kappa\Delta u" /> という熱方程式が導かれます。熱方程式の解法は微分方程式やフーリエ解析で扱います。</p>
 
             </ContentBox>
 

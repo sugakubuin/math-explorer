@@ -24,7 +24,7 @@ export default function DefinitionOfUFD() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 7.2-1 (<InlineMath math="\mathbb{Z}" /> での一意性)</span>}>
-                <p><InlineMath math="\mathbb{Z}" /> で <InlineMath math="12 = 2 \cdot 2 \cdot 3 = (-2) \cdot 2 \cdot (-3) = 3 \cdot (-2) \cdot (-2)" /> は見かけ上異なる分解であるが、いずれも 3 個の既約元の積で、並べ替えると対応する因子が同伴（<InlineMath math="2 \sim -2" />、<InlineMath math="3 \sim -3" />）になっている。算術の基本定理（2-7 整数論I）は、<InlineMath math="\mathbb{Z}" /> が UFD であることを述べている。</p>
+                <p><InlineMath math="\mathbb{Z}" /> で <InlineMath math="12 = 2 \cdot 2 \cdot 3 = (-2) \cdot 2 \cdot (-3) = 3 \cdot (-2) \cdot (-2)" /> は見かけ上異なる分解であるが、いずれも 3 個の既約元の積で、並べ替えると対応する因子が同伴（<InlineMath math="2 \sim -2" />、<InlineMath math="3 \sim -3" />）になっている。算術の基本定理（整数論）は、<InlineMath math="\mathbb{Z}" /> が UFD であることを述べている。</p>
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 7.2-2 (<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> での 2 通りの分解)</span>}>
@@ -66,7 +66,7 @@ export default function DefinitionOfUFD() {
             </p>
 
             <ContentBox type="remark" title="クンマーとフェルマーの最終定理">
-                <p>19 世紀、ラメはフェルマーの最終定理 <InlineMath math="x^p + y^p = z^p" /> を、<InlineMath math="\zeta = e^{2\pi i/p}" /> を用いた分解 <InlineMath math="x^p + y^p = \prod (x + \zeta^k y)" /> によって証明しようとしました。しかしこの議論は <InlineMath math="\mathbb{Z}[\zeta]" /> での素因数分解の一意性を暗黙に仮定しており、一般には成り立ちません。クンマーはこれを補うために「理想数」を導入し、多くの <InlineMath math="p" /> についてフェルマーの最終定理を証明しました。これがイデアル論の起源です（§2.1、5-18 代数数論）。</p>
+                <p>19 世紀、ラメはフェルマーの最終定理 <InlineMath math="x^p + y^p = z^p" /> を、<InlineMath math="\zeta = e^{2\pi i/p}" /> を用いた分解 <InlineMath math="x^p + y^p = \prod (x + \zeta^k y)" /> によって証明しようとしました。しかしこの議論は <InlineMath math="\mathbb{Z}[\zeta]" /> での素因数分解の一意性を暗黙に仮定しており、一般には成り立ちません。クンマーはこれを補うために「理想数」を導入し、多くの <InlineMath math="p" /> についてフェルマーの最終定理を証明しました。これがイデアル論の起源です（§2.1、代数数論）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

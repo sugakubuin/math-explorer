@@ -148,7 +148,7 @@ export default function StructureOfAllSolutions() {
             </p>
 
             <ContentBox type="remark" title="解全体の群構造">
-                <p>Proposition 9.1-2 より、ノルムが <InlineMath math="1" /> の <InlineMath math="\mathbb{Z}[\sqrt{d}]" /> の元は掛け算で閉じており、逆元 <InlineMath math="\alpha^{-1} = \alpha'" /> もノルム <InlineMath math="1" /> です。したがって、ペル方程式の解全体は掛け算について群（2-8 群論I）をなします。Corollary 9.3-1 は、この群が符号 <InlineMath math="\{\pm 1\}" /> と、<InlineMath math="\varepsilon" /> で生成される無限巡回群との直積になることを主張しています。この結果は、代数体の単数群の構造を決定するディリクレの単数定理へと一般化され、4-16 整数論II で扱います。</p>
+                <p>Proposition 9.1-2 より、ノルムが <InlineMath math="1" /> の <InlineMath math="\mathbb{Z}[\sqrt{d}]" /> の元は掛け算で閉じており、逆元 <InlineMath math="\alpha^{-1} = \alpha'" /> もノルム <InlineMath math="1" /> です。したがって、ペル方程式の解全体は掛け算について群（群論）をなします。Corollary 9.3-1 は、この群が符号 <InlineMath math="\{\pm 1\}" /> と、<InlineMath math="\varepsilon" /> で生成される無限巡回群との直積になることを主張しています。この結果は、代数体の単数群の構造を決定するディリクレの単数定理へと一般化され、より進んだ整数論で扱います。</p>
 
             </ContentBox>
 

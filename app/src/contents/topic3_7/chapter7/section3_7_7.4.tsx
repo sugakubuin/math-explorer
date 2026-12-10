@@ -132,7 +132,7 @@ export default function LevysContinuityTheorem() {
             </p>
 
             <ContentBox type="remark" title="連続性定理の役割と多次元への拡張">
-                <p>連続性定理は、この後の 2 つの極限定理の証明の道具になります。§8.2 のヒンチンの弱大数の法則では標本平均の特性関数が <InlineMath math="e^{i\mu t}" /> に収束することを、§9.1 の中心極限定理では標準化した和の特性関数が <InlineMath math="e^{-t^2/2}" /> に収束することを示し、連続性定理で分布収束に翻訳します。確率ベクトルについても、特性関数 <InlineMath math="E[e^{i\langle t, X\rangle}]" /> について同じ定理が成り立ち、すべての 1 次結合 <InlineMath math="\langle t, X_n\rangle" /> の分布収束に帰着させるクラメール＝ウォルドの方法とあわせて、確率論II（4-18）で扱います。</p>
+                <p>連続性定理は、この後の 2 つの極限定理の証明の道具になります。§8.2 のヒンチンの弱大数の法則では標本平均の特性関数が <InlineMath math="e^{i\mu t}" /> に収束することを、§9.1 の中心極限定理では標準化した和の特性関数が <InlineMath math="e^{-t^2/2}" /> に収束することを示し、連続性定理で分布収束に翻訳します。確率ベクトルについても、特性関数 <InlineMath math="E[e^{i\langle t, X\rangle}]" /> について同じ定理が成り立ち、すべての 1 次結合 <InlineMath math="\langle t, X_n\rangle" /> の分布収束に帰着させるクラメール＝ウォルドの方法とあわせて、より進んだ確率論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.4 のまとめ">

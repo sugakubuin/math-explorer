@@ -78,7 +78,7 @@ export default function ProjectionTheorem() {
             <p className="leading-relaxed">完備性や閉性、そして内積の構造は外せません。</p>
 
             <ContentBox type="example" title="Example 7.1-3 (最近傍点がない・一意でない例)">
-                <p>開単位球には、球外の点の最近傍点がない（閉性が必要）。<InlineMath math="\mathbb{R}^2" /> を <InlineMath math="\|\cdot\|_\infty" /> で考えると、点 <InlineMath math="(1,0)" /> から <InlineMath math="y" /> 軸への最近傍点は線分上に無数にある（内積の構造が必要）。また <InlineMath math="C[0,1]" /> には、最近傍点をもたない閉凸集合がある。</p>
+                <p>開単位球には、球外の点の最近傍点がない（閉性が必要）。<InlineMath math="\mathbb{R}^2" /> を <InlineMath math="\|\cdot\|_\infty" /> で考えると、点 <InlineMath math="(1,0)" /> から <InlineMath math="y" /> 軸への最近傍点は線分上に無数にある（内積の構造が必要）。また <InlineMath math="C[0,1]" /> で <InlineMath math="\displaystyle \psi(f) = \int_0^{1/2} f - \int_{1/2}^1 f" /> とすると、<InlineMath math="M = \{f \mid \psi(f) = 1\}" /> は閉凸集合である。<InlineMath math="|\psi(f)| \le \|f\|_\infty" /> より <InlineMath math="M" /> の元のノルムは <InlineMath math="1" /> 以上で、下限は <InlineMath math="1" /> である。しかしノルム <InlineMath math="1" /> の元が <InlineMath math="M" /> に属するには <InlineMath math="[0,1/2]" /> で <InlineMath math="1" />、<InlineMath math="[1/2,1]" /> で <InlineMath math="-1" /> でなければならないので、<InlineMath math="0" /> の最近傍点はない。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

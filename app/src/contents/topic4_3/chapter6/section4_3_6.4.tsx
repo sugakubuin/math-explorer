@@ -5,113 +5,107 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function JacobiTripleProduct() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>前節まででテータ関数の基本的な性質や変換公式について学びました。本節では、テータ関数論の中でも特に美しく、かつ応用範囲の広い<b>ヤコビの三重積公式</b>（Jacobi triple product identity）を証明します。この公式は、テータ関数を無限和としてだけでなく、無限積として表現するものであり、数論への強力な応用を持ちます。</p>
+            <p className="leading-relaxed">テータ関数は零点の位置がわかっているので、無限積に分解できるはずです。それを正確に述べるのが、ヤコビの三重積公式です。本節の後半では、整数を平方数の和で表す方法の数え上げに応用します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ヤコビの三重積公式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">三重積公式</h2>
 
-            <p>ヤコビの三重積公式は、テータ関数 <InlineMath math="\theta_3(z|\tau)" /> を無限積の形で与えます。まずはその主張を定式化しましょう。</p>
-
-            <ContentBox type="theorem" title={<span>Theorem 6.4-1 (ヤコビの三重積公式)</span>}>
-                <p>
-                    <InlineMath math="q = e^{i\pi\tau}" /> （<InlineMath math="\text{Im}(\tau) > 0" />）としたとき、以下の等式が成立する。
-                </p>
-                <BlockMath math="\theta_3(z|\tau) = \prod_{n=1}^\infty (1-q^{2n})(1+q^{2n-1}e^{2iz})(1+q^{2n-1}e^{-2iz})" />
+            <ContentBox type="theorem" title="Theorem 6.4-1 (ヤコビの三重積公式)">
+                <p><InlineMath math="|q| < 1" />、<InlineMath math="w \ne 0" /> に対して次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\sum_{n \in \mathbb{Z}}q^{n^2}w^n \\ &= \prod_{n=1}^\infty(1 - q^{2n})(1 + q^{2n-1}w)(1 + q^{2n-1}w^{-1}) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    右辺の無限積を <InlineMath math="P(z)" /> とおき、これが <InlineMath math="\theta_3(z|\tau)" /> と定数倍を除いて一致することを示す。まず、<InlineMath math="P(z)" /> の <InlineMath math="z" /> に関する準周期性を調べる。<InlineMath math="P(z+\pi)" /> については、<InlineMath math="e^{2i(z+\pi)} = e^{2iz}" /> より明らかに <InlineMath math="P(z+\pi) = P(z)" /> である。
-                </p>
-                <p>
-                    次に、<InlineMath math="P(z+\pi\tau)" /> を考える。<InlineMath math="e^{2i(z+\pi\tau)} = q^2 e^{2iz}" /> であるから、
-                </p>
-                <BlockMath math="\begin{aligned} P(z+\pi\tau) &= \prod_{n=1}^\infty (1-q^{2n})(1+q^{2n-1}q^2e^{2iz})(1+q^{2n-1}q^{-2}e^{-2iz}) \\ &= \prod_{n=1}^\infty (1-q^{2n})(1+q^{2n+1}e^{2iz})(1+q^{2n-3}e^{-2iz}) \end{aligned}" />
-                <p>
-                    ここで添字のずれを調整すると、<InlineMath math="(1+q^{-1}e^{-2iz})" /> の項が余り、<InlineMath math="(1+q^{-1}e^{2iz})" /> が欠けるため、
-                </p>
-                <BlockMath math="\begin{aligned} P(z+\pi\tau) &= \frac{1+q^{-1}e^{-2iz}}{1+qe^{2iz}} P(z) \\ &= q^{-1}e^{-2iz} \frac{q e^{2iz} + 1}{1 + q e^{2iz}} P(z) \\ &= q^{-1}e^{-2iz} P(z) \end{aligned}" />
-                <p>
-                    を得る。これは <InlineMath math="\theta_3(z|\tau)" /> と全く同じ準周期性である。
-                </p>
-                <p>
-                    また、<InlineMath math="P(z)" /> の零点は <InlineMath math="1+q^{2n-1}e^{\pm 2iz} = 0" /> より <InlineMath math="z = \frac{\pi}{2} + \frac{\pi\tau}{2} + m\pi + n\pi\tau" /> であり、これは <InlineMath math="\theta_3(z)" /> の零点と一致する（全て1位の零点）。
-                </p>
-                <p>
-                    したがって、商 <InlineMath math="f(z) = \theta_3(z|\tau) / P(z)" /> は極を持たず、かつ二重周期性 <InlineMath math="f(z+\pi) = f(z)" />, <InlineMath math="f(z+\pi\tau) = f(z)" /> を持つ整関数となる。リウヴィルの定理より <InlineMath math="f(z)" /> は定数 <InlineMath math="C(\tau)" /> である。
-                </p>
-                <p>
-                    最後に定数 <InlineMath math="C(\tau) = 1" /> を示す必要がある。これには <InlineMath math="z=0" /> とおいた値の比較や、フーリエ係数の比較を用いることで <InlineMath math="C(\tau) = 1" /> が示される（詳細は省略するが、形式的べき級数としての比較によって確認できる）。
-                </p>
+                <p><InlineMath math="\displaystyle P(w) = \prod(1 + q^{2n-1}w)(1 + q^{2n-1}w^{-1})" /> とおく。因子をずらすと <InlineMath math="P(q^2w) = P(w)/(qw)" /> である。ローラン展開 <InlineMath math="\displaystyle P = \sum c_nw^n" /> に代入して係数を比べると <InlineMath math="c_{n+1} = q^{2n+1}c_n" />、よって <InlineMath math="c_n = c_0q^{n^2}" /> である。したがって、<InlineMath math="q" /> だけの関数 <InlineMath math="T(q)" /> により <InlineMath math="\displaystyle \sum q^{n^2}w^n = T(q)P(w)" /> と書ける。</p>
+                <p><InlineMath math="T" /> を決める。<InlineMath math="w = i" /> を代入した式と、<InlineMath math="q" /> を <InlineMath math="q^4" />、<InlineMath math="w" /> を <InlineMath math="-1" /> にした式は、左辺がともに <InlineMath math="\displaystyle \sum(-1)^mq^{4m^2}" /> となる。右辺を比べると</p>
+                <BlockMath math="\frac{T(q)}{T(q^4)} = \prod_{n=1}^\infty\frac{1 - q^{2n}}{1 - q^{8n}}" />
+                <p>を得る。よって <InlineMath math="\displaystyle T(q)/\prod(1 - q^{2n})" /> は <InlineMath math="q" /> を <InlineMath math="q^4" /> にしても変わらない。くり返すと <InlineMath math="q^{4^k} \to 0" /> での値 <InlineMath math="1" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この公式に <InlineMath math="w = e^{2\pi iv}" /> を代入すると、4つのテータ関数の積表示が得られます。</p>
 
-            <p>この定理により、テータ関数が無限積として扱えるようになりました。具体的に <InlineMath math="z=0" /> の場合を見てみましょう。</p>
+            <ContentBox type="corollary" title="Corollary 6.4-1 (テータ関数の無限積)">
+                <p><InlineMath math="\displaystyle G = \prod_{n=1}^\infty(1 - q^{2n})" />、<InlineMath math="c = \cos 2\pi v" /> とすると、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \theta_1(v) &= 2Gq^{1/4}\sin\pi v\prod(1 - 2q^{2n}c + q^{4n}) \\ \theta_2(v) &= 2Gq^{1/4}\cos\pi v\prod(1 + 2q^{2n}c + q^{4n}) \\ \theta_3(v) &= G\prod(1 + 2q^{2n-1}c + q^{4n-2}) \\ \theta_4(v) &= G\prod(1 - 2q^{2n-1}c + q^{4n-2}) \end{aligned}" />
+            </ContentBox>
 
-            <ContentBox type="example" title="Example 6.4-1">
-                <p>
-                    <InlineMath math="z = 0" /> のとき、<InlineMath math="e^{2iz} = 1" /> であるから、公式は以下のようになる。
-                </p>
-                <BlockMath math="\theta_3(0|\tau) = \prod_{n=1}^\infty (1-q^{2n})(1+q^{2n-1})^2"
-                />
-                <p>
-                    これは数論において頻繁に現れる恒等式の一つです。例えば <InlineMath math="q" /> が十分小さいときの数値的振る舞いを調べる際にも有用です。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="w = e^{2\pi iv}" /> を Theorem 6.4-1 に代入すると <InlineMath math="\theta_3" /> の式を得る。他は Proposition 6.1-1 のずらしを適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">積の形からは、微分の値も計算できます。</p>
+
+            <ContentBox type="corollary" title="Corollary 6.4-2 (ヤコビの微分公式)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="\theta_1'(0) = \pi\,\theta_2\,\theta_3\,\theta_4" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Corollary 6.4-1 より <InlineMath math="\theta_1'(0) = 2\pi q^{1/4}G^3" /> である。一方 <InlineMath math="\theta_2\theta_3\theta_4" /> は <InlineMath math="2q^{1/4}G^3" /> に <InlineMath math="\displaystyle \prod\{(1 + q^{2n})(1 + q^{2n-1})(1 - q^{2n-1})\}^2" /> を掛けたものである。ここで <InlineMath math="\displaystyle \prod(1 - q^n) = \prod(1 - q^{2n})(1 - q^{2n-1})" /> と <InlineMath math="\displaystyle \prod(1 + q^n)(1 - q^n) = \prod(1 - q^{2n})" /> を合わせると、オイラーの恒等式 <InlineMath math="\displaystyle \prod(1 + q^n)(1 - q^{2n-1}) = 1" /> を得る。よってこの積は <InlineMath math="1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">三重積公式は、特殊な値を代入するだけで多くの恒等式を生みます。</p>
+
+            <ContentBox type="example" title="Example 6.4-1 (オイラーの五角数定理)">
+                <p>Theorem 6.4-1 で <InlineMath math="q" /> を <InlineMath math="q^{3/2}" />、<InlineMath math="w" /> を <InlineMath math="-q^{1/2}" /> に置き換えると、次の恒等式を得る。</p>
+                <BlockMath math="\prod_{n=1}^\infty(1 - q^n) = \sum_{n \in \mathbb{Z}}(-1)^nq^{n(3n+1)/2}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">整数の平方和表示への応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">2つの平方数の和</h2>
+            <p className="leading-relaxed"><InlineMath math="\theta_3(0)^k" /> を展開すると、<InlineMath math="q^N" /> の係数は <InlineMath math="N" /> を <InlineMath math="k" /> 個の整数の2乗の和で表す方法の数 <InlineMath math="r_k(N)" /> です。</p>
 
-            <p>テータ関数の無限和としての定義と、上記の性質を組み合わせることで、整数論における古典的な難問である「ある整数がいくつかの平方数の和として何通りに表せるか」という問題に鮮やかな解答を与えることができます。</p>
-
-            <ContentBox type="example" title="Example 6.4-2">
-                <p>
-                    <InlineMath math="\theta_3(0|\tau)" /> の級数表示を2乗すると、次のように展開される。
-                </p>
-                <BlockMath math="\theta_3(0|\tau)^2 = \left( \sum_{n=-\infty}^\infty q^{n^2} \right)^2 = \sum_{n=-\infty}^\infty \sum_{m=-\infty}^\infty q^{n^2+m^2}" />
-                <p>
-                    ここで、整数 <InlineMath math="N" /> に対して <InlineMath math="n^2 + m^2 = N" /> となる組 <InlineMath math="(n, m)" /> の個数を <InlineMath math="r_2(N)" /> とおくと、
-                </p>
-                <BlockMath math="\theta_3(0|\tau)^2 = 1 + \sum_{N=1}^\infty r_2(N) q^N" />
-                <p>
-                    となり、<InlineMath math="\theta_3(0|\tau)^2" /> は2つの平方和の表現の個数 <InlineMath math="r_2(N)" /> の母関数であることがわかる。
-                </p>
+            <ContentBox type="theorem" title={<span>Theorem 6.4-2 (<InlineMath math="\theta_3^2" /> の展開)</span>}>
+                <p>次が成り立つ。</p>
+                <BlockMath math="\theta_3^2 = 1 + 4\sum_{n=1}^\infty\frac{q^n}{1 + q^{2n}}" />
             </ContentBox>
 
-            <p>さらに、これを4乗すると「ヤコビの4平方定理」が導かれます。</p>
+            <ContentBox type="proof" title="Proof">
+                <p>まず <InlineMath math="0 < |q| < 1" /> とし、<InlineMath math="g(v) = \theta_3(v)/\theta_4(v)" /> のフーリエ係数 <InlineMath math="c_n" /> を求める。<InlineMath math="g(v + 1) = g(v)" />、<InlineMath math="g(v + \tau) = -g(v)" /> である。<InlineMath math="g(v)e^{-2n\pi iv}" /> を、極 <InlineMath math="\tau/2" /> を含む周期平行四辺形の周で積分すると、積分の値は <InlineMath math="c_n(1 + q^{-2n})" /> となる。極の留数は Proposition 6.1-1 と Corollary 6.4-2 から <InlineMath math="1/(\pi i\theta_3\theta_4)" /> に <InlineMath math="q^{-n}" /> を掛けたものである。よって</p>
+                <BlockMath math="c_n = \frac{2}{\theta_3\theta_4}\cdot\frac{q^n}{1 + q^{2n}}" />
+                <p>を得る。<InlineMath math="v = 0" /> での <InlineMath math="\displaystyle g(0) = \sum c_n" /> より <InlineMath math="\displaystyle \theta_3^2 = 2\sum_nq^n/(1 + q^{2n})" /> となり、<InlineMath math="\pm n" /> の項は等しいので主張が従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">右辺をべき級数に展開すると、約数の個数が現れます。</p>
 
-            <ContentBox type="example" title="Example 6.4-3 (ヤコビの4平方定理)">
-                <p>
-                    同様に4乗を考えると、
-                </p>
-                <BlockMath math="\theta_3(0|\tau)^4 = \sum_{N=0}^\infty r_4(N) q^N" />
-                <p>
-                    となり、<InlineMath math="r_4(N)" /> は整数 <InlineMath math="N" /> を4つの平方数の和として表す方法の数である。ヤコビはテータ関数の等式を用いて、
-                </p>
-                <BlockMath math="r_4(N) = 8 \sum_{d \mid N, 4 \nmid d} d" />
-                <p>
-                    であることを示した。この式から、任意の正整数 <InlineMath math="N" /> に対して <InlineMath math="r_4(N) > 0" />、すなわち「任意の正整数は4つの平方数の和で表される」というラグランジュの四平方定理が証明される。
-                </p>
+            <ContentBox type="corollary" title="Corollary 6.4-3 (2平方和の個数)">
+                <p><InlineMath math="N \ge 1" /> の正の約数のうち、<InlineMath math="4" /> で割って <InlineMath math="1" />、<InlineMath math="3" /> 余るものの個数をそれぞれ <InlineMath math="d_1, d_3" /> とすると、次が成り立つ。</p>
+                <BlockMath math="r_2(N) = 4(d_1 - d_3)" />
             </ContentBox>
 
-            <p>このように、解析学の対象であるテータ関数が、純粋に代数的な整数論の問題を見事に解決する様は、数学の異なる分野が深く結びついていることの証左です。</p>
-
-            <ContentBox type="remark" title="モジュラー形式への接続">
-                <p>
-                    整数の平方和表示問題は、テータ関数とモジュラー形式を結ぶ古典的な応用例です。<InlineMath math="\theta_3(0|\tau)^k" /> は重さ <InlineMath math="k/2" /> のモジュラー形式となり、そのフーリエ係数（<InlineMath math="q" />-展開の係数）がまさに平方和の個数を与えます。モジュラー形式の空間の次元が有限であるという性質を利用することで、このような係数に関する厳密な公式を系統的に導出することが可能になります。詳細はモジュラー形式の理論（5-10）で深く扱われます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\displaystyle q^n/(1 + q^{2n}) = \sum_{m \ge 0}(-1)^mq^{n(2m+1)}" /> である。<InlineMath math="q^N" /> の係数は、<InlineMath math="N" /> の奇数の約数 <InlineMath math="d = 2m + 1" /> についての <InlineMath math="(-1)^m" /> の和で、<InlineMath math="d_1 - d_3" /> に等しい。Theorem 6.4-2 と比べる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">素数の場合には、フェルマーの有名な定理が得られます。</p>
+
+            <ContentBox type="example" title="Example 6.4-2 (素数を2平方の和で表す)">
+                <p>奇素数 <InlineMath math="p" /> の約数は <InlineMath math="1, p" /> である。<InlineMath math="p \equiv 1 \pmod 4" /> なら <InlineMath math="r_2(p) = 8" /> で、<InlineMath math="p = a^2 + b^2" /> と表せる。<InlineMath math="p \equiv 3 \pmod 4" /> なら <InlineMath math="r_2(p) = 0" /> である。たとえば <InlineMath math="5 = (\pm1)^2 + (\pm2)^2" /> の順序を込めた表し方は <InlineMath math="8" /> 通りである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="積と和が出会うとき">
+                <p>三重積公式のような「無限積 <InlineMath math="=" /> 無限和」の等式は、整数の分割や表し方の数え上げに直接つながります。左右の一方は零点の情報を、他方はフーリエ係数の情報をもっているからです。現代では、アフィン・リー代数の指標公式として一般化されています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ヤコビの三重積公式は、テータ関数 <InlineMath math="\theta_3" /> を無限積として表現する強力な恒等式である。</li>
-                    <li>この公式は、テータ関数の準周期性と零点の位置を利用し、リウヴィルの定理を応用して証明される。</li>
-                    <li><InlineMath math="\theta_3(0|\tau)^k" /> を展開することで、整数を <InlineMath math="k" /> 個の平方数の和として表す方法の数の母関数が得られる。</li>
-                    <li>特に <InlineMath math="k=4" /> の場合、ヤコビの4平方定理が導かれ、モジュラー形式の理論への重要な架け橋となる。</li>
+                    <li>テータ関数は無限積に分解できる（Theorem 6.4-1、Corollary 6.4-1）。</li>
+                    <li><InlineMath math="\theta_1'(0) = \pi\theta_2\theta_3\theta_4" /> が成り立つ（Corollary 6.4-2）。</li>
+                    <li><InlineMath math="\theta_3^2" /> の展開から、2平方和の個数の公式が得られる（Theorem 6.4-2、Corollary 6.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

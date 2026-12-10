@@ -22,7 +22,7 @@ export default function AlgebraicClosure() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.3-1 (代数閉体とそうでない体)">
-                <p>(1) <InlineMath math="\mathbb{C}" /> は代数閉体である。これは代数学の基本定理であり、複素解析を用いた証明が 3-2 複素解析I で与えられる。</p>
+                <p>(1) <InlineMath math="\mathbb{C}" /> は代数閉体である。これは代数学の基本定理であり、複素解析を用いた証明が複素解析で与えられる。</p>
                 <p className="mt-2">(2) <InlineMath math="\mathbb{R}" /> は <InlineMath math="x^2 + 1" /> が根をもたないので代数閉体でない。<InlineMath math="\mathbb{Q}" /> も同様である。</p>
                 <p className="mt-2">(3) 有限体 <InlineMath math="F" /> は代数閉体でない。多項式</p>
                 <BlockMath math="g(x) = \prod_{a \in F} (x - a) + 1" />
@@ -109,7 +109,7 @@ export default function AlgebraicClosure() {
             </p>
 
             <ContentBox type="remark" title="代数閉包と選択公理">
-                <p>代数閉包の存在と一意性の証明には、極大イデアルの存在やツォルンの補題が使われました。<InlineMath math="\mathbb{Q}" /> や <InlineMath math="\mathbb{F}_p" /> のような可算な体では選択公理を避けた構成も可能ですが、一般の体では何らかの選択公理が必要になります。また、一意性は「同型が存在する」という意味であり、同型は一意的ではありません。たとえば <InlineMath math="\overline{\mathbb{Q}}" /> から自分自身への <InlineMath math="\mathbb{Q}" /> 上の同型は無数にあり（複素共役もその 1 つです）、それらのなす群 <InlineMath math="\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})" />（絶対ガロア群）は整数論の中心的な研究対象です。無限次のガロア理論は 4-11 体論II で扱います。</p>
+                <p>代数閉包の存在と一意性の証明には、極大イデアルの存在やツォルンの補題が使われました。<InlineMath math="\mathbb{Q}" /> や <InlineMath math="\mathbb{F}_p" /> のような可算な体では選択公理を避けた構成も可能ですが、一般の体では何らかの選択公理が必要になります。また、一意性は「同型が存在する」という意味であり、同型は一意的ではありません。たとえば <InlineMath math="\overline{\mathbb{Q}}" /> から自分自身への <InlineMath math="\mathbb{Q}" /> 上の同型は無数にあり（複素共役もその 1 つです）、それらのなす群 <InlineMath math="\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})" />（絶対ガロア群）は整数論の中心的な研究対象です。無限次のガロア理論はより進んだ体論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

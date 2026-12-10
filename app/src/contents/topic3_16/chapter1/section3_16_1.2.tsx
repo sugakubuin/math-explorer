@@ -57,7 +57,7 @@ export default function ExamplesOfCategories() {
             <ContentBox type="example" title="Example 1.2-5 (行列の圏)">
                 <p>体 <InlineMath math="k" /> をとる。自然数 <InlineMath math="n \geq 0" /> を対象とし、射 <InlineMath math="n \to m" /> を <InlineMath math="m \times n" /> 行列、合成を行列の積、恒等射を単位行列とすると、圏 <InlineMath math="\mathbf{Mat}_k" /> ができる。結合律は行列の積の結合法則である。<InlineMath math="n = 0" /> または <InlineMath math="m = 0" /> のとき、射は空の行列1つだけとする。</p>
             </ContentBox>
-            <p className="leading-relaxed">もう一つの例は、3-13 位相幾何学で学んだホモトピーから生じます。連続写像 <InlineMath math="f" /> のホモトピー類を <InlineMath math="[f]" /> と書きます。</p>
+            <p className="leading-relaxed">もう一つの例は、位相幾何学のホモトピーから生じます。連続写像 <InlineMath math="f" /> のホモトピー類を <InlineMath math="[f]" /> と書きます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.2-1 (ホモトピー圏)">
                 <p>位相空間を対象とし、連続写像のホモトピー類を射とすると、次の合成により圏 <InlineMath math="\mathbf{hTop}" /> が定まる。</p>

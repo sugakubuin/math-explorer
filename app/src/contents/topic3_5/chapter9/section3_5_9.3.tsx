@@ -40,7 +40,7 @@ export default function CauchyKovalevskayaTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p>一意性を示し、存在は概略を述べる。</p>
                 <p><b>テイラー係数の決定（一意性）。</b> 解 <InlineMath math="u" /> の原点での偏導関数 <InlineMath math="\partial_x^\beta\partial_t^ku(0, 0)" /> がすべて方程式とデータで決まることを、<InlineMath math="k" /> についての帰納法で示す。<InlineMath math="k < m" /> なら、初期条件を <InlineMath math="x" /> で微分して <InlineMath math="\partial_x^\beta\phi_k(0)" /> に等しい。<InlineMath math="k \ge m" /> なら、方程式を <InlineMath math="\partial_x^\beta\partial_t^{k-m}" /> で微分して原点で評価すると、左辺は求める値で、右辺は <InlineMath math="t" /> について <InlineMath math="k - 1" /> 階以下の導関数だけで表され、帰納法の仮定からすでに決まっている（<InlineMath math="F" /> の中の導関数は <InlineMath math="t" /> について <InlineMath math="m - 1" /> 階以下なので、<InlineMath math="k - m" /> 回微分しても <InlineMath math="k - 1" /> 階以下）。実解析的な関数はテイラー係数で決まるので、原点の連結な近傍で解は一意である。</p>
-                <p><b>収束（存在の概略）。</b> こうして決めたテイラー級数が収束することを示せばよい。係数がすべて正で、<InlineMath math="F" /> と <InlineMath math="\phi_k" /> の係数の絶対値を上から抑える「優関数」を持つ問題を作る。この問題は具体的に解けて、その解の級数は収束する。もとの問題の係数の絶対値は優問題の係数以下であることが帰納法で示せるので、もとの級数も収束する（優級数の方法）。詳細は偏微分方程式（5-2）で扱う。</p>
+                <p><b>収束（存在の概略）。</b> こうして決めたテイラー級数が収束することを示せばよい。係数がすべて正で、<InlineMath math="F" /> と <InlineMath math="\phi_k" /> の係数の絶対値を上から抑える「優関数」を持つ問題を作る。この問題は具体的に解けて、その解の級数は収束する。もとの問題の係数の絶対値は優問題の係数以下であることが帰納法で示せるので、もとの級数も収束する（優級数の方法）。詳細は偏微分方程式で扱う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

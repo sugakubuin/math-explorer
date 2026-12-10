@@ -2,138 +2,75 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function AbelsAdditionTheorem() {
+export default function AbelAdditionTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までで楕円積分の反転と二重周期性の発見について学びました。本節では、楕円関数論の歴史的な頂点の一つであるアーベルの加法定理を紹介します。この定理は、楕円積分の和が再び一つの楕円積分として、代数的な関係を用いて表されることを主張するものであり、後に学ぶ楕円曲線の群法則の基礎となる重要な結果です。
-            </p>
+            <p className="leading-relaxed">三角関数の加法定理は、逆正弦の積分の言葉では「2つの積分の和が、再び1つの積分になる」という主張です。オイラーは楕円積分にも同じ現象があることを示し、アーベルはそれを一般の代数曲線へ拡張しました。本節では、この加法定理を2つの形で証明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">アーベルの加法定理の主張</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの加法定理</h2>
 
-            <p>
-                まずはアーベルの加法定理の主張を第一種楕円積分に対して定式化します。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 1.5-1 (アーベルの加法定理)</span>}>
-                <p>
-                    第一種楕円積分 <InlineMath math="F(\varphi, k)" /> に対して、
-                </p>
-                <BlockMath math="F(\varphi_1, k) + F(\varphi_2, k) = F(\varphi_3, k)" />
-                <p>
-                    を満たす <InlineMath math="\varphi_3" /> が、<InlineMath math="\varphi_1" /> と <InlineMath math="\varphi_2" /> の代数的な関係式によって一意的に定まる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.5-1 (sn の加法定理)">
+                <p><InlineMath math="0 \le k < 1" /> とする。実数 <InlineMath math="u, v" /> に対して次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\mathrm{sn}(u+v) = \\ &\frac{\mathrm{sn}\,u\,\mathrm{cn}\,v\,\mathrm{dn}\,v + \mathrm{sn}\,v\,\mathrm{cn}\,u\,\mathrm{dn}\,u}{1 - k^2\,\mathrm{sn}^2u\,\mathrm{sn}^2v} \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    第一種楕円積分を表す微分方程式 <InlineMath math="\frac{dx}{\sqrt{R(x)}} + \frac{dy}{\sqrt{R(y)}} = 0" /> を満たすように変数 <InlineMath math="x, y" /> が動くとき、この2変数の間に代数的な関係式が成り立つことを、オイラーによる変形を用いて示す。ここで <InlineMath math="R(x) = (1-x^2)(1-k^2x^2)" /> である。
-                </p>
-                <p>
-                    媒介変数 <InlineMath math="t" /> を導入し、<InlineMath math="x(t), y(t)" /> が以下の微分方程式を満たすとする。
-                </p>
-                <BlockMath math="\frac{dx}{dt} = \sqrt{R(x)}, \quad \frac{dy}{dt} = -\sqrt{R(y)}" />
-                <p>
-                    このときただちに <InlineMath math="\frac{dx}{\sqrt{R(x)}} + \frac{dy}{\sqrt{R(y)}} = dt - dt = 0" /> となる。ここで、補助的な関数として <InlineMath math="N = x\dot{y} - y\dot{x}" /> および <InlineMath math="D = 1 - k^2 x^2 y^2" /> を考える（上部のドットは <InlineMath math="t" /> による微分を表す）。まず、<InlineMath math="x" /> の速度の2乗は以下のようになる。
-                </p>
-                <BlockMath math="\dot{x}^2 = 1 - (1+k^2)x^2 + k^2x^4" />
-                <p>
-                    両辺を <InlineMath math="t" /> で微分して <InlineMath math="2\dot{x}" /> で割ることで、加速度 <InlineMath math="\ddot{x} = -(1+k^2)x + 2k^2x^3" /> を得る。全く同様に <InlineMath math="\ddot{y} = -(1+k^2)y + 2k^2y^3" /> が成り立つ。これらを用いて <InlineMath math="N" /> の時間微分を計算すると、
-                </p>
-                <BlockMath math="\dot{N} = \frac{d}{dt}(x\dot{y} - y\dot{x}) = \dot{x}\dot{y} + x\ddot{y} - \dot{y}\dot{x} - y\ddot{x} = x\ddot{y} - y\ddot{x}" />
-                <p>
-                    ここに加速度の式を代入して整理すると、
-                </p>
-                <BlockMath math="\begin{aligned} \dot{N} &= -x(1+k^2)y + 2k^2xy^3 + y(1+k^2)x - 2k^2yx^3 \\ &= -2k^2xy(x^2 - y^2) \end{aligned}" />
-                <p>
-                    となる。次に、<InlineMath math="x^2\dot{y}^2 - y^2\dot{x}^2" /> を計算する。<InlineMath math="\dot{x}^2 = R(x), \dot{y}^2 = R(y)" /> を展開して代入すると、
-                </p>
-                <BlockMath math="\begin{aligned} x^2\dot{y}^2 - y^2\dot{x}^2 &= x^2(1 - (1+k^2)y^2 + k^2y^4) \\ &\quad - y^2(1 - (1+k^2)x^2 + k^2x^4) \\ &= x^2 - y^2 - k^2x^2y^2(x^2 - y^2) \\ &= (x^2 - y^2)D \end{aligned}" />
-                <p>
-                    を得る。一方、左辺は因数分解により <InlineMath math="(x\dot{y} - y\dot{x})(x\dot{y} + y\dot{x}) = N(x\dot{y} + y\dot{x})" /> となるため、両者を比較して <InlineMath math="x^2 - y^2 = \frac{N}{D}(x\dot{y} + y\dot{x})" /> を得る。これを先ほどの <InlineMath math="\dot{N}" /> の式に代入する。
-                </p>
-                <BlockMath math="\dot{N} = -2k^2 x y \frac{N}{D} (x\dot{y} + y\dot{x})" />
-                <p>
-                    他方で、<InlineMath math="D" /> の微分は合成関数の微分により <InlineMath math="\dot{D} = -2k^2 x y (x\dot{y} + y\dot{x})" /> となる。これを用いると、上述の式は <InlineMath math="\dot{N} = \frac{N}{D} \dot{D}" /> という極めて簡明な微分方程式に帰着する。これを変形すると <InlineMath math="\frac{\dot{N}}{N} = \frac{\dot{D}}{D}" /> となり、両辺を積分することで定数 <InlineMath math="C" /> に対し
-                </p>
-                <BlockMath math="\frac{N}{D} = \frac{x\dot{y} - y\dot{x}}{1 - k^2 x^2 y^2} = C" />
-                <p>
-                    が導かれる。<InlineMath math="\dot{x} = \sqrt{R(x)}, \dot{y} = -\sqrt{R(y)}" /> であることを用いて元の変形に戻し、定数の符号を吸収させて <InlineMath math="x_3" /> と置けば、
-                </p>
-                <BlockMath math="\frac{x\sqrt{R(y)} + y\sqrt{R(x)}}{1 - k^2 x^2 y^2} = x_3 \quad (\text{定数})" />
-                <p>
-                    となる。この関係式は、積分変数 <InlineMath math="x = \sin\varphi_1" /> と <InlineMath math="y = \sin\varphi_2" /> を用いた代数的な等式となっている。ここで <InlineMath math="\varphi_2 \to 0" /> （すなわち <InlineMath math="y \to 0" />）の極限を考えると、積分は <InlineMath math="\int_0^{\varphi_1} \frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}} + 0" /> となり、代数関係式からは <InlineMath math="x_3 = x = \sin\varphi_1" /> となる。
-                </p>
-                <p>
-                    したがって、一般の場合において <InlineMath math="x_3" /> は、合成された積分の値 <InlineMath math="F(\varphi_3, k)" /> に対する上限値 <InlineMath math="\sin\varphi_3" /> そのものであることが分かる。以上により、積分の和が代数的な関係で表される一つの積分に帰着することが証明された。
-                </p>
+                <p><InlineMath math="c = u + v" /> を固定し、<InlineMath math="s_1 = \mathrm{sn}\,u" />、<InlineMath math="s_2 = \mathrm{sn}(c - u)" /> を <InlineMath math="u" /> の関数とみる。どちらも</p>
+                <BlockMath math="s'' = -(1 + k^2)s + 2k^2s^3" />
+                <p>を満たす。<InlineMath math="W = s_1's_2 - s_1s_2'" />、<InlineMath math="D = 1 - k^2s_1^2s_2^2" /> とおくと、<InlineMath math="W' = 2k^2s_1s_2(s_1^2 - s_2^2)" /> である。また <InlineMath math="(s')^2 = (1 - s^2)(1 - k^2s^2)" /> より</p>
+                <BlockMath math="W\,(s_1s_2)' = (s_2^2 - s_1^2)\,D" />
+                <p>となる。この2式から <InlineMath math="W'D = WD'" /> が従うので、<InlineMath math="W/D" /> は定数である。<InlineMath math="u = 0" /> での値は <InlineMath math="\mathrm{sn}\,c" /> である。<InlineMath math="s_2' = -\mathrm{cn}\,v\,\mathrm{dn}\,v" /> より <InlineMath math="W" /> は右辺の分子に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="k = 0" /> なら、これは正弦の加法定理です。積分の形に書き直すと、歴史的な公式が得られます。</p>
 
-            <p>
-                この定理の直感的な理解を深めるため、母数 <InlineMath math="k=0" /> の場合の具体例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.5-1">
-                <p>
-                    <InlineMath math="k = 0" /> の場合、第一種楕円積分は逆正弦関数となります。
-                </p>
-                <BlockMath math="\int_0^{x_1} \frac{dt}{\sqrt{1-t^2}} + \int_0^{x_2} \frac{dt}{\sqrt{1-t^2}} = \int_0^{x_3} \frac{dt}{\sqrt{1-t^2}}" />
-                <p>
-                    すなわち、
-                </p>
-                <BlockMath math="\arcsin x_1 + \arcsin x_2 = \arcsin x_3" />
-                <p>
-                    となります。三角関数の加法定理より、
-                </p>
-                <BlockMath math="\begin{aligned} x_3 &= \sin(\arcsin x_1 + \arcsin x_2) \\ &= x_1\sqrt{1-x_2^2} + x_2\sqrt{1-x_1^2} \end{aligned}" />
-                <p>
-                    となり、<InlineMath math="x_3" /> が <InlineMath math="x_1" /> と <InlineMath math="x_2" /> の代数的な式で表されることがわかります。アーベルの加法定理は、これの一般化であると言えます。
-                </p>
+            <ContentBox type="example" title="Example 1.5-1 (レムニスケートの倍角公式)">
+                <p><InlineMath math="\displaystyle \int_0^x dt/\sqrt{1 - t^4}" /> では、同じ議論が <InlineMath math="k^2 = -1" /> で成り立つ。<InlineMath math="x" /> までの弧長の2倍となる点 <InlineMath math="z" /> は次で与えられる。</p>
+                <BlockMath math="z = \frac{2x\sqrt{1 - x^4}}{1 + x^4}" />
+                <p><InlineMath math="z" /> は <InlineMath math="x" /> から四則と平方根で作れる。ファニャーノはこれを使って、レムニスケートの弧を定規とコンパスで2等分した。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">楕円曲線の群法則との対応</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">アーベルの加法定理</h2>
+            <p className="leading-relaxed">加法定理の本質は、代数曲線と直線の交点にあります。曲線を <InlineMath math="y^2 = 4x^3 - g_2x - g_3" />（右辺は重根をもたない）とし、無限遠の点を <InlineMath math="O" /> とします。</p>
 
-            <p>
-                アーベルの加法定理は、単なる積分の公式にとどまらず、背景にある幾何学的な構造を反映しています。
-            </p>
-
-            <ContentBox type="remark" title="楕円曲線の群構造との関係">
-                <p>
-                    アーベルの加法定理は、代数曲線上の点の加法構造を反映しています。第5章で詳しく学びますが、ワイエルシュトラスの <InlineMath math="\wp" /> 関数を通じて、この関係式は楕円曲線上の点の加法、すなわち「群法則」として再定式化されます。積分の上限に対応する点の足し算が、幾何学的な操作（直線を引いて交点を求める操作）に対応しているという事実は、代数幾何学の出発点とも言える深い洞察です。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.5-2 (アーベルの加法定理)">
+                <p>直線が曲線と3点 <InlineMath math="P_1, P_2, P_3" />（重複度を込める）で交わるとする。このとき、周期を法として次が成り立つ。</p>
+                <BlockMath math="\sum_{i=1}^3\int_O^{P_i}\frac{dx}{y} \equiv 0" />
             </ContentBox>
 
-            <p>
-                この加法構造の最も基本的な性質である可換性（対称性）を確認しておきましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.5-2">
-                <p>
-                    加法公式の対称性について考えます。アーベルの加法定理による和
-                </p>
-                <BlockMath math="F(\varphi_1, k) + F(\varphi_2, k) = F(\varphi_3, k)" />
-                <p>
-                    において、左辺は明らかに <InlineMath math="\varphi_1" /> と <InlineMath math="\varphi_2" /> の入れ替えに関して対称です。したがって、関係式で定まる <InlineMath math="\varphi_3" /> の表式もまた、<InlineMath math="\varphi_1" /> と <InlineMath math="\varphi_2" /> に対して対称でなければなりません。
-                </p>
-                <p>
-                    この対称性は、後に定義される楕円曲線の群法則が可換群（アーベル群）となることに直接対応しています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>直線 <InlineMath math="y = mx + b" /> の係数を動かす。交点の <InlineMath math="x" /> 座標は</p>
+                <BlockMath math="\Phi(x) = 4x^3 - g_2x - g_3 - (mx + b)^2" />
+                <p>の根 <InlineMath math="x_i" /> である。<InlineMath math="\Phi(x_i) = 0" /> を微分すると <InlineMath math="\Phi'(x_i)\,dx_i = 2y_i(x_i\,dm + db)" /> なので</p>
+                <BlockMath math="\sum_{i=1}^3\frac{dx_i}{y_i} = 2\sum_{i=1}^3\frac{x_i\,dm + db}{\Phi'(x_i)} = 0" />
+                <p>となる。最後の等号は、次数1以下の多項式 <InlineMath math="q" /> に対して <InlineMath math="\displaystyle \sum q(x_i)/\Phi'(x_i) = 0" /> となることによる。実際、2次以下の多項式 <InlineMath math="\displaystyle \sum_i q(x_i)\,\frac{\Phi(x)}{(x - x_i)\,\Phi'(x_i)}" /> は3点で <InlineMath math="q" /> と一致するので <InlineMath math="q" /> に等しく、その <InlineMath math="x^2" /> の係数は <InlineMath math="\displaystyle 4\sum q(x_i)/\Phi'(x_i)" /> である。重根のある直線は例外で、残りの直線の全体は連結だから、和は定数である。直線を無限遠直線に近づけると3点はすべて <InlineMath math="O" /> に近づくので、定数は周期を法として <InlineMath math="0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">つまり、積分の値を <InlineMath math="u(P)" /> と書けば、共線な3点は <InlineMath math="u(P_1) + u(P_2) + u(P_3) \equiv 0" /> を満たします。</p>
 
-            {/* Summary */}
+            <ContentBox type="example" title="Example 1.5-2 (垂直な直線)">
+                <p>直線 <InlineMath math="x = c" /> は、曲線と <InlineMath math="(c, y)" />、<InlineMath math="(c, -y)" />、<InlineMath math="O" /> で交わる。<InlineMath math="u(O) = 0" /> なので、<InlineMath math="u(c, -y) \equiv -u(c, y)" /> となる。これは <InlineMath math="y" /> の符号を変えると <InlineMath math="dx/y" /> の符号が変わることに対応する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="群法則の予告">
+                <p>Theorem 1.5-2 は、曲線の点に「共線な3点の和は <InlineMath math="0" />」という演算を入れると、積分 <InlineMath math="u" /> が群の準同型になることを述べています。これが楕円曲線の群法則です。第5章では、<InlineMath math="\wp" /> 関数を使ってこの対応を完全な形で確立します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>アーベルの加法定理は、二つの楕円積分の和を一つの楕円積分で表す定理である。</li>
-                    <li>合成された積分の上限は、元の積分の上限同士の代数的な関係式として与えられる。</li>
-                    <li>この定理は、<InlineMath math="k=0" /> の場合の三角関数の加法定理の自然な一般化となっている。</li>
-                    <li>この加法公式の背後には、楕円曲線上の点の成す群構造が潜んでおり、後の章の重要な布石となる。</li>
+                    <li><InlineMath math="\mathrm{sn}(u+v)" /> は、<InlineMath math="u" /> と <InlineMath math="v" /> での値の代数的な式で表せる（Theorem 1.5-1）。</li>
+                    <li>直線と3次曲線の3交点では、第一種積分の和が周期を法として <InlineMath math="0" /> になる（Theorem 1.5-2）。</li>
+                    <li>この関係は、楕円曲線の点の加法に対応する。</li>
                 </ul>
             </ContentBox>
         </section>

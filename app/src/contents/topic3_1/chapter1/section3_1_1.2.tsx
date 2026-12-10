@@ -34,7 +34,7 @@ export default function VectorFieldAndDivergence() {
             </p>
 
             <ContentBox type="remark" title="流線">
-                <p>曲線 <InlineMath math="\mathbf{x}(t)" /> が各点でベクトル場に接する、すなわち <InlineMath math="\mathbf{x}'(t) = \mathbf{F}(\mathbf{x}(t))" /> をみたすとき、これを <InlineMath math="\mathbf{F}" /> の流線（積分曲線）といいます。<InlineMath math="(-y, x, 0)" /> の流線は <InlineMath math="z" /> 軸を中心とする円 <InlineMath math="(R\cos t, R\sin t, z_0)" /> です。流線を求めることは連立常微分方程式を解くことであり、2-6 微分方程式I の内容とつながっています。</p>
+                <p>曲線 <InlineMath math="\mathbf{x}(t)" /> が各点でベクトル場に接する、すなわち <InlineMath math="\mathbf{x}'(t) = \mathbf{F}(\mathbf{x}(t))" /> をみたすとき、これを <InlineMath math="\mathbf{F}" /> の流線（積分曲線）といいます。<InlineMath math="(-y, x, 0)" /> の流線は <InlineMath math="z" /> 軸を中心とする円 <InlineMath math="(R\cos t, R\sin t, z_0)" /> です。流線を求めることは連立常微分方程式を解くことであり、微分方程式の内容とつながっています。</p>
 
             </ContentBox>
 
@@ -89,7 +89,7 @@ export default function VectorFieldAndDivergence() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="x" /> 方向の2面について、微分積分学の基本定理より</p>
                 <BlockMath math="\begin{aligned} &F_1\left(p_1 + \frac{h}{2}, y, z\right) - F_1\left(p_1 - \frac{h}{2}, y, z\right) \\ &\quad = \int_{p_1 - h/2}^{p_1 + h/2} \frac{\partial F_1}{\partial x}(x, y, z)\,dx \end{aligned}" />
-                <p className="mt-2">である。これを <InlineMath math="(y, z)" /> について積分すると、フビニの定理（2-2 微分積分学II）より <InlineMath math="x" /> 方向の寄与は <InlineMath math="\displaystyle \iiint_{Q_h} \partial F_1/\partial x\,dV" /> に等しい。<InlineMath math="y, z" /> 方向も同様なので</p>
+                <p className="mt-2">である。これを <InlineMath math="(y, z)" /> について積分すると、フビニの定理（微分積分学）より <InlineMath math="x" /> 方向の寄与は <InlineMath math="\displaystyle \iiint_{Q_h} \partial F_1/\partial x\,dV" /> に等しい。<InlineMath math="y, z" /> 方向も同様なので</p>
                 <BlockMath math="\Phi(h) = \iiint_{Q_h} \mathrm{div}\,\mathbf{F}\,dV" />
                 <p className="mt-2">である。<InlineMath math="\mathrm{div}\,\mathbf{F}" /> は連続なので、任意の <InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="h" /> が十分小さければ <InlineMath math="Q_h" /> 上で <InlineMath math="|\mathrm{div}\,\mathbf{F}(\mathbf{x}) - \mathrm{div}\,\mathbf{F}(\mathbf{p})| < \varepsilon" /> である。<InlineMath math="Q_h" /> の体積は <InlineMath math="h^3" /> なので</p>
                 <BlockMath math="\begin{aligned} &\left|\frac{\Phi(h)}{h^3} - \mathrm{div}\,\mathbf{F}(\mathbf{p})\right| \\ &\quad = \frac{1}{h^3}\left|\iiint_{Q_h} (\mathrm{div}\,\mathbf{F}(\mathbf{x}) - \mathrm{div}\,\mathbf{F}(\mathbf{p}))\,dV\right| \quad \le \varepsilon \end{aligned}" />

@@ -72,20 +72,23 @@ export default function SpectralTheoremUnbounded() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">運動量作用素</h2>
-            <p className="leading-relaxed">微分作用素の代表例を、フーリエ変換で対角化します。</p>
+            <p className="leading-relaxed">微分作用素の代表例を、直交展開で対角化します。</p>
 
-            <ContentBox type="example" title="Example 10.7-3 (運動量作用素)">
-                <p><InlineMath math="L^2(\mathbb{R})" /> の <InlineMath math="Pu = -iu'" />（定義域 <InlineMath math="H^1(\mathbb{R})" />）は、フーリエ変換というユニタリ変換で掛け算作用素 <InlineMath math="\hat u(\xi) \mapsto \xi\hat u(\xi)" /> に移る（プランシェレルの定理）。実の掛け算作用素は自己共役なので <InlineMath math="P" /> も自己共役で、<InlineMath math="\sigma(P) = \mathbb{R}" /> であり固有値はない。</p>
+            <ContentBox type="example" title="Example 10.7-3 (周期境界条件の運動量作用素)">
+                <p><InlineMath math="L^2(0,2\pi)" /> で <InlineMath math="Pu = -iu'" />、<InlineMath math="D(P) = \{u \in H^1 \mid u(0) = u(2\pi)\}" /> とし、<InlineMath math="e_n = e^{int}/\sqrt{2\pi}" />、<InlineMath math="c_n = \langle u, e_n\rangle" /> とする。部分積分により <InlineMath math="\langle Pu, e_n\rangle = n c_n" /> なので、<InlineMath math="u \in D(P)" /> ならば <InlineMath math="\sum n^2|c_n|^2 < \infty" /> である。逆にこの和が有限ならば、<InlineMath math="v = \sum i n c_n e_n" /> の原始関数は周期的で、<InlineMath math="u" /> との差は定数になるので、<InlineMath math="u \in D(P)" /> である。</p>
+                <p>したがって <InlineMath math="P" /> は、ユニタリ変換 <InlineMath math="u \mapsto (c_n)" />（Theorem 7.4-3）で <InlineMath math="\ell^2(\mathbb{Z})" /> の <InlineMath math="n" /> の掛け算作用素に移る。よって自己共役で、<InlineMath math="\sigma(P) = \mathbb{Z}" /> はすべて固有値である。</p>
             </ContentBox>
             <p className="leading-relaxed">関数計算を使うと、方程式の解が簡潔に書けます。</p>
 
-            <ContentBox type="example" title="Example 10.7-4 (ラプラシアンと熱)">
-                <p><InlineMath math="L^2(\mathbb{R}^n)" /> の <InlineMath math="T = -\Delta" />（定義域 <InlineMath math="H^2" />）はフーリエ変換で <InlineMath math="|\xi|^2" /> の掛け算になるので、自己共役で <InlineMath math="\sigma(T) = [0,\infty)" /> である。<InlineMath math="e^{-tT}" /> は熱核との畳み込みになる。</p>
+            <ContentBox type="example" title="Example 10.7-4 (ディリクレ・ラプラシアンと熱)">
+                <p><InlineMath math="L^2(0,1)" /> で <InlineMath math="Tu = -u''" />、<InlineMath math="D(T) = \{u \in H^2 \mid u(0) = u(1) = 0\}" /> とし、<InlineMath math="e_n = \sqrt2 \sin n\pi x" /> とする（完全性は Theorem 9.7-3）。部分積分を2回行うと <InlineMath math="\langle Tu, e_n\rangle = n^2\pi^2\langle u, e_n\rangle" /> である。逆に <InlineMath math="\sum n^4|\langle u, e_n\rangle|^2 < \infty" /> ならば、<InlineMath math="f = \sum n^2\pi^2 \langle u, e_n\rangle e_n" /> に対し <InlineMath math="-v'' = f" />、<InlineMath math="v(0) = v(1) = 0" /> を満たす <InlineMath math="v \in H^2" /> が2回の積分で作れて、<InlineMath math="v = u" /> となる。</p>
+                <p>よって <InlineMath math="T" /> は <InlineMath math="n^2\pi^2" /> の掛け算作用素にユニタリ同値で、自己共役であり、次が成り立つ。</p>
+                <BlockMath math="e^{-tT}u = \sum_{n=1}^\infty e^{-n^2\pi^2 t}\langle u, e_n\rangle e_n" />
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="フォン・ノイマンの業績">
-                <p>非有界作用素のスペクトル定理は、フォン・ノイマンが1929年ごろに、ストーンがほぼ同時期に確立しました。ハイゼンベルクの交換関係 <InlineMath math="PQ - QP = -iI" /> を満たす作用素の少なくとも一方は非有界でなければならないため、量子力学の数学的基礎づけには非有界作用素の理論が不可欠だったのです。</p>
+                <p>非有界作用素のスペクトル定理は、フォン・ノイマンが1929年ごろに、ストーンがほぼ同時期に確立しました。ハイゼンベルクの交換関係 <InlineMath math="PQ - QP = -iI" /> を満たす作用素の少なくとも一方は非有界でなければならないため、量子力学の数学的基礎づけには非有界作用素の理論が不可欠だったのです。なお直線上の運動量やラプラシアンは、フーリエ変換（フーリエ解析）で掛け算作用素になり、スペクトルは連続になります。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
@@ -93,7 +96,7 @@ export default function SpectralTheoremUnbounded() {
                 <ul className="list-disc list-inside space-y-1">
                     <li>自己共役作用素のケーリー変換は、<InlineMath math="1" /> を固有値にもたないユニタリ作用素である（Theorem 10.7-1）。</li>
                     <li>自己共役作用素は <InlineMath math="T = \int\lambda\,dE(\lambda)" /> とただ1通りに表される（Theorem 10.7-2）。</li>
-                    <li>運動量やラプラシアンは、フーリエ変換で掛け算作用素になる。</li>
+                    <li>区間の運動量やディリクレ・ラプラシアンは、直交展開で掛け算作用素になる。</li>
                 </ul>
             </ContentBox>
         </section>

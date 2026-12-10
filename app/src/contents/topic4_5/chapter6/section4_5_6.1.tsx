@@ -2,155 +2,77 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MonotoneOperatorsDefinitionAndExamples() {
+export default function FenchelPrimalAndDual() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、凸解析と最適化において非常に重要な役割を果たす「単調作用素」の概念を導入します。単調作用素は、実数値関数の単調増加性を多次元のベクトル空間（あるいはより一般のヒルベルト空間）上の作用素（写像）へと自然に拡張したものです。特に、凸関数の劣微分が単調作用素となるという事実は、最適化問題や変分不等式の解析において極めて強力な武器となります。
-            </p>
+            <p className="leading-relaxed">最小化問題には、同じ値を下から評価する最大化問題が対応します。共役を使うと、この対応する問題を機械的に作れます。線形計画の双対問題は、その特別な場合です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">単調作用素の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">主問題と双対問題</h2>
+            <p className="leading-relaxed">以下では、<InlineMath math="f" /> を <InlineMath math="\mathbb{R}^n" /> 上、<InlineMath math="g" /> を <InlineMath math="\mathbb{R}^m" /> 上の真凸関数、<InlineMath math="A" /> を <InlineMath math="m \times n" /> 行列とします。</p>
 
-            <p>
-                まずは、単調作用素の基本的な定義から始めましょう。ここでは、一般に集合値写像（各点に対して部分集合を対応させる写像）を扱います。
-            </p>
-
-            <ContentBox type="definition" title="Definition 6.1-1 (単調作用素)">
-                <p>
-                    集合値写像 <InlineMath math="T: \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> が<b>単調（monotone）</b>であるとは、任意の <InlineMath math="x, y \in \mathbb{R}^n" /> および <InlineMath math="u \in T(x)" />、<InlineMath math="v \in T(y)" /> に対して、以下の不等式が成り立つことである。
-                </p>
-                <BlockMath math="\langle u - v, x - y \rangle \geq 0" />
+            <ContentBox type="definition" title="Definition 6.1-1 (フェンシェル双対)">
+                <p>次の最小化問題を<b>主問題（primal problem）</b>という。</p>
+                <BlockMath math="p = \inf_{x}\bigl(f(x) + g(Ax)\bigr)" />
+                <p>次の最大化問題を、その<b>フェンシェル双対問題（Fenchel dual problem）</b>という。</p>
+                <BlockMath math="d = \sup_{y}\bigl(-f^*(A^\top y) - g^*(-y)\bigr)" />
+                <p><InlineMath math="p - d" /> を<b>双対ギャップ（duality gap）</b>という。</p>
             </ContentBox>
 
-            <p>
-                直感的には、入力の差 <InlineMath math="x - y" /> と出力の差 <InlineMath math="u - v" /> が同じ方向を向いている（内積が非負である）ことを意味しています。1次元の場合は、単調増加関数の定義そのものです。
-            </p>
-
-            <ContentBox type="example" title="Example 6.1-2">
-                <p>
-                    <InlineMath math="\mathbb{R}" /> 上の増加関数 <InlineMath math="T(x) = x^3" /> は単調作用素である。
-                </p>
-                <p>
-                    実際に確認してみよう。<InlineMath math="u = x^3" />、<InlineMath math="v = y^3" /> とすると、
-                </p>
-                <BlockMath math="\begin{aligned} (x^3 - y^3)(x - y) &= (x - y)(x^2 + xy + y^2)(x - y) \\ &= (x - y)^2 \left( \left( x + \frac{y}{2} \right)^2 + \frac{3}{4}y^2 \right) \geq 0 \end{aligned}" />
-                <p>
-                    となり、単調性の条件を満たす。
-                </p>
+            <ContentBox type="example" title="Example 6.1-1 (等式制約つきの最小ノルム)">
+                <p><InlineMath math="Ax = b" /> のもとで <InlineMath math="\|x\|^2/2" /> を最小にする問題は、<InlineMath math="f = \|\cdot\|^2/2" />、<InlineMath math="g = \delta_{\{b\}}" /> の場合である。<InlineMath math="f^* = f" />、<InlineMath math="g^*(w) = \langle b, w\rangle" /> なので、双対問題は</p>
+                <BlockMath math="d = \sup_y\Bigl(\langle b, y\rangle - \frac12\|A^\top y\|^2\Bigr)" />
+                <p>となる。変数の数は、<InlineMath math="x" /> の <InlineMath math="n" /> 個から <InlineMath math="y" /> の <InlineMath math="m" /> 個に変わる。</p>
             </ContentBox>
-
-            <p>
-                さらに、この単調性の不等式が厳密に成り立つ場合を定義します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 6.1-2 (狭義単調作用素)">
-                <p>
-                    単調作用素 <InlineMath math="T" /> が<b>狭義単調（strictly monotone）</b>であるとは、<InlineMath math="x \neq y" /> のとき、任意の <InlineMath math="u \in T(x)" />、<InlineMath math="v \in T(y)" /> に対して以下の厳密な不等式が成り立つことである。
-                </p>
-                <BlockMath math="\langle u - v, x - y \rangle > 0" />
-            </ContentBox>
-
-            <p>
-                狭義単調作用素の代表的な例として、正定値行列による線形変換が挙げられます。
-            </p>
-
-            <ContentBox type="example" title="Example 6.1-1">
-                <p>
-                    <InlineMath math="T(x) = Ax" /> で <InlineMath math="A" /> が正定値対称行列のとき、<InlineMath math="T" /> は狭義単調作用素である。
-                </p>
-                <p>
-                    <InlineMath math="x \neq y" /> とする。このとき、<InlineMath math="T(x) = Ax" />、<InlineMath math="T(y) = Ay" /> であるから、内積を計算すると
-                </p>
-                <BlockMath math="\begin{aligned} \langle Ax - Ay, x - y \rangle &= \langle A(x - y), x - y \rangle \\ &= (x - y)^T A (x - y) \end{aligned}" />
-                <p>
-                    <InlineMath math="A" /> は正定値行列であり、<InlineMath math="x - y \neq 0" /> であるため、<InlineMath math="(x - y)^T A (x - y) > 0" /> が成り立つ。よって <InlineMath math="T" /> は狭義単調である。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">双対問題の目的関数は凹関数なので、これも凸最適化の問題です。もとの問題が凸でなくても、同じ式で双対問題は定義できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">劣微分は単調作用素</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">弱双対定理</h2>
 
-            <p>
-                単調作用素の概念が凸解析において重要である最大の理由は、凸関数の劣微分が単調作用素になるという事実にあります。これにより、最適化問題（劣微分が <InlineMath math="0" /> を含む点を見つける問題）を、単調作用素の零点探索問題として統一的に扱うことができます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.1-1">
-                <p>
-                    凸関数 <InlineMath math="f" /> の劣微分 <InlineMath math="\partial f" /> は単調作用素である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.1-1 (弱双対定理)">
+                <p>つねに <InlineMath math="d \le p" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="u \in \partial f(x)" />、<InlineMath math="v \in \partial f(y)" /> とする。劣勾配の定義より、すべての点において以下が成り立つ。
-                </p>
-                <BlockMath math="f(y) \geq f(x) + \langle u, y - x \rangle"
-                />
-                <BlockMath math="f(x) \geq f(y) + \langle v, x - y \rangle"
-                />
-                <p>
-                    これら2つの不等式を辺々足し合わせると、
-                </p>
-                <BlockMath math="f(y) + f(x) \geq f(x) + f(y) + \langle u, y - x \rangle + \langle v, x - y \rangle"
-                />
-                <p>
-                    整理すると、
-                </p>
-                <BlockMath math="\begin{aligned} 0 &\geq \langle u, y - x \rangle + \langle v, x - y \rangle \\ &= -\langle u, x - y \rangle + \langle v, x - y \rangle \\ &= -\langle u - v, x - y \rangle \end{aligned}"
-                />
-                <p>
-                    したがって、<InlineMath math="\langle u - v, x - y \rangle \geq 0" /> を得る。よって <InlineMath math="\partial f" /> は単調作用素である。
-                </p>
+                <p>任意の <InlineMath math="x, y" /> に対し、ヤング＝フェンシェルの不等式（Theorem 5.1-1）より</p>
+                <BlockMath math="\begin{aligned} f(x) + f^*(A^\top y) &\ge \langle A^\top y, x\rangle, \\ g(Ax) + g^*(-y) &\ge -\langle y, Ax\rangle \end{aligned}" />
+                <p>である。2式を足すと右辺は <InlineMath math="0" /> になり、<InlineMath math="f(x) + g(Ax) \ge -f^*(A^\top y) - g^*(-y)" /> を得る。左辺の下限と右辺の上限をとる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">弱双対定理は、解の良さを保証する道具になります。ある <InlineMath math="x" /> と <InlineMath math="y" /> で2つの値の差が <InlineMath math="\varepsilon" /> ならば、<InlineMath math="x" /> の目的値は最適値から <InlineMath math="\varepsilon" /> 以内です。</p>
 
-            <p>
-                この命題を、具体的な関数について確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 6.1-3">
-                <p>
-                    関数 <InlineMath math="f(x) = |x|" /> の劣微分 <InlineMath math="\partial f" /> の単調性を検証する。
-                </p>
-                <p>
-                    <InlineMath math="f(x) = |x|" /> の劣微分は以下のように与えられる（§3.1 参照）。
-                </p>
-                <BlockMath math="\partial f(x) = \begin{cases} \{1\} & (x > 0) \\ [-1, 1] & (x = 0) \\ \{-1\} & (x < 0) \end{cases}" />
-                <p>
-                    いくつかのケースで単調性の条件 <InlineMath math="(u - v)(x - y) \geq 0" /> を確認する。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="x = 1, y = -1" /> のとき：<InlineMath math="u \in \partial f(1) = \{1\}" /> より <InlineMath math="u = 1" />。<InlineMath math="v \in \partial f(-1) = \{-1\}" /> より <InlineMath math="v = -1" />。
-                        <BlockMath math="(u - v)(x - y) = (1 - (-1))(1 - (-1)) = 2 \times 2 = 4 \geq 0" />
-                    </li>
-                    <li>
-                        <InlineMath math="x = 0, y = 2" /> のとき：<InlineMath math="u \in \partial f(0) = [-1, 1]" /> から例えば <InlineMath math="u = 1/2" /> をとる。<InlineMath math="v \in \partial f(2) = \{1\}" /> より <InlineMath math="v = 1" />。
-                        <BlockMath math="\begin{aligned} (u - v)(x - y) &= \left(\frac{1}{2} - 1\right)(0 - 2) \\ &= \left(-\frac{1}{2}\right)(-2) = 1 \geq 0 \end{aligned}" />
-                    </li>
-                </ul>
-                <p>
-                    どの場合も確かに単調性の条件を満たしていることがわかる。
-                </p>
+            <ContentBox type="corollary" title="Corollary 6.1-1 (最適性の証明書)">
+                <p><InlineMath math="f(x) + g(Ax) = -f^*(A^\top y) - g^*(-y)" /> が有限の値で成り立つならば、<InlineMath math="x" /> は主問題の、<InlineMath math="y" /> は双対問題の最適解で、<InlineMath math="p = d" /> である。この等式は、次の2条件と同値である。</p>
+                <BlockMath math="A^\top y \in \partial f(x), \qquad -y \in \partial g(Ax)" />
             </ContentBox>
 
-            <ContentBox type="remark" title="一般化への展望">
-                <p>
-                    本節で導入した単調作用素の理論は、凸最適化問題の最適性条件（フェルマの規則）や変分不等式を、単調作用素の零点問題 <InlineMath math="0 \in T(x)" /> として統一的に扱う強固な枠組みを提供します。
-                    さらに、この概念は有限次元空間にとどまらず、4-1 関数解析において無限次元ヒルベルト空間上の非線形作用素の理論へと自然に一般化されます。そこでは、偏微分方程式の弱解の存在を示すための強力なツールとして機能します。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>前半は Theorem 6.1-1 による。等式は、証明の2つの不等式がともに等号であることと同値である。Theorem 5.1-1 の等号条件より、それが後半の2条件である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">最小ノルム解の場合に、この条件を確かめます。</p>
+
+            <ContentBox type="example" title="Example 6.1-2 (最小ノルム解の検証)">
+                <p>Example 6.1-1 で <InlineMath math="A = (1, 1)" />、<InlineMath math="b = 2" /> とする。<InlineMath math="x = (1,1)" />、<InlineMath math="y = 1" /> とすると、<InlineMath math="A^\top y = x = \nabla f(x)" /> で、<InlineMath math="-y \in \partial\delta_{\{b\}}(b) = \mathbb{R}" /> である。よって <InlineMath math="x" /> は最適で、主と双対の値はともに <InlineMath math="1" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="下界を作るという考え方">
+                <p>最小値が <InlineMath math="3" /> であることを示すには、値 <InlineMath math="3" /> をとる点を挙げるだけでは足りません。どの点でも <InlineMath math="3" /> 以上であることの証明が必要です。双対問題の解は、その証明を与える「証拠」になっています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>集合値写像 <InlineMath math="T" /> が単調作用素であるとは、<InlineMath math="u \in T(x), v \in T(y)" /> に対して <InlineMath math="\langle u - v, x - y \rangle \geq 0" /> が成り立つこと。</li>
-                    <li>正定値行列による線形写像などは狭義単調作用素の例となる。</li>
-                    <li>任意の凸関数の劣微分 <InlineMath math="\partial f" /> は単調作用素となる。これが凸解析と単調作用素理論を結ぶ最も重要な事実である。</li>
+                    <li>フェンシェル双対問題は、共役を使って作る最大化問題である（Definition 6.1-1）。</li>
+                    <li>双対の値は主の値以下である（Theorem 6.1-1）。</li>
+                    <li>値が一致する組は、2つの劣微分の条件で特徴づけられる（Corollary 6.1-1）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -96,7 +96,7 @@ export default function NoetherianModules() {
             </p>
 
             <ContentBox type="remark" title="アルティン加群と組成列">
-                <p>部分加群の減少列が常に停止する加群を<b>アルティン加群</b>（Artinian module）といいます。ネーター加群でありアルティン加群でもある加群は、部分加群の列 <InlineMath math="0 = M_0 \subsetneq M_1 \subsetneq \cdots \subsetneq M_\ell = M" /> で各商 <InlineMath math="M_i/M_{i-1}" /> が <InlineMath math="0" /> 以外の真の部分加群をもたないもの（<b>組成列</b>）をもち、その長さ <InlineMath math="\ell" /> と商の同型類は組成列の取り方によりません（ジョルダン・ヘルダーの定理）。これは 3-8 群論II 第 6 章の群の組成列の理論と同じ形をしています。体上のベクトル空間では、組成列の長さは次元にほかなりません。</p>
+                <p>部分加群の減少列が常に停止する加群を<b>アルティン加群</b>（Artinian module）といいます。ネーター加群でありアルティン加群でもある加群は、部分加群の列 <InlineMath math="0 = M_0 \subsetneq M_1 \subsetneq \cdots \subsetneq M_\ell = M" /> で各商 <InlineMath math="M_i/M_{i-1}" /> が <InlineMath math="0" /> 以外の真の部分加群をもたないもの（<b>組成列</b>）をもち、その長さ <InlineMath math="\ell" /> と商の同型類は組成列の取り方によりません（ジョルダン・ヘルダーの定理）。これは3-8 群論II 第 6 章の群の組成列の理論と同じ形をしています。体上のベクトル空間では、組成列の長さは次元にほかなりません。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

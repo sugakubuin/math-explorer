@@ -104,7 +104,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="(-\pi, \pi)" /> にコンパクトな台を持つ連続関数は <InlineMath math="L^2([-\pi, \pi])" /> で稠密である（3-3 測度論）。そのような関数 <InlineMath math="g" /> で <InlineMath math="\|f - g\|_2 < \varepsilon" /> となるものを取る。<InlineMath math="g" /> は端点の近くで 0 なので、周期延長は連続である。Lemma 1.3-1 より三角多項式 <InlineMath math="P" /> で <InlineMath math="\sup|g - P| < \varepsilon" /> となるものがあり、<InlineMath math="\|g - P\|_2 \le \sup|g - P| < \varepsilon" /> である。よって <InlineMath math="\|f - P\|_2 < 2\varepsilon" /> である。</p>
+                <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="(-\pi, \pi)" /> にコンパクトな台を持つ連続関数は <InlineMath math="L^2([-\pi, \pi])" /> で稠密である（測度論）。そのような関数 <InlineMath math="g" /> で <InlineMath math="\|f - g\|_2 < \varepsilon" /> となるものを取る。<InlineMath math="g" /> は端点の近くで 0 なので、周期延長は連続である。Lemma 1.3-1 より三角多項式 <InlineMath math="P" /> で <InlineMath math="\sup|g - P| < \varepsilon" /> となるものがあり、<InlineMath math="\|g - P\|_2 \le \sup|g - P| < \varepsilon" /> である。よって <InlineMath math="\|f - P\|_2 < 2\varepsilon" /> である。</p>
                 <p><InlineMath math="P" /> の次数を <InlineMath math="M" /> とする。<InlineMath math="N \ge M" /> なら <InlineMath math="P" /> は <InlineMath math="N" /> 次以下でもあるので、Proposition 1.3-1 (1) より <InlineMath math="\|f - S_N f\|_2 \le \|f - P\|_2 < 2\varepsilon" /> である。完全性は、三角多項式 <InlineMath math="S_N f" /> が <InlineMath math="f" /> に収束することから従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -164,7 +164,7 @@ export default function ParsevalEqualityAndL2Convergence() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="f - g" /> の係数はすべて 0 なので、パーセバルの等式から <InlineMath math="\|f - g\|_2 = 0" /> である。</p>
-                <p>(2) <InlineMath math="\displaystyle P_N = \sum_{|n|\le N}\gamma_n e_n" /> とおく。<InlineMath math="M > N" /> なら直交性から <InlineMath math="\displaystyle \|P_M - P_N\|_2^2 = \sum_{N < |n| \le M}|\gamma_n|^2" /> であり、これは <InlineMath math="N \to \infty" /> で 0 に収束する。よって <InlineMath math="(P_N)" /> は <InlineMath math="L^2" /> のコーシー列であり、<InlineMath math="L^2" /> の完備性（3-3 測度論）から極限 <InlineMath math="f" /> が存在する。内積の連続性から <InlineMath math="\displaystyle c_n(f) = \lim_N\langle P_N, e_n \rangle = \gamma_n" /> である。一意性は (1) による。</p>
+                <p>(2) <InlineMath math="\displaystyle P_N = \sum_{|n|\le N}\gamma_n e_n" /> とおく。<InlineMath math="M > N" /> なら直交性から <InlineMath math="\displaystyle \|P_M - P_N\|_2^2 = \sum_{N < |n| \le M}|\gamma_n|^2" /> であり、これは <InlineMath math="N \to \infty" /> で 0 に収束する。よって <InlineMath math="(P_N)" /> は <InlineMath math="L^2" /> のコーシー列であり、<InlineMath math="L^2" /> の完備性（測度論）から極限 <InlineMath math="f" /> が存在する。内積の連続性から <InlineMath math="\displaystyle c_n(f) = \lim_N\langle P_N, e_n \rangle = \gamma_n" /> である。一意性は (1) による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -181,7 +181,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </p>
 
             <ContentBox type="remark" title={<span><InlineMath math="L^2" /> 収束と各点収束の違い</span>}>
-                <p><InlineMath math="L^2" /> 収束は誤差の2乗平均が 0 に近づくことであり、個々の点での誤差については何も言いません。実際、<InlineMath math="L^2" /> 収束する関数列からは、ほとんど至るところ収束する部分列が取れるだけです（3-3 測度論）。それでも、<InlineMath math="L^2(\mathbb{T})" /> の関数のフーリエ部分和そのものが、ほとんど至るところ <InlineMath math="f" /> に収束することが知られています（カールソンの定理、1966年）。その証明は非常に難しく、本トピックの範囲を超えます。</p>
+                <p><InlineMath math="L^2" /> 収束は誤差の2乗平均が 0 に近づくことであり、個々の点での誤差については何も言いません。実際、<InlineMath math="L^2" /> 収束する関数列からは、ほとんど至るところ収束する部分列が取れるだけです（測度論）。それでも、<InlineMath math="L^2(\mathbb{T})" /> の関数のフーリエ部分和そのものが、ほとんど至るところ <InlineMath math="f" /> に収束することが知られています（カールソンの定理、1966年）。その証明は非常に難しく、本トピックの範囲を超えます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.3 のまとめ">

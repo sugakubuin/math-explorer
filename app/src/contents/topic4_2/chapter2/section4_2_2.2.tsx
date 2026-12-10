@@ -2,101 +2,97 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function FundamentalGroupAndCoveringSpaces() {
+export default function FundamentalGroupAndCoveringReview() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で学んだモノドロミー群の概念は、経路の選び方（ループ）と深く結びついていました。この「ループの分類」と「関数の多価性」の背後には、位相幾何学（トポロジー）の強力な理論が存在します。本節では、3-13 位相幾何学 で学んだ基本群と被覆空間の概念を復習し、それらが複素解析においてどのように結びついているかを確認します。
-            </p>
-
-            <ContentBox type="remark" title="位相空間論からのトポロジーの復習">
-                <p>
-                    本節の内容は、3-13 位相幾何学 で扱った「基本群」と「被覆空間」の理論を複素解析の文脈に翻訳して概観するものです。厳密な定義や一般的な位相空間での定理の証明は 位相幾何学 の内容に譲り、ここでは「穴あき複素平面」における直感的な理解と具体例に焦点を当てます。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">モノドロミー定理は、解析接続の背後に位相的な構造があることを示しました。本節では、位相幾何学の基本群と被覆空間を、複素解析で使う例を中心に復習します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">基本群の復習</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本群</h2>
+            <p className="leading-relaxed">位相空間 <InlineMath math="X" /> の点 <InlineMath math="x_0" /> を始点かつ終点とする道をループといいます。端点を固定したホモトピーを道ホモトピーと呼びます。</p>
 
-            <p>
-                複素平面からいくつかの点を取り除いた領域（穴あき領域）におけるループ（閉曲線）は、ホモトピー（連続変形）によってどの程度「穴に引っかかっているか」で分類することができます。これが基本群のアイデアです。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 2.2-1 (<InlineMath math="\mathbb{C} \setminus \{0\}" /> の基本群)</span>}>
-                <p>
-                    原点 <InlineMath math="z=0" /> を取り除いた領域 <InlineMath math="X = \mathbb{C} \setminus \{0\}" /> を考えます。この領域上のループは、「原点を反時計回りに何周するか」という整数（巻数）によって完全に分類されます。
-                </p>
-                <p>
-                    原点を1周するループを <InlineMath math="\gamma" /> とすると、<InlineMath math="n" /> 周するループは <InlineMath math="\gamma^n" /> （<InlineMath math="n < 0" /> の場合は時計回りに <InlineMath math="|n|" /> 周）と同値になります。したがって、基本群は自然に加法群としての整数と同一視でき、
-                </p>
-                <BlockMath math="\pi_1(\mathbb{C} \setminus \{0\}) \cong \mathbb{Z}" />
-                <p>
-                    となります。<InlineMath math="\log z" /> の値がちょうど一周につき <InlineMath math="2\pi i" /> ずつずれる（整数倍のバリエーションがある）ことは、この基本群が <InlineMath math="\mathbb{Z}" /> であることと直接対応しています。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-1 (基本群)">
+                <p><InlineMath math="x_0" /> を基点とするループの道ホモトピー類全体は、道の連結を積として群になる。これを<b>基本群（fundamental group）</b>といい、<InlineMath math="\pi_1(X, x_0)" /> と書く。弧状連結で <InlineMath math="\pi_1" /> が自明な空間を<b>単連結（simply connected）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 2.2-2 (<InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> の基本群)</span>}>
-                <p>
-                    穴が2つある領域 <InlineMath math="X = \mathbb{C} \setminus \{0, 1\}" /> では、状況はより複雑になります。ループは「原点の周りを回るループ <InlineMath math="a" />」と「点 <InlineMath math="z=1" /> の周りを回るループ <InlineMath math="b" />」を自由に組み合わせることができます。
-                </p>
-                <p>
-                    「<InlineMath math="a" /> を回ってから <InlineMath math="b" /> を回る（<InlineMath math="ab" />）」経路と、「<InlineMath math="b" /> を回ってから <InlineMath math="a" /> を回る（<InlineMath math="ba" />）」経路は、間の「8の字の結び目」のような部分が解けないため、互いに連続変形できません。すなわち、基本群は非可換になります。
-                </p>
-                <p>
-                    このように関係式を持たない生成元からなる群を自由群と呼び、この場合はランク2の自由群になります：
-                </p>
-                <BlockMath math="\pi_1(\mathbb{C} \setminus \{0, 1\}) \cong F_2" />
-                <p>
-                    超幾何関数のような複雑な微分方程式の解（多価関数）は、このような非可換なモノドロミー群を持つことが知られています。
-                </p>
+            <ContentBox type="example" title="Example 2.2-1 (平面領域の基本群)">
+                <p><InlineMath math="\mathbb{C}" /> と円板 <InlineMath math="\mathbb{D}" /> は凸なので単連結である。<InlineMath math="\mathbb{C} \setminus \{0\}" /> は単位円周に変形できるので <InlineMath math="\pi_1 \cong \mathbb{Z}" /> で、ループの類は原点のまわりの回転数で決まる。2点を除いた平面は2つの円周を1点で貼り合わせた図形に変形できるので、ファン・カンペンの定理（3-13 位相幾何学 Theorem 4.2-1）より、<InlineMath math="\pi_1" /> は2つの生成元をもつ自由群である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">被覆空間と持ち上げ</h2>
 
-            <p>
-                多価関数を幾何学的に理解するための核心が「被覆空間」です。複素平面の領域を「下」にある底空間とみなし、その上に「多重に重なったシーツ」のような被覆空間を構成することで、多価性を見事に解消できます。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 2.2-3 (<InlineMath math="\log z" /> の被覆空間)</span>}>
-                <p>
-                    複素指数関数 <InlineMath math="\exp : \mathbb{C} \to \mathbb{C} \setminus \{0\}" /> を考えます。これは全射であり、<InlineMath math="w = \exp(z)" /> とおくと、下の空間 <InlineMath math="\mathbb{C} \setminus \{0\}" /> の任意の点 <InlineMath math="w_0" /> に対して、上の空間 <InlineMath math="\mathbb{C}" /> では <InlineMath math="z_0 + 2n\pi i" /> （<InlineMath math="n \in \mathbb{Z}" />）という可算無限個の対応する点（ファイバー）が存在します。
-                </p>
-                <p>
-                    <InlineMath math="\exp" /> は下の空間 <InlineMath math="\mathbb{C} \setminus \{0\}" /> の局所的な同相写像になっており、上の空間 <InlineMath math="\mathbb{C}" /> は「無限に重なったシーツ（螺旋階段）」のように被さっています。上の空間 <InlineMath math="\mathbb{C}" /> は単連結（穴がない）であるため、この被覆空間は<b>普遍被覆空間</b>と呼ばれます。
-                </p>
-                <p>
-                    下の空間のループで1周回ると、上の空間では同じ点には戻らずに「一つ上のシーツ（<InlineMath math="2\pi i" /> だけずれた点）」に到着します。この「上の空間での曲線の終端のずれ」こそが、<InlineMath math="\log z" /> が多価になる理由の幾何学的表現に他なりません。
-                </p>
+            <ContentBox type="definition" title="Definition 2.2-2 (被覆写像)">
+                <p>連続な全射 <InlineMath math="p : \widetilde{X} \to X" /> で、各 <InlineMath math="x \in X" /> が次の性質をもつ開近傍 <InlineMath math="U" /> をもつものを<b>被覆写像（covering map）</b>という。性質: <InlineMath math="p^{-1}(U)" /> は互いに交わらない開集合の和で、各々は <InlineMath math="p" /> により <InlineMath math="U" /> に同相に写る。<InlineMath math="\widetilde{X}" /> を<b>被覆空間（covering space）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 2.2-4 (<InlineMath math="\sqrt{z}" /> の被覆空間)</span>}>
-                <p>
-                    関数 <InlineMath math="w \mapsto w^2" /> による写像 <InlineMath math="p(w) = w^2 : \mathbb{C} \setminus \{0\} \to \mathbb{C} \setminus \{0\}" /> を考えます。
-                    下の空間の点 <InlineMath math="z \neq 0" /> に対して、上の空間には <InlineMath math="w = \pm \sqrt{z}" /> のちょうど2点が対応します。
-                </p>
-                <p>
-                    これは「2枚のシーツ」が重なっている<b>2枚被覆</b>です。下の空間で原点を1周すると、上のシーツから下のシーツへ移動し、値の符号が反転します。もう1周すると下のシーツから上のシーツに戻り、元の値に復帰します。<InlineMath math="\sqrt{z}" /> が2価であることは、被覆の枚数が2枚であることと直接対応しています。
-                </p>
+            <ContentBox type="example" title="Example 2.2-2 (指数関数とべき関数)">
+                <p><InlineMath math="\exp : \mathbb{C} \to \mathbb{C} \setminus \{0\}" /> は被覆写像である。円板 <InlineMath math="U" /> が <InlineMath math="0" /> を含まなければ、<InlineMath math="\exp^{-1}(U)" /> は <InlineMath math="2\pi i" /> ずつ平行移動した無限個の開集合に分かれる。<InlineMath math="z \mapsto z^n" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> から自身への <InlineMath math="n" /> 重の被覆である。</p>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="z \mapsto z^n" /> を平面全体で考えると、原点では局所同相でないため被覆になりません。分岐する点を除くことが必要です。被覆写像の最も大切な性質は、道を持ち上げられることです。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.2-1 (道の持ち上げ)">
+                <p><InlineMath math="p : \widetilde{X} \to X" /> を被覆写像、<InlineMath math="\gamma" /> を <InlineMath math="X" /> の道、<InlineMath math="p(\widetilde{x}_0) = \gamma(0)" /> とする。このとき道 <InlineMath math="\widetilde{\gamma}" /> で</p>
+                <BlockMath math="\begin{aligned} p \circ \widetilde{\gamma} &= \gamma, \\ \widetilde{\gamma}(0) &= \widetilde{x}_0 \end{aligned}" />
+                <p>を満たすものがただ1つ存在する。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="解析接続と『道の持ち上げ』の対応">
-                <p>
-                    関数要素の解析接続を行うという操作は、トポロジーの言葉で言えば「底空間の曲線を、被覆空間上の曲線に持ち上げる（lifting）」操作と完全に一致します。
-                </p>
-                <p>
-                    底空間でループを描いて戻ってきたとき、被覆空間での持ち上げられた曲線は一般に異なる点（別のシーツ上）に到達します。この「シーツ間の移動」を表現する群（被覆変換群）が、解析接続により関数要素がどう移動したかを記述する「モノドロミー群」と本質的に等価なのです。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>ルベーグ数の補題より、分割 <InlineMath math="0 = t_0 < \cdots < t_n = 1" /> を、各 <InlineMath math="\gamma([t_k, t_{k+1}])" /> が定義の性質をもつ開集合 <InlineMath math="U_k" /> に含まれるように選べる。<InlineMath math="\widetilde{\gamma}" /> が <InlineMath math="[0, t_k]" /> まで定まったとする。<InlineMath math="\widetilde{\gamma}(t_k)" /> を含む <InlineMath math="p^{-1}(U_k)" /> の成分 <InlineMath math="V" /> をとり、<InlineMath math="[t_k, t_{k+1}]" /> では <InlineMath math="(p|_V)^{-1} \circ \gamma" /> と定める。像は連結だから <InlineMath math="V" /> から出られず、他の選び方はない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">同じ方法でホモトピーも持ち上がり、道ホモトピックな道の持ち上げは同じ終点をもちます。さらに次の判定法があります（3-13 位相幾何学 Theorem 6.3-1）。局所弧状連結で単連結な空間 <InlineMath math="Y" /> からの連続写像 <InlineMath math="f : Y \to X" /> は、1点の行き先を指定すれば、一意に <InlineMath math="\widetilde{X}" /> へ持ち上がります。複素解析では、持ち上げは自動的に正則になります。</p>
+
+            <ContentBox type="proposition" title="Proposition 2.2-1 (正則な持ち上げ)">
+                <p><InlineMath math="D" /> を単連結領域、<InlineMath math="f \in \mathcal{O}(D)" /> は零点をもたないとする。連続な <InlineMath math="g : D \to \mathbb{C}" /> が</p>
+                <BlockMath math="e^{g} = f" />
+                <p>を満たせば、<InlineMath math="g" /> は正則である。そのような <InlineMath math="g" /> は存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>存在は、被覆 <InlineMath math="\exp" /> への <InlineMath math="f : D \to \mathbb{C} \setminus \{0\}" /> の持ち上げである。<InlineMath math="a \in D" /> の近くで <InlineMath math="\exp" /> には正則な局所逆写像 <InlineMath math="L" /> があり、<InlineMath math="L(f(a)) = g(a)" /> と選べる。<InlineMath math="g" /> の連続性より <InlineMath math="a" /> の近くで <InlineMath math="g = L \circ f" /> なので正則である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">これは Corollary 2.1-2 の位相的な別証明になっています。解析接続と道の持ち上げは、同じ現象の2つの表現です。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">普遍被覆</h2>
+            <p className="leading-relaxed">被覆の中で、最も「ほどけた」ものが単連結な被覆です。</p>
+
+            <ContentBox type="definition" title="Definition 2.2-3 (普遍被覆と被覆変換)">
+                <p><InlineMath math="\widetilde{X}" /> が単連結である被覆 <InlineMath math="p : \widetilde{X} \to X" /> を<b>普遍被覆（universal covering）</b>という。同相写像 <InlineMath math="\varphi : \widetilde{X} \to \widetilde{X}" /> で</p>
+                <BlockMath math="p \circ \varphi = p" />
+                <p>を満たすものを<b>被覆変換（deck transformation）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.2-3 (穴あき円板の普遍被覆)">
+                <p>上半平面 <InlineMath math="\mathbb{H} = \{\mathrm{Im}\,\tau > 0\}" /> から穴あき円板 <InlineMath math="\mathbb{D}^* = \mathbb{D} \setminus \{0\}" /> への写像 <InlineMath math="p(\tau) = e^{2\pi i\tau}" /> は普遍被覆である。被覆変換は <InlineMath math="\tau \mapsto \tau + n" />（<InlineMath math="n" /> は整数）で、被覆変換群は <InlineMath math="\mathbb{Z} \cong \pi_1(\mathbb{D}^*)" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">一般に、局所的に弧状連結かつ半局所単連結な連結空間は普遍被覆をもち、その被覆変換群は基本群と同型です（3-13 位相幾何学 Theorem 7.2-2、Theorem 7.1-2）。領域やリーマン面はこの条件を満たします。</p>
+
+            <ContentBox type="example" title="Example 2.2-4 (トーラスの普遍被覆)">
+                <p>格子 <InlineMath math="\Lambda = \mathbb{Z} + \mathbb{Z}i" /> に対し、商写像 <InlineMath math="\mathbb{C} \to \mathbb{C}/\Lambda" /> は普遍被覆である。被覆変換は <InlineMath math="\Lambda" /> の元による平行移動で、基本群は <InlineMath math="\mathbb{Z}^2" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ガロア理論との類似">
+                <p>被覆空間の中間にある被覆は、基本群の部分群と対応します。これは体の拡大とガロア群の対応にそっくりです。実際、コンパクトリーマン面の有理型関数体の有限次拡大は、分岐を許した被覆に対応します。位相、解析、代数が同じ構造を共有していることが、リーマン面の理論の魅力です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>基本群 <InlineMath math="\pi_1" /> は領域の「穴」の構造やループの巻数を捉え、多価関数の分岐の土台を与える。</li>
-                    <li>指数関数や累乗などの写像を通じて、領域に「シーツ」を被せるような被覆空間が構成される。</li>
-                    <li>解析接続は被覆空間への「道の持ち上げ」に対応しており、多価性はファイバーの多重性として幾何学的に理解できる。</li>
-                    <li>モノドロミー群の代数構造は、被覆変換群（シーツ同士の入れ替え）と完全に一致する。</li>
+                    <li>基本群はループのホモトピー類の群である（Definition 2.2-1）。</li>
+                    <li>被覆写像では道が一意に持ち上がる（Theorem 2.2-1）。</li>
+                    <li>正則関数の指数写像による持ち上げは正則である（Proposition 2.2-1）。</li>
+                    <li>普遍被覆の被覆変換群は基本群に同型である。</li>
                 </ul>
             </ContentBox>
         </section>

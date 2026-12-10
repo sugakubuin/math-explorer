@@ -85,7 +85,7 @@ export default function HierarchyOfDomains() {
                         </tbody>
                     </table>
                 </div>
-                <p className="mt-2">代数的整数論では、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> のような UFD でない整域でも、イデアルの素イデアル分解が一意であるデデキント整域が中心的な役割を果たします（5-18 代数数論）。</p>
+                <p className="mt-2">代数的整数論では、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> のような UFD でない整域でも、イデアルの素イデアル分解が一意であるデデキント整域が中心的な役割を果たします（代数数論）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

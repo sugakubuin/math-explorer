@@ -2,101 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SubgradientAndSubdifferential() {
+export default function ConvexFunctionsAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>本節では、微分不可能な凸関数に対しても「微分」の概念を拡張する、劣勾配（subgradient）および劣微分（subdifferential）を導入します。これは凸解析において中心的な役割を果たす概念であり、非平滑な最適化問題における最適性条件やアルゴリズムの基礎となります。</p>
+            <p className="leading-relaxed">1変数の解析では、区間上の凸関数が現れます。ここでは定義域を <InlineMath math="\mathbb{R}^n" /> の凸集合に広げます。グラフの2点を結ぶ線分がグラフより上にある、という条件が基本です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">劣勾配の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定義とイェンセンの不等式</h2>
 
-            <p>微分可能な関数の場合、接平面はグラフの下側に位置するという凸関数の性質があります。この性質を微分不可能な点にも拡張し、接超平面を一般化したものが劣勾配です。</p>
-
-            <ContentBox type="definition" title="Definition 3.1-1 (劣勾配)">
-                <p>凸関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> に対して、ベクトル <InlineMath math="g \in \mathbb{R}^n" /> が点 <InlineMath math="x" /> における<b>劣勾配（subgradient）</b>であるとは、すべての <InlineMath math="y \in \mathbb{R}^n" /> に対して以下の不等式が成り立つことである。</p>
-                <BlockMath math="f(y) \geq f(x) + \langle g, y - x \rangle" />
+            <ContentBox type="definition" title="Definition 3.1-1 (凸関数)">
+                <p>凸集合 <InlineMath math="C \subset \mathbb{R}^n" /> 上の関数 <InlineMath math="f : C \to \mathbb{R}" /> が、<InlineMath math="x, y \in C" /> と <InlineMath math="t \in [0,1]" /> に対して</p>
+                <BlockMath math="\begin{aligned} &f((1-t)x + ty) \\ &\quad \le (1-t)f(x) + tf(y) \end{aligned}" />
+                <p>を満たすとき、<InlineMath math="f" /> を<b>凸関数（convex function）</b>という。<InlineMath math="x \ne y" />、<InlineMath math="0 < t < 1" /> でつねに真の不等号が成り立つとき狭義凸（strictly convex）という。<InlineMath math="-f" /> が凸のとき <InlineMath math="f" /> を凹関数（concave function）という。</p>
             </ContentBox>
 
-            <p>この劣勾配を集めた集合を劣微分と呼びます。</p>
-
-            <ContentBox type="definition" title="Definition 3.1-2 (劣微分)">
-                <p>点 <InlineMath math="x" /> における劣勾配全体の集合を<b>劣微分（subdifferential）</b>と呼び、<InlineMath math="\partial f(x)" /> と表記する。</p>
-                <BlockMath math="\partial f(x) = \{ g \in \mathbb{R}^n \mid f(y) \geq f(x) + \langle g, y - x \rangle \quad \forall y \in \mathbb{R}^n \}" />
+            <ContentBox type="example" title="Example 3.1-1 (ノルムと1次関数)">
+                <p>任意のノルムは、三角不等式と斉次性より凸である。アフィン関数 <InlineMath math="\langle a, x\rangle + \beta" /> は等号が成り立つので凸かつ凹である。<InlineMath math="x^2" /> は狭義凸、<InlineMath math="|x|" /> は凸だが狭義凸でない。</p>
             </ContentBox>
+            <p className="leading-relaxed">2点の不等式は、そのまま有限個の点に広がります。</p>
 
-            <p>劣微分の具体的な計算例として、絶対値関数を見てみましょう。</p>
-
-            <ContentBox type="example" title="Example 3.1-1">
-                <p>1次元の絶対値関数 <InlineMath math="f(x) = |x|" /> の劣微分 <InlineMath math="\partial f(x)" /> を計算する。</p>
-                <p><InlineMath math="x > 0" /> のとき、<InlineMath math="f" /> は微分可能で傾きは <InlineMath math="1" /> なので、<InlineMath math="\partial f(x) = \{1\}" /> となる。<br />
-                <InlineMath math="x < 0" /> のとき、傾きは <InlineMath math="-1" /> なので、<InlineMath math="\partial f(x) = \{-1\}" /> となる。</p>
-                <p>問題は微分不可能な <InlineMath math="x = 0" /> の場合である。劣勾配の定義より、<InlineMath math="g \in \partial f(0)" /> はすべての <InlineMath math="y \in \mathbb{R}" /> に対して以下を満たす。</p>
-                <BlockMath math="|y| \geq |0| + g(y - 0) \iff |y| \geq gy" />
-                <p>これがすべての <InlineMath math="y" /> で成り立つための必要十分条件は <InlineMath math="-1 \leq g \leq 1" /> である。したがって、</p>
-                <BlockMath math="\partial f(0) = [-1, 1]" />
-                <p>となる。</p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">劣微分の幾何的意味と基本性質</h2>
-
-            <p>劣微分は、凸関数に対する一般化された接超平面の傾きの集合として幾何的に解釈できます。次に、劣微分の集合としての性質（閉凸性、コンパクト性）について述べます。</p>
-
-            <ContentBox type="proposition" title="Proposition 3.1-1">
-                <p>凸関数 <InlineMath math="f" /> の劣微分 <InlineMath math="\partial f(x)" /> は閉凸集合である。さらに、<InlineMath math="x \in \mathrm{int}(\mathrm{dom}(f))" /> のとき、<InlineMath math="\partial f(x)" /> は空でなくコンパクトである。</p>
+            <ContentBox type="proposition" title="Proposition 3.1-1 (イェンセンの不等式)">
+                <p><InlineMath math="f" /> を <InlineMath math="C" /> 上の凸関数、<InlineMath math="x_i \in C" />、<InlineMath math="\lambda_i \ge 0" />、<InlineMath math="\displaystyle \sum\lambda_i = 1" /> とすると、次が成り立つ。</p>
+                <BlockMath math="f\Bigl(\sum_{i=1}^m \lambda_i x_i\Bigr) \le \sum_{i=1}^m \lambda_i f(x_i)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>まず閉凸性を示す。<InlineMath math="\partial f(x)" /> の定義より、</p>
-                <BlockMath math="\partial f(x) = \bigcap_{y \in \mathbb{R}^n} \{ g \in \mathbb{R}^n \mid \langle y - x, g \rangle \leq f(y) - f(x) \}" />
-                <p>と表せる。これは閉半空間の共通部分であるため、<InlineMath math="\partial f(x)" /> は閉凸集合である。</p>
-                <p>次に、<InlineMath math="x \in \mathrm{int}(\mathrm{dom}(f))" /> のとき空でないこと（存在）は、方向微分の劣線形性とハーン-バナッハの分離論法（あるいは分離定理）を用いて示される（詳細は関数解析（4-1）やより高度な凸解析の定理に譲る）。</p>
-                <p>最後にコンパクト性（有界閉集合であること）を示す。<InlineMath math="x \in \mathrm{int}(\mathrm{dom}(f))" /> のとき、Chapter 2 で見たように <InlineMath math="f" /> は <InlineMath math="x" /> の近傍で局所リプシッツ連続である。そのリプシッツ定数を <InlineMath math="L" /> とすると、任意の <InlineMath math="g \in \partial f(x)" /> に対して、適当な <InlineMath math="y" /> を選ぶことで <InlineMath math="\|g\| \leq L" /> が示される。したがって有界であり、閉集合であることと合わせてコンパクトとなる。</p>
+                <p><InlineMath math="m" /> に関する帰納法で示す。<InlineMath math="\lambda_m < 1" /> のとき、<InlineMath math="\displaystyle y = \sum_{i<m}\lambda_i x_i/(1-\lambda_m)" /> とおくと、左辺は <InlineMath math="f((1-\lambda_m)y + \lambda_m x_m)" /> である。凸性と、<InlineMath math="y" /> に対する帰納法の仮定を使う。<InlineMath math="\lambda_m = 1" /> の場合は明らかである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">古典的な不等式の多くは、この形から導けます。</p>
 
-            <p>微分可能な関数に対しては、劣微分は一点集合となり、通常の微分（勾配）と一致します。</p>
+            <ContentBox type="example" title="Example 3.1-2 (相加平均と相乗平均)">
+                <p><InlineMath math="-\log" /> は <InlineMath math="(0,\infty)" /> で凸である。<InlineMath math="x_i > 0" /> に対しイェンセンの不等式を <InlineMath math="\lambda_i = 1/m" /> で使うと、<InlineMath math="\displaystyle \log(\sum x_i/m) \ge \sum\log x_i/m" /> となる。指数をとれば、相加平均は相乗平均以上であることがわかる。</p>
+            </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 3.1-2">
-                <p><InlineMath math="f" /> が <InlineMath math="x" /> で微分可能ならば、<InlineMath math="\partial f(x) = \{\nabla f(x)\}" /> である。</p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">微分による判定</h2>
+            <p className="leading-relaxed">微分できる場合は、凸性を導関数で判定できます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.1-1 (1階の条件)">
+                <p><InlineMath math="C" /> を開凸集合、<InlineMath math="f" /> を <InlineMath math="C" /> で微分可能とする。次は同値である。</p>
+                <p>(1) <InlineMath math="f" /> は凸である。</p>
+                <p>(2) すべての <InlineMath math="x, y \in C" /> で次が成り立つ。</p>
+                <BlockMath math="f(y) \ge f(x) + \langle\nabla f(x), y - x\rangle" />
+                <p>(3) すべての <InlineMath math="x, y \in C" /> で次が成り立つ。</p>
+                <BlockMath math="\langle \nabla f(x) - \nabla f(y), x - y\rangle \ge 0" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\nabla f(x) \in \partial f(x)" /> であることは、凸関数の一次の近似式</p>
-                <BlockMath math="f(y) \geq f(x) + \langle \nabla f(x), y - x \rangle" />
-                <p>から明らかである。<br />
-                逆に、任意の <InlineMath math="g \in \partial f(x)" /> をとる。任意の方向 <InlineMath math="d \in \mathbb{R}^n" /> と十分小さな <InlineMath math="t > 0" /> に対して、</p>
-                <BlockMath math="f(x + td) \geq f(x) + t\langle g, d \rangle" />
-                <p>が成り立つ。移項して <InlineMath math="t" /> で割ると、</p>
-                <BlockMath math="\frac{f(x + td) - f(x)}{t} \geq \langle g, d \rangle" />
-                <p><InlineMath math="t \to 0" /> とすると、左辺は方向微分 <InlineMath math="\langle \nabla f(x), d \rangle" /> に収束するので、</p>
-                <BlockMath math="\langle \nabla f(x) - g, d \rangle \geq 0" />
-                <p>これがすべての方向 <InlineMath math="d" /> について成り立つため、<InlineMath math="g = \nabla f(x)" /> でなければならない。よって <InlineMath math="\partial f(x) = \{\nabla f(x)\}" /> が示された。</p>
+                <p>(1)<InlineMath math="\Rightarrow" />(2): 凸性より <InlineMath math="f(x + t(y-x)) - f(x) \le t(f(y) - f(x))" /> である。<InlineMath math="t" /> で割って <InlineMath math="t \to 0" /> とする。</p>
+                <p>(2)<InlineMath math="\Rightarrow" />(3): (2) と、<InlineMath math="x, y" /> を入れ替えた式を足す。</p>
+                <p>(3)<InlineMath math="\Rightarrow" />(1): <InlineMath math="g(t) = f(x + t(y - x))" /> とする。(3) より <InlineMath math="g'(t) = \langle\nabla f(x + t(y-x)), y - x\rangle" /> は単調非減少である。<InlineMath math="0 < t < 1" /> に対し、平均値の定理より <InlineMath math="(g(t) - g(0))/t = g'(c_1)" />、<InlineMath math="(g(1) - g(t))/(1-t) = g'(c_2)" />（<InlineMath math="c_1 < c_2" />）となる。<InlineMath math="g'(c_1) \le g'(c_2)" /> を整理すると <InlineMath math="g(t) \le (1-t)g(0) + tg(1)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">不等式 (2) は、グラフがどの接平面よりも上にあることを意味します。とくに <InlineMath math="\nabla f(x) = 0" /> ならば、<InlineMath math="x" /> は <InlineMath math="C" /> 全体での最小点です。</p>
 
-            <ContentBox type="example" title="Example 3.1-2">
-                <p><InlineMath math="f(x) = x^2" /> の劣微分を考える。この関数は <InlineMath math="\mathbb{R}" /> 全体で微分可能であり、その導関数は <InlineMath math="f'(x) = 2x" /> である。したがって Proposition 3.1-2 より、すべての <InlineMath math="x \in \mathbb{R}" /> において</p>
-                <BlockMath math="\partial f(x) = \{2x\}" />
-                <p>となる。このように、微分可能な凸関数においては、劣微分は通常の微分に退化する。</p>
+            <ContentBox type="theorem" title="Theorem 3.1-2 (2階の条件)">
+                <p><InlineMath math="C" /> を開凸集合、<InlineMath math="f \in C^2(C)" /> とする。<InlineMath math="f" /> が凸であることは、ヘッセ行列 <InlineMath math="\nabla^2 f(x)" /> がすべての <InlineMath math="x \in C" /> で半正定値であることと同値である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="非平滑最適化への架け橋">
-                <p>劣微分は「微分の凸解析的一般化」です。<InlineMath math="\partial f(x)" /> が集合となることで、微分不可能点における関数の振る舞いを精密に捉えることができます。この概念は、最適化問題において「最適解で勾配がゼロになる」という条件を「最適解でゼロが劣微分に含まれる（<InlineMath math="0 \in \partial f(x)" />）」と一般化する際に不可欠であり、次節以降で見る非平滑最適化の理論的基盤となります。</p>
+            <ContentBox type="proof" title="Proof">
+                <p>凸性は、<InlineMath math="C" /> に含まれる各直線上の制限が凸であることと同じである。<InlineMath math="g(t) = f(x + td)" /> の2階導関数は <InlineMath math="g''(t) = \langle\nabla^2 f(x + td)d, d\rangle" /> である。1変数では、凸性は <InlineMath math="g'' \ge 0" /> と同値である（2-3 実解析 Proposition 6.2-3）。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">ヘッセ行列を計算して凸性を確かめます。</p>
+
+            <ContentBox type="example" title="Example 3.1-3 (2次形式と log-sum-exp)">
+                <p>対称行列 <InlineMath math="Q" /> に対し <InlineMath math="f(x) = \langle Qx, x\rangle/2" /> のヘッセ行列は <InlineMath math="Q" /> なので、<InlineMath math="f" /> が凸であることは <InlineMath math="Q" /> が半正定値であることと同値である。また <InlineMath math="\displaystyle f(x) = \log\sum e^{x_i}" /> では、<InlineMath math="\displaystyle p_i = e^{x_i}/\sum_j e^{x_j}" /> とすると</p>
+                <BlockMath math="\langle\nabla^2 f(x)d, d\rangle = \sum p_i d_i^2 - \Bigl(\sum p_i d_i\Bigr)^2" />
+                <p>である。右辺はコーシー＝シュワルツの不等式より非負なので、<InlineMath math="f" /> は凸である。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">凸性を保つ操作</h2>
+            <p className="leading-relaxed">例を増やすには、操作の規則が便利です。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.1-2 (和とアフィン写像との合成)">
+                <p><InlineMath math="f, g" /> が凸、<InlineMath math="\alpha, \beta \ge 0" /> ならば <InlineMath math="\alpha f + \beta g" /> は凸である。また <InlineMath math="\Phi" /> がアフィン写像ならば、<InlineMath math="f \circ \Phi" /> は <InlineMath math="\Phi^{-1}(C)" /> 上で凸である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>前半は定義の不等式の非負係数の和である。後半は <InlineMath math="\Phi((1-t)x + ty) = (1-t)\Phi x + t\Phi y" /> を代入すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="凸関数はどこに現れるか">
+                <p>最小2乗法の目的関数 <InlineMath math="\|Ax - b\|^2" />、統計の対数尤度の符号を変えたもの、機械学習のロジスティック損失は、いずれも凸関数です。凸であれば、見つけた局所的な最小値が全体の最小値であることが保証されます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>劣勾配 <InlineMath math="g" /> は不等式 <InlineMath math="f(y) \geq f(x) + \langle g, y - x \rangle" /> を満たすベクトルとして定義される。</li>
-                    <li>劣微分 <InlineMath math="\partial f(x)" /> は劣勾配の全体集合であり、閉凸集合となる。</li>
-                    <li>関数の有効定義域の内点において、劣微分は空でないコンパクト凸集合となる。</li>
-                    <li>関数が微分可能な点では、劣微分は勾配ベクトルのみからなる一点集合 <InlineMath math="\{\nabla f(x)\}" /> に一致する。</li>
+                    <li>凸関数は、線分上で端点の値の1次補間以下になる関数である（Definition 3.1-1）。</li>
+                    <li>イェンセンの不等式は有限個の凸結合で成り立つ（Proposition 3.1-1）。</li>
+                    <li>微分可能な場合、凸性は接平面の不等式や勾配の単調性と同値である（Theorem 3.1-1）。</li>
+                    <li><InlineMath math="C^2" /> 級では、ヘッセ行列の半正定値性と同値である（Theorem 3.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -48,7 +48,7 @@ export default function AutonomousSystemEquilibrium() {
             </p>
 
             <ContentBox type="remark" title="線形化の有効性">
-                <p><InlineMath math="Df(x^*)" /> のすべての固有値の実部が 0 でないとき、<InlineMath math="x^*" /> を双曲型平衡点といいます。双曲型平衡点の近くでは、元の系の軌道と線形化の軌道は連続な座標変換で移り合い、相図が同じ形をしています（ハートマン＝グロブマンの定理、力学系理論（4-8）で扱います）。実部が 0 の固有値があると、線形化だけでは判断できません。単振り子の <InlineMath math="(0, 0)" /> がその例です（Example 3.1-5）。</p>
+                <p><InlineMath math="Df(x^*)" /> のすべての固有値の実部が 0 でないとき、<InlineMath math="x^*" /> を双曲型平衡点といいます。双曲型平衡点の近くでは、元の系の軌道と線形化の軌道は連続な座標変換で移り合い、相図が同じ形をしています（ハートマン＝グロブマンの定理、力学系理論で扱います）。実部が 0 の固有値があると、線形化だけでは判断できません。単振り子の <InlineMath math="(0, 0)" /> がその例です（Example 3.1-5）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

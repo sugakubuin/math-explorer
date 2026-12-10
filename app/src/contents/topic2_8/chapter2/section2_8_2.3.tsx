@@ -77,7 +77,7 @@ export default function OrderOfElements() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="d = \gcd(n, k)" /> とおく。正の整数 <InlineMath math="m" /> について、Proposition 2.3-1 より</p>
                 <BlockMath math="(a^k)^m = a^{km} = e \iff n \mid km \iff \frac{n}{d} \,\Big|\, \frac{k}{d} m" />
-                <p className="mt-2">である。<InlineMath math="\gcd(n/d, k/d) = 1" /> なので、2-7 整数論I の互いに素な整数の性質より、最後の条件は <InlineMath math="\frac{n}{d} \mid m" /> と同値である。よって <InlineMath math="(a^k)^m = e" /> となる最小の正の整数 <InlineMath math="m" /> は <InlineMath math="n/d" /> である。</p>
+                <p className="mt-2">である。<InlineMath math="\gcd(n/d, k/d) = 1" /> なので、整数論の互いに素な整数の性質より、最後の条件は <InlineMath math="\frac{n}{d} \mid m" /> と同値である。よって <InlineMath math="(a^k)^m = e" /> となる最小の正の整数 <InlineMath math="m" /> は <InlineMath math="n/d" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -141,7 +141,7 @@ export default function OrderOfElements() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="a, b" /> は可換なので、Proposition 1.4-7 と同じ帰納法により正の整数 <InlineMath math="k" /> について <InlineMath math="(ab)^k = a^k b^k" /> である。とくに <InlineMath math="(ab)^{mn} = (a^m)^n (b^n)^m = e" /> である。</p>
-                <p className="mt-2">逆に <InlineMath math="(ab)^k = e" /> とする。<InlineMath math="c = a^k = b^{-k}" /> とおくと、<InlineMath math="c^m = (a^m)^k = e" />、<InlineMath math="c^n = (b^n)^{-k} = e" /> である。Proposition 2.3-1 より <InlineMath math="\mathrm{ord}(c)" /> は <InlineMath math="m" /> と <InlineMath math="n" /> の両方を割り切るので <InlineMath math="\mathrm{ord}(c) = 1" />、すなわち <InlineMath math="c = e" /> である。よって <InlineMath math="a^k = e" />、<InlineMath math="b^k = e" /> であり、<InlineMath math="m \mid k" />、<InlineMath math="n \mid k" /> である。<InlineMath math="\gcd(m, n) = 1" /> なので <InlineMath math="mn \mid k" /> である（2-7 整数論I）。以上より <InlineMath math="\mathrm{ord}(ab) = mn" /> である。</p>
+                <p className="mt-2">逆に <InlineMath math="(ab)^k = e" /> とする。<InlineMath math="c = a^k = b^{-k}" /> とおくと、<InlineMath math="c^m = (a^m)^k = e" />、<InlineMath math="c^n = (b^n)^{-k} = e" /> である。Proposition 2.3-1 より <InlineMath math="\mathrm{ord}(c)" /> は <InlineMath math="m" /> と <InlineMath math="n" /> の両方を割り切るので <InlineMath math="\mathrm{ord}(c) = 1" />、すなわち <InlineMath math="c = e" /> である。よって <InlineMath math="a^k = e" />、<InlineMath math="b^k = e" /> であり、<InlineMath math="m \mid k" />、<InlineMath math="n \mid k" /> である。<InlineMath math="\gcd(m, n) = 1" /> なので <InlineMath math="mn \mid k" /> である（整数論）。以上より <InlineMath math="\mathrm{ord}(ab) = mn" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -217,11 +217,11 @@ export default function OrderOfElements() {
             </ContentBox>
 
             <p>
-                二つの定理を組み合わせると、2-7 整数論I で学んだオイラーの <InlineMath math="\phi" /> 関数の公式を、群論の立場から見直すことができます。
+                二つの定理を組み合わせると、整数論のオイラーの <InlineMath math="\phi" /> 関数の公式を、群論の立場から見直すことができます。
             </p>
 
             <ContentBox type="remark" title={<span>位数で数える <InlineMath math="\phi" /> の合計公式</span>}>
-                <p><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の <InlineMath math="n" /> 個の元を位数で分類してみます。位数 <InlineMath math="d" /> の元は <InlineMath math="d \mid n" /> をみたし（Theorem 2.3-2）、それが生成する位数 <InlineMath math="d" /> の部分群はただ一つです。したがって位数 <InlineMath math="d" /> の元は、その唯一の部分群（位数 <InlineMath math="d" /> の巡回群）の生成元であり、Theorem 2.3-1 よりちょうど <InlineMath math="\phi(d)" /> 個あります。これを <InlineMath math="n" /> の約数 <InlineMath math="d" /> すべてについて足すと <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が得られます。2-7 整数論I で示した公式が、元の位数による数え上げとして理解できるわけです。</p>
+                <p><InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の <InlineMath math="n" /> 個の元を位数で分類してみます。位数 <InlineMath math="d" /> の元は <InlineMath math="d \mid n" /> をみたし（Theorem 2.3-2）、それが生成する位数 <InlineMath math="d" /> の部分群はただ一つです。したがって位数 <InlineMath math="d" /> の元は、その唯一の部分群（位数 <InlineMath math="d" /> の巡回群）の生成元であり、Theorem 2.3-1 よりちょうど <InlineMath math="\phi(d)" /> 個あります。これを <InlineMath math="n" /> の約数 <InlineMath math="d" /> すべてについて足すと <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が得られます。整数論の公式が、元の位数による数え上げとして理解できるわけです。</p>
 
             </ContentBox>
 

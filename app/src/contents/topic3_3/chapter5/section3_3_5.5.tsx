@@ -139,8 +139,8 @@ export default function NDimensionalLebesgue() {
                 最後に、リーマン積分の理論との関係を整理しておきます。
             </p>
 
-            <ContentBox type="remark" title="2-2 微分積分学II との関係">
-                <p>2-2 微分積分学II の重積分の変数変換公式は、有界な閉領域（ジョルダン可測集合）上の連続関数について述べられ、広義積分は極限で別に扱いました。Theorem 5.5-2 は、開集合上の任意の非負値可測関数や可積分関数について一度に成り立ち、ガウス積分のような非有界領域の積分も特別扱いせずに計算できます。また §5.1 の Remark のとおり <InlineMath math="\mathcal{L} \otimes \mathcal{L} \neq \mathcal{L}_2" /> ですが、<InlineMath math="\mathcal{B}(\mathbb{R}^2) \subset \mathcal{L} \otimes \mathcal{L} \subset \mathcal{L}_2" /> なので、<InlineMath math="\lambda \otimes \lambda" /> を <InlineMath math="\mathcal{L} \otimes \mathcal{L}" /> 上で作って完備化しても、同じ <InlineMath math="\lambda_2" /> が得られます。</p>
+            <ContentBox type="remark" title="微分積分学との関係">
+                <p>微分積分学の重積分の変数変換公式は、有界な閉領域（ジョルダン可測集合）上の連続関数について述べられ、広義積分は極限で別に扱いました。Theorem 5.5-2 は、開集合上の任意の非負値可測関数や可積分関数について一度に成り立ち、ガウス積分のような非有界領域の積分も特別扱いせずに計算できます。また §5.1 の Remark のとおり <InlineMath math="\mathcal{L} \otimes \mathcal{L} \neq \mathcal{L}_2" /> ですが、<InlineMath math="\mathcal{B}(\mathbb{R}^2) \subset \mathcal{L} \otimes \mathcal{L} \subset \mathcal{L}_2" /> なので、<InlineMath math="\lambda \otimes \lambda" /> を <InlineMath math="\mathcal{L} \otimes \mathcal{L}" /> 上で作って完備化しても、同じ <InlineMath math="\lambda_2" /> が得られます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.5 のまとめ">

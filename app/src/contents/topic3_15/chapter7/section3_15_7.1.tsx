@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ZermeloFraenkelAxioms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">2-4 素朴集合論では、「性質を満たすもの全体」を自由に集合と考えました。この素朴な立場はラッセルのパラドックスで破綻します。本節では、集合の作り方を公理として明示するツェルメロ＝フレンケル集合論（ZF）を扱います。言語は2項述語記号 <InlineMath math="\in" /> だけの一階の言語で、対象はすべて集合です。</p>
+            <p className="leading-relaxed">素朴な集合論では、「性質を満たすもの全体」を自由に集合と考えます。この素朴な立場はラッセルのパラドックスで破綻します。本節では、集合の作り方を公理として明示するツェルメロ＝フレンケル集合論（ZF）を扱います。言語は2項述語記号 <InlineMath math="\in" /> だけの一階の言語で、対象はすべて集合です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

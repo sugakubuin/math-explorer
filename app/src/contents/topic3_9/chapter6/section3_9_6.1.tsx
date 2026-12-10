@@ -100,7 +100,7 @@ export default function PIDDefinition() {
             </p>
 
             <ContentBox type="remark" title="PID でない整域とイデアル類群">
-                <p><InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> は PID ではありませんが、0 でないイデアルが素イデアルの積に一意に分解するという、PID より弱い良い性質をもちます。このような整域をデデキント整域といいます。デデキント整域が PID からどれだけ離れているかは、イデアル類群という有限アーベル群で測られ、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> のイデアル類群は位数 2 です。これらは 5-18 代数数論で学びます。</p>
+                <p><InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> は PID ではありませんが、0 でないイデアルが素イデアルの積に一意に分解するという、PID より弱い良い性質をもちます。このような整域をデデキント整域といいます。デデキント整域が PID からどれだけ離れているかは、イデアル類群という有限アーベル群で測られ、<InlineMath math="\mathbb{Z}[\sqrt{-5}]" /> のイデアル類群は位数 2 です。これらは代数数論で学びます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

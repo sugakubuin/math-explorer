@@ -90,7 +90,7 @@ export default function EigenvalueEigenfunctionProperties() {
             </p>
 
             <ContentBox type="remark" title="振動定理">
-                <p>正則な SL 問題の固有値は可算無限個あり、<InlineMath math="\lambda_1 < \lambda_2 < \cdots" />、<InlineMath math="\lambda_n \to \infty" /> と並べられます。さらに <InlineMath math="n" /> 番目の固有関数は開区間 <InlineMath math="(a, b)" /> にちょうど <InlineMath math="n - 1" /> 個の零点を持ちます（シュトゥルムの振動定理）。<InlineMath math="\sin n\pi x" /> がその典型例です。これらの証明には、シュトゥルムの比較定理やプリュファー変換などの道具が必要であり、特殊関数論（4-4）や関数解析（4-1）で扱われます。</p>
+                <p>正則な SL 問題の固有値は可算無限個あり、<InlineMath math="\lambda_1 < \lambda_2 < \cdots" />、<InlineMath math="\lambda_n \to \infty" /> と並べられます。さらに <InlineMath math="n" /> 番目の固有関数は開区間 <InlineMath math="(a, b)" /> にちょうど <InlineMath math="n - 1" /> 個の零点を持ちます（シュトゥルムの振動定理）。<InlineMath math="\sin n\pi x" /> がその典型例です。これらの証明には、シュトゥルムの比較定理やプリュファー変換などの道具が必要であり、特殊関数論や関数解析で扱われます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.3 のまとめ">

@@ -6,7 +6,7 @@ export default function NormDefinitionAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">関数解析は、関数を「点」と見なし、関数の集まりを無限次元のベクトル空間として扱う分野です。微分方程式や積分方程式の解を探すことは、このような空間の中で点を探すことになります。そのためには、ベクトルの大きさを測る道具が必要です。本節では、その道具である<b>ノルム</b>を定義し、以後の章でくり返し現れる基本的な例を確かめます。</p>
-            <p className="leading-relaxed">以下、係数体 <InlineMath math="\mathbb{K}" /> は実数体 <InlineMath math="\mathbb{R}" /> または複素数体 <InlineMath math="\mathbb{C}" /> とします。ベクトル空間は 2-1 線形代数学II で学んだ抽象的なベクトル空間で、有限次元とは限りません。</p>
+            <p className="leading-relaxed">以下、係数体 <InlineMath math="\mathbb{K}" /> は実数体 <InlineMath math="\mathbb{R}" /> または複素数体 <InlineMath math="\mathbb{C}" /> とします。ベクトル空間は線形代数学の抽象的なベクトル空間で、有限次元とは限りません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -91,7 +91,7 @@ export default function NormDefinitionAndExamples() {
                 <BlockMath math="\|f_n\|_1 = \int_0^1 t^n \, dt = \frac{1}{n + 1}" />
                 <p>となり、<InlineMath math="n \to \infty" /> で <InlineMath math="0" /> に近づく。どのノルムで測るかによって、「小さい関数」の意味が変わる。</p>
             </ContentBox>
-            <p className="leading-relaxed"><InlineMath math="L^p(\mu)" /> の三角不等式は 3-3 測度論のミンコフスキーの不等式そのものです。同一視を行うのは、<InlineMath math="\|f\|_p = 0" /> から導けるのが「ほとんど至るところ <InlineMath math="f = 0" />」までだからです。</p>
+            <p className="leading-relaxed"><InlineMath math="L^p(\mu)" /> の三角不等式は測度論のミンコフスキーの不等式そのものです。同一視を行うのは、<InlineMath math="\|f\|_p = 0" /> から導けるのが「ほとんど至るところ <InlineMath math="f = 0" />」までだからです。</p>
 
             <ContentBox type="proposition" title="Proposition 1.1-2 (積分ノルムは連続関数の上でもノルム)">
                 <p><InlineMath math="C[a,b]" /> に <InlineMath math="\displaystyle \|f\|_1 = \int_a^b |f(t)| \, dt" /> を与えると、ノルム空間になる。</p>

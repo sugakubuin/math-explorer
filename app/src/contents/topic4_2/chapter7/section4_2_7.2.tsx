@@ -2,127 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function GreatPicardTheorem() {
+export default function WeierstrassFactorization() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では「全平面上の整関数」の振る舞いについて考えました。本節では、特異点の近傍という局所的な状況に目を向けます。真性特異点とは「極でも除去可能でもない、激しく振動する特異点」でしたが、ピカールの定理をこの真性特異点の近傍に適用することで、その振る舞いの異常さがどれほどのものであるかが驚くほど鮮明に描き出されます。
-            </p>
+            <p className="leading-relaxed">好きな点を零点にもつ整関数を作ることはできるでしょうか。素朴な積 <InlineMath math="\displaystyle \prod(1 - z/a_n)" /> は収束しないことがあります。ワイエルシュトラスは、零点を増やさない指数因子を掛けて収束させる方法を考えました。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">大ピカールの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">基本因子</h2>
 
-            <p>
-                真性特異点の近傍では、関数は発散するだけでなく、あらゆる方向へ激しく値を変えながら振動します。大ピカールの定理は、その任意の小さな近傍でさえ、関数がほとんどすべての複素数値を無限回取ることを保証します。
-            </p>
+            <ContentBox type="definition" title="Definition 7.2-1 (ワイエルシュトラスの基本因子)">
+                <p><InlineMath math="E_0(z) = 1 - z" /> とし、<InlineMath math="p \ge 1" /> に対し</p>
+                <BlockMath math="E_p(z) = (1-z)\exp\left(z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right)" />
+                <p>と定める。これらを<b>基本因子（elementary factor）</b>という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 7.2-1 (大ピカールの定理)">
-                <p>
-                    関数 <InlineMath math="f(z)" /> が <InlineMath math="z_0" /> に<b>真性特異点（essential singularity）</b>を持つとする。
-                </p>
-                <p>
-                    このとき、<InlineMath math="z_0" /> の任意の穴あき近傍 <InlineMath math="V = \{z \mid 0 < |z - z_0| < r\}" /> において、<InlineMath math="f" /> はたかだか1つの例外値を除いて、すべての複素数値を<b>無限回</b>取る。
-                </p>
-                <p>
-                    すなわち、高々1つの <InlineMath math="w_0 \in \mathbb{C}" /> を例外とし、任意の <InlineMath math="w \neq w_0" /> に対して方程式 <InlineMath math="f(z) = w" /> は近傍 <InlineMath math="V" /> 内に無限個の解を持つ。
-                </p>
+            <ContentBox type="example" title="Example 7.2-1 (低次の基本因子)">
+                <p><InlineMath math="E_1(z) = (1-z)e^z = 1 - z^2/2 - z^3/3 - \cdots" /> である。<InlineMath math="1" /> との差が2次から始まる。一般に <InlineMath math="E_p" /> の零点は <InlineMath math="1" /> だけである。</p>
+            </ContentBox>
+            <p className="leading-relaxed">指数部は <InlineMath math="-\mathrm{Log}(1-z)" /> の展開の途中までなので、<InlineMath math="E_p" /> は原点の近くで <InlineMath math="1" /> に非常に近くなります。</p>
+
+            <ContentBox type="lemma" title="Lemma 7.2-1 (基本因子の評価)">
+                <p><InlineMath math="|z| \le 1" /> ならば次が成り立つ。</p>
+                <BlockMath math="|1 - E_p(z)| \le |z|^{p+1}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （証明の概略）モンテルの定理の強化形（2つの値を避ける正則関数族は正規族であること）を用いて証明される。
-                </p>
-                <p>
-                    <InlineMath math="z_0 = 0" /> に真性特異点があると仮定し、<InlineMath math="f" /> が原点の近傍で2つの相異なる値 <InlineMath math="a, b" /> を有限回しか取らない（あるいは全く取らない）と背理法により仮定する。このとき、より小さな穴あき円板 <InlineMath math="0 < |z| < r_1" /> を取れば、そこでは <InlineMath math="f" /> は <InlineMath math="a, b" /> を一切取らないようにできる。
-                </p>
-                <p>
-                    環状領域の列を考え、関数族 <InlineMath math="f_n(z) = f(z/2^n)" /> とスケーリングしたものを構築する。これらは全て同じ（共通のコンパクト部分集合を持つ）領域上で <InlineMath math="a, b" /> を取らない正則関数である。モンテルの定理の強化形より、この関数族 <InlineMath math="\{f_n\}" /> は正規族となり、局所一様収束する部分列を持つ。
-                </p>
-                <p>
-                    この正規性の帰結から、<InlineMath math="f" /> の値が原点に近づく極限で「無限大に一定の速度で発散する」、あるいは「有界にとどまる」という強い制約が生じる。しかし、これは原点がそれぞれ「極」であるか「除去可能特異点」であることを意味し、「真性特異点」であるという仮定に矛盾する。
-                </p>
-                <p>
-                    したがって、真性特異点のどんな小さな近傍でも、少なくともどちらか一方の値（実際には高々1つの例外を除く全ての値）は無限回取らなければならない。
-                </p>
+                <p><InlineMath math="p = 0" /> は明らかである。<InlineMath math="p \ge 1" /> では、直接計算より</p>
+                <BlockMath math="E_p'(z) = -z^p\exp\left(z + \cdots + \frac{z^p}{p}\right)" />
+                <p>である。指数関数の展開係数は非負だから、<InlineMath math="\displaystyle 1 - E_p(z) = \sum_{k \ge p+1} c_k z^k" /> と書くと <InlineMath math="c_k \ge 0" /> である。<InlineMath math="E_p(1) = 0" /> より <InlineMath math="\displaystyle \sum c_k = 1" /> となる。よって</p>
+                <BlockMath math="|1 - E_p(z)| \le \sum_{k \ge p+1} c_k |z|^k \le |z|^{p+1}" />
+                <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.2-1">
-                <p>
-                    最も分かりやすい真性特異点の例として <InlineMath math="f(z) = e^{1/z}" /> を考えます。<InlineMath math="z = 0" /> は真性特異点です。
-                </p>
-                <p>
-                    <InlineMath math="z=0" /> のどんなに小さな近傍であっても、<InlineMath math="e^{1/z} = w" />（ただし <InlineMath math="w \neq 0" />）を解くと、
-                </p>
-                <BlockMath math="\frac{1}{z} = \log w = \ln|w| + i(\arg w + 2n\pi)" />
-                <p>
-                    よって解は、
-                </p>
-                <BlockMath math="z_n = \frac{1}{\ln|w| + i(\arg w + 2n\pi)}" />
-                <p>
-                    となります。<InlineMath math="n \to \infty" /> または <InlineMath math="n \to -\infty" /> とすると、分母の虚部が無限大になるため絶対値 <InlineMath math="|z_n| \to 0" /> となります。つまり、原点にいくらでも近い場所に、等式を満たす解 <InlineMath math="z_n" /> が無限個存在することが計算上もはっきりと見て取れます。
-                </p>
-                <p>
-                    例外値は <InlineMath math="e^{1/z} = 0" /> となる <InlineMath math="0" /> のただ1つです。
-                </p>
-            </ContentBox>
-
-            <p>
-                この大ピカールの定理の意義を深く理解するために、私たちが複素解析I（3-2）で学んだ結果と比較してみましょう。
-            </p>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">カソラティ-ワイエルシュトラスの定理との比較</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">整関数の構成と分解</h2>
+            <p className="leading-relaxed">これで、任意の零点列をもつ整関数が作れます。</p>
 
-            <p>
-                真性特異点の定義とその性質を与える際、我々は最初に「カソラティ-ワイエルシュトラスの定理」を学びました。これは次のような内容です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.2-2 (カソラティ-ワイエルシュトラスの定理)">
-                <p>
-                    関数 <InlineMath math="f(z)" /> が <InlineMath math="z_0" /> に真性特異点を持つならば、<InlineMath math="z_0" /> の任意の穴あき近傍 <InlineMath math="V" /> における <InlineMath math="f" /> の像 <InlineMath math="f(V)" /> は、全複素平面 <InlineMath math="\mathbb{C}" /> の中で<b>稠密（dense）</b>である。
-                </p>
-                <p>
-                    すなわち、任意の複素数 <InlineMath math="w \in \mathbb{C}" /> と任意の <InlineMath math="\varepsilon > 0" /> に対して、近傍 <InlineMath math="V" /> 内に <InlineMath math="|f(z) - w| < \varepsilon" /> を満たす点 <InlineMath math="z" /> が存在する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.2-1 (ワイエルシュトラスの構成定理)">
+                <p><InlineMath math="0" /> でない複素数列 <InlineMath math="a_n" /> が <InlineMath math="|a_n| \to \infty" /> を満たすとする。整数列 <InlineMath math="p_n \ge 0" /> が、すべての <InlineMath math="r > 0" /> で</p>
+                <BlockMath math="\sum_{n=1}^\infty \left(\frac{r}{|a_n|}\right)^{p_n+1} < \infty" />
+                <p>を満たせば、<InlineMath math="\displaystyle \prod E_{p_n}(z/a_n)" /> は整関数で、零点はちょうど <InlineMath math="a_n" />（重複を込める）である。<InlineMath math="p_n = n - 1" /> はこの条件を満たす。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （背理法による）もしある <InlineMath math="w" /> とある半径 <InlineMath math="\varepsilon > 0" /> が存在して、近傍 <InlineMath math="V" /> 上で常に <InlineMath math="|f(z) - w| \geq \varepsilon" /> であると仮定する。
-                </p>
-                <p>
-                    このとき、関数 <InlineMath math="g(z) = 1/(f(z) - w)" /> を考えると、<InlineMath math="g" /> は <InlineMath math="V" /> 上で正則であり、かつ <InlineMath math="|g(z)| \leq 1/\varepsilon" /> となり有界である。<InlineMath math="z_0" /> は <InlineMath math="g(z)" /> にとって有界な孤立特異点となるため、リーマンの定理により除去可能特異点である。
-                </p>
-                <p>
-                    <InlineMath math="g(z_0)" /> の値が <InlineMath math="0" /> でないなら、<InlineMath math="f(z) = w + 1/g(z)" /> より <InlineMath math="f" /> も除去可能特異点を持つ。また、<InlineMath math="g(z_0) = 0" /> ならば <InlineMath math="f(z)" /> は <InlineMath math="z_0" /> に極を持つことになる。いずれも <InlineMath math="f" /> が真性特異点を持つことに矛盾する。
-                </p>
+                <p><InlineMath math="|z| \le r" /> とする。大きな <InlineMath math="n" /> では <InlineMath math="|a_n| \ge r" /> なので、Lemma 7.2-1 より <InlineMath math="|E_{p_n}(z/a_n) - 1| \le (r/|a_n|)^{p_n+1}" /> である。右辺の和は収束するので、Theorem 7.1-3 より積は整関数で、零点は各因子の零点である。<InlineMath math="p_n = n-1" /> のときは、<InlineMath math="|a_n| \ge 2r" /> となる <InlineMath math="n" /> で項は <InlineMath math="2^{-n}" /> 以下である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">原点にも零点が欲しければ <InlineMath math="z^m" /> を掛けます。構成定理から、すべての整関数の分解が得られます。</p>
 
-            <ContentBox type="example" title="Example 7.2-2">
-                <p>
-                    <InlineMath math="f(z) = \sin(1/z)" /> も原点に真性特異点を持ちます。<InlineMath math="z \to 0" /> となるとき、実軸に沿って近づけば <InlineMath math="[-1, 1]" /> の間で無限に激しく振動し、虚軸に沿って近づけば <InlineMath math="\pm i \infty" /> へと発散します。カソラティ-ワイエルシュトラスによれば「どんな複素数にもいくらでも近づける」ことがわかります。大ピカールによれば、さらに踏み込んで「任意の <InlineMath math="w \in [-1, 1]" /> （その他の複素数値も例外1つを除いてすべて）を無限回完全にヒットする解 <InlineMath math="z_n \to 0" /> が存在する」ことが確定します。
-                </p>
+            <ContentBox type="theorem" title="Theorem 7.2-2 (ワイエルシュトラスの分解定理)">
+                <p><InlineMath math="f \ne 0" /> を整関数とし、原点での零点の位数を <InlineMath math="m" />、他の零点を重複を込めて <InlineMath math="a_n" /> とする。整関数 <InlineMath math="g" /> と整数 <InlineMath math="p_n" /> があって次が成り立つ。</p>
+                <BlockMath math="f(z) = z^m e^{g(z)}\prod_{n} E_{p_n}\left(\frac{z}{a_n}\right)" />
             </ContentBox>
 
-            <ContentBox type="remark" title="稠密性と全射性の圧倒的な差">
-                <p>
-                    カソラティ-ワイエルシュトラスの定理は「目標の値にいくらでも近づくことができる＝稠密」と主張しています。しかし、本当にその値に「到達」するかどうかはわかりません。大ピカールの定理は、その溝を埋め、「いくらでも近づけるだけでなく、たかだか1つの例外を除けば、実際にその値に『完全に命中（実体化）し、しかも無限回当たる』」という、直感を遥かに超えた強烈な結論を導いています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>右辺の積を Theorem 7.2-1 により作り、<InlineMath math="\displaystyle P(z) = z^m\prod E_{p_n}(z/a_n)" /> とする（零点が有限個なら <InlineMath math="p_n = 0" /> でよい）。<InlineMath math="f/P" /> は零点も極もない整関数に延びる。<InlineMath math="\mathbb{C}" /> は単連結だから、Corollary 2.1-2 より <InlineMath math="f/P = e^g" /> と書ける。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">分解は一意ではありません。<InlineMath math="p_n" /> を変えると、<InlineMath math="g" /> もそれに応じて変わります。</p>
+
+            <ContentBox type="example" title="Example 7.2-2 (整数を零点にもつ関数)">
+                <p>零点を整数全体とする。<InlineMath math="\displaystyle \sum (r/|n|)^2 < \infty" /> なので <InlineMath math="p_n = 1" /> でよい。<InlineMath math="n" /> と <InlineMath math="-n" /> の因子をまとめると指数部が打ち消し合い</p>
+                <BlockMath math="z\prod_{n=1}^\infty\left(1 - \frac{z^2}{n^2}\right)" />
+                <p>を得る。§7.4 で、これが <InlineMath math="\sin(\pi z)/\pi" /> に等しいことを示す。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">有理型関数への帰結</h2>
+            <p className="leading-relaxed">分解定理は、有理型関数の構造も明らかにします。</p>
+
+            <ContentBox type="corollary" title="Corollary 7.2-1 (整関数の商)">
+                <p><InlineMath math="\mathbb{C}" /> 上の有理型関数は、共通零点をもたない2つの整関数の商で表される。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> の極を位数を込めて零点にもつ整関数 <InlineMath math="h" /> を Theorem 7.2-1 で作る。<InlineMath math="g = fh" /> の特異点は除去できるので <InlineMath math="g" /> は整関数で、<InlineMath math="f = g/h" /> である。<InlineMath math="h" /> の零点では <InlineMath math="g \ne 0" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">したがって、<InlineMath math="\mathbb{C}" /> 上の有理型関数の体は、整関数の環の商体です。</p>
+
+            <ContentBox type="example" title="Example 7.2-3 (タンジェント)">
+                <p><InlineMath math="\tan(\pi z) = \sin(\pi z)/\cos(\pi z)" /> は、共通零点のない整関数の商である。分母の零点は半整数で、<InlineMath math="\tan(\pi z)" /> の極に対応する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="一般の領域で">
+                <p>同じ定理は任意の領域 <InlineMath math="D" /> でも成り立ちます。<InlineMath math="D" /> 内に集積点をもたない点列を指定すると、ちょうどそれを零点にもつ正則関数が存在します。このことから、どんな領域にも、境界を越えて接続できない正則関数があることがわかります。境界のすべての点に零点が集積するように選べばよいのです。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>大ピカールの定理は、真性特異点の任意の（どんなに小さな）穴あき近傍でも、関数はたかだか1つの例外値を除き、すべての値を無限回取ることを保証する。</li>
-                    <li><InlineMath math="e^{1/z}" /> の原点における振る舞いが、例外値 <InlineMath math="0" /> を持つこの定理の典型的な実例である。</li>
-                    <li>カソラティ-ワイエルシュトラスの定理の「像が稠密である」という主張から、大ピカールの定理の「ほとんど全射であり無限回ヒットする」という主張へと結論が飛躍的に高度化されている。</li>
+                    <li>基本因子は <InlineMath math="|1 - E_p(z)| \le |z|^{p+1}" /> を満たす（Lemma 7.2-1）。</li>
+                    <li>任意の零点列をもつ整関数が構成できる（Theorem 7.2-1）。</li>
+                    <li>整関数は <InlineMath math="z^m e^g" /> と基本因子の積に分解される（Theorem 7.2-2）。</li>
+                    <li>有理型関数は整関数の商である（Corollary 7.2-1）。</li>
                 </ul>
             </ContentBox>
         </section>

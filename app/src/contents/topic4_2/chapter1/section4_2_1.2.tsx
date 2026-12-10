@@ -1,123 +1,108 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
 export default function AnalyticContinuationDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で学んだ「一致の定理」によって、ある領域上の正則関数は、局所的な振る舞いから広域の振る舞いまで完全に決定されてしまうことがわかりました。この事実を逆手にとって、ある領域で定義された正則関数の定義域を自然に広げていく操作が考えられます。これが「解析接続 (Analytic Continuation)」です。本節では、解析接続の数学的な定義と、曲線に沿って接続していくプロセスについて詳しく見ていきます。
-            </p>
+            <p className="leading-relaxed">べき級数 <InlineMath math="\displaystyle \sum z^n" /> は単位円板でしか収束しませんが、その和 <InlineMath math="1/(1-z)" /> は <InlineMath math="z = 1" /> 以外の全平面で意味をもちます。このように、正則関数の定義域を正則性を保ったまま広げる操作が解析接続です。本節では、その定義を3段階で与えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">関数要素と直接接続</h2>
-
-            <p>
-                解析接続を定式化するために、まずは関数の「局所的な姿」とその「素性」を持つ基本的な部品を用意します。これを関数要素と呼びます。
-            </p>
+            <p className="leading-relaxed">接続を議論するには、関数を定義域とセットで考える必要があります。</p>
 
             <ContentBox type="definition" title="Definition 1.2-1 (関数要素)">
-                <p>
-                    領域 <InlineMath math="D" /> と、<InlineMath math="D" /> 上で定義された正則関数 <InlineMath math="f" /> の組 <InlineMath math="(f, D)" /> を<b>関数要素（function element）</b>と呼ぶ。
-                </p>
+                <p>領域 <InlineMath math="D" /> と正則関数 <InlineMath math="f \in \mathcal{O}(D)" /> の組 <InlineMath math="(f, D)" /> を<b>関数要素（function element）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example: 関数要素の例">
-                <p>
-                    単位円板 <InlineMath math="D = \{z \in \mathbb{C} \mid |z| < 1\}" /> 上のテイラー級数 <InlineMath math="f(z) = \sum_{n=0}^\infty z^n" /> を考えます。この関数は <InlineMath math="D" /> 上で正則であるため、<InlineMath math="(f, D)" /> は一つの関数要素となります。
-                </p>
+            <ContentBox type="example" title="Example 1.2-1 (同じ式でも別の要素)">
+                <p><InlineMath math="\displaystyle f(z) = \sum_{n=0}^\infty z^n" /> と単位円板 <InlineMath math="\mathbb{D}" /> の組 <InlineMath math="(f, \mathbb{D})" /> は関数要素である。<InlineMath math="1/(1-z)" /> と <InlineMath math="\mathbb{C} \setminus \{1\}" /> の組は、定義域が異なるので別の関数要素である。</p>
             </ContentBox>
-
-            <p>
-                関数要素が与えられたとき、それら同士が互いに矛盾なく繋がるとき、一方から他方への自然な拡張と見なすことができます。
-            </p>
+            <p className="leading-relaxed">2つの要素が重なりの上で一致するとき、一方は他方の定義域を広げたものと見なせます。</p>
 
             <ContentBox type="definition" title="Definition 1.2-2 (直接接続)">
-                <p>
-                    2つの関数要素 <InlineMath math="(f_1, D_1)" /> と <InlineMath math="(f_2, D_2)" /> について、共通部分 <InlineMath math="D_1 \cap D_2" /> が空ではなく、かつ <InlineMath math="D_1 \cap D_2" /> 上のすべての点で <InlineMath math="f_1(z) = f_2(z)" /> を満たすとき、<InlineMath math="(f_2, D_2)" /> は <InlineMath math="(f_1, D_1)" /> の<b>直接接続（direct continuation）</b>であると言う。
-                </p>
+                <p>関数要素 <InlineMath math="(f_1, D_1)" />、<InlineMath math="(f_2, D_2)" /> について、<InlineMath math="D_1 \cap D_2" /> が空でない領域であり、その上で</p>
+                <BlockMath math="f_1 = f_2" />
+                <p>が成り立つとき、<InlineMath math="(f_2, D_2)" /> を <InlineMath math="(f_1, D_1)" /> の<b>直接接続（direct analytic continuation）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.2-1">
-                <p>
-                    二つの関数要素を考えます。
-                    <ul className="list-disc list-inside">
-                        <li><InlineMath math="(f_1, D_1)" />: <InlineMath math="D_1 = \{|z| < 1\}" />, <InlineMath math="f_1(z) = \sum_{n=0}^\infty z^n" /></li>
-                        <li><InlineMath math="(f_2, D_2)" />: <InlineMath math="D_2 = \mathbb{C} \setminus \{1\}" />, <InlineMath math="f_2(z) = \frac{1}{1-z}" /></li>
-                    </ul>
-                </p>
-                <p>
-                    共通領域 <InlineMath math="D_1 \cap D_2 = D_1 \setminus \{1\} = D_1" /> （なぜなら <InlineMath math="1 \notin D_1" /> ）において、等比級数の和の公式から <InlineMath math="\sum_{n=0}^\infty z^n = \frac{1}{1-z}" /> が成り立ちます。したがって、この共通領域上で <InlineMath math="f_1(z) = f_2(z)" /> が満たされるので、<InlineMath math="(f_2, D_2)" /> は <InlineMath math="(f_1, D_1)" /> の直接接続です。
-                </p>
-                <p>
-                    このように、初めは <InlineMath math="|z| < 1" /> でしか定義されていなかった級数 <InlineMath math="f_1" /> が、<InlineMath math="f_2" /> を通じて <InlineMath math="z = 1" /> を除く複素平面全体へと自然に拡張されました。
-                </p>
+            <ContentBox type="example" title="Example 1.2-2 (べき級数の再展開)">
+                <p><InlineMath math="\displaystyle (\sum z^n, \mathbb{D})" /> に対し、点 <InlineMath math="-1/2" /> を中心とする展開</p>
+                <BlockMath math="g(z) = \sum_{n=0}^\infty \frac{(z + 1/2)^n}{(3/2)^{n+1}}" />
+                <p>は円板 <InlineMath math="D_2 = \{|z + 1/2| < 3/2\}" /> で収束し、そこで <InlineMath math="1/(1-z)" /> に等しい。よって <InlineMath math="(g, D_2)" /> は直接接続である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">直接接続は、行き先の領域を決めれば高々1通りです。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.2-1 (直接接続の一意性)">
+                <p><InlineMath math="(f_1, D_1)" /> の直接接続 <InlineMath math="(g, D_2)" />、<InlineMath math="(h, D_2)" /> があれば、<InlineMath math="D_2" /> 上で次が成り立つ。</p>
+                <BlockMath math="g = h" />
             </ContentBox>
 
-            <ContentBox type="remark" title="直接接続と一致の定理">
-                <p>
-                    直接接続は対照的な概念であり、<InlineMath math="(f_2, D_2)" /> が <InlineMath math="(f_1, D_1)" /> の直接接続であれば、逆もまた直接接続です。ここで「一致の定理」が背後で重要な役割を果たしています。<InlineMath math="D_1 \cap D_2" /> で一致するということは、一致の定理の条件から逸脱するような恣意的な拡張はあり得ず、接続の仕方は事実上一意に定まることを意味します。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="D_1 \cap D_2" /> は空でない開集合で、そこで <InlineMath math="g = f_1 = h" /> である。<InlineMath math="D_2" /> は領域なので、Theorem 1.1-1 より <InlineMath math="g = h" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
-
-            <p>
-                さて、直接接続を次々と繰り返すことで、元の定義域からずっと離れた領域まで関数を伸ばしていくことができます。
-            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">間接接続と曲線に沿った解析接続</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">接続の鎖</h2>
+            <p className="leading-relaxed">直接接続を繰り返すと、最初の定義域から遠く離れた場所へ到達できます。</p>
 
-            <p>
-                直接の共通部分を持たない遠くの領域に対しても、ドミノ倒しのように直接接続を繋げていくことで解析接続を行うことができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.2-3 (曲線に沿った解析接続)">
-                <p>
-                    曲線 <InlineMath math="\gamma : [0, 1] \to \mathbb{C}" /> に沿った関数要素 <InlineMath math="(f_0, D_0)" /> の解析接続とは、有限個の関数要素の列 <InlineMath math="(f_0, D_0), (f_1, D_1), \ldots, (f_n, D_n)" /> が存在して、以下を満たすことである。
-                </p>
-                <ul className="list-disc list-inside">
-                    <li>各 <InlineMath math="k = 0, \ldots, n-1" /> について、<InlineMath math="(f_{k+1}, D_{k+1})" /> は <InlineMath math="(f_k, D_k)" /> の直接接続である。</li>
-                    <li>ある区間の分割 <InlineMath math="0 = t_0 < t_1 < \dots < t_{n+1} = 1" /> が存在して、各 <InlineMath math="k = 0, \dots, n" /> に対し、<InlineMath math="\gamma([t_k, t_{k+1}]) \subset D_k" /> を満たす。</li>
-                </ul>
-                <p>
-                    このとき <InlineMath math="(f_n, D_n)" /> を <InlineMath math="(f_0, D_0)" /> の曲線 <InlineMath math="\gamma" /> に沿った解析接続という。このような接続全体を総称して<b>間接接続</b>と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 1.2-3 (間接接続)">
+                <p>関数要素の有限列 <InlineMath math="(f_1, D_1), \ldots, (f_n, D_n)" /> で、各 <InlineMath math="(f_{k+1}, D_{k+1})" /> が <InlineMath math="(f_k, D_k)" /> の直接接続であるものを<b>接続の鎖</b>という。このとき <InlineMath math="(f_n, D_n)" /> を <InlineMath math="(f_1, D_1)" /> の<b>解析接続（analytic continuation）</b>という。直接接続でない解析接続を<b>間接接続</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.2-2">
-                <p>
-                    対数関数 <InlineMath math="\log z" /> の解析接続について考えます。始点 <InlineMath math="z = 1" /> の近傍 <InlineMath math="D_0" /> で、テイラー級数展開された関数要素 <InlineMath math="(f_0, D_0)" /> を出発点とします（ここで <InlineMath math="f_0(1) = 0" />）。
-                </p>
-                <p>
-                    ここから、原点 <InlineMath math="z = 0" /> を回避しながら負の実軸上の点 <InlineMath math="z = -1" /> に向かう2つの経路を考えます。
-                </p>
-                <ol className="list-decimal list-inside space-y-2 mt-4">
-                    <li><b>上半平面を経由する経路 <InlineMath math="\gamma_1" /></b>：この経路に沿って円板を繋ぎ、<InlineMath math="\log z = \ln|z| + i \arg z" /> の偏角を連続的に追っていくと、<InlineMath math="z = -1" /> に達したとき偏角は <InlineMath math="\pi" /> となります。よって接続結果の関数要素では値が <InlineMath math="i\pi" /> となります。</li>
-                    <li><b>下半平面を経由する経路 <InlineMath math="\gamma_2" /></b>：同じように偏角を追うと、<InlineMath math="\gamma_2" /> では偏角が負の方向に広がるため、<InlineMath math="z = -1" /> に達したときの偏角は <InlineMath math="-\pi" /> となります。よって接続結果の関数要素では値が <InlineMath math="-i\pi" /> となります。</li>
-                </ol>
+            <ContentBox type="example" title="Example 1.2-3 (対数を一周させる)">
+                <p><InlineMath math="k = 0, 1, 2, 3" /> に対し、中心 <InlineMath math="i^k" />、半径 <InlineMath math="1" /> の円板を <InlineMath math="D_k" /> とし、<InlineMath math="D_k" /> 上の対数の分枝で偏角が <InlineMath math="k\pi/2" /> に近いものを <InlineMath math="L_k" /> とする。隣り合う <InlineMath math="L_k" /> と <InlineMath math="L_{k+1}" /> は重なりで一致する。さらに <InlineMath math="D_0" /> 上で偏角が <InlineMath math="2\pi" /> に近い分枝 <InlineMath math="L_4" /> も <InlineMath math="L_3" /> の直接接続である。しかし <InlineMath math="L_4 = L_0 + 2\pi i" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この例からわかるように、鎖の両端の定義域が同じでも、関数が同じとは限りません。直接接続の関係は推移的ではないのです。そこで、どの道筋をたどって接続したかを明示する定義を用意します。以下、曲線とは連続写像 <InlineMath math="\gamma : [0,1] \to \mathbb{C}" /> のことです。</p>
+
+            <ContentBox type="definition" title="Definition 1.2-4 (曲線に沿った解析接続)">
+                <p>各 <InlineMath math="t \in [0,1]" /> に、中心 <InlineMath math="\gamma(t)" /> の開円板 <InlineMath math="D_t" /> と <InlineMath math="f_t \in \mathcal{O}(D_t)" /> が与えられ、次を満たすとする。各 <InlineMath math="t" /> に <InlineMath math="\delta > 0" /> があり、<InlineMath math="|s - t| < \delta" /> ならば <InlineMath math="\gamma(s) \in D_t" /> で、<InlineMath math="D_s \cap D_t" /> 上で</p>
+                <BlockMath math="f_s = f_t" />
+                <p>が成り立つ。このとき族 <InlineMath math="(f_t, D_t)" /> を<b>曲線 <InlineMath math="\gamma" /> に沿った解析接続（analytic continuation along a curve）</b>という。</p>
             </ContentBox>
 
-            <p>
-                Example 1.2-2 からわかるように、同じ終点に向かう解析接続であっても、辿る経路によって得られる関数要素が異なることがあります。これは複素解析において決定的に重要な現象です。
-            </p>
+            <ContentBox type="example" title="Example 1.2-4 (単位円に沿う対数)">
+                <p><InlineMath math="\gamma(t) = e^{2\pi it}" /> とし、<InlineMath math="D_t" /> を中心 <InlineMath math="\gamma(t)" />、半径 <InlineMath math="1" /> の円板とする。<InlineMath math="D_t" /> 上の対数の分枝 <InlineMath math="f_t" /> で <InlineMath math="f_t(\gamma(t)) = 2\pi it" /> となるものをとると、これは <InlineMath math="\gamma" /> に沿った解析接続である。始点と終点はともに <InlineMath math="1" /> だが、<InlineMath math="f_1 = f_0 + 2\pi i" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この定義は連続的な族を使いますが、実際には有限個の鎖で表せます。</p>
 
-            <ContentBox type="remark" title="経路依存性と多価関数">
-                <p>
-                    実関数の自然な拡張では、同じ点にたどり着けば関数値も同じになるべきだと考えられがちです。しかし、複素解析においては、曲線に沿った解析接続の結果は経路に依ることが多々あります。この「経路依存性」こそが「多価関数」の起源であり、後の第2章の主要テーマである「モノドロミー」の本質となります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.2-2 (有限個の鎖への帰着)">
+                <p><InlineMath math="\gamma" /> に沿った解析接続 <InlineMath math="(f_t, D_t)" /> に対し、有限個の <InlineMath math="s_0 = 0, s_1, \ldots, s_n = 1" /> を選んで、<InlineMath math="(f_{s_k}, D_{s_k})" /> がこの順で接続の鎖となるようにできる。</p>
             </ContentBox>
 
-            <p>
-                とはいえ、「経路を固定すれば」解析接続の結果は一意に定まります。次節 §1.3 では、この解析接続の一意性について証明を行います。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>各 <InlineMath math="t" /> に定義の <InlineMath math="\delta_t" /> をとる。開区間 <InlineMath math="(t - \delta_t, t + \delta_t)" /> は <InlineMath math="[0,1]" /> を覆うので、ルベーグ数の補題より、分割 <InlineMath math="0 = t_0 < \cdots < t_m = 1" /> を十分細かくとると、各小区間 <InlineMath math="[t_{k}, t_{k+1}]" /> はある <InlineMath math="(\tau_k - \delta_{\tau_k}, \tau_k + \delta_{\tau_k})" /> に含まれる。このとき <InlineMath math="\gamma(t_k), \gamma(t_{k+1}) \in D_{\tau_k}" /> で、<InlineMath math="f_{t_k}" /> と <InlineMath math="f_{t_{k+1}}" /> はともに重なりで <InlineMath math="f_{\tau_k}" /> に一致する。円板の交わりは凸領域だから、<InlineMath math="t_k, \tau_k, t_{k+1}" /> の順に要素を並べると、隣り合うものは直接接続である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">接続できない境界</h2>
+            <p className="leading-relaxed">どんな関数でも円板の外へ接続できるわけではありません。収束円周のすべての点が障害になることがあります。</p>
+
+            <ContentBox type="example" title="Example 1.2-5 (自然境界)">
+                <p><InlineMath math="\displaystyle f(z) = \sum_{n=1}^\infty z^{n!}" /> は <InlineMath math="\mathbb{D}" /> で正則である。<InlineMath math="\zeta = e^{2\pi ip/q}" />（<InlineMath math="p, q" /> は整数、<InlineMath math="q \ge 1" />）とすると、<InlineMath math="n \ge q" /> では <InlineMath math="\zeta^{n!} = 1" /> なので、<InlineMath math="0 < r < 1" /> に対し <InlineMath math="f(r\zeta)" /> は有限和と <InlineMath math="\displaystyle \sum_{n \ge q} r^{n!}" /> の和である。後者は <InlineMath math="r \to 1" /> で <InlineMath math="\infty" /> に発散する。このような <InlineMath math="\zeta" /> は単位円周で稠密なので、<InlineMath math="f" /> は円周上のどの点の近傍へも正則に接続できない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">このような境界を<b>自然境界（natural boundary）</b>といいます。</p>
+
+            <ContentBox type="remark" title="接続は「計算」ではなく「性質」">
+                <p>解析接続の結果は、定義式の形には依存しません。ゼータ関数 <InlineMath math="\displaystyle \sum n^{-s}" /> は実部が <InlineMath math="1" /> より大きい範囲で定義されますが、接続した関数の <InlineMath math="s = -1" /> での値は <InlineMath math="-1/12" /> です。これは発散級数 <InlineMath math="1 + 2 + 3 + \cdots" /> の和ではなく、接続された正則関数の値です。接続が一意であることが、こうした値に確かな意味を与えています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>関数要素 <InlineMath math="(f, D)" /> 間の領域の重なりで値が一致する場合、互いに<b>直接接続</b>であるという。</li>
-                    <li>円板などの関数要素を鎖のように繋いでいくことで、元の領域から離れた場所へ関数を拡張する操作が<b>曲線に沿った解析接続</b>である。</li>
-                    <li>解析接続の結果は、間接的には接続に用いた<b>経路に依存</b>しうる。これが多価性を生む原因となっている。</li>
+                    <li>関数要素は正則関数と定義域の組で、重なりで一致する要素を直接接続という（Definition 1.2-1、Definition 1.2-2）。</li>
+                    <li>直接接続を繰り返すと値が変わりうる（Example 1.2-3）。</li>
+                    <li>曲線に沿った解析接続は、有限個の鎖で表せる（Proposition 1.2-2）。</li>
+                    <li>収束円周全体が自然境界となる級数がある（Example 1.2-5）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -2,137 +2,102 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function CotangentSpaceAndBundle() {
+export default function VectorBundles() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                前章では、多様体上の各点に付随する「接空間」と、それらを束ねた「接束」を定義し、ベクトル場を扱いました。
-                本章では、接空間の「双対空間」である<strong>余接空間（Cotangent space）</strong>を導入します。
-                接ベクトルが「方向微分」や「速度」を表すのに対し、余接ベクトルは「関数の微小な変化」や「等高線の密度」を表す幾何学的な対象です。
-            </p>
+            <p className="leading-relaxed">接空間は、点ごとに1つずつあるベクトル空間です。これを点に沿って滑らかに束ねた対象を考えると、接ベクトル、余接ベクトル、テンソルをすべて同じ枠組みで扱えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">余接空間の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル束の定義</h2>
 
-            <p className="leading-relaxed">
-                線形代数学（3-11 多重線形代数学I）で学ぶように、任意のベクトル空間 <InlineMath math="V" /> には、その上の実数値線形写像全体のなす空間である「双対空間（Dual space）」<InlineMath math="V^*" /> が自然に定まります。
-                この構成を、多様体の各点における接空間 <InlineMath math="T_pM" /> に適用したものが余接空間です。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.1-1 (余接空間)">
-                <p>
-                    多様体 <InlineMath math="M" /> の点 <InlineMath math="p" /> における<strong>余接空間（cotangent space）</strong> <InlineMath math="T_p^*M" /> とは、接空間 <InlineMath math="T_pM" /> の双対ベクトル空間のことである。
-                </p>
-                <BlockMath math="T_p^*M = (T_pM)^* = \{ \omega : T_pM \to \mathbb{R} \mid \omega \text{ は線形写像} \}" />
-                <p className="mt-2">
-                    <InlineMath math="T_p^*M" /> の元を <InlineMath math="p" /> における<strong>余接ベクトル（cotangent vector）</strong>または<strong>コベクトル（covector）</strong>と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 4.1-1 (ベクトル束)">
+                <p>滑らかな全射 <InlineMath math="\pi : E \to M" /> で、各ファイバー <InlineMath math="E_p = \pi^{-1}(p)" /> が <InlineMath math="k" /> 次元実ベクトル空間であり、次を満たすものを階数 <InlineMath math="k" /> の<b>ベクトル束（vector bundle）</b>という。<InlineMath math="M" /> の各点に開近傍 <InlineMath math="U" /> と微分同相写像</p>
+                <BlockMath math="\Phi : \pi^{-1}(U) \to U \times \mathbb{R}^k" />
+                <p>があって、各 <InlineMath math="E_p" /> を <InlineMath math="\{p\} \times \mathbb{R}^k" /> に線形同型に移す。<InlineMath math="\Phi" /> を<b>局所自明化（local trivialization）</b>という。<InlineMath math="E" /> を全空間、<InlineMath math="M" /> を底空間という。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                接空間 <InlineMath math="T_pM" /> が <InlineMath math="n" /> 次元であるため、その双対空間である余接空間 <InlineMath math="T_p^*M" /> も <InlineMath math="n" /> 次元となります。
-                局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> をとると、接空間の基底 <InlineMath math="\{\partial/\partial x^1|_p, \ldots, \partial/\partial x^n|_p\}" /> に対応する「双対基底」を考えることができます。
-            </p>
+            <ContentBox type="example" title="Example 4.1-1 (自明束とメビウス束)">
+                <p><InlineMath math="M \times \mathbb{R}^k" /> は<b>自明束（trivial bundle）</b>である。また <InlineMath math="\mathbb{R}^2" /> で <InlineMath math="(\theta, v)" /> と <InlineMath math="(\theta + 2\pi, -v)" /> を同一視した空間は、<InlineMath math="\theta" /> を角とする円周上の階数 <InlineMath math="1" /> のベクトル束になる。これを<b>メビウス束</b>という。1周すると向きが反転する帯である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">2つの局所自明化の食い違いは、各点の可逆行列で表されます。</p>
 
-            <ContentBox type="definition" title="Definition 4.1-2 (双対基底)">
-                <p>
-                    チャート <InlineMath math="(U, x^1, \ldots, x^n)" /> に対して、<InlineMath math="T_p^*M" /> の基底 <InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> を、接空間の基底 <InlineMath math="\{\partial/\partial x^j|_p\}" /> への作用がクロネッカーのデルタとなるように定義する。
-                </p>
-                <BlockMath math="dx^i|_p \left( \left. \frac{\partial}{\partial x^j} \right|_p \right) = \delta^i_j = \begin{cases} 1 & (i = j) \\ 0 & (i \neq j) \end{cases}" />
-                <p className="mt-2">
-                    この <InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> を余接空間の<strong>双対基底（dual basis）</strong>と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 4.1-2 (変換関数)">
+                <p>局所自明化 <InlineMath math="\Phi_\alpha" />、<InlineMath math="\Phi_\beta" /> の重なりで</p>
+                <BlockMath math="\Phi_\alpha \circ \Phi_\beta^{-1}(p, v) = (p,\ g_{\alpha\beta}(p)v)" />
+                <p>となる滑らかな <InlineMath math="g_{\alpha\beta} : U_\alpha \cap U_\beta \to GL(k,\mathbb{R})" /> を<b>変換関数（transition function）</b>という。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                任意の余接ベクトル <InlineMath math="\omega \in T_p^*M" /> は、この双対基底を用いて <InlineMath math="\omega = \sum_{i=1}^n \omega_i \, dx^i|_p" /> と一意に表すことができます。
-                ここで、係数 <InlineMath math="\omega_i" /> は <InlineMath math="\omega_i = \omega(\partial/\partial x^i|_p)" /> で与えられます。
-                具体的な計算例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 4.1-1">
-                <p>
-                    <InlineMath math="\mathbb{R}^3" /> の点 <InlineMath math="p" /> において、余接ベクトル <InlineMath math="\omega_p = 3\,dx|_p + 2\,dy|_p - dz|_p" /> を考える。
-                    この <InlineMath math="\omega_p" /> が、接ベクトル <InlineMath math="v = a\left.\frac{\partial}{\partial x}\right|_p + b\left.\frac{\partial}{\partial y}\right|_p + c\left.\frac{\partial}{\partial z}\right|_p" /> にどのように作用するかを計算する。
-                </p>
-                <p className="mt-2">
-                    双対基底の定義と線形性から、
-                </p>
-                <BlockMath math="\begin{aligned} \omega_p(v) &= (3\,dx|_p + 2\,dy|_p - dz|_p) \left( a\left.\frac{\partial}{\partial x}\right|_p + b\left.\frac{\partial}{\partial y}\right|_p + c\left.\frac{\partial}{\partial z}\right|_p \right) \\ &= 3a \, dx|_p\left(\left.\frac{\partial}{\partial x}\right|_p\right) + 2b \, dy|_p\left(\left.\frac{\partial}{\partial y}\right|_p\right) - c \, dz|_p\left(\left.\frac{\partial}{\partial z}\right|_p\right) \\ &= 3a(1) + 2b(1) - c(1) \\ &= 3a + 2b - c \end{aligned}" />
-                <p className="mt-2">
-                    となる。このように、余接ベクトルは接ベクトルを入力として実数を出力する線形関数として働く。
-                </p>
+            <ContentBox type="example" title="Example 4.1-2 (メビウス束の変換関数)">
+                <p>円周を2つの開弧 <InlineMath math="U_1" />、<InlineMath math="U_2" /> で覆うと、重なりは2つの弧になる。メビウス束では、一方の弧で <InlineMath math="g_{12} = 1" />、他方の弧で <InlineMath math="g_{12} = -1" /> にとれる。</p>
             </ContentBox>
+            <p className="leading-relaxed">変換関数は、定義から次の<b>コサイクル条件</b>を満たします。</p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">余接束</h2>
-
-            <p className="leading-relaxed">
-                接束 <InlineMath math="TM" /> を構成したのと全く同様の手順で、多様体のすべての点における余接空間を集めた空間「余接束」を構成することができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.1-3 (余接束)">
-                <p>
-                    <InlineMath math="n" /> 次元多様体 <InlineMath math="M" /> の各点 <InlineMath math="p" /> における余接空間 <InlineMath math="T_p^*M" /> の直和集合を
-                </p>
-                <BlockMath math="T^*M = \bigsqcup_{p \in M} T_p^*M" />
-                <p className="mt-2">
-                    とする。自然な射影 <InlineMath math="\pi : T^*M \to M" /> を備え、接束と同様に滑らかな多様体構造を入れたものを、<InlineMath math="M" /> の<strong>余接束（cotangent bundle）</strong>と呼ぶ。
-                </p>
-            </ContentBox>
-
-            <p className="leading-relaxed">
-                余接束もまた、<InlineMath math="M" /> を底空間とするランク <InlineMath math="n" /> のベクトル束となります。
-                接束と余接束の決定的な違いは、座標変換をした際の「遷移関数」の振る舞いにあります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.1-1">
-                <p>
-                    余接束 <InlineMath math="T^*M" /> の遷移関数は、接束 <InlineMath math="TM" /> の遷移関数（ヤコビ行列 <InlineMath math="J" />）の逆転置行列 <InlineMath math="(J^{-1})^T" /> で与えられる。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.1-1 (コサイクル条件)">
+                <p>3つの自明化の重なりで <InlineMath math="g_{\alpha\beta}g_{\beta\gamma} = g_{\alpha\gamma}" /> が成り立ち、<InlineMath math="g_{\alpha\alpha}" /> は単位行列である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    2つの局所座標系 <InlineMath math="(x^1, \ldots, x^n)" /> と <InlineMath math="(y^1, \ldots, y^n)" /> の間の変換を考える。
-                    接空間の基底ベクトルは、連鎖律により
-                </p>
-                <BlockMath math="\frac{\partial}{\partial x^j} = \sum_{i=1}^n \frac{\partial y^i}{\partial x^j} \frac{\partial}{\partial y^i}" />
-                <p className="mt-2">
-                    と変換される。ここで <InlineMath math="J^i_j = \partial y^i / \partial x^j" /> はヤコビ行列 <InlineMath math="J" /> の成分である。
-                    余接空間の双対基底 <InlineMath math="dx^j" /> と <InlineMath math="dy^i" /> の関係を <InlineMath math="dx^j = \sum_{k=1}^n A^j_k \, dy^k" /> とおいて、両辺を <InlineMath math="\partial/\partial x^l" /> に作用させる。
-                </p>
-                <BlockMath math="\delta^j_l = dx^j \left( \frac{\partial}{\partial x^l} \right) = \left( \sum_{k=1}^n A^j_k \, dy^k \right) \left( \sum_{i=1}^n \frac{\partial y^i}{\partial x^l} \frac{\partial}{\partial y^i} \right) = \sum_{k=1}^n \sum_{i=1}^n A^j_k \frac{\partial y^i}{\partial x^l} \delta^k_i = \sum_{i=1}^n A^j_i \frac{\partial y^i}{\partial x^l}" />
-                <p className="mt-2">
-                    行列の言葉で書けば、<InlineMath math="I = A J" />（<InlineMath math="I" /> は単位行列）となる。したがって <InlineMath math="A = J^{-1}" /> である。
-                    余接ベクトル <InlineMath math="\omega = \sum \omega_j \, dx^j = \sum \tilde{\omega}_i \, dy^i" /> の成分の変換則は、
-                </p>
-                <BlockMath math="\sum_{i=1}^n \tilde{\omega}_i \, dy^i = \sum_{j=1}^n \omega_j \left( \sum_{i=1}^n (J^{-1})^j_i \, dy^i \right)" />
-                <p className="mt-2">
-                    より、<InlineMath math="\tilde{\omega}_i = \sum_{j=1}^n \omega_j (J^{-1})^j_i" /> となる。
-                    これを列ベクトル <InlineMath math="\boldsymbol{\omega}" /> に対する行列の積として書くと、<InlineMath math="\tilde{\boldsymbol{\omega}} = (J^{-1})^T \boldsymbol{\omega}" /> となり、遷移関数が <InlineMath math="(J^{-1})^T" /> であることが示された。
-                </p>
+                <p><InlineMath math="\Phi_\alpha\Phi_\gamma^{-1} = (\Phi_\alpha\Phi_\beta^{-1})(\Phi_\beta\Phi_\gamma^{-1})" /> の第2成分を比べる。<InlineMath math="\Phi_\alpha\Phi_\alpha^{-1}" /> は恒等写像である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">逆に、コサイクル条件を満たす行列値関数があれば、ベクトル束を貼り合わせて作れます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.1-1 (束の構成定理)">
+                <p>各点 <InlineMath math="p" /> に <InlineMath math="k" /> 次元ベクトル空間 <InlineMath math="E_p" /> があり、<InlineMath math="M" /> の開被覆 <InlineMath math="U_\alpha" /> の上で線形同型 <InlineMath math="\Phi_{\alpha,p} : E_p \to \mathbb{R}^k" /> が与えられているとする。<InlineMath math="g_{\alpha\beta}(p) = \Phi_{\alpha,p}\Phi_{\beta,p}^{-1}" /> が <InlineMath math="p" /> について滑らかならば、<InlineMath math="\displaystyle E = \bigsqcup_pE_p" /> は、<InlineMath math="\Phi_\alpha" /> を局所自明化とするベクトル束の構造をただ1つもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="M" /> は第二可算なので、<InlineMath math="U_\alpha" /> に含まれる可算個の座標近傍 <InlineMath math="(V_i, \varphi_i)" /> で <InlineMath math="M" /> を覆える。<InlineMath math="\pi^{-1}(V_i)" /> に座標 <InlineMath math="e \mapsto (\varphi_i(\pi e), \Phi_{\alpha,\pi e}e)" /> を与える。像は <InlineMath math="\varphi_i(V_i) \times \mathbb{R}^k" /> で開集合、座標変換は</p>
+                <BlockMath math="(x, v) \mapsto (\varphi_j\varphi_i^{-1}x,\ g_{\beta\alpha}v)" />
+                <p>の形で滑らかである。異なるファイバーの2点は底空間の分離で、同じファイバーの2点は同じ座標で分離できる。Lemma 1.3-1 より多様体になり、<InlineMath math="\Phi_\alpha" /> は微分同相になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="共変と反変">
-                <p>
-                    接ベクトルの成分はヤコビ行列 <InlineMath math="J" /> で変換されるため「反変（contravariant）」と呼ばれ、余接ベクトルの成分はヤコビ行列の逆行列 <InlineMath math="J^{-1}" /> で変換されるため「共変（covariant）」と呼ばれます。
-                    この「共変」「反変」の区別は、物理学やテンソル解析において極めて重要です。
-                    3-11 多重線形代数学I で学んだ双対空間の理論が、多様体上の各点でファイバーごとに適用されることで、この変換則の幾何学的な意味が明確になります。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">切断</h2>
+
+            <ContentBox type="definition" title="Definition 4.1-3 (切断と標構)">
+                <p>滑らかな <InlineMath math="s : M \to E" /> で <InlineMath math="\pi \circ s = \mathrm{id}" /> となるものを、<InlineMath math="E" /> の<b>切断（section）</b>という。その全体を <InlineMath math="\Gamma(E)" /> と書く。開集合 <InlineMath math="U" /> 上の切断 <InlineMath math="s_1, \ldots, s_k" /> が各点でファイバーの基底をなすとき、<b>局所標構（local frame）</b>という。</p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 4.1-3 (自明束の切断)">
+                <p><InlineMath math="M \times \mathbb{R}^k" /> の切断は <InlineMath math="s(p) = (p, f(p))" /> の形で、滑らかな <InlineMath math="f : M \to \mathbb{R}^k" /> と同じものである。どの束にも、各点で零ベクトルをとる<b>零切断</b>がある。</p>
+            </ContentBox>
+            <p className="leading-relaxed">束が自明かどうかは、大域的な標構の有無で判定できます。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.1-2 (自明性の判定)">
+                <p>階数 <InlineMath math="k" /> のベクトル束が自明束と束同型であることは、<InlineMath math="M" /> 全体で定義された標構が存在することと同値である。束同型とは、ファイバーを保ちファイバーごとに線形な微分同相写像である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>同型があれば、自明束の標準基底の切断を移せばよい。逆に標構 <InlineMath math="s_i" /> があるとき、<InlineMath math="\displaystyle (p, v) \mapsto \sum v^is_i(p)" /> はファイバーごとに線形同型な滑らかな全単射である。局所自明化で見ると正則な行列値関数を掛ける写像なので、逆も滑らかである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この判定を使うと、メビウス束のねじれが確かめられます。</p>
+
+            <ContentBox type="example" title="Example 4.1-4 (メビウス束は自明でない)">
+                <p>メビウス束の切断は、<InlineMath math="f(\theta + 2\pi) = -f(\theta)" /> を満たす関数 <InlineMath math="f" /> にあたる。中間値の定理より <InlineMath math="f" /> はどこかで <InlineMath math="0" /> になる。いたるところ <InlineMath math="0" /> でない切断がないので、Proposition 4.1-2 より自明でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ゲージ理論の舞台">
+                <p>物理学のゲージ理論では、電磁場や素粒子の場はベクトル束の切断で、ポテンシャルは束の上の接続で表されます。束の「ねじれ」は特性類という不変量で測られます。これらは微分幾何以降の話題です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>余接空間 <InlineMath math="T_p^*M" /> は、接空間 <InlineMath math="T_pM" /> の双対ベクトル空間として定義される。</li>
-                    <li>局所座標 <InlineMath math="(x^1, \ldots, x^n)" /> に対して、<InlineMath math="\{dx^1|_p, \ldots, dx^n|_p\}" /> が余接空間の双対基底となる。</li>
-                    <li>余接束 <InlineMath math="T^*M" /> は、すべての余接空間を集めたランク <InlineMath math="n" /> のベクトル束である。</li>
-                    <li>座標変換において、接ベクトルはヤコビ行列 <InlineMath math="J" />（反変）で、余接ベクトルは <InlineMath math="(J^{-1})^T" />（共変）で変換される。</li>
+                    <li>ベクトル束は、局所的に直積となるベクトル空間の族である（Definition 4.1-1）。</li>
+                    <li>変換関数はコサイクル条件を満たし、逆に束を定める（Theorem 4.1-1）。</li>
+                    <li>束が自明であることは、大域的な標構の存在と同値である（Proposition 4.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

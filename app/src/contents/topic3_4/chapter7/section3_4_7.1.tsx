@@ -76,7 +76,7 @@ export default function ZTransformDefinitionSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>級数を <InlineMath math="n \ge 0" /> の部分 <InlineMath math="\displaystyle \sum_{n\ge 0}x_nw^n" />（<InlineMath math="w = 1/z" />）と、<InlineMath math="n < 0" /> の部分 <InlineMath math="\displaystyle \sum_{m\ge 1}x_{-m}z^m" /> に分ける。コーシー＝アダマールの公式により、前者は <InlineMath math="|w| < 1/r_1" />（すなわち <InlineMath math="|z| > r_1" />）で絶対収束し、<InlineMath math="|z| < r_1" /> では項が有界でないので発散する。後者は <InlineMath math="|z| < r_2" /> で絶対収束し、<InlineMath math="|z| > r_2" /> で発散する。両方が絶対収束する範囲が収束域なので、主張の包含関係が従う。冪級数は収束円の内部で正則なので、前者は <InlineMath math="|z| > r_1" /> で、後者は <InlineMath math="|z| < r_2" /> で <InlineMath math="z" /> の正則関数であり、<InlineMath math="X" /> は円環で正則である。円環で正則な関数のローラン展開は一意なので（3-2 複素解析I）、この級数は <InlineMath math="X" /> のローラン展開である。</p>
+                <p>級数を <InlineMath math="n \ge 0" /> の部分 <InlineMath math="\displaystyle \sum_{n\ge 0}x_nw^n" />（<InlineMath math="w = 1/z" />）と、<InlineMath math="n < 0" /> の部分 <InlineMath math="\displaystyle \sum_{m\ge 1}x_{-m}z^m" /> に分ける。コーシー＝アダマールの公式により、前者は <InlineMath math="|w| < 1/r_1" />（すなわち <InlineMath math="|z| > r_1" />）で絶対収束し、<InlineMath math="|z| < r_1" /> では項が有界でないので発散する。後者は <InlineMath math="|z| < r_2" /> で絶対収束し、<InlineMath math="|z| > r_2" /> で発散する。両方が絶対収束する範囲が収束域なので、主張の包含関係が従う。冪級数は収束円の内部で正則なので、前者は <InlineMath math="|z| > r_1" /> で、後者は <InlineMath math="|z| < r_2" /> で <InlineMath math="z" /> の正則関数であり、<InlineMath math="X" /> は円環で正則である。円環で正則な関数のローラン展開は一意なので（複素解析）、この級数は <InlineMath math="X" /> のローラン展開である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

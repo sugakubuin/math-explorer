@@ -6,7 +6,7 @@ export default function MinimalPolynomial() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                代数的な元 <InlineMath math="\alpha" /> を根にもつ多項式は無数にあります（1 つあれば、その倍数はすべてそうです）。その中で次数が最も低いものが最小多項式で、<InlineMath math="\alpha" /> を添加した体 <InlineMath math="F(\alpha)" /> の構造を完全に決めます。この節では、最小多項式の性質を 3-9 環論の多項式環の理論から導き、単拡大を剰余環として記述します。
+                代数的な元 <InlineMath math="\alpha" /> を根にもつ多項式は無数にあります（1 つあれば、その倍数はすべてそうです）。その中で次数が最も低いものが最小多項式で、<InlineMath math="\alpha" /> を添加した体 <InlineMath math="F(\alpha)" /> の構造を完全に決めます。この節では、最小多項式の性質を環論の多項式環の理論から導き、単拡大を剰余環として記述します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -45,7 +45,7 @@ export default function MinimalPolynomial() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                (3) により、最小多項式を求めるには「<InlineMath math="\alpha" /> を根にもつモニック多項式を 1 つ見つけ、それが既約であることを示す」だけで十分です。既約性の判定には 3-9 環論の判定法が使えます。
+                (3) により、最小多項式を求めるには「<InlineMath math="\alpha" /> を根にもつモニック多項式を 1 つ見つけ、それが既約であることを示す」だけで十分です。既約性の判定には環論の判定法が使えます。
             </p>
 
             <ContentBox type="example" title="Example 1.3-2 (既約性による最小多項式の決定)">

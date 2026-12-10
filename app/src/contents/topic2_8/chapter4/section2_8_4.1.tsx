@@ -48,7 +48,7 @@ export default function NormalSubgroups() {
                 <p>(1) <InlineMath math="S_3" /> で <InlineMath math="(1\,3)(1\,2)(1\,3)^{-1}" /> を計算する。<InlineMath math="(1\,3)^{-1} = (1\,3)" /> であり、Example 1.2-8 (2) より <InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" /> である。<InlineMath math="(1\,2\,3)(1\,3)" /> は <InlineMath math="1 \mapsto 3 \mapsto 1" />、<InlineMath math="3 \mapsto 1 \mapsto 2" />、<InlineMath math="2 \mapsto 2 \mapsto 3" /> より <InlineMath math="(2\,3)" /> なので</p>
                 <BlockMath math="(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)" />
                 <p className="mt-2">である。互換 <InlineMath math="(1\,2)" /> の共役は、文字 <InlineMath math="1" /> と <InlineMath math="3" /> を入れ替えた互換 <InlineMath math="(3\,2) = (2\,3)" /> になっている。</p>
-                <p className="mt-2">(2) <InlineMath math="GL_n(\mathbb{R})" /> で <InlineMath math="A" /> と <InlineMath math="PAP^{-1}" /> が共役であることは、1-1 線形代数学I でいう行列 <InlineMath math="A" /> と <InlineMath math="PAP^{-1}" /> が相似であることにほかならない。相似な行列は同じ線形写像を別の基底で表したものである。</p>
+                <p className="mt-2">(2) <InlineMath math="GL_n(\mathbb{R})" /> で <InlineMath math="A" /> と <InlineMath math="PAP^{-1}" /> が共役であることは、線形代数学でいう行列 <InlineMath math="A" /> と <InlineMath math="PAP^{-1}" /> が相似であることにほかならない。相似な行列は同じ線形写像を別の基底で表したものである。</p>
 
             </ContentBox>
 

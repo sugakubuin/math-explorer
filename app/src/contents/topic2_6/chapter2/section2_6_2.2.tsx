@@ -84,7 +84,7 @@ export default function LipschitzCondition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>閉長方形 <InlineMath math="R" /> は有界閉集合であり、<InlineMath math="|\partial f/\partial y|" /> は <InlineMath math="R" /> 上で連続なので、最大値の定理（2-2 微分積分学II）により最大値 <InlineMath math="L" /> をもつ。<InlineMath math="R" /> 上で <InlineMath math="|\partial f/\partial y| \leq L" /> であるから、Proposition 2.2-1 より <InlineMath math="f" /> は <InlineMath math="R" /> 上で定数 <InlineMath math="L" /> のリプシッツ条件をみたす。</p>
+                <p>閉長方形 <InlineMath math="R" /> は有界閉集合であり、<InlineMath math="|\partial f/\partial y|" /> は <InlineMath math="R" /> 上で連続なので、最大値の定理（微分積分学）により最大値 <InlineMath math="L" /> をもつ。<InlineMath math="R" /> 上で <InlineMath math="|\partial f/\partial y| \leq L" /> であるから、Proposition 2.2-1 より <InlineMath math="f" /> は <InlineMath math="R" /> 上で定数 <InlineMath math="L" /> のリプシッツ条件をみたす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

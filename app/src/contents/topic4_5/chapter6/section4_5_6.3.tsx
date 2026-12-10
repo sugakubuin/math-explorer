@@ -2,113 +2,76 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MintyTheorem() {
+export default function LagrangianDuality() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、極大単調作用素の全射性を保証する重要な結果である<b>ミンティの定理（Minty's Theorem）</b>と、その凸最適化への応用について解説します。
-                前節で学んだ極大単調性と組み合わせることで、最適化問題における解の存在定理を導くことができます。
-            </p>
+            <p className="leading-relaxed">前節の乗数は、微積分で学んだラグランジュの未定乗数と同じものです。ラグランジュ関数を使う双対性と、フェンシェル双対性が、同じ内容の2つの書き方であることを確かめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ミンティの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ラグランジュ双対</h2>
+            <p className="leading-relaxed">Definition 6.2-1 の凸計画問題を考えます。</p>
 
-            <p>
-                単調作用素が極大であり、かつ無限遠で十分に成長する（強制的である）ならば、任意の値域を持つという強力な結果が成り立ちます。
-            </p>
+            <ContentBox type="definition" title="Definition 6.3-1 (ラグランジュ関数と双対関数)">
+                <p><InlineMath math="\lambda \in \mathbb{R}^m_+" />、<InlineMath math="\nu \in \mathbb{R}^k" /> に対し</p>
+                <BlockMath math="\begin{aligned} L(x, \lambda, \nu) &= f_0(x) + \sum_{i=1}^m\lambda_if_i(x) \\ &\quad + \langle\nu, Bx - c\rangle \end{aligned}" />
+                <p>を<b>ラグランジュ関数（Lagrangian）</b>という。<InlineMath math="q(\lambda, \nu) = \inf_x L(x,\lambda,\nu)" /> を双対関数といい、<InlineMath math="\lambda \ge 0" /> で <InlineMath math="q" /> を最大にする問題を<b>ラグランジュ双対問題</b>という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 6.3-1 (ミンティの定理（有限次元版）)">
-                <p>
-                    <InlineMath math="T" /> が <InlineMath math="\mathbb{R}^n" /> 上の極大単調作用素であり、<b>強制的（coercive）</b>である、すなわち
-                </p>
-                <BlockMath math="\lim_{\|x\| \to \infty} \frac{\langle y, x \rangle}{\|x\|} = \infty \quad (y \in T(x))" />
-                <p>
-                    を満たすならば、<InlineMath math="T" /> は全射である。すなわち、任意の <InlineMath math="b \in \mathbb{R}^n" /> に対して、
-                </p>
-                <BlockMath math="b \in T(x)" />
-                <p>
-                    を満たす <InlineMath math="x \in \mathbb{R}^n" /> が存在する。
-                </p>
+            <ContentBox type="example" title="Example 6.3-1 (線形計画)">
+                <p><InlineMath math="\langle c, x\rangle" /> を <InlineMath math="Ax \le b" /> のもとで最小化する。<InlineMath math="L = \langle c + A^\top\lambda, x\rangle - \langle b, \lambda\rangle" /> なので、<InlineMath math="q(\lambda)" /> は <InlineMath math="c + A^\top\lambda = 0" /> のとき <InlineMath math="-\langle b, \lambda\rangle" />、それ以外で <InlineMath math="-\infty" /> である。双対問題は、<InlineMath math="A^\top\lambda = -c" />、<InlineMath math="\lambda \ge 0" /> のもとで <InlineMath math="-\langle b, \lambda\rangle" /> を最大にする問題となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="q" /> は <InlineMath math="(\lambda, \nu)" /> のアフィン関数の下限なので、つねに凹関数です。また実行可能な <InlineMath math="x" /> では <InlineMath math="L(x,\lambda,\nu) \le f_0(x)" /> なので、<InlineMath math="q(\lambda,\nu) \le p" /> が成り立ちます。</p>
+
+            <ContentBox type="corollary" title="Corollary 6.3-1 (ラグランジュの強双対性)">
+                <p>スレーターの条件が成り立ち、<InlineMath math="p" /> が有限ならば、次が成り立ち、最大値は達成される。</p>
+                <BlockMath math="p = \max_{\lambda \ge 0,\ \nu} q(\lambda, \nu)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    証明の核心を述べる。<InlineMath math="\mathbb{R}^n" /> の有限次元性を用いて Brouwer の不動点定理を適用する。
-                    まず、<InlineMath math="T" /> のレゾルベント <InlineMath math="J_\lambda = (I + \lambda T)^{-1}" /> を用い、ヨシダ近似（Yosida approximation） <InlineMath math="T_\lambda = \frac{I - J_\lambda}{\lambda}" /> を導入する。
-                    <InlineMath math="T_\lambda" /> はリプシッツ連続な単調作用素であり、近似方程式 <InlineMath math="b = T_\lambda(x_\lambda)" /> の解の存在が不動点定理によって保証される。
-                    強制性の仮定から解の列 <InlineMath math="\{x_\lambda\}" /> が有界であることが従い、<InlineMath math="\lambda \to 0" /> で極限を取ることで、極大単調性により極限 <InlineMath math="x" /> が <InlineMath math="b \in T(x)" /> を満たすことが示される。
-                </p>
+                <p>Theorem 6.2-2 の <InlineMath math="(\lambda, \nu)" /> は <InlineMath math="q(\lambda,\nu) = p" /> を満たす。弱双対性より、これが最大値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                この定理は、極大単調作用素に対する方程式の解の存在を保証する強力なツールです。
-            </p>
-
-            <ContentBox type="example" title="Example 6.3-1">
-                <p>
-                    <InlineMath math="f(x) = \frac{1}{2}\|x\|^2 + \|x\|_1" /> とし、その劣微分 <InlineMath math="T = \partial f" /> を考える。
-                    この関数は強制的であるため、<InlineMath math="T" /> も強制的である。
-                    <InlineMath math="b = 0" /> に対する方程式 <InlineMath math="0 \in T(x)" /> を解く。
-                    <InlineMath math="\partial f(0) = \{0\} + [-1, 1]^n = [-1, 1]^n" /> であり、<InlineMath math="0 \in \partial f(0)" /> が成り立つ。
-                    したがって、<InlineMath math="x = 0" /> が解として存在する。
-                </p>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">凸最適化への応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェル双対との統一</h2>
+            <p className="leading-relaxed">制約を指示関数で書くと、凸計画はフェンシェルの形になります。</p>
 
-            <p>
-                ミンティの定理を凸関数の劣微分に適用することで、最適化問題における最小値の存在を導くことができます。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 6.3-1">
-                <p>
-                    <InlineMath math="f" /> が閉真凸関数であり、<InlineMath math="\|x\| \to \infty" /> のとき <InlineMath math="f(x) \to \infty" /> を満たす（強制的である）ならば、<InlineMath math="f" /> は <InlineMath math="\mathbb{R}^n" /> 上で最小値を達成する。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.3-1 (錐制約の双対)">
+                <p><InlineMath math="K \subset \mathbb{R}^m" /> を閉凸錐とする。<InlineMath math="b - Ax \in K" /> のもとで <InlineMath math="f(x)" /> を最小にする問題のフェンシェル双対は、次の問題である。</p>
+                <BlockMath math="\sup_{\lambda\in -K^\circ}\ \inf_x\bigl(f(x) + \langle\lambda, Ax - b\rangle\bigr)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="f" /> が強制的であるとき、その劣微分 <InlineMath math="\partial f" /> も強制的となる。
-                    Theorem 6.2-1 (ロカフェラーの定理) より <InlineMath math="\partial f" /> は極大単調作用素であるから、Theorem 6.3-1 (ミンティの定理) より <InlineMath math="\partial f" /> は全射である。
-                    したがって、ある <InlineMath math="x^* \in \mathbb{R}^n" /> が存在して <InlineMath math="0 \in \partial f(x^*)" /> が成り立つ。
-                    フェルマの規則 (Theorem 3.5-1) により、これは <InlineMath math="x^*" /> が <InlineMath math="f" /> の最小点であることを意味する。
-                </p>
+                <p><InlineMath math="g(w) = \delta_K(b - w)" /> とすると、問題は <InlineMath math="\inf(f(x) + g(Ax))" /> である。<InlineMath math="w = b - k" /> とおくと</p>
+                <BlockMath math="\begin{aligned} g^*(z) &= \sup_{k \in K}\langle z, b - k\rangle \\ &= \langle z, b\rangle + \delta_{K^*}(z) \end{aligned}" />
+                <p>である（<InlineMath math="K^* = -K^\circ" /> は双対錐）。双対の目的関数 <InlineMath math="-f^*(A^\top y) - g^*(-y)" /> で <InlineMath math="\lambda = -y" /> とおくと、条件は <InlineMath math="\lambda \in K^*" /> となり、値は <InlineMath math="-f^*(-A^\top\lambda) - \langle\lambda, b\rangle" /> である。これは上の下限に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="K = \mathbb{R}^m_+" /> の場合、<InlineMath math="K^* = \mathbb{R}^m_+" /> で、右辺はラグランジュ双対そのものです。このように、線形な制約ではラグランジュ双対とフェンシェル双対は一致します。非線形な凸制約は、Theorem 6.2-2 の形で扱います。</p>
 
-            <p>
-                この系により、強制的な凸関数については、必ず最小解が存在することが保証されます。
-            </p>
-
-            <ContentBox type="example" title="Example 6.3-2">
-                <p>
-                    関数 <InlineMath math="f(x) = \|x\|_1 + \frac{1}{2}\|x - a\|^2" /> は、<InlineMath math="\|x\| \to \infty" /> で <InlineMath math="f(x) \to \infty" /> となるため強制的であり、かつ閉真凸関数である。
-                    したがって Corollary 6.3-1 により最小値を持つ。
-                    実際、この最小値を与える <InlineMath math="x^*" /> は軟閾値作用素（soft-thresholding operator）として知られ、<InlineMath math="x^* = \mathrm{prox}_{\|\cdot\|_1}(a)" /> と明示的に計算できる。
-                </p>
+            <ContentBox type="example" title="Example 6.3-2 (2次計画)">
+                <p><InlineMath math="Q" /> を正定値とし、<InlineMath math="\langle Qx, x\rangle/2 + \langle h, x\rangle" /> を <InlineMath math="Bx = c" /> のもとで最小にする。<InlineMath math="L" /> を <InlineMath math="x" /> について最小化すると <InlineMath math="x = -Q^{-1}(h + B^\top\nu)" /> で</p>
+                <BlockMath math="\begin{aligned} q(\nu) &= -\frac12\langle Q^{-1}(h + B^\top\nu), h + B^\top\nu\rangle \\ &\quad - \langle\nu, c\rangle \end{aligned}" />
+                <p>となる。制約のある問題が、制約のない凹2次関数の最大化に変わる。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            <ContentBox type="remark" title="関数解析への拡張">
-                <p>
-                    ミンティの定理の無限次元版は、関数解析（4-1）で扱うバナッハ空間上の非線形作用素の理論へと接続します。
-                    有限次元では Brouwer の不動点定理を用いましたが、無限次元空間では弱位相や単調性を駆使したより高度な手法が必要となります。
-                    また、この定理は変分不等式（variational inequalities）の解の存在定理の基礎としても極めて重要です。
-                </p>
+            <ContentBox type="remark" title="最適化理論との役割分担">
+                <p>最適化理論では、非凸の問題も含めて、数値解法や最適性条件を実践的に扱います。本章は、凸の場合に双対性がなぜ成り立つかを、分離定理と共役の理論から説明することに重点を置いています。</p>
             </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>ミンティの定理により、強制的な極大単調作用素は全射であることが保証される。</li>
-                    <li>強制的な閉真凸関数は、ミンティの定理とフェルマの規則により、必ず最小値を達成する。</li>
-                    <li>この理論は、最適化問題の解の存在証明や、無限次元の関数解析における非線形方程式論の基礎となる。</li>
+                    <li>双対関数はつねに凹で、最適値の下界を与える（Definition 6.3-1）。</li>
+                    <li>スレーターの条件のもとで、ラグランジュ双対の値は主の値に一致する（Corollary 6.3-1）。</li>
+                    <li>線形な錐制約では、フェンシェル双対はラグランジュ双対になる（Proposition 6.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

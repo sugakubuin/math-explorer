@@ -103,7 +103,7 @@ export default function TensorsOfTypePQ() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-4 (2 階テンソルの変換)">
-                <p>(1) <InlineMath math="(1, 1)" /> 型テンソル <InlineMath math="A" /> では、Theorem 3.1-1 より <InlineMath math="\displaystyle A'^i{}_j = \sum_{k, l} Q^i{}_k A^k{}_l P^l{}_j" />、行列で <InlineMath math="A' = P^{-1} A P" /> である。これは 2-1 線形代数学II §3.5 の表現行列の基底変換の公式にほかならない。</p>
+                <p>(1) <InlineMath math="(1, 1)" /> 型テンソル <InlineMath math="A" /> では、Theorem 3.1-1 より <InlineMath math="\displaystyle A'^i{}_j = \sum_{k, l} Q^i{}_k A^k{}_l P^l{}_j" />、行列で <InlineMath math="A' = P^{-1} A P" /> である。これは2-1 線形代数学II §3.5 の表現行列の基底変換の公式にほかならない。</p>
                 <p className="mt-2">(2) <InlineMath math="(0, 2)" /> 型テンソル <InlineMath math="g" /> では <InlineMath math="\displaystyle g'_{ij} = \sum_{k, l} P^k{}_i g_{kl} P^l{}_j" />、行列で <InlineMath math="g' = P^{\mathsf{T}} g P" /> である（Proposition 2.1-1 と同じ形）。Example 3.1-3 の <InlineMath math="P" /> と <InlineMath math="g = I" />（標準内積）では</p>
                 <BlockMath math="g' = P^{\mathsf{T}} P = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}" />
                 <p>となる。新しい基底 <InlineMath math="e'_1, e'_2" /> は直交するが長さが <InlineMath math="\sqrt{2}" /> なので、<InlineMath math="\langle e'_i, e'_i \rangle = 2" /> となっている。</p>

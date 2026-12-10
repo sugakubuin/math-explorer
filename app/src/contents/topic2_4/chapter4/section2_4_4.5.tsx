@@ -140,7 +140,7 @@ export default function NaturalNumbersConstruction() {
             </p>
 
             <ContentBox type="remark" title="ペアノ算術と数体系の構成">
-                <p>帰納的定義の原理により、足し算を <InlineMath math="m + 0 = m" />、<InlineMath math="m + s(n) = s(m + n)" /> で、掛け算を <InlineMath math="m \cdot 0 = 0" />、<InlineMath math="m \cdot s(n) = m \cdot n + m" /> で定義できます。自然数から、整数、有理数、実数へと数を拡張する過程では、商集合（§3.3）が用いられます（実数の構成は 2-3 実解析で扱います）。</p>
+                <p>帰納的定義の原理により、足し算を <InlineMath math="m + 0 = m" />、<InlineMath math="m + s(n) = s(m + n)" /> で、掛け算を <InlineMath math="m \cdot 0 = 0" />、<InlineMath math="m \cdot s(n) = m \cdot n + m" /> で定義できます。自然数から、整数、有理数、実数へと数を拡張する過程では、商集合（§3.3）が用いられます（実数の構成は実解析で扱います）。</p>
             </ContentBox>
 
             <p className="mt-4">

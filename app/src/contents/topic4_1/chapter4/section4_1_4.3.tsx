@@ -49,9 +49,9 @@ export default function UniformBoundednessPrinciple() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">第2の応用は、フーリエ級数の収束に関する有名な結果です。周期 <InlineMath math="2\pi" /> の連続関数の空間を <InlineMath math="C_{\mathrm{per}}" /> とし、一様ノルムを与えます。フーリエ級数の第 <InlineMath math="N" /> 部分和の <InlineMath math="t = 0" /> での値は、ディリクレ核</p>
-            <BlockMath math="D_N(t) = \frac{\sin (N + 1/2)t}{\sin (t/2)}" />
-            <p className="leading-relaxed">を使って <InlineMath math="\displaystyle \varphi_N(f) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t) D_N(t)\,dt" /> と書けます。</p>
+            <p className="leading-relaxed">第2の応用は、フーリエ級数の収束に関する有名な結果です。周期 <InlineMath math="2\pi" /> の連続関数の空間を <InlineMath math="C_{\mathrm{per}}" /> とし、一様ノルムを与えます。<InlineMath math="f \in C_{\mathrm{per}}" /> のフーリエ係数 <InlineMath math="c_n" /> と、フーリエ級数の第 <InlineMath math="N" /> 部分和 <InlineMath math="S_N f" /> を次で定めます。</p>
+            <BlockMath math="\begin{aligned} c_n &= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)e^{-int}\,dt, \\ S_N f(t) &= \sum_{n=-N}^{N} c_n e^{int} \end{aligned}" />
+            <p className="leading-relaxed"><InlineMath math="t = 0" /> での値 <InlineMath math="\varphi_N(f) = S_N f(0)" /> は、<InlineMath math="\displaystyle D_N(t) = \sum_{n=-N}^{N} e^{-int}" /> を使って <InlineMath math="\displaystyle \varphi_N(f) = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(t) D_N(t)\,dt" /> と書けます。<InlineMath math="D_N" /> をディリクレ核といいます。等比級数の和を計算すると、<InlineMath math="t" /> が <InlineMath math="2\pi" /> の整数倍でないとき <InlineMath math="\displaystyle D_N(t) = \frac{\sin (N + 1/2)t}{\sin (t/2)}" /> です。</p>
 
             <ContentBox type="theorem" title="Theorem 4.3-2 (フーリエ級数が発散する連続関数の存在)">
                 <p><InlineMath math="t = 0" /> でフーリエ級数の部分和が有界でない <InlineMath math="f \in C_{\mathrm{per}}" /> が存在する。</p>

@@ -209,6 +209,13 @@ export default function DescriptiveSectionName() {
   **Note**: Because the `\square` mark clearly indicates the end of the proof, do NOT add text such as "（証明終）", "（導出終）", or "（証明終わり）" before the mark.
 - **Prerequisite Checks**: Before introducing or utilizing a new mathematical concept or terminology, be sure to verify whether it has been defined in current or previous sections.
   - **IMPORTANT**: **Do not use undefined concepts or terms without prior notice.** If you absolutely must use an undefined term as a prerequisite, provide a brief explanation (annotation) or define it on the spot. Exercise extreme caution, especially when anticipating concepts that will be covered in detail in later chapters.
+- **Facts and concepts used as known (mandatory)**: A fact or concept may be used as already known ONLY if it is actually covered in the current topic (earlier in reading order) or in a prerequisite topic.
+  - **Scope of "prerequisite topics"**: the prerequisites listed in the roadmap for the current topic, plus their prerequisites, recursively. A topic outside this set does not count, even if its Stage is lower.
+  - **Verify, do not assume**: search the actual `section*.tsx` files of those topics and confirm that the statement is there, in the generality you need (e.g. a theorem proved only on `\mathbb{R}` does not cover `\mathbb{R}^n`; a preview such as 「〜で扱う」 or an Example that only mentions a name does not count).
+  - **If it is not covered**, do one of the following:
+    1. introduce it in the current topic (Definition + Example, or Theorem/Proposition/Lemma + Proof), or rewrite the argument so that it is not needed;
+    2. add it to the most natural place in a prerequisite topic, when it belongs there or that topic itself relies on it. Update that topic's syllabus too, and avoid renumbering existing labels where possible (if labels change, update every reference to them).
+  - Do not leave such a fact in prose as 「知られている」「認めて使う」, and do not delegate it to a later or non-prerequisite topic. References to later topics are allowed only as outlook in Remarks and prose, never as a step in a definition, proof, example, or exercise solution.
 - **Language & Tone**: All explanations, body texts, and proofs MUST be written in Japanese.
   - **Tone**:
     - **Prose (地の文)**: Always use the polite **"desu/masu" tone (敬体)**. Unify all addressing to the reader, introductions, and explanations in this polite tone.
@@ -220,9 +227,12 @@ export default function DescriptiveSectionName() {
 - **Motivation before a Definition**: Whenever possible, place prose (`<p>`) immediately before a definition that explains why the concept is being introduced: the question it answers, what earlier notions do not capture, or the situation that makes the definition natural.
 - **Cross-Referencing**: When referring to a specific definition, proposition, theorem, or example by its number, use the English label (e.g., "Proposition X.X-X", "Definition Y.Y", "Example Z.Z") rather than the Japanese equivalent (e.g., "命題 X.X-X", "定義 Y.Y"). 
   - **IMPORTANT**: When referring to an item using its English label and number (e.g., "Theorem X.X-X"), do **NOT** add redundant explanatory phrases like "§X.X の" (in Section X.X) or "前節の" (in the previous section). The number itself already provides the necessary context. Simply write "Theorem X.X-X より、" instead of "前節の Theorem X.X-X より、" or "§X.X の Theorem X.X-X より、". However, if you are referring to the concept generally without a specific number, use natural Japanese (e.g., "この命題からわかるように").
-  - **Referencing Topics**: When referring to another topic, use the format `X-Y TopicName` (e.g., "2-3 実解析", "3-13 位相幾何学"). 
-    - Do **NOT** use phrases like "Chapter 2-3" or "実解析（Chapter 2-3）" because the number represents the Topic ID, not a Chapter.
-    - Do **NOT** use phrases like "Topic X-Y" or "TopicName (Topic X-Y)". Only the exact format `X-Y TopicName` is allowed.
+  - **Referencing other subjects**: The content must read naturally for a reader who has the background knowledge but has **not** studied the prerequisite topics on this site. This applies to section content, exercises, syllabi, and roadmap descriptions.
+    - When mentioning a subject in general, write only the subject name, **without the topic ID and without the course numeral** (I, II). Write 「多重線形代数学の双対空間」, not 「多重線形代数学I（3-11）の双対空間」 or 「3-11 多重線形代数学I の双対空間」. Write 「（測度論）」, not 「（3-3 測度論）」.
+    - Do not assume the reader took that course here. Write 「ベクトル解析の保存場の理論」, not 「ベクトル解析で学んだ保存場の理論」 or 「2-6 微分方程式I では〜を学びました」.
+    - When pointing forward or back within the same subject, write 「より進んだ体論で扱います」 or 「群論の基礎では〜」, not 「体論II で扱います」.
+    - **Exception: a citation of a specific item** (a labelled result, a chapter, or a section of another topic) keeps the topic ID and the exact topic title, so that the reader can find it: `2-2 微分積分学II の Theorem 9.2-2`, `2-1 線形代数学II §3.3`. Put the topic ID directly before the label (the site turns this form into a link). Do not write a bare ID such as `2-1 §3.3`.
+    - Do **NOT** use phrases like "Chapter 2-3", "Topic X-Y", or "TopicName (Topic X-Y)", because the number is a Topic ID.
 - **Term Definitions**: When defining a new term inside a `definition` ContentBox, the term being defined MUST be bolded using `<b>` tags, not Markdown `**`. If the term is followed by its English translation in parentheses, include the parentheses and English term within the bold tag (e.g., `<b>ノルム（norm）</b>`).
 - **Names at first occurrence**: When a term first appears and has more than one name or notation, list every one of them at that first occurrence. Include the Japanese name, the English name, aliases, and abbreviations. This includes mathematical notations: if the same object is written in several formulas, list each standard one. Do not keep only one and omit the rest. For a power set, list <InlineMath math="2^X" />, <InlineMath math="P(X)" />, and fraktur <InlineMath math="\mathfrak{P}(X)" />, not just one of them. Write those formulas with `<InlineMath>`, not Unicode. After that first listing, keep the same wording the rest of the site already uses.
   ```tsx
@@ -260,6 +270,7 @@ After creating the content, the agent MUST perform a self-check on the following
 
 ### 6.2 Mathematical Accuracy & Educational Considerations
 - [ ] **Check Undefined Terms**: Ensure no terms (especially those covered in later chapters) are used abruptly without prerequisite explanation. Add annotations if necessary.
+- [ ] **Facts used as known**: List the theorems and concepts that proofs and examples use without proving them, and confirm each one in the files of this topic or of its prerequisite topics (recursively). Anything not found is introduced here or added to a prerequisite topic (§5). In the report, state what was added and where.
 - [ ] **Names at first occurrence**: A term that has several names or mathematical notations lists all of them at its first appearance (Japanese name, English name, aliases, abbreviations, and formulas such as `2^X`, `P(X)`, and fraktur `\mathfrak{P}(X)`). None is omitted.
 - [ ] **Natural Japanese wording**: The running term is the one most commonly used in Japanese. Rare synonyms are not used in place of it (write 長方形, not 矩形).
 - [ ] **Definition-Example Pairing**: Ensure an Example is placed immediately after every Definition to aid understanding (prioritize reader understanding over syllabus numbering). No prose between that Definition and its Example.
@@ -274,7 +285,8 @@ After creating the content, the agent MUST perform a self-check on the following
 - [ ] **Mobile-Friendly**: Ensure long formulas are broken down using the `aligned` environment or similar, so horizontal scrolling does not occur on mobile. No `<BlockMath>` line, and no row of an `aligned` block, is longer than about 40 rendered characters. Chains are broken before relation symbols. Comma-separated parallel formulas (`X = \ldots, \qquad Y = \ldots`) longer than about 35 characters are put on separate rows (§2.2).
 - [ ] **Line breaks at (1), (2)**: Numbered clauses inside a box each start on their own line. They are not run together in one paragraph.
 - [ ] **Block math inside boxes**: A long claim, identity, or calculation inside a `ContentBox` uses `<BlockMath>`, not a long `<InlineMath>`. An `<InlineMath>` with `\lim`, `\int`, `\sum`, `\prod`, or a big operator carrying limits starts with `\displaystyle`. The central formula of a Definition / Axiom / Theorem / Proposition / Lemma / Corollary (the defining condition before 「が成り立つとき／を満たすとき」, or the conclusion before 「が成り立つ。」) is a `<BlockMath>` even when short (e.g. `ab = ba`). Hypotheses and short equations in prose may stay inline. Existing block formulas are not turned into inline ones.
-- [ ] **Cross-Referencing**: Include links or references to previous/next sections and related learned topics.
+- [ ] **Cross-Referencing**: Include links or references to previous/next sections and related topics.
+- [ ] **Subject references**: Other subjects are named without topic ID or course numeral, and no sentence assumes the reader studied them on this site. Topic IDs appear only in citations of a specific label, chapter, or section (§5).
 - [ ] **Columns/Remarks**: Use at least one `remark` box to provide advanced content such as historical background, intuitive interpretations, or common pitfalls.
 
 ### 6.4 Design & Accessibility

@@ -70,7 +70,7 @@ export default function AsymptoticExpansion() {
             <p className="leading-relaxed">それでも、<InlineMath math="x = 10" /> で最初の4項をとると <InlineMath math="0.1 - 0.01 + 0.002 - 0.0006 = 0.0914" /> となり、誤差は <InlineMath math="R_4" /> の評価から <InlineMath math="24 / 10^5 = 0.00024" /> 以下です。</p>
 
             <ContentBox type="remark" title="最良の打ち切り">
-                <p>発散する漸近展開では、項を増やすほど良くなるわけではありません。上の例では、項の大きさ <InlineMath math="n!/x^{n+1}" /> は <InlineMath math="n" /> が <InlineMath math="x" /> 程度になるまで減少し、その後は増加します。最も小さい項の手前で打ち切るのが、よい近似を得るこつです。スターリングの公式の補正項も、このような漸近展開になっています。体系的な方法は 4-4 特殊関数論 で扱います。</p>
+                <p>発散する漸近展開では、項を増やすほど良くなるわけではありません。上の例では、項の大きさ <InlineMath math="n!/x^{n+1}" /> は <InlineMath math="n" /> が <InlineMath math="x" /> 程度になるまで減少し、その後は増加します。最も小さい項の手前で打ち切るのが、よい近似を得るこつです。スターリングの公式の補正項も、このような漸近展開になっています。体系的な方法は特殊関数論で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

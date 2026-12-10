@@ -93,7 +93,7 @@ export default function CorrespondenceTheorem() {
             </p>
 
             <ContentBox type="remark" title="組成列への展望">
-                <p>群 <InlineMath math="G" /> に対して、<InlineMath math="G" /> の真の正規部分群のうち極大なもの <InlineMath math="G_1" /> をとると、Proposition 6.4-1 より <InlineMath math="G/G_1" /> は単純群です。次に <InlineMath math="G_1" /> の極大な真の正規部分群 <InlineMath math="G_2" /> をとり、これをくり返してできる列 <InlineMath math="G = G_0 \supset G_1 \supset \cdots \supset \{e\}" /> を組成列といいます。有限群はいつも組成列をもち、現れる単純群 <InlineMath math="G_i/G_{i+1}" /> の組（組成因子）は列のとり方によらずに決まります。これがジョルダン＝ヘルダーの定理であり、整数の素因数分解の一意性の群論版にあたります。詳しくは 3-8 群論II で扱います。</p>
+                <p>群 <InlineMath math="G" /> に対して、<InlineMath math="G" /> の真の正規部分群のうち極大なもの <InlineMath math="G_1" /> をとると、Proposition 6.4-1 より <InlineMath math="G/G_1" /> は単純群です。次に <InlineMath math="G_1" /> の極大な真の正規部分群 <InlineMath math="G_2" /> をとり、これをくり返してできる列 <InlineMath math="G = G_0 \supset G_1 \supset \cdots \supset \{e\}" /> を組成列といいます。有限群はいつも組成列をもち、現れる単純群 <InlineMath math="G_i/G_{i+1}" /> の組（組成因子）は列のとり方によらずに決まります。これがジョルダン＝ヘルダーの定理であり、整数の素因数分解の一意性の群論版にあたります。詳しくはより進んだ群論で扱います。</p>
 
             </ContentBox>
 

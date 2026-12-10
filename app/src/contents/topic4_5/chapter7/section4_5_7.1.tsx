@@ -2,187 +2,77 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ProximalOperatorDefinitionAndProperties() {
+export default function MonotoneOperators() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、非平滑な凸最適化問題を解くための強力なツールである<b>近接作用素（proximal operator）</b>について学びます。近接作用素は、関数を最小化しようとする力と、現在の点から離れすぎないようにする力とのバランスを取る操作であり、多くの最適化アルゴリズムの基礎となります。
-            </p>
+            <p className="leading-relaxed">1変数の凸関数の導関数は単調非減少でした。多変数や尖った関数でも、勾配や劣微分は同じような単調性をもちます。この性質だけを取り出すと、最適化と方程式をまとめて扱えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">近接作用素の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">集合値写像と単調性</h2>
+            <p className="leading-relaxed">劣微分のように、値が集合である対応を考えます。<InlineMath math="T : \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> は、各 <InlineMath math="x" /> に部分集合 <InlineMath math="Tx" /> を対応させるものです。これを<b>集合値写像（set-valued mapping）</b>、または作用素といいます。</p>
 
-            <p>
-                まずは、近接作用素とそれに関連するモロー包絡の定義を与えます。これらは、インフィマル畳み込み（Chapter 4）の概念と深く結びついています。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 7.1-1 (<b>近接作用素</b>)</span>}>
-                <p>
-                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> に対して、点 <InlineMath math="x \in \mathbb{R}^n" /> における近接作用素 <InlineMath math="\mathrm{prox}_f(x)" /> を次のように定義する。
-                </p>
-                <BlockMath math="\mathrm{prox}_f(x) = \arg\min_y \left\{ f(y) + \frac{1}{2}\|y - x\|^2 \right\}" />
+            <ContentBox type="definition" title="Definition 7.1-1 (グラフ・定義域・逆)">
+                <p><InlineMath math="T" /> のグラフを <InlineMath math="\mathrm{gra}\,T = \{(x,u) \mid u \in Tx\}" />、定義域を <InlineMath math="\mathrm{dom}\,T = \{x \mid Tx \ne \emptyset\}" />、値域を <InlineMath math="\displaystyle \mathrm{ran}\,T = \bigcup_x Tx" /> と定める。逆 <InlineMath math="T^{-1}" /> は、グラフの2成分を入れ替えて定まる作用素である。</p>
             </ContentBox>
 
-            <p>
-                直感的には、<InlineMath math="\mathrm{prox}_f(x)" /> は <InlineMath math="f(y)" /> の値を小さくしつつ、基準点 <InlineMath math="x" /> からの距離の2乗ペナルティ <InlineMath math="\frac{1}{2}\|y - x\|^2" /> を最小化する点を与えます。これに対応する最小値を<b>モロー包絡</b>と呼びます。
-            </p>
+            <ContentBox type="example" title="Example 7.1-1 (符号の作用素)">
+                <p><InlineMath math="T = \partial|\cdot|" /> は、<InlineMath math="x < 0" /> で <InlineMath math="\{-1\}" />、<InlineMath math="0" /> で <InlineMath math="[-1,1]" />、<InlineMath math="x > 0" /> で <InlineMath math="\{1\}" /> である。逆 <InlineMath math="T^{-1}" /> は、<InlineMath math="[-1,1]" /> を定義域とし、<InlineMath math="N_{[-1,1]}" /> に一致する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">このような対応で、入力と出力が同じ向きに動くことを表す条件を定めます。</p>
 
-            <ContentBox type="definition" title={<span>Definition 7.1-2 (<b>モロー包絡</b>)</span>}>
-                <p>
-                    関数 <InlineMath math="f" /> のモロー包絡（Moreau envelope） <InlineMath math="M_f(x)" /> を次のように定義する。
-                </p>
-                <BlockMath math="M_f(x) = \min_y \left\{ f(y) + \frac{1}{2}\|y - x\|^2 \right\}" />
-                <p>
-                    これは <InlineMath math="f" /> と <InlineMath math="\frac{1}{2}\|\cdot\|^2" /> のインフィマル畳み込み <InlineMath math="\left( f \Box \frac{1}{2}\|\cdot\|^2 \right)(x)" /> に等しい。
-                </p>
+            <ContentBox type="definition" title="Definition 7.1-2 (単調作用素)">
+                <p>すべての <InlineMath math="(x,u), (y,v) \in \mathrm{gra}\,T" /> で</p>
+                <BlockMath math="\langle u - v, x - y\rangle \ge 0" />
+                <p>が成り立つとき、<InlineMath math="T" /> を<b>単調（monotone）</b>という。<InlineMath math="x \ne y" /> でつねに真の不等号ならば<b>狭義単調</b>、右辺を <InlineMath math="\mu\|x - y\|^2" />（<InlineMath math="\mu > 0" />）に置き換えた不等式が成り立つならば <InlineMath math="\mu" />-<b>強単調（strongly monotone）</b>という。</p>
             </ContentBox>
 
-            <p>
-                近接作用素が常に一意な値を持つか（つまり、<InlineMath math="\arg\min" /> が単集合であるか）は、<InlineMath math="f" /> の性質に依存します。凸解析の枠組みでは、関数が閉真凸関数であれば、この一意性が保証されます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 7.1-1">
-                <p>
-                    <InlineMath math="f" /> が閉真凸関数ならば、各 <InlineMath math="x \in \mathbb{R}^n" /> に対して近接作用素 <InlineMath math="\mathrm{prox}_f(x)" /> は一意に存在する。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>
-                    目的関数を <InlineMath math="g(y) = f(y) + \frac{1}{2}\|y - x\|^2" /> と置く。<InlineMath math="f" /> が閉真凸関数であり、<InlineMath math="\frac{1}{2}\|y - x\|^2" /> はパラメータ <InlineMath math="m = 1" /> の強凸関数であるため、それらの和である <InlineMath math="g" /> も強凸な閉真凸関数となる。
-                </p>
-                <p>
-                    Theorem 2.6-1 より、真の閉強凸関数は一意の最小値を持つ。したがって、<InlineMath math="\arg\min_y g(y)" /> は一意に存在する。
-                </p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p>
-                それでは、具体的な関数に対して近接作用素を計算してみましょう。絶対値関数の近接作用素は「軟閾値作用素（soft-thresholding operator）」として知られ、スパースモデリングなどで極めて重要な役割を果たします。
-            </p>
-
-            <ContentBox type="example" title={<span>Example 7.1-1 (<InlineMath math="f(x) = \lambda|x|" /> の近接作用素)</span>}>
-                <p>
-                    1変数関数 <InlineMath math="f(x) = \lambda|x|" /> （<InlineMath math="\lambda > 0" />）を考える。このとき、近接作用素は軟閾値作用素となる。
-                </p>
-                <BlockMath math="\mathrm{prox}_{\lambda|\cdot|}(x) = \mathrm{sign}(x) \max(|x| - \lambda, 0)" />
-                <p>
-                    例えば、<InlineMath math="x = 3" />、<InlineMath math="\lambda = 1" /> のときを計算すると以下のようになる。
-                </p>
-                <BlockMath math="\mathrm{prox}_{|\cdot|}(3) = \mathrm{sign}(3) \max(3 - 1, 0) = 1 \cdot 2 = 2"
-                />
-                <p>
-                    これは、<InlineMath math="|y| + \frac{1}{2}(y - 3)^2" /> を最小化する <InlineMath math="y" /> が <InlineMath math="2" /> であることを意味している。
-                </p>
+            <ContentBox type="example" title="Example 7.1-2 (線形作用素と回転)">
+                <p><InlineMath math="Tx = Mx" /> では、条件は <InlineMath math="\langle Md, d\rangle \ge 0" />、すなわち対称部分 <InlineMath math="(M + M^\top)/2" /> が半正定値であることである。<InlineMath math="90" /> 度の回転は <InlineMath math="\langle Md, d\rangle = 0" /> なので単調だが、狭義単調でなく、どの凸関数の勾配でもない（行列が対称でない）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">近接作用素の基本性質</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">凸関数から生まれる単調作用素</h2>
 
-            <p>
-                次に、近接作用素の特徴づけと、アルゴリズムの収束解析において非常に重要となる「非拡大性（nonexpansiveness）」について解説します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 7.1-2">
-                <p>
-                    <InlineMath math="p = \mathrm{prox}_f(x)" /> であることと、<InlineMath math="x - p \in \partial f(p)" /> が成り立つことは同値である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 7.1-1 (劣微分の単調性)">
+                <p>真凸関数 <InlineMath math="f" /> の劣微分 <InlineMath math="\partial f" /> は単調である。<InlineMath math="f" /> が <InlineMath math="\mu" />-強凸ならば、<InlineMath math="\partial f" /> は <InlineMath math="\mu" />-強単調である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="p" /> が <InlineMath math="f(y) + \frac{1}{2}\|y - x\|^2" /> の最小値を与えるための必要十分条件は、フェルマの規則（Theorem 3.5-1）より、劣微分に <InlineMath math="0" /> が含まれることである。和の公式（Theorem 3.3-1）を用いると、
-                </p>
-                <BlockMath math="0 \in \partial f(p) + (p - x)" />
-                <p>
-                    となる。これを整理すると <InlineMath math="x - p \in \partial f(p)" /> を得る。
-                </p>
+                <p><InlineMath math="u \in \partial f(x)" />、<InlineMath math="v \in \partial f(y)" /> とする。<InlineMath math="f(y) \ge f(x) + \langle u, y - x\rangle" /> と <InlineMath math="f(x) \ge f(y) + \langle v, x - y\rangle" /> を足すと単調性を得る。強凸の場合は、<InlineMath math="x_t = x + t(y - x)" /> とすると、強凸性と劣勾配不等式 <InlineMath math="f(x_t) \ge f(x) + t\langle u, y - x\rangle" /> から、<InlineMath math="t" /> で割って <InlineMath math="t \to 0" /> として</p>
+                <BlockMath math="f(y) \ge f(x) + \langle u, y - x\rangle + \frac{\mu}{2}\|x - y\|^2" />
+                <p>を得る。<InlineMath math="x" /> と <InlineMath math="y" /> を入れ替えた式と足し合わせる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">滑らかな写像の単調性は、ヤコビ行列で判定できます。</p>
 
-            <p>
-                この特徴づけを用いることで、近接作用素が非拡大写像（距離を広げない写像）であることが証明できます。この性質により、近接作用素を繰り返し適用するアルゴリズムの安定性が保証されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 7.1-1 (非拡大性)">
-                <p>
-                    <InlineMath math="f" /> が閉真凸関数であるとき、近接作用素 <InlineMath math="\mathrm{prox}_f" /> は非拡大写像である。すなわち、任意の <InlineMath math="x, y \in \mathbb{R}^n" /> に対して次が成り立つ。
-                </p>
-                <BlockMath math="\|\mathrm{prox}_f(x) - \mathrm{prox}_f(y)\| \leq \|x - y\|" />
+            <ContentBox type="proposition" title="Proposition 7.1-2 (ヤコビ行列による判定)">
+                <p><InlineMath math="F : \mathbb{R}^n \to \mathbb{R}^n" /> を <InlineMath math="C^1" /> 級とする。<InlineMath math="F" /> が単調であることは、すべての <InlineMath math="x" /> で <InlineMath math="DF(x) + DF(x)^\top" /> が半正定値であることと同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="p = \mathrm{prox}_f(x)" />、<InlineMath math="q = \mathrm{prox}_f(y)" /> と置く。Proposition 7.1-2 より、
-                </p>
-                <BlockMath math="x - p \in \partial f(p), \quad y - q \in \partial f(q)" />
-                <p>
-                    である。劣微分 <InlineMath math="\partial f" /> は単調作用素（Proposition 6.1-1）であるため、
-                </p>
-                <BlockMath math="\langle (x - p) - (y - q), p - q \rangle \geq 0" />
-                <p>
-                    が成り立つ。これを展開して整理すると、
-                </p>
-                <BlockMath math="\begin{aligned} &\langle x - y, p - q \rangle - \|p - q\|^2 \geq 0 \\ &\quad \implies \|p - q\|^2 \leq \langle x - y, p - q \rangle \end{aligned}" />
-                <p>
-                    コーシー・シュワルツの不等式 <InlineMath math="\langle x - y, p - q \rangle \leq \|x - y\| \|p - q\|" /> を用いると、
-                </p>
-                <BlockMath math="\|p - q\|^2 \leq \|x - y\| \|p - q\|" />
-                <p>
-                    両辺を <InlineMath math="\|p - q\|" /> で割る（<InlineMath math="p \neq q" /> の場合）ことで、<InlineMath math="\|p - q\| \leq \|x - y\|" /> を得る。これは主張の不等式に他ならない。
-                </p>
+                <p>単調ならば <InlineMath math="\langle F(x + td) - F(x), td\rangle \ge 0" /> で、<InlineMath math="t^2" /> で割り <InlineMath math="t \to 0" /> とすると <InlineMath math="\langle DF(x)d, d\rangle \ge 0" /> である。逆は</p>
+                <BlockMath math="\begin{aligned} &\langle F(y) - F(x), y - x\rangle \\ &\quad = \int_0^1\langle DF(x_t)d, d\rangle\,dt \ge 0 \end{aligned}" />
+                <p>（<InlineMath math="d = y - x" />、<InlineMath math="x_t = x + td" />）による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            <p>
-                実際に、具体例を用いてこの非拡大性が成り立っていることを数値的に確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 7.1-2 (非拡大性の数値確認)">
-                <p>
-                    Example 7.1-1 で扱った <InlineMath math="f(x) = |x|" /> の近接作用素 <InlineMath math="\mathrm{prox}_f(x)" /> について確認する。
-                </p>
-                <p>
-                    <InlineMath math="x = 3" /> のとき、<InlineMath math="\mathrm{prox}_f(3) = 2" /> であった。
-                    また、<InlineMath math="y = 0.5" /> のとき、<InlineMath math="\mathrm{prox}_f(0.5) = \mathrm{sign}(0.5)\max(0.5 - 1, 0) = 0" /> である。
-                </p>
-                <p>
-                    この2点間の距離を比較すると、
-                </p>
-                <BlockMath math="\|\mathrm{prox}_f(3) - \mathrm{prox}_f(0.5)\| = |2 - 0| = 2" />
-                <BlockMath math="\|3 - 0.5\| = 2.5" />
-                <p>
-                    となり、<InlineMath math="2 \leq 2.5" /> であることから、確かに距離が縮んで（拡大せずに）いることが確認できる。
-                </p>
+            <ContentBox type="remark" title="経済学とネットワーク">
+                <p>単調性は、価格が上がると供給が増える、電圧を上げると電流が増える、といった「逆らわない応答」を表します。交通流や電気回路の平衡状態は、単調作用素の零点として定式化できます。</p>
             </ContentBox>
-
-            <p>
-                最後に、第6章で学んだ単調作用素のレゾルベントと、近接作用素の深い関係について触れておきます。
-            </p>
-
-            <ContentBox type="remark" title="レゾルベントとの関係">
-                <p>
-                    Proposition 7.1-2 の条件 <InlineMath math="x - p \in \partial f(p)" /> は、<InlineMath math="x \in p + \partial f(p) = (I + \partial f)(p)" /> と書き換えることができます。
-                    これより、<InlineMath math="p = (I + \partial f)^{-1}(x)" /> となります。
-                    すなわち、近接作用素 <InlineMath math="\mathrm{prox}_f" /> は、極大単調作用素 <InlineMath math="\partial f" /> に対する<b>レゾルベント</b> <InlineMath math="J_{\partial f}" /> （Definition 6.4-2）に他なりません。
-                    この関係により、近接作用素を用いたアルゴリズムの解析は、極大単調作用素の理論（関数解析 4-1 など）へと自然に拡張されます。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>近接作用素 <InlineMath math="\mathrm{prox}_f(x)" /> は、<InlineMath math="f(y) + \frac{1}{2}\|y-x\|^2" /> を最小化する <InlineMath math="y" /> として定義される。</li>
-                    <li>閉真凸関数に対する近接作用素は一意に存在し、非拡大写像である。</li>
-                    <li><InlineMath math="L_1" /> ノルムなどの近接作用素は軟閾値作用素となり、閉形式で書ける場合がある。</li>
-                    <li>近接作用素は劣微分 <InlineMath math="\partial f" /> のレゾルベントと一致する。</li>
+                    <li>単調性は <InlineMath math="\langle u - v, x - y\rangle \ge 0" /> という条件である（Definition 7.1-2）。</li>
+                    <li>凸関数の劣微分は単調である（Proposition 7.1-1）。</li>
+                    <li>滑らかな写像では、ヤコビ行列の対称部分の半正定値性と同値である（Proposition 7.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

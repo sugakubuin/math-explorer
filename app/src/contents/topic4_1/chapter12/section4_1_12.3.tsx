@@ -89,7 +89,7 @@ export default function LumerPhillipsTheorem() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="弱解との組み合わせ">
-                <p>偏微分方程式では、散逸性は部分積分によるエネルギー評価で確かめ、値域条件 <InlineMath math="(\lambda - A)u = f" /> は楕円型方程式の弱解としてラックス＝ミルグラムの定理（Theorem 7.5-2）で解くのが標準的な手順です。これにより、拡散方程式、減衰のある波動方程式などの初期値問題の適切性が示されます（5-2 偏微分方程式）。</p>
+                <p>偏微分方程式では、散逸性は部分積分によるエネルギー評価で確かめ、値域条件 <InlineMath math="(\lambda - A)u = f" /> は楕円型方程式の弱解としてラックス＝ミルグラムの定理（Theorem 7.5-2）で解くのが標準的な手順です。これにより、拡散方程式、減衰のある波動方程式などの初期値問題の適切性が示されます（偏微分方程式）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

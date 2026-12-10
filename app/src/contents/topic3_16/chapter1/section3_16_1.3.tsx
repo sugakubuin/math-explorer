@@ -90,7 +90,7 @@ export default function IsomorphismsMonosEpis() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">3-13 位相幾何学のレトラクション <InlineMath math="r \colon X \to A" /> は、包含写像 <InlineMath math="A \to X" /> が分裂モノ射であることを述べています。</p>
+            <p className="leading-relaxed">位相幾何学のレトラクション <InlineMath math="r \colon X \to A" /> は、包含写像 <InlineMath math="A \to X" /> が分裂モノ射であることを述べています。</p>
 
             <ContentBox type="remark" title="群の圏のエピ射">
                 <p><InlineMath math="\mathbf{Grp}" /> でも、エピ射は全射準同型と一致します。ただし、その証明は自明ではなく、融合積などの構成を使います。一方 <InlineMath math="\mathbf{Ring}" /> の例のように、構造によっては一致しません。「単射・全射」と「モノ射・エピ射」は、圏ごとに確かめる必要があります。</p>

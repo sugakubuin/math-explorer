@@ -39,7 +39,7 @@ export default function MultilinearMaps() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                数ベクトル空間上の双線形形式は、行列で表せます。これは 2-1 線形代数学II Chapter 12 の二次形式の行列表示を一般化したものです。
+                数ベクトル空間上の双線形形式は、行列で表せます。これは2-1 線形代数学II Chapter 12 の二次形式の行列表示を一般化したものです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (双線形形式の行列表示)">

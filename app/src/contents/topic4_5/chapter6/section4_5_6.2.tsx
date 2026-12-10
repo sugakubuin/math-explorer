@@ -2,110 +2,98 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function MaximalMonotonicityOfSubdifferentials() {
+export default function StrongDualityAndSlater() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>前節では単調作用素の概念を導入し、凸関数の劣微分が単調作用素であることを確認しました。本節では、この性質をさらに深め、閉真凸関数の劣微分が「極大単調作用素」と呼ばれる特別なクラスに属することを示します。極大単調性は、微分方程式や凸最適化における解の存在を保証するための強力な理論的基盤となります。</p>
+            <p className="leading-relaxed">弱双対定理の不等式は、いつ等式になるでしょうか。鍵は、制約を少し動かしたときの最適値の変化を調べることです。この関数の劣勾配が、双対問題の解になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">極大単調作用素の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェルの強双対定理</h2>
 
-            <p>まず、極大単調作用素とは何かを正確に定義します。直感的には、これ以上グラフを拡張すると単調性が失われてしまうような単調作用素のことです。</p>
-
-            <ContentBox type="definition" title={<span>Definition 6.2-1 (<b>極大単調作用素</b>)</span>}>
-                <p>
-                    集合値写像 <InlineMath math="T: \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> が<b>極大単調作用素</b>（maximal monotone operator）であるとは、<InlineMath math="T" /> が単調であり、かつ <InlineMath math="T" /> のグラフ
-                </p>
-                <BlockMath math="\mathrm{graph}(T) = \{(x, u) \in \mathbb{R}^n \times \mathbb{R}^n \mid u \in T(x)\}" />
-                <p>
-                    を真に含むような単調作用素が存在しないことをいう。
-                </p>
-                <p>
-                    すなわち、任意の <InlineMath math="(y, v) \in \mathrm{graph}(T)" /> に対して <InlineMath math="\langle u - v, x - y \rangle \geq 0" /> が成り立つならば、<InlineMath math="u \in T(x)" />（つまり <InlineMath math="(x, u) \in \mathrm{graph}(T)" />）でなければならない。
-                </p>
-            </ContentBox>
-
-            <p>この定義を理解するために、最も基本的な単調作用素である恒等作用素の例を見てみましょう。</p>
-
-            <ContentBox type="example" title={<span>Example 6.2-1 (恒等作用素の極大単調性)</span>}>
-                <p>
-                    <InlineMath math="T(x) = \{x\}" />（恒等作用素）は極大単調作用素である。
-                </p>
-                <p>
-                    これが極大単調であることを確かめるために、<InlineMath math="T" /> のグラフの外にある点 <InlineMath math="(x_0, u_0)" />（すなわち <InlineMath math="u_0 \neq x_0" />）をグラフに追加したと仮定する。この新しい関係が単調であるためには、任意の <InlineMath math="y \in \mathbb{R}^n" /> に対して、
-                </p>
-                <BlockMath math="\langle u_0 - y, x_0 - y \rangle \geq 0" />
-                <p>
-                    が成り立たなければならない。しかし、<InlineMath math="y = u_0" /> を選ぶと、左辺は <InlineMath math="\langle 0, x_0 - u_0 \rangle = 0" /> となり矛盾はしないが、もし <InlineMath math="y = x_0 + \epsilon(u_0 - x_0)" /> のように選べば、適当な <InlineMath math="y" /> に対して内積を負にすることができる。例えば <InlineMath math="y = u_0" /> は <InlineMath math="T" /> のグラフ上の点であるが、<InlineMath math="y = \frac{x_0 + u_0}{2}" /> を考えると、
-                </p>
-                <BlockMath math="\begin{aligned} \langle u_0 - \frac{x_0 + u_0}{2}, x_0 - \frac{x_0 + u_0}{2} \rangle &= \langle \frac{u_0 - x_0}{2}, \frac{x_0 - u_0}{2} \rangle \\ &= -\frac{1}{4}\|x_0 - u_0\|^2 < 0 \end{aligned}" />
-                <p>
-                    となり、単調性が崩れる。したがって、これ以上グラフを広げることはできず、<InlineMath math="T" /> は極大単調である。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">ロカフェラーの定理</h2>
-
-            <p>前節で劣微分が単調作用素であることを学びました。凸解析における驚くべき結果の一つは、閉真凸関数の劣微分が常に極大単調になるという事実です。これをロカフェラーの定理と呼びます。</p>
-
-            <ContentBox type="theorem" title="Theorem 6.2-1 (ロカフェラーの定理)">
-                <p>
-                    <InlineMath math="f: \mathbb{R}^n \	o \mathbb{R} \cup \{+\infty\}" /> が閉真凸関数ならば、その劣微分 <InlineMath math="\partial f: \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> は極大単調作用素である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.2-1 (フェンシェル＝ロッカフェラーの双対定理)">
+                <p><InlineMath math="Ax_0 \in \mathrm{ri}(\mathrm{dom}\,g)" /> となる <InlineMath math="x_0 \in \mathrm{ri}(\mathrm{dom}\,f)" /> があるとする。このとき <InlineMath math="p = d" /> である。さらに <InlineMath math="p" /> が有限ならば、双対問題は最適解をもつ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\partial f" /> が単調作用素であることは既に示されている。極大性を示すために、<InlineMath math="(x_0, u_0) \notin \mathrm{graph}(\partial f)" /> を任意にとる。すなわち <InlineMath math="u_0 \notin \partial f(x_0)" /> である。このとき、ある <InlineMath math="(y, v) \in \mathrm{graph}(\partial f)" /> が存在して、
-                </p>
-                <BlockMath math="\langle u_0 - v, x_0 - y \rangle < 0" />
-                <p>
-                    となることを示せばよい。これは、グラフに <InlineMath math="(x_0, u_0)" /> を追加すると単調性が失われることを意味する。
-                </p>
-                <p>
-                    平行移動により、一般性を失うことなく <InlineMath math="x_0 = 0" />, <InlineMath math="u_0 = 0" /> と仮定してよい（関数 <InlineMath math="\tilde{f}(x) = f(x + x_0) - \langle u_0, x \rangle" /> を考えればよい）。このとき <InlineMath math="0 \notin \partial f(0)" /> であり、示すべきことは、ある <InlineMath math="y \in \mathbb{R}^n" /> と <InlineMath math="v \in \partial f(y)" /> が存在して <InlineMath math="\langle v, y \rangle < 0" /> となることである。
-                </p>
-                <p>
-                    もしすべての <InlineMath math="y" /> と <InlineMath math="v \in \partial f(y)" /> に対して <InlineMath math="\langle v, y \rangle \geq 0" /> が成り立つと仮定する。フェンシェル共役と近接作用素の性質（モローの分解など）を用いると、ある点での劣微分の性質から大域的な最小性を導くことができる。詳細な分離論法とフェンシェル-モロの定理（Theorem 4.4-1）を用いると、この仮定の下では <InlineMath math="f" /> が原点で最小値をとることになり、フェルマの規則（Theorem 3.5-1）より <InlineMath math="0 \in \partial f(0)" /> となって矛盾する。
-                </p>
-                <p>
-                    したがって、<InlineMath math="\langle v, y \rangle < 0" /> となる <InlineMath math="(y, v) \in \mathrm{graph}(\partial f)" /> が必ず存在し、<InlineMath math="\partial f" /> は極大単調である。
-                </p>
+                <p>摂動した問題の値</p>
+                <BlockMath math="v(u) = \inf_x\bigl(f(x) + g(Ax + u)\bigr)" />
+                <p>を考える。Proposition 3.3-2 (3) より <InlineMath math="v" /> は凸で、<InlineMath math="v(0) = p" /> である。<InlineMath math="\mathrm{dom}\,v = \mathrm{dom}\,g - A(\mathrm{dom}\,f)" /> なので、Theorem 1.4-3 より</p>
+                <BlockMath math="\mathrm{ri}(\mathrm{dom}\,v) = \mathrm{ri}(\mathrm{dom}\,g) - A\,\mathrm{ri}(\mathrm{dom}\,f)" />
+                <p>となり、仮定はこれが <InlineMath math="0" /> を含むことを意味する。<InlineMath math="p = -\infty" /> ならば弱双対定理より <InlineMath math="d = -\infty" /> である。<InlineMath math="p" /> が有限ならば、Proposition 3.3-1 より <InlineMath math="v" /> は真なので、Theorem 4.1-1 より <InlineMath math="s \in \partial v(0)" /> がある。<InlineMath math="v(u) \ge p + \langle s, u\rangle" /> より、すべての <InlineMath math="x" /> と <InlineMath math="w = Ax + u" /> で</p>
+                <BlockMath math="f(x) + g(w) - \langle s, w - Ax\rangle \ge p" />
+                <p>である。左辺の下限は <InlineMath math="-f^*(-A^\top s) - g^*(s)" /> なので、<InlineMath math="y = -s" /> とおくと双対の目的値が <InlineMath math="p" /> 以上になる。弱双対定理と合わせて、<InlineMath math="y" /> は最適解で <InlineMath math="d = p" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">統計や信号処理で使われる問題に適用してみます。</p>
+
+            <ContentBox type="example" title="Example 6.2-1 (ラッソの双対)">
+                <p><InlineMath math="\|Ax - b\|^2/2 + \lambda\|x\|_1" /> の最小化では、<InlineMath math="f = \lambda\|\cdot\|_1" />、<InlineMath math="g(w) = \|w - b\|^2/2" /> はともに全体で有限なので、仮定は成り立つ。<InlineMath math="f^* = \delta_{\{\|z\|_\infty\le\lambda\}}" />、<InlineMath math="g^*(v) = \|v\|^2/2 + \langle b, v\rangle" /> なので、双対問題は</p>
+                <BlockMath math="\max_{\|A^\top y\|_\infty\le\lambda}\Bigl(\langle b, y\rangle - \frac12\|y\|^2\Bigr)" />
+                <p>である。これは <InlineMath math="b" /> を凸多面体に射影する問題にほかならない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">仮定がないと、双対ギャップが残ったり、双対の解が存在しなかったりすることがあります。<InlineMath math="f(x) = -\sqrt{x}" />（<InlineMath math="x \ge 0" />）、<InlineMath math="g = \delta_{\{0\}}" /> では <InlineMath math="p = 0" /> ですが、双対の上限は達成されません。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">和の共役</h2>
+            <p className="leading-relaxed">双対定理を <InlineMath math="A = I" /> の場合に使うと、和の共役の公式が得られます。</p>
+
+            <ContentBox type="corollary" title="Corollary 6.2-1 (和の共役)">
+                <p><InlineMath math="\mathrm{ri}(\mathrm{dom}\,f) \cap \mathrm{ri}(\mathrm{dom}\,g) \ne \emptyset" /> ならば、次が成り立ち、右辺の下限は（有限なら）達成される。</p>
+                <BlockMath math="(f + g)^* = f^* \mathbin{\square} g^*" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="s" /> を固定し、<InlineMath math="f_s = f - \langle s, \cdot\rangle" /> とする。<InlineMath math="f_s^*(y) = f^*(y + s)" /> である。Theorem 6.2-1 より</p>
+                <BlockMath math="\begin{aligned} -(f+g)^*(s) &= \inf_x\,(f_s(x) + g(x)) \\ &= \max_y\,\bigl(-f^*(y+s) - g^*(-y)\bigr) \end{aligned}" />
+                <p>である。<InlineMath math="u = y + s" /> とおくと、<InlineMath math="\displaystyle (f+g)^*(s) = \min_u (f^*(u) + g^*(s - u))" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>この定理は抽象的に見えますが、具体的な集合の指示関数の劣微分を考えるとその幾何学的な意味が明確になります。</p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title={<span>Example 6.2-2 (指示関数の劣微分と正規錐)</span>}>
-                <p>
-                    区間 <InlineMath math="C = [0, 1]" /> の指示関数 <InlineMath math="f(x) = \delta_{[0,1]}(x)" /> を考える。<InlineMath math="f" /> の劣微分は正規錐 <InlineMath math="\partial f(x) = N_{[0,1]}(x)" /> である。
-                </p>
-                <ul>
-                    <li><InlineMath math="x \in (0, 1)" /> のとき、<InlineMath math="N_{[0,1]}(x) = \{0\}" /></li>
-                    <li><InlineMath math="x = 0" /> のとき、<InlineMath math="N_{[0,1]}(0) = (-\infty, 0]" /></li>
-                    <li><InlineMath math="x = 1" /> のとき、<InlineMath math="N_{[0,1]}(1) = [0, +\infty)" /></li>
-                </ul>
-                <p>
-                    このグラフは、<InlineMath math="\mathbb{R}^2" /> 平面上に描くと、<InlineMath math="x=0" /> で下に伸びる半直線、<InlineMath math="x \in (0,1)" /> で <InlineMath math="x" /> 軸上の線分、<InlineMath math="x=1" /> で上に伸びる半直線からなる「Z字型」のような連続した曲線（集合）になる。これ以外の点、例えば <InlineMath math="(1.5, 0)" /> などをグラフに追加しようとすると、既存の点（例えば <InlineMath math="(1, 1)" />）との間で単調性 <InlineMath math="\langle 0 - 1, 1.5 - 1 \rangle = -0.5 < 0" /> が崩れてしまう。したがって、これ以上拡張できず極大単調である。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">スレーターの条件</h2>
+            <p className="leading-relaxed">不等式制約をもつ通常の凸計画にも、同じ方法が使えます。</p>
+
+            <ContentBox type="definition" title="Definition 6.2-1 (凸計画とスレーターの条件)">
+                <p><InlineMath math="f_0, f_1, \ldots, f_m" /> を <InlineMath math="\mathbb{R}^n" /> 上の有限な凸関数、<InlineMath math="B" /> を <InlineMath math="k \times n" /> 行列、<InlineMath math="c \in \mathbb{R}^k" /> とする。<InlineMath math="f_i(x) \le 0" />（<InlineMath math="1 \le i \le m" />）、<InlineMath math="Bx = c" /> のもとで <InlineMath math="f_0" /> を最小にする問題を<b>凸計画問題（convex program）</b>という。<InlineMath math="f_i(\hat{x}) < 0" />（<InlineMath math="1 \le i \le m" />）、<InlineMath math="B\hat{x} = c" /> を満たす <InlineMath math="\hat{x}" /> があるとき、<b>スレーターの条件（Slater's condition）</b>が成り立つという。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="極大単調作用素と凸最適化">
-                <p>
-                    有限次元において、任意の極大単調作用素が必ずしも何らかの凸関数の劣微分として表せるわけではありません。劣微分として表現できる極大単調作用素は「巡回的単調（cyclically monotone）」というさらに強い条件を満たすものに限られます。しかし、劣微分が極大単調であるという事実は、微分方程式の弱解の存在や、次節で学ぶミンティの定理を通じた最適解の存在証明において決定的な役割を果たします。
-                </p>
+            <ContentBox type="example" title="Example 6.2-2 (条件が成り立たない例)">
+                <p>制約 <InlineMath math="x^2 \le 0" /> を満たすのは <InlineMath math="x = 0" /> だけで、<InlineMath math="x^2 < 0" /> となる点はないので、スレーターの条件は成り立たない。制約 <InlineMath math="x^2 \le 1" /> では <InlineMath math="\hat{x} = 0" /> がある。</p>
             </ContentBox>
+            <p className="leading-relaxed">この条件があれば、制約を「価格」に置き換えて、制約なしの問題にできます。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.2-2 (乗数の存在)">
+                <p>凸計画問題がスレーターの条件を満たし、最適値 <InlineMath math="p" /> が有限とする。このとき <InlineMath math="\lambda \in \mathbb{R}^m_+" /> と <InlineMath math="\nu \in \mathbb{R}^k" /> で、次を満たすものがある。</p>
+                <BlockMath math="p = \inf_x\Bigl(f_0(x) + \sum_i\lambda_if_i(x) + \langle\nu, Bx - c\rangle\Bigr)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="(u, w) \in \mathbb{R}^m \times \mathbb{R}^k" /> に対し、<InlineMath math="f_i(x) \le u_i" />、<InlineMath math="Bx - c = w" /> のもとでの <InlineMath math="f_0" /> の下限を <InlineMath math="v(u, w)" /> とする。<InlineMath math="v" /> は凸の周辺関数で、<InlineMath math="v(0,0) = p" /> である。<InlineMath math="\mathrm{dom}\,v" /> は <InlineMath math="\mathbb{R}^m \times (\mathrm{Im}\,B - c)" /> に含まれる。<InlineMath math="w \in \mathrm{Im}\,B" /> が小さいとき、<InlineMath math="Bx - c = w" /> となる <InlineMath math="x" /> を <InlineMath math="\hat{x}" /> の近くにとれるので、<InlineMath math="f_i(x) < u_i" /> が小さい <InlineMath math="u" /> で成り立つ。よって <InlineMath math="(0,0) \in \mathrm{ri}(\mathrm{dom}\,v)" /> である。Proposition 3.3-1 と Theorem 4.1-1 より <InlineMath math="(-\lambda, -\nu) \in \partial v(0,0)" /> がある。<InlineMath math="v" /> は <InlineMath math="u" /> について単調非増加なので、<InlineMath math="\lambda \ge 0" /> である。任意の <InlineMath math="x" /> に対し <InlineMath math="u_i = f_i(x)" />、<InlineMath math="w = Bx - c" /> とすると</p>
+                <BlockMath math="\begin{aligned} f_0(x) &\ge v(u, w) \\ &\ge p - \langle\lambda, u\rangle - \langle\nu, w\rangle \end{aligned}" />
+                <p>である。よって右辺の下限は <InlineMath math="p" /> 以上である。逆の不等式は、実行可能な <InlineMath math="x" /> で <InlineMath math="\lambda_if_i(x) \le 0" /> であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="感度の解釈">
+                <p><InlineMath math="(-\lambda, -\nu)" /> は、最適値関数 <InlineMath math="v" /> の劣勾配です。つまり乗数 <InlineMath math="\lambda_i" /> は、第 <InlineMath math="i" /> 制約をゆるめたときに最適値が下がる速さを表します。線形計画で述べた影の価格が、凸計画全体に広がりました。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>極大単調作用素は、グラフをこれ以上拡張すると単調性が失われるような単調作用素である。</li>
-                    <li>閉真凸関数の劣微分は、常に極大単調作用素である（ロカフェラーの定理）。</li>
-                    <li>劣微分の極大単調性は、凸最適化問題における解の存在やアルゴリズムの収束解析の強力な基礎となる。</li>
+                    <li>相対的内部の条件のもとで、双対ギャップは <InlineMath math="0" /> で双対解が存在する（Theorem 6.2-1）。</li>
+                    <li>同じ条件で、和の共役は共役の下限畳み込みになる（Corollary 6.2-1）。</li>
+                    <li>凸計画では、スレーターの条件のもとで乗数が存在する（Theorem 6.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

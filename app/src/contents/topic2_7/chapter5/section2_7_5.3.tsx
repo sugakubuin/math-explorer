@@ -104,7 +104,7 @@ export default function RSAApplication() {
             </p>
 
             <ContentBox type="remark" title="RSA 暗号の安全性">
-                <p>RSA 暗号は、1977年にリベスト、シャミア、エーデルマンの3人によって発表され、その頭文字から名づけられました。安全性の根拠は、公開鍵 <InlineMath math="n = pq" /> から <InlineMath math="p" /> と <InlineMath math="q" /> を求める素因数分解が非常に難しいことにあります（§3.2 備考）。実用では <InlineMath math="n" /> を <InlineMath math="2048" /> ビット（約 <InlineMath math="617" /> 桁）程度にとります。ただし、本節の「教科書的な RSA」をそのまま使うと、同じ平文が常に同じ暗号文になるなどの弱点があり、実際には乱数を加える工夫と組み合わせて使われます。これらの詳細は A-7 暗号理論で扱います。§6.3 では、オイラーの定理を使った別の視点からこの暗号を見直します。</p>
+                <p>RSA 暗号は、1977年にリベスト、シャミア、エーデルマンの3人によって発表され、その頭文字から名づけられました。安全性の根拠は、公開鍵 <InlineMath math="n = pq" /> から <InlineMath math="p" /> と <InlineMath math="q" /> を求める素因数分解が非常に難しいことにあります（§3.2 備考）。実用では <InlineMath math="n" /> を <InlineMath math="2048" /> ビット（約 <InlineMath math="617" /> 桁）程度にとります。ただし、本節の「教科書的な RSA」をそのまま使うと、同じ平文が常に同じ暗号文になるなどの弱点があり、実際には乱数を加える工夫と組み合わせて使われます。これらの詳細は暗号理論で扱います。§6.3 では、オイラーの定理を使った別の視点からこの暗号を見直します。</p>
 
             </ContentBox>
 

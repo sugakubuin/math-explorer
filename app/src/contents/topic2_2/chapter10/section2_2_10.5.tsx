@@ -162,7 +162,7 @@ export default function Section2_2_10_5() {
             </p>
 
             <ContentBox type="remark" title="ガンマ関数の拡張としての意味">
-                <p>ガンマ関数は階乗の実数・複素数への拡張であり、<InlineMath math="\Gamma(n) = (n-1)!" /> をみたします。複素解析（3-2 複素解析I）や確率論（3-7 確率論I）でも再び現れます。</p>
+                <p>ガンマ関数は階乗の実数・複素数への拡張であり、<InlineMath math="\Gamma(n) = (n-1)!" /> をみたします。複素解析や確率論でも再び現れます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.5 のまとめ">

@@ -136,7 +136,7 @@ export default function PropertiesOfConditionalExpectation() {
             </p>
 
             <ContentBox type="remark" title="マルチンゲールとフィルタリングへ">
-                <p>時刻 <InlineMath math="n" /> までの情報を <InlineMath math="\mathcal{F}_n" />（<InlineMath math="\mathcal{F}_1 \subset \mathcal{F}_2 \subset \cdots" />）とし、<InlineMath math="M_n = E[X \mid \mathcal{F}_n]" /> とおくと、タワー性より <InlineMath math="E[M_{n+1} \mid \mathcal{F}_n] = M_n" /> が成り立ちます。この性質をもつ確率過程をマルチンゲールといい、公平な賭けのモデルとして確率論II（4-18）で詳しく扱います。また、ノイズを含む観測から時々刻々と状態を推定するフィルタリング（カルマンフィルタなど）は、Example 5.3-3 の考え方を時間発展する系に広げたもので、確率過程論（4-19）で扱います。</p>
+                <p>時刻 <InlineMath math="n" /> までの情報を <InlineMath math="\mathcal{F}_n" />（<InlineMath math="\mathcal{F}_1 \subset \mathcal{F}_2 \subset \cdots" />）とし、<InlineMath math="M_n = E[X \mid \mathcal{F}_n]" /> とおくと、タワー性より <InlineMath math="E[M_{n+1} \mid \mathcal{F}_n] = M_n" /> が成り立ちます。この性質をもつ確率過程をマルチンゲールといい、公平な賭けのモデルとしてより進んだ確率論で詳しく扱います。また、ノイズを含む観測から時々刻々と状態を推定するフィルタリング（カルマンフィルタなど）は、Example 5.3-3 の考え方を時間発展する系に広げたもので、確率過程論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.3 のまとめ">

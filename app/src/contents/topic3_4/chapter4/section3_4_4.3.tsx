@@ -41,7 +41,7 @@ export default function MultiDimensionalSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>トネリの定理（3-3 測度論）より <InlineMath math="\displaystyle \int|f| = \prod_j\int|f_j| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{R}^n)" /> である。<InlineMath math="\displaystyle f(\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_jf_j(x_j)e^{-ix_j\xi_j}" /> は可積分なので、フビニの定理により積分を各変数の積分の積に分けられる。</p>
+                <p>トネリの定理（測度論）より <InlineMath math="\displaystyle \int|f| = \prod_j\int|f_j| < \infty" /> なので <InlineMath math="f \in L^1(\mathbb{R}^n)" /> である。<InlineMath math="\displaystyle f(\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}} = \prod_jf_j(x_j)e^{-ix_j\xi_j}" /> は可積分なので、フビニの定理により積分を各変数の積分の積に分けられる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -71,7 +71,7 @@ export default function MultiDimensionalSection() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) 評価と一様連続性は1次元（Theorem 3.1-1）と同じ証明で示される。リーマン＝ルベーグの補題については、まず直方体 <InlineMath math="\displaystyle Q = \prod_j[\alpha_j, \beta_j]" /> の定義関数では、Proposition 4.3-1 と1次元の計算から</p>
                 <BlockMath math="|\widehat{\mathbf{1}_Q}(\boldsymbol{\xi})| \le \prod_j\min\Big(\beta_j - \alpha_j,\ \frac{2}{|\xi_j|}\Big)" />
-                <p>である。<InlineMath math="|\boldsymbol{\xi}| \to \infty" /> のとき、ある <InlineMath math="j" /> で <InlineMath math="|\xi_j| \ge |\boldsymbol{\xi}|/\sqrt{n}" /> となるので、右辺は 0 に収束する。直方体の定義関数の線形結合は <InlineMath math="L^1(\mathbb{R}^n)" /> で稠密なので（3-3 測度論）、<InlineMath math="|\hat{f} - \hat{h}| \le \|f - h\|_1" /> を使って1次元と同様に結論を得る。</p>
+                <p>である。<InlineMath math="|\boldsymbol{\xi}| \to \infty" /> のとき、ある <InlineMath math="j" /> で <InlineMath math="|\xi_j| \ge |\boldsymbol{\xi}|/\sqrt{n}" /> となるので、右辺は 0 に収束する。直方体の定義関数の線形結合は <InlineMath math="L^1(\mathbb{R}^n)" /> で稠密なので（測度論）、<InlineMath math="|\hat{f} - \hat{h}| \le \|f - h\|_1" /> を使って1次元と同様に結論を得る。</p>
                 <p>(2) フビニの定理より、ほとんどすべての <InlineMath math="x_k" />（<InlineMath math="k \neq j" />）を固定したとき、<InlineMath math="x_j \mapsto f" /> と <InlineMath math="x_j \mapsto \partial_jf" /> は可積分である。この1変数関数に Proposition 3.1-2 (1) を使うと <InlineMath math="x_j" /> についての積分で因子 <InlineMath math="i\xi_j" /> が現れ、残りの変数で積分すれば主張を得る。</p>
                 <p>(3) 1次元（Theorem 3.3-1）と同じく、フビニの定理と変数変換 <InlineMath math="\mathbf{x} - \mathbf{y} = \mathbf{z}" /> による。</p>
                 <p>(4) <InlineMath math="\varepsilon > 0" /> とし、<InlineMath math="G_\varepsilon(\mathbf{x}) = (2\pi\varepsilon)^{-n/2}e^{-|\mathbf{x}|^2/(2\varepsilon)}" /> とおく。Example 4.3-1 とスケール変換から <InlineMath math="(2\pi)^{-n}\int e^{-\varepsilon|\boldsymbol{\xi}|^2/2}e^{i\mathbf{x}\cdot\boldsymbol{\xi}}\,d\boldsymbol{\xi} = G_\varepsilon(\mathbf{x})" /> である。フビニの定理で積分の順序を交換すると</p>
@@ -108,7 +108,7 @@ export default function MultiDimensionalSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>変数変換公式（3-3 測度論）により <InlineMath math="\mathbf{y} = A\mathbf{x}" /> と置換すると <InlineMath math="d\mathbf{x} = |\det A|^{-1}d\mathbf{y}" /> であり、<InlineMath math="\mathbf{x}\cdot\boldsymbol{\xi} = A^{-1}\mathbf{y}\cdot\boldsymbol{\xi} = \mathbf{y}\cdot A^{-T}\boldsymbol{\xi}" /> なので</p>
+                <p>変数変換公式（測度論）により <InlineMath math="\mathbf{y} = A\mathbf{x}" /> と置換すると <InlineMath math="d\mathbf{x} = |\det A|^{-1}d\mathbf{y}" /> であり、<InlineMath math="\mathbf{x}\cdot\boldsymbol{\xi} = A^{-1}\mathbf{y}\cdot\boldsymbol{\xi} = \mathbf{y}\cdot A^{-T}\boldsymbol{\xi}" /> なので</p>
                 <BlockMath math="\begin{aligned} &\int f(A\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}}\,d\mathbf{x} \\ &\quad= \frac{1}{|\det A|}\int f(\mathbf{y})e^{-i\mathbf{y}\cdot A^{-T}\boldsymbol{\xi}}\,d\mathbf{y} \end{aligned}" />
                 <p>となる。直交行列 <InlineMath math="O" /> では <InlineMath math="|\det O| = 1" />、<InlineMath math="O^{-T} = O" /> なので、<InlineMath math="f = f \circ O" /> の両辺を変換して <InlineMath math="\hat{f}(\boldsymbol{\xi}) = \hat{f}(O\boldsymbol{\xi})" /> を得る。同じ長さの2つのベクトルは直交行列で互いに写り合うので、<InlineMath math="\hat{f}" /> は <InlineMath math="|\boldsymbol{\xi}|" /> だけの関数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

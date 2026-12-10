@@ -85,7 +85,7 @@ export default function MatrixExponentialViaJordanNormalForm() {
             </p>
 
             <ContentBox type="remark" title="重複固有値と多項式の増大">
-                <p><InlineMath math="e^{At}" /> の成分は、固有値 <InlineMath math="\lambda" /> と、それに対応するジョルダン細胞の次数 <InlineMath math="k" /> について <InlineMath math="t^me^{\lambda t}" />（<InlineMath math="m < k" />）の線形結合です。重複固有値があってもジョルダン細胞が 1 次なら多項式因子は現れず、細胞が大きいときだけ <InlineMath math="t^m" /> が現れます。複素固有値 <InlineMath math="\alpha \pm i\beta" /> からは <InlineMath math="e^{\alpha t}\cos\beta t" />、<InlineMath math="e^{\alpha t}\sin\beta t" /> が生じます。また <InlineMath math="e^{At}" /> のラプラス変換は <InlineMath math="(sI - A)^{-1}" /> なので、レゾルベントを部分分数分解して逆変換しても <InlineMath math="e^{At}" /> が求められます（3-4 フーリエ解析）。</p>
+                <p><InlineMath math="e^{At}" /> の成分は、固有値 <InlineMath math="\lambda" /> と、それに対応するジョルダン細胞の次数 <InlineMath math="k" /> について <InlineMath math="t^me^{\lambda t}" />（<InlineMath math="m < k" />）の線形結合です。重複固有値があってもジョルダン細胞が 1 次なら多項式因子は現れず、細胞が大きいときだけ <InlineMath math="t^m" /> が現れます。複素固有値 <InlineMath math="\alpha \pm i\beta" /> からは <InlineMath math="e^{\alpha t}\cos\beta t" />、<InlineMath math="e^{\alpha t}\sin\beta t" /> が生じます。また <InlineMath math="e^{At}" /> のラプラス変換は <InlineMath math="(sI - A)^{-1}" /> なので、レゾルベントを部分分数分解して逆変換しても <InlineMath math="e^{At}" /> が求められます（フーリエ解析）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§2.2 のまとめ">

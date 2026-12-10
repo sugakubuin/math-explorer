@@ -28,7 +28,7 @@ export default function ExamplesOfFunctors() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.2-2 (自由ベクトル空間と自由群)">
-                <p>集合 <InlineMath math="S" /> に対し、<InlineMath math="S" /> を基底とするベクトル空間 <InlineMath math="k^{(S)}" /> と包含 <InlineMath math="\eta_S \colon S \to k^{(S)}" /> は、<InlineMath math="S" /> から忘却関手 <InlineMath math="\mathbf{Vect}_k \to \mathbf{Set}" /> への普遍射である。写像 <InlineMath math="g \colon S \to V" /> は、基底の行き先として、線形写像にただ一通りに拡張できるからである。同様に、<InlineMath math="S" /> の元を生成元とする<b>自由群（free group）</b> <InlineMath math="F(S)" />（<InlineMath math="\mathbb{Z}" /> の <InlineMath math="S" /> 個の自由積、3-13 位相幾何学）は、<InlineMath math="\mathbf{Grp}" /> の忘却関手への普遍射を与える。</p>
+                <p>集合 <InlineMath math="S" /> に対し、<InlineMath math="S" /> を基底とするベクトル空間 <InlineMath math="k^{(S)}" /> と包含 <InlineMath math="\eta_S \colon S \to k^{(S)}" /> は、<InlineMath math="S" /> から忘却関手 <InlineMath math="\mathbf{Vect}_k \to \mathbf{Set}" /> への普遍射である。写像 <InlineMath math="g \colon S \to V" /> は、基底の行き先として、線形写像にただ一通りに拡張できるからである。同様に、<InlineMath math="S" /> の元を生成元とする<b>自由群（free group）</b> <InlineMath math="F(S)" />（<InlineMath math="\mathbb{Z}" /> の <InlineMath math="S" /> 個の自由積、位相幾何学）は、<InlineMath math="\mathbf{Grp}" /> の忘却関手への普遍射を与える。</p>
             </ContentBox>
             <p className="leading-relaxed">普遍射が各対象にあれば、それらは自動的に関手にまとまります。</p>
 
@@ -54,14 +54,14 @@ export default function ExamplesOfFunctors() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">位相と代数からの関手</h2>
-            <p className="leading-relaxed">次に、3-13 位相幾何学の基本群を、関手の言葉で述べ直します。</p>
+            <p className="leading-relaxed">次に、位相幾何学の基本群を、関手の言葉で述べ直します。</p>
 
             <ContentBox type="proposition" title="Proposition 2.2-2 (基本群関手)">
                 <p>基点付き空間 <InlineMath math="(X, x_0)" /> に基本群 <InlineMath math="\pi_1(X, x_0)" /> を、基点を保つ連続写像 <InlineMath math="f" /> に誘導準同型 <InlineMath math="f_{\ast}[\gamma] = [f \circ \gamma]" /> を対応させると、関手 <InlineMath math="\pi_1 \colon \mathbf{Top}_{\ast} \to \mathbf{Grp}" /> が定まる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f_{\ast}" /> が well-defined な群準同型であることは、3-13 位相幾何学で示した。ループ <InlineMath math="\gamma" /> について <InlineMath math="(g \circ f) \circ \gamma = g \circ (f \circ \gamma)" /> なので <InlineMath math="(g f)_{\ast} = g_{\ast} f_{\ast}" /> である。また <InlineMath math="\mathrm{id} \circ \gamma = \gamma" /> なので <InlineMath math="\mathrm{id}_{\ast} = \mathrm{id}" /> である。</p>
+                <p><InlineMath math="f_{\ast}" /> が well-defined な群準同型であることは、基本群の基本性質である。ループ <InlineMath math="\gamma" /> について <InlineMath math="(g \circ f) \circ \gamma = g \circ (f \circ \gamma)" /> なので <InlineMath math="(g f)_{\ast} = g_{\ast} f_{\ast}" /> である。また <InlineMath math="\mathrm{id} \circ \gamma = \gamma" /> なので <InlineMath math="\mathrm{id}_{\ast} = \mathrm{id}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

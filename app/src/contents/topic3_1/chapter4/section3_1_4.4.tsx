@@ -96,7 +96,7 @@ export default function VectorFormsOfGreen() {
             </p>
 
             <ContentBox type="remark" title="積分定理の統一的な見方">
-                <p>回転形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\mathrm{rot}\,\mathbf{F})_3\,dx\,dy" /> は、空間内の曲面に対する Chapter 7 のストークスの定理の平面版です。発散形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" /> は、空間の立体に対する Chapter 6 のガウスの発散定理の平面版です。どちらも「領域の内部での微分の積分が、境界での値の積分に等しい」という形をしており、1変数の微分積分学の基本定理 <InlineMath math="\displaystyle \int_a^b f'(x)\,dx = f(b) - f(a)" /> の一般化です。これらは、微分形式を用いて多様体論（4-6）で1つのストークスの定理に統一されます。</p>
+                <p>回転形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot d\mathbf{r} = \iint_D (\mathrm{rot}\,\mathbf{F})_3\,dx\,dy" /> は、空間内の曲面に対する Chapter 7 のストークスの定理の平面版です。発散形式 <InlineMath math="\displaystyle \oint_{\partial D} \mathbf{F} \cdot \mathbf{n}\,ds = \iint_D \mathrm{div}\,\mathbf{F}\,dx\,dy" /> は、空間の立体に対する Chapter 6 のガウスの発散定理の平面版です。どちらも「領域の内部での微分の積分が、境界での値の積分に等しい」という形をしており、1変数の微分積分学の基本定理 <InlineMath math="\displaystyle \int_a^b f'(x)\,dx = f(b) - f(a)" /> の一般化です。これらは、微分形式を用いて多様体論で1つのストークスの定理に統一されます。</p>
 
             </ContentBox>
 

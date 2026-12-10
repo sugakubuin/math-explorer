@@ -124,7 +124,7 @@ export default function FiniteNilpotentGroups() {
             </p>
 
             <ContentBox type="remark" title="ホールの定理の逆とバーンサイドの定理">
-                <p>ホールは、すべての素数 <InlineMath math="p" /> について、<InlineMath math="p" /> 以外の素数全体の集合 <InlineMath math="\pi" /> に対するホール <InlineMath math="\pi" />-部分群をもつ有限群は可解であることも示しました。この証明には、位数 <InlineMath math="p^aq^b" />（<InlineMath math="p, q" /> は素数）の群は可解であるというバーンサイドの定理が使われます。バーンサイドの定理は、群の表現（群を行列で表すこと）の指標を使って証明されるもので、4-15 表現論I で扱います。</p>
+                <p>ホールは、すべての素数 <InlineMath math="p" /> について、<InlineMath math="p" /> 以外の素数全体の集合 <InlineMath math="\pi" /> に対するホール <InlineMath math="\pi" />-部分群をもつ有限群は可解であることも示しました。この証明には、位数 <InlineMath math="p^aq^b" />（<InlineMath math="p, q" /> は素数）の群は可解であるというバーンサイドの定理が使われます。バーンサイドの定理は、群の表現（群を行列で表すこと）の指標を使って証明されるもので、表現論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.5 のまとめ">

@@ -110,7 +110,7 @@ export default function EuclideanAlgorithm() {
             </p>
 
             <ContentBox type="remark" title="互除法の効率と応用">
-                <p>整数の互除法の割り算の回数は、小さい方の数の桁数の約 5 倍以下であることが知られています（ラメの定理）。したがって非常に大きな整数でも高速に最大公約数が計算できます。互除法で得られる一次結合 <InlineMath math="ax + ny = 1" /> は、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> での <InlineMath math="a" /> の逆元 <InlineMath math="x" /> を与えるので、RSA 暗号の鍵生成などで使われています（A-7 暗号理論）。</p>
+                <p>整数の互除法の割り算の回数は、小さい方の数の桁数の約 5 倍以下であることが知られています（ラメの定理）。したがって非常に大きな整数でも高速に最大公約数が計算できます。互除法で得られる一次結合 <InlineMath math="ax + ny = 1" /> は、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> での <InlineMath math="a" /> の逆元 <InlineMath math="x" /> を与えるので、RSA 暗号の鍵生成などで使われています（暗号理論）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

@@ -130,7 +130,7 @@ export default function LagrangeTheorem() {
             </p>
 
             <ContentBox type="remark" title="ラグランジュの定理の逆">
-                <p><InlineMath math="|G|" /> の約数 <InlineMath math="d" /> が与えられたとき、位数 <InlineMath math="d" /> の部分群がいつも存在するとは限りません。巡回群では存在しますが（Theorem 2.3-2）、位数 <InlineMath math="12" /> の交代群 <InlineMath math="A_4" /> は位数 <InlineMath math="6" /> の部分群をもたないことが §7.2 で示されます。一方、<InlineMath math="d" /> が素数のとき（コーシーの定理）や素数の累乗で特別な条件をみたすとき（シローの定理）には部分群の存在が保証され、これらは 3-8 群論II で扱います。なお、ラグランジュ自身は 1771 年に方程式の解の置換を研究する中でこの定理の原型を得ており、群の概念が整備されたのはその後のことです。</p>
+                <p><InlineMath math="|G|" /> の約数 <InlineMath math="d" /> が与えられたとき、位数 <InlineMath math="d" /> の部分群がいつも存在するとは限りません。巡回群では存在しますが（Theorem 2.3-2）、位数 <InlineMath math="12" /> の交代群 <InlineMath math="A_4" /> は位数 <InlineMath math="6" /> の部分群をもたないことが §7.2 で示されます。一方、<InlineMath math="d" /> が素数のとき（コーシーの定理）や素数の累乗で特別な条件をみたすとき（シローの定理）には部分群の存在が保証され、これらはより進んだ群論で扱います。なお、ラグランジュ自身は 1771 年に方程式の解の置換を研究する中でこの定理の原型を得ており、群の概念が整備されたのはその後のことです。</p>
 
             </ContentBox>
 

@@ -47,7 +47,7 @@ export default function ExpectationAsLebesgueIntegral() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                定義から、期待値の性質はすべて 3-3 測度論のルベーグ積分の理論から引き継がれます。
+                定義から、期待値の性質はすべて測度論のルベーグ積分の理論から引き継がれます。
             </p>
 
             <ContentBox type="remark" title="期待値はルベーグ積分である">

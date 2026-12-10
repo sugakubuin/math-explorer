@@ -58,7 +58,7 @@ export default function SpectralMeasureFunctionalCalculus() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>区間 <InlineMath math="[a,b] \supset \sigma(A)" /> をとり、<InlineMath math="\varphi(f) = \langle (f|_{\sigma(A)})(A)x, x\rangle" /> を <InlineMath math="C[a,b]" /> の汎関数とみる。<InlineMath math="\varphi" /> は正で <InlineMath math="\|\varphi\| = \varphi(1) = \|x\|^2" /> である。Theorem 5.2-3 より <InlineMath math="\varphi(f) = \int f\,dg" />、<InlineMath math="V(g) = \|\varphi\|" /> となる有界変動関数 <InlineMath math="g" /> がある。<InlineMath math="g(b) - g(a) = \varphi(1) = V(g)" /> なので、三角不等式の等号条件より <InlineMath math="g" /> は単調非減少な実関数（定数を除く）である。単調関数のスティルチェス積分は、対応するルベーグ＝スティルチェス測度 <InlineMath math="\mu_x" /> の積分に一致する。<InlineMath math="\sigma(A)" /> 上で <InlineMath math="0" /> になる <InlineMath math="f" /> では <InlineMath math="\varphi(f) = 0" /> なので、<InlineMath math="\mu_x" /> は <InlineMath math="\sigma(A)" /> に集中する。一意性は、有限ボレル測度が連続関数の積分で決まることによる。<InlineMath math="f = 1" /> とすれば全測度を得る。</p>
+                <p><InlineMath math="\varphi(f) = \langle f(A)x, x\rangle" /> は <InlineMath math="C(\sigma(A))" /> 上の線形汎関数で、上で見たとおり <InlineMath math="f \ge 0" /> ならば <InlineMath math="\varphi(f) \ge 0" /> である。<InlineMath math="\sigma(A)" /> は <InlineMath math="\mathbb{R}" /> のコンパクト集合なので、Theorem 5.2-4 より、条件を満たす有限なボレル測度 <InlineMath math="\mu_x" /> がただ1つ存在する。<InlineMath math="f = 1" /> とすれば <InlineMath math="\mu_x(\sigma(A)) = \|x\|^2" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -67,6 +67,22 @@ export default function SpectralMeasureFunctionalCalculus() {
 
             <ContentBox type="example" title="Example 10.3-2 (固有ベクトルと掛け算作用素)">
                 <p><InlineMath math="Ax = \lambda x" /> ならば <InlineMath math="f(A)x = f(\lambda)x" /> なので <InlineMath math="\mu_x = \|x\|^2\delta_\lambda" /> である。<InlineMath math="L^2(0,1)" /> の <InlineMath math="(Af)(t) = tf(t)" /> では <InlineMath math="\mu_x" /> は密度 <InlineMath math="|x(t)|^2" /> をもつ測度である。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">連続関数で成り立つ等式を有界ボレル関数に広げるために、次の補題を準備します。</p>
+
+            <ContentBox type="lemma" title="Lemma 10.3-2 (連続関数からボレル関数への拡張)">
+                <p><InlineMath math="K" /> を <InlineMath math="\mathbb{R}^n" /> のコンパクト集合とする。</p>
+                <p>(1) <InlineMath math="K" /> 上の有界関数の線形空間 <InlineMath math="\mathcal{F}" /> が <InlineMath math="C(K)" /> を含み、一様有界な各点収束で閉じるならば、<InlineMath math="\mathcal{F}" /> はすべての有界ボレル関数を含む。</p>
+                <p>(2) <InlineMath math="K" /> 上の有限な複素ボレル測度は、すべての連続関数の積分の値で決まる。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="1_B \in \mathcal{F}" /> となるボレル集合 <InlineMath math="B" /> の全体は <InlineMath math="\lambda" /> 系である。開集合 <InlineMath math="U \ne K" /> の指示関数は連続関数 <InlineMath math="\min(1, m\,d(t, K \setminus U))" /> の各点極限なので、この全体は開集合をすべて含む。開集合の全体は <InlineMath math="\pi" /> 系だから、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）によりすべてのボレル集合を含む。有界ボレル関数は単関数の一様極限なので、<InlineMath math="\mathcal{F}" /> に属する。</p>
+                <p>(2) 2つの測度による積分が一致する有界ボレル関数の全体は、有界収束定理により (1) の条件を満たす。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -83,7 +99,7 @@ export default function SpectralMeasureFunctionalCalculus() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>有界ボレル関数 <InlineMath math="f" /> で「<InlineMath math="(x,y) \mapsto \int f\,d\mu_{x,y}" /> が準双線形」となるものの全体は、連続関数を含み、一様有界な各点収束で閉じる（有界収束定理）。よってすべての有界ボレル関数を含む。<InlineMath math="|\int f\,d\mu_x| \le \sup|f|\,\|x\|^2" /> より形式は有界なので、リースの定理から <InlineMath math="f(A)" /> が定まる。</p>
+                <p>有界ボレル関数 <InlineMath math="f" /> で「<InlineMath math="(x,y) \mapsto \int f\,d\mu_{x,y}" /> が準双線形」となるものの全体は、連続関数を含み、一様有界な各点収束で閉じる（有界収束定理）。よって Lemma 10.3-2 より、すべての有界ボレル関数を含む。<InlineMath math="|\int f\,d\mu_x| \le \sup|f|\,\|x\|^2" /> より形式は有界なので、リースの定理から <InlineMath math="f(A)" /> が定まる。</p>
                 <p>積について、<InlineMath math="g" /> を連続関数に固定すると <InlineMath math="(fg)(A) = f(A)g(A)" /> は連続な <InlineMath math="f" /> で成り立ち、同じ閉包の議論で有界ボレルの <InlineMath math="f" /> に広がる。次に <InlineMath math="f" /> を固定して <InlineMath math="g" /> についてくり返す。随伴も同様である。強収束は</p>
                 <BlockMath math="\|(f_n - f)(A)x\|^2 = \int |f_n - f|^2\,d\mu_x" />
                 <p>と有界収束定理による。</p>

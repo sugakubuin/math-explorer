@@ -96,7 +96,7 @@ export default function InfinitudeOfPrimes() {
 
             <ContentBox type="proof" title="Proof">
                 <p>この定理の完全な証明には、複素関数論と指標の理論を用いた解析的な手法が必要であり、本講義の範囲を大きく超える。ここでは証明の骨格だけを述べる。</p>
-                <p className="mt-2">ディリクレは、オイラーによる「素数の逆数の和 <InlineMath math="\sum 1/p" /> は発散する」という結果を精密化した。<InlineMath math="d" /> を法とする指標（ディリクレ指標）<InlineMath math="\chi" /> ごとに <InlineMath math="L" /> 関数 <InlineMath math="\displaystyle L(s, \chi) = \sum_{n=1}^{\infty} \chi(n) n^{-s}" /> を導入し、指標の直交性を使って、<InlineMath math="a + nd" /> の形の素数 <InlineMath math="p" /> についての和 <InlineMath math="\sum 1/p" /> を <InlineMath math="\log L(s, \chi)" /> の和として取り出す。核心は、自明でないすべての指標について <InlineMath math="L(1, \chi) \neq 0" /> を示すことであり、これによって <InlineMath math="s \to 1" /> のとき <InlineMath math="a + nd" /> の形の素数の逆数の和が発散することがわかる。和が発散するので、そのような素数は無限に存在する。詳細は 5-9 解析的数論で扱う。</p>
+                <p className="mt-2">ディリクレは、オイラーによる「素数の逆数の和 <InlineMath math="\sum 1/p" /> は発散する」という結果を精密化した。<InlineMath math="d" /> を法とする指標（ディリクレ指標）<InlineMath math="\chi" /> ごとに <InlineMath math="L" /> 関数 <InlineMath math="\displaystyle L(s, \chi) = \sum_{n=1}^{\infty} \chi(n) n^{-s}" /> を導入し、指標の直交性を使って、<InlineMath math="a + nd" /> の形の素数 <InlineMath math="p" /> についての和 <InlineMath math="\sum 1/p" /> を <InlineMath math="\log L(s, \chi)" /> の和として取り出す。核心は、自明でないすべての指標について <InlineMath math="L(1, \chi) \neq 0" /> を示すことであり、これによって <InlineMath math="s \to 1" /> のとき <InlineMath math="a + nd" /> の形の素数の逆数の和が発散することがわかる。和が発散するので、そのような素数は無限に存在する。詳細は解析的数論で扱う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -117,7 +117,7 @@ export default function InfinitudeOfPrimes() {
             </p>
 
             <ContentBox type="remark" title="解析的数論への入口">
-                <p>Proposition 3.4-1 のような初等的な証明は、<InlineMath math="4" /> で割って <InlineMath math="3" /> 余る素数のように特別な形の等差数列にしか使えません。一般の <InlineMath math="a, d" /> に対しては、解析学の道具を使ったディリクレの方法が必要になります。1837年に発表されたディリクレの証明は、整数の問題を関数の性質に翻訳して解く解析的数論の出発点となりました。この分野は 5-9 解析的数論で本格的に学びます。</p>
+                <p>Proposition 3.4-1 のような初等的な証明は、<InlineMath math="4" /> で割って <InlineMath math="3" /> 余る素数のように特別な形の等差数列にしか使えません。一般の <InlineMath math="a, d" /> に対しては、解析学の道具を使ったディリクレの方法が必要になります。1837年に発表されたディリクレの証明は、整数の問題を関数の性質に翻訳して解く解析的数論の出発点となりました。この分野は解析的数論で本格的に学びます。</p>
 
             </ContentBox>
 

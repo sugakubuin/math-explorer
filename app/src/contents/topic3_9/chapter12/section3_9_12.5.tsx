@@ -113,7 +113,7 @@ export default function MaschkeTheorem() {
             </p>
 
             <ContentBox type="remark" title="表現論への接続">
-                <p>Corollary 12.5-1 の因子 <InlineMath math="M_{n_l}(\mathbb{C})" /> は、<InlineMath math="G" /> の <InlineMath math="n_l" /> 次元の既約表現と 1 対 1 に対応し、因子の個数 <InlineMath math="s" /> は <InlineMath math="\mathbb{C}[G]" /> の中心の次元、すなわち <InlineMath math="G" /> の共役類の個数に等しいことが示されます。4-15 表現論I では、指標を用いてこれらの既約表現を具体的に調べ、指標の直交関係などの理論を展開します。標数が <InlineMath math="|G|" /> を割る場合のモジュラー表現論では、群環が半単純でないことから、より複雑な構造が現れます。</p>
+                <p>Corollary 12.5-1 の因子 <InlineMath math="M_{n_l}(\mathbb{C})" /> は、<InlineMath math="G" /> の <InlineMath math="n_l" /> 次元の既約表現と 1 対 1 に対応し、因子の個数 <InlineMath math="s" /> は <InlineMath math="\mathbb{C}[G]" /> の中心の次元、すなわち <InlineMath math="G" /> の共役類の個数に等しいことが示されます。表現論では、指標を用いてこれらの既約表現を具体的に調べ、指標の直交関係などの理論を展開します。標数が <InlineMath math="|G|" /> を割る場合のモジュラー表現論では、群環が半単純でないことから、より複雑な構造が現れます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

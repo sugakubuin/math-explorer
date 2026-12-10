@@ -56,7 +56,7 @@ export default function LusinsTheorem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">連続関数への拡張</h2>
 
             <p className="leading-relaxed">
-                閉集合上の連続関数は、ティーツェの拡張定理（2-5 位相空間論）により <InlineMath math="\mathbb{R}" /> 全体の連続関数に拡張できます。これを使うと、可測関数を「測度の小さい集合を除いて一致する連続関数」で置き換えられます。
+                閉集合上の連続関数は、ティーツェの拡張定理（位相空間論）により <InlineMath math="\mathbb{R}" /> 全体の連続関数に拡張できます。これを使うと、可測関数を「測度の小さい集合を除いて一致する連続関数」で置き換えられます。
             </p>
 
             <ContentBox type="corollary" title="Corollary 2.6-1 (連続関数による近似)">
@@ -66,7 +66,7 @@ export default function LusinsTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 2.6-1 の閉集合 <InlineMath math="F" /> をとる。<InlineMath math="\mathbb{R}" /> は距離空間なので正規空間であり、ティーツェの拡張定理（2-5 位相空間論）より、連続関数 <InlineMath math="f|_F" /> は <InlineMath math="\mathbb{R}" /> 上の連続関数 <InlineMath math="g_0" /> に拡張できる。<InlineMath math="g = g_0" /> とおけば、<InlineMath math="\{x \in E \mid f(x) \neq g(x)\} \subset E \setminus F" /> なので、その測度は <InlineMath math="\delta" /> 未満である。</p>
+                <p>Theorem 2.6-1 の閉集合 <InlineMath math="F" /> をとる。<InlineMath math="\mathbb{R}" /> は距離空間なので正規空間であり、ティーツェの拡張定理（位相空間論）より、連続関数 <InlineMath math="f|_F" /> は <InlineMath math="\mathbb{R}" /> 上の連続関数 <InlineMath math="g_0" /> に拡張できる。<InlineMath math="g = g_0" /> とおけば、<InlineMath math="\{x \in E \mid f(x) \neq g(x)\} \subset E \setminus F" /> なので、その測度は <InlineMath math="\delta" /> 未満である。</p>
                 <p><InlineMath math="|f| \le M" /> のときは</p>
                 <BlockMath math="g = \max\{-M, \min\{g_0, M\}\}" />
                 <p>とおく。<InlineMath math="g" /> は連続関数の合成なので連続であり、<InlineMath math="|g| \le M" /> である。<InlineMath math="F" /> 上では <InlineMath math="|g_0| = |f| \le M" /> なので <InlineMath math="g = g_0 = f" /> であり、上と同じ評価が成り立つ。</p>

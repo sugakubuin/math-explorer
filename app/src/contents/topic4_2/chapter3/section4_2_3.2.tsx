@@ -1,102 +1,106 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ConstructionOfRiemannSurfaces() {
+export default function BasicRiemannSurfaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節で、リーマン面とは「局所的に複素平面と同じで、正則に貼り合わさった空間」であると定義しました。では、具体的にどのようにしてこのような空間を作るのでしょうか。本節では、多価関数の代表例である <InlineMath math="\log z" /> や <InlineMath math="\sqrt{z}" /> の定義域として、切り開いた複素平面群を貼り合わせてリーマン面を構成していく過程を見ていきます。
-            </p>
+            <p className="leading-relaxed">抽象的な定義を、具体的な曲面で確かめます。対数と平方根のリーマン面をシートの貼り合わせとして組み立て、さらに代数方程式が定める曲線がリーマン面になることを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">log z のリーマン面</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">対数のリーマン面</h2>
+            <p className="leading-relaxed">方程式 <InlineMath math="z = e^w" /> を満たす組の全体を考えると、貼り合わせの図が式で表せます。</p>
 
-            <p>
-                <InlineMath math="\log z" /> は原点に分枝点を持ち、原点を周回するごとに偏角 <InlineMath math="\arg z" /> が <InlineMath math="2\pi" /> 増え、値が <InlineMath math="2\pi i" /> ずつ加算される無限多価関数でした。これを一価の関数として定着させるためのリーマン面を作ります。
-            </p>
+            <ContentBox type="example" title="Example 3.2-1 (対数の曲面の貼り合わせ)">
+                <p>切れ目を入れた平面 <InlineMath math="\mathbb{C} \setminus (-\infty, 0]" /> のコピー <InlineMath math="S_k" />（<InlineMath math="k" /> は整数）を無限枚用意する。<InlineMath math="S_k" /> の切れ目の上側の縁を、<InlineMath math="S_{k+1}" /> の下側の縁に貼り合わせる。<InlineMath math="S_k" /> の上で <InlineMath math="w = \mathrm{Log}\,z + 2\pi ik" /> と定めると、貼り目を越えて連続になる。こうして、らせん階段の形の曲面ができる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この曲面は、次の集合と同じものです。</p>
 
-            <ContentBox type="example" title={<span>Example 3.2-1 (<InlineMath math="\log z" /> のリーマン面の構成)</span>}>
-                <p>
-                    負の実軸 <InlineMath math="(-\infty, 0]" /> を分枝切断として取り除いた「穴あき（切れ目入り）の複素平面」を、無限枚用意します。これらに番号をつけて <InlineMath math="\mathbb{C}_n" /> (<InlineMath math="n \in \mathbb{Z}" />) とします。各 <InlineMath math="\mathbb{C}_n" /> の上では、偏角の範囲を <InlineMath math="(2n-1)\pi < \arg z < (2n+1)\pi" /> と制限し、この範囲での対数の枝を当てはめます。
-                </p>
-                <p>
-                    次に、これらを貼り合わせます。<InlineMath math="\mathbb{C}_n" /> の負の実軸の「上側の切断面（<InlineMath math="\arg z \to (2n+1)\pi" />）」を、一つ上の平面 <InlineMath math="\mathbb{C}_{n+1}" /> の負の実軸の「下側の切断面（<InlineMath math="\arg z \to (2n+1)\pi" />）」へと接着します。
-                </p>
-                <p>
-                    この接着をすべての整数 <InlineMath math="n" /> について行うと、らせん階段のように上へ下へ無限に続く立体的な曲面が出来上がります。これが <InlineMath math="\log z" /> のリーマン面です。
-                </p>
-                <p>
-                    この曲面上にいる限り、原点を何周しても元のシーツには戻らず上のシーツあるいは下のシーツへと移動するだけなので、関数値は交差せず完全に一価になります。また、このらせん階段を引き伸ばして広げると、ちょうど通常の複素平面 <InlineMath math="\mathbb{C}" /> と同相（トポロジー的に同じ）になることがわかります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.2-1 (対数のリーマン面)">
+                <p><InlineMath math="X = \{(z, w) \in \mathbb{C}^2 : z = e^w\}" /> はリーマン面で、座標 <InlineMath math="w" /> により <InlineMath math="\mathbb{C}" /> と双正則である。射影 <InlineMath math="(z,w) \mapsto z" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> への普遍被覆である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="指数写像との関係">
-                <p>
-                    この <InlineMath math="\log z" /> のリーマン面は、指数写像 <InlineMath math="\exp: \mathbb{C} \to \mathbb{C} \setminus \{0\}" /> の普遍被覆としての構造そのものです。らせん階段を真上から「影」として投影する写像が <InlineMath math="\exp" /> であり、らせん階段上で <InlineMath math="\log" /> を取ることは、単に「高さを読み取る（同相写像）」ことに相当します。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="w \mapsto (e^w, w)" /> は <InlineMath math="\mathbb{C}" /> から <InlineMath math="X" /> への同相写像で、逆写像は座標 <InlineMath math="w" /> である。これを唯一のチャートとすれば <InlineMath math="X" /> はリーマン面で、<InlineMath math="\mathbb{C}" /> と双正則である。射影はこの座標で <InlineMath math="w \mapsto e^w" /> と表され、Example 2.2-2 より被覆である。<InlineMath math="\mathbb{C}" /> は単連結なので普遍被覆である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">多価だった <InlineMath math="\log z" /> は、<InlineMath math="X" /> 上では座標 <InlineMath math="w" /> そのものという一価な関数になりました。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">√z と代数関数のリーマン面</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">平方根のリーマン面</h2>
+            <p className="leading-relaxed">平方根では、2枚のシートを互い違いに貼ります。</p>
 
-            <p>
-                有限多価の関数である代数関数の場合は、シーツの枚数が有限枚で済むため、貼り合わせ方が少し異なります。
-            </p>
+            <ContentBox type="example" title="Example 3.2-2 (平方根の曲面の貼り合わせ)">
+                <p>切れ目を入れた平面を2枚 <InlineMath math="S_0, S_1" /> 用意し、<InlineMath math="S_0" /> の上側の縁を <InlineMath math="S_1" /> の下側の縁に、<InlineMath math="S_1" /> の上側の縁を <InlineMath math="S_0" /> の下側の縁に貼る。<InlineMath math="S_0" /> では <InlineMath math="w" /> を主値の平方根、<InlineMath math="S_1" /> ではその <InlineMath math="-1" /> 倍とすると連続になる。最後に原点を1点だけ付け加える。</p>
+            </ContentBox>
+            <p className="leading-relaxed">式で書けば、これは放物線型の曲線です。</p>
 
-            <ContentBox type="example" title={<span>Example 3.2-2 (<InlineMath math="\sqrt{z}" /> のリーマン面)</span>}>
-                <p>
-                    <InlineMath math="\sqrt{z}" /> は2価関数です。よって、負の実軸で切り開いた平面を2枚用意します（<InlineMath math="\mathbb{C}_0, \mathbb{C}_1" /> とします）。
-                </p>
-                <p>
-                    <InlineMath math="\mathbb{C}_0" /> の「上側の切断面」を <InlineMath math="\mathbb{C}_1" /> の「下側の切断面」に貼り合わせるのは先ほどと同じですが、<InlineMath math="\mathbb{C}_1" /> の「上側の切断面」は、今度は元の <InlineMath math="\mathbb{C}_0" /> の「下側の切断面」へクロスするように貼り合わせます。
-                </p>
-                <p>
-                    こうすることで、原点を2周回ると元の <InlineMath math="\mathbb{C}_0" /> に確実に戻ってくるような「2枚のシーツ」からなる曲面ができあがります。一見すると自己交差してしまいますが、4次元空間内で考えれば交差せずに滑らかな曲面として実現できます。これもトポロジー的にはやはり複素平面 <InlineMath math="\mathbb{C}" /> と同相になります。
-                </p>
+            <ContentBox type="proposition" title="Proposition 3.2-2 (平方根のリーマン面)">
+                <p><InlineMath math="Y = \{(z, w) \in \mathbb{C}^2 : w^2 = z\}" /> は座標 <InlineMath math="w" /> により <InlineMath math="\mathbb{C}" /> と双正則なリーマン面である。射影 <InlineMath math="z" /> は、原点以外では2対1の被覆で、原点では2つのシートが1点で合流する。</p>
             </ContentBox>
 
-            <p>
-                分枝点が増えると、より複雑なトポロジーを持つリーマン面が生まれます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="w \mapsto (w^2, w)" /> は <InlineMath math="\mathbb{C}" /> から <InlineMath math="Y" /> への同相写像で、逆は座標 <InlineMath math="w" /> である。射影は <InlineMath math="w \mapsto w^2" /> となる。<InlineMath math="z \ne 0" /> の逆像は <InlineMath math="\pm w" /> の2点で、<InlineMath math="w \ne 0" /> では局所同相である。<InlineMath math="z = 0" /> の逆像は1点である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">原点では <InlineMath math="z" /> は座標になりませんが、<InlineMath math="w" /> は座標になります。分枝点を付け加えることができるのは、このためです。</p>
 
-            <ContentBox type="example" title={<span>Example 3.2-3 (<InlineMath math="\sqrt{z(z-1)}" /> のリーマン面)</span>}>
-                <p>
-                    <InlineMath math="f(z) = \sqrt{z(z-1)}" /> の分枝点は <InlineMath math="z = 0, 1" /> です。<InlineMath math="z = 0" /> と <InlineMath math="1" /> を結ぶ線分 <InlineMath math="[0, 1]" /> を分枝切断とし、切り目を入れた同じ平面を2枚（シート1とシート2）用意します。
-                </p>
-                <p>
-                    この切り目の上側の縁をもう一枚のシートの下側の縁に、互い違いに貼り合わせます。
-                    （これらを無限遠点を含めた拡張平面・球面上で行うと想像してください。）
-                    切り目を通って裏のシートに行き、もう一度同じ切り目を通ると表のシートに帰ってきます。
-                </p>
-                <p>
-                    この貼り合わせで作られた曲面は、球を2つくっつけたような形になりますが、境目がただ一つの円周であるため、少し引き伸ばすと1つの大きな球面（種数 0 のリーマン面）になることが確認できます。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">平面代数曲線</h2>
+            <p className="leading-relaxed">多項式 <InlineMath math="P(z,w)" /> の零点集合も、特異点がなければリーマン面になります。必要なのは正則な陰関数定理です。</p>
+
+            <ContentBox type="lemma" title="Lemma 3.2-1 (正則な陰関数定理)">
+                <p><InlineMath math="P" /> を2変数多項式、<InlineMath math="P(a,b) = 0" />、<InlineMath math="\partial_w P(a,b) \ne 0" /> とする。<InlineMath math="a" /> の近傍の正則関数 <InlineMath math="g" /> と <InlineMath math="r > 0" /> があって、<InlineMath math="|z - a|" /> が小さいとき、<InlineMath math="|w - b| < r" /> における <InlineMath math="P(z,w) = 0" /> の解は</p>
+                <BlockMath math="w = g(z)" />
+                <p>ただ1つである。</p>
             </ContentBox>
 
-            <ContentBox type="example" title={<span>Example 3.2-4 (<InlineMath math="\sqrt{z(z-1)(z-\lambda)}" /> のリーマン面)</span>}>
-                <p>
-                    さらに分枝点が増えた関数 <InlineMath math="f(z) = \sqrt{z(z-1)(z-\lambda)}" /> （<InlineMath math="\lambda \neq 0, 1" />）のリーマン面を考えます。分枝点は <InlineMath math="0, 1, \lambda, \infty" /> の4つになります。
-                </p>
-                <p>
-                    これらの分枝点を結ぶ2つの切り目（例えば <InlineMath math="[0, 1]" /> と <InlineMath math="[\lambda, \infty]" />）を入れ、2枚の球面をそれぞれの切り目で互い違いに貼り合わせます。
-                </p>
-                <p>
-                    この曲面を頭の中で引っ張って変形すると、チューブが繋がったような「ドーナツ型（トーラス）」になることがわかります。ドーナツには穴が一つ空いているため、これは「種数 1 のリーマン面」となります。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="b" /> は <InlineMath math="w \mapsto P(a,w)" /> の1位の零点なので、<InlineMath math="r > 0" /> を、閉円板 <InlineMath math="|w - b| \le r" /> の零点が <InlineMath math="b" /> だけとなるようにとる。円周 <InlineMath math="C" /> 上で <InlineMath math="P(a,w) \ne 0" /> だから、<InlineMath math="z" /> が <InlineMath math="a" /> に近ければ <InlineMath math="C" /> 上で <InlineMath math="P(z,w) \ne 0" /> である。偏角の原理より、円内の零点の個数は</p>
+                <BlockMath math="N(z) = \frac{1}{2\pi i}\oint_C \frac{\partial_w P(z,w)}{P(z,w)}\,dw" />
+                <p>で、<InlineMath math="z" /> の連続関数かつ整数値だから <InlineMath math="N(z) = N(a) = 1" /> である。その唯一の零点は</p>
+                <BlockMath math="g(z) = \frac{1}{2\pi i}\oint_C w\,\frac{\partial_w P(z,w)}{P(z,w)}\,dw" />
+                <p>で与えられる。被積分関数は <InlineMath math="z" /> について正則なので、<InlineMath math="g" /> は正則である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">これを使うと、曲線の各点で局所座標が取れます。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.2-1 (非特異曲線)">
+                <p>多項式 <InlineMath math="P" /> の零点集合 <InlineMath math="C = \{P = 0\} \subset \mathbb{C}^2" /> が連結で、<InlineMath math="C" /> の各点で <InlineMath math="(\partial_z P, \partial_w P) \ne (0,0)" /> とする。このとき <InlineMath math="C" /> はリーマン面である。</p>
             </ContentBox>
 
-            <p>
-                このように、解析接続や多価関数の振る舞いを追跡することで、自然に背後にある「曲面（リーマン面）」の全体的な形（トポロジー）が姿を現します。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\partial_w P \ne 0" /> の点の近くでは Lemma 3.2-1 より <InlineMath math="C" /> は <InlineMath math="w = g(z)" /> のグラフで、<InlineMath math="z" /> をチャートにとる。<InlineMath math="\partial_z P \ne 0" /> の点の近くでは <InlineMath math="z = h(w)" /> と書けて <InlineMath math="w" /> をチャートにとる。両方が使える点では、座標変換は <InlineMath math="w = g(z)" /> とその逆 <InlineMath math="z = h(w)" /> で、いずれも正則である。同じ種類のチャート同士の変換は恒等写像である。ハウスドルフ性は <InlineMath math="\mathbb{C}^2" /> から受け継ぐ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">分岐する点は <InlineMath math="\partial_w P = 0" /> の点で、そこでは <InlineMath math="w" /> が座標になります。</p>
+
+            <ContentBox type="example" title="Example 3.2-3 (楕円曲線のアフィン部分)">
+                <p><InlineMath math="P = w^2 - (z-1)(z-2)(z-3)" /> とする。<InlineMath math="\partial_w P = 2w = 0" /> の点では <InlineMath math="z \in \{1,2,3\}" /> で、そこでは右辺の導関数が <InlineMath math="0" /> でないから <InlineMath math="\partial_z P \ne 0" /> である。よって <InlineMath math="C" /> はリーマン面である。射影 <InlineMath math="z" /> は2対1で、<InlineMath math="z = 1, 2, 3" /> で分岐する。切断を <InlineMath math="[1,2]" /> と <InlineMath math="[3,\infty)" /> に入れた2枚を貼ると、無限遠を加えてトーラスの形になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="特異点がある場合">
+                <p><InlineMath math="w^2 = z^2(z+1)" /> の原点では2つの偏微分がともに <InlineMath math="0" /> で、曲線は自分自身と交わります。このままではリーマン面ではありません。交点を2つの点に分離する操作（正規化）を行えば、リーマン面が得られます。代数幾何学では、この操作を特異点解消と呼びます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\log z" /> のリーマン面は、無限枚の複素平面をらせん階段状に貼り合わせて作られ、トポロジカルに <InlineMath math="\mathbb{C}" /> と同相である。</li>
-                    <li><InlineMath math="\sqrt{z}" /> などの代数関数のリーマン面は、有限枚の面を互い違いに貼り合わせて作られる。</li>
-                    <li>分枝点の数と配置によって、できあがるリーマン面の位相的性質（球面やドーナツ型など）が劇的に変化する。</li>
+                    <li>対数のリーマン面は <InlineMath math="\mathbb{C}" /> と双正則で、射影は普遍被覆である（Proposition 3.2-1）。</li>
+                    <li>平方根のリーマン面では、原点で2枚のシートが合流する（Proposition 3.2-2）。</li>
+                    <li>非特異な平面代数曲線はリーマン面である（Lemma 3.2-1、Theorem 3.2-1）。</li>
                 </ul>
             </ContentBox>
         </section>

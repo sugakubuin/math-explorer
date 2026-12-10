@@ -5,140 +5,123 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function NormalFamiliesAndMontel() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                解析学において、関数の列が「収束する」ことを保証する定理は、存在定理（解が存在することの証明証明）を導くための極めて強力な武器となります。特に複素解析（正則関数）においては、実解析には見られない「有界性が直ちに収束の良さを生む」という魔法のような現象が起きます。本節では、次節のリーマンの写像定理を証明するための最重要ツールとなる「正規族」と「モンテルの定理」を学びます。
-            </p>
+            <p className="leading-relaxed">リーマンの写像定理は、ある最大値問題の解を取り出して証明します。そのためには、関数の列から収束する部分列を選べる条件が必要です。本節で学ぶ正規族の理論は、有界な実数列から収束部分列を選ぶ定理の、関数版にあたります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">正規族の定義</h2>
-
-            <p>
-                まず、関数の集まり（族）が良い性質（部分列が必ず収束する）を持っていることを「正規（normal）」という言葉で定義します。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">広義一様収束と正規族</h2>
 
             <ContentBox type="definition" title="Definition 4.3-1 (正規族)">
-                <p>
-                    領域 <InlineMath math="D" /> 上で定義された正則関数の集合（族）を <InlineMath math="\mathcal{F}" /> とする。
-                    この族 <InlineMath math="\mathcal{F}" /> から任意に関数の無限列 <InlineMath math="\{f_n\}" /> を取り出したとき、その中から必ずある部分列 <InlineMath math="\{f_{n_k}\}" /> を選び出して、それが <InlineMath math="D" /> 上のすべてのコンパクト部分集合上で「ある正則関数 <InlineMath math="f" /> に一様収束」するようにできるとき、<InlineMath math="\mathcal{F}" /> を<b>正規族（normal family）</b>と呼ぶ。
-                </p>
-                <p>
-                    （※これは関数空間における「相対コンパクト性（有界な数列からは必ず収束する部分列が取り出せるというボルツァーノ・ワイエルシュトラスの定理の関数版）」に相当します）。
-                </p>
+                <p>領域 <InlineMath math="D" /> 上の関数列が、<InlineMath math="D" /> のすべてのコンパクト部分集合上で一様収束することを<b>広義一様収束（コンパクト収束、局所一様収束）</b>という。関数族 <InlineMath math="\mathcal{F} \subset \mathcal{O}(D)" /> の任意の列が広義一様収束する部分列をもつとき、<InlineMath math="\mathcal{F}" /> を<b>正規族（normal family）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="アスコリ・アルツェラの定理">
-                <p>
-                    実解析における微分方程式の解の存在証明で活躍する「アスコリ・アルツェラの定理」を思い出してください。「関数族が同程度連続かつ各点有界であれば、一様収束する部分列を持つ」という定理です。正規族の理論は、この定理を正則関数に適用したものですが、正則関数の「硬さ」のおかげで、条件が劇的に単純になります。
-                </p>
+            <ContentBox type="example" title="Example 4.3-1 (正規な族と正規でない族)">
+                <p><InlineMath math="\mathbb{D}" /> 上の <InlineMath math="\{z^n\}" /> は <InlineMath math="0" /> に広義一様収束するので正規である。<InlineMath math="\{nz\}" /> は、<InlineMath math="z = 0" /> で値 <InlineMath math="0" />、他の点で発散するので、どの部分列も正則関数に収束せず正規でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">正則関数の広義一様極限は、よい性質を保ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.3-1 (ワイエルシュトラスの収束定理)">
+                <p><InlineMath math="f_n \in \mathcal{O}(D)" /> が <InlineMath math="f" /> に広義一様収束すれば、<InlineMath math="f \in \mathcal{O}(D)" /> で、<InlineMath math="f_n'" /> は <InlineMath math="f'" /> に広義一様収束する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>正則性は 3-2 複素解析I Corollary 5.2-1 である。閉円板 <InlineMath math="\overline{D(a, 2r)} \subset D" /> をとると、<InlineMath math="|z - a| \le r" /> で中心 <InlineMath math="z" />、半径 <InlineMath math="r" /> の円周に対するコーシーの評価より</p>
+                <BlockMath math="|f_n'(z) - f'(z)| \le \frac1r \max_{\overline{D(a,2r)}}|f_n - f|" />
+                <p>となる。コンパクト集合は有限個のこのような円板で覆える。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">アスコリ＝アルツェラの定理</h2>
+            <p className="leading-relaxed">部分列を取り出す一般的な原理を準備します。</p>
+
+            <ContentBox type="definition" title="Definition 4.3-2 (同程度連続と局所一様有界)">
+                <p>距離空間 <InlineMath math="(Y, d)" /> への写像の族 <InlineMath math="\mathcal{F}" /> が <InlineMath math="D" /> で<b>同程度連続（equicontinuous）</b>とは、各点 <InlineMath math="a" /> と <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="a" /> の近傍があり、すべての <InlineMath math="f \in \mathcal{F}" /> で <InlineMath math="d(f(z), f(a)) < \varepsilon" /> となることをいう。複素数値の族が各コンパクト集合上で一様に有界なとき<b>局所一様有界（locally uniformly bounded）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.3-2 (微分の一様有界性)">
+                <p><InlineMath math="\mathbb{D}" /> 上で <InlineMath math="|f'| \le 1" /> を満たす正則関数の族は、<InlineMath math="|f(z) - f(a)| \le |z - a|" /> より同程度連続である。定数を足した <InlineMath math="\{z + n\}" /> もこの族に入るので、局所一様有界とは限らない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">値がコンパクトな範囲に収まれば、同程度連続性だけで十分です。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.3-2 (アスコリ＝アルツェラの定理)">
+                <p><InlineMath math="Y" /> をコンパクト距離空間とし、写像 <InlineMath math="f_n : D \to Y" /> の列が同程度連続とする。このとき <InlineMath math="D" /> で広義一様収束する部分列がある。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="D" /> の有理点（実部も虚部も有理数の点）を <InlineMath math="q_1, q_2, \ldots" /> と並べる。<InlineMath math="Y" /> はコンパクトなので、<InlineMath math="q_1" /> で収束する部分列、その中から <InlineMath math="q_2" /> で収束する部分列、と順に選び、対角線の列 <InlineMath math="g_k" /> をとる。<InlineMath math="g_k" /> はすべての <InlineMath math="q_j" /> で収束する。</p>
+                <p><InlineMath math="K \subset D" /> をコンパクト、<InlineMath math="\varepsilon > 0" /> とする。同程度連続性より、<InlineMath math="K" /> の各点に近傍 <InlineMath math="U" /> があって <InlineMath math="d(g_k(z), g_k(w)) < \varepsilon" />（<InlineMath math="z, w \in U" />）となる。<InlineMath math="K" /> を有限個の <InlineMath math="U" /> で覆い、各 <InlineMath math="U" /> から有理点 <InlineMath math="q" /> を1つとる。<InlineMath math="k, l" /> が大きければこれら有限個の <InlineMath math="q" /> で <InlineMath math="d(g_k(q), g_l(q)) < \varepsilon" /> だから、<InlineMath math="z \in U" /> で</p>
+                <BlockMath math="d(g_k(z), g_l(z)) < 3\varepsilon" />
+                <p>となる。<InlineMath math="Y" /> は完備なので、<InlineMath math="g_k" /> は <InlineMath math="K" /> 上一様収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">モンテルの定理</h2>
+            <p className="leading-relaxed">正則関数では、有界性だけから同程度連続性が出ます。これは実関数にはない性質です。</p>
 
-            <p>
-                「正則関数の集まりが正規族になるには、どういう条件を満たせば良いのか？」
-                フランスの数学者ポール・モンテル（Paul Montel）は、正則関数であれば「有界である」というただ一つの条件だけで十分であることを証明しました。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 4.3-1 (モンテルの定理)</span>}>
-                <p>
-                    領域 <InlineMath math="D" /> 上の正則関数の族 <InlineMath math="\mathcal{F}" /> が、<b>局所一様有界（locally uniformly bounded）</b>であるとする。
-                </p>
-                <p>
-                    すなわち、任意のコンパクト集合 <InlineMath math="K \subset D" /> に対してある定数 <InlineMath math="M_K > 0" /> が存在し、族に含まれるすべての関数 <InlineMath math="f \in \mathcal{F}" /> とすべての点 <InlineMath math="z \in K" /> において <InlineMath math="|f(z)| \leq M_K" /> が成り立つとする。
-                </p>
-                <p>
-                    このとき、族 <InlineMath math="\mathcal{F}" /> は正規族である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.3-3 (モンテルの定理)">
+                <p>局所一様有界な族 <InlineMath math="\mathcal{F} \subset \mathcal{O}(D)" /> は正規族である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (概略)">
-                <p>
-                    アスコリ・アルツェラの定理を適用するためには、「局所一様有界」であることに加えて「同程度連続（どの関数も同じくらい滑らかで、急激に変化しない）」であることの証明が必要である。
-                </p>
-                <p>
-                    しかし、正則関数の場合、閉曲線 <InlineMath math="C" /> を用いたコーシーの積分公式
-                </p>
-                <BlockMath math="f'(z) = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z)^2} d\zeta" />
-                <p>
-                    から関数の微分の評価を行うことができる。族 <InlineMath math="\mathcal{F}" /> が <InlineMath math="C" /> 上で一様有界（<InlineMath math="|f| \leq M" />）であれば、積分の評価から微分の大きさ <InlineMath math="|f'(z)|" /> もまた統一的な定数で上から抑えられる。
-                </p>
-                <p>
-                    微分の最大値が抑えられていれば、平均値の定理（に近い評価）により関数の変化率が制限され、族 <InlineMath math="\mathcal{F}" /> 全体が同程度連続であることが自動的に導かれる。
-                </p>
-                <p>
-                    局所一様有界かつ同程度連続となったため、アスコリ・アルツェラの定理により正規族であることが結論づけられる。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>閉円板 <InlineMath math="\overline{D(a,2r)} \subset D" /> 上で <InlineMath math="|f| \le M" /> とする。<InlineMath math="|z - a| < r" /> ではコーシーの評価より <InlineMath math="|f'(z)| \le M/r" /> だから、<InlineMath math="|f(z) - f(a)| \le (M/r)|z - a|" /> となり、<InlineMath math="\mathcal{F}" /> は同程度連続である。<InlineMath math="D" /> をコンパクト集合の増大列 <InlineMath math="K_m" /> で覆う。各 <InlineMath math="K_m" /> の内部では値が有界閉円板に収まるので Theorem 4.3-2 を適用でき、順に部分列を選んで対角線をとれば、<InlineMath math="D" /> で広義一様収束する部分列を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">実関数 <InlineMath math="\sin nx" /> は一様有界でも収束部分列をもちません。複素数の範囲では <InlineMath math="\sin nz" /> が有界でないので、矛盾はしません。</p>
 
-            <ContentBox type="example" title="Example 4.3-1">
-                <p>
-                    単位円板 <InlineMath math="D = \{|z| < 1\}" /> 上で定義された正則関数の集合であって、常に絶対値が 1 以下（<InlineMath math="|f(z)| \leq 1" />）であるような関数の集まり <InlineMath math="\mathcal{F}" /> を考えます。
-                </p>
-                <p>
-                    この族は全域で <InlineMath math="M = 1" /> によって有界に抑えられています。したがって、モンテルの定理が適用でき、この関数の束の中からどんな風に無限個の関数を取り出してきても、必ず「どこかの一つの正則関数にきれいに収束していく部分列」を見つけることができます。
-                </p>
+            <ContentBox type="example" title="Example 4.3-3 (単位円板への写像の族)">
+                <p><InlineMath math="D" /> から <InlineMath math="\mathbb{D}" /> への正則関数の全体は、定数 <InlineMath math="1" /> で一様に有界なので正規族である。極限関数の値は閉円板 <InlineMath math="\overline{\mathbb{D}}" /> に入る。</p>
             </ContentBox>
 
-            <p>
-                さらに、モンテルはこの定理をさらに驚異的な形へと進化させました。値が有界でなくとも、「絶対に取らない値」が少しあるだけで関数は暴れられなくなり、正規族になってしまうのです。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="theorem" title={<span>Theorem 4.3-2 (モンテルの定理の強化形)</span>}>
-                <p>
-                    領域 <InlineMath math="D" /> 上の正則関数の族 <InlineMath math="\mathcal{F}" /> において、ある2つの複素数値 <InlineMath math="a, b \in \mathbb{C}" /> (<InlineMath math="a \neq b" />) が存在して、族に含まれるすべての関数 <InlineMath math="f \in \mathcal{F}" /> が <InlineMath math="D" /> 内のどこでも <InlineMath math="f(z) \neq a" /> かつ <InlineMath math="f(z) \neq b" /> を満たすとする。
-                </p>
-                <p>
-                    このとき、族 <InlineMath math="\mathcal{F}" /> は正規族である。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">フルヴィッツの定理</h2>
+            <p className="leading-relaxed">極限で零点や単射性がどう振る舞うかを調べます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.3-4 (フルヴィッツの定理)">
+                <p><InlineMath math="f_n \in \mathcal{O}(D)" /> が零点をもたず、<InlineMath math="f" /> に広義一様収束するとする。このとき <InlineMath math="f" /> は零点をもたないか、恒等的に <InlineMath math="0" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof (概略)">
-                <p>
-                    値 <InlineMath math="a" /> と <InlineMath math="b" /> を除外するという条件は、一次分数変換（メビウス変換）を施すことで「値 <InlineMath math="0" /> と <InlineMath math="1" /> を決して取らない」という条件に一般性を失うことなく帰着できる。
-                </p>
-                <p>
-                    複素平面から <InlineMath math="0" /> と <InlineMath math="1" /> を取り除いた領域 <InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> は、上半平面 <InlineMath math="\mathbb{H}" /> を普遍被覆空間として持つ。この被覆写像として、楕円モジュラー関数 <InlineMath math="\lambda : \mathbb{H} \to \mathbb{C} \setminus \{0, 1\}" /> が知られている。
-                </p>
-                <p>
-                    族 <InlineMath math="\mathcal{F}" /> の関数 <InlineMath math="f" /> は <InlineMath math="0, 1" /> を取らないため、ホモトピーの持ち上げ定理（トポロジー）を用いることで、単連結領域 <InlineMath math="D" /> （局所的に考えればよい）上の各 <InlineMath math="f" /> は <InlineMath math="D" /> から上半平面 <InlineMath math="\mathbb{H}" /> への正則写像 <InlineMath math="\tilde{f}" /> （すなわち <InlineMath math="f = \lambda \circ \tilde{f}" />）へと持ち上げることが可能である。
-                </p>
-                <p>
-                    上半平面 <InlineMath math="\mathbb{H}" /> を単位円板 <InlineMath math="\mathbb{D}" /> へとメビウス変換で写せば、持ち上げられた関数は一様有界（絶対値が <InlineMath math="1" /> 未満）となる。ここにモンテルの定理（基本形）を適用することで、持ち上げられた関数列から収束部分列を抽出でき、それを <InlineMath math="\lambda" /> で下へ降ろすことで元の関数族 <InlineMath math="\mathcal{F}" /> の正規性が証明される。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f \ne 0" /> で <InlineMath math="f(a) = 0" /> と仮定する。零点は孤立するので、円周 <InlineMath math="C : |z - a| = r" /> 上で <InlineMath math="f \ne 0" />、<InlineMath math="|f| \ge m > 0" /> となる <InlineMath math="r" /> がある。大きな <InlineMath math="n" /> では <InlineMath math="C" /> 上で <InlineMath math="|f_n - f| < m" /> だから、ルーシェの定理より <InlineMath math="f_n" /> は円内に <InlineMath math="f" /> と同じ個数の零点をもつ。これは <InlineMath math="f_n" /> に零点がないことに反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">単射性についての系が、次節で使う形です。</p>
 
-            <ContentBox type="example" title="Example 4.3-2">
-                <p>
-                    領域 <InlineMath math="D" /> 上の正則関数からなる「値 <InlineMath math="0" /> と <InlineMath math="1" /> を決して取らない関数族 <InlineMath math="\mathcal{F}" />」を考えます。
-                </p>
-                <p>
-                    この関数族は「有界」であるという仮定は一切ありません（無限大に発散するような値を取っても構いません）。しかし、この2つの特定の値だけを「絶対に出力しない」という極めて強い制約があるため、モンテルの定理の強化形より自動的に正規族になります。
-                </p>
-                <p>
-                    つまり、この中からどんな関数の列 <InlineMath math="\{f_n\}" /> を取ってきても、暴走せずに「必ずある正則関数に収束する部分列が存在するか、あるいは全体として一様に無限大（<InlineMath math="\infty" />）へ発散するような部分列が作れる」という驚くべき制約を受けます。
-                </p>
+            <ContentBox type="corollary" title="Corollary 4.3-1 (単射な関数の極限)">
+                <p><InlineMath math="f_n \in \mathcal{O}(D)" /> が単射で <InlineMath math="f" /> に広義一様収束すれば、<InlineMath math="f" /> は単射か定数である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ピカールの定理への布石">
-                <p>
-                    この強化形は「2つの値を省く正則関数の族は正規である」と主張しています。これは、後に第7章で学ぶ「小ピカールの定理（非定数整関数は、たかだか1つの値しか省くことができない）」の根幹をなす理論的背景となります。もし2つの値を省いてしまうと、正則関数の振る舞いは極端に制限され、強制的に「おとなしい（正規な）」ものになってしまうというわけです。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> が定数でないとし、<InlineMath math="a \in D" /> をとる。領域 <InlineMath math="D \setminus \{a\}" /> で <InlineMath math="f_n - f_n(a)" /> は零点をもたず、<InlineMath math="f - f(a)" /> に広義一様収束する。極限は恒等的に <InlineMath math="0" /> ではないので、Theorem 4.3-4 より零点をもたない。よって <InlineMath math="f(z) \ne f(a)" />（<InlineMath math="z \ne a" />）である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="コンパクト性の言葉で">
+                <p><InlineMath math="\mathcal{O}(D)" /> に広義一様収束の位相を入れると距離づけ可能な完備空間になります。モンテルの定理は「この空間では、有界閉集合がコンパクトである」と言い換えられます。無限次元ノルム空間では閉単位球がコンパクトでないことと対照的です。関数解析の言葉では、<InlineMath math="\mathcal{O}(D)" /> はノルム空間ではないフレシェ空間です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>部分列が必ずコンパクト一様収束するような行儀の良い関数の集まりを<b>正規族</b>という。</li>
-                    <li>正則関数において、局所的に一様有界であるという条件だけで正規族となる（<b>モンテルの定理</b>）。これはコーシーの積分公式により有界性が同程度連続性を生むからである。</li>
-                    <li>さらに、取り得る値のうち「2つの値」を絶対に取らない関数族もまた正規族となる（強化形）。</li>
+                    <li>正規族は、広義一様収束する部分列がとれる族である（Definition 4.3-1）。</li>
+                    <li>局所一様有界な正則関数の族は正規である（Theorem 4.3-3）。</li>
+                    <li>零点のない関数の極限は、零点がないか恒等的に <InlineMath math="0" /> である（Theorem 4.3-4）。</li>
+                    <li>単射な正則関数の極限は単射か定数である（Corollary 4.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

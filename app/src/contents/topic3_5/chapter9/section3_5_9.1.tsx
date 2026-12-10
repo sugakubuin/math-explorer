@@ -84,7 +84,7 @@ export default function WeakSolutionsIntro() {
             </p>
 
             <ContentBox type="remark" title="ソボレフ空間との接続">
-                <p>弱解の考え方を導関数そのものに使うと「弱導関数」が定義でき、<InlineMath math="k" /> 階までの弱導関数が 2 乗可積分な関数の空間をソボレフ空間 <InlineMath math="H^k = W^{k,2}" /> といいます。<InlineMath math="H^k" /> はヒルベルト空間で、楕円型方程式の弱解の存在はラックス＝ミルグラムの定理から保証されます。これらは関数解析（4-1）で扱います。保存則の弱解（Definition 4.3-2）も同じ考え方に基づいています。</p>
+                <p>弱解の考え方を導関数そのものに使うと「弱導関数」が定義でき、<InlineMath math="k" /> 階までの弱導関数が 2 乗可積分な関数の空間をソボレフ空間 <InlineMath math="H^k = W^{k,2}" /> といいます。<InlineMath math="H^k" /> はヒルベルト空間で、楕円型方程式の弱解の存在はラックス＝ミルグラムの定理から保証されます。これらは関数解析で扱います。保存則の弱解（Definition 4.3-2）も同じ考え方に基づいています。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§9.1 のまとめ">

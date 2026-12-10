@@ -2,100 +2,97 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ThirdKindEllipticIntegrals() {
+export default function ThirdKindIntegrals() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までで、ルジャンドルの正規形として第一種および第二種の楕円積分を導入しました。これらはそれぞれ、振り子の周期や楕円の弧長などの幾何学的・物理的な問題から自然に現れるものでした。本節では、楕円積分の体系を完成させるための最後のピースとなる「第三種楕円積分」を導入します。
-            </p>
+            <p className="leading-relaxed">前節の標準形への帰着では、分母に <InlineMath math="1 - nx^2" /> をもつ積分が残りました。これが第三種楕円積分です。本節では、その定義と基本的な値を調べ、3種類の違いを微分形式の特異点として整理します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">第三種楕円積分の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">定義と特別な値</h2>
 
-            <p>
-                第三種楕円積分は、第一種・第二種と比べて少し複雑な形をしていますが、任意の楕円積分を分類する上で欠かせない重要な要素です。
-            </p>
-
-            <ContentBox type="definition" title={<span>Definition 1.3-1 (第三種不完全楕円積分)</span>}>
-                <p>
-                    母数（modulus）<InlineMath math="k" />（<InlineMath math="0 < k < 1" />）および、特性（characteristic）と呼ばれるパラメータ <InlineMath math="n" /> に対して、<b>第三種不完全楕円積分（incomplete elliptic integral of the third kind）</b> <InlineMath math="\Pi(n; \varphi, k)" /> を以下で定義する。
-                </p>
-                <BlockMath math="\Pi(n; \varphi, k) = \int_0^\varphi \frac{d\theta}{(1-n\sin^2\theta)\sqrt{1-k^2\sin^2\theta}}" />
+            <ContentBox type="definition" title="Definition 1.3-1 (第三種楕円積分)">
+                <p><InlineMath math="0 \le k < 1" />、<InlineMath math="n < 1" /> とする。次の積分を<b>第三種楕円積分</b>という。</p>
+                <BlockMath math="\Pi(\varphi, n, k) = \int_0^{\varphi}\frac{d\theta}{(1 - n\sin^2\theta)\Delta(\theta)}" />
+                <p>ここで <InlineMath math="\Delta(\theta) = \sqrt{1 - k^2\sin^2\theta}" /> である。<InlineMath math="\varphi = \pi/2" /> のときの値を <InlineMath math="\Pi(n, k)" /> と書き、<InlineMath math="n" /> を<b>特性（characteristic）</b>という。</p>
             </ContentBox>
 
-            <p>
-                ここで新たに導入されたパラメータ <InlineMath math="n" /> は、被積分関数の特異点の位置を制御する役割を持っています。この定義が前節の第一種楕円積分とどのようにつながるか、具体的な例で確認してみましょう。
-            </p>
+            <ContentBox type="example" title={<span>Example 1.3-1 (母数が <InlineMath math="0" /> の場合)</span>}>
+                <p><InlineMath math="k = 0" /> では <InlineMath math="t = \tan\theta" /> の置換により</p>
+                <BlockMath math="\Pi(n, 0) = \int_0^\infty\frac{dt}{1 + (1 - n)t^2} = \frac{\pi}{2\sqrt{1 - n}}" />
+                <p>となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">符号の取り方は文献によって異なり、分母を <InlineMath math="1 + n\sin^2\theta" /> とする流儀もあります。特別な特性では、第三種は他の2種に帰着します。</p>
 
-            <ContentBox type="example" title="Example 1.3-1">
-                <p>
-                    特性パラメータ <InlineMath math="n = 0" /> のとき、第三種楕円積分の被積分関数における分母の因子 <InlineMath math="1-n\sin^2\theta" /> は <InlineMath math="1" /> となる。したがって、
-                </p>
-                <BlockMath math="\Pi(0; \varphi, k) = \int_0^\varphi \frac{d\theta}{\sqrt{1-k^2\sin^2\theta}} = F(\varphi, k)" />
-                <p>
-                    となり、第一種不完全楕円積分に帰着する。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.3-1 (他の二種との関係)">
+                <p><InlineMath math="0 < k < 1" /> のとき、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \Pi(0, k) &= K(k) \\ \Pi(k^2, k) &= \frac{E(k)}{1 - k^2} \end{aligned}" />
             </ContentBox>
 
-            <p>
-                このように、第三種楕円積分は第一種楕円積分を特別な場合として含む、より一般的な形をしています。しかし、複素解析の視点から見ると、両者には決定的な違いがあります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>第1式は定義そのものである。第2式の左辺は <InlineMath math="\displaystyle \int_0^{\pi/2}d\theta/\Delta^3" /> であり、これは Proposition 1.2-2 の証明で示した値 <InlineMath math="E/k'^2" /> に等しい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">特性が <InlineMath math="0" /> に近いときは、級数として第一種・第二種からの補正を読み取れます。</p>
 
-            <ContentBox type="remark" title="特異性の違いと複素解析的意味">
-                <p>
-                    第三種楕円積分の被積分関数は、<InlineMath math="\sin^2\theta = 1/n" /> となる点で単極（simple pole）を持ちます。第一種および第二種楕円積分が持つ特異性は分岐点（branch point）に由来するもののみですが、第三種楕円積分はこの単極の存在により、積分経路上で対数特異性（logarithmic singularity）を生じます。後述するリーマン面上の微分の理論（4-2 複素解析IIで扱う内容）においては、第三種楕円積分は「留数の和が0となるような単極を持つアーベル微分」に対応しており、第一種（正則微分）や第二種（留数を持たない極を持つ微分）とは本質的に異なる解析的性質を持っています。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.3-2 (特性に関する展開)">
+                <p><InlineMath math="|n| < 1" />、<InlineMath math="0 < k < 1" /> で <InlineMath math="\displaystyle \Pi(n, k) = \sum_{m=0}^\infty n^mS_m" /> と展開でき、はじめの2項は次で与えられる。</p>
+                <BlockMath math="S_0 = K, \quad S_1 = \frac{K - E}{k^2}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\displaystyle (1 - n\sin^2\theta)^{-1} = \sum n^m\sin^{2m}\theta" /> は一様収束するので項別積分でき、<InlineMath math="\displaystyle S_m = \int_0^{\pi/2}\sin^{2m}\theta/\Delta\,d\theta" /> である。<InlineMath math="S_0 = K" /> は明らかである。<InlineMath math="S_1" /> は <InlineMath math="k^2\sin^2\theta = 1 - \Delta^2" /> を使うと <InlineMath math="(K - E)/k^2" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">一般の <InlineMath math="S_m" /> も、部分積分による漸化式で <InlineMath math="K" /> と <InlineMath math="E" /> の1次結合になります。</p>
+
+            <ContentBox type="example" title="Example 1.3-2 (小さい特性での近似)">
+                <p><InlineMath math="k^2 = 1/2" /> では <InlineMath math="K \approx 1.8541" />、<InlineMath math="E \approx 1.3506" /> なので <InlineMath math="S_1 \approx 1.0069" /> である。<InlineMath math="n = 0.1" /> のとき <InlineMath math="\Pi \approx 1.855 + 0.101 \approx 1.955" /> が1次の近似となる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">三種の楕円積分の関係</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">微分形式としての分類</h2>
+            <p className="leading-relaxed">3種類の違いは、曲線 <InlineMath math="y^2 = (1 - x^2)(1 - k^2x^2)" /> の上の微分形式の特異点を見ると明確になります。</p>
 
-            <p>
-                さて、なぜこの特定の3種類の積分（第一種、第二種、第三種）だけが特別扱いされるのでしょうか。その理由は、アドリアン＝マリ・ルジャンドル（Adrien-Marie Legendre）による以下の画期的な分類定理にあります。
-            </p>
-
-            <ContentBox type="remark" title="ルジャンドルの分類">
-                <p>
-                    <InlineMath math="R(x, y)" /> を <InlineMath math="x" /> と <InlineMath math="y" /> の任意の有理関数とし、<InlineMath math="P(x)" /> を重根を持たない実係数の3次または4次多項式とする。このとき、任意の楕円積分
-                </p>
-                <BlockMath math="\int R(x, \sqrt{P(x)})\,dx" />
-                <p>
-                    は、適切な変数変換を行うことで、初等関数（有理関数や対数関数など）と、第一種、第二種、および第三種のルジャンドル標準形（楕円積分）の線形結合に必ず分解できる。
-                </p>
+            <ContentBox type="definition" title="Definition 1.3-2 (アーベル微分の種類)">
+                <p>コンパクトリーマン面の有理型1形式のうち、正則なものを<b>第一種</b>、極をもつがすべての留数が <InlineMath math="0" /> のものを<b>第二種</b>、<InlineMath math="0" /> でない留数をもつものを<b>第三種</b>のアーベル微分という。</p>
             </ContentBox>
 
-            <p>
-                この分類により、どんなに複雑な楕円積分であっても、本質的にはこれまで学んだ3つの標準形に帰着させることができることがわかります。最後に、歴史的に重要であったレムニスケートの弧長積分が、実際に第一種楕円積分に帰着される様子を計算してみましょう。
-            </p>
+            <ContentBox type="example" title="Example 1.3-3 (球面の場合)">
+                <p><InlineMath math="\hat{\mathbb{C}}" /> には <InlineMath math="0" /> でない第一種微分がない。<InlineMath math="dz" /> は <InlineMath math="\infty" /> に2位の極をもち留数が <InlineMath math="0" /> なので第二種、<InlineMath math="dz/z" /> は <InlineMath math="0" /> と <InlineMath math="\infty" /> に留数 <InlineMath math="\pm1" /> をもつので第三種である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">楕円積分の3つの標準形は、ちょうどこの分類に対応します。</p>
 
-            <ContentBox type="example" title="Example 1.3-2">
-                <p>
-                    ガウスが研究したレムニスケート積分
-                </p>
-                <BlockMath math="I = \int_0^x \frac{dt}{\sqrt{1-t^4}}" />
-                <p>
-                    を変数変換によってルジャンドル標準形に帰着させる。
-                </p>
-                <p>
-                    まず、<InlineMath math="t = \cos\varphi" /> はここでは適さないため、<InlineMath math="t = \sqrt{2}\sin\theta / \sqrt{1+\sin^2\theta}" /> といった複雑な変換も知られているが、より直接的には <InlineMath math="u = t^2" /> とおくなどの工夫がなされる。標準的な帰着として、母数 <InlineMath math="k = 1/\sqrt{2}" /> を用いて、
-                </p>
-                <BlockMath math="\int_0^1 \frac{dt}{\sqrt{1-t^4}} = \frac{1}{\sqrt{2}} K\left(\frac{1}{\sqrt{2}}\right)" />
-                <p>
-                    のように第一種楕円積分 <InlineMath math="F" /> を用いて表される。被積分関数の分母 <InlineMath math="\sqrt{1-t^4} = \sqrt{(1-t^2)(1+t^2)}" /> の構造が、変数変換を経て <InlineMath math="\sqrt{1-k^2\sin^2\theta}" /> を導出する。このように、具体的な幾何学的積分は標準形を計算することで値が評価できる。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.3-1 (楕円積分と微分の種類)">
+                <p><InlineMath math="0 < k < 1" />、<InlineMath math="n \ne 0, 1, k^2" /> とする。曲線 <InlineMath math="y^2 = (1 - x^2)(1 - k^2x^2)" /> をコンパクト化した面で、次が成り立つ。</p>
+                <p>(1) <InlineMath math="dx/y" /> は第一種である。</p>
+                <p>(2) <InlineMath math="k^2x^2\,dx/y" /> は第二種である。</p>
+                <p>(3) <InlineMath math="dx/((1 - nx^2)y)" /> は第三種である。</p>
             </ContentBox>
 
-            <p>
-                以上で、ルジャンドルによる楕円積分の三種の正規形が出揃いました。次節では、これらの積分の「逆関数」を考えるという、ガウスやアーベルによる全く新しい視点（反転問題）を導入し、楕円関数論の真の幕開けへと進みます。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>分岐点 <InlineMath math="x = \pm1, \pm1/k" /> では <InlineMath math="y" /> が局所座標で、<InlineMath math="x" /> の変化は <InlineMath math="y^2" /> の程度だから、3つの形式は正則である。無限遠の2点では <InlineMath math="x = 1/t" /> とおくと <InlineMath math="y = \pm kt^{-2}h(t)" />（<InlineMath math="h" /> は偶関数で <InlineMath math="h(0) = \pm1" />）で、<InlineMath math="dx/y = \mp dt/(kh(t))" /> は正則となる。これで (1) が示された。(2) の形式はこれに <InlineMath math="k^2/t^2" /> を掛けたもので、2位の極をもつが、<InlineMath math="h" /> が偶関数なので <InlineMath math="t^{-1}" /> の項はない。(3) は <InlineMath math="x^2 = 1/n" /> となる4点に1位の極をもち、その点で <InlineMath math="y \ne 0" /> だから留数は <InlineMath math="0" /> でない。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">留数の有無は、原始関数に対数的な特異性が現れるかどうかを表しています。</p>
+
+            <ContentBox type="remark" title="なぜ3種類で十分か">
+                <p>任意の有理型1形式は、第三種の微分で留数を打ち消し、第二種の微分で極の主要部を打ち消すと、最後に第一種の微分が残ります。楕円積分の3つの標準形への帰着は、この一般的な分解を、種数 <InlineMath math="1" /> の曲線で具体的に書いたものです。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>第三種不完全楕円積分 <InlineMath math="\Pi(n; \varphi, k)" /> は、特性パラメータ <InlineMath math="n" /> を持ち、被積分関数に単極由来の対数特異性を含む。</li>
-                    <li><InlineMath math="n = 0" /> の場合、第三種楕円積分は第一種楕円積分に一致する。</li>
-                    <li>ルジャンドルの分類定理により、任意の楕円積分は有理関数部分と、第一種・第二種・第三種の標準形の線形結合に分解できる。</li>
+                    <li>第三種楕円積分 <InlineMath math="\Pi(n, k)" /> は、特性 <InlineMath math="n" /> をもつ（Definition 1.3-1）。</li>
+                    <li><InlineMath math="n = 0, k^2" /> では第一種・第二種に帰着し、<InlineMath math="n" /> の展開係数も <InlineMath math="K, E" /> で書ける（Proposition 1.3-1、Proposition 1.3-2）。</li>
+                    <li>3つの標準形は、正則、留数なし、留数ありの微分形式に対応する（Theorem 1.3-1）。</li>
                 </ul>
             </ContentBox>
         </section>

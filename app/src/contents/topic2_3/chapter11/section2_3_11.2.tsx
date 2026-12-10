@@ -122,7 +122,7 @@ export default function IntegrationBySubstitution() {
             </ContentBox>
 
             <ContentBox type="remark" title="多変数の変数変換">
-                <p>置換関数の微分可能性、単調性、端点の対応は、置換積分を使うときに確認すべき点です。多変数関数の変数変換公式（ヤコビアン）は 2-2 微分積分学II で扱います。</p>
+                <p>置換関数の微分可能性、単調性、端点の対応は、置換積分を使うときに確認すべき点です。多変数関数の変数変換公式（ヤコビアン）は微分積分学で扱います。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§11.2 のまとめ">

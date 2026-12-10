@@ -27,7 +27,7 @@ export default function ExamplesOfBanachSpaces() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="(f_n)" /> を <InlineMath math="\ell^\infty(S)" /> のコーシー列とする。<InlineMath math="|f_m(s) - f_n(s)| \le \|f_m - f_n\|_\infty" /> なので、各 <InlineMath math="s" /> で <InlineMath math="(f_n(s))" /> は <InlineMath math="\mathbb{K}" /> のコーシー列であり、極限 <InlineMath math="f(s)" /> が存在する。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="m, n \ge N" /> で <InlineMath math="\|f_m - f_n\|_\infty \le \varepsilon" /> とする。<InlineMath math="m \to \infty" /> とすると、すべての <InlineMath math="s" /> で <InlineMath math="|f(s) - f_n(s)| \le \varepsilon" /> となる。よって <InlineMath math="f - f_n" /> は有界で <InlineMath math="f \in \ell^\infty(S)" /> であり、<InlineMath math="\|f - f_n\|_\infty \le \varepsilon" /> である。</p>
-                <p><InlineMath math="C_b(S)" /> の元の一様極限は連続なので（2-3 実解析）、<InlineMath math="C_b(S)" /> は閉部分空間である。Proposition 2.1-1 (1) より完備である。</p>
+                <p>次に <InlineMath math="f_n \in C_b(S)" /> が <InlineMath math="\|f_n - f\|_\infty \to 0" /> を満たすとする。<InlineMath math="s_0 \in S" /> と <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="\|f_n - f\|_\infty < \varepsilon/3" /> となる <InlineMath math="n" /> をとる。<InlineMath math="f_n" /> は連続なので、<InlineMath math="s_0" /> のある近傍で <InlineMath math="|f_n(s) - f_n(s_0)| < \varepsilon/3" /> である。この近傍で <InlineMath math="|f(s) - f(s_0)| < \varepsilon" /> となるので、<InlineMath math="f" /> は連続である。よって <InlineMath math="C_b(S)" /> は閉部分空間で、Proposition 2.1-1 (1) より完備である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -51,7 +51,7 @@ export default function ExamplesOfBanachSpaces() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">一般の測度空間の <InlineMath math="L^p" /> の完備性は、3-3 測度論で学んだリース＝フィッシャーの定理です。ここでは、本質的に有界な関数の空間を含めて確認します。</p>
+            <p className="leading-relaxed">一般の測度空間の <InlineMath math="L^p" /> の完備性は、測度論のリース＝フィッシャーの定理です。ここでは、本質的に有界な関数の空間を含めて確認します。</p>
 
             <ContentBox type="definition" title="Definition 2.2-2 (本質的有界関数の空間)">
                 <p>測度空間 <InlineMath math="(\Omega, \mathcal{F}, \mu)" /> 上の可測関数 <InlineMath math="f" /> に対して、<b>本質的上限（essential supremum）</b>を</p>

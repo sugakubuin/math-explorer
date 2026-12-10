@@ -109,7 +109,7 @@ export default function Exercises3_4_Chapter8() {
                         <p>である（交差項 <InlineMath math="2y\int wG_{\kappa t}(w)\,dw" /> は奇関数の積分で 0）。</p>
                         <p className="mt-4"><b>Step 2（フビニの定理の適用）</b>：Step 1 より</p>
                         <BlockMath math="\begin{aligned} &\int\!\!\int x^2G_{\kappa t}(x - y)|f(y)|\,dy\,dx \\ &= \int(y^2 + 2\kappa t)|f(y)|\,dy < \infty \end{aligned}" />
-                        <p>であり、<InlineMath math="|x| \le 1 + x^2" /> から1次の場合も絶対可積分である。よって積分の順序を交換できる（3-3 測度論）。</p>
+                        <p>であり、<InlineMath math="|x| \le 1 + x^2" /> から1次の場合も絶対可積分である。よって積分の順序を交換できる（測度論）。</p>
                         <p className="mt-4"><b>Step 3（計算）</b>：順序を交換すると</p>
                         <BlockMath math="\begin{aligned} \int x^2u\,dx &= \int f(y)\Big(\int x^2G_{\kappa t}(x - y)\,dx\Big)dy \\ &= \int(y^2 + 2\kappa t)f(y)\,dy \end{aligned}" />
                         <p>であり、1次のモーメントも同様に <InlineMath math="\int yf(y)\,dy" /> となる。熱の重心は動かず、広がり（2次モーメント）は時間に比例して増える。</p>

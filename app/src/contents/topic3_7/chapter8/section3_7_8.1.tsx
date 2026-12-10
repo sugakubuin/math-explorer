@@ -115,7 +115,7 @@ export default function BorelCantelliLemmas() {
             </p>
 
             <ContentBox type="remark" title="コルモゴロフの 0-1 法則">
-                <p>独立な確率変数列 <InlineMath math="X_1, X_2, \ldots" /> について、有限個の <InlineMath math="X_n" /> の値を変えても起こるかどうかが変わらない事象を末尾事象といいます。「<InlineMath math="X_n = n" /> が無限回起こる」や「<InlineMath math="\bar{X}_n" /> が収束する」は末尾事象です。コルモゴロフの 0-1 法則によれば、独立列の末尾事象の確率は 0 か 1 のどちらかです。ボレル＝カンテリの補題は、その確率が 0 と 1 のどちらであるかを判定する具体的な基準とみることができます。0-1 法則の証明は確率論II（4-18）で扱います。</p>
+                <p>独立な確率変数列 <InlineMath math="X_1, X_2, \ldots" /> について、有限個の <InlineMath math="X_n" /> の値を変えても起こるかどうかが変わらない事象を末尾事象といいます。「<InlineMath math="X_n = n" /> が無限回起こる」や「<InlineMath math="\bar{X}_n" /> が収束する」は末尾事象です。コルモゴロフの 0-1 法則によれば、独立列の末尾事象の確率は 0 か 1 のどちらかです。ボレル＝カンテリの補題は、その確率が 0 と 1 のどちらであるかを判定する具体的な基準とみることができます。0-1 法則の証明はより進んだ確率論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§8.1 のまとめ">

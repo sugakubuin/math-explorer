@@ -126,7 +126,7 @@ export default function PerfectFields() {
             </p>
 
             <ContentBox type="remark" title="不完全体と非分離拡大">
-                <p>本コースで主に扱う <InlineMath math="\mathbb{Q}" /> とその拡大、および有限体は、すべて完全体です。したがって分離性の仮定は、これらの体の上では自動的に満たされます。一方、<InlineMath math="\mathbb{F}_p(t)" /> のような不完全体の上では、<InlineMath math="\mathbb{F}_p(t^{1/p})/\mathbb{F}_p(t)" /> のように、どの元も（基礎体の元を除いて）分離的でない拡大（純非分離拡大）が現れます。代数拡大を分離的な部分と純非分離的な部分に分解する理論は、代数幾何学などで重要になり、4-11 体論II で扱います。</p>
+                <p>本コースで主に扱う <InlineMath math="\mathbb{Q}" /> とその拡大、および有限体は、すべて完全体です。したがって分離性の仮定は、これらの体の上では自動的に満たされます。一方、<InlineMath math="\mathbb{F}_p(t)" /> のような不完全体の上では、<InlineMath math="\mathbb{F}_p(t^{1/p})/\mathbb{F}_p(t)" /> のように、どの元も（基礎体の元を除いて）分離的でない拡大（純非分離拡大）が現れます。代数拡大を分離的な部分と純非分離的な部分に分解する理論は、代数幾何学などで重要になり、より進んだ体論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

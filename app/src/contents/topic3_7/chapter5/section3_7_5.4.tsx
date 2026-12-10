@@ -134,7 +134,7 @@ export default function ConditionalDistribution() {
             </p>
 
             <ContentBox type="remark" title="正則条件付き分布の存在とベイズ統計">
-                <p><InlineMath math="X" /> の値域が <InlineMath math="\mathbb{R}" />（より一般に完備可分距離空間）であれば、任意の <InlineMath math="Y" /> について正則条件付き分布が存在し、<InlineMath math="Y" /> の分布についてほとんどいたるところ一意に定まります。証明には、有理数での分布関数の値を可算個そろえて選び、分布関数の特徴づけ（Theorem 2.2-3）を使います。詳しくは確率論II（4-18）で扱います。ベイズ統計では、パラメータ <InlineMath math="\theta" /> を確率変数とみなし、データ <InlineMath math="D" /> が与えられたときの <InlineMath math="\theta" /> の正則条件付き分布を事後分布とよびます。条件付き密度の公式 <InlineMath math="f(\theta \mid d) = f(d \mid \theta)f(\theta)/f(d)" /> は、ベイズの定理（Theorem 1.4-2）の密度版です。</p>
+                <p><InlineMath math="X" /> の値域が <InlineMath math="\mathbb{R}" />（より一般に完備可分距離空間）であれば、任意の <InlineMath math="Y" /> について正則条件付き分布が存在し、<InlineMath math="Y" /> の分布についてほとんどいたるところ一意に定まります。証明には、有理数での分布関数の値を可算個そろえて選び、分布関数の特徴づけ（Theorem 2.2-3）を使います。詳しくはより進んだ確率論で扱います。ベイズ統計では、パラメータ <InlineMath math="\theta" /> を確率変数とみなし、データ <InlineMath math="D" /> が与えられたときの <InlineMath math="\theta" /> の正則条件付き分布を事後分布とよびます。条件付き密度の公式 <InlineMath math="f(\theta \mid d) = f(d \mid \theta)f(\theta)/f(d)" /> は、ベイズの定理（Theorem 1.4-2）の密度版です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.4 のまとめ">

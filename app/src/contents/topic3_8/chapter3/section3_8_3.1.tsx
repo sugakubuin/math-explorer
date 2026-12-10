@@ -60,7 +60,7 @@ export default function CauchysTheorem() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                コーシーの定理は、小さい位数の群を分類する出発点にもなります。2-8 群論I では位数 5 以下の群を分類しました（2-8 群論I の Corollary 3.3-1）。次は位数 6 です。
+                コーシーの定理は、小さい位数の群を分類する出発点にもなります。位数 5 以下の群の分類は基本的な結果です（2-8 群論I の Corollary 3.3-1）。次は位数 6 です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.1-1 (位数 6 の群)">

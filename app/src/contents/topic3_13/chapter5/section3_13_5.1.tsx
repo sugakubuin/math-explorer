@@ -62,7 +62,7 @@ export default function SectionSpheresAndDimensions() {
             </p>
 
             <ContentBox type="example" title="Example 5.1-2 (球面の基本群の比較)">
-                <p><InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> であるが、<InlineMath math="n \geqq 2" /> では <InlineMath math="\pi_1(S^n) = 1" /> である。したがって、<InlineMath math="S^1" /> と <InlineMath math="S^n" />（<InlineMath math="n \geqq 2" />）は、ホモトピー同値でなく（Corollary 2.3-1）、特に同相でない。また、<InlineMath math="S^2" /> と <InlineMath math="S^3" /> の基本群は等しいが、これだけでは両者を区別できない。区別するには、ホモロジー群（4-9 代数的トポロジー）を用いる。</p>
+                <p><InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> であるが、<InlineMath math="n \geqq 2" /> では <InlineMath math="\pi_1(S^n) = 1" /> である。したがって、<InlineMath math="S^1" /> と <InlineMath math="S^n" />（<InlineMath math="n \geqq 2" />）は、ホモトピー同値でなく（Corollary 2.3-1）、特に同相でない。また、<InlineMath math="S^2" /> と <InlineMath math="S^3" /> の基本群は等しいが、これだけでは両者を区別できない。区別するには、ホモロジー群（代数的トポロジー）を用いる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -57,7 +57,7 @@ export default function FrechetSpaces() {
                 <BlockMath math="p_{m,k}(f) = \sup_x |x^m f^{(k)}(x)|" />
                 <p>が有限なもの全体を<b>急減少関数の空間（Schwartz space）</b> <InlineMath math="\mathcal{S}(\mathbb{R})" /> という。<InlineMath math="e^{-x^2}" /> は属し、<InlineMath math="1/(1+x^2)" /> は属さない。<InlineMath math="\mathcal{S}" /> はフレシェ空間である。</p>
             </ContentBox>
-            <p className="leading-relaxed">急減少関数の空間では、微分と多項式の掛け算がともに連続です。フーリエ変換はこの2つを入れ替えるので、<InlineMath math="\mathcal{S}" /> から <InlineMath math="\mathcal{S}" /> への連続な全単射になります。完備性は、各 <InlineMath math="x^mf_n^{(k)}" /> の一様収束から Theorem 11.2-2 と同様に示せます。</p>
+            <p className="leading-relaxed">急減少関数の空間では、微分と多項式の掛け算がともに連続です。完備性は、各 <InlineMath math="x^mf_n^{(k)}" /> の一様収束から Theorem 11.2-2 と同様に示せます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -75,7 +75,7 @@ export default function FrechetSpaces() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">開写像定理と閉グラフ定理も、同じくベールの定理を使って、フレシェ空間で成り立つことが知られています。</p>
+            <p className="leading-relaxed">一様有界性原理は、汎関数の列を扱うときの基本になります。まず1つの汎関数の例を見ます。</p>
 
             <ContentBox type="example" title="Example 11.2-3 (超関数の位数)">
                 <p><InlineMath math="C^\infty[0,1]" /> 上の連続な線形汎関数 <InlineMath math="u" /> は、Theorem 11.1-1 より <InlineMath math="|u(f)| \le Cp_k(f)" /> を満たす。最小の <InlineMath math="k" /> を <InlineMath math="u" /> の<b>位数</b>という。<InlineMath math="u(f) = f'(1/2)" /> の位数は <InlineMath math="1" /> である。</p>
@@ -88,7 +88,7 @@ export default function FrechetSpaces() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="核型空間">
-                <p><InlineMath math="C^\infty[0,1]" /> や <InlineMath math="\mathcal{S}" /> では、有界な閉集合がコンパクトになります。無限次元のノルム空間では起こらない性質です。これらは<b>核型空間（nuclear space）</b>と呼ばれる族に属し、グロタンディークがテンソル積の理論の中で導入しました。</p>
+                <p><InlineMath math="C^\infty[0,1]" /> や <InlineMath math="\mathcal{S}" /> では、有界な閉集合がコンパクトになります。無限次元のノルム空間では起こらない性質です。これらは<b>核型空間（nuclear space）</b>と呼ばれる族に属し、グロタンディークがテンソル積の理論の中で導入しました。また、開写像定理と閉グラフ定理もフレシェ空間で成り立ちます。<InlineMath math="\mathcal{S}" /> の上ではフーリエ変換（フーリエ解析）が連続な全単射になり、超関数の理論の土台になります。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

@@ -149,7 +149,7 @@ export default function CompactnessOfProductsAndTychonoff() {
             <ContentBox type="remark" title="選択公理との関わり">
                 <p>
                     チコノフの定理（Tychonoff's theorem）は、<b>選択公理（axiom of choice）</b>と同値であることが知られています（ケリー、1950年）。
-                    トポロジーの定理が集合論の根本的な公理と結びついている深い例であり、関数解析学などで弱位相のコンパクト性を示す際の基礎になっています（4-1 関数解析）。
+                    トポロジーの定理が集合論の根本的な公理と結びついている深い例であり、関数解析学などで弱位相のコンパクト性を示す際の基礎になっています（関数解析）。
                 </p>
             </ContentBox>
 

@@ -118,7 +118,7 @@ export default function SieveOfEratosthenesAndPrimeDistribution() {
                 <p>この定理の証明には複素関数論が本質的に必要であり、本講義の範囲を大きく超える。ここでは証明の骨格だけを述べる。</p>
                 <p className="mt-2">出発点はオイラーの積公式</p>
                 <BlockMath math="\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p} \frac{1}{1 - p^{-s}} \quad (s > 1)" />
-                <p className="mt-2">であり、これは算術の基本定理（Theorem 3.2-2）を解析的に言い換えたものである。リーマンのゼータ関数 <InlineMath math="\zeta(s)" /> を複素数 <InlineMath math="s" /> の関数として拡張し、その対数微分を通して素数の個数を積分で表す。核心は、<InlineMath math="\zeta(s)" /> が直線 <InlineMath math="\mathrm{Re}\, s = 1" /> 上に零点をもたないことを示す点にある。1896年にアダマールとド・ラ・ヴァレ・プサンがそれぞれ独立にこれを示し、素数定理を証明した。詳細は 5-9 解析的数論で扱う。</p>
+                <p className="mt-2">であり、これは算術の基本定理（Theorem 3.2-2）を解析的に言い換えたものである。リーマンのゼータ関数 <InlineMath math="\zeta(s)" /> を複素数 <InlineMath math="s" /> の関数として拡張し、その対数微分を通して素数の個数を積分で表す。核心は、<InlineMath math="\zeta(s)" /> が直線 <InlineMath math="\mathrm{Re}\, s = 1" /> 上に零点をもたないことを示す点にある。1896年にアダマールとド・ラ・ヴァレ・プサンがそれぞれ独立にこれを示し、素数定理を証明した。詳細は解析的数論で扱う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

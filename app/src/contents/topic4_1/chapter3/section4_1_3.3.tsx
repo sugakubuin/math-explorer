@@ -28,7 +28,7 @@ export default function ExamplesOfBoundedOperators() {
             <ContentBox type="example" title="Example 3.3-1 (2次行列)">
                 <p>第1行が <InlineMath math="(1, -2)" />、第2行が <InlineMath math="(3, 4)" /> の行列では、行の絶対値和は <InlineMath math="3" /> と <InlineMath math="7" /> なので、<InlineMath math="\|\cdot\|_\infty" /> に関する作用素ノルムは <InlineMath math="7" /> である。<InlineMath math="x = (1, 1)" /> で達成される。</p>
             </ContentBox>
-            <p className="leading-relaxed">ユークリッドノルム <InlineMath math="\|\cdot\|_2" /> に関する作用素ノルムは、2-1 線形代数学II の特異値分解から、最大特異値になります。無限次元の数列空間では、ずらしの作用素が重要です。</p>
+            <p className="leading-relaxed">ユークリッドノルム <InlineMath math="\|\cdot\|_2" /> に関する作用素ノルムは、線形代数学の特異値分解から、最大特異値になります。無限次元の数列空間では、ずらしの作用素が重要です。</p>
 
             <ContentBox type="example" title="Example 3.3-2 (シフト作用素)">
                 <p><InlineMath math="\ell^2" /> 上で<b>右シフト（right shift）</b>と<b>左シフト（left shift）</b>を</p>

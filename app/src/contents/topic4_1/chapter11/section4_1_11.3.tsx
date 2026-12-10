@@ -50,7 +50,7 @@ export default function LocallyConvexDuality() {
             <p className="leading-relaxed">局所凸性の仮定がどれほど重要かを、例で見ておきます。</p>
 
             <ContentBox type="example" title="Example 11.3-1 (双対が自明な空間)">
-                <p>局所凸性がないと汎関数がないことがある。<InlineMath math="0 < p < 1" /> の <InlineMath math="L^p(0,1)" /> は、距離 <InlineMath math="\int|f-g|^p" /> で位相ベクトル空間になるが、凸な開集合は空集合と全体だけで、連続な線形汎関数は <InlineMath math="0" /> だけである。</p>
+                <p>局所凸性がないと汎関数がないことがある。<InlineMath math="0 < p < 1" /> の <InlineMath math="L^p(0,1)" /> は、距離 <InlineMath math="\int|f-g|^p" /> で位相ベクトル空間になるが、凸な開集合は空集合と全体だけである。実際、<InlineMath math="0" /> を含む凸開集合 <InlineMath math="U" /> はある <InlineMath math="\{\int |g|^p < r\}" /> を含む。<InlineMath math="f \in L^p" /> に対し <InlineMath math="(0,1)" /> を <InlineMath math="\int |f|^p" /> が等分される <InlineMath math="n" /> 個の区間 <InlineMath math="I_k" /> に分け、<InlineMath math="g_k = n f 1_{I_k}" /> とすると、<InlineMath math="\int |g_k|^p = n^{p-1}\int |f|^p" /> である。<InlineMath math="n" /> が大きければ <InlineMath math="g_k \in U" /> で、<InlineMath math="f = (g_1 + \cdots + g_n)/n \in U" /> となる。したがって連続な線形汎関数 <InlineMath math="F" /> では <InlineMath math="\{|F| < 1\}" /> が全体になり、<InlineMath math="F = 0" /> である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

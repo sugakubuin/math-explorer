@@ -133,7 +133,7 @@ export default function DominatedConvergence() {
             </p>
 
             <ContentBox type="remark" title="優関数の存在が本質的であること">
-                <p>Example 3.6-3 が示すように、各点収束だけでは積分の収束は保証されません。優関数の存在は、「質量が逃げない」ことを保証する条件です。ただし、優関数は必要条件ではありません。確率論では、より弱い<b>一様可積分性</b> <InlineMath math="\displaystyle \lim_{M \to \infty} \sup_n \int_{\{|f_n| > M\}} |f_n| = 0" /> を仮定すれば、有限測度空間で概収束（あるいは測度収束）から <InlineMath math="L^1" /> 収束が従うことが示されます（ヴィタリの収束定理、3-7 確率論I）。</p>
+                <p>Example 3.6-3 が示すように、各点収束だけでは積分の収束は保証されません。優関数の存在は、「質量が逃げない」ことを保証する条件です。ただし、優関数は必要条件ではありません。確率論では、より弱い<b>一様可積分性</b> <InlineMath math="\displaystyle \lim_{M \to \infty} \sup_n \int_{\{|f_n| > M\}} |f_n| = 0" /> を仮定すれば、有限測度空間で概収束（あるいは測度収束）から <InlineMath math="L^1" /> 収束が従うことが示されます（ヴィタリの収束定理、確率論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.6 のまとめ">

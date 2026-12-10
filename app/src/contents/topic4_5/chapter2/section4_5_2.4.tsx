@@ -2,136 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function IndicatorFunctionsAndConstraints() {
+export default function ExtremePointsAndMinkowskiWeyl() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、凸解析において制約付き最適化問題を扱うための強力なツールである<b>指示関数（indicator function）</b>について解説します。指示関数を用いることで、集合の制約を関数の値（無限大）として表現し、制約付き問題を無制約問題の枠組みで統一的に扱うことが可能になります。これは凸解析特有の重要なアプローチです。
-            </p>
+            <p className="leading-relaxed">三角形は、3つの頂点の凸包です。一般の凸集合でも、「これ以上分解できない点」から全体を復元できるでしょうか。また多面体は、不等式による表示と、頂点と方向による表示の両方をもちます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">端点と面</h2>
 
-            <p>
-                まず、指示関数を定義し、その関数としての凸性と集合の凸性の関係について考察します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.4-1 (指示関数)">
-                <p>
-                    <InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="C" /> に対して、<b>指示関数（indicator function）</b> <InlineMath math="\delta_C : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> を次のように定義する。
-                </p>
-                <BlockMath math="\delta_C(x) = \begin{cases} 0 & (x \in C) \\ +\infty & (x \notin C) \end{cases}" />
+            <ContentBox type="definition" title="Definition 2.4-1 (端点・面)">
+                <p>凸集合 <InlineMath math="C" /> の点 <InlineMath math="x" /> が、<InlineMath math="x = (y+z)/2" />、<InlineMath math="y, z \in C" /> ならば <InlineMath math="y = z = x" /> を満たすとき、<InlineMath math="x" /> を<b>端点（extreme point）</b>という。凸部分集合 <InlineMath math="F \subset C" /> が、「<InlineMath math="C" /> の2点を結ぶ開線分が <InlineMath math="F" /> と交われば、その2点は <InlineMath math="F" /> に属する」を満たすとき、<InlineMath math="F" /> を <InlineMath math="C" /> の<b>面（face）</b>という。端点の全体を <InlineMath math="\mathrm{ext}\,C" /> と書く。</p>
             </ContentBox>
 
-            <p>
-                この定義により、ある点が集合 <InlineMath math="C" /> に属しているかどうかの幾何学的な条件が、拡張実数値関数の関数値として表現されます。次に、この関数が凸関数となるための条件を確認します。
-            </p>
+            <ContentBox type="example" title="Example 2.4-1 (正方形と円板)">
+                <p>正方形の端点は4つの頂点で、面は、空集合、頂点、辺、正方形全体である。閉円板の端点は円周上のすべての点である。開円板や半空間には端点がない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">支持超平面で切り取った部分は面になります。実際、<InlineMath math="C" /> 上で <InlineMath math="\langle a, y\rangle \le \beta" /> のとき、<InlineMath math="F = C \cap \{\langle a, y\rangle = \beta\}" /> の点が開線分の内部にあれば、両端でも等号が必要です。また、面の端点はもとの集合の端点です。</p>
 
-            <ContentBox type="proposition" title="Proposition 2.4-1">
-                <p>
-                    集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> が凸集合であることと、その指示関数 <InlineMath math="\delta_C" /> が凸関数であることは同値である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.4-1 (ミンコフスキーの定理)">
+                <p>コンパクト凸集合 <InlineMath math="C" /> は、その端点の凸包に一致する。</p>
+                <BlockMath math="C = \mathrm{conv}(\mathrm{ext}\,C)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="\delta_C" /> が凸関数であるとは、任意の <InlineMath math="x, y \in \mathbb{R}^n" /> と <InlineMath math="\lambda \in [0,1]" /> に対して、以下の凸不等式が成り立つことである。
-                </p>
-                <BlockMath math="\delta_C(\lambda x + (1-\lambda)y) \leq \lambda \delta_C(x) + (1-\lambda)\delta_C(y)" />
-                <p>
-                    もし <InlineMath math="x \notin C" /> または <InlineMath math="y \notin C" /> ならば、右辺は <InlineMath math="+\infty" /> となり不等式は自明に成り立つ。したがって、<InlineMath math="x, y \in C" /> の場合のみを考えればよい。このとき <InlineMath math="\delta_C(x) = \delta_C(y) = 0" /> であるから、右辺は <InlineMath math="0" /> となる。
-                </p>
-                <p>
-                    不等式が成立するためには、<InlineMath math="\delta_C(\lambda x + (1-\lambda)y) \leq 0" /> でなければならない。指示関数の値域は <InlineMath math="\{0, +\infty\}" /> であるため、これは <InlineMath math="\delta_C(\lambda x + (1-\lambda)y) = 0" />、すなわち <InlineMath math="\lambda x + (1-\lambda)y \in C" /> であることと同値である。
-                </p>
-                <p>
-                    この条件はまさに集合 <InlineMath math="C" /> が凸集合であることの定義そのものである。よって、<InlineMath math="C" /> が凸集合であることと <InlineMath math="\delta_C" /> が凸関数であることは同値である。
-                </p>
+                <p><InlineMath math="\dim C" /> に関する帰納法で示す。次元が <InlineMath math="0" /> ならば明らかである。<InlineMath math="x \in C \setminus \mathrm{ri}\,C" /> とする。<InlineMath math="\mathrm{aff}\,C" /> の中で Corollary 2.2-2 を使うと、<InlineMath math="x" /> を通り <InlineMath math="C" /> を含まない支持超平面がある。それで切り取った面は、次元の低いコンパクト凸集合である。帰納法の仮定より、<InlineMath math="x" /> はその面の端点、したがって <InlineMath math="C" /> の端点の凸結合である。</p>
+                <p>次に <InlineMath math="x \in \mathrm{ri}\,C" /> とする。<InlineMath math="x" /> を通り <InlineMath math="\mathrm{aff}\,C" /> に含まれる直線は、<InlineMath math="C" /> と線分で交わる。その両端は <InlineMath math="\mathrm{ri}\,C" /> に属さないので、前半より端点の凸包に属する。よって <InlineMath math="x" /> も属する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                具体例として、最適化問題の制約でよく現れる非負直交象限の指示関数を確認しましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.4-1">
-                <p>
-                    非負直交象限 <InlineMath math="\mathbb{R}^n_+ = \{x \in \mathbb{R}^n \mid x_i \geq 0 \ (\forall i)\}" /> は凸集合である（Example 1.2-2 参照）。したがって、その指示関数 <InlineMath math="\delta_{\mathbb{R}^n_+}" /> は凸関数である。具体的には次のように表される。
-                </p>
-                <BlockMath math="\delta_{\mathbb{R}^n_+}(x) = \begin{cases} 0 & (x_i \geq 0 \ \text{for all } i) \\ +\infty & (\text{otherwise}) \end{cases}" />
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">制約付き最適化への応用</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">多面体の端点</h2>
+            <p className="leading-relaxed">多面体では、端点は有限個です。点 <InlineMath math="x" /> で等号が成り立つ制約を、有効な制約といいます。</p>
 
-            <p>
-                指示関数の最も重要な役割は、制約付き最適化問題を制約のない問題（無制約問題）に変換することです。これにより、アルゴリズムの導出や最適性条件の記述が大幅に簡略化されます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.4-2">
-                <p>
-                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> と部分集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> を考える。制約付き最小化問題
-                </p>
-                <BlockMath math="\min_{x \in C} f(x)" />
-                <p>
-                    は、次の無制約最小化問題と同値である。
-                </p>
-                <BlockMath math="\min_{x \in \mathbb{R}^n} \{f(x) + \delta_C(x)\}" />
+            <ContentBox type="proposition" title="Proposition 2.4-1 (多面体の端点の判定)">
+                <p><InlineMath math="P = \{x \mid \langle a_i, x\rangle \le b_i\ (i \le m)\}" /> の点 <InlineMath math="x" /> が端点であることは、有効な制約の <InlineMath math="a_i" /> が <InlineMath math="\mathbb{R}^n" /> を張ることと同値である。とくに端点は有限個である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    関数 <InlineMath math="g(x) = f(x) + \delta_C(x)" /> を考える。<InlineMath math="\delta_C(x)" /> の定義により、
-                </p>
-                <BlockMath math="g(x) = \begin{cases} f(x) & (x \in C) \\ +\infty & (x \notin C) \end{cases}" />
-                <p>
-                    となる。<InlineMath math="x \notin C" /> のときは <InlineMath math="g(x) = +\infty" /> となるため、<InlineMath math="g" /> の最小値を探索する過程で <InlineMath math="C" /> の外の点が選ばれることはない（ただし <InlineMath math="f" /> が <InlineMath math="C" /> 上で <InlineMath math="+\infty" /> を取らないと仮定する）。したがって、<InlineMath math="\mathbb{R}^n" /> 全体での <InlineMath math="g(x)" /> の最小化は、<InlineMath math="C" /> 内での <InlineMath math="f(x)" /> の最小化と完全に一致し、最適解の集合も一致する。
-                </p>
+                <p>有効な <InlineMath math="a_i" /> が <InlineMath math="\mathbb{R}^n" /> を張らないとする。それらすべてに直交する <InlineMath math="d \ne 0" /> があり、小さい <InlineMath math="\varepsilon > 0" /> で <InlineMath math="x \pm \varepsilon d \in P" /> となるので、<InlineMath math="x" /> は端点でない。逆に張るとする。<InlineMath math="x = (y+z)/2" />、<InlineMath math="y, z \in P" /> ならば、有効な <InlineMath math="i" /> で <InlineMath math="\langle a_i, y\rangle = \langle a_i, z\rangle = b_i" /> となる。<InlineMath math="\langle a_i, y - x\rangle = 0" /> より <InlineMath math="y = x" /> である。端点は、有効な制約が定める連立方程式のただ1つの解なので、制約の選び方の数以下である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この判定法で、確率単体の端点を決定します。</p>
 
-            <p>
-                この同値性により、幾何学的な「集合による制約」が、解析的な「関数の項」として目的関数に組み込まれました。この結果が具体的にどのように利用されるかを見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.4-2">
-                <p>
-                    次の 1 次元の制約付き最適化問題を考える。
-                </p>
-                <BlockMath math="\min_{x \geq 0} (x^2 - 2x)" />
-                <p>
-                    制約集合は区間 <InlineMath math="C = [0, \infty)" /> である。Proposition 2.4-2 を用いると、この問題は指示関数 <InlineMath math="\delta_{[0, \infty)}" /> を用いて次のように無制約問題として書き換えられる。
-                </p>
-                <BlockMath math="\min_{x \in \mathbb{R}} \{x^2 - 2x + \delta_{[0, \infty)}(x)\}" />
-                <p>
-                    この形にすることで、最適解 <InlineMath math="x^*" /> は劣微分を用いた最適性条件（フェルマの規則）
-                </p>
-                <BlockMath math="0 \in \partial(f + \delta_C)(x^*)" />
-                <p>
-                    の形に帰着できる（劣微分の和の公式については Chapter 3 で詳しく扱います）。
-                </p>
+            <ContentBox type="example" title="Example 2.4-2 (単体の端点)">
+                <p>確率単体 <InlineMath math="\Delta_n" /> の端点は、単位ベクトル <InlineMath math="e_1, \ldots, e_n" /> である。端点では、<InlineMath math="\displaystyle \sum x_i = 1" /> と合わせて <InlineMath math="n" /> 個の1次独立な制約が有効になる必要があり、<InlineMath math="n-1" /> 個の成分が <InlineMath math="0" /> になるからである。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="凸解析における双対構造">
-                <p>
-                    確率論などにおける通常の指示関数（条件を満たすと 1、満たさないと 0 を取る関数）と異なり、凸解析における指示関数は <InlineMath math="0" /> と <InlineMath math="+\infty" /> を値に持ちます。これはコスト最小化の枠組みでペナルティを課すためです。
-                </p>
-                <p>
-                    さらに重要な点として、指示関数の共役関数（ルジャンドル変換）を計算すると、それは集合 <InlineMath math="C" /> の<b>サポート関数 <InlineMath math="\sigma_C" /></b> に一致することが知られています（§4.2 で証明します）。この対応関係は、凸集合の幾何学的性質と凸関数の解析的性質を結ぶ、凸解析の中心的な双対構造の一つです。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">ミンコフスキー＝ワイルの定理</h2>
+            <p className="leading-relaxed">多面体は不等式で定義しました。点と方向で生成する表示と同値であることを示します。鍵は、変数を1つずつ消去する方法です。</p>
+
+            <ContentBox type="lemma" title="Lemma 2.4-1 (フーリエ＝モツキンの消去法)">
+                <p>多面体の、座標を落とす射影による像は多面体である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>変数 <InlineMath math="(x, t) \in \mathbb{R}^k \times \mathbb{R}" /> の不等式系から <InlineMath math="t" /> を消去できればよい。不等式を <InlineMath math="t" /> の係数の符号で分け、<InlineMath math="t \le u_i(x)" />、<InlineMath math="t \ge l_j(x)" />、<InlineMath math="t" /> を含まないもの、の形にする（<InlineMath math="u_i, l_j" /> は1次式）。ある <InlineMath math="t" /> がすべてを満たすことは、<InlineMath math="t" /> を含まない不等式と、すべての組の <InlineMath math="l_j(x) \le u_i(x)" /> が成り立つことと同値である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">次の定理で、2つの表示が一致します。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.4-2 (ミンコフスキー＝ワイルの定理)">
+                <p>集合 <InlineMath math="P \subset \mathbb{R}^n" /> について、次は同値である。</p>
+                <p>(1) <InlineMath math="P" /> は多面体である。</p>
+                <p>(2) 有限集合 <InlineMath math="V, R" /> により、次のように書ける。</p>
+                <BlockMath math="P = \mathrm{conv}\,V + \mathrm{cone}\,R" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(2)<InlineMath math="\Rightarrow" />(1): <InlineMath math="\displaystyle x = \sum\lambda_i v_i + \sum\mu_j r_j" />、<InlineMath math="\lambda, \mu \ge 0" />、<InlineMath math="\displaystyle \sum\lambda_i = 1" /> は、<InlineMath math="(x, \lambda, \mu)" /> の多面体を定める。<InlineMath math="P" /> はその射影なので、Lemma 2.4-1 より多面体である。とくに有限生成錐は多面体である。</p>
+                <p>(1)<InlineMath math="\Rightarrow" />(2): <InlineMath math="P = \{x \mid Ax \le b\}" /> に対し、錐 <InlineMath math="L = \{(x, t) \mid Ax - tb \le 0,\ t \ge 0\}" /> を考える。<InlineMath math="L" /> は <InlineMath math="Bz \le 0" /> の形で、<InlineMath math="B" /> の行の凸錐包を <InlineMath math="M" /> とすると <InlineMath math="L = M^\circ" /> である。<InlineMath math="M" /> は前半より多面体であり、錐なので右辺を <InlineMath math="0" /> にできて <InlineMath math="M = \{w \mid Cw \le 0\}" /> と書ける。<InlineMath math="C" /> の行の凸錐包を <InlineMath math="N" /> とすると <InlineMath math="M = N^\circ" /> である。Theorem 2.2-3 と Lemma 2.3-1 より <InlineMath math="L = N^{\circ\circ} = N" /> なので、<InlineMath math="L" /> は有限生成である。生成元を第 <InlineMath math="n+1" /> 成分が <InlineMath math="1" /> か <InlineMath math="0" /> になるように正規化し、<InlineMath math="t = 1" /> の切り口を見れば、(2) の表示を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">有界な場合は、方向の部分が不要になります。</p>
+
+            <ContentBox type="corollary" title="Corollary 2.4-1 (有界な多面体)">
+                <p>有界な多面体は、有限個の端点の凸包である。逆に有限個の点の凸包は多面体である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>有界な多面体はコンパクト凸集合なので、Theorem 2.4-1 と Proposition 2.4-1 より、有限個の端点の凸包である。逆は Theorem 2.4-2 で <InlineMath math="R = \emptyset" /> とした場合である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="線形計画は頂点を調べればよい">
+                <p>コンパクトな多面体上の1次関数は、Corollary 2.4-1 より、どこかの端点で最大になります。シンプレックス法は、この端点を辺に沿ってたどるアルゴリズムです。有界でない多面体では、<InlineMath math="\mathrm{cone}\,R" /> の部分が「無限に伸びる方向」を表します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>集合 <InlineMath math="C" /> の指示関数 <InlineMath math="\delta_C" /> は、<InlineMath math="x \in C" /> で <InlineMath math="0" />、<InlineMath math="x \notin C" /> で <InlineMath math="+\infty" /> をとる拡張実数値関数である。</li>
-                    <li><InlineMath math="C" /> が凸集合であることと、<InlineMath math="\delta_C" /> が凸関数であることは同値である。</li>
-                    <li>制約付き最適化問題 <InlineMath math="\min_{x \in C} f(x)" /> は、指示関数を加えた無制約問題 <InlineMath math="\min_x \{f(x) + \delta_C(x)\}" /> と同値になる。これにより制約を関数の一部として扱える。</li>
+                    <li>コンパクト凸集合は、端点の凸包である（Theorem 2.4-1）。</li>
+                    <li>多面体の端点は、有効な制約が全空間を張る点で、有限個である（Proposition 2.4-1）。</li>
+                    <li>多面体は、有限個の点の凸包と有限生成錐の和として表せる集合である（Theorem 2.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

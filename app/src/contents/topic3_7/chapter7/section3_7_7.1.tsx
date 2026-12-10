@@ -48,7 +48,7 @@ export default function CharacteristicFunctionBasics() {
             </p>
 
             <ContentBox type="remark" title="フーリエ変換との関係">
-                <p><InlineMath math="X" /> が密度 <InlineMath math="f" /> をもつなら <InlineMath math="\varphi_X(t) = \int e^{itx}f(x)\,dx" /> であり、これは <InlineMath math="f" /> のフーリエ変換（3-4 フーリエ解析）です。ただし、解析学では <InlineMath math="e^{-ixt}" /> を使い、<InlineMath math="2\pi" /> の因子の付け方も文献により異なるので、公式を引用するときは符号と定数に注意が必要です。モーメント母関数と違って特性関数は常に存在するので、すべての分布を同じ方法で扱えます。その代わり、複素数値関数を扱う必要があります。</p>
+                <p><InlineMath math="X" /> が密度 <InlineMath math="f" /> をもつなら <InlineMath math="\varphi_X(t) = \int e^{itx}f(x)\,dx" /> であり、これは <InlineMath math="f" /> のフーリエ変換（フーリエ解析）です。ただし、解析学では <InlineMath math="e^{-ixt}" /> を使い、<InlineMath math="2\pi" /> の因子の付け方も文献により異なるので、公式を引用するときは符号と定数に注意が必要です。モーメント母関数と違って特性関数は常に存在するので、すべての分布を同じ方法で扱えます。その代わり、複素数値関数を扱う必要があります。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -96,7 +96,7 @@ export default function CharacteristicFunctionBasics() {
             <h2 className="text-2xl font-bold mt-8 mb-6">正規分布の特性関数</h2>
 
             <p className="leading-relaxed">
-                中心極限定理で最も重要なのは、正規分布の特性関数です。積分を直接計算する代わりに、特性関数が満たす微分方程式を導きます。微分と積分の交換には、3-3 測度論の積分記号下の微分（3-3 Theorem 3.6-2）を使います。
+                中心極限定理で最も重要なのは、正規分布の特性関数です。積分を直接計算する代わりに、特性関数が満たす微分方程式を導きます。微分と積分の交換には、測度論の積分記号下の微分（3-3 Theorem 3.6-2）を使います。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.1-2 (標準正規分布の特性関数)">

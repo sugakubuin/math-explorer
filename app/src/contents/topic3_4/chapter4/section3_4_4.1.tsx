@@ -64,7 +64,7 @@ export default function SchwartzSpaceSection() {
             </p>
 
             <ContentBox type="remark" title="シュワルツ空間が良い空間である理由">
-                <p>シュワルツ空間では、微分、多項式倍、そして次に示すフーリエ変換が、すべて空間の中で閉じています。そのため、反転公式や畳み込み定理などを、可積分性の条件を気にせずに自由に組み合わせられます。また <InlineMath math="\mathcal{S}" /> は <InlineMath math="L^p" />（<InlineMath math="1 \le p < \infty" />）で稠密なので（コンパクト台の滑らかな関数が稠密であることによる、3-3 測度論）、<InlineMath math="\mathcal{S}" /> で示した等式を極限によって <InlineMath math="L^p" /> に拡張できます。§3.4 のプランシュレルの定理も、この方針で示すことができます。</p>
+                <p>シュワルツ空間では、微分、多項式倍、そして次に示すフーリエ変換が、すべて空間の中で閉じています。そのため、反転公式や畳み込み定理などを、可積分性の条件を気にせずに自由に組み合わせられます。また <InlineMath math="\mathcal{S}" /> は <InlineMath math="L^p" />（<InlineMath math="1 \le p < \infty" />）で稠密なので（コンパクト台の滑らかな関数が稠密であることによる、測度論）、<InlineMath math="\mathcal{S}" /> で示した等式を極限によって <InlineMath math="L^p" /> に拡張できます。§3.4 のプランシュレルの定理も、この方針で示すことができます。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

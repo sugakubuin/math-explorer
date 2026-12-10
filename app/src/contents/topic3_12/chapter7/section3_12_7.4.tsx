@@ -6,7 +6,7 @@ export default function ConstantCurvatureGeometries() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                この章の最後に、曲率が <InlineMath math="0, 1, -1" /> の 3 つの幾何、すなわちユークリッド平面、球面、双曲平面を並べて比較します。余弦定理や、三角形の面積の公式が、曲率 <InlineMath math="K" /> を含む 1 つの式にまとめられることを見ます。この見方は、曲面や多様体の微分幾何学（3-14、4-7）への入り口になります。
+                この章の最後に、曲率が <InlineMath math="0, 1, -1" /> の 3 つの幾何、すなわちユークリッド平面、球面、双曲平面を並べて比較します。余弦定理や、三角形の面積の公式が、曲率 <InlineMath math="K" /> を含む 1 つの式にまとめられることを見ます。この見方は、曲面や多様体の微分幾何学への入り口になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -18,7 +18,7 @@ export default function ConstantCurvatureGeometries() {
             </p>
 
             <ContentBox type="definition" title="Definition 7.4-1 (定曲率空間)">
-                <p>曲率 <InlineMath math="K = 0" /> のユークリッド平面 <InlineMath math="\mathbb{R}^2" />、曲率 <InlineMath math="K = 1/R^2 > 0" /> の半径 <InlineMath math="R" /> の球面、曲率 <InlineMath math="K = -1/R^2 < 0" /> の双曲平面（§6.3 の距離を <InlineMath math="R" /> 倍したもの）を、<b>定曲率空間（space of constant curvature）</b>という。ガウス曲率の定義は、3-14 で扱う。</p>
+                <p>曲率 <InlineMath math="K = 0" /> のユークリッド平面 <InlineMath math="\mathbb{R}^2" />、曲率 <InlineMath math="K = 1/R^2 > 0" /> の半径 <InlineMath math="R" /> の球面、曲率 <InlineMath math="K = -1/R^2 < 0" /> の双曲平面（§6.3 の距離を <InlineMath math="R" /> 倍したもの）を、<b>定曲率空間（space of constant curvature）</b>という。ガウス曲率の定義は、曲面の微分幾何学で扱う。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.4-1 (比較表)">
@@ -111,7 +111,7 @@ export default function ConstantCurvatureGeometries() {
             </p>
 
             <ContentBox type="remark" title="微分幾何への接続">
-                <p>ガウス曲率は、曲面の第一基本形式（長さの測り方）だけから決まります（ガウスのテオレマ・エグレギウム）。一般の曲面上の測地三角形に対しては、内角の和と面積の関係が、曲率の積分を含む形のガウス・ボネの公式になります。これらは、微分幾何 I（3-14）で曲面の曲率とガウス・ボネの定理として、微分幾何 II（4-7）でリーマン多様体の曲率と一様化定理として学びます。平面上の定曲率の幾何は、これらの理論の特別な場合として統一されます。</p>
+                <p>ガウス曲率は、曲面の第一基本形式（長さの測り方）だけから決まります（ガウスのテオレマ・エグレギウム）。一般の曲面上の測地三角形に対しては、内角の和と面積の関係が、曲率の積分を含む形のガウス・ボネの公式になります。これらは、曲面の微分幾何学では曲面の曲率とガウス・ボネの定理として、リーマン幾何学ではリーマン多様体の曲率として発展します。平面上の定曲率の幾何は、これらの理論の特別な場合として統一されます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

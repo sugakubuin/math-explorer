@@ -123,7 +123,7 @@ export default function FundamentalTheoremOfCalculus() {
 
 
             <ContentBox type="remark" title="導関数に対する基本定理とルベーグ積分">
-                <p>導関数が有界でない場合も含めて、微分積分学の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は 3-3 測度論で扱います。</p>
+                <p>導関数が有界でない場合も含めて、微分積分学の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は測度論で扱います。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">

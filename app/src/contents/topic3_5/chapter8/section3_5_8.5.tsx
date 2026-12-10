@@ -75,7 +75,7 @@ export default function GreensFunction() {
                 <BlockMath math="G(x, y) = \frac{1}{2\pi}\big(\log|y - x| - \log|y - x^*|\big)" />
                 <p>とおく。<InlineMath math="x^*" /> は領域の外にあるので第 2 項は調和で、<InlineMath math="y_2 = 0" /> では <InlineMath math="|y - x| = |y - x^*|" /> なので <InlineMath math="G = 0" /> である。外向き法線は <InlineMath math="-y_2" /> 方向で、<InlineMath math="y_2 = 0" /> において</p>
                 <BlockMath math="\begin{aligned} -\frac{\partial G}{\partial y_2} &= -\frac{1}{2\pi}\Big(\frac{-x_2}{|y - x|^2} - \frac{x_2}{|y - x|^2}\Big) \\ &= \frac{x_2}{\pi|y - x|^2} \end{aligned}" />
-                <p>である。これは上半平面のポアソン核で、フーリエ解析（3-4）でフーリエ変換から求めたものと一致する。</p>
+                <p>である。これは上半平面のポアソン核で、フーリエ解析でフーリエ変換から求めたものと一致する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.5-4 (単位円板のグリーン関数)">
@@ -91,7 +91,7 @@ export default function GreensFunction() {
             </p>
 
             <ContentBox type="remark" title="グリーン関数の普遍性">
-                <p>グリーン関数は、境界条件を満たす系に点 <InlineMath math="x" /> で単位の入力を与えたときの応答です。線形な系なら、一般の入力に対する応答は点入力の応答の重ね合わせになります。同じ考え方は常微分方程式の境界値問題のグリーン関数（§5.4）や、量子力学の伝播関数、電磁気学の遅延ポテンシャルにも現れます。これらは数理物理学（A-17）で扱います。</p>
+                <p>グリーン関数は、境界条件を満たす系に点 <InlineMath math="x" /> で単位の入力を与えたときの応答です。線形な系なら、一般の入力に対する応答は点入力の応答の重ね合わせになります。同じ考え方は常微分方程式の境界値問題のグリーン関数（§5.4）や、量子力学の伝播関数、電磁気学の遅延ポテンシャルにも現れます。これらは数理物理学で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§8.5 のまとめ">

@@ -124,7 +124,7 @@ export default function GroupExtensions() {
             </p>
 
             <ContentBox type="remark" title="拡大の分類とコホモロジー">
-                <p>有限群の拡大 <InlineMath math="1 \to N \to G \to Q \to 1" /> で <InlineMath math="|N|" /> と <InlineMath math="|Q|" /> が互いに素なら、拡大は必ず分裂します（シューア＝ツァッセンハウスの定理）。Example 4.4-2 や Example 4.4-4 で分裂しない拡大が現れたのは、<InlineMath math="|N|" /> と <InlineMath math="|Q|" /> がともに 2 の冪だったからです。<InlineMath math="N" /> がアーベル群の場合、与えられた作用をもつ拡大の同型類は、群のコホモロジー <InlineMath math="H^2(Q, N)" /> で分類されます。これは 5-13 ホモロジー代数で扱います。</p>
+                <p>有限群の拡大 <InlineMath math="1 \to N \to G \to Q \to 1" /> で <InlineMath math="|N|" /> と <InlineMath math="|Q|" /> が互いに素なら、拡大は必ず分裂します（シューア＝ツァッセンハウスの定理）。Example 4.4-2 や Example 4.4-4 で分裂しない拡大が現れたのは、<InlineMath math="|N|" /> と <InlineMath math="|Q|" /> がともに 2 の冪だったからです。<InlineMath math="N" /> がアーベル群の場合、与えられた作用をもつ拡大の同型類は、群のコホモロジー <InlineMath math="H^2(Q, N)" /> で分類されます。これはホモロジー代数で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">

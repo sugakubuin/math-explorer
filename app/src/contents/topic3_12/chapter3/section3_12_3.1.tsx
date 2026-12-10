@@ -6,7 +6,7 @@ export default function ConicStandardFormsAndClassification() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                楕円・放物線・双曲線は、古代ギリシャ以来、円錐曲線として研究されてきました。座標を導入すると、これらは 2 変数の 2 次方程式の解集合として統一的に扱えます。この節では、2-1 線形代数学II で学んだ二次形式の対角化（Theorem 12.3-1）とシルベスターの慣性法則（Theorem 12.4-1）を使って、平面の 2 次曲線を合同変換によって標準形に直し、判別式で分類します。
+                楕円・放物線・双曲線は、古代ギリシャ以来、円錐曲線として研究されてきました。座標を導入すると、これらは 2 変数の 2 次方程式の解集合として統一的に扱えます。この節では、線形代数学の二次形式の対角化（Theorem 12.3-1）とシルベスターの慣性法則（Theorem 12.4-1）を使って、平面の 2 次曲線を合同変換によって標準形に直し、判別式で分類します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -46,7 +46,7 @@ export default function SectionTraceInvariance() {
             <ContentBox type="proof" title="Proof">
                 <p>Corollary 6.1-1 の証明より <InlineMath math="\displaystyle \Phi^{-1}(f) = \sum_{i, j} a_{ij}\, e^j \otimes e_i" /> であり、縮約すると</p>
                 <BlockMath math="\mathrm{tr} f = \sum_{i, j} a_{ij}\, e^j(e_i) = \sum_{i, j} a_{ij}\, \delta^j_i = \sum_i a_{ii}" />
-                <p>となる。また <InlineMath math="a_{ii} = e^i(f(e_i))" /> である。<InlineMath math="P^{-1}AP" /> は同じ <InlineMath math="f" /> の別の基底に関する表現行列であり（2-1 §3.5）、<InlineMath math="\mathrm{tr} f" /> は基底によらずに定義されているので、どちらの対角成分の和も <InlineMath math="\mathrm{tr} f" /> に等しい。</p>
+                <p>となる。また <InlineMath math="a_{ii} = e^i(f(e_i))" /> である。<InlineMath math="P^{-1}AP" /> は同じ <InlineMath math="f" /> の別の基底に関する表現行列であり（2-1 線形代数学II §3.5）、<InlineMath math="\mathrm{tr} f" /> は基底によらずに定義されているので、どちらの対角成分の和も <InlineMath math="\mathrm{tr} f" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -140,7 +140,7 @@ export default function SectionTraceInvariance() {
             </p>
 
             <ContentBox type="remark" title="トレースの応用">
-                <p>Proposition 6.2-1 (2) より、交換子 <InlineMath math="AB - BA" /> のトレースは常に <InlineMath math="0" /> です。逆に、トレースが <InlineMath math="0" /> の行列は交換子の和として書けることが知られており、その全体 <InlineMath math="\mathfrak{sl}_n" /> は交換子を積とするリー代数の基本的な例です。また、群 <InlineMath math="G" /> の表現 <InlineMath math="\rho : G \to GL(V)" /> に対して <InlineMath math="\chi(g) = \mathrm{tr}\, \rho(g)" /> を<b>指標</b>といいます。トレースは基底によらないので、指標は表現の同型類だけで決まり、表現の分類の強力な道具になります（表現論I（4-15））。</p>
+                <p>Proposition 6.2-1 (2) より、交換子 <InlineMath math="AB - BA" /> のトレースは常に <InlineMath math="0" /> です。逆に、トレースが <InlineMath math="0" /> の行列は交換子の和として書けることが知られており、その全体 <InlineMath math="\mathfrak{sl}_n" /> は交換子を積とするリー代数の基本的な例です。また、群 <InlineMath math="G" /> の表現 <InlineMath math="\rho : G \to GL(V)" /> に対して <InlineMath math="\chi(g) = \mathrm{tr}\, \rho(g)" /> を<b>指標</b>といいます。トレースは基底によらないので、指標は表現の同型類だけで決まり、表現の分類の強力な道具になります（表現論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.2 のまとめ">

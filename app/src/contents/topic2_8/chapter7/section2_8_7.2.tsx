@@ -121,7 +121,7 @@ export default function AlternatingGroups() {
             </p>
 
             <ContentBox type="remark" title="ラグランジュの定理の逆の反例">
-                <p>ラグランジュの定理より、部分群の位数は群の位数の約数です。しかしその逆、「<InlineMath math="|G|" /> の約数 <InlineMath math="d" /> ごとに位数 <InlineMath math="d" /> の部分群がある」は一般には成り立たず、<InlineMath math="A_4" /> は <InlineMath math="12" /> の約数 <InlineMath math="6" /> に対して位数 <InlineMath math="6" /> の部分群をもたない最小の例です。巡回群やアーベル群では逆が成り立ち、また <InlineMath math="d" /> が素数冪のときには一般の有限群でも成り立ちます（シローの定理、3-8 群論II）。</p>
+                <p>ラグランジュの定理より、部分群の位数は群の位数の約数です。しかしその逆、「<InlineMath math="|G|" /> の約数 <InlineMath math="d" /> ごとに位数 <InlineMath math="d" /> の部分群がある」は一般には成り立たず、<InlineMath math="A_4" /> は <InlineMath math="12" /> の約数 <InlineMath math="6" /> に対して位数 <InlineMath math="6" /> の部分群をもたない最小の例です。巡回群やアーベル群では逆が成り立ち、また <InlineMath math="d" /> が素数冪のときには一般の有限群でも成り立ちます（シローの定理、発展的な群論）。</p>
 
             </ContentBox>
 
@@ -233,7 +233,7 @@ export default function AlternatingGroups() {
             </p>
 
             <ContentBox type="remark" title="正二十面体の回転群">
-                <p>正二十面体を自分自身に重ねる回転全体は位数 <InlineMath math="60" /> の群をなし、<InlineMath math="A_5" /> と同型であることが知られています。回転軸のうち、互いに直交する 3 本ずつの組が 5 組あり、各回転はこの 5 組を偶置換として入れ替えます。位数 <InlineMath math="60" /> の <InlineMath math="A_5" /> は最小の非可換単純群であり、5 次方程式が一般には根号で解けないというアーベル＝ルフィニの定理も、Corollary 7.2-1 の <InlineMath math="S_5" /> の非可解性に基づいています（3-10 体論I）。</p>
+                <p>正二十面体を自分自身に重ねる回転全体は位数 <InlineMath math="60" /> の群をなし、<InlineMath math="A_5" /> と同型であることが知られています。回転軸のうち、互いに直交する 3 本ずつの組が 5 組あり、各回転はこの 5 組を偶置換として入れ替えます。位数 <InlineMath math="60" /> の <InlineMath math="A_5" /> は最小の非可換単純群であり、5 次方程式が一般には根号で解けないというアーベル＝ルフィニの定理も、Corollary 7.2-1 の <InlineMath math="S_5" /> の非可解性に基づいています（体論）。</p>
 
             </ContentBox>
 

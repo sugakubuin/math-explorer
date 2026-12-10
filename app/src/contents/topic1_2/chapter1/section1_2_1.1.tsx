@@ -17,8 +17,8 @@ export default function LimitOfSequence() {
                 <p className="mt-2">
                     その根底にある概念が<strong>極限</strong>（limit）です。
                     「限りなく近づく」という直感を数学的に厳密に扱う道具を、本章で整えます。
-                    1-2 微分積分学Iでは <InlineMath math="\varepsilon\text{-}\delta" /> 論法は用いず、計算と直感を重視します。
-                    厳密な理論は2-2 微分積分学II、2-3 実解析で扱います。
+                    微分積分学では <InlineMath math="\varepsilon\text{-}\delta" /> 論法は用いず、計算と直感を重視します。
+                    厳密な理論は実解析などのより進んだ解析学で扱います。
                 </p>
             </div>
 

@@ -150,6 +150,7 @@ Each exercise file should contain approximately **10 problems** (8–12 is accep
 - **Complete solutions**: Every solution MUST show the full derivation, not just the final answer.
 - **Rigor and Detail**: Solutions MUST be mathematically rigorous and provide detailed, step-by-step reasoning. For improper integrals, this includes defining the contour, justifying why integrals over certain paths vanish, and showing the limit process clearly.
 - **Reference definitions/theorems**: Solutions should explicitly cite which definition, theorem, or proposition is being used (e.g., "Definition 1.1-3 より" or "Theorem 1.4-1 を用いて").
+- **Only covered facts**: A solution may use as known only what is actually covered in this topic (up to this chapter) or in its prerequisite topics, recursively. If another fact is needed, prove it in the solution, add it to the section content (see `AGENT_CONTENT_GUIDE.md` §5), or change the problem.
 - **Remark references**: Always refer to Remarks using the section number (e.g., "§1.1 備考より"). Never use numeric labels like "Remark 1.1-1" as they do not exist in the section files.
 - **Proof-based Problems (Advanced)**: Every problem in the `advanced` category MUST be a rigorous proof problem. The question should be phrased as "〜を証明せよ" (Prove that...) or "〜を示せ" (Show that...). The solution must follow a logical sequence and conclude with a right-aligned `\square`:
   ```tsx
@@ -165,6 +166,7 @@ A problem statement MUST be answerable from mathematical knowledge alone. The le
 - This does NOT forbid problems about the claim of a theorem or definition. Asking the learner to state or prove that claim is allowed. 確認問題 should prefer questions that ask for a definition or a basic property (§3.3).
 - A parenthetical citation at the **end** of the problem is allowed, for example 「…を示せ。（Theorem 3.4-1）」. The sentence before the parenthesis must already contain the claim.
 - Citations inside `ExerciseSolution` are unchanged: solutions still name the definition or theorem they use (§3.2, §3.4).
+- Name other subjects without topic ID or course numeral (「測度論の優収束定理」, not 「3-3 測度論の優収束定理」), and do not assume the reader studied them on this site. A topic ID is used only when citing a specific label, chapter, or section of another topic (`3-3 測度論の Theorem 3.4-1`). See `AGENT_CONTENT_GUIDE.md` §5.
 
 避けるべき例：
 ```tsx
@@ -273,10 +275,12 @@ After creating exercise content, the agent MUST verify the following.
 - [ ] **Complete solutions**: Every problem has a full derivation inside `ExerciseSolution`, not just a final answer.
 - [ ] **Rigor**: Solutions provide detailed, mathematically rigorous reasoning (e.g. limit processes, path estimations for integrals) (§3.4).
 - [ ] **Proof end marks**: All proof-type solutions end with `\square` right-aligned.
+- [ ] **Only covered facts**: No solution relies on a fact that is covered neither in this topic nor in its prerequisite topics (§3.4).
 - [ ] **Theorem/definition references**: Solutions cite specific definitions or theorems by label (e.g., "Definition 1.1-3 より").
 - [ ] **Remark references**: Solutions refer to remarks using the section number (`§1.1 備考 より`) and do NOT use numeric labels like `Remark 1.1-1`.
 - [ ] **Mobile-friendly math**: Long formulas use `aligned` or are split into multiple blocks. No `<BlockMath>` line or `aligned` row is longer than about 40 rendered characters. Comma-separated parallel formulas longer than about 35 characters are on separate rows (§4).
 - [ ] **Bolding & Math Syntax**: No `**` bolding (use `<b>`); no `$` math (use `<InlineMath>`). A search for `@@` and `**` finds nothing.
 - [ ] **Tone consistency**: Problem statements use 常体 imperative ("求めよ", "示せ"); solutions use 常体.
 - [ ] **Natural Japanese wording**: The running term is the one most commonly used in Japanese (write 長方形, not 矩形).
+- [ ] **Subject references**: No topic ID or course numeral appears except in a citation of a specific label, chapter, or section (§3.5).
 - [ ] **Self-contained statements**: Problem text states the mathematical claim itself. It does not say 「Theorem … によると」. A trailing 「（Theorem …）」 is allowed. 確認問題 prefer definitions and basic properties (§3.5).

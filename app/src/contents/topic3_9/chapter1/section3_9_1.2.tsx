@@ -14,7 +14,7 @@ export default function RingExamples() {
             <h2 className="text-2xl font-bold mt-8 mb-6">数の環と剰余類環</h2>
 
             <p className="leading-relaxed">
-                最初に、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の演算が代表元の取り方によらないことを確かめます。加法については剰余群（2-8 群論I）として既に分かっているので、乗法が問題になります。
+                最初に、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の演算が代表元の取り方によらないことを確かめます。加法については剰余群（群論）として既に分かっているので、乗法が問題になります。
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 1.2-1 (<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の環構造)</span>}>
@@ -98,7 +98,7 @@ export default function RingExamples() {
             </p>
 
             <ContentBox type="remark" title="可換環と非可換環の 2 つの流れ">
-                <p>数の環、剰余類環、多項式環、関数環は可換環であり、その理論は整数論や代数幾何学の基礎として 4-12 可換環論へ発展します。本コースでも第 2 章から第 11 章までは主に可換環を扱います。一方、行列環や四元数（§1.4）は非可換環の代表で、第 12 章では行列環を基本単位として非可換環の構造を調べます。</p>
+                <p>数の環、剰余類環、多項式環、関数環は可換環であり、その理論は整数論や代数幾何学の基礎として可換環論へ発展します。本コースでも第 2 章から第 11 章までは主に可換環を扱います。一方、行列環や四元数（§1.4）は非可換環の代表で、第 12 章では行列環を基本単位として非可換環の構造を調べます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

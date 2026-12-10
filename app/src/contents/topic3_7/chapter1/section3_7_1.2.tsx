@@ -6,7 +6,7 @@ export default function SigmaAlgebrasAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                §1.1 の有限加法族は有限回の集合演算で閉じていますが、「いつかは表が出る」や「無限回起こる」のような事象は、可算無限回の演算で作られます。この節では、可算回の演算で閉じた集合族である <InlineMath math="\sigma" />-加法族を導入し、それが確率を定義する事象の範囲を決めることを見ます。さらに、集合族が生成する <InlineMath math="\sigma" />-加法族と、実数の上のボレル <InlineMath math="\sigma" />-加法族を扱います。内容は 3-3 測度論 Chapter 1 と同じですが、ここでは確率論の言葉で見直します。
+                §1.1 の有限加法族は有限回の集合演算で閉じていますが、「いつかは表が出る」や「無限回起こる」のような事象は、可算無限回の演算で作られます。この節では、可算回の演算で閉じた集合族である <InlineMath math="\sigma" />-加法族を導入し、それが確率を定義する事象の範囲を決めることを見ます。さらに、集合族が生成する <InlineMath math="\sigma" />-加法族と、実数の上のボレル <InlineMath math="\sigma" />-加法族を扱います。内容は3-3 測度論 Chapter 1 と同じですが、ここでは確率論の言葉で見直します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -63,7 +63,7 @@ export default function SigmaAlgebrasAndExamples() {
             </p>
 
             <ContentBox type="remark" title="可算和を要求する理由">
-                <p>Example 1.1-3 の「いつかは表が出る」や、§1.1 の上極限「無限回起こる」は、可算無限個の事象の和や共通部分です。極限定理（大数の法則など）を述べるには、このような事象に確率を割り当てる必要があります。一方で、非可算個の和まで要求すると、たとえば <InlineMath math="[0,1]" /> 上で 1 点の確率がすべて 0 なのに全体の確率が 1、という自然な状況と両立しません。可算までという要求は、この 2 つの要請のちょうど釣り合う点です。定義は 3-3 測度論 §1.1 のものと同じです。</p>
+                <p>Example 1.1-3 の「いつかは表が出る」や、§1.1 の上極限「無限回起こる」は、可算無限個の事象の和や共通部分です。極限定理（大数の法則など）を述べるには、このような事象に確率を割り当てる必要があります。一方で、非可算個の和まで要求すると、たとえば <InlineMath math="[0,1]" /> 上で 1 点の確率がすべて 0 なのに全体の確率が 1、という自然な状況と両立しません。可算までという要求は、この 2 つの要請のちょうど釣り合う点です。定義は3-3 測度論 §1.1 のものと同じです。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

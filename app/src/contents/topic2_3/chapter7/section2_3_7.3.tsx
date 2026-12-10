@@ -160,7 +160,7 @@ export default function PreservationUnderUniformConvergence() {
             </ContentBox>
 
             <ContentBox type="remark" title="ディニの定理の仮定">
-                <p>ディニの定理の仮定は、どれも欠かせません。極限関数の連続性を欠く例は <InlineMath math="x^n" />（<InlineMath math="[0, 1]" /> 上で単調減少だが、極限は不連続で一様収束しない）、閉区間でない例は <InlineMath math="[0, 1)" /> 上の <InlineMath math="x^n" />（極限 <InlineMath math="0" /> は連続で単調減少だが一様収束しない）、単調性を欠く例は山が移動する関数列（極限 <InlineMath math="0" /> は連続だが一様収束しない）です。なお、ルベーグ積分では、優収束定理により一様収束を仮定せずに積分と極限の交換ができます（3-3 測度論）。</p>
+                <p>ディニの定理の仮定は、どれも欠かせません。極限関数の連続性を欠く例は <InlineMath math="x^n" />（<InlineMath math="[0, 1]" /> 上で単調減少だが、極限は不連続で一様収束しない）、閉区間でない例は <InlineMath math="[0, 1)" /> 上の <InlineMath math="x^n" />（極限 <InlineMath math="0" /> は連続で単調減少だが一様収束しない）、単調性を欠く例は山が移動する関数列（極限 <InlineMath math="0" /> は連続だが一様収束しない）です。なお、ルベーグ積分では、優収束定理により一様収束を仮定せずに積分と極限の交換ができます（測度論）。</p>
             </ContentBox>
 
             <p>

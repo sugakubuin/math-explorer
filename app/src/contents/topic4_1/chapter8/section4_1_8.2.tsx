@@ -98,7 +98,7 @@ export default function SelfAdjointAndUnitary() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 8.2-3 (ユニタリな例とそうでない例)">
-                <p><InlineMath math="|m| = 1" /> の掛け算作用素、<InlineMath math="L^2(\mathbb{R})" /> の平行移動、正規化したフーリエ変換はユニタリである。右シフトは <InlineMath math="S_r^\ast S_r = I" /> だが <InlineMath math="S_rS_r^\ast \ne I" /> なので、等長だがユニタリでない。</p>
+                <p><InlineMath math="|m| = 1" /> の掛け算作用素、<InlineMath math="L^2(\mathbb{R})" /> の平行移動、<InlineMath math="\ell^2(\mathbb{Z})" /> の両側シフト <InlineMath math="(Ux)_n = x_{n-1}" /> はユニタリである。右シフトは <InlineMath math="S_r^\ast S_r = I" /> だが <InlineMath math="S_rS_r^\ast \ne I" /> なので、等長だがユニタリでない。</p>
             </ContentBox>
             <p className="leading-relaxed">ユニタリ性は、内積を保つ全単射であることと言い換えられます。</p>
 

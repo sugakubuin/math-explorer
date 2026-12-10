@@ -154,7 +154,7 @@ export default function ResidueClassesAndRingStructure() {
             </p>
 
             <ContentBox type="remark" title="環という代数構造">
-                <p>足し算と掛け算をもち、Proposition 4.2-3 の法則 (1)〜(5) をみたす集合を<b>可換環（commutative ring）</b>と呼びます。整数全体 <InlineMath math="\mathbb{Z}" />、有理数全体 <InlineMath math="\mathbb{Q}" />、実数係数の多項式全体などがその例で、剰余環 <InlineMath math="\mathbb{Z}/m\mathbb{Z}" /> は有限個の元からなる最も基本的な例です。剰余環の名前はここに由来します。足し算だけに注目すると <InlineMath math="\mathbb{Z}/m\mathbb{Z}" /> は群と呼ばれる構造をもち、2-8 群論I で詳しく扱います。環の一般論は 3-9 環論の主題です。</p>
+                <p>足し算と掛け算をもち、Proposition 4.2-3 の法則 (1)〜(5) をみたす集合を<b>可換環（commutative ring）</b>と呼びます。整数全体 <InlineMath math="\mathbb{Z}" />、有理数全体 <InlineMath math="\mathbb{Q}" />、実数係数の多項式全体などがその例で、剰余環 <InlineMath math="\mathbb{Z}/m\mathbb{Z}" /> は有限個の元からなる最も基本的な例です。剰余環の名前はここに由来します。足し算だけに注目すると <InlineMath math="\mathbb{Z}/m\mathbb{Z}" /> は群と呼ばれる構造をもち、群論で詳しく扱います。環の一般論は環論の主題です。</p>
 
             </ContentBox>
 

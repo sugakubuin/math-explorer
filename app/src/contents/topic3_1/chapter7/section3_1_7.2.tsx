@@ -83,7 +83,7 @@ export default function StokesTheoremProof() {
             </p>
 
             <ContentBox type="remark" title="証明の仮定と一般化">
-                <p>Lemma 7.2-1 の証明では、2階偏導関数の順序交換 <InlineMath math="x_{uv} = x_{vu}" /> のために曲面のパラメータ表示 <InlineMath math="\mathbf{r}" /> が <InlineMath math="C^2" /> 級であることを使いました。これは証明の都合による仮定であり、近似の議論を使えば弱められます。また、本章の証明は座標成分ごとの計算に頼っていますが、微分形式を使うと引き戻しと外微分の可換性という形で見通しよく書けます。これは多様体論（4-6）で扱う一般のストークスの定理の内容です。</p>
+                <p>Lemma 7.2-1 の証明では、2階偏導関数の順序交換 <InlineMath math="x_{uv} = x_{vu}" /> のために曲面のパラメータ表示 <InlineMath math="\mathbf{r}" /> が <InlineMath math="C^2" /> 級であることを使いました。これは証明の都合による仮定であり、近似の議論を使えば弱められます。また、本章の証明は座標成分ごとの計算に頼っていますが、微分形式を使うと引き戻しと外微分の可換性という形で見通しよく書けます。これは多様体論で扱う一般のストークスの定理の内容です。</p>
 
             </ContentBox>
 

@@ -128,7 +128,7 @@ export default function BorelAndLebesgueMeasurableSets() {
             </p>
 
             <ContentBox type="example" title={<span>Example 1.5-4 (写像 <InlineMath math="h(x) = x + c(x)" />)</span>}>
-                <p><InlineMath math="h(x) = x + c(x)" /> とおく。<InlineMath math="x" /> は狭義単調増加、<InlineMath math="c" /> は単調増加なので <InlineMath math="h" /> は狭義単調増加であり、連続で <InlineMath math="h(0) = 0" />、<InlineMath math="h(1) = 2" /> である。中間値の定理より <InlineMath math="h" /> は <InlineMath math="[0, 1]" /> から <InlineMath math="[0, 2]" /> への連続な全単射であり、コンパクト空間からハウスドルフ空間への連続な全単射なので同相写像である（2-5 位相空間論）。</p>
+                <p><InlineMath math="h(x) = x + c(x)" /> とおく。<InlineMath math="x" /> は狭義単調増加、<InlineMath math="c" /> は単調増加なので <InlineMath math="h" /> は狭義単調増加であり、連続で <InlineMath math="h(0) = 0" />、<InlineMath math="h(1) = 2" /> である。中間値の定理より <InlineMath math="h" /> は <InlineMath math="[0, 1]" /> から <InlineMath math="[0, 2]" /> への連続な全単射であり、コンパクト空間からハウスドルフ空間への連続な全単射なので同相写像である（位相空間論）。</p>
                 <p>取り除かれた開区間 <InlineMath math="(a, b)" /> 上では <InlineMath math="c" /> が一定値 <InlineMath math="\gamma" /> をとるので、<InlineMath math="h((a, b)) = (a + \gamma, b + \gamma)" /> は同じ長さの開区間である。たとえば <InlineMath math="h((1/3, 2/3)) = (5/6, 7/6)" /> である。<InlineMath math="h" /> は単射なので、これらの像は互いに素であり、</p>
                 <BlockMath math="\lambda(h([0, 1] \setminus C)) = \lambda([0, 1] \setminus C) = 1" />
                 <p>である。<InlineMath math="h(C) = [0, 2] \setminus h([0, 1] \setminus C)" /> なので、<InlineMath math="\lambda(h(C)) = 2 - 1 = 1" /> となる。測度 <InlineMath math="0" /> の集合 <InlineMath math="C" /> が、同相写像で測度 <InlineMath math="1" /> の集合に移った。</p>

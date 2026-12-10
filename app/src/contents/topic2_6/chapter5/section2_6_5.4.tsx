@@ -143,7 +143,7 @@ export default function GreensFunction() {
             </p>
 
             <ContentBox type="remark" title="ディラックのデルタ関数とインパルス応答">
-                <p><InlineMath math="\varepsilon \to 0" /> の極限の入力は、物理ではディラックのデルタ関数 <InlineMath math="\delta(t - t_0)" /> と書かれ、時刻 <InlineMath math="t_0" /> に瞬間的に加わる単位の衝撃（インパルス）を表します。Example 5.4-5 は、グリーン関数 <InlineMath math="G(x, t_0) = g(x - t_0)" /> がその応答、すなわちインパルス応答であることを示しています。Theorem 5.4-1 の積分は、任意の入力を衝撃の重ね合わせとみて、各衝撃への応答を足し合わせたものと解釈できます。デルタ関数は普通の関数ではなく、超関数として厳密に扱われます。この扱いは 3-4 フーリエ解析 で、境界条件を課した問題のグリーン関数は 3-5 微分方程式II で学びます。</p>
+                <p><InlineMath math="\varepsilon \to 0" /> の極限の入力は、物理ではディラックのデルタ関数 <InlineMath math="\delta(t - t_0)" /> と書かれ、時刻 <InlineMath math="t_0" /> に瞬間的に加わる単位の衝撃（インパルス）を表します。Example 5.4-5 は、グリーン関数 <InlineMath math="G(x, t_0) = g(x - t_0)" /> がその応答、すなわちインパルス応答であることを示しています。Theorem 5.4-1 の積分は、任意の入力を衝撃の重ね合わせとみて、各衝撃への応答を足し合わせたものと解釈できます。デルタ関数は普通の関数ではなく、超関数として厳密に扱われます。この扱いはフーリエ解析で、境界条件を課した問題のグリーン関数はより進んだ微分方程式論で学びます。</p>
 
             </ContentBox>
 

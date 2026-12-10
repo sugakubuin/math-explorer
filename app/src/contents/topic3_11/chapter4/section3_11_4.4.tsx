@@ -160,7 +160,7 @@ export default function SectionPullback() {
             <ContentBox type="remark" title="微分形式との接続">
                 <p>多様体上の微分 <InlineMath math="k" /> 形式は、各点の接空間 <InlineMath math="T_pM" /> 上の交代 <InlineMath math="k" /> 形式、すなわち <InlineMath math="\Lambda^k T_p^*M" /> の元を、点ごとに滑らかに対応させたものです。滑らかな写像 <InlineMath math="F" /> による微分形式の引き戻しは、各点で微分 <InlineMath math="dF_p" /> によるこの節のプルバックを施す操作です。特に、Theorem 4.4-2 は <InlineMath math="n" /> 形式 <InlineMath math="dx^1 \wedge \cdots \wedge dx^n" /> の引き戻しにヤコビ行列式が現れること</p>
                 <BlockMath math="F^*(dy^1 \wedge \cdots \wedge dy^n) = \det J_F \, dx^1 \wedge \cdots \wedge dx^n" />
-                <p>を意味し、積分の変数変換公式の背後にある事実です。詳しくは微分幾何I（3-14）、多様体論（4-6）で扱います。</p>
+                <p>を意味し、積分の変数変換公式の背後にある事実です。詳しくは微分幾何、多様体論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.4 のまとめ">

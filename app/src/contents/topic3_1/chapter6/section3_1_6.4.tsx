@@ -103,7 +103,7 @@ export default function SolidAngleAndInverseSquare() {
             </p>
 
             <ContentBox type="remark" title="デルタ関数との関係">
-                <p><InlineMath math="\mathbf{r}/r^3" /> の発散は原点以外で <InlineMath math="0" /> なのに、原点を囲む閉曲面の流束は <InlineMath math="4\pi" /> です。これは、湧き出しのすべてが原点の1点に集中していることを意味します。物理学ではこれを <InlineMath math="\mathrm{div}(\mathbf{r}/r^3) = 4\pi\delta(\mathbf{r})" /> と書き、<InlineMath math="\delta" /> をディラックのデルタ関数と呼びます。デルタ関数は通常の関数ではなく、測度や超関数として扱う必要があります。その厳密な取り扱いは測度論（3-3）やフーリエ解析（3-4）で学びます。</p>
+                <p><InlineMath math="\mathbf{r}/r^3" /> の発散は原点以外で <InlineMath math="0" /> なのに、原点を囲む閉曲面の流束は <InlineMath math="4\pi" /> です。これは、湧き出しのすべてが原点の1点に集中していることを意味します。物理学ではこれを <InlineMath math="\mathrm{div}(\mathbf{r}/r^3) = 4\pi\delta(\mathbf{r})" /> と書き、<InlineMath math="\delta" /> をディラックのデルタ関数と呼びます。デルタ関数は通常の関数ではなく、測度や超関数として扱う必要があります。その厳密な取り扱いは測度論やフーリエ解析で学びます。</p>
 
             </ContentBox>
 

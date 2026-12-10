@@ -80,7 +80,7 @@ export default function Section2_2_10_1() {
             </p>
 
             <ContentBox type="remark" title="可積分性の判定条件">
-                <p>可積分性は、<InlineMath math="f" /> が有界であり、不連続点の集合が面積 <InlineMath math="0" /> であることと同値です（ルベーグの判定条件）。この事実の証明は 2-3 実解析と 3-3 測度論で扱います。たとえば、グラフ上の点で不連続になる関数も、そのグラフは面積 <InlineMath math="0" /> なので可積分になります。</p>
+                <p>可積分性は、<InlineMath math="f" /> が有界であり、不連続点の集合が面積 <InlineMath math="0" /> であることと同値です（ルベーグの判定条件）。この事実の証明は実解析と測度論で扱います。たとえば、グラフ上の点で不連続になる関数も、そのグラフは面積 <InlineMath math="0" /> なので可積分になります。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -113,7 +113,7 @@ export default function Section2_2_10_1() {
 
 
             <ContentBox type="remark" title="面積確定でない領域">
-                <p>境界が面積をもつような領域（面積確定でない領域）では、<InlineMath math="\tilde{f}" /> が可積分にならず、積分が定義できないことがあります。たとえば、<InlineMath math="[0,1]^2" /> の中の有理点全体の集合上では、Example 10.1-2 の関数のように積分が定義できません。この困難は、3-3 測度論のルベーグ積分によって解消されます。</p>
+                <p>境界が面積をもつような領域（面積確定でない領域）では、<InlineMath math="\tilde{f}" /> が可積分にならず、積分が定義できないことがあります。たとえば、<InlineMath math="[0,1]^2" /> の中の有理点全体の集合上では、Example 10.1-2 の関数のように積分が定義できません。この困難は、測度論のルベーグ積分によって解消されます。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§10.1 のまとめ">

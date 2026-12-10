@@ -2,73 +2,120 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ThetaFunctionRepresentation() {
+export default function ThetaRepresentationOfEllipticFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>本節では、ワイエルシュトラスの流儀に基づく <InlineMath math="\wp" /> 関数および <InlineMath math="\sigma" /> 関数と、ヤコビ・テータの流儀に基づくテータ関数が、明示的な関係式で結ばれることを見ていきます。これらの関係は、だ円関数論における二大体系を統合する極めて重要な結果です。</p>
+            <p className="leading-relaxed">テータ関数とワイエルシュトラスの関数は、同じトーラスの理論を別の言葉で表したものです。本節では <InlineMath math="\sigma" /> と <InlineMath math="\wp" /> をテータ関数で書き、2つの流儀を結びます。以下、<InlineMath math="\tau = \omega_2/\omega_1 \in \mathbb{H}" />、<InlineMath math="v = z/\omega_1" /> とします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\sigma" /> 関数とテータ関数の関係</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\sigma" /> 関数の表示</h2>
 
-            <p>まず、ワイエルシュトラスの <InlineMath math="\sigma" /> 関数をテータ関数 <InlineMath math="\theta_1" /> を用いて表すことを考えます。<InlineMath math="\sigma" /> 関数と <InlineMath math="\theta_1" /> 関数は、どちらも整関数であり、特定の周期性（または擬周期性）と零点を持っています。この性質を比較することで、両者の関係を導き出すことができます。</p>
-
-            <ContentBox type="theorem" title={<span>Theorem 6.5-1 (<InlineMath math="\sigma" /> 関数のテータ関数による表示)</span>}>
-                <p>格子 <InlineMath math="\Lambda = \omega_1\mathbb{Z} + \omega_2\mathbb{Z}" /> と <InlineMath math="\tau = \omega_2/\omega_1" /> に対して、次が成り立ちます。</p>
-                <BlockMath math="\sigma(z) = \frac{\omega_1}{\pi} \exp\left(\frac{\eta_1 z^2}{2\omega_1}\right) \frac{\theta_1\left(\frac{\pi z}{\omega_1} \Big| \tau\right)}{\theta_1'(0|\tau)}" />
-                <p>ただし、<InlineMath math="\eta_1 = 2\zeta(\omega_1/2)" /> は擬周期因子です。</p>
+            <ContentBox type="theorem" title={<span>Theorem 6.5-1 (<InlineMath math="\sigma" /> のテータ表示)</span>}>
+                <p>次が成り立つ。</p>
+                <BlockMath math="\sigma(z) = \frac{\omega_1}{\theta_1'(0)}\, \exp\left(\frac{\eta_1z^2}{2\omega_1}\right)\theta_1(v)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>右辺の関数を <InlineMath math="f(z)" /> と置きます。まず、<InlineMath math="f(z)" /> の零点を調べます。<InlineMath math="\theta_1(v|\tau)" /> の零点は <InlineMath math="v \in \pi\mathbb{Z} + \pi\tau\mathbb{Z}" /> であるため、<InlineMath math="v = \pi z/\omega_1" /> とすると、<InlineMath math="z \in \omega_1\mathbb{Z} + \omega_2\mathbb{Z} = \Lambda" /> となります。これは <InlineMath math="\sigma(z)" /> の零点と完全に一致し、すべて1位の零点です。</p>
-                <p>次に、擬周期性を確認します。<InlineMath math="f(z + \omega_1)" /> および <InlineMath math="f(z + \omega_2)" /> の変換則を計算すると、<InlineMath math="\theta_1" /> の準周期性（§6.2）と指数関数の性質から、<InlineMath math="f(z)" /> は <InlineMath math="\sigma(z)" /> と全く同じ擬周期因子を持つことがわかります。</p>
-                <p>したがって、比 <InlineMath math="\sigma(z) / f(z)" /> は極を持たず、かつ二重周期を持つ整関数、すなわち楕円関数となります。リウヴィルの第一定理より、これは定数 <InlineMath math="C" /> です。<InlineMath math="z \to 0" /> の極限を考えると、<InlineMath math="\sigma(z) \sim z" /> であり、<InlineMath math="f(z) \sim z" /> となるため、<InlineMath math="C = 1" /> が得られます。</p>
+                <p>右辺を <InlineMath math="f(z)" /> とする。<InlineMath math="f" /> の零点は <InlineMath math="\sigma" /> と同じく格子点で1位である。<InlineMath math="\theta_1(v + 1) = -\theta_1(v)" /> より <InlineMath math="f(z + \omega_1) = -e^{\eta_1(z + \omega_1/2)}f(z)" /> となる。<InlineMath math="z + \omega_2" /> では、<InlineMath math="\theta_1" /> の因子と指数関数の増分を合わせ、ルジャンドルの関係式 <InlineMath math="\eta_1\omega_2 - 2\pi i = \eta_2\omega_1" /> を使うと <InlineMath math="f(z + \omega_2) = -e^{\eta_2(z + \omega_2/2)}f(z)" /> となる。よって <InlineMath math="\sigma/f" /> は零点も極もない楕円関数で、定数である。<InlineMath math="z \to 0" /> で比は <InlineMath math="1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">対数微分をとれば、<InlineMath math="\zeta" /> と <InlineMath math="\wp" /> の表示も得られます。</p>
+
+            <ContentBox type="corollary" title={<span>Corollary 6.5-1 (<InlineMath math="\zeta" /> と <InlineMath math="\wp" /> のテータ表示)</span>}>
+                <p>次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \zeta(z) &= \frac{\eta_1z}{\omega_1} + \frac{1}{\omega_1}\,\frac{\theta_1'(v)}{\theta_1(v)} \\ \wp(z) &= -\frac{\eta_1}{\omega_1} - \frac{1}{\omega_1^2}\,\frac{d^2}{dv^2}\log\theta_1(v) \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.5-1 の対数を <InlineMath math="z" /> で微分し、<InlineMath math="\sigma'/\sigma = \zeta" />、<InlineMath math="\zeta' = -\wp" /> を使う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">数値計算や次の応用には、次の展開が役立ちます。</p>
+
+            <ContentBox type="example" title={<span>Example 6.5-1 (<InlineMath math="q" /> 展開)</span>}>
+                <p>無限積の対数を微分すると、<InlineMath math="|\mathrm{Im}\,v| < \mathrm{Im}\,\tau" /> で次の展開が得られる。</p>
+                <BlockMath math="\begin{aligned} \wp(z) = -\frac{\eta_1}{\omega_1} &+ \frac{\pi^2}{\omega_1^2}\Bigl(\frac{1}{\sin^2\pi v} \\ &- 8\sum_{m \ge 1}\frac{mq^{2m}\cos 2\pi mv}{1 - q^{2m}}\Bigr) \end{aligned}" />
+                <p><InlineMath math="q \to 0" /> では三角関数の部分だけが残る。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\wp - e_k" /> の平方根</h2>
+            <p className="leading-relaxed">半周期の値を引くと、<InlineMath math="\wp" /> はテータ関数の比の2乗になります。半周期 <InlineMath math="\omega_1/2, \omega_2/2, (\omega_1+\omega_2)/2" /> は、それぞれ <InlineMath math="\theta_2, \theta_4, \theta_3" /> の零点にあたります。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.5-2 (平方根の表示)">
+                <p><InlineMath math="(k, e) = (2, e_1), (4, e_2), (3, e_3)" /> のそれぞれについて次が成り立つ。</p>
+                <BlockMath math="\wp(z) - e = \left(\frac{\theta_1'(0)\,\theta_k(v)} {\omega_1\,\theta_k\,\theta_1(v)}\right)^2" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>右辺は準周期性の因子が打ち消し合うので楕円関数である。格子点に2位の極をもち、<InlineMath math="\theta_k" /> の零点にあたる半周期に2位の零点をもつ。左辺も同じ零点と極をもつので、比は定数である。<InlineMath math="z \to 0" /> で両辺はともに <InlineMath math="z^{-2}" /> の程度だから、定数は <InlineMath math="1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">半周期を代入すると、<InlineMath math="e_j" /> の差がテータ定数で書けます。</p>
+
+            <ContentBox type="corollary" title="Corollary 6.5-2 (半周期の値の差)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} e_1 - e_2 &= \frac{\pi^2}{\omega_1^2}\,\theta_3^4 \\ e_1 - e_3 &= \frac{\pi^2}{\omega_1^2}\,\theta_4^4 \\ e_3 - e_2 &= \frac{\pi^2}{\omega_1^2}\,\theta_2^4 \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.5-2 に <InlineMath math="v = 1/2" /> を代入し、<InlineMath math="\theta_1(1/2) = \theta_2" />、<InlineMath math="\theta_3(1/2) = \theta_4" />、<InlineMath math="\theta_4(1/2) = \theta_3" /> と Corollary 6.4-2 を使うと、最初の2式を得る。第3式は差をとってヤコビの恒等式を使う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>定理の証明からわかるように、零点の位置とシフトに対する振る舞いが関数の形を決定づけます。</p>
-
-            <ContentBox type="example" title="Example 6.5-1">
-                <p><InlineMath math="\theta_1" /> の零点が <InlineMath math="\pi\mathbb{Z} + \pi\tau\mathbb{Z}" /> であることは、<InlineMath math="\sigma" /> の零点 <InlineMath math="\Lambda = \omega_1\mathbb{Z} + \omega_2\mathbb{Z}" /> とスケーリング <InlineMath math="z \mapsto \pi z/\omega_1" /> によって直接対応しています。<InlineMath math="\tau = \omega_2/\omega_1" /> であるため、<InlineMath math="\pi (m\omega_1 + n\omega_2) / \omega_1 = m\pi + n\pi\tau" /> となり、零点の対応関係が直感的に確認できます。</p>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\wp" /> 関数のテータ関数表示</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">4平方和への応用</h2>
+            <p className="leading-relaxed">2つの表示を比べると、数論の古典的な定理が証明できます。</p>
 
-            <p><InlineMath math="\sigma" /> 関数の表示が得られたことで、微分を用いて <InlineMath math="\wp" /> 関数もテータ関数で表現することが可能になります。</p>
-
-            <ContentBox type="theorem" title={<span>Corollary 6.5-1 (<InlineMath math="\wp" /> 関数のテータ関数表示)</span>}>
-                <p><InlineMath math="\wp(z)" /> は次のようにテータ関数を用いて表されます。</p>
-                <BlockMath math="\wp(z) = -\frac{\eta_1}{\omega_1} - \left(\frac{\pi}{\omega_1}\right)^2 \frac{d^2}{dv^2} \log \theta_1(v|\tau) \bigg|_{v = \frac{\pi z}{\omega_1}}" />
+            <ContentBox type="theorem" title="Theorem 6.5-3 (ヤコビの4平方定理)">
+                <p><InlineMath math="N \ge 1" /> を4つの整数の2乗の和で表す方法の数は、次で与えられる。</p>
+                <BlockMath math="r_4(N) = 8\sum_{d \mid N,\ 4 \nmid d}d" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>定義より <InlineMath math="\wp(z) = -\frac{d^2}{dz^2}\log\sigma(z)" /> です。Theorem 6.5-1 の等式</p>
-                <BlockMath math="\sigma(z) = \frac{\omega_1}{\pi} \exp\left(\frac{\eta_1 z^2}{2\omega_1}\right) \frac{\theta_1\left(\frac{\pi z}{\omega_1}\right)}{\theta_1'(0)}" />
-                <p>の両辺の対数を取ると、</p>
-                <BlockMath math="\log\sigma(z) = \log\left(\frac{\omega_1}{\pi \theta_1'(0)}\right) + \frac{\eta_1 z^2}{2\omega_1} + \log \theta_1\left(\frac{\pi z}{\omega_1}\right)" />
-                <p>となります。これを <InlineMath math="z" /> について2回微分します。第1項は定数なので消え、第2項の2回微分は <InlineMath math="\eta_1/\omega_1" /> を与えます。第3項について連鎖律を用いると、上記の式が得られます。</p>
+                <p>Corollary 6.5-2 より <InlineMath math="\theta_3^4 = (\omega_1/\pi)^2(e_1 - e_2)" /> である。右辺を Example 6.5-1 の展開で <InlineMath math="v = 1/2" /> と <InlineMath math="v = \tau/2" /> について計算して整理すると</p>
+                <BlockMath math="\theta_3^4 = 1 + 8\sum_{m=1}^\infty\frac{mq^m}{1 + (-q)^m}" />
+                <p>となる。右辺の <InlineMath math="q^N" /> の係数は、約数 <InlineMath math="m \mid N" /> にわたる和で、<InlineMath math="m" /> が奇数なら <InlineMath math="m" />、偶数なら <InlineMath math="(-1)^{N/m - 1}m" /> を加えたものである。<InlineMath math="N" /> が奇数ならすべての約数の和となる。<InlineMath math="N = 2^aM" />（<InlineMath math="a \ge 1" />、<InlineMath math="M" /> は奇数）なら、<InlineMath math="M" /> の約数の和を <InlineMath math="s" /> として <InlineMath math="s + (2^a - (2^a - 2))s = 3s" /> となる。いずれも <InlineMath math="4" /> で割れない約数の和に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">右辺には常に <InlineMath math="d = 1" /> が含まれるので、次の定理が従います。</p>
 
-            <p>このようにして、ワイエルシュトラスの楕円関数をテータ関数の対数微分として明示的に計算できることが示されました。</p>
-
-            <ContentBox type="remark" title="二大体系の統合">
-                <p>本節で見た関係式は、ワイエルシュトラスの流儀（<InlineMath math="\wp, \zeta, \sigma" />）とヤコビ-テータの流儀（<InlineMath math="\theta_1, \theta_2, \theta_3, \theta_4" />）が、本質的に同じ数学的構造を異なる視点から表現したものであることを示しています。解析的な性質を調べる際にはテータ関数の強力な収束性が役立ち、代数的な関係を扱う際にはワイエルシュトラスの関数が威力を発揮します。</p>
+            <ContentBox type="corollary" title="Corollary 6.5-3 (ラグランジュの4平方定理)">
+                <p>すべての正の整数は、4つの整数の2乗の和で表せる。</p>
             </ContentBox>
 
-            {/* Summary */}
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="r_4(N) \ge 8 > 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="2つの流儀">
+                <p>ワイエルシュトラスの関数は格子そのものから定まり、基底の選び方によりません。理論の記述に向いています。テータ関数は基底を1つ固定する代わりに、収束が速く、計算と数論への応用に向いています。本節の公式は、この2つを自由に行き来するための辞書です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li><InlineMath math="\sigma" /> 関数は、<InlineMath math="\theta_1" /> 関数と指数関数の積として明示的に表される。</li>
-                    <li>この対応は、両者の零点の位置と擬周期因子の一致から導かれる。</li>
-                    <li><InlineMath math="\wp" /> 関数は <InlineMath math="\theta_1" /> 関数の対数微分の形（定数を伴う）で表される。</li>
-                    <li>これにより、楕円関数論の2つの主要なアプローチが相互に変換可能であることが示された。</li>
+                    <li><InlineMath math="\sigma" /> は <InlineMath math="\theta_1" /> と指数関数の積である（Theorem 6.5-1、Corollary 6.5-1）。</li>
+                    <li><InlineMath math="\wp - e_j" /> はテータ関数の比の2乗である（Theorem 6.5-2）。</li>
+                    <li><InlineMath math="e_j" /> の差はテータ定数の4乗で表せる（Corollary 6.5-2）。</li>
+                    <li>4平方和の個数の公式が得られる（Theorem 6.5-3、Corollary 6.5-3）。</li>
                 </ul>
             </ContentBox>
         </section>

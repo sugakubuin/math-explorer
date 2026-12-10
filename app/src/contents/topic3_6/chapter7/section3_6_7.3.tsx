@@ -106,7 +106,7 @@ export default function MultipleConstraints() {
             </p>
 
             <ContentBox type="remark" title="変分不等式と障害物問題">
-                <p>膜を障害物の上に張る問題では、膜の高さ <InlineMath math="u" /> は障害物の高さ <InlineMath math="\psi" /> 以上という制約 <InlineMath math="u \ge \psi" /> を受けます。最小化の解は、膜が障害物に接している部分と離れている部分に分かれ、離れた部分でだけ E-L 方程式が成り立ちます。全体としては、E-L 方程式の代わりに、すべての許容方向 <InlineMath math="v" /> について <InlineMath math="\delta J[u; v - u] \ge 0" /> という<b>変分不等式</b>が成り立ちます。接触部分の境界は未知であり、自由境界問題として偏微分方程式（5-2 偏微分方程式）で扱います。</p>
+                <p>膜を障害物の上に張る問題では、膜の高さ <InlineMath math="u" /> は障害物の高さ <InlineMath math="\psi" /> 以上という制約 <InlineMath math="u \ge \psi" /> を受けます。最小化の解は、膜が障害物に接している部分と離れている部分に分かれ、離れた部分でだけ E-L 方程式が成り立ちます。全体としては、E-L 方程式の代わりに、すべての許容方向 <InlineMath math="v" /> について <InlineMath math="\delta J[u; v - u] \ge 0" /> という<b>変分不等式</b>が成り立ちます。接触部分の境界は未知であり、自由境界問題として偏微分方程式で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">

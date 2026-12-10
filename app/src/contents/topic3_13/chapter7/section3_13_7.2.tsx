@@ -87,7 +87,7 @@ export default function UniversalCoveringSpace() {
             </p>
 
             <ContentBox type="example" title="Example 7.2-4 (普遍被覆の構成の理解)">
-                <p><InlineMath math="X = S^1" />、<InlineMath math="x_0 = 1" /> とする。<InlineMath math="x_0" /> を始点とする道 <InlineMath math="\gamma" /> に、<InlineMath math="0" /> を始点とする持ち上げ <InlineMath math="	ilde{\gamma}" /> の終点 <InlineMath math="	ilde{\gamma}(1) \in \mathbb{R}" /> を対応させると、道ホモトピー類から <InlineMath math="\mathbb{R}" /> への写像が得られる（Corollary 6.2-1）。全射は、<InlineMath math="t \in \mathbb{R}" /> に <InlineMath math="p" /> を施した道 <InlineMath math="s \mapsto e^{2\pi i st}" /> から従う。単射は、終点が等しい 2 つの持ち上げが、凸集合 <InlineMath math="\mathbb{R}" /> の中で道ホモトピックで、<InlineMath math="p" /> で送ると <InlineMath math="\gamma_1 \simeq_p \gamma_2" /> となることによる。したがって、構成した <InlineMath math="E" /> は、<InlineMath math="\mathbb{R}" /> と全単射に対応し、<InlineMath math="p" /> は指数写像に対応する。</p>
+                <p><InlineMath math="X = S^1" />、<InlineMath math="x_0 = 1" /> とする。<InlineMath math="x_0" /> を始点とする道 <InlineMath math="\gamma" /> に、<InlineMath math="0" /> を始点とする持ち上げ <InlineMath math="\tilde{\gamma}" /> の終点 <InlineMath math="\tilde{\gamma}(1) \in \mathbb{R}" /> を対応させると、道ホモトピー類から <InlineMath math="\mathbb{R}" /> への写像が得られる（Corollary 6.2-1）。全射は、<InlineMath math="t \in \mathbb{R}" /> に <InlineMath math="p" /> を施した道 <InlineMath math="s \mapsto e^{2\pi i st}" /> から従う。単射は、終点が等しい 2 つの持ち上げが、凸集合 <InlineMath math="\mathbb{R}" /> の中で道ホモトピックで、<InlineMath math="p" /> で送ると <InlineMath math="\gamma_1 \simeq_p \gamma_2" /> となることによる。したがって、構成した <InlineMath math="E" /> は、<InlineMath math="\mathbb{R}" /> と全単射に対応し、<InlineMath math="p" /> は指数写像に対応する。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

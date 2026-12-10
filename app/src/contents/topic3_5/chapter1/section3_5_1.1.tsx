@@ -6,7 +6,7 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                2-6 微分方程式I では、定数係数の線形方程式を指数関数で解きました。係数が変数 <InlineMath math="x" /> に依存する方程式は、一般には初等関数で解けません。そこで、解をべき級数の形で求め、係数を順に決めていく方法を考えます。この節では、係数が解析的な点のまわりでこの方法がうまくいくことを示します。
+                定数係数の線形方程式は、指数関数を使って解けます。係数が変数 <InlineMath math="x" /> に依存する方程式は、一般には初等関数で解けません。そこで、解をべき級数の形で求め、係数を順に決めていく方法を考えます。この節では、係数が解析的な点のまわりでこの方法がうまくいくことを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -74,7 +74,7 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
             </p>
 
             <ContentBox type="remark" title="収束半径と複素特異点">
-                <p>方程式 <InlineMath math="(1 + x^2)y'' + 2xy' = 0" /> の係数 <InlineMath math="p = 2x/(1 + x^2)" /> は実軸全体で滑らかですが、<InlineMath math="x = 0" /> のまわりの展開の収束半径は 1 です。これは <InlineMath math="1 + x^2" /> が複素平面の <InlineMath math="\pm i" /> で 0 になるためです。実際、解 <InlineMath math="\arctan x = x - x^3/3 + x^5/5 - \cdots" /> の級数も <InlineMath math="|x| < 1" /> でしか収束しません。べき級数解の収束半径は、複素平面で最も近い特異点までの距離で決まります（3-2 複素解析I）。</p>
+                <p>方程式 <InlineMath math="(1 + x^2)y'' + 2xy' = 0" /> の係数 <InlineMath math="p = 2x/(1 + x^2)" /> は実軸全体で滑らかですが、<InlineMath math="x = 0" /> のまわりの展開の収束半径は 1 です。これは <InlineMath math="1 + x^2" /> が複素平面の <InlineMath math="\pm i" /> で 0 になるためです。実際、解 <InlineMath math="\arctan x = x - x^3/3 + x^5/5 - \cdots" /> の級数も <InlineMath math="|x| < 1" /> でしか収束しません。べき級数解の収束半径は、複素平面で最も近い特異点までの距離で決まります（複素解析）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

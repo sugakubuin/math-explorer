@@ -6,7 +6,7 @@ export default function HomogeneousCoordinatesAndProjectiveSpace() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                前節の構成を、一般の次元と一般の体に拡張します。射影空間は、ベクトル空間の原点を通る直線の全体として定義され、座標も、定数倍の違いを無視した「斉次座標」で与えられます。線形代数（2-1 線形代数学II）の次元公式が、射影幾何では「交わりの次元」についての美しい公式になります。
+                前節の構成を、一般の次元と一般の体に拡張します。射影空間は、ベクトル空間の原点を通る直線の全体として定義され、座標も、定数倍の違いを無視した「斉次座標」で与えられます。線形代数の次元公式が、射影幾何では「交わりの次元」についての美しい公式になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -122,7 +122,7 @@ export default function HomogeneousCoordinatesAndProjectiveSpace() {
             </p>
 
             <ContentBox type="remark" title="射影空間の位相的な性質">
-                <p>実射影直線 <InlineMath math="\mathbb{R}P^1 = \mathbb{R} \cup \{\infty\}" /> は円（<InlineMath math="S^1" />）、複素射影直線 <InlineMath math="\mathbb{C}P^1 = \mathbb{C} \cup \{\infty\}" /> はリーマン球面（<InlineMath math="S^2" />）と同相です。実射影平面 <InlineMath math="\mathbb{R}P^2" /> は向き付け不可能な閉曲面です。これらは、位相幾何学（3-13 位相幾何学）で詳しく調べられます。</p>
+                <p>実射影直線 <InlineMath math="\mathbb{R}P^1 = \mathbb{R} \cup \{\infty\}" /> は円（<InlineMath math="S^1" />）、複素射影直線 <InlineMath math="\mathbb{C}P^1 = \mathbb{C} \cup \{\infty\}" /> はリーマン球面（<InlineMath math="S^2" />）と同相です。実射影平面 <InlineMath math="\mathbb{R}P^2" /> は向き付け不可能な閉曲面です。これらは、位相幾何学で詳しく調べられます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

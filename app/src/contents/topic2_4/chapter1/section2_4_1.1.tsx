@@ -7,7 +7,7 @@ export default function SetDefinitionsAndNotations() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
                 現代数学のほぼすべての分野は、その基礎を「集合論」の上に置いています。解析学における実数の構成や、代数学における群や環なども、究極的には「集合」と「写像」の言葉で明確に定義されます。
-                本章から始まる「Topic 2-4: 素朴集合論」では、数学全体の言語としての集合論のルールを学びます。まずは最も基本的な定義と表記法から確認しましょう。
+                本章から始まる素朴集合論では、数学全体の言語としての集合論のルールを学びます。まずは最も基本的な定義と表記法から確認しましょう。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

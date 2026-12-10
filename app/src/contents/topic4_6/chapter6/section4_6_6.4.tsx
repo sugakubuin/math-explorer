@@ -2,82 +2,39 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ManifoldsWithBoundary() {
+export default function PullbackOfForms() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">
-                これまでに扱ってきた多様体は、各点が必ず全方向（<InlineMath math="\mathbb{R}^n" /> と同相な近傍）に広がっている「境界のない」空間でした（例えば球面やトーラス）。
-                しかし、ストークスの定理（「領域上の積分」と「その境界上の積分」を結びつける定理）を定式化するためには、閉区間 <InlineMath math="[a,b]" /> や閉球体のような「端（境界）」を持つ空間を多様体として扱う必要があります。
-                これが<strong>境界付き多様体（Manifold with boundary）</strong>の概念です。
-            </p>
+            <p className="leading-relaxed">微分形式の大きな利点は、どんな滑らかな写像でも引き戻せることです。しかも引き戻しは、ウェッジ積と外微分の両方を保ちます。積分の変数変換は、この性質の現れです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">境界付き多様体の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">引き戻し</h2>
 
-            <p className="leading-relaxed">
-                境界付き多様体を定義するためには、局所的なモデル空間として <InlineMath math="\mathbb{R}^n" /> 全体ではなく、「上半空間」を採用します。
-            </p>
-
-            <ContentBox type="definition" title="Definition 6.4-1 (境界付き多様体)">
-                <p>
-                    <InlineMath math="n" /> 次元<strong>上半空間（upper half-space）</strong> <InlineMath math="\mathbb{H}^n" /> を次のように定義する。
-                </p>
-                <BlockMath math="\mathbb{H}^n = \{ (x^1, \ldots, x^n) \in \mathbb{R}^n \mid x^n \geq 0 \}" />
-                <p className="mt-2">
-                    位相空間 <InlineMath math="M" /> が <InlineMath math="n" /> 次元<strong>境界付き多様体（manifold with boundary）</strong>であるとは、<InlineMath math="M" /> がハウスドルフかつ第二可算であり、各点 <InlineMath math="p \in M" /> が <InlineMath math="\mathbb{H}^n" /> の（相対位相における）開集合と同相な開近傍を持つことである。
-                </p>
-                <p className="mt-2">
-                    この同相写像 <InlineMath math="\varphi : U \to \varphi(U) \subset \mathbb{H}^n" /> を境界付き多様体のチャートと呼ぶ。
-                    <InlineMath math="\varphi(p)" /> の第 <InlineMath math="n" /> 成分が <InlineMath math="0" />（すなわち <InlineMath math="x^n = 0" />）となるような点 <InlineMath math="p" /> の集合を、<InlineMath math="M" /> の<strong>境界（boundary）</strong>と呼び、<InlineMath math="\partial M" /> と表す。
-                    境界でない点（<InlineMath math="x^n > 0" />）の集合を<strong>内部（interior）</strong>と呼び、<InlineMath math="\mathrm{Int}(M)" /> と表す。
-                </p>
+            <ContentBox type="definition" title="Definition 6.4-1 (引き戻し)">
+                <p>滑らかな <InlineMath math="F : M \to N" /> と <InlineMath math="\omega \in \Omega^k(N)" /> に対し、次で定まる <InlineMath math="F^*\omega \in \Omega^k(M)" /> を <InlineMath math="F" /> による<b>引き戻し（pullback）</b>という。</p>
+                <BlockMath math="\begin{aligned} &(F^*\omega)_p(v_1, \ldots, v_k) \\ &\quad = \omega_{F(p)}(dF_pv_1, \ldots, dF_pv_k) \end{aligned}" />
+                <p><InlineMath math="k = 0" /> では <InlineMath math="F^*f = f \circ F" /> とする。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">
-                境界付き多様体の座標変換も、境界のない多様体と同様に滑らかであることが要求されます（上半空間上の滑らかな写像は、<InlineMath math="\mathbb{R}^n" /> の開集合への滑らかな拡張を持つものとして定義されます）。
-                身近な例を挙げてみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 6.4-1">
-                <p>
-                    <strong>閉区間：</strong>
-                    実数直線上の閉区間 <InlineMath math="[0, 1]" /> は、1次元境界付き多様体である。
-                    内部は開区間 <InlineMath math="(0, 1)" /> であり、境界は2点からなる集合 <InlineMath math="\partial[0, 1] = \{0, 1\}" /> である。
-                    点 <InlineMath math="0" /> の近傍 <InlineMath math="[0, 1/2)" /> は上半空間 <InlineMath math="\mathbb{H}^1 = [0, \infty)" /> の開集合と同相である。
-                </p>
-                <p className="mt-4">
-                    <strong>閉球体：</strong>
-                    <InlineMath math="\mathbb{R}^n" /> 内の単位閉球体 <InlineMath math="\bar{B}^n = \{ x \in \mathbb{R}^n \mid \|x\| \leq 1 \}" /> は、<InlineMath math="n" /> 次元境界付き多様体である。
-                    内部は開球体 <InlineMath math="B^n" /> であり、境界は <InlineMath math="(n-1)" /> 次元球面 <InlineMath math="\partial\bar{B}^n = S^{n-1}" /> である。
-                </p>
+            <ContentBox type="example" title="Example 6.4-1 (極座標)">
+                <p><InlineMath math="F(r,\theta) = (r\cos\theta, r\sin\theta)" /> で <InlineMath math="dx \wedge dy" /> を引き戻すと</p>
+                <BlockMath math="\begin{aligned} F^*(dx \wedge dy) &= (\cos\theta\,dr - r\sin\theta\,d\theta) \\ &\quad \wedge (\sin\theta\,dr + r\cos\theta\,d\theta) \\ &= r\,dr \wedge d\theta \end{aligned}" />
+                <p>となる。</p>
             </ContentBox>
+            <p className="leading-relaxed">引き戻しは、これまでの演算とすべて両立します。</p>
 
-            <p className="leading-relaxed">
-                この例からもわかるように、<InlineMath math="n" /> 次元境界付き多様体の境界 <InlineMath math="\partial M" /> は、それ自身が <InlineMath math="(n-1)" /> 次元の（境界を持たない）多様体となります。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.4-1">
-                <p>
-                    <InlineMath math="M" /> を <InlineMath math="n" /> 次元境界付き多様体とする。その境界 <InlineMath math="\partial M" /> は、<InlineMath math="(n-1)" /> 次元の滑らかな多様体（境界なし）である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.4-1 (引き戻しの性質)">
+                <p>次が成り立つ。</p>
+                <p>(1) <InlineMath math="F^*(\omega \wedge \eta) = F^*\omega \wedge F^*\eta" /></p>
+                <p>(2) <InlineMath math="(G \circ F)^* = F^* \circ G^*" /></p>
+                <p>(3) <InlineMath math="F^*(d\omega) = d(F^*\omega)" /></p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="M" /> のアトラス <InlineMath math="\{(U_\alpha, \varphi_\alpha)\}" /> をとる。
-                    境界上の点 <InlineMath math="p \in \partial M" /> を含むチャート <InlineMath math="(U_\alpha, \varphi_\alpha)" /> に対して、<InlineMath math="V_\alpha = U_\alpha \cap \partial M" /> とし、写像 <InlineMath math="\psi_\alpha : V_\alpha \to \mathbb{R}^{n-1}" /> を
-                </p>
-                <BlockMath math="\psi_\alpha(q) = (x^1(q), \ldots, x^{n-1}(q)) \quad (\text{ただし } \varphi_\alpha(q) = (x^1(q), \ldots, x^{n-1}(q), 0))" />
-                <p className="mt-2">
-                    で定義する。この <InlineMath math="\psi_\alpha" /> は <InlineMath math="V_\alpha" /> から <InlineMath math="\mathbb{R}^{n-1}" /> の開集合への同相写像を与える。
-                </p>
-                <p className="mt-2">
-                    2つのチャート <InlineMath math="V_\alpha, V_\beta" /> が交わる部分での座標変換 <InlineMath math="\psi_\beta \circ \psi_\alpha^{-1}" /> を考える。
-                    これは <InlineMath math="M" /> の座標変換 <InlineMath math="\varphi_\beta \circ \varphi_\alpha^{-1}" /> を <InlineMath math="x^n = 0" /> の超平面に制限したものである。
-                    <InlineMath math="M" /> の座標変換は滑らかであり、かつ境界（<InlineMath math="x^n = 0" />）を境界（<InlineMath math="y^n = 0" />）に写すため、制限された写像も <InlineMath math="\mathbb{R}^{n-1}" /> の開集合間の滑らかな写像となる。
-                    したがって、<InlineMath math="\{(V_\alpha, \psi_\alpha)\}" /> は <InlineMath math="\partial M" /> の <InlineMath math="(n-1)" /> 次元滑らかなアトラスをなす。
-                </p>
+                <p>(1)(2) は各点の線形写像 <InlineMath math="dF_p" /> による引き戻しの性質（多重線形代数学）と、連鎖律である。(3) 関数では <InlineMath math="F^*(df) = d(f \circ F)" /> である。局所的に <InlineMath math="\displaystyle \omega = \sum\omega_I\,dx^I" /> と書くと、(1) より</p>
+                <BlockMath math="F^*\omega = \sum_I(\omega_I \circ F)\, dF^{i_1} \wedge \cdots \wedge dF^{i_k}" />
+                <p>で、<InlineMath math="F^i = x^i \circ F" /> である。<InlineMath math="d(dF^i) = 0" /> と積の法則より、右辺の <InlineMath math="d" /> は <InlineMath math="\displaystyle \sum d(\omega_I \circ F) \wedge dF^{i_1} \wedge \cdots \wedge dF^{i_k}" /> となる。これは <InlineMath math="F^*(d\omega)" /> に等しい。座標の式から、<InlineMath math="F^*\omega" /> の滑らかさもわかる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -85,73 +42,37 @@ export default function ManifoldsWithBoundary() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">誘導される向き付け</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">最高次の形式</h2>
+            <p className="leading-relaxed">同じ次元の場合、<InlineMath math="n" />-形式の引き戻しにはヤコビ行列式が現れます。</p>
 
-            <p className="leading-relaxed">
-                ストークスの定理 <InlineMath math="\int_M d\omega = \int_{\partial M} \omega" /> が正しい符号で成り立つためには、<InlineMath math="M" /> の向き付けから <InlineMath math="\partial M" /> の向き付けを「正しく」決めるルールが必要です。
-                このルールは「外向き法線優先（outward normal first）」の規約と呼ばれます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 6.4-2">
-                <p>
-                    <InlineMath math="M" /> が向き付けられた <InlineMath math="n" /> 次元境界付き多様体であるとき、その境界 <InlineMath math="\partial M" /> には自然な向き付けが誘導される。
-                </p>
+            <ContentBox type="proposition" title="Proposition 6.4-1 (ヤコビ行列式)">
+                <p><InlineMath math="n" /> 次元の座標をもつ開集合の間の滑らかな <InlineMath math="F" /> について、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &F^*(g\,dy^1 \wedge \cdots \wedge dy^n) \\ &\quad = (g \circ F)\det(DF)\, dx^1 \wedge \cdots \wedge dx^n \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="p \in \partial M" /> における接空間 <InlineMath math="T_pM" /> は <InlineMath math="n" /> 次元であり、<InlineMath math="T_p(\partial M)" /> はその <InlineMath math="(n-1)" /> 次元部分空間である。
-                    <InlineMath math="T_pM" /> のベクトル <InlineMath math="\nu" /> で、<InlineMath math="T_p(\partial M)" /> に属さず、かつ多様体の「外側」を向いているもの（すなわち、局所座標で <InlineMath math="\nu^n < 0" /> となるもの）を<strong>外向き法線ベクトル（outward normal vector）</strong>と呼ぶ。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="\partial M" /> の点 <InlineMath math="p" /> における接空間 <InlineMath math="T_p(\partial M)" /> の基底 <InlineMath math="(v_1, \ldots, v_{n-1})" /> が<strong>正の向き</strong>であるとは、外向き法線ベクトル <InlineMath math="\nu" /> を先頭に付け加えた <InlineMath math="n" /> 個のベクトルの組
-                </p>
-                <BlockMath math="(\nu, v_1, \ldots, v_{n-1})" />
-                <p className="mt-2">
-                    が、<InlineMath math="M" /> の接空間 <InlineMath math="T_pM" /> の正の向きの基底となることであると定義する。
-                </p>
-                <p className="mt-2">
-                    この定義が <InlineMath math="\nu" /> の選び方に依存しないことを示す。別の外向き法線ベクトル <InlineMath math="\tilde{\nu}" /> をとると、<InlineMath math="\tilde{\nu} = a\nu + w" />（<InlineMath math="a > 0" />、<InlineMath math="w \in T_p(\partial M)" />）と書ける。
-                    基底の変換行列の行列式を計算すると、第1列が <InlineMath math="(a, *, \ldots, *)" /> であり、残りのブロックは単位行列となるため、行列式は <InlineMath math="a > 0" /> となる。
-                    したがって、向きは保たれ、<InlineMath math="\partial M" /> に矛盾のない大域的な向き付けが誘導される。
-                </p>
+                <p>両辺は <InlineMath math="n" />-形式なので、<InlineMath math="(\partial_1, \ldots, \partial_n)" /> での値を比べればよい。左辺は <InlineMath math="(g \circ F)\det(dy^i(dF\,\partial_j))" /> で、<InlineMath math="dy^i(dF\,\partial_j)" /> はヤコビ行列の成分である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">多変数の積分の変数変換公式には <InlineMath math="|\det DF|" /> が現れました。微分形式の引き戻しは、絶対値のつかない <InlineMath math="\det DF" /> を自動的に与えます。向きを考えれば両者は一致します。これが第7章の積分の定義の根拠です。</p>
 
-            <p className="leading-relaxed">
-                この規約が、1次元の場合にどのように働くかを確認しておきましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 6.4-2 (閉区間の境界の向き付け)">
-                <p>
-                    閉区間 <InlineMath math="M = [0, 1]" /> に、標準的な向き（<InlineMath math="\partial/\partial x" /> が正）を与える。
-                    境界は <InlineMath math="\partial M = \{0\} \cup \{1\}" /> である。
-                </p>
-                <p className="mt-2">
-                    点 <InlineMath math="1" /> における外向き法線ベクトルは <InlineMath math="\nu = \partial/\partial x" />（正の向き）である。
-                    0次元多様体（点）の「基底」は空集合であり、その向きは符号 <InlineMath math="+1" /> または <InlineMath math="-1" /> で表される。
-                    規約「<InlineMath math="(\nu)" /> が <InlineMath math="M" /> の正の向き」より、<InlineMath math="\nu" /> 自身が正の向きなので、点 <InlineMath math="1" /> の向き付けは <InlineMath math="+1" /> となる。
-                </p>
-                <p className="mt-2">
-                    一方、点 <InlineMath math="0" /> における外向き法線ベクトルは <InlineMath math="\nu = -\partial/\partial x" />（負の向き）である。
-                    規約「<InlineMath math="(\nu)" /> が <InlineMath math="M" /> の正の向き」を満たすためには、点 <InlineMath math="0" /> 自身の向き付けを <InlineMath math="-1" /> としなければならない（<InlineMath math="(-1) \times (-\partial/\partial x) = \partial/\partial x" /> が正の向きとなるため）。
-                </p>
-                <p className="mt-2">
-                    したがって、誘導される境界の向き付けは
-                </p>
-                <BlockMath math="\partial[0, 1] = \{1\} \cup (-\{0\})" />
-                <p className="mt-2">
-                    となる。これが、次節のストークスの定理を微分積分学の基本定理 <InlineMath math="\int_0^1 f'(x)dx = f(1) - f(0)" /> に帰着させるための「マイナス符号」の幾何学的な起源である。
-                </p>
+            <ContentBox type="example" title="Example 6.4-2 (部分多様体への制限)">
+                <p>包含写像 <InlineMath math="\iota : S^1 \to \mathbb{R}^2" /> による引き戻しは、形式を円周の接ベクトルに制限する操作である。<InlineMath math="\iota^*(x\,dx + y\,dy) = d(\iota^*(x^2+y^2))/2 = 0" /> となる。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="なぜ形式は引き戻せるのか">
+                <p>ベクトル場は、写像が単射や全射でないと移せません。形式は「移した先で測る」だけなので、どんな写像でも定義できます。コホモロジーが多様体の不変量になるのは、この自然さによります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>境界付き多様体は、上半空間 <InlineMath math="\mathbb{H}^n" /> を局所モデルとする空間である。</li>
-                    <li><InlineMath math="n" /> 次元境界付き多様体の境界 <InlineMath math="\partial M" /> は、<InlineMath math="(n-1)" /> 次元の境界を持たない多様体となる。</li>
-                    <li><InlineMath math="M" /> が向き付けられているとき、<InlineMath math="\partial M" /> には「外向き法線優先」の規約により自然な向き付けが誘導される。</li>
+                    <li>引き戻しは、接ベクトルを写像の微分で移してから値を測る操作である（Definition 6.4-1）。</li>
+                    <li>ウェッジ積、合成、外微分と両立する（Theorem 6.4-1）。</li>
+                    <li>最高次の形式の引き戻しには、ヤコビ行列式が現れる（Proposition 6.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

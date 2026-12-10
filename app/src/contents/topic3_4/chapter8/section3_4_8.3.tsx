@@ -41,7 +41,7 @@ export default function LaplaceEquationSection() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="z = x + iy" /> とすると <InlineMath math="\frac{1}{z - t} = \frac{(x - t) - iy}{(x - t)^2 + y^2}" /> なので</p>
                 <BlockMath math="P_y(x - t) = \mathrm{Im}\Big(-\frac{1}{\pi(z - t)}\Big)" />
-                <p>であり、正則関数の虚部として <InlineMath math="(x, y)" /> について調和である（3-2 複素解析I）。<InlineMath math="|x| \le A" />、<InlineMath math="y_1 \le y \le y_2" />（<InlineMath math="y_1 > 0" />）では <InlineMath math="|z - t| \ge \max(y_1, |t| - A)" /> なので、<InlineMath math="P_y(x - t)" /> とその2階までの偏導関数は <InlineMath math="C/(1 + t^2)" /> で抑えられる。これに <InlineMath math="\sup|f|" /> を掛けたものは可積分なので、優収束定理により積分記号下で微分でき、<InlineMath math="\Delta u = \int\Delta P_y(x - t)f(t)\,dt = 0" /> である。</p>
+                <p>であり、正則関数の虚部として <InlineMath math="(x, y)" /> について調和である（複素解析）。<InlineMath math="|x| \le A" />、<InlineMath math="y_1 \le y \le y_2" />（<InlineMath math="y_1 > 0" />）では <InlineMath math="|z - t| \ge \max(y_1, |t| - A)" /> なので、<InlineMath math="P_y(x - t)" /> とその2階までの偏導関数は <InlineMath math="C/(1 + t^2)" /> で抑えられる。これに <InlineMath math="\sup|f|" /> を掛けたものは可積分なので、優収束定理により積分記号下で微分でき、<InlineMath math="\Delta u = \int\Delta P_y(x - t)f(t)\,dt = 0" /> である。</p>
                 <p>(2) <InlineMath math="P_y > 0" />、<InlineMath math="\int P_y = 1" /> による。</p>
                 <p>(3) <InlineMath math="|f| \le M" /> とし、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="|t - x_0| < \delta" /> で <InlineMath math="|f(t) - f(x_0)| < \varepsilon" /> となる <InlineMath math="\delta" /> をとる。<InlineMath math="u(x, y) - f(x_0) = \int P_y(x - t)(f(t) - f(x_0))\,dt" /> を <InlineMath math="|t - x_0| < \delta" /> の部分（近く）とそれ以外（遠く）に分ける。近くの部分は <InlineMath math="\varepsilon" /> 以下である。<InlineMath math="|x - x_0| < \delta/2" /> のとき、遠くの部分では <InlineMath math="|x - t| \ge \delta/2" /> なので</p>
                 <BlockMath math="\begin{aligned} |\text{遠く}| &\le 2M\int_{|s|\ge\delta/2}P_y(s)\,ds \\ &= 2M\Big(1 - \frac{2}{\pi}\arctan\frac{\delta}{2y}\Big) \end{aligned}" />
@@ -84,7 +84,7 @@ export default function LaplaceEquationSection() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ポアソン積分は有界な解でした。逆に、有界な解は境界値で一意に決まります。証明には調和関数の最大値原理（有界領域で調和で閉包で連続な関数は、最大値を境界でとる）を使います。これは、円板上で <InlineMath math="u = \mathrm{Re}\,F" /> と書き、<InlineMath math="|e^F| = e^u" /> に正則関数の最大値原理（3-2 複素解析I）を使えば得られます。
+                ポアソン積分は有界な解でした。逆に、有界な解は境界値で一意に決まります。証明には調和関数の最大値原理（有界領域で調和で閉包で連続な関数は、最大値を境界でとる）を使います。これは、円板上で <InlineMath math="u = \mathrm{Re}\,F" /> と書き、<InlineMath math="|e^F| = e^u" /> に正則関数の最大値原理（複素解析）を使えば得られます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 8.3-1 (有界解の一意性)">

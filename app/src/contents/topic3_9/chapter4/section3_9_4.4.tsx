@@ -124,7 +124,7 @@ export default function Localization() {
             </p>
 
             <ContentBox type="remark" title="局所化の幾何学的意味">
-                <p>多項式環 <InlineMath math="\mathbb{C}[x]" /> の元を複素平面上の関数とみなすと、極大イデアル <InlineMath math="P = (x - a)" /> での局所化 <InlineMath math="\mathbb{C}[x]_P" /> は、分母が <InlineMath math="a" /> で <InlineMath math="0" /> にならない有理関数全体、すなわち点 <InlineMath math="a" /> の近くで定義された有理関数の環です。点 <InlineMath math="a" /> の近く（局所）だけを見る操作が局所化であり、Proposition 4.4-3 の極大イデアル <InlineMath math="PR_P" /> は <InlineMath math="a" /> で消える関数全体に対応します。この見方は 4-12 可換環論で展開されます。</p>
+                <p>多項式環 <InlineMath math="\mathbb{C}[x]" /> の元を複素平面上の関数とみなすと、極大イデアル <InlineMath math="P = (x - a)" /> での局所化 <InlineMath math="\mathbb{C}[x]_P" /> は、分母が <InlineMath math="a" /> で <InlineMath math="0" /> にならない有理関数全体、すなわち点 <InlineMath math="a" /> の近くで定義された有理関数の環です。点 <InlineMath math="a" /> の近く（局所）だけを見る操作が局所化であり、Proposition 4.4-3 の極大イデアル <InlineMath math="PR_P" /> は <InlineMath math="a" /> で消える関数全体に対応します。この見方は可換環論で展開されます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

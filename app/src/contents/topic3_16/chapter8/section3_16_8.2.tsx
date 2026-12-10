@@ -26,7 +26,7 @@ export default function ExamplesOfAbelianCategories() {
             <p className="leading-relaxed"><InlineMath math="R = \mathbb{Z}" /> とすると <InlineMath math="\mathbf{Ab}" />、<InlineMath math="R = k" /> とすると <InlineMath math="\mathbf{Vect}_k" /> がアーベル圏であることがわかります。</p>
 
             <ContentBox type="example" title="Example 8.2-1 (有限生成加群)">
-                <p><InlineMath math="R" /> がネーター環ならば、有限生成 <InlineMath math="R" /> 加群の圏はアーベル圏である。有限生成加群の部分加群も有限生成なので（3-9 環論）、核がこの圏の中にとれる。商と直和は常に有限生成である。有限アーベル群の圏も、同じ理由でアーベル圏である。</p>
+                <p><InlineMath math="R" /> がネーター環ならば、有限生成 <InlineMath math="R" /> 加群の圏はアーベル圏である。有限生成加群の部分加群も有限生成なので（環論）、核がこの圏の中にとれる。商と直和は常に有限生成である。有限アーベル群の圏も、同じ理由でアーベル圏である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -75,7 +75,7 @@ export default function ExamplesOfAbelianCategories() {
             <p className="leading-relaxed">幾何学では、関手圏に近いが性質の異なるアーベル圏も現れます。</p>
 
             <ContentBox type="remark" title="層の圏">
-                <p>位相空間の上の層の全体は、アーベル群に値をとる場合、アーベル圏になります。層の圏では、エピ射であっても、各開集合の上で全射とは限りません。これは前層の関手圏と違う点で、そのずれを測るのが層のコホモロジーです。詳しくは 5-15 代数幾何II で扱います。</p>
+                <p>位相空間の上の層の全体は、アーベル群に値をとる場合、アーベル圏になります。層の圏では、エピ射であっても、各開集合の上で全射とは限りません。これは前層の関手圏と違う点で、そのずれを測るのが層のコホモロジーです。詳しくは代数幾何で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">次節では、アーベル圏で完全系列を定義し、蛇の補題を示します。</p>
 

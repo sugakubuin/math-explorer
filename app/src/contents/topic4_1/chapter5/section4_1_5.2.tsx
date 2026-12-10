@@ -45,7 +45,7 @@ export default function ConcreteDualSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ルベーグ空間の双対</h2>
-            <p className="leading-relaxed">測度空間の場合は、3-3 測度論で証明したリースの表現定理が対応します。<InlineMath math="\mu" /> が <InlineMath math="\sigma" /> 有限で <InlineMath math="1 \le p < \infty" /> ならば、<InlineMath math="g \in L^q(\mu)" /> に <InlineMath math="f \mapsto \int fg\,d\mu" /> を対応させる写像は <InlineMath math="L^q(\mu)" /> から <InlineMath math="L^p(\mu)^*" /> への等長同型です（3-3 測度論 Theorem 7.5-1）。</p>
+            <p className="leading-relaxed">測度空間の場合は、測度論のリースの表現定理が対応します。<InlineMath math="\mu" /> が <InlineMath math="\sigma" /> 有限で <InlineMath math="1 \le p < \infty" /> ならば、<InlineMath math="g \in L^q(\mu)" /> に <InlineMath math="f \mapsto \int fg\,d\mu" /> を対応させる写像は <InlineMath math="L^q(\mu)" /> から <InlineMath math="L^p(\mu)^*" /> への等長同型です（3-3 測度論 Theorem 7.5-1）。</p>
 
             <ContentBox type="example" title="Example 5.2-2 (汎関数のノルムの計算)">
                 <p><InlineMath math="L^2(0,1)" /> 上の <InlineMath math="\displaystyle \varphi(f) = \int_0^1 t f(t)\,dt" /> は、<InlineMath math="g(t) = t" /> に対応する。よって <InlineMath math="\|\varphi\| = \|g\|_2 = 1/\sqrt{3}" /> である。同じ式を <InlineMath math="L^1(0,1)" /> 上の汎関数とみると、<InlineMath math="\|\varphi\| = \|g\|_\infty = 1" /> になる。</p>
@@ -54,7 +54,21 @@ export default function ConcreteDualSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">連続関数の空間の双対</h2>
-            <p className="leading-relaxed"><InlineMath math="C[a,b]" /> の汎関数には、1点の値 <InlineMath math="f \mapsto f(t_0)" /> のように、積分の密度では書けないものがあります。そこでスティルチェス積分を使います。<InlineMath math="g" /> が有界変動関数のとき、<InlineMath math="\displaystyle \int_a^b f\,dg" /> は、分割を細かくしたときの和 <InlineMath math="\displaystyle \sum f(\xi_k)(g(t_k) - g(t_{k-1}))" /> の極限です。連続な <InlineMath math="f" /> に対してこの極限は存在し、<InlineMath math="g" /> の全変動を <InlineMath math="V(g)" /> とすると <InlineMath math="|\int f\,dg| \le V(g)\|f\|_\infty" /> が成り立ちます。</p>
+            <p className="leading-relaxed"><InlineMath math="C[a,b]" /> の汎関数には、1点の値 <InlineMath math="f \mapsto f(t_0)" /> のように、積分の密度では書けないものがあります。そこでスティルチェス積分を使います。有界変動関数 <InlineMath math="g" />（全変動を <InlineMath math="V(g)" /> とします）と、分割 <InlineMath math="a = t_0 < \cdots < t_n = b" />、点 <InlineMath math="\xi_k \in [t_{k-1}, t_k]" /> に対して、和 <InlineMath math="\displaystyle \sum f(\xi_k)(g(t_k) - g(t_{k-1}))" /> を考えます。分割を細かくしたときの極限を <InlineMath math="\displaystyle \int_a^b f\,dg" /> と書きます。まず極限の存在を確かめます。</p>
+
+
+            <ContentBox type="proposition" title="Proposition 5.2-1 (スティルチェス積分の存在)">
+                <p><InlineMath math="f \in C[a,b]" /> と有界変動関数 <InlineMath math="g" /> に対し、上の和は分割の幅を <InlineMath math="0" /> に近づけると収束し、次が成り立つ。</p>
+                <BlockMath math="\Bigl|\int_a^b f\,dg\Bigr| \le V(g)\,\|f\|_\infty" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> は一様連続なので、<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="\delta > 0" /> があって、<InlineMath math="|t - s| < \delta" /> ならば <InlineMath math="|f(t) - f(s)| < \varepsilon" /> である。幅が <InlineMath math="\delta" /> より小さい分割 <InlineMath math="\Delta" /> とその細分 <InlineMath math="\Delta'" /> をとる。<InlineMath math="\Delta'" /> の各小区間では、2つの和で使う点はともに <InlineMath math="\Delta" /> の1つの小区間に属するので、2つの和の差は <InlineMath math="\varepsilon V(g)" /> 以下である。幅が <InlineMath math="\delta" /> より小さい2つの分割は、共通の細分と比べれば、和の差が <InlineMath math="2\varepsilon V(g)" /> 以下である。よって極限が存在する。評価は、各和の絶対値が <InlineMath math="V(g)\|f\|_\infty" /> 以下であることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この積分を使うと、<InlineMath math="C[a,b]" /> の有界な汎関数がすべて表せます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.2-3 (連続関数の空間の双対（リースの表現定理）)">
                 <p>任意の <InlineMath math="\varphi \in C[a,b]^*" /> に対して、有界変動関数 <InlineMath math="g" /> で</p>
@@ -80,6 +94,30 @@ export default function ConcreteDualSpaces() {
             <ContentBox type="example" title="Example 5.2-3 (点評価汎関数)">
                 <p><InlineMath math="a < t_0 < b" /> で <InlineMath math="\delta_{t_0}(f) = f(t_0)" /> とする。<InlineMath math="g" /> を <InlineMath math="t < t_0" /> で <InlineMath math="0" />、<InlineMath math="t \ge t_0" /> で <InlineMath math="1" /> の階段関数とすると <InlineMath math="\displaystyle \int_a^b f\,dg = f(t_0)" />、<InlineMath math="V(g) = 1 = \|\delta_{t_0}\|" /> である。この <InlineMath math="g" /> は絶対連続でないので、<InlineMath math="\delta_{t_0}" /> は密度をもつ積分では表せない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">区間以外のコンパクト集合では、有界変動関数の代わりに測度を使います。正の汎関数の場合を証明しておきます。この結果は Chapter 10 でスペクトル測度を作るときに使います。</p>
+
+            <ContentBox type="theorem" title="Theorem 5.2-4 (正の線形汎関数の表現)">
+                <p><InlineMath math="K" /> を <InlineMath math="\mathbb{R}^n" /> のコンパクト集合、<InlineMath math="\varphi" /> を <InlineMath math="C(K)" /> 上の線形汎関数で、<InlineMath math="f \ge 0" /> ならば <InlineMath math="\varphi(f) \ge 0" /> となるものとする。このとき <InlineMath math="K" /> 上の有限なボレル測度 <InlineMath math="\mu" /> で</p>
+                <BlockMath math="\varphi(f) = \int_K f\,d\mu \qquad (f \in C(K))" />
+                <p>を満たすものがただ1つ存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>以下、開集合は <InlineMath math="K" /> の相対位相で考える。開集合 <InlineMath math="U" /> に対し、<InlineMath math="0 \le f \le 1" /> で台が <InlineMath math="U" /> に含まれる <InlineMath math="f" /> にわたる <InlineMath math="\varphi(f)" /> の上限を <InlineMath math="\mu(U)" /> とする。一般の <InlineMath math="E" /> には、<InlineMath math="E" /> を含む開集合の <InlineMath math="\mu(U)" /> の下限 <InlineMath math="\mu^{\ast}(E)" /> を対応させる。</p>
+                <p>外測度であること：<InlineMath math="f" /> の台が <InlineMath math="\bigcup U_i" /> に含まれるとき、台はコンパクトなので有限個の <InlineMath math="U_i" /> で覆える。1の分割（2-5 位相空間論 Theorem 7.9-3）により <InlineMath math="f = \sum f h_i" />（<InlineMath math="f h_i" /> の台は <InlineMath math="U_i" /> に含まれる）と分けると、<InlineMath math="\varphi(f) \le \sum \mu(U_i)" /> となる。これから可算劣加法性が従う。</p>
+                <p>開集合の可測性：開集合 <InlineMath math="U, V" /> をとる。<InlineMath math="f" /> の台が <InlineMath math="V \cap U" />、<InlineMath math="g" /> の台が <InlineMath math="V" /> から <InlineMath math="f" /> の台を除いた集合に含まれれば、<InlineMath math="\mu(V) \ge \varphi(f) + \varphi(g)" /> である。<InlineMath math="g" />、<InlineMath math="f" /> の順に上限をとると</p>
+                <BlockMath math="\mu(V) \ge \mu(V \cap U) + \mu^{\ast}(V \setminus U)" />
+                <p>を得る。カラテオドリの定理（3-3 測度論 Theorem 1.3-1）より、ボレル集合は可測で、<InlineMath math="\mu^{\ast}" /> はボレル集合上の測度である。以下これも <InlineMath math="\mu" /> と書く。<InlineMath math="\mu(K) = \varphi(1)" /> である。</p>
+                <p>積分表示：<InlineMath math="0 \le g \le 1" /> とする。コンパクト集合 <InlineMath math="C" /> 上で <InlineMath math="g = 1" /> ならば、<InlineMath math="0 < c < 1" /> に対して <InlineMath math="\{g > c\}" /> に台をもつ <InlineMath math="h" /> は <InlineMath math="ch \le g" /> を満たすので、<InlineMath math="\mu(C) \le \varphi(g)" /> である。開集合 <InlineMath math="U" /> の外で <InlineMath math="g = 0" /> ならば、<InlineMath math="\max(g - \varepsilon, 0)" /> の台は <InlineMath math="U" /> に含まれるので、<InlineMath math="\varphi(g) \le \mu(U)" /> である。</p>
+                <p><InlineMath math="0 \le f \le 1" /> と自然数 <InlineMath math="N" /> に対し、<InlineMath math="f_k = \min(\max(Nf - k + 1, 0), 1)" /> とすると <InlineMath math="f = (f_1 + \cdots + f_N)/N" /> である。<InlineMath math="C_k = \{f \ge k/N\}" /> とおけば</p>
+                <BlockMath math="\begin{aligned} \varphi(f_k) &\le \mu(C_{k-1}), \\ \int f_k\,d\mu &\ge \mu(C_k) \end{aligned}" />
+                <p>となる。差を <InlineMath math="k" /> について足して <InlineMath math="N" /> で割ると、<InlineMath math="\varphi(f) - \int f\,d\mu \le \mu(K)/N" /> である。<InlineMath math="1 - f" /> にも同じ評価を使えば等号を得る。線形性により、すべての <InlineMath math="f" /> で成り立つ。</p>
+                <p>一意性：開集合 <InlineMath math="U \ne K" /> の指示関数は、連続関数 <InlineMath math="g_m(x) = \min(1, m\,d(x, K \setminus U))" /> の増加極限である。単調収束定理より、2つの測度は開集合上で一致し、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）よりすべてのボレル集合で一致する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="測度による表示">
@@ -93,6 +131,7 @@ export default function ConcreteDualSpaces() {
                     <li><InlineMath math="\sigma" /> 有限測度なら <InlineMath math="(L^p)^* \cong L^q" />（<InlineMath math="p < \infty" />）である。</li>
                     <li><InlineMath math="(\ell^\infty)^*" /> は <InlineMath math="\ell^1" /> より大きい。</li>
                     <li><InlineMath math="C[a,b]" /> の汎関数は有界変動関数によるスティルチェス積分で表される（Theorem 5.2-3）。</li>
+                    <li>コンパクト集合上の正の線形汎関数は、有限なボレル測度による積分で表される（Theorem 5.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -36,7 +36,7 @@ export default function RieszRepresentation() {
             <p className="leading-relaxed">表現できるのは有界な汎関数に限ります。次の例は、定義域の取り方で有界性が変わることを示します。</p>
 
             <ContentBox type="example" title="Example 7.5-2 (点での値)">
-                <p><InlineMath math="L^2(0,1)" /> の連続関数に対する <InlineMath math="f \mapsto f(1/2)" /> は <InlineMath math="L^2" /> ノルムで有界でないので、表現する関数はない。一方 <InlineMath math="H^1(0,1)" /> では有界であり、リースの定理により <InlineMath math="f(1/2) = \langle f, k\rangle_{H^1}" /> となる <InlineMath math="k \in H^1" /> がある。このように点での値を表す関数をもつ空間を<b>再生核ヒルベルト空間（reproducing kernel Hilbert space）</b>という。</p>
+                <p><InlineMath math="L^2(0,1)" /> の連続関数に対する <InlineMath math="f \mapsto f(1/2)" /> は <InlineMath math="L^2" /> ノルムで有界でないので、表現する関数はない。一方 <InlineMath math="H^1(0,1)" /> では、<InlineMath math="\displaystyle f(1/2) = f(s) + \int_s^{1/2} f'" /> を <InlineMath math="s" /> で積分すると <InlineMath math="|f(1/2)| \le \|f\|_2 + \|f'\|_2 \le \sqrt2\,\|f\|_{H^1}" /> となるので有界であり、リースの定理により <InlineMath math="f(1/2) = \langle f, k\rangle_{H^1}" /> となる <InlineMath math="k \in H^1" /> がある。このように点での値を表す関数をもつ空間を<b>再生核ヒルベルト空間（reproducing kernel Hilbert space）</b>という。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

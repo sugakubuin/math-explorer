@@ -62,7 +62,7 @@ export default function OrthonormalSystems() {
             <p className="leading-relaxed">この等式は、<InlineMath math="\displaystyle \sum c_k e_k" /> による近似の誤差が <InlineMath math="c_k = \langle x, e_k\rangle" /> のとき最小になることを示します。不等式からは、係数が小さくなることもわかります。</p>
 
             <ContentBox type="corollary" title="Corollary 7.3-1 (フーリエ係数の消滅)">
-                <p>可算な正規直交系に対し、<InlineMath math="k \to \infty" /> で</p>
+                <p>ヒルベルト空間の可算な正規直交系に対し、<InlineMath math="k \to \infty" /> で</p>
                 <BlockMath math="\langle x, e_k\rangle \to 0" />
                 <p>となる。すなわち <InlineMath math="e_k \rightharpoonup 0" /> である。</p>
             </ContentBox>

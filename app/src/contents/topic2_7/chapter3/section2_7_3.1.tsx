@@ -147,7 +147,7 @@ export default function PrimeDefinitionAndBasicProperties() {
             </p>
 
             <ContentBox type="remark" title="素数の2つの特徴づけ">
-                <p>素数は「<InlineMath math="1" /> と自分以外に約数がない」という分解できなさで定義しましたが、Theorem 3.1-1 は「積を割り切るならどちらかの因数を割り切る」という別の性質を述べています。逆に、後者の性質をもつ <InlineMath math="2" /> 以上の整数は素数です（<InlineMath math="p = ab" /> なら <InlineMath math="p \mid a" /> または <InlineMath math="p \mid b" /> となり、どちらかが <InlineMath math="p" /> 以上になります）。整数ではこの二つが一致しますが、もっと一般の数の体系では一致しないことがあります。例えば <InlineMath math="a + b\sqrt{-5}" />（<InlineMath math="a, b" /> は整数）の形の数の世界では <InlineMath math="6 = 2 \times 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})" /> となり、<InlineMath math="2" /> は分解できないのに積を割り切る性質をもちません。この二つの概念は 3-9 環論で既約元と素元として区別されます。</p>
+                <p>素数は「<InlineMath math="1" /> と自分以外に約数がない」という分解できなさで定義しましたが、Theorem 3.1-1 は「積を割り切るならどちらかの因数を割り切る」という別の性質を述べています。逆に、後者の性質をもつ <InlineMath math="2" /> 以上の整数は素数です（<InlineMath math="p = ab" /> なら <InlineMath math="p \mid a" /> または <InlineMath math="p \mid b" /> となり、どちらかが <InlineMath math="p" /> 以上になります）。整数ではこの二つが一致しますが、もっと一般の数の体系では一致しないことがあります。例えば <InlineMath math="a + b\sqrt{-5}" />（<InlineMath math="a, b" /> は整数）の形の数の世界では <InlineMath math="6 = 2 \times 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})" /> となり、<InlineMath math="2" /> は分解できないのに積を割り切る性質をもちません。この二つの概念は環論で既約元と素元として区別されます。</p>
 
             </ContentBox>
 

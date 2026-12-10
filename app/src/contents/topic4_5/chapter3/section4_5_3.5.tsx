@@ -2,158 +2,133 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function OptimalityConditions() {
+export default function ContinuityAndDifferentiability() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までで、凸関数の劣微分の定義や様々な計算規則について学んできました。本節では、これらの道具を用いて凸最適化問題における最適性条件を定式化します。微積分学において、微分可能関数の極値の必要条件が導関数ゼロ（<InlineMath math="f'(x) = 0" />）であったように、凸解析においては劣微分にゼロが含まれること（<InlineMath math="0 \in \partial f(x)" />）が最適性の必要十分条件となります。
-            </p>
+            <p className="leading-relaxed">凸性は、定義に連続性を含みません。ところが凸関数は、定義域の内部では自動的に連続で、ほとんどすべての点で微分できます。1本の不等式が、これほどの正則性を生みます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">無制約問題の最適性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">連続性</h2>
 
-            <p>
-                まず、制約条件のない最も基本的な最小化問題について考えます。凸関数の場合、局所的な最小値は常に大域的な最小値となり、その特徴づけは劣微分を用いて極めて簡潔に記述されます。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.5-1 (フェルマの規則)">
-                <p>
-                    <InlineMath math="x^* \in \mathbb{R}^n" /> が凸関数 <InlineMath math="f : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> の最小値を達成するための必要十分条件は、次が成り立つことである。
-                </p>
-                <BlockMath math="0 \in \partial f(x^*)" />
+            <ContentBox type="theorem" title="Theorem 3.5-1 (内点での局所リプシッツ性)">
+                <p>真凸関数 <InlineMath math="f" /> は、<InlineMath math="\mathrm{int}(\mathrm{dom}\,f)" /> の各点の近傍でリプシッツ連続である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    劣勾配の定義により、<InlineMath math="0 \in \partial f(x^*)" /> であることは、任意の <InlineMath math="y \in \mathbb{R}^n" /> に対して次が成り立つことと同値である。
-                </p>
-                <BlockMath math="f(y) \geq f(x^*) + \langle 0, y - x^* \rangle"
-                />
-                <p>
-                    すなわち、
-                </p>
-                <BlockMath math="f(y) \geq f(x^*)"
-                />
-                <p>
-                    がすべての <InlineMath math="y" /> について成立し、これは <InlineMath math="x^*" /> が <InlineMath math="f" /> の大域的最小点であることを意味する。
-                </p>
+                <p><InlineMath math="x_0" /> を内点とする。<InlineMath math="x_0" /> を内部に含み、頂点が <InlineMath math="\mathrm{dom}\,f" /> にある立方体がとれる。Proposition 3.1-1 より、<InlineMath math="f" /> は立方体上で頂点の値の最大値以下である。よって、ある <InlineMath math="r > 0" /> で閉球 <InlineMath math="B(x_0, 2r)" /> 上 <InlineMath math="f \le M" /> となる。さらに <InlineMath math="f(x_0) \le (f(x) + f(2x_0 - x))/2" /> より <InlineMath math="f(x) \ge 2f(x_0) - M" /> なので、<InlineMath math="|f| \le K" /> となる <InlineMath math="K" /> がある。</p>
+                <p><InlineMath math="x, y \in B(x_0, r)" />（<InlineMath math="x \ne y" />）に対し、<InlineMath math="z = y + r(y - x)/\|y - x\|" /> は <InlineMath math="B(x_0, 2r)" /> に属し、<InlineMath math="y = (1-t)x + tz" />、<InlineMath math="t = \|y-x\|/(\|y-x\| + r)" /> である。凸性より</p>
+                <BlockMath math="\begin{aligned} f(y) - f(x) &\le t\,(f(z) - f(x)) \\ &\le \frac{2K}{r}\|y - x\| \end{aligned}" />
+                <p>となる。<InlineMath math="x" /> と <InlineMath math="y" /> を入れ替えても同じなので、リプシッツ性を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">アフィン包の中で考えれば、<InlineMath math="f" /> は <InlineMath math="\mathrm{ri}(\mathrm{dom}\,f)" /> 上で連続です。とくに、<InlineMath math="\mathbb{R}^n" /> 全体で有限な凸関数は連続です。境界では不連続になりえます（Example 3.3-2）。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">方向微分</h2>
+            <p className="leading-relaxed">微分できない点でも、各方向への片側の変化率は定まります。</p>
+
+            <ContentBox type="definition" title="Definition 3.5-1 (方向微分)">
+                <p><InlineMath math="f(x)" /> が有限のとき、極限</p>
+                <BlockMath math="f'(x; d) = \lim_{t \downarrow 0}\frac{f(x + td) - f(x)}{t}" />
+                <p>（<InlineMath math="\pm\infty" /> も許す）を、<InlineMath math="x" /> における方向 <InlineMath math="d" /> の<b>方向微分（directional derivative）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.5-1 (絶対値)">
+                <p><InlineMath math="f(x) = |x|" /> では <InlineMath math="f'(0; d) = |d|" /> である。<InlineMath math="d" /> について1次ではないので、原点で微分できない。<InlineMath math="x > 0" /> では <InlineMath math="f'(x; d) = d" /> となる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">凸関数では、差分商が単調になるため、この極限が必ず存在します。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.5-1 (方向微分の性質)">
+                <p><InlineMath math="f" /> を真凸関数、<InlineMath math="x \in \mathrm{dom}\,f" /> とする。</p>
+                <p>(1) <InlineMath math="(f(x + td) - f(x))/t" /> は <InlineMath math="t > 0" /> について単調非減少で、<InlineMath math="f'(x; d)" /> は存在して下限に等しい。</p>
+                <p>(2) <InlineMath math="x \in \mathrm{int}(\mathrm{dom}\,f)" /> ならば、<InlineMath math="d \mapsto f'(x; d)" /> は有限な劣線形関数である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>(1) <InlineMath math="0 < s < t" /> のとき、<InlineMath math="x + sd = (1 - s/t)x + (s/t)(x + td)" /> に凸性を使うと、差分商の大小が得られる。単調なので極限は下限である。</p>
+                <p>(2) Theorem 3.5-1 より差分商は有界なので有限である。正斉次性は定義から従う。劣加法性は、<InlineMath math="x + t(d + e)" /> を <InlineMath math="x + 2td" /> と <InlineMath math="x + 2te" /> の中点とみて凸性を使い、<InlineMath math="t \downarrow 0" /> とする。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">凸関数では、偏微分の存在だけで全微分可能になります。一般の関数では成り立たない性質です。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.5-2 (偏微分と全微分)">
+                <p><InlineMath math="f" /> を真凸関数、<InlineMath math="x \in \mathrm{int}(\mathrm{dom}\,f)" /> とする。<InlineMath math="x" /> ですべての偏微分係数が存在すれば、<InlineMath math="f" /> は <InlineMath math="x" /> で微分可能である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="g" /> を偏微分係数のベクトルとし、<InlineMath math="\varphi(h) = f(x + h) - f(x) - \langle g, h\rangle" /> とする。<InlineMath math="\varphi" /> は凸で、<InlineMath math="\varphi(0) = 0" />、<InlineMath math="\varphi(se_i)/s \to 0" />（<InlineMath math="s \to 0" />）である。<InlineMath math="\displaystyle h = \sum h_i e_i" /> をイェンセンの不等式で</p>
+                <BlockMath math="\varphi(h) \le \frac1n\sum_{i=1}^n\varphi(n h_i e_i)" />
+                <p>と評価すると、右辺は <InlineMath math="o(\|h\|)" /> である。凸性より <InlineMath math="\varphi(h) \ge -\varphi(-h)" /> なので、下からも <InlineMath math="o(\|h\|)" /> でおさえられる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                このフェルマの規則は直感的にも理解しやすいものです。滑らかな関数であれば、接線の傾きがゼロになる点が最小値の候補となりますが、折れ線のような非平滑な凸関数の場合は、その点を通る「水平な」支持超平面が存在することが最小値の条件となります。具体的な問題でこれを確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 3.5-1">
-                <p>
-                    関数 <InlineMath math="f(x) = |x - 3| + 2|x|" /> の最小値を求める。
-                </p>
-                <p>
-                    §3.3の和の公式（Theorem 3.3-1）により、各項の有効定義域は全空間であるため、劣微分は各項の劣微分の和となる。
-                </p>
-                <BlockMath math="\partial f(x) = \partial |x - 3| + 2 \partial |x|"
-                />
-                <p>
-                    ここで、フェルマの規則より <InlineMath math="0 \in \partial f(x^*)" /> となる <InlineMath math="x^*" /> を探す。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="x = 0" /> のとき：
-                        <InlineMath math="\partial f(0) = \{-1\} + 2[-1, 1] = \{-1\} + [-2, 2] = [-3, 1]" />。<InlineMath math="0 \in [-3, 1]" /> が成り立つため、<InlineMath math="x^* = 0" /> は最小値である。
-                    </li>
-                    <li>
-                        <InlineMath math="0 < x < 3" /> のとき：
-                        <InlineMath math="\partial f(x) = \{-1\} + \{2\} = \{1\}" />。<InlineMath math="0 \notin \{1\}" /> なので最小値ではない。
-                    </li>
-                </ul>
-                <p>
-                    したがって、最適解は <InlineMath math="x^* = 0" /> であり、最小値は <InlineMath math="f(0) = 3" /> である。
-                </p>
-            </ContentBox>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">制約付き問題の最適性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ほとんど至るところの微分可能性</h2>
+            <p className="leading-relaxed">凸関数は局所リプシッツなので、次の一般的な定理が使えます。証明のために、測度論の補題を1つ準備します。</p>
 
-            <p>
-                次に、凸集合 <InlineMath math="C" /> 上での最小化問題（制約付き問題）を考えます。ここでは、§2.4で導入した指示関数 <InlineMath math="\delta_C(x)" /> を用いることで、制約付き問題を無制約問題に帰着させるアプローチをとります。
-            </p>
-
-            <ContentBox type="theorem" title="Corollary 3.5-1">
-                <p>
-                    凸集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> 上の凸関数 <InlineMath math="f" /> の最小化問題 <InlineMath math="\min_{x \in C} f(x)" /> を考える。和の公式のための制約想定（例えば <InlineMath math="\mathrm{ri}(\mathrm{dom}(f)) \cap \mathrm{ri}(C) \neq \emptyset" />）が満たされるとき、<InlineMath math="x^* \in C" /> が最適解であるための必要十分条件は次が成り立つことである。
-                </p>
-                <BlockMath math="0 \in \partial f(x^*) + N_C(x^*)" />
-                <p>
-                    ただし、<InlineMath math="N_C(x^*)" /> は <InlineMath math="x^*" /> における <InlineMath math="C" /> の正規錐である。
-                </p>
+            <ContentBox type="lemma" title="Lemma 3.5-1 (テスト関数による判定)">
+                <p><InlineMath math="g" /> を <InlineMath math="\mathbb{R}^n" /> の有界なボレル関数とする。台がコンパクトなすべての <InlineMath math="C^1" /> 級関数 <InlineMath math="\varphi" /> で <InlineMath math="\int g\varphi\,dx = 0" /> ならば、ほとんど至るところ <InlineMath math="g = 0" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    制約付き問題 <InlineMath math="\min_{x \in C} f(x)" /> は、指示関数を用いた無制約問題 <InlineMath math="\min_x (f(x) + \delta_C(x))" /> と同値である。この問題に対して Theorem 3.5-1（フェルマの規則）を適用すると、最適性条件は
-                </p>
-                <BlockMath math="0 \in \partial (f + \delta_C)(x^*)" />
-                <p>
-                    となる。制約想定のもとで和の公式（Theorem 3.3-1）が適用でき、
-                </p>
-                <BlockMath math="\partial (f + \delta_C)(x^*) = \partial f(x^*) + \partial \delta_C(x^*)" />
-                <p>
-                    が成り立つ。さらに、§3.2で確認した通り、指示関数の劣微分は正規錐に等しい（<InlineMath math="\partial \delta_C(x^*) = N_C(x^*)" />）。したがって、求める条件を得る。
-                </p>
+                <p>直方体の指示関数は、一様有界でコンパクトな台をもつ <InlineMath math="C^1" /> 級関数の各点極限である（1変数の関数の積で作れる）。優収束定理より、すべての直方体 <InlineMath math="R" /> で <InlineMath math="\displaystyle \int_R g = 0" /> となる。大きな直方体 <InlineMath math="Q" /> を固定すると、<InlineMath math="\displaystyle \int_E g = 0" /> となるボレル集合 <InlineMath math="E \subset Q" /> の全体は、<InlineMath math="\lambda" /> 系で直方体を含む。<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）より、すべてのボレル集合を含む。<InlineMath math="E = Q \cap \{g > 0\}" /> などをとれば <InlineMath math="g = 0" />（a.e.）である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この補題を使って、主定理を証明します。</p>
 
-            <p>
-                この条件 <InlineMath math="0 \in \partial f(x^*) + N_C(x^*)" /> は、「最適解においては、目的関数の降下方向（負の勾配の方向）が、制約集合の法線方向によって完全に打ち消される」という幾何学的な事実を表しています。具体的な計算例を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 3.5-2">
-                <p>
-                    制約付き最適化問題 <InlineMath math="\min_{x \geq 0} (x - 1)^2" /> の最適性条件を検証する。
-                </p>
-                <p>
-                    目的関数は <InlineMath math="f(x) = (x - 1)^2" />、制約集合は <InlineMath math="C = [0, \infty)" /> である。<InlineMath math="f" /> は微分可能であり、<InlineMath math="\partial f(x) = \{2(x - 1)\}" />。また、正規錐 <InlineMath math="N_C(x)" /> は以下のように計算される。
-                </p>
-                <ul>
-                    <li><InlineMath math="x = 0" /> のとき：<InlineMath math="N_C(0) = (-\infty, 0]" /></li>
-                    <li><InlineMath math="x > 0" /> のとき：<InlineMath math="N_C(x) = \{0\}" /></li>
-                </ul>
-                <p>
-                    最適性条件 <InlineMath math="0 \in \partial f(x) + N_C(x)" /> を各点で確かめる。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="x = 0" /> のとき：
-                        <InlineMath math="\partial f(0) = \{-2\}" /> なので、<InlineMath math="0 \in \{-2\} + (-\infty, 0] = (-\infty, -2]" /> となり、これは成立しない。よって <InlineMath math="x = 0" /> は最適解ではない。
-                    </li>
-                    <li>
-                        <InlineMath math="x = 1" /> のとき：
-                        <InlineMath math="\partial f(1) = \{0\}" /> であり、<InlineMath math="1 > 0" /> より <InlineMath math="N_C(1) = \{0\}" />。<InlineMath math="0 \in \{0\} + \{0\}" /> は成立するため、<InlineMath math="x^* = 1" /> が最適解である。
-                    </li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 3.5-3 (ラデマッハーの定理)">
+                <p>開集合 <InlineMath math="U \subset \mathbb{R}^n" /> 上の局所リプシッツ関数 <InlineMath math="f" /> は、ほとんどすべての点で微分可能である。</p>
             </ContentBox>
 
-            <p>
-                このように、劣微分と正規錐を用いることで、境界点における最適性も統一的に判定することが可能です。この概念は、最適化理論において非常に重要な役割を果たします。
-            </p>
-
-            <ContentBox type="remark" title="KKT条件への発展">
-                <p>
-                    ここで導いた Corollary 3.5-1 の条件は、第5章で扱う <b>KKT条件（Karush-Kuhn-Tucker条件）</b> の凸解析的な一般化となっています。KKT条件は、制約集合が不等式や等式で具体的に与えられた際に、正規錐をラグランジュ乗数と制約関数の勾配（または劣微分）の線形結合として書き下したものです。非平滑な関数が混在する最適化問題においても、この劣微分を用いた定式化は最適性の基本的な判定手段として機能し続けます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="U" /> は、<InlineMath math="f" /> がリプシッツ連続な球の可算個で覆える。球上の <InlineMath math="f" /> は、<InlineMath math="\inf_y (f(y) + L\|x - y\|)" /> により <InlineMath math="\mathbb{R}^n" /> 上の <InlineMath math="L" /> リプシッツ関数に拡張できる。そこで <InlineMath math="f" /> は <InlineMath math="\mathbb{R}^n" /> で <InlineMath math="L" /> リプシッツとする。</p>
+                <p>第1に、単位ベクトル <InlineMath math="v" /> を固定する。<InlineMath math="\displaystyle D_vf(x) = \lim_{t\to0}(f(x + tv) - f(x))/t" /> が存在しない点の集合はボレル集合である。<InlineMath math="v" /> 方向の各直線上で <InlineMath math="f" /> は絶対連続なので、1次元の零集合を除いて微分できる（3-3 測度論 Corollary 6.3-2）。直交変換は体積を変えないので（3-3 測度論 Theorem 5.5-1）、フビニの定理より、この集合は零集合である。</p>
+                <p>第2に、コンパクトな台をもつ <InlineMath math="C^1" /> 級の <InlineMath math="\varphi" /> に対し、差分商を平行移動して優収束定理を使うと</p>
+                <BlockMath math="\int (D_vf)\,\varphi\,dx = -\int f\,\langle\nabla\varphi, v\rangle\,dx" />
+                <p>となる。右辺は <InlineMath math="v" /> について1次なので、偏導関数のベクトルを <InlineMath math="\nabla f" /> とすると、<InlineMath math="\int(D_vf - \langle\nabla f, v\rangle)\varphi = 0" /> である。Lemma 3.5-1 より <InlineMath math="D_vf = \langle\nabla f, v\rangle" />（a.e.）となる。</p>
+                <p>第3に、単位球面の稠密な可算集合 <InlineMath math="\{v_k\}" /> をとる。ほとんどすべての <InlineMath math="x" /> で、<InlineMath math="\nabla f(x)" /> が存在し、すべての <InlineMath math="k" /> で上の等式が成り立つ。そのような <InlineMath math="x" /> で</p>
+                <BlockMath math="q_t(v) = \frac{f(x + tv) - f(x)}{t} - \langle\nabla f(x), v\rangle" />
+                <p>は、<InlineMath math="v" /> について <InlineMath math="t" /> によらない定数でリプシッツ連続で、<InlineMath math="q_t(v_k) \to 0" /> である。球面はコンパクトなので <InlineMath math="q_t \to 0" /> は一様であり、<InlineMath math="f" /> は <InlineMath math="x" /> で微分可能である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">凸関数に適用すると、次の結論が得られます。</p>
+
+            <ContentBox type="corollary" title="Corollary 3.5-1 (凸関数の概微分可能性)">
+                <p>真凸関数は、<InlineMath math="\mathrm{int}(\mathrm{dom}\,f)" /> のほとんどすべての点で微分可能である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 3.5-1 より局所リプシッツ連続なので、Theorem 3.5-3 を使う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="アレクサンドロフの定理">
+                <p>凸関数はさらに、ほとんどすべての点で2次のテイラー展開をもちます。これをアレクサンドロフの定理といいます。非線形偏微分方程式の粘性解の理論や、最適輸送の理論で重要な役割を果たします。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>無制約問題において、<InlineMath math="x^*" /> が凸関数の最小値を与える必要十分条件は <InlineMath math="0 \in \partial f(x^*)" /> である（フェルマの規則）。</li>
-                    <li>制約付き問題 <InlineMath math="\min_{x \in C} f(x)" /> は、指示関数を用いて無制約問題に帰着でき、和の公式を適用することで最適性条件 <InlineMath math="0 \in \partial f(x^*) + N_C(x^*)" /> を得る。</li>
-                    <li>これらの条件は、非平滑最適化における最適性の判定基準として中心的な役割を果たす。</li>
+                    <li>凸関数は有効定義域の内部で局所リプシッツ連続である（Theorem 3.5-1）。</li>
+                    <li>方向微分はつねに存在し、内点では劣線形である（Proposition 3.5-1）。</li>
+                    <li>凸関数では、偏微分の存在から全微分可能性が従う（Theorem 3.5-2）。</li>
+                    <li>局所リプシッツ関数はほとんど至るところ微分可能である（Theorem 3.5-3）。</li>
                 </ul>
             </ContentBox>
         </section>

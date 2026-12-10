@@ -183,7 +183,7 @@ export default function SymmetricAndAlternatingTensors() {
             </p>
 
             <ContentBox type="remark" title="標数の仮定と外積代数への橋渡し">
-                <p>対称化・交代化では <InlineMath math="k!" /> で割るので、標数 <InlineMath math="p > 0" /> の体で <InlineMath math="k \geq p" /> のときは定義できません。また Proposition 3.3-3 (2) の証明では <InlineMath math="2\,\mathrm{Alt}(x) = 0" /> から <InlineMath math="\mathrm{Alt}(x) = 0" /> を導きましたが、標数 <InlineMath math="2" /> ではこれが成り立ちません。そこで Chapter 4 では、交代性を「同じベクトルを <InlineMath math="2" /> 回含むテンソルを <InlineMath math="0" /> とみなす」商空間として定義し、どんな体でも使える外積代数を作ります。標数 <InlineMath math="0" /> では、その外積代数が交代テンソルの空間 <InlineMath math="A^k(V)" /> と同型になります（§4.2 備考）。<InlineMath math="V^{\otimes k}" /> を <InlineMath math="S^k(V)" />、<InlineMath math="A^k(V)" /> 以外の部分まで含めて分解する問題は、表現論（4-15）のシューア＝ワイル双対性で扱われます。</p>
+                <p>対称化・交代化では <InlineMath math="k!" /> で割るので、標数 <InlineMath math="p > 0" /> の体で <InlineMath math="k \geq p" /> のときは定義できません。また Proposition 3.3-3 (2) の証明では <InlineMath math="2\,\mathrm{Alt}(x) = 0" /> から <InlineMath math="\mathrm{Alt}(x) = 0" /> を導きましたが、標数 <InlineMath math="2" /> ではこれが成り立ちません。そこで Chapter 4 では、交代性を「同じベクトルを <InlineMath math="2" /> 回含むテンソルを <InlineMath math="0" /> とみなす」商空間として定義し、どんな体でも使える外積代数を作ります。標数 <InlineMath math="0" /> では、その外積代数が交代テンソルの空間 <InlineMath math="A^k(V)" /> と同型になります（§4.2 備考）。<InlineMath math="V^{\otimes k}" /> を <InlineMath math="S^k(V)" />、<InlineMath math="A^k(V)" /> 以外の部分まで含めて分解する問題は、表現論のシューア＝ワイル双対性で扱われます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">

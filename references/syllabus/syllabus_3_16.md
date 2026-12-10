@@ -105,14 +105,14 @@
 - **1. 忘却関手と自由な構成**
   - Example 2.2-1 (忘却関手：$U \colon \mathbf{Grp} \to \mathbf{Set}$ は群を台集合に送る。； $U \colon \mathbf{Top} \to \mathbf{Set}$ は位相を忘れる。； $\mathbf{Ring} \to \mathbf{Ab}$ は乗法を忘れ、加法群を残す。； いずれも射は写像として変えないので、合成と恒等射を保つ)
   - Definition 2.2-1 (普遍射：関手 $G \colon \mathcal{D} \to \mathcal{C}$ と $\mathcal{C}$ の対象 $A$ をとる。$\mathcal{D}$ の対象 $R$ と射 $\eta \colon A \to G R$ の組が $A$ から $G$ への普遍射（universal arrow）であるとは、任意の対象 $X$ と射 $g \colon A \to G X$ に対し、次を満たす射 $\overline{g} \colon R \to X$ がただ1つ存在することをいう。 $G(\overline{g}) \circ \eta = g$)
-  - Example 2.2-2 (自由ベクトル空間と自由群：集合 $S$ に対し、$S$ を基底とするベクトル空間 $k^{(S)}$ と包含 $\eta_S \colon S \to k^{(S)}$ は、$S$ から忘却関手 $\mathbf{Vect}_k \to \mathbf{Set}$ への普遍射である。写像 $g \colon S \to V$ は、基底の行き先として、線形写像にただ一通りに拡張できるからである。同様に、$S$ の元を生成元とする自由群（free group） $F(S)$（$\mathbb{Z}$ の $S$ 個の自由積、3-13 位相幾何学）は、$\mathbf{Grp}$ の忘却関手への普遍射を与える)
+  - Example 2.2-2 (自由ベクトル空間と自由群：集合 $S$ に対し、$S$ を基底とするベクトル空間 $k^{(S)}$ と包含 $\eta_S \colon S \to k^{(S)}$ は、$S$ から忘却関手 $\mathbf{Vect}_k \to \mathbf{Set}$ への普遍射である。写像 $g \colon S \to V$ は、基底の行き先として、線形写像にただ一通りに拡張できるからである。同様に、$S$ の元を生成元とする自由群（free group） $F(S)$（$\mathbb{Z}$ の $S$ 個の自由積、位相幾何学）は、$\mathbf{Grp}$ の忘却関手への普遍射を与える)
   - Proposition 2.2-1 (普遍射から定まる関手：$\mathcal{C}$ の各対象 $A$ に普遍射 $\eta_A \colon A \to G F A$ が与えられているとする。このとき、対象の対応 $A \mapsto FA$ は、次を満たす関手 $F \colon \mathcal{C} \to \mathcal{D}$ にただ一通りに拡張される。ここで $a \colon A \to B$ は任意の射である。 $G(F a) \circ \eta_A = \eta_B \circ a$)
   - Proof (射 $\eta_B a \colon A \to G F B$ に普遍性を適用すると、条件を満たす $F a \colon F A \to F B$ がただ1つ定まる。これで一意性もわかる)
   - Example 2.2-3 (アーベル化：群 $G$ の交換子部分群 $[G, G]$ による商 $G^{\mathrm{ab}} = G / [G, G]$ をアーベル化（abelianization）という。アーベル群への準同型は交換子を単位元に送るので、$G^{\mathrm{ab}}$ を一意に経由する。よって射影 $G \to G^{\mathrm{ab}}$ は、$G$ から包含関手 $\mathbf{Ab} \to \mathbf{Grp}$ への普遍射である。Proposition 2.2-1 により、アーベル化は関手 $\mathbf{Grp} \to \mathbf{Ab}$ になる)
 
 - **2. 位相と代数からの関手**
   - Proposition 2.2-2 (基本群関手：基点付き空間 $(X, x_0)$ に基本群 $\pi_1(X, x_0)$ を、基点を保つ連続写像 $f$ に誘導準同型 $f_{\ast}[\gamma] = [f \circ \gamma]$ を対応させると、関手 $\pi_1 \colon \mathbf{Top}_{\ast} \to \mathbf{Grp}$ が定まる)
-  - Proof ($f_{\ast}$ が well-defined な群準同型であることは、3-13 位相幾何学で示した。ループ $\gamma$ について $(g \circ f) \circ \gamma = g \circ (f \circ \gamma)$ なので $(g f)_{\ast} = g_{\ast} f_{\ast}$ である)
+  - Proof ($f_{\ast}$ が well-defined な群準同型であることは、基本群の基本性質である。ループ $\gamma$ について $(g \circ f) \circ \gamma = g \circ (f \circ \gamma)$ なので $(g f)_{\ast} = g_{\ast} f_{\ast}$ である)
   - Example 2.2-4 (円板から円周へのレトラクションは存在しない：$i \colon S^1 \to D^2$ を包含とし、$r \colon D^2 \to S^1$ が $r i = \mathrm{id}$ を満たすとする（基点は $S^1$ にとる）。関手性により $r_{\ast} i_{\ast} = \mathrm{id}$ である。ところが $\pi_1(S^1) \cong \mathbb{Z}$、$\pi_1(D^2) = 1$ なので、$\mathbb{Z}$ の恒等写像が自明な群を経由することになり、矛盾する)
   - Example 2.2-5 (反変関手の例：双対空間：$V \mapsto V^{\ast} = \mathrm{Hom}_k(V, k)$、線形写像 $f$ は $f^{\ast}(\varphi) = \varphi \circ f$ に送る。； べき集合：$X \mapsto \mathcal{P}(X)$（$2^X$、$\mathfrak{P}(X)$ とも書く）、写像 $f$ は逆像をとる写像 $f^{-1}$ に送る。； 連続関数環：$X \mapsto C(X)$、連続写像 $f$ は $\varphi \mapsto \varphi \circ f$ に送る。； べき集合には、像をとる写像によって共変関手にする方法もある。対象の対応が同じでも、射の対応が違えば別の関手である)
   - Example 2.2-6 (一般線形群と単元群：可換環 $R$ に、可逆な $n$ 次行列の群 $\mathrm{GL}_n(R)$ を対応させる。環準同型は行列の成分ごとに適用する。これは関手 $\mathrm{GL}_n \colon \mathbf{CRing} \to \mathbf{Grp}$ である。単元群 $R^{\times}$ を対応させる $(-)^{\times}$ も同様に関手であり、$n = 1$ のとき $\mathrm{GL}_1$ と一致する)
@@ -212,7 +212,7 @@
 
 - **2. 普遍元**
   - Definition 4.1-2 (普遍元：関手 $F \colon \mathcal{C} \to \mathbf{Set}$ の対象 $A$ と元 $u \in F A$ の組が普遍元（universal element）であるとは、任意の対象 $X$ と元 $x \in F X$ に対し、次を満たす射 $f \colon A \to X$ がただ1つ存在することをいう。 $(F f)(u) = x$)
-  - Example 4.1-4 (テンソル積：ベクトル空間 $V, W$ に対し、$F(Z)$ を双線形写像 $V \times W \to Z$ の全体とする。$f \colon Z \to Z'$ は $b \mapsto f b$ に送る。このとき普遍元は、テンソル積（tensor product） $V \otimes W$ と、双線形写像 $(v, w) \mapsto v \otimes w$ の組である（3-11 多重線形代数学I）。どの双線形写像も、これを経由する線形写像にただ一通りに表せる)
+  - Example 4.1-4 (テンソル積：ベクトル空間 $V, W$ に対し、$F(Z)$ を双線形写像 $V \times W \to Z$ の全体とする。$f \colon Z \to Z'$ は $b \mapsto f b$ に送る。このとき普遍元は、テンソル積（tensor product） $V \otimes W$ と、双線形写像 $(v, w) \mapsto v \otimes w$ の組である（多重線形代数学）。どの双線形写像も、これを経由する線形写像にただ一通りに表せる)
   - Proposition 4.1-1 (表現と普遍元：$u \in F A$ に対し、$\alpha_X(f) = (F f)(u)$ で定める写像の族 $\alpha$ は自然変換 $\mathrm{Hom}(A, -) \Rightarrow F$ である。次が成り立つ。 (1) $(A, u)$ が普遍元であることと、$\alpha$ が自然同型であることは同値である。 (2) $F$ の表現 $(A, \beta)$ に対し、$u = \beta_A(\mathrm{id}_A)$ は普遍元である)
   - Proof ($g \colon X \to Y$ について $F g(\alpha_X f) = F(g f)(u) = \alpha_Y(g f)$ なので $\alpha$ は自然である)
   - Proposition 4.1-2 (普遍元の一意性：$(A, u)$ と $(A', u')$ がともに $F$ の普遍元ならば、$(F f)(u) = u'$ を満たす同型射 $f \colon A \to A'$ がただ1つ存在する)
@@ -304,7 +304,7 @@
 - **1. 余極限の定義**
   - Definition 5.3-1 (余極限：図式 $D \colon \mathcal{J} \to \mathcal{C}$ の余極限（colimit、帰納極限、順極限、直極限）とは、次の性質をもつ余錐 $(L, \iota)$ である。任意の余錐 $(N, \lambda)$ に対し、すべての $j$ で次を満たす射 $u \colon L \to N$ がただ1つ存在する。 $u \circ \iota_j = \lambda_j$ 頂点を $\mathrm{colim}\, D$ または $\varinjlim D$ と書く。離散な図式の余極限を余積（coproduct、直和） $\coprod_j A_j$、平行な射の余極限を余等化子（coequalizer）、$A \leftarrow C \to B$ の余極限を押し出し（pushout、融合和） $A \sqcup_C B$ という。空の図式の余極限を始対象（initial object）という)
   - Example 5.3-1 (集合の圏の余積と余等化子：$\mathbf{Set}$ の始対象は空集合、余積は非交和である。非交和からの写像は、各成分からの写像の組とちょうど対応するからである。$f, g \colon A \to B$ の余等化子は、すべての $a \in A$ で $f(a)$ と $g(a)$ を同一視する、最小の同値関係による商集合 $B / {\sim}$ である)
-  - Example 5.3-2 (余積のさまざまな姿：$\mathbf{Top}$：非交和に直和位相を入れたもの。； $\mathbf{Ab}$：直和 $A \oplus B$。準同型 $f, g$ の組は $(a, b) \mapsto f(a) + g(b)$ とただ一通りに対応する。； $\mathbf{Grp}$：自由積 $A \ast B$（3-13 位相幾何学）。； 順序集合：上限)
+  - Example 5.3-2 (余積のさまざまな姿：$\mathbf{Top}$：非交和に直和位相を入れたもの。； $\mathbf{Ab}$：直和 $A \oplus B$。準同型 $f, g$ の組は $(a, b) \mapsto f(a) + g(b)$ とただ一通りに対応する。； $\mathbf{Grp}$：自由積 $A \ast B$（位相幾何学）。； 順序集合：上限)
   - Theorem 5.3-1 (集合の圏は余完備：$\mathbf{Set}$ の任意の小さい図式 $D$ は余極限をもつ。非交和 $\coprod_j D_j$ の元を $(j, x)$ と書き、すべての $\alpha \colon j \to k$ と $x \in D_j$ で次を同一視する最小の同値関係を $\sim$ とする。 $(j, x) \sim (k, D(\alpha)(x))$ このとき、商集合と、$\iota_j(x) = [j, x]$ が余極限を与える)
   - Proof ($\sim$ の定め方から $\iota_k D(\alpha) = \iota_j$ なので、余錐である。余錐 $(N, \lambda)$ に対し、$u[j, x] = \lambda_j(x)$ と定める)
 
@@ -360,7 +360,7 @@
 
 - **1. 自由と忘却、そして埋め込み**
   - Example 6.2-1 (代数の随伴：次の左側が、右側の関手の左随伴である。 自由群 $F \dashv U \colon \mathbf{Grp} \to \mathbf{Set}$； アーベル化 $\dashv$ 包含 $\mathbf{Ab} \to \mathbf{Grp}$； 多項式環 $S \mapsto \mathbb{Z}[S] \dashv U \colon \mathbf{CRing} \to \mathbf{Set}$； いずれも、普遍射の存在と Theorem 6.1-2 による。たとえば写像 $S \to U R$ は、変数への代入として、環準同型 $\mathbb{Z}[S] \to R$ にただ一通りに拡張される)
-  - Example 6.2-2 (商体：整域と単射な環準同型の圏をとり、体の圏からこの圏への包含関手を考える。整域 $R$ から商体への埋め込み $R \to \mathrm{Frac}(R)$ は普遍射である。体 $K$ への単射準同型は、$a / b \mapsto f(a) f(b)^{-1}$ としてただ一通りに拡張できる（3-9 環論）。よって商体をとる操作は、包含の左随伴である。単射に限らないと、この式が定義できない)
+  - Example 6.2-2 (商体：整域と単射な環準同型の圏をとり、体の圏からこの圏への包含関手を考える。整域 $R$ から商体への埋め込み $R \to \mathrm{Frac}(R)$ は普遍射である。体 $K$ への単射準同型は、$a / b \mapsto f(a) f(b)^{-1}$ としてただ一通りに拡張できる（環論）。よって商体をとる操作は、包含の左随伴である。単射に限らないと、この式が定義できない)
   - Proposition 6.2-1 (離散位相と密着位相：$U \colon \mathbf{Top} \to \mathbf{Set}$ を忘却関手、$D S$、$I S$ を集合 $S$ に離散位相、密着位相を入れた空間とする。次が成り立つ。 $D \dashv U \dashv I$)
   - Proof (離散空間からの写像はすべて連続なので、$\mathrm{Hom}_{\mathbf{Top}}(DS, X) = \mathrm{Hom}_{\mathbf{Set}}(S, UX)$ である)
 
@@ -423,7 +423,7 @@
 - **2. 例の確認**
   - Example 7.2-1 (自由モノイド：$\mathbf{Mon}$ をモノイドと準同型の圏、$U \colon \mathbf{Mon} \to \mathbf{Set}$ を忘却関手とする。有限列の全体 $A^{\ast}$ は、列の連結を積、空列を単位元とするモノイドであり、$U$ の左随伴の値である。写像 $g \colon A \to U M$ は、$(a_1, \dots, a_n) \mapsto g(a_1) \cdots g(a_n)$ にただ一通りに拡張されるからである。余単位 $\varepsilon_M$ は、$M$ の元の列を $M$ の中で掛け合わせる写像である。$M = A^{\ast}$ とすると、$\mu_A = U \varepsilon_{A^{\ast}}$ は列の連結になる)
   - Example 7.2-2 (自由ベクトル空間：随伴 $k^{(-)} \dashv U$ のモナドは、$T S$ が $S$ の元の形式的な一次結合の全体である。$\eta_S(s) = s$ であり、$\mu_S$ は「一次結合の一次結合」を分配法則で展開する写像である。たとえば $u = s + t$、$v = s - t$ のとき、次のようになる。 $\mu_S(2 [u] + [v]) = 3 s + t$)
-  - Example 7.2-3 (ガロア接続の閉包：ガロア接続 $(f, g)$ のモナドは、閉包作用素 $g f$ である。体の拡大のガロア対応（3-10 体論I）では、中間体や部分群を2回対応させる操作がこれにあたり、ガロア拡大では恒等写像になる)
+  - Example 7.2-3 (ガロア接続の閉包：ガロア接続 $(f, g)$ のモナドは、閉包作用素 $g f$ である。体の拡大のガロア対応（体論）では、中間体や部分群を2回対応させる操作がこれにあたり、ガロア拡大では恒等写像になる)
   - Example 7.2-4 (モノイドの作用：$M$ 集合と $M$ 写像の圏から $\mathbf{Set}$ への忘却関手は、左随伴 $A \mapsto M \times A$ をもつ。ここで $M$ は第1成分に左から作用する。写像 $g \colon A \to X$ は $(m, a) \mapsto m \cdot g(a)$ に拡張されるからである。得られるモナドは Example 7.1-3 である)
   - Remark (随伴からモナドへの対応で失われるもの：$T = GF$ だけを見ると、途中で経由した圏 $\mathcal{D}$ は見えなくなります。それでも、代数系の場合には、$T$ から $\mathcal{D}$ が復元できることが多いです。群や環やベクトル空間は、いずれも集合の上のモナドから復元されます)
 
@@ -479,7 +479,7 @@
 - **1. 加群の圏**
   - Theorem 8.2-1 (加群の圏はアーベル圏：環 $R$ に対し、左 $R$ 加群の圏 $R\text{-}\mathbf{Mod}$ はアーベル圏である)
   - Proof (準同型の和 $(f + g)(x) = f(x) + g(x)$ により各 hom 集合はアーベル群になり、合成は双加法的である。零加群は零対象、直和 $M \oplus N$ は標準的な射により双積である。核と余核は Example 8.1-3 のとおりである。 $m \colon M \to N$ がモノ射とする)
-  - Example 8.2-1 (有限生成加群：$R$ がネーター環ならば、有限生成 $R$ 加群の圏はアーベル圏である。有限生成加群の部分加群も有限生成なので（3-9 環論）、核がこの圏の中にとれる。商と直和は常に有限生成である。有限アーベル群の圏も、同じ理由でアーベル圏である)
+  - Example 8.2-1 (有限生成加群：$R$ がネーター環ならば、有限生成 $R$ 加群の圏はアーベル圏である。有限生成加群の部分加群も有限生成なので（環論）、核がこの圏の中にとれる。商と直和は常に有限生成である。有限アーベル群の圏も、同じ理由でアーベル圏である)
 
 - **2. アーベル圏でない例**
   - Example 8.2-2 (有限生成自由アーベル群の圏：$\mathbb{Z}^n$（$n \geq 0$）と準同型の圏は加法圏であり、核と余核をもつ。核は通常の核（自由アーベル群の部分群は自由）、余核は通常の余核をねじれ部分群で割ったものである。2倍写像 $d \colon \mathbb{Z} \to \mathbb{Z}$ を考える。この圏の射 $g \colon \mathbb{Z} \to \mathbb{Z}^n$ が $g d = 0$ を満たすと、$2 g(1) = 0$ より $g = 0$ である。よって $d$ の余核は $0$ で、$d$ はエピ射である。$d$ はモノ射でもあるが、同型射ではない。Theorem 8.1-1 (1) により、この圏はアーベル圏でない)
@@ -490,7 +490,7 @@
   - Theorem 8.2-2 (関手圏はアーベル圏：$\mathcal{J}$ を小圏、$\mathcal{A}$ をアーベル圏とする。関手圏 $[\mathcal{J}, \mathcal{A}]$ はアーベル圏である)
   - Proof ($(\theta + \tau)_j = \theta_j + \tau_j$ は自然であり、前加法圏になる。零対象と双積は、各 $j$ の値をとることで作れる。 $\theta \colon F \Rightarrow G$ の核を作る。$k_j \colon K_j \to Fj$ を $\theta_j$ の核とする)
   - Example 8.2-3 (射の圏と群の表現：$\mathcal{A} = \mathbf{Vect}_k$ とする。$[\mathbf{2}, \mathcal{A}]$ は線形写像を対象とする圏で、アーベル圏である。群 $G$ について $[\mathbf{B}G, \mathcal{A}]$ は $G$ の $k$ 上の表現の圏であり、これもアーベル圏である。部分表現と商表現が、核と余核になる)
-  - Remark (層の圏：位相空間の上の層の全体は、アーベル群に値をとる場合、アーベル圏になります。層の圏では、エピ射であっても、各開集合の上で全射とは限りません。これは前層の関手圏と違う点で、そのずれを測るのが層のコホモロジーです。詳しくは 5-15 代数幾何II で扱います)
+  - Remark (層の圏：位相空間の上の層の全体は、アーベル群に値をとる場合、アーベル圏になります。層の圏では、エピ射であっても、各開集合の上で全射とは限りません。これは前層の関手圏と違う点で、そのずれを測るのが層のコホモロジーです。詳しくは代数幾何で扱います)
 
 ### §8.3 完全系列と蛇の補題
 **内容:** 完全系列の概念とホモロジー代数の重要補題
@@ -500,7 +500,7 @@
   - Example 8.3-1 (整数の短完全系列：$0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ は短完全系列である。2倍写像は単射で、射影は全射であり、射影の核は偶数全体、すなわち2倍写像の像である。短完全系列であることは、$f$ がモノ射、$g$ がエピ射で、$B$ で完全であることと同じである)
   - Proposition 8.3-1 (hom の左完全性：左 $R$ 加群の完全系列 $0 \to A \xrightarrow{f} B \xrightarrow{g} C$ と加群 $M$ に対し、次の列は完全である。 $0 \to \mathrm{Hom}(M, A) \xrightarrow{f_{\ast}} \mathrm{Hom}(M, B) \xrightarrow{g_{\ast}} \mathrm{Hom}(M, C)$)
   - Proof (完全性の仮定は、$f$ が $g$ の核であることを意味する。$f$ がモノ射なので $f_{\ast}$ は単射である。$g_{\ast} x = g x = 0$ ならば、核の普遍性により $x = f u$ と書けるので、$x \in \mathrm{Im}\, f_{\ast}$ である。逆の包含は $g f = 0$ から従う)
-  - Example 8.3-2 (全射が保たれない例：Example 8.3-1 の列に $\mathrm{Hom}(\mathbb{Z}/2, -)$ を施す。$\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0$ であり、$\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2$ である。したがって $g_{\ast} \colon 0 \to \mathbb{Z}/2$ は全射でない。このずれを測るのが Ext 関手である（5-13 ホモロジー代数）)
+  - Example 8.3-2 (全射が保たれない例：Example 8.3-1 の列に $\mathrm{Hom}(\mathbb{Z}/2, -)$ を施す。$\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0$ であり、$\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2$ である。したがって $g_{\ast} \colon 0 \to \mathbb{Z}/2$ は全射でない。このずれを測るのが Ext 関手である（ホモロジー代数）)
 
 - **2. 蛇の補題**
   - Theorem 8.3-1 (蛇の補題：アーベル圏の可換図式で、2つの行がそれぞれ完全であるとする。 $\begin{CD} @. A @>{f}>> B @>{g}>> C @>>> 0 @. @V{\alpha}VV @V{\beta}VV @V{\gamma}VV @. 0 @>>> A' @>>{f'}> B' @>>{g'}> C' @. \end{CD}$ このとき、連結射（connecting morphism） $\delta$ があって、次の列が完全になる。 $\mathrm{Ker}\, \alpha \to \mathrm{Ker}\, \beta \to \mathrm{Ker}\, \gamma \xrightarrow{\delta} \mathrm{Coker}\, \alpha \to \mathrm{Coker}\, \beta \to \mathrm{Coker}\, \gamma$ さらに、$f$ がモノ射ならば左端の射はモノ射であり、$g'$ がエピ射ならば右端の射はエピ射である)
@@ -527,7 +527,7 @@
   - Example 8.4-4 (可縮な複体：$C$ を、$d_1 = \mathrm{id} \colon \mathbb{Z} \to \mathbb{Z}$ をもち、次数 $0, 1$ 以外が零の複体とする。$s_0 = \mathrm{id} \colon C_0 \to C_1$、ほかを $0$ とすると、$\mathrm{id} - 0 = d s + s d$ が両方の次数で成り立つ。よって恒等写像は零写像と鎖ホモトピックである)
   - Proposition 8.4-1 (ホモトピー不変性：$f$ と $g$ が鎖ホモトピックならば、すべての $n$ で次が成り立つ。 $H_n(f) = H_n(g)$)
   - Proof (輪体 $x \in Z_n C$ について $d x = 0$ なので、次を得る。 $f x - g x = d(s x) + s(d x) = d(s x)$ 右辺は境界なので $[f x] = [g x]$ である)
-  - Remark (圏論のその先：ここまでの概念は、多くの分野の土台になります。位相空間のホモロジー（4-9 代数的トポロジー）、微分形式のド・ラームコホモロジー（4-6 多様体論）は、鎖複体と長完全系列を共通の言葉にしています)
+  - Remark (圏論のその先：ここまでの概念は、多くの分野の土台になります。位相空間のホモロジー（代数的トポロジー）、微分形式のド・ラームコホモロジー（多様体論）は、鎖複体と長完全系列を共通の言葉にしています)
 
 ---
 

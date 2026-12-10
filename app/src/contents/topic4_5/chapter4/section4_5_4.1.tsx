@@ -2,164 +2,106 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ConjugateFunctionDefinition() {
+export default function SubgradientsAndSubdifferential() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、凸解析において中心的な役割を果たす<b>共役関数</b>（フェンシェル共役）の概念を導入します。共役関数は、関数をその接線の傾きと切片の集合として双対的に表現する手段であり、フェンシェル双対性や最適化理論の根幹をなす非常に強力な道具です。
-            </p>
+            <p className="leading-relaxed">微分できる凸関数は、どの接平面よりも上にありました。この性質を逆に定義に使うと、尖った点でも「傾き」が定まります。傾きは1つとは限らず、集合になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">共役関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">劣勾配と劣微分</h2>
 
-            <p>
-                まずは、共役関数（ルジャンドル-フェンシェル変換）の厳密な定義から始めます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 4.1-1 (共役関数（フェンシェル共役）)">
-                <p>
-                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> に対して、その<b>共役関数（フェンシェル共役）</b> <InlineMath math="f^*: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> を次のように定義する。
-                </p>
-                <BlockMath math="f^*(y) = \sup_{x \in \mathbb{R}^n} \{\langle y, x \rangle - f(x)\}" />
+            <ContentBox type="definition" title="Definition 4.1-1 (劣勾配・劣微分)">
+                <p><InlineMath math="f" /> を真凸関数とする。<InlineMath math="g \in \mathbb{R}^n" /> がすべての <InlineMath math="z" /> で</p>
+                <BlockMath math="f(z) \ge f(x) + \langle g, z - x\rangle" />
+                <p>を満たすとき、<InlineMath math="g" /> を <InlineMath math="x" /> における <InlineMath math="f" /> の<b>劣勾配（subgradient）</b>という。その全体 <InlineMath math="\partial f(x)" /> を<b>劣微分（subdifferential）</b>という。<InlineMath math="x \notin \mathrm{dom}\,f" /> では <InlineMath math="\partial f(x) = \emptyset" /> とする。</p>
             </ContentBox>
 
-            <p>
-                この定義において驚くべき性質の一つは、元の関数 <InlineMath math="f" /> が凸関数でなくても、共役関数 <InlineMath math="f^*" /> は必ず凸関数になるという点です。これは双対性の理論を構築する上で極めて好都合な性質です。
-            </p>
+            <ContentBox type="example" title="Example 4.1-1 (絶対値の原点)">
+                <p><InlineMath math="f(x) = |x|" /> では、<InlineMath math="|z| \ge gz" /> がすべての <InlineMath math="z" /> で成り立つのは <InlineMath math="|g| \le 1" /> のときである。よって <InlineMath math="\partial f(0) = [-1,1]" /> となる。<InlineMath math="x > 0" /> では <InlineMath math="\partial f(x) = \{1\}" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">劣勾配は、点 <InlineMath math="(x, f(x))" /> でエピグラフを下から支える超平面の傾きです。定義の条件は <InlineMath math="g" /> についての1次不等式の集まりなので、次の性質がわかります。</p>
 
-            <ContentBox type="proposition" title="Proposition 4.1-1">
-                <p>
-                    任意の関数 <InlineMath math="f" /> に対して、その共役関数 <InlineMath math="f^*" /> は常に閉凸関数である（<InlineMath math="f" /> の凸性を問わない）。
-                </p>
+            <ContentBox type="proposition" title="Proposition 4.1-1 (閉凸性とグラフの閉性)">
+                <p>(1) <InlineMath math="\partial f(x)" /> は閉凸集合である。</p>
+                <p>(2) <InlineMath math="f" /> が下半連続で、<InlineMath math="g_k \in \partial f(x_k)" />、<InlineMath math="x_k \to x" />、<InlineMath math="g_k \to g" /> ならば、<InlineMath math="g \in \partial f(x)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    共役関数 <InlineMath math="f^*(y)" /> は、各 <InlineMath math="x \in \mathbb{R}^n" /> について定義された <InlineMath math="y" /> に関するアフィン関数群 <InlineMath math="g_x(y) = \langle y, x \rangle - f(x)" /> の上限（supremum）として表される。
-                </p>
-                <BlockMath math="f^*(y) = \sup_x g_x(y)" />
-                <p>
-                    アフィン関数は凸かつ連続（したがって下半連続）である。一般に、凸関数の族の上限をとって得られる関数は凸関数であり、下半連続関数の族の上限をとって得られる関数も下半連続関数となる。したがって、<InlineMath math="f^*" /> は凸かつ下半連続、すなわち閉凸関数である。
-                </p>
+                <p>(1) <InlineMath math="\partial f(x)" /> は、<InlineMath math="g" /> の閉半空間の共通部分である。</p>
+                <p>(2) <InlineMath math="f(z) \ge f(x_k) + \langle g_k, z - x_k\rangle" /> で下極限をとり、<InlineMath math="\displaystyle \liminf f(x_k) \ge f(x)" /> を使う。<InlineMath math="z \in \mathrm{dom}\,f" /> をとれば <InlineMath math="f(x) < \infty" /> もわかる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <p>
-                共役関数の定義は少し抽象的に見えるかもしれませんが、幾何学的な意味を考えると直感的に理解しやすくなります。
-            </p>
-
-            <ContentBox type="example" title="Example 4.1-1 (共役関数の幾何的意味)">
-                <p>
-                    <InlineMath math="y \in \mathbb{R}^n" /> を一つ固定し、アフィン関数 <InlineMath math="h(x) = \langle y, x \rangle - \alpha" /> を考える。この関数が <InlineMath math="f" /> のグラフの下側を通る（すなわち、すべての <InlineMath math="x" /> に対して <InlineMath math="h(x) \leq f(x)" /> を満たす）ための条件を求める。
-                </p>
-                <BlockMath math="\langle y, x \rangle - \alpha \leq f(x) \iff \alpha \geq \langle y, x \rangle - f(x)" />
-                <p>
-                    これがすべての <InlineMath math="x" /> で成り立つためには、
-                </p>
-                <BlockMath math="\alpha \geq \sup_x \{\langle y, x \rangle - f(x)\} = f^*(y)" />
-                <p>
-                    でなければならない。したがって、<InlineMath math="f^*(y)" /> とは、「傾き」が <InlineMath math="y" /> であり、かつ <InlineMath math="f" /> のグラフの下側を通るようなアフィン関数のうち、切片（この場合は <InlineMath math="-\alpha" /> に相当）を最大化するようなもの（最も高い切片）を定めていると解釈できる。
-                </p>
-            </ContentBox>
-
-            <p>
-                このように、共役関数は元の関数を接線（あるいはそれを一般化した支持超平面）の集まりとして表現し直す操作に対応しています。
-            </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">ヤング-フェンシェルの不等式</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">存在とコンパクト性</h2>
+            <p className="leading-relaxed">劣勾配はいつ存在するでしょうか。定義域の相対的内部では必ず存在します。</p>
 
-            <p>
-                次に、共役関数の定義から直ちに導かれる、非常に重要で強力な不等式を紹介します。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.1-2 (ヤング-フェンシェルの不等式)">
-                <p>
-                    すべての <InlineMath math="x, y \in \mathbb{R}^n" /> に対して、以下の不等式が成り立つ。
-                </p>
-                <BlockMath math="f(x) + f^*(y) \geq \langle x, y \rangle"
-                />
+            <ContentBox type="theorem" title="Theorem 4.1-1 (劣勾配の存在)">
+                <p><InlineMath math="f" /> を真凸関数とする。</p>
+                <p>(1) <InlineMath math="x \in \mathrm{ri}(\mathrm{dom}\,f)" /> ならば <InlineMath math="\partial f(x) \ne \emptyset" /> である。</p>
+                <p>(2) <InlineMath math="x \in \mathrm{int}(\mathrm{dom}\,f)" /> ならば <InlineMath math="\partial f(x)" /> は空でないコンパクト凸集合である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    共役関数の定義により、
-                </p>
-                <BlockMath math="f^*(y) = \sup_{z} \{\langle y, z \rangle - f(z)\} \geq \langle y, x \rangle - f(x)" />
-                <p>
-                    がすべての <InlineMath math="x" /> について成り立つ。この不等式を移項するだけで直ちに得られる。
-                </p>
-                <BlockMath math="f(x) + f^*(y) \geq \langle x, y \rangle" />
+                <p>(1) 点 <InlineMath math="p = (x, f(x))" /> は <InlineMath math="\mathrm{ri}(\mathrm{epi}\,f)" /> に属さない。実際、<InlineMath math="(x, f(x) + 1)" /> から <InlineMath math="p" /> を越えて延長した点は <InlineMath math="\mathrm{epi}\,f" /> の外にある（Theorem 1.4-2）。よって Theorem 2.2-2 より、<InlineMath math="\{p\}" /> と <InlineMath math="\mathrm{epi}\,f" /> は固有分離できる。すなわち <InlineMath math="(a, \beta) \ne 0" /> で</p>
+                <BlockMath math="\langle a, x\rangle + \beta f(x) \le \langle a, z\rangle + \beta s" />
+                <p>がすべての <InlineMath math="(z, s) \in \mathrm{epi}\,f" /> で成り立ち、どこかで真の不等号となる。<InlineMath math="s" /> は大きくできるので <InlineMath math="\beta \ge 0" /> である。<InlineMath math="\beta = 0" /> とすると、<InlineMath math="\langle a, z - x\rangle \ge 0" />（<InlineMath math="z \in \mathrm{dom}\,f" />）で、ある <InlineMath math="z" /> では正である。<InlineMath math="x" /> は相対的内点なので、その <InlineMath math="z" /> から <InlineMath math="x" /> を越えて延長した点で <InlineMath math="\langle a, \cdot - x\rangle < 0" /> となり矛盾する。よって <InlineMath math="\beta > 0" /> で、<InlineMath math="g = -a/\beta" /> が劣勾配である。</p>
+                <p>(2) 閉凸性は Proposition 4.1-1 による。Theorem 3.5-1 より、<InlineMath math="x" /> の近くで <InlineMath math="f" /> は定数 <InlineMath math="L" /> のリプシッツ連続である。<InlineMath math="g \in \partial f(x)" />、<InlineMath math="g \ne 0" /> に対し <InlineMath math="z = x + tg/\|g\|" /> とすると、<InlineMath math="t\|g\| \le f(z) - f(x) \le Lt" /> なので <InlineMath math="\|g\| \le L" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">境界の点では、劣勾配がないことがあります。</p>
 
-            <p>
-                ヤング-フェンシェルの不等式において、等号が成り立つのはどのような場合でしょうか。これは劣微分（Chapter 3）の概念と深く結びついています。
-            </p>
+            <ContentBox type="example" title="Example 4.1-2 (境界で劣微分が空)">
+                <p><InlineMath math="x \ge 0" /> で <InlineMath math="f(x) = -\sqrt{x}" />、<InlineMath math="x < 0" /> で <InlineMath math="+\infty" /> とする。<InlineMath math="f \in \Gamma_0(\mathbb{R})" /> だが、<InlineMath math="-\sqrt{z} \ge gz" /> をすべての <InlineMath math="z > 0" /> で満たす <InlineMath math="g" /> はないので、<InlineMath math="\partial f(0) = \emptyset" /> である。グラフの接線が垂直になっている。</p>
+            </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 4.1-3 (ヤング-フェンシェルの等号条件)">
-                <p>
-                    <InlineMath math="f" /> が閉真凸関数のとき、以下の二つは同値である。
-                </p>
-                <ul className="list-disc list-inside mt-2">
-                    <li><InlineMath math="f(x) + f^*(y) = \langle x, y \rangle" /></li>
-                    <li><InlineMath math="y \in \partial f(x)" /></li>
-                </ul>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">最大値公式</h2>
+            <p className="leading-relaxed">劣微分と方向微分は、支持関数の関係で結ばれます。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.1-2 (最大値公式)">
+                <p><InlineMath math="x \in \mathrm{int}(\mathrm{dom}\,f)" /> ならば、すべての <InlineMath math="d" /> で次が成り立つ。</p>
+                <BlockMath math="f'(x; d) = \max_{g\in\partial f(x)}\langle g, d\rangle" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="y \in \partial f(x)" /> の定義は、任意の <InlineMath math="z" /> に対して <InlineMath math="f(z) \geq f(x) + \langle y, z - x \rangle" /> が成り立つことである。これを変形すると、
-                </p>
-                <BlockMath math="\langle y, x \rangle - f(x) \geq \langle y, z \rangle - f(z)" />
-                <p>
-                    となる。これが任意の <InlineMath math="z" /> に対して成り立つことは、右辺の上限（<InlineMath math="f^*(y)" />）が左辺に等しいことと同値である。すなわち、
-                </p>
-                <BlockMath math="\langle y, x \rangle - f(x) = \sup_z \{\langle y, z \rangle - f(z)\} = f^*(y)" />
-                <p>
-                    これは <InlineMath math="f(x) + f^*(y) = \langle x, y \rangle" /> に他ならない。
-                </p>
+                <p><InlineMath math="g \in \partial f(x)" /> ならば <InlineMath math="f(x + td) - f(x) \ge t\langle g, d\rangle" /> なので、<InlineMath math="f'(x;d) \ge \langle g, d\rangle" /> である。次に <InlineMath math="p = f'(x; \cdot)" /> は有限な劣線形関数（Proposition 3.5-1）なので凸で、Theorem 4.1-1 より <InlineMath math="g \in \partial p(d)" /> がある。<InlineMath math="p(w) \ge p(d) + \langle g, w - d\rangle" /> で <InlineMath math="w" /> を <InlineMath math="\lambda w" /> に替えて <InlineMath math="\lambda \to \infty" /> とすると <InlineMath math="p(w) \ge \langle g, w\rangle" />、<InlineMath math="w = 0" /> とすると <InlineMath math="p(d) \le \langle g, d\rangle" /> を得る。Proposition 3.5-1 (1) より <InlineMath math="f(z) - f(x) \ge p(z - x) \ge \langle g, z - x\rangle" /> なので <InlineMath math="g \in \partial f(x)" /> で、<InlineMath math="p(d) = \langle g, d\rangle" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この公式は、<InlineMath math="f'(x;\cdot)" /> が <InlineMath math="\partial f(x)" /> の支持関数であることを述べています。ここから、微分可能性が劣微分の大きさで判定できます。</p>
 
-            <p>
-                この等号条件は、凸関数の劣微分を計算する上でも、最適化問題を解析する上でも非常に強力なツールとなります。具体的な関数でこの性質を確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 4.1-2">
-                <p>
-                    関数 <InlineMath math="f(x) = \frac{1}{2}x^2" /> の共役関数は、次節の計算例で詳しく見るように <InlineMath math="f^*(y) = \frac{1}{2}y^2" /> となる。ここで、<InlineMath math="x = 3, y = 3" /> としてみる。
-                </p>
-                <BlockMath math="f(3) + f^*(3) = \frac{9}{2} + \frac{9}{2} = 9" />
-                <p>
-                    一方で、
-                </p>
-                <BlockMath math="\langle x, y \rangle = 3 \times 3 = 9" />
-                <p>
-                    となり、等号 <InlineMath math="f(3) + f^*(3) = \langle 3, 3 \rangle" /> が成立している。このとき、<InlineMath math="f(x)" /> は微分可能であり <InlineMath math="\nabla f(x) = x" /> だから、<InlineMath math="\nabla f(3) = 3" />。確かに <InlineMath math="y = 3 = \nabla f(3) \in \partial f(3)" /> となっており、等号条件と劣微分（勾配）の条件が一致していることが確認できる。
-                </p>
+            <ContentBox type="corollary" title="Corollary 4.1-1 (微分可能性の判定)">
+                <p><InlineMath math="x \in \mathrm{int}(\mathrm{dom}\,f)" /> とする。<InlineMath math="f" /> が <InlineMath math="x" /> で微分可能であることは、<InlineMath math="\partial f(x)" /> が1点集合であることと同値で、そのとき <InlineMath math="\partial f(x) = \{\nabla f(x)\}" /> である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="ルジャンドル変換との関係">
-                <p>
-                    物理学（特に解析力学や熱力学）でよく用いられる「ルジャンドル変換」は、滑らかな狭義凸関数に対して定義されるもので、共役関数の特別な場合と見なすことができます。凸解析におけるフェンシェル共役は、関数が微分不可能であったり、値として <InlineMath math="+\infty" /> を取る場合にも適用できるようにルジャンドル変換を拡張・一般化したものです。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>微分可能ならば、<InlineMath math="g \in \partial f(x)" /> は <InlineMath math="\langle g, d\rangle \le \langle\nabla f(x), d\rangle" /> をすべての <InlineMath math="d" /> で満たすので <InlineMath math="g = \nabla f(x)" /> である。逆に <InlineMath math="\partial f(x) = \{g\}" /> ならば、Theorem 4.1-2 より <InlineMath math="f'(x; d) = \langle g, d\rangle" /> である。偏微分係数がすべて存在するので、Theorem 3.5-2 より微分可能である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="凸でない関数への拡張">
+                <p>同じ定義は凸でない関数でも書けますが、劣勾配がほとんど存在しなくなります。リプシッツ関数に対しては、ラデマッハーの定理を使って、近くの勾配の極限の凸包をとるクラーク劣微分が定義されます。非平滑解析の基本的な道具です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>共役関数（フェンシェル共役）は <InlineMath math="f^*(y) = \sup_x \{\langle y, x \rangle - f(x)\}" /> で定義される。</li>
-                    <li><InlineMath math="f^*" /> は、元の関数 <InlineMath math="f" /> の性質に関わらず常に閉凸関数となる。</li>
-                    <li>任意の <InlineMath math="x, y" /> についてヤング-フェンシェルの不等式 <InlineMath math="f(x) + f^*(y) \geq \langle x, y \rangle" /> が成り立つ。</li>
-                    <li><InlineMath math="f" /> が閉真凸関数のとき、不等式の等号成立条件は <InlineMath math="y \in \partial f(x)" /> と同値である。</li>
+                    <li>劣勾配は、グラフを下から支える1次関数の傾きである（Definition 4.1-1）。</li>
+                    <li>劣微分は定義域の相対的内部で空でなく、内部ではコンパクトである（Theorem 4.1-1）。</li>
+                    <li>方向微分は劣微分の支持関数である（Theorem 4.1-2）。</li>
+                    <li>劣微分が1点であることは微分可能性と同値である（Corollary 4.1-1）。</li>
                 </ul>
             </ContentBox>
         </section>

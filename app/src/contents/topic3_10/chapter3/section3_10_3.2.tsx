@@ -87,7 +87,7 @@ export default function NormalExtensions() {
             </p>
 
             <ContentBox type="remark" title="正規閉包">
-                <p>有限次拡大 <InlineMath math="K/F" /> に対し、<InlineMath math="K = F(\alpha_1, \ldots, \alpha_r)" /> と書いて、<InlineMath math="\displaystyle \prod_i \mathrm{min}_F(\alpha_i)" /> の <InlineMath math="K" /> 上の分解体 <InlineMath math="N" /> を作ると、<InlineMath math="N" /> は <InlineMath math="F" /> 上の分解体でもあるので <InlineMath math="N/F" /> は正規拡大です。これは <InlineMath math="K" /> を含む最小の正規拡大であり、<InlineMath math="K/F" /> の<b>正規閉包（normal closure）</b>と呼ばれます。たとえば <InlineMath math="\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}" /> の正規閉包は <InlineMath math="\mathbb{Q}(\sqrt[3]{2}, \omega)" />、<InlineMath math="\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> の正規閉包は <InlineMath math="\mathbb{Q}(\sqrt[4]{2}, i)" /> です。正規閉包の一般論は 4-11 体論II で扱います。</p>
+                <p>有限次拡大 <InlineMath math="K/F" /> に対し、<InlineMath math="K = F(\alpha_1, \ldots, \alpha_r)" /> と書いて、<InlineMath math="\displaystyle \prod_i \mathrm{min}_F(\alpha_i)" /> の <InlineMath math="K" /> 上の分解体 <InlineMath math="N" /> を作ると、<InlineMath math="N" /> は <InlineMath math="F" /> 上の分解体でもあるので <InlineMath math="N/F" /> は正規拡大です。これは <InlineMath math="K" /> を含む最小の正規拡大であり、<InlineMath math="K/F" /> の<b>正規閉包（normal closure）</b>と呼ばれます。たとえば <InlineMath math="\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}" /> の正規閉包は <InlineMath math="\mathbb{Q}(\sqrt[3]{2}, \omega)" />、<InlineMath math="\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}" /> の正規閉包は <InlineMath math="\mathbb{Q}(\sqrt[4]{2}, i)" /> です。正規閉包の一般論はより進んだ体論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

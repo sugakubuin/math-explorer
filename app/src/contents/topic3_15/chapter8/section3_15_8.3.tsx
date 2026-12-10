@@ -10,7 +10,7 @@ export default function CardinalsAndAlephNumbers() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基数の定義</h2>
-            <p className="leading-relaxed">2つの集合の間に全単射があるとき、濃度が等しいといいました（2-4 素朴集合論）。各濃度の代表を、順序数の中から選びます。</p>
+            <p className="leading-relaxed">2つの集合の間に全単射があるとき、濃度が等しいといいました（素朴集合論）。各濃度の代表を、順序数の中から選びます。</p>
 
             <ContentBox type="definition" title="Definition 8.3-1 (基数)">
                 <p>集合 <InlineMath math="X" /> と全単射のある順序数のうち最小のものを、<InlineMath math="X" /> の<b>基数（cardinal、cardinal number）</b>または<b>濃度（cardinality）</b>といい、<InlineMath math="|X|" /> と書く。整列定理により、そのような順序数は存在する。ある集合の基数となる順序数、すなわち、自分より小さいどの順序数とも全単射がない順序数を基数という。</p>

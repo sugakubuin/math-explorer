@@ -26,7 +26,7 @@ export default function ZTransformPropertiesSection() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="m = n - k" /> とおくと <InlineMath math="\displaystyle \sum_nx_{n-k}z^{-n} = z^{-k}\sum_mx_mz^{-m}" /> である。</p>
                 <p>(2) <InlineMath math="\displaystyle \sum_na^nx_nz^{-n} = \sum_nx_n(z/a)^{-n}" /> であり、<InlineMath math="z/a" /> が元の円環に入る条件が <InlineMath math="|a|r_1 < |z| < |a|r_2" /> である。</p>
-                <p>(3) ローラン級数は収束する開円環の中で項別に微分できる（3-2 複素解析I）。<InlineMath math="\displaystyle X'(z) = \sum_n(-n)x_nz^{-n-1}" /> なので <InlineMath math="\displaystyle -zX'(z) = \sum_nnx_nz^{-n}" /> である。</p>
+                <p>(3) ローラン級数は収束する開円環の中で項別に微分できる（複素解析）。<InlineMath math="\displaystyle X'(z) = \sum_n(-n)x_nz^{-n-1}" /> なので <InlineMath math="\displaystyle -zX'(z) = \sum_nnx_nz^{-n}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

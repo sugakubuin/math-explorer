@@ -138,7 +138,7 @@ export default function BorsukUlamTheorem() {
             </p>
 
             <ContentBox type="remark" title="ボルスク＝ウラムの定理の一般化と意義">
-                <p>ボルスク＝ウラムの定理は、一般に、連続写像 <InlineMath math="S^n \to \mathbb{R}^n" /> について成り立ちます。<InlineMath math="n \geqq 3" /> の場合は、基本群ではなく、ホモロジー群や写像度（4-9 代数的トポロジー）を用います。この定理の <InlineMath math="n" /> 次元版から、<InlineMath math="\mathbb{R}^n" /> の <InlineMath math="n" /> 個の可測集合を、1 枚の超平面で同時に二等分できる、一般のハム・サンドイッチ定理が従います。名前は、<InlineMath math="n = 3" /> のとき、パン 2 枚とハムを 1 回の包丁で同時に二等分できる、という主張に由来します。また、これらの定理は、ネックレスの公平な分割など、組合せ論の問題にも応用されます。</p>
+                <p>ボルスク＝ウラムの定理は、一般に、連続写像 <InlineMath math="S^n \to \mathbb{R}^n" /> について成り立ちます。<InlineMath math="n \geqq 3" /> の場合は、基本群ではなく、ホモロジー群や写像度（代数的トポロジー）を用います。この定理の <InlineMath math="n" /> 次元版から、<InlineMath math="\mathbb{R}^n" /> の <InlineMath math="n" /> 個の可測集合を、1 枚の超平面で同時に二等分できる、一般のハム・サンドイッチ定理が従います。名前は、<InlineMath math="n = 3" /> のとき、パン 2 枚とハムを 1 回の包丁で同時に二等分できる、という主張に由来します。また、これらの定理は、ネックレスの公平な分割など、組合せ論の問題にも応用されます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.4 のまとめ">

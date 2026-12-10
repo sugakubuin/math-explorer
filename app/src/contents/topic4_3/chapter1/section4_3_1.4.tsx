@@ -2,112 +2,85 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function InversionOfEllipticIntegrals() {
+export default function InversionProblem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節までで、楕円積分の三種の正規形や、その背後にある代数的な構造について見てきました。本節では、楕円関数論の歴史において最大のブレイクスルーとなった「反転（inversion）」という強力な発想について解説します。積分そのものを研究するのではなく、その逆関数に注目することで、極めて豊かな性質を持つ新しい関数群が姿を現します。
-            </p>
+            <p className="leading-relaxed">積分 <InlineMath math="\displaystyle \int_0^x dt/\sqrt{1 - t^2}" /> は逆正弦関数ですが、扱いやすいのは逆関数の <InlineMath math="\sin" /> のほうです。アーベルとヤコビは、楕円積分でも逆関数を主役にするとよいことに気づきました。本節では、この発想を実軸上と複素数の範囲の両方で実現します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">反転の動機</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">実軸上の反転</h2>
+            <p className="leading-relaxed"><InlineMath math="0 \le k < 1" /> のとき、<InlineMath math="F(\varphi, k)" /> は <InlineMath math="\varphi" /> の単調増加関数で、実数全体を実数全体へ写します。したがって逆関数がとれます。</p>
 
-            <p>
-                初等的な微積分学において、逆三角関数は積分の形で定義されることがあります。この発想を楕円積分に拡張することが、楕円関数論の出発点となりました。
-            </p>
-
-            <ContentBox type="remark" title="積分の逆関数としての三角関数">
-                <p>
-                    よく知られているように、逆正弦関数 <InlineMath math="\arcsin x" /> は次のような積分で表されます。
-                </p>
-                <BlockMath math="u = \int_0^x \frac{dt}{\sqrt{1-t^2}}" />
-                <p>
-                    この関数 <InlineMath math="u(x)" /> を考える代わりに、その逆関数 <InlineMath math="x(u)" /> を考えると、それは正弦関数 <InlineMath math="\sin u" /> となります。つまり、積分の逆関数をとること（反転）により、周期性を持つ初等関数 <InlineMath math="\sin" /> が得られるのです。
-                </p>
-                <p>
-                    ガウス（C. F. Gauss）、アーベル（N. H. Abel）、ヤコビ（C. G. J. Jacobi）らは、このアイデアを楕円積分に適用し、楕円積分の逆関数として「楕円関数」を定義しました。
-                </p>
+            <ContentBox type="definition" title="Definition 1.4-1 (振幅と楕円関数 sn)">
+                <p><InlineMath math="u = F(\varphi, k)" /> の逆関数を <InlineMath math="\varphi = \mathrm{am}\,u" /> と書き、<b>振幅（amplitude）</b>という。次の3つを<b>ヤコビの楕円関数</b>という。</p>
+                <BlockMath math="\begin{aligned} \mathrm{sn}\,u &= \sin(\mathrm{am}\,u) \\ \mathrm{cn}\,u &= \cos(\mathrm{am}\,u) \\ \mathrm{dn}\,u &= \sqrt{1 - k^2\,\mathrm{sn}^2u} \end{aligned}" />
             </ContentBox>
 
-            <p>
-                この反転のアイデアを、第一種不完全楕円積分に適用してみましょう。
-            </p>
+            <ContentBox type="example" title={<span>Example 1.4-1 (母数が <InlineMath math="0" /> の場合)</span>}>
+                <p><InlineMath math="k = 0" /> では <InlineMath math="u = \varphi" /> なので、<InlineMath math="\mathrm{sn}\,u = \sin u" />、<InlineMath math="\mathrm{cn}\,u = \cos u" />、<InlineMath math="\mathrm{dn}\,u = 1" /> である。ヤコビの楕円関数は、三角関数の変形と考えられる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">三角関数と同じように、微分は閉じた形になります。</p>
 
-            <ContentBox type="example" title="Example 1.4-1">
-                <p>
-                    次のような第一種楕円積分を考えます（母数 <InlineMath math="k" /> を用います）。
-                </p>
-                <BlockMath math="u = \int_0^x \frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}}" />
-                <p>
-                    この積分によって定まる関数 <InlineMath math="u(x)" /> の逆関数 <InlineMath math="x(u)" /> を、ヤコビの <b>sn 関数</b>（正弦振幅関数）と呼び、次のように表します。
-                </p>
-                <BlockMath math="x = \text{sn}(u, k)" />
-                <p>
-                    特に <InlineMath math="k = 0" /> のとき、積分は <InlineMath math="\arcsin x" /> に帰着するため、次が成り立ちます。
-                </p>
-                <BlockMath math="\text{sn}(u, 0) = \sin u" />
-                <p>
-                    すなわち、ヤコビの sn 関数は通常の正弦関数を自然に一般化したものとみなすことができます。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.4-1 (微分と実周期)">
+                <p>次の微分公式が成り立ち、<InlineMath math="\mathrm{sn}" /> は周期 <InlineMath math="4K" /> をもつ。</p>
+                <BlockMath math="\begin{aligned} \mathrm{sn}'u &= \mathrm{cn}\,u\;\mathrm{dn}\,u \\ \mathrm{cn}'u &= -\mathrm{sn}\,u\;\mathrm{dn}\,u \\ \mathrm{dn}'u &= -k^2\,\mathrm{sn}\,u\;\mathrm{cn}\,u \end{aligned}" />
             </ContentBox>
 
-            <p>
-                このように積分の逆関数として新しい関数を定義することで、加法定理などの対称性がより見通しよく扱えるようになります。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>逆関数の微分より <InlineMath math="d\varphi/du = \sqrt{1 - k^2\sin^2\varphi} = \mathrm{dn}\,u" /> である。連鎖律から3つの公式が従う。<InlineMath math="F(\varphi + \pi, k) = F(\varphi, k) + 2K" /> だから <InlineMath math="\mathrm{am}(u + 2K) = \mathrm{am}\,u + \pi" /> であり、<InlineMath math="\mathrm{sn}(u + 2K) = -\mathrm{sn}\,u" /> となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">反転による二重周期性の発見</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">複素数の範囲の反転</h2>
+            <p className="leading-relaxed">変数を複素数にすると、積分の値は道の取り方に依存します。道を変えたときの値の差を<b>周期</b>と呼びます。まず、Legendreの曲線の周期を直接計算します。</p>
 
-            <p>
-                反転という手法の真価は、変数を実数から複素数へと拡張したときに発揮されます。
-            </p>
-
-            <ContentBox type="remark" title="複素平面における二重周期性の発現">
-                <p>
-                    実数範囲において楕円積分を反転すると、三角関数に似た単なる（実）周期関数が得られます。しかし、積分の経路を複素平面上に拡張すると、平方根の分岐点（分岐切断）をどのように回るかによって、積分値に複数の異なる周期的な寄与が生じます。
-                </p>
-                <p>
-                    この結果、楕円積分の逆関数として得られる複素関数は、複素平面上で <b>独立な2つの方向への周期（二重周期性）</b> を持つことが明らかになりました。これがガウスとアーベルによる決定的な発見であり、楕円関数が単なる「複雑な三角関数」にとどまらない、全く新しい関数のクラスであることを示しています。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.4-2 (2つの周期)">
+                <p><InlineMath math="0 < k < 1" /> とする。曲線 <InlineMath math="y^2 = (1 - x^2)(1 - k^2x^2)" /> の上の閉曲線に沿う <InlineMath math="dx/y" /> の積分は、<InlineMath math="4K" /> と <InlineMath math="2iK'" /> を値にとる。</p>
             </ContentBox>
 
-            <p>
-                歴史的に、この二重周期性が最初に明確に観察されたのは、レムニスケートの弧長積分でした。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p>区間 <InlineMath math="[-1, 1]" /> を一方の葉で進み、他方の葉で戻る閉曲線では、<InlineMath math="y" /> の符号と向きがともに反転するので、積分は <InlineMath math="\displaystyle 2\int_{-1}^{1}dx/y = 4K" /> である。同様に、区間 <InlineMath math="[1, 1/k]" /> を囲む閉曲線の積分は、この区間で <InlineMath math="y" /> が純虚数になることから <InlineMath math="\pm2i" /> 倍の</p>
+                <BlockMath math="\int_1^{1/k}\frac{dx}{\sqrt{(x^2 - 1)(1 - k^2x^2)}} = K'" />
+                <p>である。この等式は <InlineMath math="x = (1 - k'^2s^2)^{-1/2}" /> の置換で <InlineMath math="K(k')" /> になることから従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">周期が2つあるので、逆関数は2方向に周期をもつと期待されます。次の定理は、この期待が一般に正しいことを示します。</p>
 
-            <ContentBox type="example" title="Example 1.4-2">
-                <p>
-                    前節 §1.1 で登場したレムニスケートの弧長積分を考えます。
-                </p>
-                <BlockMath math="u = \int_0^x \frac{dt}{\sqrt{1-t^4}}" />
-                <p>
-                    この積分の逆関数 <InlineMath math="x = \text{sl}(u)" /> は <b>レムニスケート正弦関数（lemniscate sine）</b> と呼ばれます。
-                </p>
-                <p>
-                    この関数を複素平面に拡張すると、実軸上の周期 <InlineMath math="\omega" /> に加えて、純虚数方向にも周期 <InlineMath math="i\omega" /> を持つことがわかります。ここで <InlineMath math="\omega" /> はレムニスケート定数と呼ばれる値です。
-                </p>
-                <BlockMath math="\omega = 2 \int_0^1 \frac{dt}{\sqrt{1-t^4}} = \frac{\Gamma(1/4)^2}{\sqrt{2\pi}} \approx 2.622" />
-                <p>
-                    すなわち、<InlineMath math="\text{sl}(u)" /> は次を満たします。
-                </p>
-                <BlockMath math="\text{sl}(u + \omega) = -\text{sl}(u), \quad \text{sl}(u + 2\omega) = \text{sl}(u)" />
-                <BlockMath math="\text{sl}(u + i\omega) = i\text{sl}(u), \quad \text{sl}(u + 2i\omega) = \text{sl}(u)" />
-                <p>
-                    これにより、<InlineMath math="\text{sl}(u)" /> は複素平面上に格子状の周期網を持つことがわかります。
-                </p>
+            <ContentBox type="theorem" title="Theorem 1.4-1 (楕円積分の反転定理)">
+                <p><InlineMath math="X" /> を種数 <InlineMath math="1" /> のコンパクトリーマン面、<InlineMath math="\omega" /> を <InlineMath math="0" /> でない正則1形式、<InlineMath math="\displaystyle \Lambda = \{\int_\gamma\omega : \gamma \text{ は閉曲線}\}" /> とする。このとき <InlineMath math="\Lambda" /> は格子で、次の写像は双正則である。</p>
+                <BlockMath math="X \to \mathbb{C}/\Lambda, \quad p \mapsto \int_{p_0}^p\omega \bmod \Lambda" />
             </ContentBox>
 
-            <p>
-                この二重周期性こそが、今後の Chapter 2 で本格的に論じられる「複素トーラス上の関数」としての楕円関数の本質的な性質となります。反転問題は単なる計算上の技巧ではなく、楕円関数論の深い幾何学的・解析的構造を解き明かすための鍵なのです。
-            </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\deg(\omega) = 2g - 2 = 0" /> より <InlineMath math="\omega" /> は零点をもたない。<InlineMath math="X" /> の普遍被覆 <InlineMath math="\tilde{X}" /> 上で <InlineMath math="\displaystyle \Phi(p) = \int_{p_0}^p\omega" /> は一価で、局所双正則である。<InlineMath math="X" /> はコンパクトだから、計量 <InlineMath math="|\omega|" /> に関して <InlineMath math="\tilde{X}" /> は完備である。したがって <InlineMath math="\mathbb{C}" /> の線分は始点を決めれば端まで持ち上がり、<InlineMath math="\Phi" /> は被覆写像となる。<InlineMath math="\mathbb{C}" /> は単連結なので <InlineMath math="\Phi" /> は双正則である。被覆変換は平行移動 <InlineMath math="\displaystyle \Phi(\gamma p) = \Phi(p) + \int_\gamma\omega" /> に対応するから、<InlineMath math="X \cong \mathbb{C}/\Lambda" /> である。商がコンパクトなので <InlineMath math="\Lambda" /> は格子である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この定理により、曲線の座標 <InlineMath math="x" /> は、<InlineMath math="u = \int\omega" /> の関数として全平面の有理型関数になり、<InlineMath math="\Lambda" /> のすべての元を周期にもちます。これが<b>反転問題</b>の解答です。</p>
+
+            <ContentBox type="example" title="Example 1.4-2 (sn の2つの周期)">
+                <p>Theorem 1.4-1 を Proposition 1.4-2 の曲線に適用すると、<InlineMath math="x = \mathrm{sn}\,u" /> は <InlineMath math="\mathbb{C}" /> 全体の有理型関数に延長され、<InlineMath math="4K" /> と <InlineMath math="2iK'" /> を周期にもつ。実軸上の周期 <InlineMath math="4K" /> は Proposition 1.4-1 と一致する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="逆にすると簡単になる理由">
+                <p>積分 <InlineMath math="u(x)" /> は、道の取り方で値が変わる多価関数です。無限通りの値の差は周期の整数結合ですから、逆関数 <InlineMath math="x(u)" /> の側ではそれが周期性になります。多価性という厄介な性質が、周期性という扱いやすい性質に変わるのです。第2章からは、この周期関数そのものを研究します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>楕円積分そのものを考えるのではなく、その逆関数を定義する「反転」が楕円関数論の出発点である。</li>
-                    <li>第一種楕円積分の反転により、ヤコビの sn 関数などが自然に導かれる。</li>
-                    <li>逆関数を複素変数に拡張すると、楕円関数特有の「二重周期性」が姿を現す。</li>
+                    <li>第一種楕円積分の逆関数として <InlineMath math="\mathrm{sn}, \mathrm{cn}, \mathrm{dn}" /> が定まる（Definition 1.4-1、Proposition 1.4-1）。</li>
+                    <li>複素数の範囲では、積分は2つの独立な周期をもつ（Proposition 1.4-2）。</li>
+                    <li>種数 <InlineMath math="1" /> の面は、積分によって <InlineMath math="\mathbb{C}/\Lambda" /> と同型になる（Theorem 1.4-1）。</li>
                 </ul>
             </ContentBox>
         </section>

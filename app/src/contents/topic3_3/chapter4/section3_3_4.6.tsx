@@ -128,7 +128,7 @@ export default function L2HilbertSpace() {
             </p>
 
             <ContentBox type="remark" title="フーリエ解析への繋がり">
-                <p>Example 4.6-1 の正規直交系 <InlineMath math="\{e^{2\pi i n x}\}" /> は、実は <InlineMath math="L^2([0, 1])" /> の<b>完全正規直交系</b>であり、任意の <InlineMath math="f \in L^2([0, 1])" /> はフーリエ級数 <InlineMath math="\sum \langle f, e_n \rangle e_n" /> に <InlineMath math="L^2" /> の意味で展開されます。このとき<b>パーセヴァルの等式</b> <InlineMath math="\|f\|_2^2 = \sum |\langle f, e_n \rangle|^2" /> が成り立ちます。射影定理は、有限個の <InlineMath math="e_n" /> が張る空間への射影がフーリエ級数の部分和であることを意味し、部分和が <InlineMath math="L^2" /> で最良の近似であることを保証します（3-4 フーリエ解析）。</p>
+                <p>Example 4.6-1 の正規直交系 <InlineMath math="\{e^{2\pi i n x}\}" /> は、実は <InlineMath math="L^2([0, 1])" /> の<b>完全正規直交系</b>であり、任意の <InlineMath math="f \in L^2([0, 1])" /> はフーリエ級数 <InlineMath math="\sum \langle f, e_n \rangle e_n" /> に <InlineMath math="L^2" /> の意味で展開されます。このとき<b>パーセヴァルの等式</b> <InlineMath math="\|f\|_2^2 = \sum |\langle f, e_n \rangle|^2" /> が成り立ちます。射影定理は、有限個の <InlineMath math="e_n" /> が張る空間への射影がフーリエ級数の部分和であることを意味し、部分和が <InlineMath math="L^2" /> で最良の近似であることを保証します（フーリエ解析）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.6 のまとめ">

@@ -2,119 +2,80 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ComplexTorus() {
+export default function ComplexTori() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では複素平面上に広がる格子 <InlineMath math="\Lambda" /> と、その基本領域である基本周期平行四辺形について学びました。
-                本節では、複素平面全体をこの格子で「割る」ことで得られる商空間について考えます。この空間は<b>複素トーラス</b>と呼ばれ、二重周期関数の自然な定義域となる非常に重要な幾何学的対象です。
-            </p>
+            <p className="leading-relaxed">二重周期をもつ関数は、周期の分だけ離れた点を同じものとみなした空間の上の関数と考えられます。この空間が複素トーラスです。本節では、トーラスの構造と、その間の正則写像を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">商空間の構成</h2>
-
-            <p>
-                格子 <InlineMath math="\Lambda" /> に関して、二つの複素数 <InlineMath math="z, w \in \mathbb{C}" /> の差が <InlineMath math="\Lambda" /> の元であるとき、すなわち <InlineMath math="z - w \in \Lambda" /> のとき、<InlineMath math="z" /> と <InlineMath math="w" /> は同値であると定めます。
-                この同値関係による商集合に、自然な位相と複素構造を導入したものが複素トーラスです。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">商としてのトーラス</h2>
 
             <ContentBox type="definition" title="Definition 2.2-1 (複素トーラス)">
-                <p>
-                    商空間
-                </p>
-                <BlockMath math="\mathbb{C}/\Lambda = \{z + \Lambda \mid z \in \mathbb{C}\}" />
-                <p>
-                    に、自然な複素構造を入れたものを<b>複素トーラス（complex torus）</b>と呼ぶ。
-                </p>
+                <p>格子 <InlineMath math="\Lambda" /> に対し、<InlineMath math="z - w \in \Lambda" /> のとき <InlineMath math="z \sim w" /> と定める。商空間 <InlineMath math="\mathbb{C}/\Lambda" /> を<b>複素トーラス（complex torus）</b>といい、自然な射影を <InlineMath math="\pi : \mathbb{C} \to \mathbb{C}/\Lambda" /> と書く。</p>
             </ContentBox>
 
-            <p>
-                この定義から直ちに、複素トーラスがどのような幾何学的性質を持つかが問われます。以下の命題は、それがコンパクトなリーマン面となることを保証します。
-            </p>
+            <ContentBox type="example" title="Example 2.2-1 (向かい合う辺の貼り合わせ)">
+                <p><InlineMath math="\mathbb{C}/(\mathbb{Z} + i\mathbb{Z})" /> は、単位正方形の向かい合う辺を同じ向きに貼り合わせた空間である。左右を貼ると円筒になり、上下を貼るとドーナツの表面になる。</p>
+            </ContentBox>
+            <p className="leading-relaxed">4-2 複素解析II の Proposition 3.1-1 で見たように、<InlineMath math="\pi" /> の局所的な逆写像が座標を与えます。その大域的な性質をまとめます。</p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-1">
-                <p>
-                    <InlineMath math="\mathbb{C}/\Lambda" /> はコンパクトなリーマン面である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.2-1 (種数1のリーマン面)">
+                <p><InlineMath math="\mathbb{C}/\Lambda" /> はコンパクトリーマン面で、<InlineMath math="S^1 \times S^1" /> に同相であり、種数は <InlineMath math="1" /> である。また <InlineMath math="dz" /> は零点をもたない正則1形式を定める。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まずコンパクト性を示す。基本周期平行四辺形 <InlineMath math="\Pi" /> の閉包 <InlineMath math="\overline{\Pi}" /> は <InlineMath math="\mathbb{C}" /> 内の有界閉集合であるため、ハイネ・ボレルの定理よりコンパクトである。自然な射影 <InlineMath math="\pi : \mathbb{C} \to \mathbb{C}/\Lambda" /> は連続であり、<InlineMath math="\pi(\overline{\Pi}) = \mathbb{C}/\Lambda" /> であるから、コンパクト集合の連続写像による像として <InlineMath math="\mathbb{C}/\Lambda" /> もコンパクトである。
-                </p>
-                <p>
-                    次にリーマン面としての構造（複素構造）について述べる。各点 <InlineMath math="p = \pi(z) \in \mathbb{C}/\Lambda" /> に対して、十分小さな近傍 <InlineMath math="U \subset \mathbb{C}" /> を選ぶと、<InlineMath math="U" /> の各点は互いに <InlineMath math="\Lambda" /> を法として合同にならないようにできる。このとき、<InlineMath math="\pi|_U : U \to \pi(U)" /> は同相写像となり、その逆写像を局所座標（チャート）として採用できる。これらにより定義される変換関数は単なる平行移動 <InlineMath math="w = z + \omega" />（<InlineMath math="\omega \in \Lambda" />）であるため、明らかに正則（解析的）である。よって <InlineMath math="\mathbb{C}/\Lambda" /> は1次元の複素多様体、すなわちリーマン面となる。
-                </p>
+                <p>座標変換は平行移動なので、複素構造が定まる。コンパクト性は、<InlineMath math="P_0" /> の閉包が <InlineMath math="\pi" /> で全体へ写ることによる。実線形写像 <InlineMath math="(s, t) \mapsto s\omega_1 + t\omega_2" /> は <InlineMath math="\mathbb{Z}^2" /> を <InlineMath math="\Lambda" /> に写すので、<InlineMath math="\mathbb{R}^2/\mathbb{Z}^2 = S^1 \times S^1" /> との同相を与える。したがって種数は <InlineMath math="1" /> である。座標変換 <InlineMath math="w = z + \omega" /> では <InlineMath math="dw = dz" /> なので、<InlineMath math="dz" /> は大域的に定まる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <p>
-                抽象的な商空間の構成は、幾何学的には非常に直感的な操作として解釈できます。以下の例で、なぜ「トーラス（浮き輪型）」と呼ばれるのかを確認しましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.2-1">
-                <p>
-                    基本周期平行四辺形 <InlineMath math="\Pi" /> の境界を考えてみる。<InlineMath math="\Pi" /> の対辺をなす線分は、互いに格子ベクトル <InlineMath math="\omega_1" /> または <InlineMath math="\omega_2" /> だけ離れているため、商空間 <InlineMath math="\mathbb{C}/\Lambda" /> においては同一視される。
-                </p>
-                <p>
-                    具体的には、まず1組の対辺を貼り合わせると円柱面が得られる。さらに、もう1組の対辺（円柱の上下の縁に対応する）を曲げて貼り合わせると、ドーナツの表面、すなわちトーラスが得られる。この位相的直感が、<InlineMath math="\mathbb{C}/\Lambda" /> を複素トーラスと呼ぶ所以である。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">位相的にはすべてのトーラスは同じですが、複素構造は格子の形によって異なります。この違いを調べるには、正則写像を決定する必要があります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">種数1のリーマン面</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">トーラスの間の正則写像</h2>
 
-            <p>
-                位相幾何学において、曲面の分類において重要な不変量となるのが「種数（genus）」、すなわち「穴の数」です。
-                直感的にトーラスの穴は1つですが、これを厳密に計算してみましょう。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.2-2">
-                <p>
-                    複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> の種数は <InlineMath math="g = 1" /> である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 2.2-2 (正則写像の形)">
+                <p>正則写像 <InlineMath math="f : \mathbb{C}/\Lambda_1 \to \mathbb{C}/\Lambda_2" /> は、<InlineMath math="\alpha\Lambda_1 \subset \Lambda_2" /> を満たす <InlineMath math="\alpha \in \mathbb{C}" /> と <InlineMath math="\beta \in \mathbb{C}" /> を用いて、次の形に書ける。</p>
+                <BlockMath math="f(z \bmod \Lambda_1) = \alpha z + \beta \bmod \Lambda_2" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    基本周期平行四辺形による分割を用いてオイラー標数 <InlineMath math="\chi" /> を計算する。<InlineMath math="\mathbb{C}/\Lambda" /> の単体分割として、1つの面（基本周期平行四辺形の内部）、対辺の同一視により得られる2つの辺、そして4つの頂点がすべて同一視されることによる1つの頂点を考える。
-                </p>
-                <p>
-                    したがって、頂点の数 <InlineMath math="V = 1" />、辺の数 <InlineMath math="E = 2" />、面の数 <InlineMath math="F = 1" /> となる。
-                    オイラー標数は
-                </p>
-                <BlockMath math="\chi = V - E + F = 1 - 2 + 1 = 0" />
-                <p>
-                    と計算される。コンパクトな向き付け可能曲面において、オイラー標数 <InlineMath math="\chi" /> と種数 <InlineMath math="g" /> の間には <InlineMath math="\chi = 2 - 2g" /> の関係がある。よって、<InlineMath math="0 = 2 - 2g" /> より <InlineMath math="g = 1" /> を得る。
-                </p>
+                <p><InlineMath math="\mathbb{C}" /> は単連結なので、<InlineMath math="f \circ \pi_1" /> は正則関数 <InlineMath math="F : \mathbb{C} \to \mathbb{C}" /> に持ち上がる。<InlineMath math="\omega \in \Lambda_1" /> に対し、<InlineMath math="F(z + \omega) - F(z)" /> は <InlineMath math="\Lambda_2" /> に値をとる連続関数なので定数である。微分すると <InlineMath math="F'(z + \omega) = F'(z)" /> となる。<InlineMath math="F'" /> は二重周期をもつ整関数だから有界で、リウヴィルの定理より定数 <InlineMath math="\alpha" /> である。よって <InlineMath math="F(z) = \alpha z + \beta" /> で、定数の差は <InlineMath math="\alpha\omega \in \Lambda_2" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この定理は、正則という条件がトーラスの間の写像を非常に強く制限することを示しています。</p>
 
-            <p>
-                このように、格子から作られた商空間は、代数幾何学や複素幾何学において「種数1の曲線」として位置づけられます。
-            </p>
-
-            <ContentBox type="remark" title="リーマン面の一様化との関係">
-                <p>
-                    複素解析II（4-2 §5.5）で学ぶ「一様化定理」によれば、単連結なリーマン面はリーマン球面 <InlineMath math="\hat{\mathbb{C}}" />、複素平面 <InlineMath math="\mathbb{C}" />、単位円板 <InlineMath math="\mathbb{D}" /> のいずれかに同型となります。
-                </p>
-                <p>
-                    複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> の普遍被覆空間は複素平面 <InlineMath math="\mathbb{C}" /> であり、これは <InlineMath math="\mathbb{C}" />-型の普遍被覆を持つ種数1のリーマン面の典型例です。興味深いことに、その逆も成立し、すべての種数1のコンパクトリーマン面（非特異な楕円曲線）は、ある格子 <InlineMath math="\Lambda" /> を用いて複素トーラスとして実現されることが知られています。これは楕円関数論の深い結果の一つです。
-                </p>
+            <ContentBox type="corollary" title="Corollary 2.2-1 (同型の条件)">
+                <p><InlineMath math="\mathbb{C}/\Lambda_1" /> と <InlineMath math="\mathbb{C}/\Lambda_2" /> が双正則であることは、<InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> となる <InlineMath math="\alpha \ne 0" /> が存在することと同値である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>双正則写像 <InlineMath math="f" /> とその逆写像を Theorem 2.2-2 の形に書くと、<InlineMath math="\alpha\Lambda_1 \subset \Lambda_2" /> と <InlineMath math="\alpha^{-1}\Lambda_2 \subset \Lambda_1" /> が得られる。逆に <InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> なら、<InlineMath math="z \mapsto \alpha z" /> が双正則写像を与える。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> となる格子は<b>相似（homothetic）</b>であるといいます。相似は、回転と拡大で重なることを意味します。</p>
+
+            <ContentBox type="example" title="Example 2.2-2 (正方格子と六角格子)">
+                <p>正方格子の最短の <InlineMath math="0" /> でないベクトルは4個、六角格子では6個である。回転と拡大は最短ベクトルの個数を保つので、2つのトーラスは同相だが双正則ではない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="平坦なトーラス">
+                <p><InlineMath math="\mathbb{C}/\Lambda" /> には、平面の距離がそのまま定まります。この距離では曲率が至る所 <InlineMath math="0" /> で、空間内のドーナツの形とは異なります。複素解析の一意化定理の立場からは、種数 <InlineMath math="1" /> の面が平面を普遍被覆にもつことに対応しています。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>格子 <InlineMath math="\Lambda" /> による複素平面の商空間 <InlineMath math="\mathbb{C}/\Lambda" /> に複素構造を入れたものを複素トーラスと呼ぶ。</li>
-                    <li>複素トーラスはコンパクトなリーマン面になる。</li>
-                    <li>対辺の同一視から計算されるオイラー標数は0であり、したがって種数は1である。</li>
-                    <li>すべての種数1のコンパクトリーマン面は複素トーラスとして実現される。</li>
+                    <li>複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> は種数 <InlineMath math="1" /> のコンパクトリーマン面である（Definition 2.2-1、Theorem 2.2-1）。</li>
+                    <li>トーラスの間の正則写像は、1次式 <InlineMath math="\alpha z + \beta" /> から得られる（Theorem 2.2-2）。</li>
+                    <li>双正則類は、格子の相似類に対応する（Corollary 2.2-1）。</li>
                 </ul>
             </ContentBox>
         </section>

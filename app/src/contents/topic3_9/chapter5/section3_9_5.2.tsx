@@ -96,7 +96,7 @@ export default function GaussianIntegers() {
             </p>
 
             <ContentBox type="remark" title="二平方定理への応用">
-                <p>奇素数 <InlineMath math="p" /> が 2 つの平方数の和 <InlineMath math="p = a^2 + b^2" /> で表せることは、<InlineMath math="p = (a + bi)(a - bi)" /> と <InlineMath math="\mathbb{Z}[i]" /> で分解することと同じです。フェルマーの二平方定理は、これが <InlineMath math="p \equiv 1 \pmod 4" /> のときに限り起こることを主張します。証明には、<InlineMath math="\mathbb{Z}[i]" /> で素因数分解が一意であること（第 7 章）が使われます。詳しくは 2-7 整数論I と 4-16 整数論II で扱います。</p>
+                <p>奇素数 <InlineMath math="p" /> が 2 つの平方数の和 <InlineMath math="p = a^2 + b^2" /> で表せることは、<InlineMath math="p = (a + bi)(a - bi)" /> と <InlineMath math="\mathbb{Z}[i]" /> で分解することと同じです。フェルマーの二平方定理は、これが <InlineMath math="p \equiv 1 \pmod 4" /> のときに限り起こることを主張します。証明には、<InlineMath math="\mathbb{Z}[i]" /> で素因数分解が一意であること（第 7 章）が使われます。詳しくは整数論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

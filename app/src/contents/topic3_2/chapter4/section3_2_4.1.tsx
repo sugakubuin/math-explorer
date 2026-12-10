@@ -136,7 +136,7 @@ export default function ComplexIntegralDefinition() {
             <ContentBox type="remark" title="実の線積分との関係">
                 <p><InlineMath math="f = u + iv" />、<InlineMath math="\gamma(t) = x(t) + iy(t)" /> とすると <InlineMath math="f(\gamma)\gamma' = (u + iv)(x' + iy') = (ux' - vy') + i(vx' + uy')" /> なので</p>
                 <BlockMath math="\begin{aligned} \int_\gamma f\,dz &= \int_\gamma (u\,dx - v\,dy) \\ &\quad + i\int_\gamma (v\,dx + u\,dy) \end{aligned}" />
-                <p className="mt-2">となります。右辺は 3-1 ベクトル解析で学んだ、ベクトル場 <InlineMath math="(u, -v)" /> と <InlineMath math="(v, u)" /> の線積分です。この見方をすると、§4.3 のコーシーの積分定理はグリーンの定理と C-R 方程式から理解できます。ただし本トピックでは、<InlineMath math="f'" /> の連続性を仮定しないより強い形で証明します。</p>
+                <p className="mt-2">となります。右辺はベクトル解析に現れる、ベクトル場 <InlineMath math="(u, -v)" /> と <InlineMath math="(v, u)" /> の線積分です。この見方をすると、§4.3 のコーシーの積分定理はグリーンの定理と C-R 方程式から理解できます。ただし本トピックでは、<InlineMath math="f'" /> の連続性を仮定しないより強い形で証明します。</p>
 
             </ContentBox>
 

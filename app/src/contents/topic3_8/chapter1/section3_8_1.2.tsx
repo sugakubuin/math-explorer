@@ -6,7 +6,7 @@ export default function GroupActionOrbit() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                群が集合に作用すると、各点は群の元によってさまざまな位置に移されます。1 つの点から到達できる点を全部集めたものが軌道です。軌道は集合を互いに交わらない部分に分割するので、作用を調べるときの最初の手がかりになります。この節では軌道の定義と軌道分解を学び、2-8 群論I で学んだ巡回置換分解や剰余類が、どちらも軌道として理解できることを見ます。
+                群が集合に作用すると、各点は群の元によってさまざまな位置に移されます。1 つの点から到達できる点を全部集めたものが軌道です。軌道は集合を互いに交わらない部分に分割するので、作用を調べるときの最初の手がかりになります。この節では軌道の定義と軌道分解を学び、巡回置換分解や剰余類が、どちらも軌道として理解できることを見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -82,7 +82,7 @@ export default function GroupActionOrbit() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                部分群が群自身に作用するとき、軌道は 2-8 群論I で学んだ剰余類になります。ラグランジュの定理の背後にあった剰余類による分割も、軌道分解の特別な場合だったのです。
+                部分群が群自身に作用するとき、軌道は 剰余類になります。ラグランジュの定理の背後にあった剰余類による分割も、軌道分解の特別な場合だったのです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 1.2-2 (部分群の作用の軌道は剰余類)">

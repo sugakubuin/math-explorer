@@ -105,7 +105,7 @@ export default function GreensIdentities() {
             <p className="leading-relaxed">平均値の性質から、調和関数が内部で最大値をとれないこと（最大値原理）も導けます。</p>
 
             <ContentBox type="remark" title="静電気学との対応">
-                <p>基本解 <InlineMath math="G" /> は、点 <InlineMath math="\boldsymbol{a}" /> に置いた単位の点電荷がつくる電位（定数を除く）です。表現公式は、電位が領域内の電荷と境界上の面電荷で再現できることを述べています。境界の項を1つに減らすように <InlineMath math="G" /> を修正したものがグリーン関数です（3-5 微分方程式II）。</p>
+                <p>基本解 <InlineMath math="G" /> は、点 <InlineMath math="\boldsymbol{a}" /> に置いた単位の点電荷がつくる電位（定数を除く）です。表現公式は、電位が領域内の電荷と境界上の面電荷で再現できることを述べています。境界の項を1つに減らすように <InlineMath math="G" /> を修正したものがグリーン関数です（微分方程式）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

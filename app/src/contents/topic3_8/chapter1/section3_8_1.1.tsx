@@ -6,7 +6,7 @@ export default function GroupActionDefinition() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                2-8 群論I では、群を演算をもつ集合として調べました。しかし群が数学に登場するのは、多くの場合「何かを動かすもの」としてです。正方形を回転や鏡映で動かす二面体群、数字を並べ替える対称群、ベクトルを変換する行列群がその例です。この「動かす」という働きを抽象化したのが群の作用です。作用を使うと、群を外から眺めることができ、群そのものの構造（第 3 章のシローの定理など）や、数え上げの問題（第 2 章）に強力な道具が得られます。この節では、作用の定義と、作用が置換群への準同型と同じものであることを学びます。
+                群論の基礎では、群を演算をもつ集合として調べます。しかし群が数学に登場するのは、多くの場合「何かを動かすもの」としてです。正方形を回転や鏡映で動かす二面体群、数字を並べ替える対称群、ベクトルを変換する行列群がその例です。この「動かす」という働きを抽象化したのが群の作用です。作用を使うと、群を外から眺めることができ、群そのものの構造（第 3 章のシローの定理など）や、数え上げの問題（第 2 章）に強力な道具が得られます。この節では、作用の定義と、作用が置換群への準同型と同じものであることを学びます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -65,7 +65,7 @@ export default function GroupActionDefinition() {
             </p>
 
             <ContentBox type="remark" title="左作用を基本とする理由と置換の積の流儀">
-                <p>以後この講義では、とくに断らない限り左作用を扱います。2-8 群論I と同じく、置換の積 <InlineMath math="\sigma\tau" /> は「<InlineMath math="\tau" /> を先に施す」写像の合成としているので、置換を点の左に書く左作用と相性がよいからです。一方、置換を <InlineMath math="i^\sigma" /> のように右肩に書き、積 <InlineMath math="\sigma\tau" /> を「<InlineMath math="\sigma" /> を先に施す」と読む流儀の本もあります。この流儀では右作用が自然になります。どちらの流儀でも数学的内容は変わりませんが、文献を読むときは積の順序に注意が必要です。§5.3 のトッド＝コクセター法では、剰余類に右から作用させる方が計算しやすいので、右作用を使います。</p>
+                <p>以後この講義では、とくに断らない限り左作用を扱います。通常の約束どおり、置換の積 <InlineMath math="\sigma\tau" /> は「<InlineMath math="\tau" /> を先に施す」写像の合成としているので、置換を点の左に書く左作用と相性がよいからです。一方、置換を <InlineMath math="i^\sigma" /> のように右肩に書き、積 <InlineMath math="\sigma\tau" /> を「<InlineMath math="\sigma" /> を先に施す」と読む流儀の本もあります。この流儀では右作用が自然になります。どちらの流儀でも数学的内容は変わりませんが、文献を読むときは積の順序に注意が必要です。§5.3 のトッド＝コクセター法では、剰余類に右から作用させる方が計算しやすいので、右作用を使います。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -89,7 +89,7 @@ export default function GroupActionDefinition() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                群が自分自身に作用する 2 つの基本的な方法から、2-8 群論I で学んだ準同型が改めて得られます。
+                群が自分自身に作用する 2 つの基本的な方法から、基本的な準同型が改めて得られます。
             </p>
 
             <ContentBox type="example" title="Example 1.1-3 (左乗法作用と共役作用)">
@@ -128,7 +128,7 @@ export default function GroupActionDefinition() {
             </p>
 
             <ContentBox type="remark" title="作用は群を具体化する">
-                <p>Proposition 1.1-2 により、群の作用を与えることは、群を置換の群として表すことと同じです。忠実な作用なら、<InlineMath math="G" /> は <InlineMath math="S_X" /> の部分群と同型になります。ケーリーの定理はその最初の例です。同じ群でも、作用させる集合を変えると違う姿が見えます。たとえば <InlineMath math="S_4" /> は 4 点への自然な作用のほか、正四面体や立方体の対称性としても現れます（§1.4、§2.3）。置換のかわりに線形写像を使う「線形表現」は、表現論I（4-15）で扱います。</p>
+                <p>Proposition 1.1-2 により、群の作用を与えることは、群を置換の群として表すことと同じです。忠実な作用なら、<InlineMath math="G" /> は <InlineMath math="S_X" /> の部分群と同型になります。ケーリーの定理はその最初の例です。同じ群でも、作用させる集合を変えると違う姿が見えます。たとえば <InlineMath math="S_4" /> は 4 点への自然な作用のほか、正四面体や立方体の対称性としても現れます（§1.4、§2.3）。置換のかわりに線形写像を使う「線形表現」は、表現論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§1.1 のまとめ">

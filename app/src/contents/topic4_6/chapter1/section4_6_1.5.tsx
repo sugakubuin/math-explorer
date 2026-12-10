@@ -2,145 +2,113 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function PartitionOfUnity() {
+export default function PartitionsOfUnity() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                多様体は局所的にはユークリッド空間と同じですが、大域的には複雑な形をしています。
-                多様体上で積分を定義したり、リーマン計量（各点での内積）を構成したりするためには、「局所的に定義された対象を、滑らかにつなぎ合わせて大域的な対象を作る」技術が必要です。
-                そのための最も強力で標準的なツールが「1の分割（partition of unity）」です。
-            </p>
+            <p className="leading-relaxed">局所的に作った関数や形式を、全体で定義されたものに貼り合わせたいことがあります。そのための道具が、滑らかな1の分割です。実解析的な関数では不可能な、「一部で <InlineMath math="1" />、遠くで <InlineMath math="0" />」という関数が <InlineMath math="C^\infty" /> 級では作れることが鍵になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">滑らかな1の分割の構成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">隆起関数</h2>
 
-            <p>
-                1の分割とは、多様体全体で足し合わせると常に値が <InlineMath math="1" /> になるような、滑らかな関数の族のことです。
-            </p>
-
-            <ContentBox type="definition" title="Definition 1.5-1 (1の分割)">
-                <p>
-                    多様体 <InlineMath math="M" /> の開被覆 <InlineMath math="\{U_\alpha\}_{\alpha \in A}" /> に従属する <b>滑らかな1の分割（smooth partition of unity）</b> とは、<InlineMath math="M" /> 上の <InlineMath math="C^\infty" /> 級関数の族 <InlineMath math="\{\rho_\alpha\}_{\alpha \in A}" /> であり、以下の条件を満たすものをいう。
-                </p>
-                <ol className="list-decimal list-inside mt-2 space-y-1">
-                    <li><strong>非負性：</strong> 任意の <InlineMath math="p \in M" /> と <InlineMath math="\alpha \in A" /> に対して <InlineMath math="0 \le \rho_\alpha(p) \le 1" />。</li>
-                    <li><strong>台の従属性：</strong> 各 <InlineMath math="\rho_\alpha" /> の台（support：関数値が <InlineMath math="0" /> でない点の閉包）は <InlineMath math="U_\alpha" /> に含まれる。<InlineMath math="\mathrm{supp}(\rho_\alpha) \subset U_\alpha" />。</li>
-                    <li><strong>局所有限性：</strong> 任意の点 <InlineMath math="p \in M" /> は、有限個の <InlineMath math="\alpha" /> を除いて <InlineMath math="\rho_\alpha = 0" /> となるような開近傍を持つ。</li>
-                    <li><strong>和が1：</strong> 任意の点 <InlineMath math="p \in M" /> において、<InlineMath math="\sum_{\alpha \in A} \rho_\alpha(p) = 1" />。（局所有限性により、この和は各点において実質的に有限和となるため well-defined である）。</li>
-                </ol>
-            </ContentBox>
-
-            <p>
-                このような関数族を構成するための第一歩は、特定の領域だけで正の値を持ち、それ以外では完全に <InlineMath math="0" /> になるような滑らかな関数（バンプ関数）を作ることです。
-            </p>
-
-            <ContentBox type="lemma" title="Lemma 1.5-1 (バンプ関数の存在)">
-                <p>
-                    <InlineMath math="\mathbb{R}^n" /> 上の任意のコンパクト集合 <InlineMath math="K" /> と、それを含む開近傍 <InlineMath math="U \supset K" /> に対して、<InlineMath math="K" /> 上で恒等的に <InlineMath math="1" /> となり、<InlineMath math="U" /> の外側で恒等的に <InlineMath math="0" /> となるような <InlineMath math="C^\infty" /> 級関数 <InlineMath math="\psi : \mathbb{R}^n \to [0,1]" /> が存在する。
-                </p>
+            <ContentBox type="lemma" title="Lemma 1.5-1 (平坦な関数)">
+                <p><InlineMath math="h(t) = e^{-1/t}" />（<InlineMath math="t > 0" />）、<InlineMath math="h(t) = 0" />（<InlineMath math="t \le 0" />）は <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="C^\infty" /> 級である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、1次元の基本的な滑らかな関数 <InlineMath math="f : \mathbb{R} \to \mathbb{R}" /> を次のように定義する：
-                </p>
-                <BlockMath math="f(t) = \begin{cases} e^{-1/t} & (t > 0) \\ 0 & (t \le 0) \end{cases}" />
-                <p className="mt-2">
-                    この関数は <InlineMath math="t=0" /> においてすべての階数の微係数が <InlineMath math="0" /> となるため、<InlineMath math="\mathbb{R}" /> 全体で <InlineMath math="C^\infty" /> 級である。
-                    これを用いて、区間 <InlineMath math="[a, b]" /> で正の値を持ち、それ以外で <InlineMath math="0" /> になる関数 <InlineMath math="g(t) = f(t-a)f(b-t)" /> を作る。
-                </p>
-                <p className="mt-2">
-                    さらにこれを積分して正規化することで、<InlineMath math="t \le a" /> で <InlineMath math="0" />、<InlineMath math="t \ge b" /> で <InlineMath math="1" /> となる滑らかな階段関数 <InlineMath math="h(t)" /> を構成できる。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="\mathbb{R}^n" /> においては、原点を中心とする半径 <InlineMath math="r" /> の球上で <InlineMath math="1" />、半径 <InlineMath math="R" /> (<InlineMath math="R > r" />) の球の外で <InlineMath math="0" /> となる関数を <InlineMath math="\phi(x) = 1 - h(\|x\|)" /> のように構成できる。
-                    コンパクト集合 <InlineMath math="K" /> はこのような球の有限個の和集合で覆うことができ、それらのバンプ関数を適切に組み合わせることで、求める関数 <InlineMath math="\psi" /> が得られる。
-                </p>
+                <p><InlineMath math="t > 0" /> での <InlineMath math="k" /> 次導関数は、帰納法により多項式 <InlineMath math="P_k" /> を用いて <InlineMath math="P_k(1/t)e^{-1/t}" /> と書ける。<InlineMath math="s = 1/t \to \infty" /> で <InlineMath math="P(s)e^{-s} \to 0" /> なので、<InlineMath math="h^{(k)}(t) \to 0" />（<InlineMath math="t \to +0" />）である。また <InlineMath math="h^{(k)}(t)/t = sP_k(s)e^{-s} \to 0" /> より、<InlineMath math="0" /> での右微分係数も <InlineMath math="0" /> である。左側は恒等的に <InlineMath math="0" /> なので、<InlineMath math="h" /> はすべての階数で微分できる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この関数を組み合わせると、望みの形の関数が作れます。</p>
+
+            <ContentBox type="lemma" title="Lemma 1.5-2 (隆起関数)">
+                <p><InlineMath math="\mathbb{R}^n" /> 上の滑らかな関数 <InlineMath math="\rho" /> で、<InlineMath math="0 \le \rho \le 1" />、<InlineMath math="|x| \le 1" /> で <InlineMath math="\rho = 1" />、<InlineMath math="|x| \ge 2" /> で <InlineMath math="\rho = 0" /> となるものがある。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>次のように定める。</p>
+                <BlockMath math="\rho(x) = \frac{h(4 - |x|^2)}{h(4 - |x|^2) + h(|x|^2 - 1)}" />
+                <p><InlineMath math="4 - |x|^2" /> と <InlineMath math="|x|^2 - 1" /> の少なくとも一方は正なので、分母は正である。<InlineMath math="|x| \le 1" /> では <InlineMath math="h(|x|^2-1) = 0" />、<InlineMath math="|x| \ge 2" /> では分子が <InlineMath math="0" /> になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                このバンプ関数と、位相多様体の定義で要求した「第二可算性」から導かれる「パラコンパクト性」を組み合わせることで、1の分割の存在定理が証明されます。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">パラコンパクト性と1の分割</h2>
+            <p className="leading-relaxed">位相空間論の基本事項として、局所コンパクトで第二可算なハウスドルフ空間はパラコンパクトで、連続な1の分割をもちます。多様体では、これを滑らかな関数で実現します。そのために、座標球からなる細分を作ります。以下、<InlineMath math="B(r)" /> は <InlineMath math="\mathbb{R}^n" /> の原点中心、半径 <InlineMath math="r" /> の開球です。</p>
+
+            <ContentBox type="lemma" title="Lemma 1.5-3 (座標球による細分)">
+                <p>滑らかな多様体 <InlineMath math="M" /> の任意の開被覆 <InlineMath math="\mathcal{O}" /> に対し、可算個のチャート <InlineMath math="(V_k, \varphi_k)" /> で次を満たすものがある。</p>
+                <p>(1) 各 <InlineMath math="V_k" /> は <InlineMath math="\mathcal{O}" /> のある元に含まれ、<InlineMath math="\varphi_k(V_k) = B(3)" /> である。</p>
+                <p>(2) <InlineMath math="\{V_k\}" /> は局所有限である。</p>
+                <p>(3) <InlineMath math="W_k = \varphi_k^{-1}(B(1))" /> の全体が <InlineMath math="M" /> を覆う。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>第二可算かつ局所コンパクトなので、閉包がコンパクトな開集合の可算被覆 <InlineMath math="G_1, G_2, \ldots" /> がある。コンパクト集合の列を次のように作る。<InlineMath math="K_1 = \overline{G_1}" /> とし、<InlineMath math="K_j" /> を覆う有限個の <InlineMath math="G_i" /> に <InlineMath math="G_{j+1}" /> を加えた和の閉包を <InlineMath math="K_{j+1}" /> とする。このとき <InlineMath math="K_j \subset \mathrm{int}\,K_{j+1}" /> で、<InlineMath math="\displaystyle \bigcup K_j = M" /> である。<InlineMath math="K_0 = K_{-1} = \emptyset" /> とする。コンパクト集合 <InlineMath math="K_{j} \setminus \mathrm{int}\,K_{j-1}" /> の各点 <InlineMath math="p" /> に、<InlineMath math="\mathcal{O}" /> の元と開集合 <InlineMath math="\mathrm{int}\,K_{j+1} \setminus K_{j-2}" /> の両方に含まれ、<InlineMath math="p" /> を中心とする <InlineMath math="\varphi(V) = B(3)" /> のチャートをとる。対応する <InlineMath math="W" /> の有限個で覆えるので、<InlineMath math="j" /> 全体で可算個を得る。番号 <InlineMath math="j" /> のチャートは <InlineMath math="K_{j+1} \setminus K_{j-2}" /> に含まれるから、各点の近傍と交わるのは有限個である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この細分を使って、全体を <InlineMath math="1" /> に分ける関数の族を作ります。</p>
+
+            <ContentBox type="definition" title="Definition 1.5-1 (滑らかな1の分割)">
+                <p>開被覆 <InlineMath math="\{O_\alpha\}" /> に対し、滑らかな関数の族 <InlineMath math="\{\psi_\alpha\}" /> が次を満たすとき、<InlineMath math="\{O_\alpha\}" /> に従属する<b>1の分割（partition of unity）</b>という。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="0 \le \psi_\alpha \le 1" /> で、台 <InlineMath math="\mathrm{supp}\,\psi_\alpha" /> は <InlineMath math="O_\alpha" /> に含まれる。</li>
+                    <li>台の族は局所有限である。</li>
+                    <li>すべての点で次が成り立つ。</li>
+                </ul>
+                <BlockMath math="\sum_\alpha\psi_\alpha = 1" />
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.5-1 (直線の2枚の被覆)">
+                <p><InlineMath math="\mathbb{R} = (-\infty, 1) \cup (-1, \infty)" /> とする。<InlineMath math="h" /> を Lemma 1.5-1 の関数とし</p>
+                <BlockMath math="\psi(x) = \frac{h(1/2 - x)}{h(1/2 - x) + h(x + 1/2)}" />
+                <p>とすると、<InlineMath math="\psi" /> と <InlineMath math="1 - \psi" /> は、この被覆に従属する1の分割である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">一般の開被覆についても、同じことができます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.5-1 (1の分割の存在定理)">
-                <p>
-                    滑らかな多様体 <InlineMath math="M" /> の任意の開被覆 <InlineMath math="\{U_\alpha\}_{\alpha \in A}" /> に対して、それに従属する滑らかな1の分割 <InlineMath math="\{\rho_\alpha\}_{\alpha \in A}" /> が存在する。
-                </p>
+                <p>滑らかな多様体の任意の開被覆 <InlineMath math="\{O_\alpha\}" /> に対し、それに従属する滑らかな1の分割が存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    位相幾何学（3-13）の結果より、第二可算かつ局所コンパクトなハウスドルフ空間はパラコンパクトである。したがって、多様体 <InlineMath math="M" /> はパラコンパクトである。
-                </p>
-                <p className="mt-2">
-                    パラコンパクト性により、開被覆 <InlineMath math="\{U_\alpha\}" /> の局所有限な細分となるような、座標近傍からなる開被覆 <InlineMath math="\{V_i\}" /> を取ることができる。
-                    各 <InlineMath math="V_i" /> はある <InlineMath math="U_{\alpha(i)}" /> に含まれる。
-                </p>
-                <p className="mt-2">
-                    各 <InlineMath math="V_i" /> に対して、Lemma 1.5-1 で構成したような、<InlineMath math="V_i" /> の中で正の値を持ち、外で <InlineMath math="0" /> となるバンプ関数 <InlineMath math="\psi_i \ge 0" /> を構成する。
-                    局所有限性により、任意の点 <InlineMath math="p \in M" /> の近傍で <InlineMath math="\psi_i(p) > 0" /> となる <InlineMath math="i" /> は有限個しかない。
-                </p>
-                <p className="mt-2">
-                    そこで、和関数 <InlineMath math="\Psi(p) = \sum_i \psi_i(p)" /> を考えると、これは各点で有限和であるため <InlineMath math="C^\infty" /> 級であり、かつ被覆の性質から常に <InlineMath math="\Psi(p) > 0" /> である。
-                </p>
-                <p className="mt-2">
-                    最後に、関数を正規化するために <InlineMath math="\tilde{\rho}_i(p) = \frac{\psi_i(p)}{\Psi(p)}" /> と定義する。
-                    これを元の添字 <InlineMath math="\alpha" /> ごとにまとめ直し、<InlineMath math="\rho_\alpha = \sum_{\alpha(i)=\alpha} \tilde{\rho}_i" /> とすれば、求める1の分割が得られる。
-                </p>
+                <p>Lemma 1.5-3 のチャートと Lemma 1.5-2 の <InlineMath math="\rho" /> を使う。<InlineMath math="V_k" /> 上で <InlineMath math="\rho \circ \varphi_k" />、外で <InlineMath math="0" /> とした関数 <InlineMath math="\rho_k" /> は滑らかである。局所有限性より <InlineMath math="\displaystyle \sigma = \sum_k\rho_k" /> は滑らかで、<InlineMath math="W_k" /> が覆うので <InlineMath math="\sigma > 0" /> である。各 <InlineMath math="k" /> に <InlineMath math="V_k \subset O_{a(k)}" /> となる添字 <InlineMath math="a(k)" /> を選び</p>
+                <BlockMath math="\psi_\alpha = \frac{1}{\sigma}\sum_{a(k) = \alpha}\rho_k" />
+                <p>とする。台は局所有限な閉集合の和なので閉で、<InlineMath math="O_\alpha" /> に含まれる。和は <InlineMath math="\sigma/\sigma = 1" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">典型的な使い方は、局所的に定義された対象を全体に広げることです。</p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">1の分割の応用</h2>
-
-            <p>
-                抽象的な構成を見ましたが、具体的にどのように機能するのか、円周 <InlineMath math="S^1" /> の簡単な被覆で確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 1.5-1">
-                <p>
-                    <strong><InlineMath math="S^1" /> 上の1の分割</strong>
-                </p>
-                <p className="mt-2">
-                    円周 <InlineMath math="S^1" /> を、北極 <InlineMath math="N" /> を除く開集合 <InlineMath math="U_1 = S^1 \setminus \{N\}" /> と、南極 <InlineMath math="S" /> を除く開集合 <InlineMath math="U_2 = S^1 \setminus \{S\}" /> で被覆する。
-                    角度座標 <InlineMath math="\theta \in [0, 2\pi)" /> を用いると、<InlineMath math="N" /> は <InlineMath math="\theta = \pi/2" />、<InlineMath math="S" /> は <InlineMath math="\theta = 3\pi/2" /> に対応する。
-                </p>
-                <p className="mt-2">
-                    この被覆に従属する1の分割 <InlineMath math="\{\rho_1, \rho_2\}" /> は、次のように構成できる。
-                    <InlineMath math="\rho_1(\theta)" /> は <InlineMath math="N" /> の近傍で <InlineMath math="0" /> となり、<InlineMath math="S" /> の近傍で <InlineMath math="1" /> となる滑らかな関数。
-                    <InlineMath math="\rho_2(\theta)" /> はその逆で、<InlineMath math="N" /> の近傍で <InlineMath math="1" />、<InlineMath math="S" /> の近傍で <InlineMath math="0" /> となる滑らかな関数。
-                </p>
-                <p className="mt-2">
-                    そして常に <InlineMath math="\rho_1(\theta) + \rho_2(\theta) = 1" /> を満たすようにする。
-                    これにより、<InlineMath math="S^1" /> 全体で定義したい関数や微分形式を、<InlineMath math="U_1" /> 上の成分と <InlineMath math="U_2" /> 上の成分に滑らかに分割（<InlineMath math="f = \rho_1 f + \rho_2 f" />）して扱うことができる。
-                </p>
+            <ContentBox type="corollary" title="Corollary 1.5-1 (切断関数)">
+                <p><InlineMath math="A" /> を閉集合、<InlineMath math="O \supset A" /> を開集合とする。滑らかな <InlineMath math="f : M \to [0,1]" /> で、<InlineMath math="A" /> 上で <InlineMath math="f = 1" />、<InlineMath math="\mathrm{supp}\,f \subset O" /> となるものがある。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="大域的構成への応用">
-                <p>
-                    1の分割は、多様体論において「局所的に定義されたものを大域的に貼り合わせる」ための最も強力な道具です。
-                    以降の章で、次のような重要な構成において繰り返し用いられます。
-                </p>
-                <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><strong>リーマン計量の存在：</strong> 各チャートで標準的な内積を定義し、1の分割で足し合わせることで、任意の多様体上にリーマン計量（微分幾何II）を構成できる。</li>
-                    <li><strong>多様体上の積分：</strong> 多様体全体での積分（§6.3）を定義する際、被積分関数を1の分割で各チャートに切り分け、ユークリッド空間上の積分に帰着させる。</li>
-                    <li><strong>埋め込み定理：</strong> 任意のコンパクト多様体が十分高次元のユークリッド空間に埋め込めること（ホイットニーの埋め込み定理）の証明に用いられる。</li>
-                </ul>
+            <ContentBox type="proof" title="Proof">
+                <p>開被覆 <InlineMath math="\{O, M \setminus A\}" /> に従属する1の分割の、<InlineMath math="O" /> に対応する関数を <InlineMath math="f" /> とする。もう一方は <InlineMath math="A" /> 上で <InlineMath math="0" /> なので、<InlineMath math="A" /> 上で <InlineMath math="f = 1" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            {/* まとめ */}
+            <ContentBox type="remark" title="大域的な構成の道具">
+                <p>1の分割は、局所的な構成を足し合わせて全体の構成を得る方法です。第7章の微分形式の積分や体積形式の存在がその例です。複素解析的な多様体には1の分割がないため、貼り合わせの障害を測るコホモロジーの理論が必要になります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>1の分割は、和が常に <InlineMath math="1" /> となるような、開被覆に従属する滑らかな関数の族である。</li>
-                    <li>多様体が第二可算性（パラコンパクト性）を満たすため、任意の開被覆に対して1の分割が存在する。</li>
-                    <li>1の分割を用いることで、局所的な座標系で構成した対象（計量や積分など）を滑らかに足し合わせ、大域的な対象を構成できる。</li>
+                    <li><InlineMath math="C^\infty" /> 級では、一部で <InlineMath math="1" />、遠くで <InlineMath math="0" /> の隆起関数が作れる（Lemma 1.5-2）。</li>
+                    <li>第二可算性から、座標球による局所有限な細分が得られる（Lemma 1.5-3）。</li>
+                    <li>任意の開被覆に従属する滑らかな1の分割が存在する（Theorem 1.5-1）。</li>
                 </ul>
             </ContentBox>
         </section>

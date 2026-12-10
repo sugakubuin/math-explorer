@@ -102,7 +102,7 @@ export default function DiagonalizableSystems() {
             </ContentBox>
 
             <p>
-                <InlineMath math="A" /> が相異なる <InlineMath math="n" /> 個の実固有値をもつ場合は、対応する固有ベクトルが一次独立になる（2-1 線形代数学II）ので、この定理が使えます。具体例で計算しましょう。
+                <InlineMath math="A" /> が相異なる <InlineMath math="n" /> 個の実固有値をもつ場合は、対応する固有ベクトルが一次独立になる（線形代数学）ので、この定理が使えます。具体例で計算しましょう。
             </p>
 
             <ContentBox type="example" title="Example 6.2-2 (相異なる固有値の場合)">
@@ -155,7 +155,7 @@ export default function DiagonalizableSystems() {
             </p>
 
             <ContentBox type="remark" title="ジョルダン標準形と重根との対応">
-                <p>対角化できない行列も、ジョルダン標準形（2-1 線形代数学II 第7章）<InlineMath math="J = P^{-1}AP" /> に変換できます。ジョルダン細胞は <InlineMath math="\lambda I + N" />（<InlineMath math="N" /> はべき零）の形をしており、Example 6.2-5 と同じ計算で <InlineMath math="e^{Jx}" /> の成分は <InlineMath math="x^ke^{\lambda x}" /> の形になります。これは §4.2 の重根の場合の解 <InlineMath math="x^ke^{\lambda x}" /> に対応しています。一般の <InlineMath math="e^{Ax}" /> の計算は 3-5 微分方程式II で扱います。</p>
+                <p>対角化できない行列も、ジョルダン標準形（2-1 線形代数学II 第7章）<InlineMath math="J = P^{-1}AP" /> に変換できます。ジョルダン細胞は <InlineMath math="\lambda I + N" />（<InlineMath math="N" /> はべき零）の形をしており、Example 6.2-5 と同じ計算で <InlineMath math="e^{Jx}" /> の成分は <InlineMath math="x^ke^{\lambda x}" /> の形になります。これは §4.2 の重根の場合の解 <InlineMath math="x^ke^{\lambda x}" /> に対応しています。一般の <InlineMath math="e^{Ax}" /> の計算はより進んだ微分方程式論で扱います。</p>
 
             </ContentBox>
 

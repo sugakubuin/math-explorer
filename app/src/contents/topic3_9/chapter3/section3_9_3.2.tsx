@@ -103,7 +103,7 @@ export default function MaximalIdeals() {
             </p>
 
             <ContentBox type="remark" title="極大イデアルと点">
-                <p>Example 3.2-4 では、極大イデアル <InlineMath math="M_c" /> と点 <InlineMath math="c" /> が対応していました。同様に、<InlineMath math="(a_1, \ldots, a_n) \in \mathbb{C}^n" /> について <InlineMath math="(x_1 - a_1, \ldots, x_n - a_n)" /> は <InlineMath math="\mathbb{C}[x_1, \ldots, x_n]" /> の極大イデアルであり、逆に極大イデアルはすべてこの形です。これはヒルベルトの零点定理の一形態で、4-12 可換環論で証明されます。</p>
+                <p>Example 3.2-4 では、極大イデアル <InlineMath math="M_c" /> と点 <InlineMath math="c" /> が対応していました。同様に、<InlineMath math="(a_1, \ldots, a_n) \in \mathbb{C}^n" /> について <InlineMath math="(x_1 - a_1, \ldots, x_n - a_n)" /> は <InlineMath math="\mathbb{C}[x_1, \ldots, x_n]" /> の極大イデアルであり、逆に極大イデアルはすべてこの形です。これはヒルベルトの零点定理の一形態で、可換環論で証明されます。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

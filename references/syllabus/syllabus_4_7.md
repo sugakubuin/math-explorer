@@ -640,12 +640,12 @@
 
 - **2. 楕円性条件**
   - Definition 9.1-3 (楕円型作用素：微分作用素 $D : \Gamma(E) \to \Gamma(F)$ が楕円型であるとは、全ての $(x, \xi) \in T^*M \setminus 0$ で主記号 $\sigma_k(D)(x, \xi)$ が同型であること；すなわち $\sigma_k : E_x \to F_x$ が線形同型（rank $E =$ rank $F$ かつ），あるいは一般に Fredholm operator をなす）
-  - Remark (楕円性は fiber-wise condition で、グローバルな位相の影響と interplay する；実際には global space of sections で Fredholm property を示す必要があり、functional analysis（4-1参照）が必要)
+  - Remark (楕円性は fiber-wise condition で、グローバルな位相の影響と interplay する；実際には global space of sections で Fredholm property を示す必要があり、functional analysisが必要)
   - Example 9.1-3 (Dirac作用素：Clifford加群構造を持つスピン構造付き多様体上の Dirac 作用素 $D : \Gamma(S) \to \Gamma(S)$（$S$ はスピノル束）は1階楕円型；主記号 $\sigma_1(D)(x, \xi) = \xi$ Clifford積；これは素粒子物理の Dirac 方程式の幾何学的抽象化)
 
 - **3. Fredholm性と指数**
   - Definition 9.1-4 (Fredholm 作用素：Banach空間の有界線形作用素 $T$ が Fredholm であるとは、$\ker T$ と $\text{coker} T = F / \text{im} T$ が共に有限次元であること；このとき指数 $\text{ind}(T) := \dim \ker T - \dim \text{coker} T$ を定義）
-  - Theorem 9.1-1 (楕円型作用素の Fredholm性：コンパクト多様体 $M$ 上のorder $k$ 楕円型微分作用素 $D : \Gamma(E) \to \Gamma(F)$ を適切なSobolev空間で考えると Fredholm operator になる；すなわち kernel と cokernel が有限次元；従って解析的指数 $\text{ind}(D) = \dim \ker D - \dim \text{coker} D$ が well-defined（証明は functional analysis 4-1）
+  - Theorem 9.1-1 (楕円型作用素の Fredholm性：コンパクト多様体 $M$ 上のorder $k$ 楕円型微分作用素 $D : \Gamma(E) \to \Gamma(F)$ を適切なSobolev空間で考えると Fredholm operator になる；すなわち kernel と cokernel が有限次元；従って解析的指数 $\text{ind}(D) = \dim \ker D - \dim \text{coker} D$ が well-defined（証明は functional analysis）
   - Proof (楕円型性から parametrix（近似逆元）が構成でき、Fredholm property に帰着；詳細は楕円型理論の標準教科書参照)
 
 ### §9.2 解析的指数と位相的指数
@@ -673,7 +673,7 @@
   - Remark (statement の正確さには K-理論と Chern-Weil cohomology の同型性が重要；K-homology と cohomology の pairing を通じて指数は integer として computed)
 
 - **2. 証明への展望**
-  - Remark (Atiyah-Singer 指数定理の証明は複数の方法が存在：(1) 熱核（heat kernel）法，(2) cobordism と characteristic class，(3) K-理論と Chern character，(4) Clifford algebra と spectral flow；各方法が異なる幾何学的insightを提供；完全な証明はこのコース外であるが，4-7（functional analysis）と並列して学習することが推奨される）
+  - Remark (Atiyah-Singer 指数定理の証明は複数の方法が存在：(1) 熱核（heat kernel）法，(2) cobordism と characteristic class，(3) K-理論と Chern character，(4) Clifford algebra と spectral flow；各方法が異なる幾何学的insightを提供；完全な証明はこのコース外であるが，functional analysis と並列して学習することが推奨される）
   - Remark (証明の鍵は principal symbol がベクトル束のK-class を定め，その over sphere reduction（sphere bundle）で cohomology計算に帰着させること；この reduction技法が微分幾何学的に最も elegant)
 
 - **3. 指数定理の数学的意義**

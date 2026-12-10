@@ -166,7 +166,7 @@ export default function IntegrationByParts() {
 
 
             <ContentBox type="remark" title="ガンマ関数とベータ関数">
-                <p>ガンマ関数とベータ関数の関係や、<InlineMath math="n!" /> の近似を与えるスターリングの公式は、4-4 特殊関数論で扱います。</p>
+                <p>ガンマ関数とベータ関数の関係や、<InlineMath math="n!" /> の近似を与えるスターリングの公式は、特殊関数論で扱います。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§11.3 のまとめ">

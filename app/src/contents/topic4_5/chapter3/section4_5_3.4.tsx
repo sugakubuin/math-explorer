@@ -2,148 +2,88 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SubdifferentialComposition() {
+export default function IndicatorFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節では凸関数の和に対する劣微分の公式を学びました。本節では、アフィン写像との合成やスカラー倍といった操作に対して、劣微分がどのように振る舞うかを考察します。
-                微積分学における連鎖律（チェインルール）に相当する重要な性質ですが、凸解析においては関数が非平滑であるため、一般的な非線形合成よりもアフィン変換との合成が中心的な役割を果たします。
-            </p>
+            <p className="leading-relaxed">値 <InlineMath math="+\infty" /> を使う最大の利点は、制約を目的関数に組み込めることです。集合そのものが関数になり、集合の理論と関数の理論が1つになります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">アフィン写像との合成</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">指示関数</h2>
 
-            <p>
-                まず、凸関数とアフィン写像の合成からなる関数の劣微分について考えます。この公式が成立するためには、前節の和の公式と同様に、定義域に関する適切な「制約想定」が必要です。
-            </p>
+            <ContentBox type="definition" title="Definition 3.4-1 (指示関数)">
+                <p>集合 <InlineMath math="C \subset \mathbb{R}^n" /> に対し、<InlineMath math="x \in C" /> で <InlineMath math="0" />、<InlineMath math="x \notin C" /> で <InlineMath math="+\infty" /> となる関数を <InlineMath math="C" /> の<b>指示関数（indicator function）</b>といい、<InlineMath math="\delta_C" /> と書く。<InlineMath math="\iota_C" /> とも書く。</p>
+            </ContentBox>
 
-            <ContentBox type="proposition" title={<span>Proposition 3.4-1 (アフィン写像との合成)</span>}>
-                <p>
-                    <InlineMath math="f" /> を凸関数、<InlineMath math="A" /> を行列、<InlineMath math="b" /> をベクトルとします。
-                    関数 <InlineMath math="h(x) = f(Ax + b)" /> の劣微分は、<InlineMath math="A" /> の値域と <InlineMath math="\mathrm{ri}(\mathrm{dom}(f))" /> が交わる（すなわち <InlineMath math="\{Ax + b \mid x \in \mathbb{R}^n\} \cap \mathrm{ri}(\mathrm{dom}(f)) \neq \emptyset" />）という制約想定の下で、次のように表されます。
-                </p>
-                <BlockMath math="\partial h(x) = A^T \partial f(Ax + b)" />
+            <ContentBox type="example" title="Example 3.4-1 (区間の指示関数)">
+                <p><InlineMath math="C = [0,1]" /> では、<InlineMath math="\delta_C" /> は区間の上で <InlineMath math="0" />、外で <InlineMath math="+\infty" /> である。そのエピグラフは <InlineMath math="[0,1]\times[0,\infty)" /> という半帯である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">測度論の特性関数 <InlineMath math="1_C" /> とは値の取り方が違うことに注意します。指示関数の性質は、集合の性質をそのまま反映します。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.4-1 (指示関数の性質)">
+                <p>(1) <InlineMath math="\delta_C" /> が凸であることは <InlineMath math="C" /> が凸であることと同値である。</p>
+                <p>(2) <InlineMath math="\delta_C" /> が下半連続であることは <InlineMath math="C" /> が閉であることと同値である。</p>
+                <p>(3) <InlineMath math="\delta_{C \cap D} = \delta_C + \delta_D" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    包含関係 <InlineMath math="A^T \partial f(Ax + b) \subseteq \partial h(x)" /> を示します。
-                    任意の <InlineMath math="g \in \partial f(Ax + b)" /> をとります。劣勾配の定義より、任意の <InlineMath math="y" /> に対して以下の不等式が成り立ちます。
-                </p>
-                <BlockMath math="f(Ay + b) \geq f(Ax + b) + \langle g, (Ay + b) - (Ax + b) \rangle"
-                />
-                <p>
-                    内積の性質を利用して変形します。
-                </p>
-                <BlockMath math="\langle g, Ay - Ax \rangle = \langle g, A(y - x) \rangle = \langle A^T g, y - x \rangle"
-                />
-                <p>
-                    したがって、
-                </p>
-                <BlockMath math="h(y) \geq h(x) + \langle A^T g, y - x \rangle"
-                />
-                <p>
-                    となり、<InlineMath math="A^T g \in \partial h(x)" /> が示されました。
-                    逆の包含関係および制約想定の必要性は、和の公式（Theorem 3.3-1）と同様に分離定理を用いた詳細な議論を要します。
-                </p>
+                <p><InlineMath math="\mathrm{epi}\,\delta_C = C \times [0,\infty)" /> なので、(1) と、Theorem 3.2-2 を使った (2) が従う。(3) は、両辺が <InlineMath math="C \cap D" /> で <InlineMath math="0" />、外で <InlineMath math="+\infty" /> となることからわかる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-
-            <p>
-                この公式は、最適化問題において変数変換を行った際の最適性条件を導出する際に非常に有用です。
-            </p>
-
-            <ContentBox type="example" title="Example 3.4-1">
-                <p>
-                    関数 <InlineMath math="h(x) = |2x - 1|" /> の <InlineMath math="x = 1/2" /> における劣微分を計算します。
-                </p>
-                <p>
-                    <InlineMath math="f(t) = |t|" />、<InlineMath math="A = 2" />、<InlineMath math="b = -1" /> と置くと、<InlineMath math="h(x) = f(Ax + b)" /> となります。
-                    Proposition 3.4-1 より、
-                </p>
-                <BlockMath math="\partial h(x) = 2 \cdot \partial f(2x - 1)" />
-                <p>
-                    <InlineMath math="x = 1/2" /> のとき、<InlineMath math="2x - 1 = 0" /> であり、絶対値関数の原点での劣微分は <InlineMath math="\partial f(0) = [-1, 1]" /> です。したがって、
-                </p>
-                <BlockMath math="\partial h(1/2) = 2 \cdot [-1, 1] = [-2, 2]" />
-                <p>
-                    となります。
-                </p>
-            </ContentBox>
+            <p className="leading-relaxed">とくに <InlineMath math="C" /> が空でない閉凸集合ならば、<InlineMath math="\delta_C \in \Gamma_0(\mathbb{R}^n)" /> です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">スカラー倍と正の同次性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">制約の表現</h2>
+            <p className="leading-relaxed">制約つきの最小化問題は、指示関数を足すと制約なしの問題になります。</p>
 
-            <p>
-                次に、凸関数を正のスカラーで定数倍した際の劣微分の公式を確認します。これはアフィン変換との合成の特殊なケースと見ることもできますが、基本性質として独立してよく用いられます。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 3.4-2 (スカラー倍)</span>}>
-                <p>
-                    <InlineMath math="f" /> を凸関数とし、<InlineMath math="\alpha > 0" /> を正の定数とします。このとき、関数 <InlineMath math="\alpha f" /> の劣微分は次のように表されます。
-                </p>
-                <BlockMath math="\partial(\alpha f)(x) = \alpha \, \partial f(x)" />
+            <ContentBox type="proposition" title="Proposition 3.4-2 (制約の吸収)">
+                <p><InlineMath math="C \cap \mathrm{dom}\,f \ne \emptyset" /> とする。<InlineMath math="C" /> 上で <InlineMath math="f" /> を最小化する問題と、<InlineMath math="\mathbb{R}^n" /> 全体で <InlineMath math="f + \delta_C" /> を最小化する問題は、最適値と最適解の集合が一致する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    任意の <InlineMath math="g \in \partial f(x)" /> に対して、定義より任意の <InlineMath math="y" /> について
-                </p>
-                <BlockMath math="f(y) \geq f(x) + \langle g, y - x \rangle"
-                />
-                <p>
-                    が成り立ちます。<InlineMath math="\alpha > 0" /> であるため、両辺に <InlineMath math="\alpha" /> を乗じても不等式の向きは変わらず、
-                </p>
-                <BlockMath math="(\alpha f)(y) \geq (\alpha f)(x) + \langle \alpha g, y - x \rangle"
-                />
-                <p>
-                    となります。これは <InlineMath math="\alpha g \in \partial(\alpha f)(x)" /> を意味します。
-                    逆の包含も、<InlineMath math="1/\alpha" /> を掛けることで同様に示されます。
-                </p>
+                <p><InlineMath math="x \notin C" /> では <InlineMath math="(f + \delta_C)(x) = +\infty" /> で、<InlineMath math="C \cap \mathrm{dom}\,f" /> の点での値より大きい。<InlineMath math="x \in C" /> では値は <InlineMath math="f(x)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">典型的な制約つき問題をこの形に書き直します。</p>
 
-            <ContentBox type="example" title="Example 3.4-2">
-                <p>
-                    関数 <InlineMath math="f(x) = 3|x|" /> の <InlineMath math="x = 0" /> における劣微分を計算します。
-                </p>
-                <p>
-                    Proposition 3.4-2 より、
-                </p>
-                <BlockMath math="\partial(3|x|)(0) = 3 \cdot \partial(|x|)(0)" />
-                <p>
-                    <InlineMath math="\partial(|x|)(0) = [-1, 1]" /> であるため、
-                </p>
-                <BlockMath math="\partial(3|x|)(0) = 3 \cdot [-1, 1] = [-3, 3]" />
-                <p>
-                    となります。
-                </p>
+            <ContentBox type="example" title="Example 3.4-2 (非負制約つきの最小2乗)">
+                <p><InlineMath math="x \ge 0" /> のもとで <InlineMath math="\|Ax - b\|^2" /> を最小にする問題は、<InlineMath math="\mathbb{R}^n" /> 上で <InlineMath math="\|Ax - b\|^2 + \delta_{\mathbb{R}^n_+}(x)" /> を最小にする問題である。後者は2つの凸関数の和の形で、Chapter 8 の分割法がそのまま使える。</p>
             </ContentBox>
 
-            <p>
-                アフィン変換やスカラー倍については扱いやすい公式が存在しますが、一般的な非線形関数の合成についてのチェインルールは複雑になりがちです。
-            </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="一般の非線形合成に対する注意">
-                <p>
-                    微積分学では <InlineMath math="(f \circ g)(x)" /> の微分は <InlineMath math="f'(g(x)) g'(x)" /> となりますが、劣微分の場合はこのような単純な公式が成り立つのは例外的なケースに限られます。
-                    具体的には、<InlineMath math="g" /> が微分可能であり、かつ <InlineMath math="f" /> が単調非減少な凸関数であるような場合にのみ、扱いやすいチェインルールが構成できます。
-                    そのため、凸解析の実践においては、可能な限り問題をアフィン変換や和の形に帰着させてから劣微分を計算する手法が基本となります。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">支持関数との関係</h2>
+            <p className="leading-relaxed">第2章の支持関数は、指示関数からある操作で得られます。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.4-3 (指示関数と支持関数)">
+                <p>空でない集合 <InlineMath math="C" /> に対し、次が成り立つ。</p>
+                <BlockMath math="\sigma_C(y) = \sup_{x\in\mathbb{R}^n}\bigl(\langle y, x\rangle - \delta_C(x)\bigr)" />
             </ContentBox>
 
-            {/* Summary */}
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="x \notin C" /> では括弧内は <InlineMath math="-\infty" /> なので、上限には寄与しない。<InlineMath math="x \in C" /> では括弧内は <InlineMath math="\langle y, x\rangle" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">右辺の「1次関数との差の上限」をとる操作は、<b>共役（conjugate）</b>と呼ばれ、Chapter 5 で一般の関数に対して調べます。この命題は、支持関数が指示関数の共役であることを述べています。</p>
+
+            <ContentBox type="remark" title="障壁関数と罰金関数">
+                <p>指示関数は不連続なので、数値計算ではそのまま微分できません。境界に近づくと発散する対数関数で近似するのが内点法の考え方です。逆に、外側で緩やかに増える関数で近似するのが罰金法です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>アフィン写像との合成 <InlineMath math="h(x) = f(Ax + b)" /> の劣微分は、適切な制約想定のもとで <InlineMath math="\partial h(x) = A^T \partial f(Ax + b)" /> となる。</li>
-                    <li>正のスカラー倍について、<InlineMath math="\partial(\alpha f)(x) = \alpha \, \partial f(x)" /> が成り立つ。</li>
-                    <li>一般的な非線形合成に対する劣微分のチェインルールは複雑であり、通常はアフィン変換や和の公式に帰着させるアプローチが好まれる。</li>
+                    <li>指示関数は、集合の上で <InlineMath math="0" />、外で <InlineMath math="+\infty" /> の関数である（Definition 3.4-1）。</li>
+                    <li>凸性と閉性は、集合の凸性と閉性に対応する（Proposition 3.4-1）。</li>
+                    <li>制約つき問題は、指示関数を加えて制約なし問題になる（Proposition 3.4-2）。</li>
+                    <li>支持関数は指示関数の共役である（Proposition 3.4-3）。</li>
                 </ul>
             </ContentBox>
         </section>

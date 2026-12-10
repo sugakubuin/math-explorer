@@ -49,7 +49,7 @@ export default function CauchyRiemann() {
                 <BlockMath math="\begin{aligned} &u(x_0 + h_1, y_0 + h_2) - u(x_0, y_0) \\ &\quad = u_x h_1 + u_y h_2 + \varepsilon_1(h)|h| \end{aligned}" />
                 <p className="mt-2">と書け、<InlineMath math="\varepsilon_1(h) \to 0" />（<InlineMath math="h \to 0" />）である。<InlineMath math="v" /> についても同様に <InlineMath math="\varepsilon_2(h)" /> を定める。C-R 方程式 <InlineMath math="u_y = -v_x" />、<InlineMath math="v_y = u_x" /> を用いると</p>
                 <BlockMath math="\begin{aligned} f(a + h) - f(a) &= (u_x h_1 - v_x h_2) + i(v_x h_1 + u_x h_2) \\ &\quad + (\varepsilon_1 + i\varepsilon_2)|h| \\ &= (u_x + iv_x)(h_1 + ih_2) + (\varepsilon_1 + i\varepsilon_2)|h| \end{aligned}" />
-                <p className="mt-2">となる。両辺を <InlineMath math="h" /> で割ると、<InlineMath math="|h|/|h| = 1" /> より最後の項は <InlineMath math="0" /> に近づくので、差分商は <InlineMath math="u_x + iv_x" /> に収束する。後半は、<InlineMath math="C^1" /> 級の関数が全微分可能であること（2-2 微分積分学II）による。</p>
+                <p className="mt-2">となる。両辺を <InlineMath math="h" /> で割ると、<InlineMath math="|h|/|h| = 1" /> より最後の項は <InlineMath math="0" /> に近づくので、差分商は <InlineMath math="u_x + iv_x" /> に収束する。後半は、<InlineMath math="C^1" /> 級の関数が全微分可能であること（微分積分学）による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -76,7 +76,7 @@ export default function CauchyRiemann() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) Theorem 2.4-1 より <InlineMath math="f' = u_x + iv_x = v_y - iu_y" /> なので、<InlineMath math="u_x = u_y = v_x = v_y = 0" /> が <InlineMath math="U" /> 上で成り立つ。とくに <InlineMath math="u" />、<InlineMath math="v" /> は <InlineMath math="C^1" /> 級である。<InlineMath math="U" /> に含まれる線分 <InlineMath math="[p, q]" /> 上で <InlineMath math="\varphi(t) = u((1 - t)p + tq)" /> とおくと、連鎖律（2-2 微分積分学II）より <InlineMath math="\varphi'(t) = u_x \mathrm{Re}(q - p) + u_y \mathrm{Im}(q - p) = 0" /> なので、平均値の定理より <InlineMath math="\varphi(1) = \varphi(0)" />、すなわち <InlineMath math="u(q) = u(p)" /> である。<InlineMath math="U" /> の任意の2点は <InlineMath math="U" /> 内の折れ線で結べるので、線分ごとにこれを適用して <InlineMath math="u" /> は定数である。<InlineMath math="v" /> も同様である。</p>
+                <p>(1) Theorem 2.4-1 より <InlineMath math="f' = u_x + iv_x = v_y - iu_y" /> なので、<InlineMath math="u_x = u_y = v_x = v_y = 0" /> が <InlineMath math="U" /> 上で成り立つ。とくに <InlineMath math="u" />、<InlineMath math="v" /> は <InlineMath math="C^1" /> 級である。<InlineMath math="U" /> に含まれる線分 <InlineMath math="[p, q]" /> 上で <InlineMath math="\varphi(t) = u((1 - t)p + tq)" /> とおくと、連鎖律（微分積分学）より <InlineMath math="\varphi'(t) = u_x \mathrm{Re}(q - p) + u_y \mathrm{Im}(q - p) = 0" /> なので、平均値の定理より <InlineMath math="\varphi(1) = \varphi(0)" />、すなわち <InlineMath math="u(q) = u(p)" /> である。<InlineMath math="U" /> の任意の2点は <InlineMath math="U" /> 内の折れ線で結べるので、線分ごとにこれを適用して <InlineMath math="u" /> は定数である。<InlineMath math="v" /> も同様である。</p>
                 <p className="mt-2">(2) <InlineMath math="v = 0" /> なら <InlineMath math="v_x = v_y = 0" /> であり、C-R 方程式より <InlineMath math="u_x = v_y = 0" /> である。よって <InlineMath math="f' = u_x + iv_x = 0" /> となり、(1) より <InlineMath math="f" /> は定数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -124,7 +124,7 @@ export default function CauchyRiemann() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>C-R 方程式 <InlineMath math="u_x = v_y" /> を <InlineMath math="x" /> で、<InlineMath math="u_y = -v_x" /> を <InlineMath math="y" /> で偏微分すると <InlineMath math="u_{xx} = v_{yx}" />、<InlineMath math="u_{yy} = -v_{xy}" /> である。<InlineMath math="v" /> は <InlineMath math="C^2" /> 級なので <InlineMath math="v_{xy} = v_{yx}" />（2-2 微分積分学II）であり、<InlineMath math="\Delta u = v_{yx} - v_{xy} = 0" /> となる。同様に <InlineMath math="v_x = -u_y" /> を <InlineMath math="x" /> で、<InlineMath math="v_y = u_x" /> を <InlineMath math="y" /> で偏微分すると <InlineMath math="\Delta v = -u_{yx} + u_{xy} = 0" /> である。</p>
+                <p>C-R 方程式 <InlineMath math="u_x = v_y" /> を <InlineMath math="x" /> で、<InlineMath math="u_y = -v_x" /> を <InlineMath math="y" /> で偏微分すると <InlineMath math="u_{xx} = v_{yx}" />、<InlineMath math="u_{yy} = -v_{xy}" /> である。<InlineMath math="v" /> は <InlineMath math="C^2" /> 級なので <InlineMath math="v_{xy} = v_{yx}" />（微分積分学）であり、<InlineMath math="\Delta u = v_{yx} - v_{xy} = 0" /> となる。同様に <InlineMath math="v_x = -u_y" /> を <InlineMath math="x" /> で、<InlineMath math="v_y = u_x" /> を <InlineMath math="y" /> で偏微分すると <InlineMath math="\Delta v = -u_{yx} + u_{xy} = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -156,7 +156,7 @@ export default function CauchyRiemann() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="c = x_0 + iy_0" /> とし、<InlineMath math="(x, y) \in D" /> に対して</p>
                 <BlockMath math="v(x, y) = \int_{y_0}^{y} u_x(x, t)\,dt - \int_{x_0}^{x} u_y(s, y_0)\,ds" />
-                <p className="mt-2">とおく。これは中心から <InlineMath math="(x, y_0)" /> まで水平に進み、そこから <InlineMath math="(x, y)" /> まで垂直に進む折れ線に沿った積分であり、この折れ線上の点は中心からの距離が <InlineMath math="|(x, y) - (x_0, y_0)|" /> 以下なので <InlineMath math="D" /> に含まれる。微分積分学の基本定理より <InlineMath math="v_y(x, y) = u_x(x, y)" /> である。また <InlineMath math="u_{xx}" /> は連続なので積分記号下で微分でき（2-2 微分積分学II）、ラプラス方程式 <InlineMath math="u_{xx} = -u_{yy}" /> を用いると</p>
+                <p className="mt-2">とおく。これは中心から <InlineMath math="(x, y_0)" /> まで水平に進み、そこから <InlineMath math="(x, y)" /> まで垂直に進む折れ線に沿った積分であり、この折れ線上の点は中心からの距離が <InlineMath math="|(x, y) - (x_0, y_0)|" /> 以下なので <InlineMath math="D" /> に含まれる。微分積分学の基本定理より <InlineMath math="v_y(x, y) = u_x(x, y)" /> である。また <InlineMath math="u_{xx}" /> は連続なので積分記号下で微分でき（微分積分学）、ラプラス方程式 <InlineMath math="u_{xx} = -u_{yy}" /> を用いると</p>
                 <BlockMath math="\begin{aligned} v_x(x, y) &= \int_{y_0}^{y} u_{xx}(x, t)\,dt - u_y(x, y_0) \\ &= -\int_{y_0}^{y} u_{yy}(x, t)\,dt - u_y(x, y_0) \\ &= -u_y(x, y) \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="u" />、<InlineMath math="v" /> は <InlineMath math="C^1" /> 級で C-R 方程式を満たし、Theorem 2.4-2 より <InlineMath math="u + iv" /> は正則である。一意性については、<InlineMath math="f_k = u + iv_k" /> とおくと <InlineMath math="(f_1 - f_2)/i = v_1 - v_2" /> は実数値の正則関数なので、Proposition 2.4-1 (2) より定数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

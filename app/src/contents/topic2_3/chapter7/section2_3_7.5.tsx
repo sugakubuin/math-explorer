@@ -67,10 +67,10 @@ export default function AscoliArzela() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">同じ論法は、微分方程式の解の存在を示すペアノの定理でも使います（2-6 微分方程式I）。</p>
+            <p className="leading-relaxed">同じ論法は、微分方程式の解の存在を示すペアノの定理でも使います（微分方程式）。</p>
 
             <ContentBox type="remark" title="コンパクト性としての理解">
-                <p>定理は、連続関数の空間 <InlineMath math="C(I)" /> の部分集合が、一様収束の距離で相対コンパクトになる条件を与えています。有限次元では有界閉集合がコンパクトでしたが、無限次元では有界性だけでは足りません。距離空間の全有界性との関係は 2-5 位相空間論、関数解析での役割は 4-1 関数解析 で扱います。</p>
+                <p>定理は、連続関数の空間 <InlineMath math="C(I)" /> の部分集合が、一様収束の距離で相対コンパクトになる条件を与えています。有限次元では有界閉集合がコンパクトでしたが、無限次元では有界性だけでは足りません。距離空間の全有界性との関係は位相空間論、関数解析での役割は関数解析で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

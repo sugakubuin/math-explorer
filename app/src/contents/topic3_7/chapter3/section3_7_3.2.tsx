@@ -6,7 +6,7 @@ export default function PropertiesOfExpectation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                §3.1 で、期待値が確率空間上のルベーグ積分であることを見ました。この節では、3-3 測度論の積分の性質を確率論の言葉で整理します。線形性・単調性と、極限と期待値の交換に関する 3 つの収束定理です。後半では、確率を期待値で上から評価するマルコフの不等式とチェビシェフの不等式、そして凸関数についてのイェンセンの不等式を証明します。これらの不等式は、Chapter 6 以降の極限定理の証明で繰り返し使われます。
+                §3.1 で、期待値が確率空間上のルベーグ積分であることを見ました。この節では、測度論の積分の性質を確率論の言葉で整理します。線形性・単調性と、極限と期待値の交換に関する 3 つの収束定理です。後半では、確率を期待値で上から評価するマルコフの不等式とチェビシェフの不等式、そして凸関数についてのイェンセンの不等式を証明します。これらの不等式は、Chapter 6 以降の極限定理の証明で繰り返し使われます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -48,7 +48,7 @@ export default function PropertiesOfExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">収束定理</h2>
 
             <p className="leading-relaxed">
-                確率変数の列が収束するとき、期待値も収束するでしょうか。これは一般には成り立たず、仮定が必要です。3-3 測度論の 3 つの収束定理を、確率論の言葉で述べ直します。
+                確率変数の列が収束するとき、期待値も収束するでしょうか。これは一般には成り立たず、仮定が必要です。測度論の 3 つの収束定理を、確率論の言葉で述べ直します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.2-2 (期待値の収束定理)">

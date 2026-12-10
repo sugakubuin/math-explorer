@@ -2,124 +2,109 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function LittlePicardTheorem() {
+export default function InfiniteProducts() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                複素解析における最も美しく、そして驚くべき結果の一つが、整関数の取り得る値の範囲に関する定理群です。基礎的なリューヴィルの定理は「有界な整関数は定数である」と述べており、非定値の整関数は必然的に「有界ではない」こと、つまり無限に大きな値を取ることが保証されています。本章では、この結果を極限まで精密化した「ピカールの定理」に取り組みます。
-            </p>
+            <p className="leading-relaxed">多項式は、零点を使って1次式の積に分解できます。整関数は無限個の零点をもちうるので、同じことをするには無限個の積が必要です。本節では、無限積の収束を定義し、級数の収束と結びつけます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">小ピカールの定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">無限積の収束</h2>
+            <p className="leading-relaxed">単純に部分積の極限と定めると、<InlineMath math="0" /> への収束という不都合な場合が混じります。</p>
 
-            <p>
-                非定値の整関数が無限に大きくなることはわかっていますが、では特定の複素数値を取らずに避けることは可能でしょうか。実は、避けることができる値は「たかだか1つ」しかありません。
-            </p>
+            <ContentBox type="definition" title="Definition 7.1-1 (無限積の収束)">
+                <p>無限積 <InlineMath math="\displaystyle \prod_{n=1}^\infty (1 + a_n)" /> が<b>収束する</b>とは、<InlineMath math="0" /> となる因子が有限個で、ある <InlineMath math="N" /> 以降の部分積 <InlineMath math="\displaystyle \prod_{n=N}^{M}(1+a_n)" /> が <InlineMath math="M \to \infty" /> で <InlineMath math="0" /> でない極限をもつことをいう。値は、残りの有限個の因子との積とする。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Theorem 7.1-1 (小ピカールの定理)">
-                <p>
-                    定数でない整関数は、たかだか1つの例外値を除いて、すべての複素数値を（少なくとも1回）取る。
-                </p>
-                <p>
-                    言い換えると、もし整関数 <InlineMath math="f(z)" /> が2つの異なる複素数値 <InlineMath math="a, b" /> を決して取らない（すなわち任意の <InlineMath math="z \in \mathbb{C}" /> に対して <InlineMath math="f(z) \neq a" /> かつ <InlineMath math="f(z) \neq b" /> である）ならば、<InlineMath math="f(z)" /> は定数関数でなければならない。
-                </p>
+            <ContentBox type="example" title="Example 7.1-1 (収束と発散)">
+                <p><InlineMath math="n \ge 2" /> にわたる積では</p>
+                <BlockMath math="\prod_{n=2}^{M}\left(1 - \frac{1}{n^2}\right) = \frac{M+1}{2M} \to \frac12" />
+                <p>で収束する。<InlineMath math="\displaystyle \prod_{n=1}^M (1 + 1/n) = M+1" /> は発散する。<InlineMath math="\displaystyle \prod_{n \ge 2}(1 - 1/n) = \lim 1/M = 0" /> は、定義上は収束しないという。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義より、収束する積の値が <InlineMath math="0" /> になるのは、ある因子が <InlineMath math="0" /> の場合に限ります。また <InlineMath math="a_n \to 0" /> が必要です。積を和に直すには対数を使います。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.1-1 (対数の級数との同値性)">
+                <p>すべての <InlineMath math="n" /> で <InlineMath math="a_n \ne -1" /> とする。<InlineMath math="\displaystyle \prod(1+a_n)" /> が収束することと、主値の対数の級数</p>
+                <BlockMath math="\sum_{n=1}^\infty \mathrm{Log}(1+a_n)" />
+                <p>が収束することは同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    （証明の概略）<InlineMath math="f" /> が <InlineMath math="a" /> および <InlineMath math="b" /> （<InlineMath math="a \neq b" />）の2つの値を取らない整関数であると仮定する。このとき、関数
-                </p>
-                <BlockMath math="g(z) = \frac{f(z) - a}{b - a}" />
-                <p>
-                    を考えると、<InlineMath math="g(z)" /> も整関数であり、決して <InlineMath math="0" /> と <InlineMath math="1" /> の値を取らない。
-                </p>
-                <p>
-                    ここから、モジュラー関数（単連結領域 <InlineMath math="\mathbb{H}" /> から <InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> への普遍被覆写像）を用いた被覆空間の議論に移行する。被覆写像 <InlineMath math="\lambda: \mathbb{H} \to \mathbb{C} \setminus \{0, 1\}" /> を考える。底空間 <InlineMath math="\mathbb{C}" /> は単連結であるため、持ち上げの定理（位相幾何学）により、正則写像 <InlineMath math="g: \mathbb{C} \to \mathbb{C} \setminus \{0, 1\}" /> は普遍被覆空間 <InlineMath math="\mathbb{H}" /> への正則写像 <InlineMath math="\tilde{g}: \mathbb{C} \to \mathbb{H}" /> に持ち上げることができる。つまり <InlineMath math="g(z) = \lambda(\tilde{g}(z))" /> となる。
-                </p>
-                <p>
-                    しかし、<InlineMath math="\tilde{g}" /> は <InlineMath math="\mathbb{C}" /> 全体で定義され、上半平面 <InlineMath math="\mathbb{H}" /> に値を取る正則関数である。メビウス変換によって <InlineMath math="\mathbb{H}" /> は単位円板 <InlineMath math="\mathbb{D}" /> と双正則同値であるから、<InlineMath math="\tilde{g}" /> は本質的に有界な整関数とみなすことができる。
-                </p>
-                <p>
-                    したがって、リューヴィルの定理により <InlineMath math="\tilde{g}" /> は定数であり、その結果として <InlineMath math="g(z)" /> も、そして元の <InlineMath math="f(z)" /> も定数であることが結論づけられる。
-                </p>
+                <p>部分和を <InlineMath math="S_M" />、部分積を <InlineMath math="P_M" /> とすると <InlineMath math="P_M = e^{S_M}" /> である。<InlineMath math="S_M \to S" /> ならば <InlineMath math="P_M \to e^S \ne 0" /> である。逆に <InlineMath math="P_M \to P \ne 0" /> とする。<InlineMath math="e^{L} = P" /> となる <InlineMath math="L" /> をとると、<InlineMath math="S_M = L + \varepsilon_M + 2\pi ik_M" />（<InlineMath math="\varepsilon_M \to 0" />、<InlineMath math="k_M" /> は整数）と書ける。<InlineMath math="S_{M+1} - S_M = \mathrm{Log}(1+a_{M+1})" /> は、<InlineMath math="a_n \to 0" /> より <InlineMath math="0" /> に近づくので、大きな <InlineMath math="M" /> で <InlineMath math="k_{M+1} = k_M" /> となる。よって <InlineMath math="S_M" /> は収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.1-1">
-                <p>
-                    指数関数 <InlineMath math="f(z) = e^z" /> を考えてみます。<InlineMath math="e^z" /> は決して <InlineMath math="0" /> にはなりません（これが「1つの例外値」です）。しかし、<InlineMath math="0" /> 以外の任意の複素数 <InlineMath math="w \neq 0" /> に対しては、方程式 <InlineMath math="e^z = w" /> は解 <InlineMath math="z = \log w = \ln|w| + i\arg w" /> を持ちます。したがって、<InlineMath math="e^z" /> は <InlineMath math="0" /> 以外のすべての値を取ります。
-                </p>
-                <p>
-                    小ピカールの定理は、指数関数のこの「例外値は1つだけ」という状況が、理論上許される極限であることを示しています。2番目の例外値を持つことは絶対に不可能です。
-                </p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 7.1-2">
-                <p>
-                    代数学の基本定理（複素解析Iで学習済み）によれば、定数でない多項式 <InlineMath math="P(z)" /> は必ず根を持ちます。これは <InlineMath math="P(z) = w" /> という方程式が任意の <InlineMath math="w" /> に対して解を持つことを意味しており、多項式の例外値は「0個」です。ピカールの定理は「例外値はたかだか1個」と主張しているため、多項式も当然この枠組みに収まっています。
-                </p>
-            </ContentBox>
-
-            <p>
-                小ピカールの定理の力は、一見まったく別の問題に見える関係式から、関数が定数であることを一瞬で導き出せる点にあります。
-            </p>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">小ピカールの定理の帰結</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">絶対収束</h2>
+            <p className="leading-relaxed">順序を入れ替えても値が変わらないための条件を考えます。</p>
 
-            <p>
-                方程式から関数の自由度を制限する応用例を見てみましょう。
-            </p>
+            <ContentBox type="definition" title="Definition 7.1-2 (絶対収束)">
+                <p><InlineMath math="\displaystyle \sum |\mathrm{Log}(1+a_n)|" /> が（<InlineMath math="a_n = -1" /> の有限個の項を除いて）収束するとき、無限積は<b>絶対収束する</b>という。</p>
+            </ContentBox>
 
-            <ContentBox type="theorem" title="Corollary 7.1-1">
-                <p>
-                    <InlineMath math="f(z)" /> と <InlineMath math="g(z)" /> が整関数であって、すべての <InlineMath math="z \in \mathbb{C}" /> に対して
-                </p>
-                <BlockMath math="e^{f(z)} = e^{g(z)}" />
-                <p>
-                    が成り立つならば、<InlineMath math="f(z) - g(z)" /> はある定数 <InlineMath math="2\pi i n" /> （<InlineMath math="n \in \mathbb{Z}" />）に等しい整関数である。つまり、<InlineMath math="f(z)" /> と <InlineMath math="g(z)" /> は定数の差を除いて一致する。
-                </p>
+            <ContentBox type="example" title="Example 7.1-2 (絶対収束する積)">
+                <p><InlineMath math="\displaystyle \prod(1 + (-1)^n/n^2)" /> は絶対収束する。一方 <InlineMath math="a_n = (-1)^{n+1}/\sqrt{n}" /> の積は、<InlineMath math="\displaystyle \sum a_n" /> が収束しても、<InlineMath math="\mathrm{Log}(1+a_n) = a_n - a_n^2/2 + O(n^{-3/2})" /> の第2項が <InlineMath math="\displaystyle -\sum 1/(2n)" /> となるので発散する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">判定には、対数をとる必要はありません。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.1-2 (絶対収束の判定)">
+                <p>無限積が絶対収束することと、次の条件は同値である。</p>
+                <BlockMath math="\sum_{n=1}^\infty |a_n| < \infty" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    仮定より、比を取って <InlineMath math="e^{f(z) - g(z)} = 1" /> が全平面で成り立つ。<InlineMath math="h(z) = f(z) - g(z)" /> と置くと、<InlineMath math="h(z)" /> は整関数である。
-                </p>
-                <p>
-                    指数関数が <InlineMath math="1" /> になる条件から、任意の <InlineMath math="z" /> に対して <InlineMath math="h(z)" /> の値は <InlineMath math="2\pi in" /> （<InlineMath math="n \in \mathbb{Z}" />）のいずれかなければならない。すなわち、<InlineMath math="h(z)" /> の像は離散的な点の集合 <InlineMath math="\{2\pi in \mid n \in \mathbb{Z}\}" /> に含まれる。
-                </p>
-                <p>
-                    特に、<InlineMath math="h(z)" /> はこの離散集合以外の値（例えば <InlineMath math="0, i, 1" /> など無数の複素数値）を一切取らないことになる。2つ以上の値を取らない整関数が定数でないとすると小ピカールの定理に反する（あるいは、連続関数による連結集合 <InlineMath math="\mathbb{C}" /> の像が連結でなければならないというより初等的な位相的理由からでもよい）。
-                </p>
-                <p>
-                    したがって <InlineMath math="h(z)" /> は定数であり、その定数はある <InlineMath math="2\pi i n" /> でなければならない。
-                </p>
+                <p>どちらの条件も <InlineMath math="a_n \to 0" /> を含むので、<InlineMath math="|a_n| \le 1/2" /> としてよい。このとき</p>
+                <BlockMath math="\mathrm{Log}(1+a) - a = -\frac{a^2}{2} + \frac{a^3}{3} - \cdots" />
+                <p>の絶対値は <InlineMath math="|a|^2/(2(1-|a|)) \le |a|/2" /> である。よって</p>
+                <BlockMath math="\frac{|a_n|}{2} \le |\mathrm{Log}(1+a_n)| \le \frac{3|a_n|}{2}" />
+                <p>となり、2つの級数の収束は同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 7.1-3">
-                <p>
-                    <InlineMath math="\sin z = 0" /> の解を複素数の範囲で探す際にも、この考え方が現れます。方程式を解くと <InlineMath math="e^{iz} - e^{-iz} = 0" /> より <InlineMath math="e^{2iz} = 1" /> となります。先ほどと同様に考えれば、<InlineMath math="2iz" /> は定数 <InlineMath math="2\pi in" /> しか取り得ず、解は実軸上の <InlineMath math="z = n\pi" /> だけに尽きることがわかります。このように、複素平面上でも三角関数の零点は実数の場合から一切増えません。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">正則関数の無限積</h2>
+            <p className="leading-relaxed">関数を因子とする積では、広義一様収束が必要です。</p>
+
+            <ContentBox type="theorem" title="Theorem 7.1-3 (正則関数の積)">
+                <p><InlineMath math="f_n \in \mathcal{O}(D)" /> で <InlineMath math="\displaystyle \sum|f_n|" /> が広義一様収束するとする。</p>
+                <p>(1) <InlineMath math="\displaystyle F = \prod(1+f_n)" /> は広義一様収束し、<InlineMath math="F \in \mathcal{O}(D)" /> である。</p>
+                <p>(2) <InlineMath math="F(a) = 0" /> となるのは、ある <InlineMath math="1 + f_n" /> が <InlineMath math="a" /> で <InlineMath math="0" /> のときで、零点の位数は各因子の位数の和である。</p>
+                <p>(3) <InlineMath math="F" /> の零点以外で次が成り立つ。</p>
+                <BlockMath math="\frac{F'}{F} = \sum_{n=1}^\infty \frac{f_n'}{1+f_n}" />
             </ContentBox>
 
-            <ContentBox type="remark" title="リューヴィルの定理の驚くべき精密化">
-                <p>
-                    リューヴィルの定理は「ある巨大な円盤（有界域）の外側の値」を全て取らない関数は定数であると述べています。一方、小ピカールの定理は「たった2つの点」を避けるだけで関数が定数に縛られてしまうことを示しています。これは正則関数がいかに「硬い」条件であるかを端的に表しています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>コンパクト集合 <InlineMath math="K" /> 上で、大きな <InlineMath math="N" /> から先は <InlineMath math="|f_n| \le 1/2" /> で、Theorem 7.1-2 の評価より <InlineMath math="\displaystyle \sum_{n \ge N}\mathrm{Log}(1+f_n)" /> は一様収束する。和を <InlineMath math="S_N" /> とすると、<InlineMath math="K" /> の内部で</p>
+                <BlockMath math="F = \prod_{n<N}(1+f_n)\cdot e^{S_N}" />
+                <p>である。<InlineMath math="S_N" /> は正則だから (1)(2) が従う。(3) はこの表示の対数微分と、Theorem 4.3-1 による項別微分である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">次の例は、後で値を明示します。</p>
+
+            <ContentBox type="example" title="Example 7.1-3 (正弦関数の候補)">
+                <p><InlineMath math="f_n(z) = -z^2/n^2" /> に対し <InlineMath math="\displaystyle \sum|f_n|" /> は広義一様収束するので、<InlineMath math="\displaystyle F(z) = \prod(1 - z^2/n^2)" /> は整関数である。零点は <InlineMath math="\pm 1, \pm 2, \ldots" /> のみで、すべて1位である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="オイラー積">
+                <p>素数 <InlineMath math="p" /> にわたる積 <InlineMath math="\displaystyle \prod_p (1 - p^{-s})^{-1}" /> は、実部が <InlineMath math="1" /> より大きい <InlineMath math="s" /> で絶対収束し、ゼータ関数 <InlineMath math="\displaystyle \sum n^{-s}" /> に等しくなります。素因数分解の一意性を解析的に表した式です。絶対収束する積は零にならないので、この範囲でゼータ関数は零点をもたないことがわかります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>小ピカールの定理：非定値の整関数は、最大でも1つの複素数（例外値）を除き、すべての値を少なくとも1回取る。</li>
-                    <li>指数関数 <InlineMath math="e^z" /> は <InlineMath math="0" /> だけを取らないため、この「1つの例外」の実例となっている。多項式は例外値を持たない。</li>
-                    <li>2つの値を避けると仮定すると、被覆空間と（単位円板上での）有界性に関するリューヴィルの定理から定数であることが導かれる。</li>
+                    <li>無限積の収束は、<InlineMath math="0" /> でない極限をもつことを要求する（Definition 7.1-1）。</li>
+                    <li>収束は対数の級数の収束と同値である（Theorem 7.1-1）。</li>
+                    <li>絶対収束は <InlineMath math="\displaystyle \sum|a_n| < \infty" /> と同値である（Theorem 7.1-2）。</li>
+                    <li><InlineMath math="\displaystyle \sum|f_n|" /> の広義一様収束から、正則な積が定まる（Theorem 7.1-3）。</li>
                 </ul>
             </ContentBox>
         </section>

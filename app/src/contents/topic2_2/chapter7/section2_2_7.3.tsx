@@ -72,7 +72,7 @@ export default function Section2_2_7_3() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.3-2 (二次形式の最大値と固有値)">
-                <p><InlineMath math="A" /> を <InlineMath math="n" /> 次の実対称行列とし、単位球面 <InlineMath math="g(\boldsymbol{x}) = \|\boldsymbol{x}\|^2 - 1 = 0" /> の上で <InlineMath math="f(\boldsymbol{x}) = \boldsymbol{x}^TA\boldsymbol{x}" /> を最大化する。<InlineMath math="\nabla f = 2A\boldsymbol{x}" />、<InlineMath math="\nabla g = 2\boldsymbol{x} \neq \boldsymbol{0}" /> であるから、ラグランジュ条件は <InlineMath math="A\boldsymbol{x} = \lambda\boldsymbol{x}" /> となる。すなわち極値の候補は <InlineMath math="A" /> の固有ベクトルであり、そのとき <InlineMath math="f = \boldsymbol{x}^TA\boldsymbol{x} = \lambda\|\boldsymbol{x}\|^2 = \lambda" /> である。単位球面は有界閉集合なので最大値が存在し、それは <InlineMath math="A" /> の最大固有値に等しい（2-1 線形代数学II のスペクトル定理（Theorem 11.3-1）の証明の鍵になる事実である）。</p>
+                <p><InlineMath math="A" /> を <InlineMath math="n" /> 次の実対称行列とし、単位球面 <InlineMath math="g(\boldsymbol{x}) = \|\boldsymbol{x}\|^2 - 1 = 0" /> の上で <InlineMath math="f(\boldsymbol{x}) = \boldsymbol{x}^TA\boldsymbol{x}" /> を最大化する。<InlineMath math="\nabla f = 2A\boldsymbol{x}" />、<InlineMath math="\nabla g = 2\boldsymbol{x} \neq \boldsymbol{0}" /> であるから、ラグランジュ条件は <InlineMath math="A\boldsymbol{x} = \lambda\boldsymbol{x}" /> となる。すなわち極値の候補は <InlineMath math="A" /> の固有ベクトルであり、そのとき <InlineMath math="f = \boldsymbol{x}^TA\boldsymbol{x} = \lambda\|\boldsymbol{x}\|^2 = \lambda" /> である。単位球面は有界閉集合なので最大値が存在し、それは <InlineMath math="A" /> の最大固有値に等しい（線形代数学のスペクトル定理（2-1 線形代数学II の Theorem 11.3-1）の証明の鍵になる事実である）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

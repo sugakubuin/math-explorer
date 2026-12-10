@@ -61,7 +61,27 @@ export default function EigenfunctionExpansionCompleteness() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ベッセルの不等式で常に等号が成り立つこと、すなわち固有関数で任意の関数を近似できることが、次の完全性定理です。
+                ベッセルの不等式で常に等号が成り立つこと、すなわち固有関数で任意の関数を近似できることを示すには、積分作用素の固有関数が十分に多いことを使います。これは、実対称行列が固有ベクトルによって対角化できることの無限次元版です。
+            </p>
+
+            <ContentBox type="lemma" title="Lemma 5.4-1 (対称な核をもつ積分作用素のスペクトル定理)">
+                <p><InlineMath math="I" /> を区間、<InlineMath math="d\mu = w\,dx" />（<InlineMath math="w > 0" />）とする。実数値の核 <InlineMath math="K(x, s) = K(s, x)" /> が 2 乗可積分であるとし、次の積分作用素を考える。</p>
+                <BlockMath math="(Tf)(x) = \int_IK(x, s)\,f(s)\,d\mu(s)" />
+                <p><InlineMath math="T" /> が <InlineMath math="L^2(\mu)" /> 上で単射ならば、<InlineMath math="T" /> の固有関数からなる完全直交系が存在する。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><b>Step 1（有界性と対称性）</b> コーシー・シュワルツの不等式より、<InlineMath math="\|Tf\|" /> は <InlineMath math="K" /> の 2 乗ノルムと <InlineMath math="\|f\|" /> の積以下である。また <InlineMath math="K" /> の対称性とフビニの定理から <InlineMath math="\langle Tf, g\rangle = \langle f, Tg\rangle" /> が成り立つ。</p>
+                <p><b>Step 2（コンパクト性）</b> 有限和 <InlineMath math="\sum a_i(x)\,b_i(s)" /> の形の核は、2 乗可積分な核の中で稠密である。したがって <InlineMath math="T" /> は、値域が有限次元の作用素 <InlineMath math="T_k" /> の作用素ノルムでの極限である。有界な列 <InlineMath math="f_n" /> から、対角線論法で、どの <InlineMath math="k" /> についても <InlineMath math="T_kf_n" /> が収束する部分列を選ぶと、<InlineMath math="Tf_n" /> はコーシー列になる。よって <InlineMath math="Tf_n" /> は収束する部分列をもつ。</p>
+                <p><b>Step 3（固有関数の存在）</b> <InlineMath math="T \neq 0" /> とし、<InlineMath math="M = \|T\|" /> とおく。<InlineMath math="\|f_n\| = 1" />、<InlineMath math="\|Tf_n\| \to M" /> となる列をとると、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\|T^2f_n - M^2f_n\|^2 \\ &\le M^2\bigl(M^2 - \|Tf_n\|^2\bigr) \to 0 \end{aligned}" />
+                <p>Step 2 より部分列で <InlineMath math="T^2f_n" /> が収束するので、<InlineMath math="f_n" /> も単位ベクトル <InlineMath math="f" /> に収束し、<InlineMath math="T^2f = M^2f" /> となる。<InlineMath math="h = (T + M)f" /> が 0 でなければ <InlineMath math="Th = Mh" />、0 ならば <InlineMath math="Tf = -Mf" /> である。どちらの場合も固有関数が得られる。</p>
+                <p><b>Step 4（完全性）</b> 固有関数全体が張る空間の閉包を <InlineMath math="W" /> とする。対称性より、直交補空間 <InlineMath math="W^\perp" /> は <InlineMath math="T" /> で保たれる。<InlineMath math="W^\perp \neq \{0\}" /> ならば、単射性から <InlineMath math="T" /> は <InlineMath math="W^\perp" /> 上で 0 でなく、Step 3 より <InlineMath math="W^\perp" /> に固有関数がある。これは矛盾である。各固有空間の中で直交化すれば、完全直交系を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                境界値問題を積分作用素に書き直すと、この補題から次の完全性定理が得られます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.4-1 (固有関数系の完全性)">
@@ -71,7 +91,7 @@ export default function EigenfunctionExpansionCompleteness() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>概略を述べる。<InlineMath math="\lambda" /> をずらして、0 が固有値でないと仮定してよい。このとき境界値問題 <InlineMath math="-\ell[u] = wf" /> は、グリーン関数 <InlineMath math="G(x, s)" />（連続で <InlineMath math="G(x, s) = G(s, x)" />）を使って <InlineMath math="\displaystyle u = \int_a^bG(x, s)f(s)w(s)\,ds" /> と解ける。この積分作用素 <InlineMath math="T" /> は <InlineMath math="L^2_w" /> 上のコンパクトな自己共役作用素で、<InlineMath math="T\phi = \mu\phi" /> と <InlineMath math="\phi" /> が固有値 <InlineMath math="1/\mu" /> の固有関数であることは同値である。コンパクト自己共役作用素のスペクトル定理から、<InlineMath math="T" /> の固有関数は <InlineMath math="T" /> の値域の閉包の完全直交系をなし、<InlineMath math="T" /> は単射なので値域は稠密である。よって <InlineMath math="\{\phi_n\}" /> は完全であり、パーセヴァルの等式は Proposition 5.4-1 の証明の式で <InlineMath math="N \to \infty" /> とすれば得られる。コンパクト作用素の理論は関数解析（4-1）で扱う。なお <InlineMath math="\phi_n = \sin n\pi x" /> の場合は、3-4 フーリエ解析で示したフーリエ級数の完全性から直接従う。</p>
+                <p><InlineMath math="\lambda" /> をずらして、0 が固有値でないと仮定してよい。このとき境界値問題 <InlineMath math="-\ell[u] = wf" /> は、グリーン関数 <InlineMath math="G(x, s)" />（連続で <InlineMath math="G(x, s) = G(s, x)" />）を使って <InlineMath math="\displaystyle u = \int_a^bG(x, s)f(s)w(s)\,ds" /> と解ける。この積分作用素 <InlineMath math="T" /> は、核が連続で対称なので Lemma 5.4-1 の仮定を満たす。<InlineMath math="u = Tf = 0" /> ならば <InlineMath math="wf = -\ell[u] = 0" /> なので、<InlineMath math="T" /> は単射である。また <InlineMath math="\mu \neq 0" /> について、<InlineMath math="T\phi = \mu\phi" /> であることと、<InlineMath math="\phi" /> が固有値 <InlineMath math="1/\mu" /> の固有関数であることは同値である。よって <InlineMath math="\{\phi_n\}" /> は完全であり、パーセヴァルの等式は Proposition 5.4-1 の証明の式で <InlineMath math="N \to \infty" /> とすれば得られる。なお <InlineMath math="\phi_n = \sin n\pi x" /> の場合は、フーリエ級数の完全性から直接従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -102,14 +122,14 @@ export default function EigenfunctionExpansionCompleteness() {
             </p>
 
             <ContentBox type="remark" title="完全性の意義">
-                <p>完全性定理がなければ、固有関数展開で表せない初期値や右辺が存在するかもしれず、分離変数法で得た解が一般解である保証がありません。完全性は、熱方程式（§7.4）や波動方程式（§6.3）の解がすべて固有関数展開で表せることを保証します。証明に使ったコンパクト作用素のスペクトル理論は、行列の対角化を無限次元に拡張したもので、量子力学の数学的基礎でもあります（関数解析（4-1））。</p>
+                <p>完全性定理がなければ、固有関数展開で表せない初期値や右辺が存在するかもしれず、分離変数法で得た解が一般解である保証がありません。完全性は、熱方程式（§7.4）や波動方程式（§6.3）の解がすべて固有関数展開で表せることを保証します。Lemma 5.4-1 は行列の対角化を無限次元に拡張したもので、量子力学の数学的基礎でもあります。より一般のコンパクト作用素の理論は、関数解析で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>固有関数展開の係数は <InlineMath math="c_n = \langle f, \phi_n\rangle_w/\|\phi_n\|_w^2" /> で、部分和は <InlineMath math="L^2_w" /> の意味の最良近似である。</li>
                     <li>ベッセルの不等式 <InlineMath math="\sum c_n^2\|\phi_n\|_w^2 \le \|f\|_w^2" /> が成り立つ。</li>
-                    <li>正則な SL 問題の固有関数系は完全で、パーセヴァルの等式が成り立つ（証明はコンパクト作用素の理論による）。</li>
+                    <li>正則な SL 問題の固有関数系は完全で、パーセヴァルの等式が成り立つ（証明は積分作用素のスペクトル定理、Lemma 5.4-1 による）。</li>
                     <li>非斉次の境界値問題は係数ごとに解け、固有値と共鳴する場合はフレドホルムの択一定理に従う。</li>
                 </ul>
             </ContentBox>

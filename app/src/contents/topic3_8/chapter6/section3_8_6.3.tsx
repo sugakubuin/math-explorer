@@ -6,7 +6,7 @@ export default function SolvableGroupProperties() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                2-8 群論I では、導来列 <InlineMath math="G^{(k+1)} = [G^{(k)}, G^{(k)}]" /> がいつか <InlineMath math="\{e\}" /> になる群を可解群と定義し（Definition 4.4-2）、可解であることが因子がアーベル群である正規列の存在と同値であることを見ました（Theorem 4.4-1）。この節では、組成因子を使って有限可解群を特徴づけ、可解性が部分群・商群・拡大で保たれることを示します。
+                群論の基礎では、導来列 <InlineMath math="G^{(k+1)} = [G^{(k)}, G^{(k)}]" /> がいつか <InlineMath math="\{e\}" /> になる群を可解群と定義し（Definition 4.4-2）、可解であることが因子がアーベル群である正規列の存在と同値であることを見ました（Theorem 4.4-1）。この節では、組成因子を使って有限可解群を特徴づけ、可解性が部分群・商群・拡大で保たれることを示します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -107,7 +107,7 @@ export default function SolvableGroupProperties() {
             </p>
 
             <ContentBox type="remark" title="ファイト＝トンプソンの定理と方程式の可解性">
-                <p>ファイトとトンプソンは 1963 年に、奇数位数の有限群はすべて可解であることを、250 ページを超える論文で証明しました。したがって非可換な有限単純群の位数は偶数です。また、可解群という名前は方程式論に由来します。多項式の根が四則演算と冪根だけで表せることと、その多項式のガロア群が可解であることが同値であり、5 次の一般の方程式に解の公式がないことは、Example 6.3-2 の <InlineMath math="S_5" /> が可解でないことに対応します。これは 3-10 体論I で扱います。</p>
+                <p>ファイトとトンプソンは 1963 年に、奇数位数の有限群はすべて可解であることを、250 ページを超える論文で証明しました。したがって非可換な有限単純群の位数は偶数です。また、可解群という名前は方程式論に由来します。多項式の根が四則演算と冪根だけで表せることと、その多項式のガロア群が可解であることが同値であり、5 次の一般の方程式に解の公式がないことは、Example 6.3-2 の <InlineMath math="S_5" /> が可解でないことに対応します。これは体論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.3 のまとめ">

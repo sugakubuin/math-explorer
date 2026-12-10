@@ -45,7 +45,7 @@ export default function AutomorphismGroups() {
             </ContentBox>
 
             <p>
-                巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の自己同型群は、2-7 整数論I でおなじみの群と同型になります。
+                巡回群 <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の自己同型群は、整数論でおなじみの群と同型になります。
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 5.4-1 (<InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の自己同型群)</span>}>

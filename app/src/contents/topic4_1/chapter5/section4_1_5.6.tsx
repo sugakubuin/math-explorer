@@ -70,7 +70,7 @@ export default function KreinMilmanTheorem() {
             <p className="leading-relaxed">この系の対偶を使うと、次のことがわかります。</p>
 
             <ContentBox type="example" title="Example 5.6-3 (双対空間でない空間)">
-                <p><InlineMath math="c_0" /> の閉単位球には端点がない。実際 <InlineMath math="x \in B_{c_0}" /> に対し <InlineMath math="|x_N| < 1/2" /> となる <InlineMath math="N" /> があり、<InlineMath math="y = x + e_N/2" />、<InlineMath math="z = x - e_N/2" /> は <InlineMath math="B_{c_0}" /> に属して <InlineMath math="x = (y+z)/2" /> となる。したがって Corollary 5.6-1 より、<InlineMath math="c_0" /> はどのノルム空間の双対とも等長同型でない。同様に <InlineMath math="L^1(0,1)" /> の単位球にも端点がない。</p>
+                <p><InlineMath math="c_0" /> の閉単位球には端点がない。実際 <InlineMath math="x \in B_{c_0}" /> に対し <InlineMath math="|x_N| < 1/2" /> となる <InlineMath math="N" /> があり、<InlineMath math="y = x + e_N/2" />、<InlineMath math="z = x - e_N/2" /> は <InlineMath math="B_{c_0}" /> に属して <InlineMath math="x = (y+z)/2" /> となる。したがって Corollary 5.6-1 より、<InlineMath math="c_0" /> はどのノルム空間の双対とも等長同型でない。<InlineMath math="L^1(0,1)" /> の閉単位球にも端点がない。<InlineMath math="\|f\|_1 < 1" /> の点は明らかに端点でない。<InlineMath math="\|f\|_1 = 1" /> ならば <InlineMath math="\displaystyle \int_0^c |f| = 1/2" /> となる <InlineMath math="c" /> があり、<InlineMath math="g = 2f 1_{(0,c)}" /> と <InlineMath math="h = 2f 1_{(c,1)}" /> はノルム <InlineMath math="1" /> の異なる元で <InlineMath math="f = (g+h)/2" /> となる。</p>
             </ContentBox>
             <p className="leading-relaxed">端点がわかると、線形な量の最大化は端点で調べれば済みます。</p>
 

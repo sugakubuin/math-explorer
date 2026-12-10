@@ -6,7 +6,7 @@ export default function TopologyOfComplexPlane() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                複素関数の微分や積分を論じるには、「近い」「境界」「つながっている」といった位相的な概念が必要です。複素平面は距離 <InlineMath math="|z - w|" /> をもつ平面 <InlineMath math="\mathbb{R}^2" /> そのものなので、2-3 実解析で学んだ概念がそのまま使えます。本節では、以後頻繁に用いる開集合・閉集合・領域・コンパクト集合を整理します。
+                複素関数の微分や積分を論じるには、「近い」「境界」「つながっている」といった位相的な概念が必要です。複素平面は距離 <InlineMath math="|z - w|" /> をもつ平面 <InlineMath math="\mathbb{R}^2" /> そのものなので、実解析の概念がそのまま使えます。本節では、以後頻繁に用いる開集合・閉集合・領域・コンパクト集合を整理します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -108,7 +108,7 @@ export default function TopologyOfComplexPlane() {
             </ContentBox>
 
             <p>
-                2-3 実解析では、有界閉集合についてハイネ＝ボレルの定理（開被覆による特徴づけ）やボルツァーノ＝ワイエルシュトラスの定理を学びました。本トピックで使うのは次の形です。
+                実解析では、有界閉集合についてハイネ＝ボレルの定理（開被覆による特徴づけ）やボルツァーノ＝ワイエルシュトラスの定理が基本になります。本トピックで使うのは次の形です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (ボルツァーノ＝ワイエルシュトラスの定理)">
@@ -119,7 +119,7 @@ export default function TopologyOfComplexPlane() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="z_n = x_n + iy_n" /> が有界なら、<InlineMath math="|x_n| \le |z_n|" />、<InlineMath math="|y_n| \le |z_n|" /> より実数列 <InlineMath math="x_n" />、<InlineMath math="y_n" /> も有界である。実数のボルツァーノ＝ワイエルシュトラスの定理（2-3 実解析）より、<InlineMath math="x_n" /> の収束部分列 <InlineMath math="x_{n_k} \to a" /> がとれ、さらに <InlineMath math="y_{n_k}" /> の収束部分列 <InlineMath math="y_{n_{k_j}} \to b" /> がとれる。このとき <InlineMath math="|z_{n_{k_j}} - (a + bi)| \le |x_{n_{k_j}} - a| + |y_{n_{k_j}} - b| \to 0" /> である。</p>
+                <p>(1) <InlineMath math="z_n = x_n + iy_n" /> が有界なら、<InlineMath math="|x_n| \le |z_n|" />、<InlineMath math="|y_n| \le |z_n|" /> より実数列 <InlineMath math="x_n" />、<InlineMath math="y_n" /> も有界である。実数のボルツァーノ＝ワイエルシュトラスの定理（実解析）より、<InlineMath math="x_n" /> の収束部分列 <InlineMath math="x_{n_k} \to a" /> がとれ、さらに <InlineMath math="y_{n_k}" /> の収束部分列 <InlineMath math="y_{n_{k_j}} \to b" /> がとれる。このとき <InlineMath math="|z_{n_{k_j}} - (a + bi)| \le |x_{n_{k_j}} - a| + |y_{n_{k_j}} - b| \to 0" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="K" /> は有界なので (1) より収束部分列があり、<InlineMath math="K" /> は閉集合なので Proposition 1.4-1 よりその極限は <InlineMath math="K" /> に属する。</p>
                 <p className="mt-2">(3) <InlineMath math="f" /> を <InlineMath math="K" /> 上の連続な実数値関数とする。<InlineMath math="f" /> が上に有界でないとすると <InlineMath math="f(z_n) > n" /> となる <InlineMath math="z_n \in K" /> があり、(2) の収束部分列 <InlineMath math="z_{n_k} \to a \in K" /> について連続性から <InlineMath math="f(z_{n_k}) \to f(a)" /> となって、<InlineMath math="f(z_{n_k}) > n_k" /> に矛盾する。よって <InlineMath math="M = \sup_K f" /> は有限であり、<InlineMath math="f(z_n) > M - 1/n" /> となる <InlineMath math="z_n" /> をとって同様に部分列の極限 <InlineMath math="a" /> をとると <InlineMath math="f(a) = M" /> となる。最小値は <InlineMath math="-f" /> に適用すればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

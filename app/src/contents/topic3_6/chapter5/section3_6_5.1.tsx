@@ -108,7 +108,7 @@ export default function LegendreTransformAndMomentum() {
             <ContentBox type="remark" title="幾何学的意味と凸共役">
                 <p>凸関数 <InlineMath math="y = F(q)" /> のグラフに、傾き <InlineMath math="p" /> の接線を引きます。接点を <InlineMath math="q_0" /> とすると、接線は <InlineMath math="y = pq - (pq_0 - F(q_0)) = pq - H(p)" /> なので、<InlineMath math="-H(p)" /> は接線の <InlineMath math="y" /> 切片です。つまりルジャンドル変換は、凸関数をグラフの点の集まりとしてではなく、接線の集まりとして記述し直す操作です。この考え方を微分できない凸関数にも広げたものが凸共役（フェンシェル共役）</p>
                 <BlockMath math="F^*(p) = \sup_q\big(pq - F(q)\big)" />
-                <p>で、凸解析（4-5 凸解析）の中心的な概念です。熱力学で内部エネルギーから自由エネルギーへ変数を取り替える操作も、ルジャンドル変換です。</p>
+                <p>で、凸解析の中心的な概念です。熱力学で内部エネルギーから自由エネルギーへ変数を取り替える操作も、ルジャンドル変換です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.1 のまとめ">

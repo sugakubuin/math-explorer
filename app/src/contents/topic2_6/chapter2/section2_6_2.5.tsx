@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PeanoExistenceTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">ピカール＝リンデレーフの定理は、リプシッツ条件のもとで解の存在と一意性を保証しました。本節では、右辺が連続であるだけでも解は存在することを示します。ただし一意性は失われます。使う道具は、アスコリ＝アルツェラの定理です（2-3 実解析）。</p>
+            <p className="leading-relaxed">ピカール＝リンデレーフの定理は、リプシッツ条件のもとで解の存在と一意性を保証しました。本節では、右辺が連続であるだけでも解は存在することを示します。ただし一意性は失われます。使う道具は、アスコリ＝アルツェラの定理です（実解析）。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

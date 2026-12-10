@@ -5,164 +5,135 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function MobiusTransformations() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                等角写像の中で、最も扱いやすく、そしてリーマン球面 <InlineMath math="\hat{\mathbb{C}}" /> 全体の構造を保つ（自己同型である）特別な変換が存在します。それが「メビウス変換（Möbius transformation）」または一次分数変換と呼ばれるものです。本節では、この変換が持つ幾何学的な美しさと、群としての代数的な構造について学びます。
-            </p>
+            <p className="leading-relaxed">前章で、リーマン球面の双正則写像はメビウス変換に限ることを示しました。本節では メビウス変換の基本事項を復習しながら、行列群としての構造と、円や直線を保つ性質を整理します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">メビウス変換の定義と性質</h2>
-
-            <p>
-                メビウス変換は、一次式を一次式で割っただけの非常にシンプルな形をしています。
-            </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">変換群の構造</h2>
 
             <ContentBox type="definition" title="Definition 4.2-1 (メビウス変換)">
-                <p>
-                    複素定数 <InlineMath math="a, b, c, d \in \mathbb{C}" /> が条件 <InlineMath math="ad - bc \neq 0" /> を満たすとき、以下の形式で与えられるリーマン球面 <InlineMath math="\hat{\mathbb{C}}" /> からそれ自身への写像 <InlineMath math="f" /> を<b>メビウス変換（Möbius transformation）</b>または<b>一次分数変換</b>と呼ぶ。
-                </p>
-                <BlockMath math="f(z) = \frac{az + b}{cz + d}" />
-                <p>
-                    （※特異点の扱いは、<InlineMath math="c \neq 0" /> のとき <InlineMath math="f(-d/c) = \infty" />、<InlineMath math="f(\infty) = a/c" />。 <InlineMath math="c = 0" /> のときは <InlineMath math="f(\infty) = \infty" /> と約束する。）
-                </p>
+                <p>行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" />（<InlineMath math="ad - bc \ne 0" />）に対し、<InlineMath math="\hat{\mathbb{C}}" /> の写像</p>
+                <BlockMath math="T_A(z) = \frac{az+b}{cz+d}" />
+                <p>を<b>メビウス変換（Möbius transformation）</b>という。1次分数変換ともいう。<InlineMath math="T_A(\infty) = a/c" />、<InlineMath math="T_A(-d/c) = \infty" /> と定める。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="なぜ ad - bc ≠ 0 なのか？">
-                <p>
-                    もし <InlineMath math="ad - bc = 0" /> だとすると、分子が分母の定数倍になり、<InlineMath math="f(z)" /> が <InlineMath math="z" /> に依らない単なる定数関数に退化してしまいます。これを防ぎ、全単射な写像であるための必要十分条件が <InlineMath math="ad - bc \neq 0" /> です。これは行列 <InlineMath math="\begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> の行列式が <InlineMath math="0" /> でないという条件に合致します。
-                </p>
+            <ContentBox type="example" title="Example 4.2-1 (基本の変換)">
+                <p>平行移動 <InlineMath math="z + b" />、回転と拡大 <InlineMath math="az" />、反転 <InlineMath math="1/z" /> はメビウス変換である。<InlineMath math="c \ne 0" /> のときは</p>
+                <BlockMath math="T_A(z) = \frac{a}{c} - \frac{ad - bc}{c(cz+d)}" />
+                <p>と分解でき、基本の変換の合成になる。</p>
             </ContentBox>
+            <p className="leading-relaxed">行列の積と変換の合成は対応しています。</p>
 
-            <p>
-                メビウス変換のもっとも際立った幾何学的な特徴は、「円を円に写す」という性質です。ここで言う「円」とは、直線のことも「半径が無限大の円、または無限遠点を通る円」と見なすことで統合された、リーマン球面上の円のことです。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 4.2-1 (円と直線の保存)">
-                <p>
-                    任意のメビウス変換は、リーマン球面上の「円または直線」を必ず「円または直線」に写す。円が直線に変わることも、直線が円に変わることも起こり得る。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-1 (射影線形群との同型)">
+                <p>対応 <InlineMath math="A \mapsto T_A" /> は群の準同型で、</p>
+                <BlockMath math="T_{AB} = T_A \circ T_B" />
+                <p>を満たす。これは同型</p>
+                <BlockMath math="\mathrm{PGL}_2(\mathbb{C}) \cong \mathrm{Aut}(\hat{\mathbb{C}})" />
+                <p>を与える。ここで <InlineMath math="\mathrm{PGL}_2(\mathbb{C}) = \mathrm{GL}_2(\mathbb{C})/\mathbb{C}^\times I" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    任意のメビウス変換 <InlineMath math="f(z) = \frac{az+b}{cz+d}" /> は、以下の基本的な3つの変換の組み合わせ（合成）として表すことができる。
-                </p>
-                <ol className="list-decimal list-inside space-y-1">
-                    <li><b>平行移動</b>: <InlineMath math="z \mapsto z + \alpha" /></li>
-                    <li><b>回転・拡大縮小</b>: <InlineMath math="z \mapsto \beta z" />（<InlineMath math="\beta \neq 0" />）</li>
-                    <li><b>反転</b>: <InlineMath math="z \mapsto \frac{1}{z}" /></li>
-                </ol>
-                <p>
-                    （実際、<InlineMath math="c \neq 0" /> のときは多項式の割り算を行って <InlineMath math="\frac{a}{c} + \frac{bc-ad}{c^2(z + d/c)}" /> と分解でき、反転と一次変換に帰着できる。）
-                </p>
-                <p>
-                    平行移動と回転・拡大縮小が「円を円に、直線を直線に」写すことは自明である。<br />
-                    あとは「反転 <InlineMath math="w = 1/z" />」が円と直線を保存することを示せばよい。
-                </p>
-                <p>
-                    複素平面上の一般の「円または直線」の方程式は、実定数 <InlineMath math="A, C" />、複素定数 <InlineMath math="B" /> （ただし <InlineMath math="|B|^2 > AC" />）を用いて、
-                    <BlockMath math="A|z|^2 + \bar{B}z + B\bar{z} + C = 0" />
-                    と書ける。（<InlineMath math="A \neq 0" /> なら円、<InlineMath math="A = 0" /> なら直線）。これに <InlineMath math="z = 1/w" /> を代入すると、
-                </p>
-                <BlockMath math="A\left|\frac{1}{w}\right|^2 + \bar{B}\frac{1}{w} + B\frac{1}{\bar{w}} + C = 0" />
-                <p>
-                    両辺に <InlineMath math="|w|^2 = w\bar{w}" /> を掛けると、
-                </p>
-                <BlockMath math="C|w|^2 + Bw + \bar{B}\bar{w} + A = 0" />
-                <p>
-                    となり、これは変数 <InlineMath math="w" /> に関する別の「円または直線」の方程式の形に完全に一致する。<br />
-                    以上より、基本変形のすべてが円/直線を保存するため、その合成であるメビウス変換も円と直線を保存する。
-                </p>
+                <p><InlineMath math="[z : 1]" /> に行列を掛ける操作として <InlineMath math="T_A" /> を見ると、合成が行列の積に対応することがわかる。全射性は Corollary 3.3-1 である。<InlineMath math="T_A" /> が恒等写像なら、すべての <InlineMath math="z" /> で <InlineMath math="cz^2 + (d-a)z - b = 0" /> なので <InlineMath math="b = c = 0" />、<InlineMath math="a = d" /> となり、<InlineMath math="A" /> はスカラー行列である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 4.2-1">
-                <p>
-                    上半平面 <InlineMath math="\mathbb{H} = \{z \mid \text{Im}(z) > 0\}" /> を単位円板 <InlineMath math="\mathbb{D} = \{w \mid |w| < 1\}" /> に移す有名なメビウス変換
-                </p>
-                <BlockMath math="f(z) = \frac{z - i}{z + i}" />
-                <p>
-                    を考えます。
-                </p>
-                <p>
-                    境界である「実数直線（と無限遠点）」はどこに行くでしょうか。<InlineMath math="z" /> が実数 <InlineMath math="x" /> のとき、
-                    <InlineMath math="|x - i| = \sqrt{x^2 + 1}" />、<InlineMath math="|x + i| = \sqrt{x^2 + 1}" /> なので、<InlineMath math="|f(x)| = \frac{|x-i|}{|x+i|} = 1" /> となります。<br />
-                    つまり、「直線（実軸）」が「円（単位円）」に写されました。そして上半平面の点（例えば <InlineMath math="z = i" />）は <InlineMath math="f(i) = 0" /> となり円板の内部へ行くため、確かに上半平面全体が円板へと等角に展開されることが分かります。
-                </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">三点一意性と変換群</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">3点の像と複比</h2>
+            <p className="leading-relaxed">メビウス変換の自由度は複素3次元です。したがって3点の行き先で決まります。</p>
 
-            <p>
-                メビウス変換には、空間内の指定した3つの点を、好きな3つの場所へ自由に、かつただ一通りに移動させることができるという無類の融通性があります。
-            </p>
-
-            <ContentBox type="theorem" title={<span>Theorem 4.2-1 (三点一意性)</span>}>
-                <p>
-                    リーマン球面上の互いに異なる任意の3点 <InlineMath math="z_1, z_2, z_3" /> と、引越し先となる互いに異なる任意の3点 <InlineMath math="w_1, w_2, w_3" /> が与えられたとき、
-                </p>
-                <BlockMath math="f(z_1) = w_1, \quad f(z_2) = w_2, \quad f(z_3) = w_3" />
-                <p>
-                    を満たすようなメビウス変換 <InlineMath math="f(z)" /> が、<b>ただ一つ（一意に）存在</b>する。
-                </p>
+            <ContentBox type="theorem" title="Theorem 4.2-2 (3点の像による一意性)">
+                <p><InlineMath math="\hat{\mathbb{C}}" /> の相異なる3点 <InlineMath math="z_1, z_2, z_3" /> と、相異なる3点 <InlineMath math="w_1, w_2, w_3" /> に対し、<InlineMath math="T(z_k) = w_k" /> となるメビウス変換 <InlineMath math="T" /> がただ1つ存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    まず、任意の3点 <InlineMath math="z_1, z_2, z_3" /> をそれぞれ、基準となる3点 <InlineMath math="0, 1, \infty" /> に写すような特別なメビウス変換 <InlineMath math="S(z)" /> を構成する。それは具体的には次のように書ける。
-                </p>
+                <p>有限の3点の場合、</p>
                 <BlockMath math="S(z) = \frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}" />
-                <p>
-                    （どれかが <InlineMath math="\infty" /> の場合は、極限を取って適切な形に修正する）。代入すれば直ちに <InlineMath math="S(z_1) = 0" />, <InlineMath math="S(z_2) = 1" />, <InlineMath math="S(z_3) = \infty" /> となることがわかる。
-                </p>
-                <p>
-                    同様に、引越し先の3点 <InlineMath math="w_1, w_2, w_3" /> を <InlineMath math="0, 1, \infty" /> に写すメビウス変換を <InlineMath math="T(w)" /> とする。
-                </p>
-                <p>
-                    求めたい変換 <InlineMath math="f(z)" /> は、<InlineMath math="z" /> の点を一度 <InlineMath math="0, 1, \infty" /> に持っていき、そこから <InlineMath math="T" /> の逆変換で <InlineMath math="w" /> の点に持って行けばよいので、
-                </p>
-                <BlockMath math="f(z) = T^{-1}(S(z))" />
-                <p>
-                    と構成できる。これで存在が示された。
-                </p>
-                <p>
-                    一意性を示すには、<InlineMath math="0, 1, \infty" /> をそれぞれ <InlineMath math="0, 1, \infty" /> 自身に留めるメビウス変換が恒等写像（<InlineMath math="z \mapsto z" />）しかないことを示せばよい。これは連立方程式を解けば自明である。
-                </p>
+                <p>は <InlineMath math="z_1, z_2, z_3" /> を <InlineMath math="0, 1, \infty" /> に写す。<InlineMath math="\infty" /> を含む場合は極限の形をとる。<InlineMath math="w_k" /> についての同様の変換 <InlineMath math="U" /> により <InlineMath math="T = U^{-1} \circ S" /> とすればよい。一意性は、<InlineMath math="0, 1, \infty" /> を固定する変換が <InlineMath math="az + b" /> の形で <InlineMath math="b = 0" />、<InlineMath math="a = 1" /> となることによる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この <InlineMath math="S(z)" /> には名前があります。</p>
+
+            <ContentBox type="definition" title="Definition 4.2-2 (複比)">
+                <p>相異なる3点 <InlineMath math="z_1, z_2, z_3" /> と点 <InlineMath math="z" /> に対し、Theorem 4.2-2 の <InlineMath math="0, 1, \infty" /> への変換の値 <InlineMath math="S(z)" /> を<b>複比（cross ratio）</b>といい、<InlineMath math="(z, z_2; z_1, z_3)" /> と書く。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-2 (複比の値)">
+                <p><InlineMath math="z_1 = 0" />、<InlineMath math="z_2 = 1" />、<InlineMath math="z_3 = \infty" /> ならば <InlineMath math="(z, 1; 0, \infty) = z" /> である。<InlineMath math="z_1 = 1" />、<InlineMath math="z_2 = i" />、<InlineMath math="z_3 = -1" /> とすると <InlineMath math="S(z) = (z-1)(i+1)/((z+1)(i-1))" /> で、<InlineMath math="S(-i) = -1" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義と一意性から、複比はメビウス変換で不変です。すなわち <InlineMath math="T" /> で4点すべてを写しても値は変わりません。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">円と直線の保存</h2>
+            <p className="leading-relaxed"><InlineMath math="\hat{\mathbb{C}}" /> では、直線は <InlineMath math="\infty" /> を通る円とみなします。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.2-3 (円円対応)">
+                <p>メビウス変換は、<InlineMath math="\hat{\mathbb{C}}" /> の円（直線を含む）を円に写す。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>円と直線は、実数 <InlineMath math="A, C" /> と複素数 <InlineMath math="B" />（<InlineMath math="|B|^2 > AC" />）による方程式</p>
+                <BlockMath math="A z\overline{z} + Bz + \overline{B}\,\overline{z} + C = 0" />
+                <p>で表される。平行移動と回転拡大がこの形を保つことは直接わかる。<InlineMath math="w = 1/z" /> を代入して <InlineMath math="w\overline{w}" /> を掛けると</p>
+                <BlockMath math="C w\overline{w} + \overline{B}w + B\overline{w} + A = 0" />
+                <p>となり同じ形である。Example 4.2-1 の分解より結論を得る。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">3点を通る円は1つなので、像の円は3点の像から決まります。</p>
+
+            <ContentBox type="corollary" title="Corollary 4.2-1 (共円条件)">
+                <p>相異なる4点が1つの円（直線を含む）の上にあることと、その複比が実数であることは同値である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="z_1, z_2, z_3" /> を <InlineMath math="0, 1, \infty" /> に写す <InlineMath math="S" /> は、3点を通る円を実軸に写す（Theorem 4.2-3）。4点目 <InlineMath math="z" /> がその円上にあることは <InlineMath math="S(z)" /> が実軸上にあることと同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.2-2">
-                <p>
-                    単位円板 <InlineMath math="\mathbb{D}" /> をそれ自身に写す変換（自己同型）の中で、<InlineMath math="z=0" /> を <InlineMath math="w=0" /> に保ちつつ回転させるだけの変換 <InlineMath math="w = e^{i\theta}z" /> は、<InlineMath math="1, i, -1" /> の位置をそれぞれ <InlineMath math="e^{i\theta}, ie^{i\theta}, -e^{i\theta}" /> へ写すという3点の対応関係で完全に一意に決定されています。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">円板と上半平面の自己同型</h2>
+            <p className="leading-relaxed">特定の領域を保つ変換は、応用で頻繁に使います。</p>
+
+            <ContentBox type="theorem" title="Theorem 4.2-4 (上半平面の自己同型)">
+                <p>上半平面 <InlineMath math="\mathbb{H}" /> の双正則な自己写像は、実数 <InlineMath math="a, b, c, d" />（<InlineMath math="ad - bc > 0" />）による</p>
+                <BlockMath math="T(z) = \frac{az+b}{cz+d}" />
+                <p>に限る。</p>
             </ContentBox>
 
-            <p>
-                最後に、メビウス変換が作り出す壮大な代数的構造について触れておきましょう。
-            </p>
-
-            <ContentBox type="remark" title="メビウス変換と行列と自己同型群">
-                <p>
-                    メビウス変換は、関数同士の「合成（代入してつなぐこと）」を演算として<b>群</b>をなします。さらに面白いことに、2つのメビウス変換の合成関数を計算することは、それらの係数を並べた <InlineMath math="2\times 2" /> の行列の<b>掛け算</b>を計算することと完全に一致します。
-                </p>
-                <p>
-                    このため、メビウス変換の群は 行列式 1 の複素行列の群 <InlineMath math="\text{SL}(2, \mathbb{C})" /> を、符号の反転（行列全体に <InlineMath math="-1" /> を掛けても分数ではキャンセルされる）で割った群 <InlineMath math="\text{PSL}(2, \mathbb{C})" /> に同型となります。
-                    リーマン球面からリーマン球面への正則で全単射な写像（自己同型）は、実はこのメビウス変換しか存在しません。すなわち、<InlineMath math="\text{Aut}(\hat{\mathbb{C}}) = \text{PSL}(2, \mathbb{C})" /> という美しい等式が成り立っています。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>上の形の <InlineMath math="T" /> では <InlineMath math="\mathrm{Im}\,T(z) = (ad-bc)\,\mathrm{Im}\,z/|cz+d|^2 > 0" /> で、逆写像も同じ形だから <InlineMath math="\mathbb{H}" /> の自己同型である。逆に <InlineMath math="F \in \mathrm{Aut}(\mathbb{H})" /> とする。ケーリー変換 <InlineMath math="C(z) = (z-i)/(z+i)" /> は <InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathbb{D}" /> に写し、<InlineMath math="C \circ F \circ C^{-1}" /> は <InlineMath math="\mathrm{Aut}(\mathbb{D})" /> の元でメビウス変換である（3-2 複素解析I Theorem 8.5-1）。よって <InlineMath math="F" /> はメビウス変換で、実軸 <InlineMath math="\cup \{\infty\}" /> を保つ。3点とその像が実数または <InlineMath math="\infty" /> なので、Theorem 4.2-2 の式から係数を実数にとれる。<InlineMath math="F(i) \in \mathbb{H}" /> より <InlineMath math="ad - bc > 0" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">行列式を <InlineMath math="1" /> に正規化すると、<InlineMath math="\mathrm{Aut}(\mathbb{H}) \cong \mathrm{PSL}_2(\mathbb{R})" /> となります。固定点の様子で変換を分類できます。</p>
+
+            <ContentBox type="example" title="Example 4.2-3 (固定点による分類)">
+                <p><InlineMath math="\mathrm{PSL}_2(\mathbb{R})" /> の恒等でない元は、跡の絶対値で分類される。<InlineMath math="z \mapsto -1/z" /> は跡 <InlineMath math="0" /> で、<InlineMath math="\mathbb{H}" /> 内の固定点 <InlineMath math="i" /> をもつ（楕円型）。<InlineMath math="z \mapsto z + 1" /> は跡の絶対値 <InlineMath math="2" /> で、固定点は <InlineMath math="\infty" /> のみ（放物型）。<InlineMath math="z \mapsto 4z" /> は行列が <InlineMath math="\mathrm{diag}(2, 1/2)" /> で跡 <InlineMath math="5/2" />、固定点は <InlineMath math="0" /> と <InlineMath math="\infty" />（双曲型）。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="数学の各所に現れる群">
+                <p>整数係数の <InlineMath math="\mathrm{PSL}_2(\mathbb{Z})" /> はモジュラー群と呼ばれ、格子の形 <InlineMath math="\tau" /> の取り替えを表します。保型形式や数論の中心的な対象です。また <InlineMath math="\mathrm{PSL}_2(\mathbb{C})" /> は、相対性理論のローレンツ群の単位成分と同型で、天球の見え方の変化を記述します。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>メビウス変換は <InlineMath math="z \mapsto (az+b)/(cz+d)" /> の形をした有理関数であり、リーマン球面の自己同型写像である。</li>
-                    <li>複素平面上の「円や直線」はメビウス変換によって必ず「円や直線」のいずれかに写される。</li>
-                    <li>指定された3点を任意の3点へ写すメビウス変換がただ一つ機能する（三点一意性）。</li>
-                    <li>これらは群 <InlineMath math="\text{PSL}(2, \mathbb{C})" /> と同型な代数構造を持つ。</li>
+                    <li>メビウス変換の群は <InlineMath math="\mathrm{PGL}_2(\mathbb{C})" /> に同型である（Theorem 4.2-1）。</li>
+                    <li>3点の像で一意に定まり、複比を保つ（Theorem 4.2-2）。</li>
+                    <li>円と直線を円と直線に写す（Theorem 4.2-3）。</li>
+                    <li>上半平面の自己同型は実係数のメビウス変換である（Theorem 4.2-4）。</li>
                 </ul>
             </ContentBox>
         </section>

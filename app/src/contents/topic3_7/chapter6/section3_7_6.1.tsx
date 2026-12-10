@@ -14,7 +14,7 @@ export default function AlmostSureConvergence() {
             <h2 className="text-2xl font-bold mt-8 mb-6">概収束の定義</h2>
 
             <p className="leading-relaxed">
-                3-3 測度論の「ほとんどいたるところ収束」を、確率空間で言い換えたものが概収束です。
+                測度論の「ほとんどいたるところ収束」を、確率空間で言い換えたものが概収束です。
             </p>
 
             <ContentBox type="definition" title="Definition 6.1-1 (概収束)">
@@ -117,7 +117,7 @@ export default function AlmostSureConvergence() {
             </p>
 
             <ContentBox type="remark" title="ボレル＝カンテリの補題とエゴロフの定理">
-                <p>Theorem 6.1-2 の証明の本質は「<InlineMath math="\displaystyle \sum_n P(A_n) < \infty" /> なら、<InlineMath math="A_n" /> が無限回起こる確率は 0」という主張で、これは §8.1 のボレル＝カンテリの補題そのものです。また Theorem 6.1-1 は、概収束する列は、確率が小さい集合を除けば一様に収束するという、エゴロフの定理（3-3 §2.5）と深く関係しています。実際、<InlineMath math="P(A_n(\varepsilon)) \to 0" /> は、<InlineMath math="A_n(\varepsilon)" /> の外では <InlineMath math="k \ge n" /> について一様に <InlineMath math="|X_k - X| \le \varepsilon" /> であることを意味します。</p>
+                <p>Theorem 6.1-2 の証明の本質は「<InlineMath math="\displaystyle \sum_n P(A_n) < \infty" /> なら、<InlineMath math="A_n" /> が無限回起こる確率は 0」という主張で、これは §8.1 のボレル＝カンテリの補題そのものです。また Theorem 6.1-1 は、概収束する列は、確率が小さい集合を除けば一様に収束するという、エゴロフの定理（3-3 測度論 §2.5）と深く関係しています。実際、<InlineMath math="P(A_n(\varepsilon)) \to 0" /> は、<InlineMath math="A_n(\varepsilon)" /> の外では <InlineMath math="k \ge n" /> について一様に <InlineMath math="|X_k - X| \le \varepsilon" /> であることを意味します。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§6.1 のまとめ">

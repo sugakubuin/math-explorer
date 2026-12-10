@@ -24,7 +24,7 @@ export default function InverseZTransformSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) Example 7.1-4 で、それぞれの列の変換が各収束域で <InlineMath math="z/(z - a)" /> になることを示した。ローラン展開の一意性（3-2 複素解析I）より、各円環で変換が <InlineMath math="z/(z - a)" /> となる列はこれに限る。</p>
+                <p>(1) Example 7.1-4 で、それぞれの列の変換が各収束域で <InlineMath math="z/(z - a)" /> になることを示した。ローラン展開の一意性（複素解析）より、各円環で変換が <InlineMath math="z/(z - a)" /> となる列はこれに限る。</p>
                 <p>(2) Example 7.2-1 (3) と、同じくローラン展開の一意性による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -56,7 +56,7 @@ export default function InverseZTransformSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>そのような列 <InlineMath math="x" /> があれば、Theorem 7.1-1 より <InlineMath math="\sum x_nz^{-n}" /> は同じ円環での <InlineMath math="X" /> のローラン展開である。ローラン展開の一意性（3-2 複素解析I）から <InlineMath math="x_n = c_n" /> である。</p>
+                <p>そのような列 <InlineMath math="x" /> があれば、Theorem 7.1-1 より <InlineMath math="\sum x_nz^{-n}" /> は同じ円環での <InlineMath math="X" /> のローラン展開である。ローラン展開の一意性（複素解析）から <InlineMath math="x_n = c_n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -87,7 +87,7 @@ export default function InverseZTransformSection() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="|z| = r" /> 上で <InlineMath math="|x_mz^{-m}| = |x_m|r^{-m}" /> であり、<InlineMath math="\displaystyle \sum_m|x_m|r^{-m} < \infty" /> なので、級数 <InlineMath math="\displaystyle X(z)z^{n-1} = \sum_mx_mz^{n-1-m}" /> は円上で一様収束する（ワイエルシュトラスの M 判定法）。よって項別に積分でき、</p>
                 <BlockMath math="\oint_{|z|=r}z^{n-1-m}\,dz = \begin{cases} 2\pi i & (m = n) \\ 0 & (m \neq n) \end{cases}" />
-                <p>から主張を得る。後半は留数定理（3-2 複素解析I）による。</p>
+                <p>から主張を得る。後半は留数定理（複素解析）による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

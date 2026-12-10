@@ -10,7 +10,7 @@ export default function NormInducedMetric() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルムが定める距離</h2>
-            <p className="leading-relaxed">2-5 位相空間論で学んだ距離空間の理論を使えるようにするため、ノルムから距離を作ります。</p>
+            <p className="leading-relaxed">距離空間の理論を使えるようにするため、ノルムから距離を作ります。</p>
 
             <ContentBox type="definition" title="Definition 1.2-1 (ノルムが定める距離)">
                 <p>ノルム空間 <InlineMath math="(X, \|\cdot\|)" /> に対して</p>
@@ -96,7 +96,7 @@ export default function NormInducedMetric() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="距離空間の一般論との関係">
-                <p>ノルム空間は距離空間なので、2-5 位相空間論の距離空間に関する定理はすべて使えます。たとえば第二可算性と可分性の同値や、コンパクト性と点列コンパクト性の同値です。逆に、距離空間の一般論では意味をもたない「線形」「凸」「有界作用素」といった概念が、ノルム空間では使えるようになります。</p>
+                <p>ノルム空間は距離空間なので、位相空間論の距離空間に関する定理はすべて使えます。たとえば第二可算性と可分性の同値や、コンパクト性と点列コンパクト性の同値です。逆に、距離空間の一般論では意味をもたない「線形」「凸」「有界作用素」といった概念が、ノルム空間では使えるようになります。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

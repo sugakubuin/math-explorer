@@ -39,7 +39,7 @@ export default function FourierInverseTransformAndInversion() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>関数 <InlineMath math="(x, \xi) \mapsto f(x)g(\xi)e^{-ix\xi}" /> の絶対値の二重積分は、トネリの定理により <InlineMath math="\|f\|_1\|g\|_1 < \infty" /> である。フビニの定理（3-3 測度論）より積分の順序を交換でき、</p>
+                <p>関数 <InlineMath math="(x, \xi) \mapsto f(x)g(\xi)e^{-ix\xi}" /> の絶対値の二重積分は、トネリの定理により <InlineMath math="\|f\|_1\|g\|_1 < \infty" /> である。フビニの定理（測度論）より積分の順序を交換でき、</p>
                 <BlockMath math="\begin{aligned} \int\hat{f}(\xi)g(\xi)\,d\xi &= \iint f(x)g(\xi)e^{-ix\xi}\,dx\,d\xi \\ &= \int f(x)\hat{g}(x)\,dx \end{aligned}" />
                 <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -68,11 +68,11 @@ export default function FourierInverseTransformAndInversion() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="(x, y) \mapsto f(x - y)P_\varepsilon(y)" /> は可測であり（3-3 測度論）、トネリの定理から <InlineMath math="\iint|f(x - y)|P_\varepsilon(y)\,dx\,dy = \|f\|_1" /> なので、積分はほとんどすべての <InlineMath math="x" /> で絶対収束する。<InlineMath math="\int P_\varepsilon = 1" /> を使うと</p>
+                <p><InlineMath math="(x, y) \mapsto f(x - y)P_\varepsilon(y)" /> は可測であり（測度論）、トネリの定理から <InlineMath math="\iint|f(x - y)|P_\varepsilon(y)\,dx\,dy = \|f\|_1" /> なので、積分はほとんどすべての <InlineMath math="x" /> で絶対収束する。<InlineMath math="\int P_\varepsilon = 1" /> を使うと</p>
                 <BlockMath math="u_\varepsilon(x) - f(x) = \int\big(f(x - y) - f(x)\big)P_\varepsilon(y)\,dy" />
                 <p>である。両辺の絶対値を <InlineMath math="x" /> で積分し、トネリの定理で順序を交換すると、<InlineMath math="\tau_yf(x) = f(x - y)" /> として</p>
                 <BlockMath math="\begin{aligned} \|u_\varepsilon - f\|_1 &\le \int\|\tau_yf - f\|_1\,P_\varepsilon(y)\,dy \\ &= \int\|\tau_{\varepsilon z}f - f\|_1\,P_1(z)\,dz \end{aligned}" />
-                <p>となる（最後に <InlineMath math="y = \varepsilon z" /> と置換し、<InlineMath math="P_\varepsilon(\varepsilon z)\varepsilon = P_1(z)" /> を使った）。被積分関数は <InlineMath math="2\|f\|_1P_1(z)" /> で抑えられ、平行移動の <InlineMath math="L^1" /> 連続性（3-3 測度論）より各 <InlineMath math="z" /> で <InlineMath math="\varepsilon \to 0" /> のとき 0 に収束する。優収束定理より右辺は 0 に収束する。</p>
+                <p>となる（最後に <InlineMath math="y = \varepsilon z" /> と置換し、<InlineMath math="P_\varepsilon(\varepsilon z)\varepsilon = P_1(z)" /> を使った）。被積分関数は <InlineMath math="2\|f\|_1P_1(z)" /> で抑えられ、平行移動の <InlineMath math="L^1" /> 連続性（測度論）より各 <InlineMath math="z" /> で <InlineMath math="\varepsilon \to 0" /> のとき 0 に収束する。優収束定理より右辺は 0 に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -100,7 +100,7 @@ export default function FourierInverseTransformAndInversion() {
                 <p><InlineMath math="x" /> と <InlineMath math="\varepsilon > 0" /> を固定し、<InlineMath math="g(\xi) = \frac{1}{2\pi}e^{-\varepsilon|\xi|}e^{ix\xi}" /> とおく。変調則と Example 3.2-1 から <InlineMath math="\hat{g}(y) = \frac{1}{2\pi}\int e^{-\varepsilon|\xi|}e^{i(x-y)\xi}\,d\xi = P_\varepsilon(x - y)" /> である。乗法公式（Lemma 3.2-1）より</p>
                 <BlockMath math="\frac{1}{2\pi}\int\hat{f}(\xi)e^{-\varepsilon|\xi|}e^{ix\xi}\,d\xi = \int f(y)P_\varepsilon(x - y)\,dy" />
                 <p>が成り立つ。右辺は <InlineMath math="y \mapsto x - y" /> の置換で Lemma 3.2-2 の <InlineMath math="u_\varepsilon(x)" /> に等しい。</p>
-                <p>左辺は、<InlineMath math="\hat{f} \in L^1" /> なので優収束定理により、すべての <InlineMath math="x" /> で <InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="(\hat{f})^\vee(x)" /> に収束する。右辺は Lemma 3.2-2 より <InlineMath math="L^1" /> で <InlineMath math="f" /> に収束するので、ある列 <InlineMath math="\varepsilon_k \to 0" /> に沿ってほとんどすべての <InlineMath math="x" /> で <InlineMath math="f(x)" /> に収束する（3-3 測度論）。よってほとんど至るところ <InlineMath math="f = (\hat{f})^\vee" /> である。<InlineMath math="(\hat{f})^\vee" /> は連続であり、<InlineMath math="f" /> も連続なら、ほとんど至るところ等しい2つの連続関数は一致する。</p>
+                <p>左辺は、<InlineMath math="\hat{f} \in L^1" /> なので優収束定理により、すべての <InlineMath math="x" /> で <InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="(\hat{f})^\vee(x)" /> に収束する。右辺は Lemma 3.2-2 より <InlineMath math="L^1" /> で <InlineMath math="f" /> に収束するので、ある列 <InlineMath math="\varepsilon_k \to 0" /> に沿ってほとんどすべての <InlineMath math="x" /> で <InlineMath math="f(x)" /> に収束する（測度論）。よってほとんど至るところ <InlineMath math="f = (\hat{f})^\vee" /> である。<InlineMath math="(\hat{f})^\vee" /> は連続であり、<InlineMath math="f" /> も連続なら、ほとんど至るところ等しい2つの連続関数は一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

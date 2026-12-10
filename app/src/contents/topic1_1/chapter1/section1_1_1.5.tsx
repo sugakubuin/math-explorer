@@ -82,7 +82,7 @@ export default function CrossProduct() {
             <p className="leading-relaxed">スカラー三重積の絶対値は、3つのベクトルが作る平行六面体の体積です。底面を <InlineMath math="\mathbf{b}, \mathbf{c}" /> の平行四辺形とすると、面積は <InlineMath math="\|\mathbf{b} \times \mathbf{c}\|" /> です。高さは、<InlineMath math="\mathbf{a}" /> を底面に垂直な方向 <InlineMath math="\mathbf{b} \times \mathbf{c}" /> へ射影した長さです。この2つの積が <InlineMath math="|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|" /> になります。</p>
 
             <ContentBox type="remark" title="物理に現れる外積">
-                <p>力 <InlineMath math="\mathbf{F}" /> が位置 <InlineMath math="\mathbf{r}" /> の点に働くときの力のモーメント（トルク）は <InlineMath math="\mathbf{r} \times \mathbf{F}" /> です。磁場の中を動く荷電粒子が受ける力も、外積で表されます。外積は3次元に特有の演算で、一般の次元への拡張は 3-11 多重線形代数学I の外積代数で扱います。</p>
+                <p>力 <InlineMath math="\mathbf{F}" /> が位置 <InlineMath math="\mathbf{r}" /> の点に働くときの力のモーメント（トルク）は <InlineMath math="\mathbf{r} \times \mathbf{F}" /> です。磁場の中を動く荷電粒子が受ける力も、外積で表されます。外積は3次元に特有の演算で、一般の次元への拡張は多重線形代数学の外積代数で扱います。</p>
             </ContentBox>
             <p className="leading-relaxed">次節では、内積と外積を使って、直線と平面を式で表します。</p>
 

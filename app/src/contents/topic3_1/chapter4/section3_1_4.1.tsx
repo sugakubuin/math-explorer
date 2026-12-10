@@ -71,11 +71,11 @@ export default function GreensTheoremStatement() {
             </ContentBox>
 
             <p>
-                グリーンの定理は 2-2 微分積分学II でも学びました。本章の位置づけと、定理の直感的な意味を述べておきます。
+                グリーンの定理は微分積分学でも現れる定理です。本章の位置づけと、定理の直感的な意味を述べておきます。
             </p>
 
             <ContentBox type="remark" title="小さな循環の総和としてのグリーンの定理">
-                <p>2-2 微分積分学II では、グリーンの定理を主に計算の道具として扱いました。本章では証明の細部（§4.2）、面積公式への応用（§4.3）、ベクトル場の言葉での解釈（§4.4）まで掘り下げます。定理の直感的な意味は次のとおりです。Proposition 1.3-2 より、<InlineMath math="\partial Q/\partial x - \partial P/\partial y" /> は小さな正方形のまわりの単位面積あたりの循環です。<InlineMath math="D" /> を小さな正方形に分割して循環を足し合わせると、隣り合う正方形の共通の辺は逆向きに2回たどられて打ち消し合い、外周 <InlineMath math="\partial D" /> に沿った循環だけが残ります。</p>
+                <p>グリーンの定理は、主に計算の道具として使われます。本章では証明の細部（§4.2）、面積公式への応用（§4.3）、ベクトル場の言葉での解釈（§4.4）まで掘り下げます。定理の直感的な意味は次のとおりです。Proposition 1.3-2 より、<InlineMath math="\partial Q/\partial x - \partial P/\partial y" /> は小さな正方形のまわりの単位面積あたりの循環です。<InlineMath math="D" /> を小さな正方形に分割して循環を足し合わせると、隣り合う正方形の共通の辺は逆向きに2回たどられて打ち消し合い、外周 <InlineMath math="\partial D" /> に沿った循環だけが残ります。</p>
 
             </ContentBox>
 

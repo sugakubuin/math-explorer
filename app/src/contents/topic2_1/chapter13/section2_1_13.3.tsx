@@ -92,7 +92,7 @@ export default function MatrixFunctions() {
 
 
             <ContentBox type="remark" title="行列関数と線形微分方程式">
-                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\displaystyle \sum_iP_i=I" /> により <InlineMath math="\displaystyle \sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式I（2-6）で扱う。</p>
+                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\displaystyle \sum_iP_i=I" /> により <InlineMath math="\displaystyle \sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式で扱う。</p>
             </ContentBox>
 
 

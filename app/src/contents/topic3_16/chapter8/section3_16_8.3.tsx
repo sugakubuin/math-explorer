@@ -38,7 +38,7 @@ export default function ExactSequencesAndSnakeLemma() {
             <p className="leading-relaxed">この性質は、hom 関手が極限（核）を保存すること（Theorem 5.4-1）の現れです。右端まで完全性が保たれるとは限りません。</p>
 
             <ContentBox type="example" title="Example 8.3-2 (全射が保たれない例)">
-                <p>Example 8.3-1 の列に <InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, -)" /> を施す。<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0" /> であり、<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2" /> である。したがって <InlineMath math="g_{\ast} \colon 0 \to \mathbb{Z}/2" /> は全射でない。このずれを測るのが Ext 関手である（5-13 ホモロジー代数）。</p>
+                <p>Example 8.3-1 の列に <InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, -)" /> を施す。<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0" /> であり、<InlineMath math="\mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}/2) \cong \mathbb{Z}/2" /> である。したがって <InlineMath math="g_{\ast} \colon 0 \to \mathbb{Z}/2" /> は全射でない。このずれを測るのが Ext 関手である（ホモロジー代数）。</p>
             </ContentBox>
             <p className="leading-relaxed">短完全系列を短完全系列に移す加法的な関手を<b>完全関手（exact functor）</b>といいます。</p>
 

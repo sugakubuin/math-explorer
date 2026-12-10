@@ -74,7 +74,7 @@ export default function LegendreCondition() {
             </p>
 
             <ContentBox type="remark" title="強化されたルジャンドル条件と凸性">
-                <p><InlineMath math="[a, b]" /> 全体で <InlineMath math="F_{u'u'} > 0" /> となる条件を<b>強化されたルジャンドル条件</b>と呼びます。これは、各点で <InlineMath math="F" /> が <InlineMath math="u'" /> の関数として狭義凸であることを意味します。凸性は、折れ点が生じないこと（Corollary 3.4-1）や、Chapter 5 のルジャンドル変換が可逆であることの鍵にもなります。凸関数とその双対（凸共役）の理論は、凸解析（4-5 凸解析）で体系的に扱います。</p>
+                <p><InlineMath math="[a, b]" /> 全体で <InlineMath math="F_{u'u'} > 0" /> となる条件を<b>強化されたルジャンドル条件</b>と呼びます。これは、各点で <InlineMath math="F" /> が <InlineMath math="u'" /> の関数として狭義凸であることを意味します。凸性は、折れ点が生じないこと（Corollary 3.4-1）や、Chapter 5 のルジャンドル変換が可逆であることの鍵にもなります。凸関数とその双対（凸共役）の理論は、凸解析で体系的に扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">

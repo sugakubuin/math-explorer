@@ -127,7 +127,7 @@ export default function LyapunovFunctionMethod() {
             </p>
 
             <ContentBox type="remark" title="リャプノフ関数の構成">
-                <p>力学系ではエネルギーが、化学反応や生態系では相対エントロピーに似た関数がリャプノフ関数の候補になります。一般的な構成法はありませんが、線形系では Theorem 3.3-2 の証明のように、リャプノフ方程式 <InlineMath math="A^TP + PA = -Q" />（<InlineMath math="Q" /> は正定値）を解けば系統的に得られます。この方程式は制御系の設計で基本的な役割を果たします（制御理論（A-12）で扱います）。</p>
+                <p>力学系ではエネルギーが、化学反応や生態系では相対エントロピーに似た関数がリャプノフ関数の候補になります。一般的な構成法はありませんが、線形系では Theorem 3.3-2 の証明のように、リャプノフ方程式 <InlineMath math="A^TP + PA = -Q" />（<InlineMath math="Q" /> は正定値）を解けば系統的に得られます。この方程式は制御系の設計で基本的な役割を果たします（制御理論で扱います）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§3.3 のまとめ">

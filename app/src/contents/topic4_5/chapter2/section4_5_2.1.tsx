@@ -2,158 +2,95 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ConvexFunctionsDefinitionAndExamples() {
+export default function ProjectionOntoConvexSets() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、凸解析の主役ともいえる「凸関数」の定義とその基本的な性質について学びます。凸関数は、そのグラフ上の任意の2点を結ぶ線分が、グラフの上側にあるような関数として直感的に理解されます。ここでは、その厳密な定義を与え、いくつかの具体的な例を確認したのち、凸関数が満たす重要な性質であるジェンセンの不等式について解説します。
-            </p>
+            <p className="leading-relaxed">点から集合への「いちばん近い点」は、いつ存在して、いつ1つに定まるでしょうか。閉凸集合ではつねにただ1つ存在します。この射影は、分離定理から最適化アルゴリズムまで、繰り返し使う道具になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">凸関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">最近傍点の存在と一意性</h2>
+            <p className="leading-relaxed">線形代数学では、部分空間への直交射影が基本的な道具です。これを閉凸集合に広げます。</p>
 
-            <p>
-                まずは凸関数の厳密な定義から始めましょう。関数の値域として正の無限大を許す「拡張実数値関数」を考えることで、定義域の制限を統一的に扱うことができます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.1-1 (凸関数)">
-                <p>
-                    関数 <InlineMath math="f: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> が<b>凸関数（convex function）</b>であるとは、任意の <InlineMath math="x, y \in \mathbb{R}^n" /> と <InlineMath math="\lambda \in [0, 1]" /> に対して、以下の不等式が成り立つことである。
-                </p>
-                <BlockMath math="f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)" />
-            </ContentBox>
-
-            <p>
-                さらに、この不等式がより強い形で成り立つ関数を狭義凸関数と呼びます。
-            </p>
-
-            <ContentBox type="definition" title="Definition 2.1-2 (狭義凸関数)">
-                <p>
-                    関数 <InlineMath math="f" /> が<b>狭義凸関数（strictly convex function）</b>であるとは、<InlineMath math="x \neq y" /> かつ <InlineMath math="0 < \lambda < 1" /> である限り、以下の厳密な不等式が成り立つことである。
-                </p>
-                <BlockMath math="f(\lambda x + (1-\lambda)y) < \lambda f(x) + (1-\lambda)f(y)" />
-            </ContentBox>
-
-            <p>
-                定義だけでは抽象的ですので、具体的な関数が凸関数の条件を満たすかどうかを確認してみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-1 (二次関数の凸性)">
-                <p>
-                    1変数の二次関数 <InlineMath math="f(x) = x^2" /> が凸関数であることを確認する。
-                    任意の <InlineMath math="x, y \in \mathbb{R}" /> と <InlineMath math="\lambda \in [0, 1]" /> に対して、右辺から左辺を引いた値を計算すると、
-                </p>
-                <BlockMath math="\begin{aligned} & \lambda f(x) + (1-\lambda)f(y) - f(\lambda x + (1-\lambda)y) \\ &= \lambda x^2 + (1-\lambda)y^2 - (\lambda x + (1-\lambda)y)^2 \\ &= \lambda x^2 + (1-\lambda)y^2 - \left( \lambda^2 x^2 + 2\lambda(1-\lambda)xy + (1-\lambda)^2 y^2 \right) \\ &= (\lambda - \lambda^2)x^2 + ((1-\lambda) - (1-\lambda)^2)y^2 - 2\lambda(1-\lambda)xy \\ &= \lambda(1-\lambda)x^2 + \lambda(1-\lambda)y^2 - 2\lambda(1-\lambda)xy \\ &= \lambda(1-\lambda)(x-y)^2 \end{aligned}" />
-                <p>
-                    <InlineMath math="\lambda \in [0, 1]" /> より <InlineMath math="\lambda(1-\lambda) \geq 0" /> であり、また <InlineMath math="(x-y)^2 \geq 0" /> であるから、全体として <InlineMath math="0" /> 以上となる。
-                    したがって、<InlineMath math="f(x) = x^2" /> は凸関数である。
-                    さらに、<InlineMath math="0 < \lambda < 1" /> かつ <InlineMath math="x \neq y" /> ならばこの値は真に正となるため、狭義凸関数でもある。
-                </p>
-            </ContentBox>
-
-            <p>
-                続いて、多変数の例としてノルム関数を見てみましょう。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-2 (ノルムの凸性)">
-                <p>
-                    ベクトル空間上の任意のノルム <InlineMath math="f(x) = \|x\|" /> は凸関数である。
-                    ノルムの満たすべき性質である三角不等式 <InlineMath math="\|a + b\| \leq \|a\| + \|b\|" /> と、絶対斉次性 <InlineMath math="\|ca\| = |c|\|a\|" /> を用いる。
-                    任意の <InlineMath math="x, y" /> と <InlineMath math="\lambda \in [0, 1]" /> に対して、
-                </p>
-                <BlockMath math="\begin{aligned} \|\lambda x + (1-\lambda)y\| &\leq \|\lambda x\| + \|(1-\lambda)y\| \\ & = \lambda\|x\| + (1-\lambda)\|y\| \end{aligned}" />
-                <p>
-                    が成り立つため、ノルムは凸関数である。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">ジェンセンの不等式</h2>
-
-            <p>
-                凸関数の定義は2点の凸結合に関するものでしたが、これを一般化して有限個の点の凸結合に関する不等式に拡張することができます。これをジェンセンの不等式と呼びます。
-            </p>
-
-            <ContentBox type="proposition" title="Proposition 2.1-1 (ジェンセンの不等式の有限版)">
-                <p>
-                    凸関数 <InlineMath math="f" /> と、<InlineMath math="\sum_{i=1}^n \lambda_i = 1" /> かつ <InlineMath math="\lambda_i \geq 0" /> を満たす重み <InlineMath math="\lambda_1, \dots, \lambda_n" />、および点 <InlineMath math="x_1, \dots, x_n" /> に対して、以下の不等式が成り立つ。
-                </p>
-                <BlockMath math="f\left(\sum_{i=1}^n \lambda_i x_i\right) \leq \sum_{i=1}^n \lambda_i f(x_i)" />
+            <ContentBox type="theorem" title="Theorem 2.1-1 (射影定理)">
+                <p><InlineMath math="C \subset \mathbb{R}^n" /> を空でない閉凸集合、<InlineMath math="x \in \mathbb{R}^n" /> とする。<InlineMath math="\|x - p\| = \inf_{y\in C}\|x - y\|" /> を満たす <InlineMath math="p \in C" /> がただ1つ存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    点数 <InlineMath math="n" /> に関する数学的帰納法で証明する。
-                </p>
-                <p>
-                    <InlineMath math="n=1" /> のときは自明であり、<InlineMath math="n=2" /> のときは凸関数の定義そのものである。
-                    <InlineMath math="n=k" /> のときに成り立つと仮定し、<InlineMath math="n=k+1" /> の場合を考える。
-                    <InlineMath math="\lambda_{k+1} = 1" /> の場合は自明であるため、<InlineMath math="\lambda_{k+1} < 1" /> とする。
-                </p>
-                <BlockMath math="\sum_{i=1}^{k+1} \lambda_i x_i = \lambda_{k+1} x_{k+1} + (1-\lambda_{k+1}) \sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} x_i"
-                />
-                <p>
-                    ここで、<InlineMath math="y = \sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} x_i" /> とおくと、凸関数の定義より、
-                </p>
-                <BlockMath math="f\left(\sum_{i=1}^{k+1} \lambda_i x_i\right) \leq \lambda_{k+1} f(x_{k+1}) + (1-\lambda_{k+1}) f(y)" />
-                <p>
-                    係数の和 <InlineMath math="\sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} = \frac{1 - \lambda_{k+1}}{1-\lambda_{k+1}} = 1" /> であるから、帰納法の仮定を <InlineMath math="y" /> に適用して、
-                </p>
-                <BlockMath math="f(y) = f\left(\sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} x_i\right) \leq \sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} f(x_i)" />
-                <p>
-                    これを前の不等式に代入すると、
-                </p>
-                <BlockMath math="\begin{aligned} &f\left(\sum_{i=1}^{k+1} \lambda_i x_i\right) \\ &\leq \lambda_{k+1} f(x_{k+1}) + (1-\lambda_{k+1}) \sum_{i=1}^k \frac{\lambda_i}{1-\lambda_{k+1}} f(x_i) \\ &= \sum_{i=1}^{k+1} \lambda_i f(x_i) \end{aligned}" />
-                <p>
-                    となり、<InlineMath math="n=k+1" /> のときも成り立つことが示された。
-                </p>
+                <p><InlineMath math="y_0 \in C" /> をとる。<InlineMath math="\|x - y\| \le \|x - y_0\|" /> を満たす <InlineMath math="y \in C" /> の全体は、空でない有界閉集合である。連続関数 <InlineMath math="y \mapsto \|x - y\|" /> はそこで最小値をとり、それが <InlineMath math="C" /> 全体での最小値になる。一意性を示す。<InlineMath math="p, q" /> がともに最小値 <InlineMath math="d" /> を与えるとする。平行四辺形の等式より</p>
+                <BlockMath math="\Bigl\|x - \frac{p+q}{2}\Bigr\|^2 = d^2 - \frac{\|p - q\|^2}{4}" />
+                <p>である。<InlineMath math="(p+q)/2 \in C" /> なので左辺は <InlineMath math="d^2" /> 以上であり、<InlineMath math="p = q" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">存在と一意性がわかったので、この点に名前をつけます。</p>
 
-            <p>
-                ジェンセンの不等式を用いると、古典的な有名な不等式を極めて簡潔に導出することができます。
-            </p>
-
-            <ContentBox type="example" title="Example 2.1-3 (指数関数のジェンセンの不等式)">
-                <p>
-                    指数関数 <InlineMath math="f(x) = e^x" /> は <InlineMath math="f''(x) = e^x > 0" /> であることから狭義凸関数である。
-                    これにジェンセンの不等式を適用し、<InlineMath math="\lambda_i = \frac{1}{n}" /> とおくと、
-                </p>
-                <BlockMath math="\exp\left( \frac{1}{n} \sum_{i=1}^n x_i \right) \leq \frac{1}{n} \sum_{i=1}^n \exp(x_i)" />
-                <p>
-                    ここで、<InlineMath math="a_i = \exp(x_i) > 0" /> とおくと、<InlineMath math="x_i = \log a_i" /> となる。これを代入すると、
-                </p>
-                <BlockMath math="\exp\left( \frac{1}{n} \sum_{i=1}^n \log a_i \right) \leq \frac{1}{n} \sum_{i=1}^n a_i" />
-                <p>
-                    左辺を整理すると、
-                </p>
-                <BlockMath math="\exp\left( \log \left( \prod_{i=1}^n a_i \right)^{\frac{1}{n}} \right) = \left( \prod_{i=1}^n a_i \right)^{\frac{1}{n}}" />
-                <p>
-                    したがって、以下の<b>相加相乗平均の不等式</b>が得られる。
-                </p>
-                <BlockMath math="\sqrt[n]{a_1 a_2 \dots a_n} \leq \frac{a_1 + a_2 + \dots + a_n}{n}" />
+            <ContentBox type="definition" title="Definition 2.1-1 (射影)">
+                <p>Theorem 2.1-1 の点 <InlineMath math="p" /> を <InlineMath math="x" /> の <InlineMath math="C" /> への<b>射影（projection）</b>といい、<InlineMath math="P_C(x)" /> と書く。距離 <InlineMath math="d_C(x) = \|x - P_C(x)\|" /> を<b>距離関数（distance function）</b>という。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="確率論におけるジェンセンの不等式">
-                <p>
-                    ジェンセンの不等式は、確率論I（3-7）においても極めて重要な役割を果たします。
-                    離散的な重み <InlineMath math="\lambda_i" /> を確率分布とみなすことで、確率変数 <InlineMath math="X" /> の期待値 <InlineMath math="E" /> を用いて
-                </p>
-                <BlockMath math="f(E[X]) \leq E[f(X)]" />
-                <p>
-                    という形で表現されます。これは連続的な確率分布に対しても成立し、情報理論におけるカルバック・ライブラー情報量の非負性の証明など、幅広い分野で本質的に用いられます。
-                </p>
+            <ContentBox type="example" title="Example 2.1-1 (球と箱への射影)">
+                <p>閉球 <InlineMath math="\{y \mid \|y\| \le r\}" /> では、<InlineMath math="\|x\| \le r" /> のとき <InlineMath math="P_C(x) = x" />、それ以外では <InlineMath math="P_C(x) = rx/\|x\|" /> である。箱 <InlineMath math="[0,1]^n" /> では、各成分を <InlineMath math="[0,1]" /> に切り詰めた点 <InlineMath math="\min(\max(x_i, 0), 1)" /> になる。後者は、<InlineMath math="\displaystyle \|x - y\|^2 = \sum(x_i - y_i)^2" /> を成分ごとに最小化すればわかる。</p>
             </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">変分不等式による特徴づけ</h2>
+            <p className="leading-relaxed">射影かどうかは、角度の条件で判定できます。<InlineMath math="x - p" /> と、<InlineMath math="p" /> から <InlineMath math="C" /> の点へ向かうベクトルが、鈍角か直角をなすという条件です。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.1-2 (射影の特徴づけ)">
+                <p><InlineMath math="p \in C" /> が <InlineMath math="P_C(x)" /> であることは、次の不等式がすべての <InlineMath math="y \in C" /> で成り立つことと同値である。</p>
+                <BlockMath math="\langle x - p, y - p\rangle \le 0" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="p = P_C(x)" /> とする。<InlineMath math="0 < t \le 1" /> に対し <InlineMath math="p + t(y - p) \in C" /> なので</p>
+                <BlockMath math="\begin{aligned} \|x - p\|^2 &\le \|x - p - t(y - p)\|^2 \\ &= \|x - p\|^2 - 2t\langle x - p, y - p\rangle \\ &\quad + t^2\|y - p\|^2 \end{aligned}" />
+                <p>である。整理して <InlineMath math="t" /> で割り、<InlineMath math="t \to 0" /> とすれば不等式を得る。逆に不等式が成り立てば</p>
+                <BlockMath math="\|x - y\|^2 \ge \|x - p\|^2 + \|y - p\|^2" />
+                <p>となるので、<InlineMath math="p" /> は最近傍点である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この判定法を使うと、射影の公式を確かめられます。</p>
+
+            <ContentBox type="example" title="Example 2.1-2 (半空間への射影)">
+                <p><InlineMath math="H = \{y \mid \langle a, y\rangle \le \beta\}" /> とする。<InlineMath math="\langle a, x\rangle > \beta" /> ならば</p>
+                <BlockMath math="P_H(x) = x - \frac{\langle a, x\rangle - \beta}{\|a\|^2}\,a" />
+                <p>である。右辺を <InlineMath math="p" /> とすると <InlineMath math="\langle a, p\rangle = \beta" /> で、<InlineMath math="y \in H" /> に対し <InlineMath math="x - p" /> は <InlineMath math="a" /> の正の定数倍なので <InlineMath math="\langle x - p, y - p\rangle \le 0" /> となる。</p>
+            </ContentBox>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">射影の非拡大性</h2>
+            <p className="leading-relaxed">2点を射影しても、距離は広がりません。さらに強い不等式が成り立ちます。</p>
+
+            <ContentBox type="theorem" title="Theorem 2.1-3 (射影の非拡大性)">
+                <p>任意の <InlineMath math="x, y" /> に対して、次の不等式が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\|P_C x - P_C y\|^2 \\ &\quad \le \langle x - y, P_C x - P_C y\rangle \end{aligned}" />
+                <p>とくに <InlineMath math="\|P_C x - P_C y\| \le \|x - y\|" /> である。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="p = P_C x" />、<InlineMath math="q = P_C y" /> とする。Theorem 2.1-2 より <InlineMath math="\langle x - p, q - p\rangle \le 0" /> と <InlineMath math="\langle y - q, p - q\rangle \le 0" /> が成り立つ。2式を足すと <InlineMath math="\langle (x - y) - (p - q), q - p\rangle \le 0" />、すなわち第1の不等式を得る。右辺にコーシー＝シュワルツの不等式を使えば後半が従う。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">第1の不等式をもつ写像を<b>堅非拡大（firmly nonexpansive）</b>といいます。Chapter 8 のアルゴリズムの収束は、この性質に支えられています。</p>
+
+            <ContentBox type="remark" title="射影が使えるアルゴリズム">
+                <p>射影が簡単に計算できる集合は、最適化で重宝されます。制約つき問題では、勾配の方向に進んでから制約集合へ射影する、という反復が基本になります。2つの凸集合の共通点を探すには、それぞれへの射影を交互に繰り返す方法があります。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>凸関数は、2点の凸結合における関数値が、それぞれの関数値の凸結合以下になる関数として定義される。</li>
-                    <li>ノルムや指数関数、特定の二次関数など、多くの基本的な関数が凸関数の性質を持つ。</li>
-                    <li>ジェンセンの不等式は凸関数の定義を有限個の点に一般化したものであり、相加相乗平均の不等式などの強力な不等式を導く。</li>
+                    <li>空でない閉凸集合への最近傍点はただ1つ存在する（Theorem 2.1-1）。</li>
+                    <li><InlineMath math="p = P_C x" /> は変分不等式 <InlineMath math="\langle x - p, y - p\rangle \le 0" /> で特徴づけられる（Theorem 2.1-2）。</li>
+                    <li>射影は堅非拡大で、とくに非拡大である（Theorem 2.1-3）。</li>
                 </ul>
             </ContentBox>
         </section>

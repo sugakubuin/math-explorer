@@ -125,7 +125,7 @@ export default function NormalApproximationApplications() {
             </p>
 
             <ContentBox type="remark" title="多次元の中心極限定理と統計への応用">
-                <p>中心極限定理は多次元にも拡張されます。平均ベクトル <InlineMath math="\boldsymbol{\mu}" />、共分散行列 <InlineMath math="\Sigma" /> の i.i.d. 確率ベクトルの列について、<InlineMath math="\sqrt{n}(\bar{\boldsymbol{X}}_n - \boldsymbol{\mu})" /> は多変量正規分布 <InlineMath math="\mathcal{N}(\boldsymbol{0}, \Sigma)" /> に分布収束します。証明は、任意の方向 <InlineMath math="\boldsymbol{a}" /> への射影 <InlineMath math="\boldsymbol{a}^\top\boldsymbol{X}_i" /> に 1 次元の中心極限定理を使い、多次元の特性関数の収束に帰着させる方法（クラメール＝ウォルドの方法）によります。これと、滑らかな関数による変換の極限分布を与えるデルタ法を組み合わせると、多くの推定量の漸近正規性が導かれます。検定や推定への体系的な応用は、数理統計学（4-20）で扱います。</p>
+                <p>中心極限定理は多次元にも拡張されます。平均ベクトル <InlineMath math="\boldsymbol{\mu}" />、共分散行列 <InlineMath math="\Sigma" /> の i.i.d. 確率ベクトルの列について、<InlineMath math="\sqrt{n}(\bar{\boldsymbol{X}}_n - \boldsymbol{\mu})" /> は多変量正規分布 <InlineMath math="\mathcal{N}(\boldsymbol{0}, \Sigma)" /> に分布収束します。証明は、任意の方向 <InlineMath math="\boldsymbol{a}" /> への射影 <InlineMath math="\boldsymbol{a}^\top\boldsymbol{X}_i" /> に 1 次元の中心極限定理を使い、多次元の特性関数の収束に帰着させる方法（クラメール＝ウォルドの方法）によります。これと、滑らかな関数による変換の極限分布を与えるデルタ法を組み合わせると、多くの推定量の漸近正規性が導かれます。検定や推定への体系的な応用は、数理統計学で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§9.3 のまとめ">

@@ -176,7 +176,7 @@ export default function ContinuousFunctions() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    ここでは方針のみを述べる。完全な証明は、有界閉区間のコンパクト性（2-5 位相空間論）または実数の完備性（2-3 実解析）を用いる。
+                    ここでは方針のみを述べる。完全な証明は、有界閉区間のコンパクト性（位相空間論）または実数の完備性（実解析）を用いる。
                 </p>
                 <p className="mt-2">
                     まず <InlineMath math="f([a,b])" /> が有界であることを示す。もし上に有界でなければ、
@@ -197,7 +197,7 @@ export default function ContinuousFunctions() {
 
             <p className="leading-relaxed">
                 方針に出てきた「有界閉区間の点列は収束部分列を持つ」は、ボルツァーノ＝ワイエルシュトラスの定理と呼ばれる実数の基本事実です。
-                1-2 微分積分学Iではこれを認めて使い、証明は 2-3 実解析に譲ります。
+                微分積分学ではこれを認めて使い、証明は実解析に譲ります。
             </p>
 
             <ContentBox type="example" title="Example 1.4-3">
@@ -226,7 +226,7 @@ export default function ContinuousFunctions() {
                 <p className="leading-relaxed">
                     <InlineMath math="f(x) = x" /> を <InlineMath math="(0,1)" /> 上で考えると、値は 1 にいくらでも近づきますが 1 には到達しません。
                     Theorem 1.4-1 の「閉区間」は、この逃げ場を塞ぐ条件です。
-                    位相空間の言葉では、これはコンパクト集合上の連続関数が最大値を持つ、という定理（2-5 位相空間論）の 1 次元版です。
+                    位相空間の言葉では、これはコンパクト集合上の連続関数が最大値を持つ、という定理（位相空間論）の 1 次元版です。
                 </p>
             </ContentBox>
 
@@ -297,7 +297,7 @@ export default function ContinuousFunctions() {
                 <p className="leading-relaxed">
                     階段関数のように途中で跳びがあると、飛び越えた高さは一度も実現されません。
                     中間値の定理は連続性なしには成り立たない、というのがこの対比です。
-                    逆に、中間値の性質だけでは連続性は出てきません（将来 2-3 実解析で扱う、やや病的な例があります）。
+                    逆に、中間値の性質だけでは連続性は出てきません（将来実解析で扱う、やや病的な例があります）。
                 </p>
             </ContentBox>
 

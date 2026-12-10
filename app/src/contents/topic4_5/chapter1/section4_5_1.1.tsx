@@ -5,124 +5,106 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ConvexSetsDefinitionAndExamples() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>本節では、凸解析における最も基本的な対象である「凸集合」について学びます。凸集合は、直感的には「へこみのない集合」であり、最適化問題において局所的最適解が大域的最適解に一致するという強力な性質を支える基盤となります。</p>
+            <p className="leading-relaxed">凸解析は、「くぼみのない集合」と「下に膨らんだ関数」を調べる分野です。最適化では、この性質があると局所的な情報から全体の結論が得られます。以下では、<InlineMath math="\mathbb{R}^n" /> に標準内積 <InlineMath math="\langle x, y\rangle" /> とノルム <InlineMath math="\|x\| = \sqrt{\langle x, x\rangle}" /> を与えて考えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">凸集合の定義</h2>
-
-            <p>まずは、凸集合を数学的に厳密に定義します。線分を含むという幾何学的な直感が、代数的な不等式としてどのように定式化されるかを見ていきましょう。</p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">線分条件による定義</h2>
+            <p className="leading-relaxed">2点を結ぶ線分がはみ出さない、という条件が出発点です。2点 <InlineMath math="x, y" /> を結ぶ線分は、<InlineMath math="(1-t)x + ty" />（<InlineMath math="0 \le t \le 1" />）の全体です。</p>
 
             <ContentBox type="definition" title="Definition 1.1-1 (凸集合)">
-                <p>
-                    <InlineMath math="\mathbb{R}^n" /> の部分集合 <InlineMath math="C" /> が<b>凸集合（convex set）</b>であるとは、任意の <InlineMath math="x, y \in C" /> と <InlineMath math="\lambda \in [0,1]" /> に対して、以下の条件が成り立つことである。
-                </p>
-                <BlockMath math="\lambda x + (1-\lambda)y \in C" />
+                <p>集合 <InlineMath math="C \subset \mathbb{R}^n" /> が、任意の <InlineMath math="x, y \in C" /> と <InlineMath math="t \in [0,1]" /> に対して</p>
+                <BlockMath math="(1-t)x + ty \in C" />
+                <p>を満たすとき、<InlineMath math="C" /> を<b>凸集合（convex set）</b>という。空集合も凸集合である。</p>
             </ContentBox>
 
-            <p>この定義は、集合内の任意の2点を結ぶ線分が、常にその集合内に完全に含まれることを意味しています。抽象的な定義を理解するために、いくつかの具体例を確認します。</p>
+            <ContentBox type="example" title="Example 1.1-1 (球は凸、円周は凸でない)">
+                <p>閉球 <InlineMath math="B = \{x \mid \|x\| \le r\}" /> は凸である。実際、<InlineMath math="x, y \in B" /> ならば三角不等式より <InlineMath math="\|(1-t)x + ty\| \le (1-t)r + tr = r" /> となる。一方、<InlineMath math="\mathbb{R}^2" /> の単位円周は凸でない。<InlineMath math="(1,0)" /> と <InlineMath math="(-1,0)" /> の中点は原点で、円周上にない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">定義から、凸性は共通部分と線形な操作で保たれます。複雑な凸集合は、この2つで組み立てられます。</p>
 
-            <ContentBox type="example" title="Example 1.1-1">
-                <p>
-                    半空間 <InlineMath math="C = \{x \in \mathbb{R}^n \mid \langle a, x \rangle \leq b\}" /> が凸集合であることを確認する。ただし <InlineMath math="a \in \mathbb{R}^n" /> はゼロでないベクトル、<InlineMath math="b \in \mathbb{R}" /> である。
-                </p>
-                <p>
-                    任意の <InlineMath math="x, y \in C" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。これらは <InlineMath math="\langle a, x \rangle \leq b" /> および <InlineMath math="\langle a, y \rangle \leq b" /> を満たす。<InlineMath math="z = \lambda x + (1-\lambda)y" /> とおくと、
-                </p>
-                <BlockMath math="\begin{aligned} \langle a, z \rangle &= \langle a, \lambda x + (1-\lambda)y \rangle \\ &= \lambda \langle a, x \rangle + (1-\lambda)\langle a, y \rangle \\ &\leq \lambda b + (1-\lambda)b \\ &= b \end{aligned}" />
-                <p>
-                    したがって <InlineMath math="z \in C" /> となり、半空間 <InlineMath math="C" /> は凸集合である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.1-1 (凸性を保つ操作)">
+                <p>(1) 凸集合の任意の族の共通部分は凸である。</p>
+                <p>(2) アフィン写像 <InlineMath math="\Phi(x) = Ax + b" /> による凸集合の像と逆像は凸である。</p>
+                <p>(3) <InlineMath math="C, D" /> が凸ならば、直積 <InlineMath math="C \times D" /> と、和 <InlineMath math="C + D = \{x + y \mid x \in C, y \in D\}" /> は凸である。</p>
             </ContentBox>
 
-            <p>次に、距離に関する基本的な集合である球（閉球）の凸性を確かめます。</p>
+            <ContentBox type="proof" title="Proof">
+                <p>(1) 2点が共通部分に属すれば、線分は各集合に含まれる。</p>
+                <p>(2) <InlineMath math="\Phi((1-t)x + ty) = (1-t)\Phi(x) + t\Phi(y)" /> である。この等式から、像の2点を結ぶ線分は像に、逆像の2点を結ぶ線分は逆像に含まれる。</p>
+                <p>(3) 直積は成分ごとに定義を確かめればよい。和は、線形写像 <InlineMath math="(x,y) \mapsto x + y" /> による直積の像なので (2) より凸である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">3点以上の「重みつき平均」も、凸集合から出ません。係数が非負で和が <InlineMath math="1" /> の線形結合 <InlineMath math="\displaystyle \sum \lambda_i x_i" /> を、<InlineMath math="x_1, \ldots, x_m" /> の<b>凸結合（convex combination）</b>といいます。</p>
 
-            <ContentBox type="example" title="Example 1.1-2">
-                <p>
-                    原点を中心とする半径 <InlineMath math="r" /> の閉球 <InlineMath math="B(0, r) = \{x \in \mathbb{R}^n \mid \|x\| \leq r\}" /> が凸集合であることを確認する。
-                </p>
-                <p>
-                    任意の <InlineMath math="x, y \in B(0, r)" /> と <InlineMath math="\lambda \in [0,1]" /> をとる。<InlineMath math="\|x\| \leq r" /> と <InlineMath math="\|y\| \leq r" /> が成り立つ。ノルムの三角不等式および斉次性より、
-                </p>
-                <BlockMath math="\begin{aligned} \|\lambda x + (1-\lambda)y\| &\leq \|\lambda x\| + \|(1-\lambda)y\| \\ &= \lambda \|x\| + (1-\lambda)\|y\| \\ &\leq \lambda r + (1-\lambda)r \\ &= r \end{aligned}" />
-                <p>
-                    したがって <InlineMath math="\lambda x + (1-\lambda)y \in B(0, r)" /> であり、閉球は凸集合である。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.1-2 (凸結合に関する閉性)">
+                <p><InlineMath math="C" /> が凸ならば、<InlineMath math="C" /> の有限個の点の凸結合はすべて <InlineMath math="C" /> に属する。</p>
             </ContentBox>
 
-            <p>一方で、凸ではない集合の例も見ておきましょう。</p>
-
-            <ContentBox type="example" title="Example 1.1-3">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> における単位円周 <InlineMath math="C = \{x \in \mathbb{R}^2 \mid \|x\| = 1\}" /> は凸集合ではない。
-                </p>
-                <p>
-                    なぜなら、<InlineMath math="x = (1, 0) \in C" /> と <InlineMath math="y = (-1, 0) \in C" /> をとったとき、<InlineMath math="\lambda = 1/2" /> に対する凸結合（中点）は <InlineMath math="(1/2)x + (1/2)y = (0, 0)" /> となるが、<InlineMath math="\|(0,0)\| = 0 \neq 1" /> なので、この中点は <InlineMath math="C" /> に含まれないからである。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p>点の個数 <InlineMath math="m" /> に関する帰納法で示す。<InlineMath math="m \le 2" /> は定義である。<InlineMath math="m" /> 個の凸結合で <InlineMath math="\lambda_m < 1" /> のとき、</p>
+                <BlockMath math="\sum_{i=1}^m \lambda_i x_i = (1-\lambda_m)\,y + \lambda_m x_m" />
+                <p>と書ける。ただし <InlineMath math="y" /> は、<InlineMath math="x_1, \ldots, x_{m-1}" /> を係数 <InlineMath math="\lambda_i/(1-\lambda_m)" /> で結合した点である。帰納法の仮定より <InlineMath math="y \in C" /> なので、右辺は <InlineMath math="C" /> に属する。<InlineMath math="\lambda_m = 1" /> の場合は <InlineMath math="x_m" /> そのものである。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">多面体と錐</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">半空間と多面体</h2>
+            <p className="leading-relaxed">もっとも基本的な凸集合は、1次不等式で定まる集合です。</p>
 
-            <p>凸集合の中でも、特に最適化理論で重要となるのが「多面体」と「錐（すい）」です。線形計画問題や錐計画問題など、制約条件として頻繁に登場します。</p>
-
-            <ContentBox type="definition" title="Definition 1.1-2 (多面体)">
-                <p>
-                    有限個の半空間の共通部分として表される集合を<b>多面体（polyhedron）</b>と呼ぶ。すなわち、ある行列 <InlineMath math="A \in \mathbb{R}^{m \times n}" /> とベクトル <InlineMath math="b \in \mathbb{R}^m" /> を用いて、次のように表される集合である。
-                </p>
-                <BlockMath math="P = \{x \in \mathbb{R}^n \mid Ax \leq b\}" />
+            <ContentBox type="definition" title="Definition 1.1-2 (超平面・半空間・多面体)">
+                <p><InlineMath math="a \ne 0" /> と <InlineMath math="\beta \in \mathbb{R}" /> に対し、<InlineMath math="\{x \mid \langle a, x\rangle = \beta\}" /> を<b>超平面（hyperplane）</b>、<InlineMath math="\{x \mid \langle a, x\rangle \le \beta\}" /> を閉<b>半空間（half-space）</b>という。有限個の閉半空間の共通部分を<b>多面体（polyhedron）</b>、または凸多面体という。</p>
             </ContentBox>
 
-            <p>半空間の共通部分であるため、多面体もまた凸集合となります。</p>
+            <ContentBox type="example" title="Example 1.1-2 (三角形と単体)">
+                <p><InlineMath math="x_1 \ge 0" />、<InlineMath math="x_2 \ge 0" />、<InlineMath math="x_1 + x_2 \le 1" /> は、<InlineMath math="\mathbb{R}^2" /> の三角形を定める多面体である。一般に</p>
+                <BlockMath math="\Delta_n = \Bigl\{x \in \mathbb{R}^n \Bigm| x_i \ge 0,\ \sum x_i = 1\Bigr\}" />
+                <p>を<b>確率単体（probability simplex）</b>という。等式は2つの不等式で表せるので、これも多面体である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">多面体は、行列 <InlineMath math="A" /> とベクトル <InlineMath math="b" /> を使って <InlineMath math="\{x \mid Ax \le b\}" /> と書けます。ここでベクトルの不等号は成分ごとの不等号です。半空間は凸なので、Proposition 1.1-1 (1) より多面体は凸です。</p>
 
-            <ContentBox type="example" title="Example 1.1-4">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> の三角形（内部を含む）は多面体として表現できる。例えば、頂点が <InlineMath math="(0,0), (1,0), (0,1)" /> の三角形 <InlineMath math="T" /> は、以下の3つの半空間の共通部分である。
-                </p>
-                <BlockMath math="\begin{aligned} x &\geq 0 \\ y &\geq 0 \\ x + y &\leq 1 \end{aligned}" />
-                <p>
-                    各半空間は Example 1.1-1 で見たように凸集合であり、凸集合の任意の共通部分はまた凸集合となるため、この三角形 <InlineMath math="T" /> も凸集合である。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">錐と凸錐</h2>
+            <p className="leading-relaxed">原点から出る半直線でできた集合も、重要な役割を果たします。</p>
+
+            <ContentBox type="definition" title="Definition 1.1-3 (錐・凸錐)">
+                <p>空でない集合 <InlineMath math="K \subset \mathbb{R}^n" /> が、任意の <InlineMath math="x \in K" /> と <InlineMath math="\lambda \ge 0" /> に対して <InlineMath math="\lambda x \in K" /> を満たすとき、<InlineMath math="K" /> を<b>錐（cone）</b>という。凸な錐を<b>凸錐（convex cone）</b>という。</p>
             </ContentBox>
 
-            <p>続いて、原点から放射状に広がる性質を持つ「錐」を定義します。</p>
+            <ContentBox type="example" title="Example 1.1-3 (代表的な凸錐)">
+                <p>非負象限 <InlineMath math="\mathbb{R}^n_+ = \{x \mid x_i \ge 0\}" /> は凸錐である。<b>2次錐（second-order cone）</b> <InlineMath math="\{(x, t) \in \mathbb{R}^{n} \times \mathbb{R} \mid \|x\| \le t\}" /> も凸錐である。また、実対称行列の空間で半正定値行列の全体は、<InlineMath math="\langle Xv, v\rangle \ge 0" /> が非負係数の和で保たれるので凸錐である。一方、<InlineMath math="\mathbb{R}^2" /> の2本の座標軸の和集合は、錐だが凸でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">凸な錐は、和で閉じる錐として特徴づけられます。</p>
 
-            <ContentBox type="definition" title="Definition 1.1-3 (錐)">
-                <p>
-                    部分集合 <InlineMath math="C \subseteq \mathbb{R}^n" /> が<b>錐（cone）</b>であるとは、任意の <InlineMath math="x \in C" /> と <InlineMath math="\lambda \geq 0" /> に対して、
-                </p>
-                <BlockMath math="\lambda x \in C" />
-                <p>
-                    が成り立つことである。
-                </p>
+            <ContentBox type="proposition" title="Proposition 1.1-3 (凸錐の特徴づけ)">
+                <p>錐 <InlineMath math="K" /> が凸であることと、<InlineMath math="K + K \subset K" /> であることは同値である。</p>
             </ContentBox>
 
-            <p>錐が必ずしも凸集合であるとは限りませんが、最適化などで扱う多くの場合、錐でありかつ凸である「凸錐」を考えます。</p>
-
-            <ContentBox type="example" title="Example 1.1-5">
-                <p>
-                    <InlineMath math="\mathbb{R}^2" /> における第1象限 <InlineMath math="C = \{(x,y) \in \mathbb{R}^2 \mid x \geq 0, y \geq 0\}" /> は錐である。
-                </p>
-                <p>
-                    実際、任意の <InlineMath math="(x,y) \in C" /> と <InlineMath math="\lambda \geq 0" /> に対して、<InlineMath math="\lambda x \geq 0" /> かつ <InlineMath math="\lambda y \geq 0" /> となるため、<InlineMath math="\lambda(x,y) \in C" /> である。さらに、この集合は多面体でもあるため、凸集合の性質も満たす（凸錐である）。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="K" /> が凸ならば、<InlineMath math="x, y \in K" /> に対し <InlineMath math="x + y = 2\cdot\frac{x+y}{2}" /> は <InlineMath math="K" /> に属する。逆に <InlineMath math="K + K \subset K" /> ならば、<InlineMath math="(1-t)x" /> と <InlineMath math="ty" /> は錐の性質より <InlineMath math="K" /> に属するので、その和も <InlineMath math="K" /> に属する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            <ContentBox type="remark" title="凸錐について">
-                <p>
-                    錐であり、かつ凸集合でもある集合を<b>凸錐（convex cone）</b>と呼びます。本節で紹介した半正定値錐や、後ほど学ぶ極錐などはすべて凸錐です。凸錐は非負結合に対して閉じているという特徴があり、錐計画問題（Cone Programming）などの現代的な最適化理論において中心的な役割を果たします。
-                </p>
+            <ContentBox type="remark" title="凸性が効く理由">
+                <p>凸集合では、2点を結ぶ線分に沿って移動しても集合から出ません。そのため、ある点がそれ以上改善できるかどうかを、近くの点を調べるだけで判定できます。最適化で「凸問題は解きやすい」と言われるのは、この性質があるからです。</p>
             </ContentBox>
-
-            <p>次節では、与えられた集合から凸集合を生成する「凸包」や、凸錐に双対的な概念である「極錐」について掘り下げていきます。</p>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>集合が凸であるとは、任意の2点を結ぶ線分がその集合に含まれること（<InlineMath math="\lambda x + (1-\lambda)y \in C" />）である。</li>
-                    <li>半空間や閉球は凸集合の代表的な例である。</li>
-                    <li>有限個の半空間の共通部分で表される集合を多面体と呼び、これも凸集合となる。</li>
-                    <li>非負のスカラー倍について閉じている集合を錐と呼び、錐かつ凸であるものを凸錐という。</li>
+                    <li>凸集合は、任意の2点を結ぶ線分を含む集合である（Definition 1.1-1）。</li>
+                    <li>凸性は共通部分、アフィン写像の像と逆像、直積、和で保たれる（Proposition 1.1-1）。</li>
+                    <li>多面体は有限個の閉半空間の共通部分である（Definition 1.1-2）。</li>
+                    <li>凸錐は、和と非負定数倍で閉じた集合である（Proposition 1.1-3）。</li>
                 </ul>
             </ContentBox>
         </section>

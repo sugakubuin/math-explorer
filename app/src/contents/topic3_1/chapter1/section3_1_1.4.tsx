@@ -29,7 +29,7 @@ export default function VectorCalculusIdentities() {
             <ContentBox type="proof" title="Proof">
                 <p>外積の定義より</p>
                 <BlockMath math="\begin{aligned} \mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) &= A_1(B_2 C_3 - B_3 C_2) + A_2(B_3 C_1 - B_1 C_3) \\ &\quad + A_3(B_1 C_2 - B_2 C_1) \end{aligned}" />
-                <p className="mt-2">であり、これは右辺の行列式の第1行に関する余因子展開に一致する。行を <InlineMath math="(\mathbf{A}, \mathbf{B}, \mathbf{C}) \to (\mathbf{B}, \mathbf{C}, \mathbf{A})" /> と巡回させる置換は、2回の行の入れ替えで実現できる偶置換なので、行列式の値は変わらない（1-1 線形代数学I）。よって3つの表示は等しい。</p>
+                <p className="mt-2">であり、これは右辺の行列式の第1行に関する余因子展開に一致する。行を <InlineMath math="(\mathbf{A}, \mathbf{B}, \mathbf{C}) \to (\mathbf{B}, \mathbf{C}, \mathbf{A})" /> と巡回させる置換は、2回の行の入れ替えで実現できる偶置換なので、行列式の値は変わらない（線形代数学）。よって3つの表示は等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -98,7 +98,7 @@ export default function VectorCalculusIdentities() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="\nabla f = (f_x, f_y, f_z)" /> の回転の第1成分は <InlineMath math="\partial f_z/\partial y - \partial f_y/\partial z = f_{zy} - f_{yz}" /> である。<InlineMath math="f" /> は <InlineMath math="C^2" /> 級なので2階偏導関数は微分の順序によらず（2-3 実解析）、この値は <InlineMath math="0" /> である。第2・第3成分も <InlineMath math="f_{xz} - f_{zx} = 0" />、<InlineMath math="f_{yx} - f_{xy} = 0" /> である。</p>
+                <p>(1) <InlineMath math="\nabla f = (f_x, f_y, f_z)" /> の回転の第1成分は <InlineMath math="\partial f_z/\partial y - \partial f_y/\partial z = f_{zy} - f_{yz}" /> である。<InlineMath math="f" /> は <InlineMath math="C^2" /> 級なので2階偏導関数は微分の順序によらず（実解析）、この値は <InlineMath math="0" /> である。第2・第3成分も <InlineMath math="f_{xz} - f_{zx} = 0" />、<InlineMath math="f_{yx} - f_{xy} = 0" /> である。</p>
                 <p className="mt-2">(2) 回転の定義より</p>
                 <BlockMath math="\begin{aligned} \mathrm{div}(\mathrm{rot}\,\mathbf{F}) &= \frac{\partial}{\partial x}\left(\frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}\right) \\ &\quad + \frac{\partial}{\partial y}\left(\frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}\right) + \frac{\partial}{\partial z}\left(\frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}\right) \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="F_3" /> を含む項は <InlineMath math="\partial^2 F_3/\partial x\partial y - \partial^2 F_3/\partial y\partial x = 0" /> であり、<InlineMath math="F_1" />、<InlineMath math="F_2" /> を含む項も同様に打ち消し合う。</p>
@@ -264,7 +264,7 @@ export default function VectorCalculusIdentities() {
             </p>
 
             <ContentBox type="remark" title="ラプラシアンと偏微分方程式">
-                <p>静電ポテンシャルは電荷のない所でラプラス方程式 <InlineMath math="\Delta\phi = 0" /> を、電荷密度 <InlineMath math="\rho" /> のある所でポアソン方程式 <InlineMath math="\Delta\phi = -\rho/\varepsilon_0" /> をみたします。熱方程式 <InlineMath math="\partial u/\partial t = \kappa\Delta u" /> や波動方程式 <InlineMath math="\partial^2 u/\partial t^2 = c^2\Delta u" /> にもラプラシアンが現れます。これらの方程式の解法は微分方程式II（3-5）で扱います。Chapter 2 では、ラプラシアンを円柱座標や球座標で表す公式を導きます。</p>
+                <p>静電ポテンシャルは電荷のない所でラプラス方程式 <InlineMath math="\Delta\phi = 0" /> を、電荷密度 <InlineMath math="\rho" /> のある所でポアソン方程式 <InlineMath math="\Delta\phi = -\rho/\varepsilon_0" /> をみたします。熱方程式 <InlineMath math="\partial u/\partial t = \kappa\Delta u" /> や波動方程式 <InlineMath math="\partial^2 u/\partial t^2 = c^2\Delta u" /> にもラプラシアンが現れます。これらの方程式の解法は微分方程式で扱います。Chapter 2 では、ラプラシアンを円柱座標や球座標で表す公式を導きます。</p>
 
             </ContentBox>
 

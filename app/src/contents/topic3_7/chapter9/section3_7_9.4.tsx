@@ -86,7 +86,7 @@ export default function BerryEsseenTheorem() {
             <ContentBox type="remark" title="エッジワース展開による補正">
                 <p>3 次のキュムラント <InlineMath math="\kappa_3 = E[(X_1 - \mu)^3]/\sigma^3" />（歪度）を使うと、分布関数はより精密に</p>
                 <BlockMath math="F_n(x) \approx \Phi(x) - \frac{\kappa_3}{6\sqrt{n}}(x^2 - 1)\phi(x)" />
-                <p>と近似されます（<InlineMath math="\phi" /> は標準正規分布の密度）。これを<b>エッジワース展開</b>といい、Example 9.2-3 の誤差項 <InlineMath math="-it^3/(3\sqrt{n})" /> に対応しています。指数分布では <InlineMath math="\kappa_3 = 2" /> なので、<InlineMath math="x = 0" /> での補正は <InlineMath math="\phi(0)/30 \approx 0.0133" /> となり、Example 9.4-2 の実際の誤差とよく一致します。格子分布では、連続性補正にあたる別の補正項も必要です。エッジワース展開やブートストラップによる精度の改善は、数理統計学（4-20）で扱います。</p>
+                <p>と近似されます（<InlineMath math="\phi" /> は標準正規分布の密度）。これを<b>エッジワース展開</b>といい、Example 9.2-3 の誤差項 <InlineMath math="-it^3/(3\sqrt{n})" /> に対応しています。指数分布では <InlineMath math="\kappa_3 = 2" /> なので、<InlineMath math="x = 0" /> での補正は <InlineMath math="\phi(0)/30 \approx 0.0133" /> となり、Example 9.4-2 の実際の誤差とよく一致します。格子分布では、連続性補正にあたる別の補正項も必要です。エッジワース展開やブートストラップによる精度の改善は、数理統計学で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§9.4 のまとめ">

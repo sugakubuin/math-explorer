@@ -2,149 +2,101 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function SubdifferentialSumRule() {
+export default function ProperConvexFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                本節では、凸関数に対する劣微分の計算において最も基本的な規則の一つである「和の公式」について解説します。微分の世界では関数の和の微分は微分の和になりますが、劣微分の場合は集合の和となるため、常に等号が成り立つとは限りません。どのような条件のもとで等号が成立するのかを詳しく見ていきましょう。
-            </p>
+            <p className="leading-relaxed">値 <InlineMath math="\pm\infty" /> を許すと便利ですが、扱いを誤ると式が意味を失います。ここでは、使ってよい関数の範囲をはっきりさせます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">和の公式の包含関係</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">有効定義域と真の凸関数</h2>
+            <p className="leading-relaxed">以下では <InlineMath math="f : \mathbb{R}^n \to [-\infty, +\infty]" /> とし、エピグラフが凸のとき凸関数と呼びます。</p>
 
-            <p>
-                まず、2つの凸関数の和の劣微分が、それぞれの劣微分の和集合を常に含むという基本的な包含関係を示します。
-            </p>
+            <ContentBox type="definition" title="Definition 3.3-1 (有効定義域・真の凸関数)">
+                <p><InlineMath math="\mathrm{dom}\,f = \{x \mid f(x) < +\infty\}" /> を<b>有効定義域（effective domain）</b>という。<InlineMath math="\mathrm{dom}\,f \ne \emptyset" /> で、<InlineMath math="f" /> が値 <InlineMath math="-\infty" /> をとらないとき、<InlineMath math="f" /> は<b>真（proper）</b>であるという。真の凸関数を真凸関数という。</p>
+            </ContentBox>
 
-            <ContentBox type="proposition" title={<span>Proposition 3.3-1 (包含関係)</span>}>
-                <p>
-                    任意の凸関数 <InlineMath math="f, g: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> と点 <InlineMath math="x \in \mathbb{R}^n" /> に対して、以下の包含関係が成り立つ。
-                </p>
-                <BlockMath math="\partial f(x) + \partial g(x) \subseteq \partial(f+g)(x)" />
+            <ContentBox type="example" title="Example 3.3-1 (対数障壁)">
+                <p><InlineMath math="x > 0" /> で <InlineMath math="f(x) = -\log x" />、<InlineMath math="x \le 0" /> で <InlineMath math="+\infty" /> とすると、<InlineMath math="f" /> は真凸関数で <InlineMath math="\mathrm{dom}\,f = (0,\infty)" /> である。<InlineMath math="x > 0" /> で <InlineMath math="-\infty" />、<InlineMath math="x = 0" /> で <InlineMath math="0" />、<InlineMath math="x < 0" /> で <InlineMath math="+\infty" /> とする関数は凸だが、真でない。</p>
+            </ContentBox>
+            <p className="leading-relaxed">有効定義域は、エピグラフを <InlineMath math="x" /> 座標に射影したものなので凸集合です。真でない凸関数は、非常に特殊な形をしています。</p>
+
+            <ContentBox type="proposition" title="Proposition 3.3-1 (真でない凸関数)">
+                <p>凸関数 <InlineMath math="f" /> がある点で <InlineMath math="-\infty" /> をとるならば、<InlineMath math="\mathrm{ri}(\mathrm{dom}\,f)" /> のすべての点で <InlineMath math="f = -\infty" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    <InlineMath math="u \in \partial f(x)" /> および <InlineMath math="v \in \partial g(x)" /> を任意にとる。劣勾配の定義より、任意の <InlineMath math="y \in \mathbb{R}^n" /> に対して以下の不等式が成り立つ。
-                </p>
-                <BlockMath math="f(y) \geq f(x) + \langle u, y - x \rangle" />
-                <BlockMath math="g(y) \geq g(x) + \langle v, y - x \rangle" />
-                <p>
-                    これら2つの不等式を辺々足し合わせると、
-                </p>
-                <BlockMath math="(f+g)(y) \geq (f+g)(x) + \langle u + v, y - x \rangle" />
-                <p>
-                    が得られる。これは <InlineMath math="u + v" /> が関数 <InlineMath math="f+g" /> の点 <InlineMath math="x" /> における劣勾配であることを意味している。したがって、<InlineMath math="u + v \in \partial(f+g)(x)" /> であり、<InlineMath math="\partial f(x) + \partial g(x) \subseteq \partial(f+g)(x)" /> が示された。
-                </p>
+                <p><InlineMath math="f(x_0) = -\infty" />、<InlineMath math="x \in \mathrm{ri}(\mathrm{dom}\,f)" /> とする。Theorem 1.4-2 より、<InlineMath math="x" /> は <InlineMath math="x_0" /> と、ある <InlineMath math="y \in \mathrm{dom}\,f" /> を結ぶ開線分上にある。<InlineMath math="x = (1-t)x_0 + ty" />、<InlineMath math="t < 1" /> とする。任意の <InlineMath math="M > 0" /> に対し <InlineMath math="(x_0, -M) \in \mathrm{epi}\,f" /> なので、<InlineMath math="r \ge f(y)" /> をとると <InlineMath math="f(x) \le -(1-t)M + tr" /> となる。<InlineMath math="M" /> は任意なので <InlineMath math="f(x) = -\infty" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">したがって、相対的内部の1点で有限な凸関数は真です。この事実は Chapter 6 の双対定理で使います。</p>
+
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">閉真凸関数</h2>
+            <p className="leading-relaxed">理論がもっともよく働くのは、次のクラスです。</p>
+
+            <ContentBox type="definition" title="Definition 3.3-2 (閉真凸関数)">
+                <p>下半連続な真凸関数を<b>閉真凸関数（closed proper convex function）</b>という。<InlineMath math="\mathbb{R}^n" /> 上の閉真凸関数の全体を <InlineMath math="\Gamma_0(\mathbb{R}^n)" /> と書く。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 3.3-2 (閉でない真凸関数)">
+                <p><InlineMath math="[-1,1]" /> の内部で <InlineMath math="0" />、<InlineMath math="x = \pm1" /> で <InlineMath math="1" />、外で <InlineMath math="+\infty" /> の関数は真凸だが下半連続でない。<InlineMath math="x = \pm1" /> の値を <InlineMath math="0" /> に直すと <InlineMath math="\Gamma_0(\mathbb{R})" /> に属する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">閉真凸関数は、下からアフィン関数でおさえられます。これは共役関数を定義するときの土台になります。</p>
+
+            <ContentBox type="theorem" title="Theorem 3.3-1 (アフィン下界の存在)">
+                <p><InlineMath math="f \in \Gamma_0(\mathbb{R}^n)" />、<InlineMath math="x_0 \in \mathrm{dom}\,f" />、<InlineMath math="\alpha < f(x_0)" /> とする。このとき、アフィン関数 <InlineMath math="\ell" /> で、<InlineMath math="\ell \le f" /> かつ <InlineMath math="\ell(x_0) > \alpha" /> となるものがある。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="(x_0, \alpha)" /> は閉凸集合 <InlineMath math="\mathrm{epi}\,f" /> に属さない。Theorem 2.2-1 より、<InlineMath math="(a, s)" /> と <InlineMath math="\gamma" /> で、すべての <InlineMath math="(x,t) \in \mathrm{epi}\,f" /> で</p>
+                <BlockMath math="\langle a, x\rangle + st \le \gamma < \langle a, x_0\rangle + s\alpha" />
+                <p>となるものがある。<InlineMath math="t" /> はいくらでも大きくできるので <InlineMath math="s \le 0" /> である。<InlineMath math="s = 0" /> とすると、<InlineMath math="x = x_0" /> で矛盾する。よって <InlineMath math="s = -1" /> と正規化でき、<InlineMath math="\ell(x) = \langle a, x\rangle - \gamma" /> が条件を満たす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>
-                この包含関係は常に成り立ちますが、実際の計算においては等号が成り立つかどうかが重要になります。以下に等号が成り立つ簡単な例を示します。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-1">
-                <p>
-                    <InlineMath math="f(x) = x^2" />、<InlineMath math="g(x) = |x|" /> の場合を考える。点 <InlineMath math="x = 0" /> における劣微分を計算する。
-                </p>
-                <p>
-                    それぞれの劣微分は <InlineMath math="\partial f(0) = \{0\}" />、<InlineMath math="\partial g(0) = [-1, 1]" /> である。したがって、その和集合は
-                </p>
-                <BlockMath math="\partial f(0) + \partial g(0) = \{0\} + [-1, 1] = [-1, 1]" />
-                <p>
-                    となる。一方で、<InlineMath math="h(x) = x^2 + |x|" /> の <InlineMath math="x = 0" /> における劣微分を直接計算すると、任意の <InlineMath math="y" /> について
-                </p>
-                <BlockMath math="y^2 + |y| \geq h(0) + u(y - 0) = uy" />
-                <p>
-                    を満たす <InlineMath math="u" /> を求めることになる。<InlineMath math="y^2 \geq 0" /> であるため、<InlineMath math="|y| \geq uy" /> すなわち <InlineMath math="u \in [-1, 1]" /> であればこの不等式は成立する。また <InlineMath math="y \to 0" /> とすると <InlineMath math="u \in [-1, 1]" /> が必要であることもわかる。したがって
-                </p>
-                <BlockMath math="\partial(f+g)(0) = [-1, 1]" />
-                <p>
-                    となり、<InlineMath math="\partial f(0) + \partial g(0) = \partial(f+g)(0)" /> が成り立っている。
-                </p>
-            </ContentBox>
-
-            <p>
-                Example 3.3-1 のように等号が成り立つ状況は非常に有用です。では、常に等号が成り立つのでしょうか。次項では等号を保証するための強力な定理であるモロー-ロカフェラーの定理を紹介します。
-            </p>
-
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">和の公式の等号条件</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">関数の演算</h2>
+            <p className="leading-relaxed">凸性は、次の操作で保たれます。とくに第3の下限をとる操作は、双対性の議論の中心になります。</p>
 
-            <p>
-                劣微分の和の公式において等号が成立するためには、それぞれの関数の有効定義域（関数の値が <InlineMath math="+\infty" /> とならない領域）が「十分に重なっている」必要があります。これを厳密に表現したのが制約想定（qualification condition）と呼ばれる条件です。
-            </p>
-
-            <ContentBox type="theorem" title="Theorem 3.3-1 (モロー-ロカフェラーの定理)">
-                <p>
-                    <InlineMath math="f, g: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}" /> を真の凸関数とする。もし、有効定義域の相対的内部 <InlineMath math="\mathrm{ri}(\mathrm{dom}(f))" /> と <InlineMath math="\mathrm{ri}(\mathrm{dom}(g))" /> が共通部分を持つ、すなわち
-                </p>
-                <BlockMath math="\mathrm{ri}(\mathrm{dom}(f)) \cap \mathrm{ri}(\mathrm{dom}(g)) \neq \emptyset"
-                />
-                <p>
-                    が成り立つならば、任意の <InlineMath math="x \in \mathbb{R}^n" /> に対して以下の等式が成り立つ。
-                </p>
-                <BlockMath math="\partial(f+g)(x) = \partial f(x) + \partial g(x)" />
+            <ContentBox type="proposition" title="Proposition 3.3-2 (上限・和・周辺関数)">
+                <p>(1) 凸関数の族の上限は凸である。</p>
+                <p>(2) <InlineMath math="-\infty" /> をとらない凸関数の和は凸である。</p>
+                <p>(3) <InlineMath math="F(x, y)" /> が <InlineMath math="(x,y)" /> の凸関数ならば、<InlineMath math="h(x) = \inf_y F(x, y)" /> は凸である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    Proposition 3.3-1 より <InlineMath math="\partial f(x) + \partial g(x) \subseteq \partial(f+g)(x)" /> は既に示されているため、逆の包含関係 <InlineMath math="\partial(f+g)(x) \subseteq \partial f(x) + \partial g(x)" /> を示す。
-                </p>
-                <p>
-                    <InlineMath math="w \in \partial(f+g)(x)" /> を任意にとる。関数 <InlineMath math="f, g" /> をシフトして <InlineMath math="\tilde{f}(y) = f(y+x) - f(x) - \langle w, y \rangle" />、<InlineMath math="\tilde{g}(y) = g(y+x) - g(x)" /> と定義すると、<InlineMath math="0 \in \partial(\tilde{f} + \tilde{g})(0)" /> であり、<InlineMath math="0 \in \partial \tilde{f}(0) + \partial \tilde{g}(0)" /> を示せば十分である。このとき <InlineMath math="\tilde{f}(0) = \tilde{g}(0) = 0" /> であり、<InlineMath math="0" /> は <InlineMath math="\tilde{f} + \tilde{g}" /> の最小値である。
-                </p>
-                <p>
-                    <InlineMath math="C_1 = \mathrm{epi}(\tilde{f})" /> および <InlineMath math="C_2 = \{(y, \alpha) \mid \alpha \leq -\tilde{g}(y)\}" /> という2つの凸集合を考える。<InlineMath math="0" /> が最小値であることから、<InlineMath math="C_1" /> と <InlineMath math="C_2" /> の内部は交わらない。分離定理より、これらを分離する非自明な超平面が存在する。<InlineMath math="\mathrm{ri}(\mathrm{dom}(\tilde{f})) \cap \mathrm{ri}(\mathrm{dom}(\tilde{g})) \neq \emptyset" /> という制約想定（相対的内部の交差条件）から、この分離超平面は垂直でない（つまり、最後の成分が <InlineMath math="0" /> でない）ことが保証される。
-                </p>
-                <p>
-                    この分離超平面の傾きを用いてベクトル <InlineMath math="v" /> を構成すると、<InlineMath math="v \in \partial \tilde{f}(0)" /> かつ <InlineMath math="-v \in \partial \tilde{g}(0)" /> となる。したがって <InlineMath math="0 = v + (-v) \in \partial \tilde{f}(0) + \partial \tilde{g}(0)" /> が示された。
-                </p>
+                <p>(1) エピグラフの共通部分である。</p>
+                <p>(2) 凸性の不等式を、値 <InlineMath math="+\infty" /> を許して足し合わせる。</p>
+                <p>(3) <InlineMath math="h(x_i) < t_i" />（<InlineMath math="i = 0,1" />）ならば、<InlineMath math="F(x_i, y_i) < t_i" /> となる <InlineMath math="y_i" /> がある。<InlineMath math="F" /> の凸性より、凸結合 <InlineMath math="x" /> で <InlineMath math="h(x) \le F(x, y) < (1-\lambda)t_0 + \lambda t_1" /> となる。ここから <InlineMath math="\mathrm{epi}\,h" /> の凸性が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">(3) の <InlineMath math="h" /> を<b>周辺関数（marginal function）</b>といいます。</p>
 
-            <p>
-                この定理は、2つの関数の有効定義域が相対的内部で交わっていれば、和の劣微分を各劣微分の和として計算してよいことを保証する極めて実用的な結果です。逆に、この制約想定が崩れると等号が成り立たない場合があります。
-            </p>
-
-            <ContentBox type="example" title="Example 3.3-2">
-                <p>
-                    制約想定が崩れる場合を考える。<InlineMath math="f(x) = \delta_{\{0\}}(x)" />、<InlineMath math="g(x) = \delta_{\{1\}}(x)" /> とする。ここで <InlineMath math="\delta" /> は指示関数である。
-                </p>
-                <p>
-                    このとき、<InlineMath math="\mathrm{dom}(f) = \{0\}" />、<InlineMath math="\mathrm{dom}(g) = \{1\}" /> であり、<InlineMath math="\mathrm{dom}(f) \cap \mathrm{dom}(g) = \emptyset" /> である。したがって、定理の制約想定は満たされない。
-                </p>
-                <p>
-                    和の関数は <InlineMath math="(f+g)(x) = \delta_{\{0\}}(x) + \delta_{\{1\}}(x)" /> となるが、これはすべての <InlineMath math="x" /> に対して <InlineMath math="+\infty" /> となる定数関数である。<InlineMath math="(f+g)(x) \equiv +\infty" /> の劣微分は空集合である。
-                </p>
-                <p>
-                    一方で、<InlineMath math="x = 0" /> における劣微分を考えると、<InlineMath math="\partial f(0) = \mathbb{R}" /> であるが、<InlineMath math="\partial g(0) = \emptyset" /> である。空集合との和は空集合となるため、<InlineMath math="\partial f(0) + \partial g(0) = \emptyset" /> となる。包含関係 <InlineMath math="\emptyset \subseteq \emptyset" /> は意味をなすが、そもそも <InlineMath math="x=0" /> において <InlineMath math="f+g" /> が有限値をとらないため、通常の等号を論じる前提が欠けていることがわかる。
-                </p>
+            <ContentBox type="example" title="Example 3.3-3 (距離関数)">
+                <p>凸集合 <InlineMath math="C \ne \emptyset" /> に対し、<InlineMath math="F(x, u)" /> を <InlineMath math="u \in C" /> のとき <InlineMath math="\|x - u\|" />、それ以外で <InlineMath math="+\infty" /> とする。<InlineMath math="F" /> は凸なので、距離関数 <InlineMath math="d_C(x) = \inf_u F(x,u)" /> は凸である。</p>
             </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
-            <ContentBox type="remark" title="スレーター条件との関係">
-                <p>
-                    モロー-ロカフェラーの定理で要求されている <InlineMath math="\mathrm{ri}(\mathrm{dom}(f)) \cap \mathrm{ri}(\mathrm{dom}(g)) \neq \emptyset" /> という条件は、最適化問題において頻繁に登場する制約想定です。Chapter 5 で学ぶフェンシェル双対性における強双対定理（Theorem 5.2-1）でも、同型の条件が現れます。直感的には、2つの関数の定義域が「境界だけで接している」ような病的な状態を排除し、幾何学的に分離超平面を安定して構成できるようにするための条件と解釈できます。
-                </p>
+            <ContentBox type="remark" title="値の足し算の約束">
+                <p><InlineMath math="(+\infty) + (-\infty)" /> は定義できません。真の関数に限れば、この組合せは現れません。和を考えるときは、つねに <InlineMath math="-\infty" /> をとらないことを確認します。また <InlineMath math="0 \cdot (+\infty)" /> の扱いは文脈によって約束が異なるので、係数が <InlineMath math="0" /> になる場合は別に述べます。</p>
             </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>
-                        一般に、凸関数 <InlineMath math="f, g" /> に対して <InlineMath math="\partial f(x) + \partial g(x) \subseteq \partial(f+g)(x)" /> が成り立つ。
-                    </li>
-                    <li>
-                        モロー-ロカフェラーの定理より、<InlineMath math="\mathrm{ri}(\mathrm{dom}(f)) \cap \mathrm{ri}(\mathrm{dom}(g)) \neq \emptyset" /> のとき、和の公式 <InlineMath math="\partial(f+g)(x) = \partial f(x) + \partial g(x)" /> が成立する。
-                    </li>
-                    <li>
-                        制約想定（相対的内部の交差条件）は、病的なケースを排除し、双対性や劣微分の等式を保証するために不可欠である。
-                    </li>
+                    <li>真凸関数は、<InlineMath math="-\infty" /> をとらず、有効定義域が空でない凸関数である（Definition 3.3-1）。</li>
+                    <li>真でない凸関数は、定義域の相対的内部で <InlineMath math="-\infty" /> である（Proposition 3.3-1）。</li>
+                    <li>閉真凸関数はアフィン下界をもつ（Theorem 3.3-1）。</li>
+                    <li>上限、和、周辺関数をとる操作は凸性を保つ（Proposition 3.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

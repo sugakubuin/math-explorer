@@ -50,6 +50,7 @@ export default function HilbertSpaces() {
             <ContentBox type="definition" title="Definition 6.3-2 (1階のソボレフ空間（区間上）)">
                 <p>区間 <InlineMath math="(a,b)" /> 上の絶対連続関数 <InlineMath math="u" /> で <InlineMath math="u' \in L^2(a,b)" /> となるもの全体を <InlineMath math="H^1(a,b)" /> と書き、内積を次で定める。</p>
                 <BlockMath math="\langle u, v\rangle_{H^1} = \int_a^b (u\overline{v} + u'\overline{v'})\,dt" />
+                <p>また、<InlineMath math="u \in H^1(a,b)" /> で <InlineMath math="u' \in H^1(a,b)" /> となる <InlineMath math="u" /> の全体を <InlineMath math="H^2(a,b)" /> と書く。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-4 (折れ線は属し、段差は属さない)">

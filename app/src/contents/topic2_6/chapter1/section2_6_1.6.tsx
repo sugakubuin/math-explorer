@@ -57,7 +57,7 @@ export default function OrthogonalTrajectories() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="等高線と流線">
-                <p>物理では、直交曲線族が自然に現れます。静電場の等電位線と電気力線、定常な熱伝導の等温線と熱の流れの線は、互いに直交します。2次元のこのような組は、正則関数の実部と虚部の等高線として得られます（3-2 複素解析I）。</p>
+                <p>物理では、直交曲線族が自然に現れます。静電場の等電位線と電気力線、定常な熱伝導の等温線と熱の流れの線は、互いに直交します。2次元のこのような組は、正則関数の実部と虚部の等高線として得られます（複素解析）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

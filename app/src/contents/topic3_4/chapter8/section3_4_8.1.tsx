@@ -39,7 +39,7 @@ export default function HeatEquationSection() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="K(x, t) = G_{\kappa t}(x) = (4\pi\kappa t)^{-1/2}e^{-x^2/(4\kappa t)}" /> とおく。対数微分により</p>
                 <BlockMath math="\begin{aligned} \frac{K_t}{K} &= -\frac{1}{2t} + \frac{x^2}{4\kappa t^2} \\ \frac{K_{xx}}{K} &= \frac{x^2}{4\kappa^2t^2} - \frac{1}{2\kappa t} \end{aligned}" />
-                <p>なので <InlineMath math="K_t = \kappa K_{xx}" /> である。<InlineMath math="K" /> の任意の偏導関数は、<InlineMath math="x" /> と <InlineMath math="t^{-1/2}" /> の多項式と <InlineMath math="K" /> の積である。<InlineMath math="|x| \le A" />、<InlineMath math="t_1 \le t \le t_2" />（<InlineMath math="t_1 > 0" />）では、<InlineMath math="|y| \ge 2A" /> のとき <InlineMath math="|x - y| \ge |y|/2" /> なので、<InlineMath math="K(x - y, t)" /> の各偏導関数は <InlineMath math="C(1 + |y|)^me^{-y^2/(16\kappa t_2)}" /> で抑えられる。これに <InlineMath math="\sup|f|" /> を掛けたものは <InlineMath math="y" /> について可積分なので、優収束定理により積分記号下で何回でも微分できる（3-3 測度論）。よって <InlineMath math="u" /> は <InlineMath math="C^\infty" /> 級であり</p>
+                <p>なので <InlineMath math="K_t = \kappa K_{xx}" /> である。<InlineMath math="K" /> の任意の偏導関数は、<InlineMath math="x" /> と <InlineMath math="t^{-1/2}" /> の多項式と <InlineMath math="K" /> の積である。<InlineMath math="|x| \le A" />、<InlineMath math="t_1 \le t \le t_2" />（<InlineMath math="t_1 > 0" />）では、<InlineMath math="|y| \ge 2A" /> のとき <InlineMath math="|x - y| \ge |y|/2" /> なので、<InlineMath math="K(x - y, t)" /> の各偏導関数は <InlineMath math="C(1 + |y|)^me^{-y^2/(16\kappa t_2)}" /> で抑えられる。これに <InlineMath math="\sup|f|" /> を掛けたものは <InlineMath math="y" /> について可積分なので、優収束定理により積分記号下で何回でも微分できる（測度論）。よって <InlineMath math="u" /> は <InlineMath math="C^\infty" /> 級であり</p>
                 <BlockMath math="u_t - \kappa u_{xx} = \int(K_t - \kappa K_{xx})(x - y, t)f(y)\,dy = 0" />
                 <p>である。</p>
                 <p>(2) <InlineMath math="K > 0" />、<InlineMath math="\int K(x, t)\,dx = 1" /> から <InlineMath math="|u| \le \int K(x - y, t)|f(y)|\,dy \le \sup|f|" /> である。</p>
@@ -84,7 +84,7 @@ export default function HeatEquationSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\int\!\!\int G_{\kappa t}(x - y)|f(y)|\,dy\,dx = \|f\|_1 < \infty" /> なので、フビニの定理（3-3 測度論）により積分の順序を交換でき</p>
+                <p><InlineMath math="\int\!\!\int G_{\kappa t}(x - y)|f(y)|\,dy\,dx = \|f\|_1 < \infty" /> なので、フビニの定理（測度論）により積分の順序を交換でき</p>
                 <BlockMath math="\int u\,dx = \int f(y)\Big(\int G_{\kappa t}(x - y)\,dx\Big)dy = \int f" />
                 <p>である。また <InlineMath math="G_{\kappa t}" /> の最大値は <InlineMath math="(4\pi\kappa t)^{-1/2}" /> なので、<InlineMath math="|u(x, t)| \le (4\pi\kappa t)^{-1/2}\int|f|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

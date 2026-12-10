@@ -62,7 +62,7 @@ export default function IndependenceOfRandomVariables() {
             <h2 className="text-2xl font-bold mt-8 mb-6">独立性の判定</h2>
 
             <p className="leading-relaxed">
-                Proposition 4.2-1 の条件はすべてのボレル集合について確かめる必要があり、実用的ではありません。次の定理は、共通部分で閉じた生成系で積の公式を確かめれば十分であることを述べます。証明には、3-3 測度論のディンキンの <InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 Theorem 1.1-1）を使います。これは、<InlineMath math="\pi" />-系 <InlineMath math="\mathcal{C}" />（共通部分で閉じた族）を含む <InlineMath math="\lambda" />-系（ディンキン族）は <InlineMath math="\sigma(\mathcal{C})" /> を含む、という主張です。
+                Proposition 4.2-1 の条件はすべてのボレル集合について確かめる必要があり、実用的ではありません。次の定理は、共通部分で閉じた生成系で積の公式を確かめれば十分であることを述べます。証明には、測度論のディンキンの <InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 Theorem 1.1-1）を使います。これは、<InlineMath math="\pi" />-系 <InlineMath math="\mathcal{C}" />（共通部分で閉じた族）を含む <InlineMath math="\lambda" />-系（ディンキン族）は <InlineMath math="\sigma(\mathcal{C})" /> を含む、という主張です。
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 4.2-1 (<InlineMath math="\pi" />-系による判定)</span>}>
@@ -179,7 +179,7 @@ export default function IndependenceOfRandomVariables() {
             </p>
 
             <ContentBox type="remark" title="任意の分布の i.i.d. 列の存在">
-                <p>Example 4.2-4 の桁の列を、添字 <InlineMath math="2^{j-1}(2m - 1)" />（<InlineMath math="m = 1, 2, \ldots" />）ごとに無限個の部分列に分けて並べ直すと、互いに独立な一様乱数 <InlineMath math="U_1, U_2, \ldots" /> が作れます。さらに分布関数 <InlineMath math="F" /> の分位点関数 <InlineMath math="F^{-1}" />（Definition 2.2-2）を使って <InlineMath math="X_j = F^{-1}(U_j)" /> とおけば、Lemma 2.2-1 と Proposition 4.2-2 より、分布関数 <InlineMath math="F" /> をもつ i.i.d. 列が得られます。このように、本トピックで i.i.d. 列を仮定することに矛盾はありません。無限個の確率変数の結合分布を一般に構成する理論（コルモゴロフの拡張定理）は、確率論II（4-18）で扱います。</p>
+                <p>Example 4.2-4 の桁の列を、添字 <InlineMath math="2^{j-1}(2m - 1)" />（<InlineMath math="m = 1, 2, \ldots" />）ごとに無限個の部分列に分けて並べ直すと、互いに独立な一様乱数 <InlineMath math="U_1, U_2, \ldots" /> が作れます。さらに分布関数 <InlineMath math="F" /> の分位点関数 <InlineMath math="F^{-1}" />（Definition 2.2-2）を使って <InlineMath math="X_j = F^{-1}(U_j)" /> とおけば、Lemma 2.2-1 と Proposition 4.2-2 より、分布関数 <InlineMath math="F" /> をもつ i.i.d. 列が得られます。このように、本トピックで i.i.d. 列を仮定することに矛盾はありません。無限個の確率変数の結合分布を一般に構成する理論（コルモゴロフの拡張定理）は、より進んだ確率論で扱います。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§4.2 のまとめ">

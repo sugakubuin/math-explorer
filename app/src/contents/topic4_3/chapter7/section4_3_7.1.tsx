@@ -2,108 +2,75 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function JacobiEllipticFunctionsDefinition() {
+export default function DefinitionOfJacobiFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>本節では、第1章で触れた楕円積分の反転問題の解として、ヤコビの楕円関数を定義します。ヤコビの楕円関数は、ワイエルシュトラスの <InlineMath math="\wp" /> 関数と並んで楕円関数論のもう一つの重要な体系をなすものであり、物理学や工学の非線形問題において非常に有用な道具となります。</p>
+            <p className="leading-relaxed">第1章では、<InlineMath math="\mathrm{sn}" /> を第一種楕円積分の逆関数として実軸上で定義しました。テータ関数を使うと、複素平面全体の有理型関数として、一度に定義できます。本節では2つの定義が一致することを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">sn 関数の定義</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">テータ関数による定義</h2>
+            <p className="leading-relaxed"><InlineMath math="\tau \in \mathbb{H}" /> を固定し、テータ定数から2つの数を作ります。</p>
+            <BlockMath math="k = \frac{\theta_2^2}{\theta_3^2}, \quad k' = \frac{\theta_4^2}{\theta_3^2}" />
+            <p className="leading-relaxed">ヤコビの恒等式より <InlineMath math="k^2 + k'^2 = 1" /> です。</p>
 
-            <p>§1.4 において、ガウスやアーベル、ヤコビらが楕円積分の逆関数として新しい関数を定義するという発想に至ったことを見ました。ここでは、第一種不完全楕円積分の逆関数として、最も基本的なヤコビの楕円関数である <InlineMath math="\text{sn}" /> 関数を定義します。</p>
-
-            <ContentBox type="definition" title="Definition 7.1-1 (ヤコビの sn 関数)">
-                <p>
-                    第一種不完全楕円積分
-                    <BlockMath math="u = \int_0^x \frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}}" />
-                    （ただし <InlineMath math="0 \leq k \leq 1" />）の逆関数として、<b>ヤコビの sn 関数（Jacobi's sn function）</b>を定義し、<InlineMath math="x = \text{sn}(u, k)" /> または単に <InlineMath math="x = \text{sn}\, u" /> と表す。
-                </p>
-                <p>
-                    ここで <InlineMath math="k" /> を母数（modulus）と呼ぶ。
-                </p>
+            <ContentBox type="definition" title="Definition 7.1-1 (ヤコビの楕円関数)">
+                <p><InlineMath math="v = u/(\pi\theta_3^2)" /> とする。次の3つを母数 <InlineMath math="k" /> の<b>ヤコビの楕円関数</b>という。</p>
+                <BlockMath math="\begin{aligned} \mathrm{sn}\,u &= \frac{\theta_3\,\theta_1(v)}{\theta_2\,\theta_4(v)} \\ \mathrm{cn}\,u &= \frac{\theta_4\,\theta_2(v)}{\theta_2\,\theta_4(v)} \\ \mathrm{dn}\,u &= \frac{\theta_4\,\theta_3(v)}{\theta_3\,\theta_4(v)} \end{aligned}" />
             </ContentBox>
 
-            <p>この定義から、<InlineMath math="\text{sn}" /> 関数は明らかに奇関数であり、原点付近での振る舞いは <InlineMath math="\text{sn}(0, k) = 0" /> となります。</p>
-
-            <ContentBox type="remark" title="極限における振る舞い">
-                <p>
-                    母数 <InlineMath math="k" /> が極端な値をとる場合の <InlineMath math="\text{sn}" /> 関数の振る舞いを見てみましょう。
-                </p>
-                <ul className="list-disc list-inside space-y-1">
-                    <li>
-                        <InlineMath math="k = 0" /> のとき、積分は <InlineMath math="u = \int_0^x (1-t^2)^{-1/2} dt = \arcsin x" /> となり、逆関数は <InlineMath math="\text{sn}(u, 0) = \sin u" /> です。
-                    </li>
-                    <li>
-                        <InlineMath math="k = 1" /> のとき、積分は <InlineMath math="u = \int_0^x (1-t^2)^{-1} dt = \text{arctanh}\, x" /> となり、逆関数は <InlineMath math="\text{sn}(u, 1) = \tanh u" /> です。
-                    </li>
-                </ul>
-                <p>
-                    このように、ヤコビの楕円関数は三角関数と双曲線関数の中間的な存在であるとみなすことができます。これらは単純な周期関数ですが、一般の <InlineMath math="0 < k < 1" /> に対しては、複素数平面上で二重周期を持つ真の楕円関数となります。
-                </p>
+            <ContentBox type="example" title="Example 7.1-1 (原点での値)">
+                <p><InlineMath math="\theta_1(0) = 0" /> より <InlineMath math="\mathrm{sn}\,0 = 0" /> で、定義から <InlineMath math="\mathrm{cn}\,0 = \mathrm{dn}\,0 = 1" /> である。<InlineMath math="\mathrm{sn}" /> は奇関数、<InlineMath math="\mathrm{cn}, \mathrm{dn}" /> は偶関数である。</p>
             </ContentBox>
+            <p className="leading-relaxed">テータ関数の恒等式が、そのまま相互関係式になります。</p>
 
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">cn, dn の定義とテータ関数表示</h2>
-
-            <p><InlineMath math="\text{sn}" /> 関数に付随して、三角関数の余弦に対応する <InlineMath math="\text{cn}" /> 関数や、楕円積分特有の因子に対応する <InlineMath math="\text{dn}" /> 関数を定義します。</p>
-
-            <ContentBox type="definition" title="Definition 7.1-2 (cn 関数と dn 関数)">
-                <p>
-                    ヤコビの <b>cn 関数</b> と <b>dn 関数</b> を次のように定義する。
-                </p>
-                <BlockMath math="\text{cn}(u, k) = \sqrt{1 - \text{sn}^2(u, k)}" />
-                <BlockMath math="\text{dn}(u, k) = \sqrt{1 - k^2\text{sn}^2(u, k)}" />
-                <p>
-                    符号は、<InlineMath math="u = 0" /> における値が <InlineMath math="\text{cn}(0, k) = 1" /> および <InlineMath math="\text{dn}(0, k) = 1" /> となるように連続的に選ぶ。
-                </p>
-            </ContentBox>
-
-            <p>これらの関数は、第6章で導入したテータ関数を用いて明示的に表示することができます。これにより、ヤコビの楕円関数が実際に複素平面全体で有理型関数（すなわち楕円関数）として拡張されることが明確になります。</p>
-
-            <ContentBox type="proposition" title="Proposition 7.1-1 (テータ関数による表示)">
-                <p>
-                    <InlineMath math="K = K(k)" /> を第一種完全楕円積分とし、<InlineMath math="v = \frac{\pi u}{2K}" /> とおく。このとき、ヤコビの楕円関数はテータ関数を用いて次のように表される。
-                </p>
-                <BlockMath math="\text{sn}(u) = \frac{\theta_3(0)}{\theta_2(0)} \frac{\theta_1(v)}{\theta_4(v)}" />
-                <BlockMath math="\text{cn}(u) = \frac{\theta_4(0)}{\theta_2(0)} \frac{\theta_2(v)}{\theta_4(v)}" />
-                <BlockMath math="\text{dn}(u) = \frac{\theta_4(0)}{\theta_3(0)} \frac{\theta_3(v)}{\theta_4(v)}" />
+            <ContentBox type="theorem" title="Theorem 7.1-1 (関係式と微分)">
+                <p>次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} &\mathrm{sn}^2u + \mathrm{cn}^2u = 1 \\ &\mathrm{dn}^2u + k^2\,\mathrm{sn}^2u = 1 \\ &\frac{d}{du}\,\mathrm{sn}\,u = \mathrm{cn}\,u\,\mathrm{dn}\,u \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    ここでは <InlineMath math="\text{sn}" /> 関数についての表示のみ略証する。
-                    右辺の関数 <InlineMath math="f(u) = \frac{\theta_3(0)}{\theta_2(0)} \frac{\theta_1(v)}{\theta_4(v)}" /> を考える。<InlineMath math="\theta_1" /> は奇関数であり <InlineMath math="v=0" /> で <InlineMath math="0" /> となるため、<InlineMath math="f(0)=0" /> かつ <InlineMath math="f(-u) = -f(u)" /> を満たす。
-                    また、テータ関数の準周期性（§6.2）から、<InlineMath math="\theta_1" /> と <InlineMath math="\theta_4" /> の比を考えると、<InlineMath math="f(u)" /> は二重周期関数、すなわち楕円関数となることが確認できる。
-                    さらに、各テータ関数の満たす微分方程式と第一種楕円積分の関係を比較することで、<InlineMath math="f(u)" /> が第一種楕円積分の逆関数として定義された <InlineMath math="\text{sn}(u)" /> と定数倍を除いて一致することがわかる。係数は <InlineMath math="u=K" /> での値を比較することで決定される。
-                </p>
+                <p>第1式は Theorem 6.2-3 の第1式を <InlineMath math="\theta_2^2\theta_4(v)^2" /> で割ったものである。第2式は同定理の第2式から <InlineMath math="\mathrm{dn}^2 - k^2\mathrm{cn}^2 = k'^2" /> を得て、第1式を使う。</p>
+                <p>第3式を示す。<InlineMath math="W = \theta_1'\theta_4 - \theta_1\theta_4'" /> とし、<InlineMath math="g = W/(\theta_2(v)\theta_3(v))" /> とおく。準周期性と半周期のずらしを調べると、<InlineMath math="g" /> は周期 <InlineMath math="1" /> と <InlineMath math="\tau/2" /> をもつ。極は <InlineMath math="\theta_2\theta_3" /> の零点にしかなく、この格子を法として高々1個の1位の極である。Corollary 2.4-1 より <InlineMath math="g" /> は定数で、<InlineMath math="v = 0" /> での値は Corollary 6.4-2 より <InlineMath math="\pi\theta_4^2" /> である。これを <InlineMath math="\mathrm{sn}" /> の定義の微分に代入すると第3式になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p>最後に、具体的な母数に対する例を見ておきましょう。</p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="example" title="Example 7.1-1">
-                <p>
-                    母数が <InlineMath math="k = \frac{1}{\sqrt{2}}" /> の場合を考える。このときの楕円積分は、変数変換 <InlineMath math="t^2 = 1 - s^4" /> などを用いることで、§1.1 で登場したレムニスケートの弧長積分に関連づけられる。
-                </p>
-                <p>
-                    実際、レムニスケート関数 <InlineMath math="\text{sl}(u)" /> は
-                    <BlockMath math="u = \int_0^x \frac{dt}{\sqrt{1-t^4}}" />
-                    の逆関数として定義されるが、これはヤコビの <InlineMath math="\text{sn}" /> 関数を用いて
-                    <BlockMath math="\text{sl}(u) = \frac{1}{\sqrt{2}} \frac{\text{sn}(\sqrt{2}u, 1/\sqrt{2})}{\text{dn}(\sqrt{2}u, 1/\sqrt{2})}" />
-                    のように表すことができる。また、適当なスケール変換を行えば、<InlineMath math="\text{sn}(u, 1/\sqrt{2})" /> 自身もレムニスケートの幾何学的な性質を記述する関数となる。
-                </p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">逆関数との一致</h2>
+
+            <ContentBox type="theorem" title="Theorem 7.1-2 (2つの定義の一致)">
+                <p>任意の <InlineMath math="k \in (0, 1)" /> に対し、<InlineMath math="\theta_2^2/\theta_3^2 = k" /> となる <InlineMath math="\tau = it" />（<InlineMath math="t > 0" />）がある。このとき Definition 7.1-1 の <InlineMath math="\mathrm{sn}" /> は、実軸上で第一種楕円積分の逆関数と一致し、次が成り立つ。</p>
+                <BlockMath math="K(k) = \frac\pi2\,\theta_3^2, \quad \tau = \frac{iK(k')}{K(k)}" />
             </ContentBox>
 
-            {/* Summary */}
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\tau = it" /> では <InlineMath math="q = e^{-\pi t} \in (0, 1)" /> である。<InlineMath math="t \to \infty" /> で <InlineMath math="\theta_2^2/\theta_3^2 \to 0" /> となり、<InlineMath math="t \to 0" /> では変換公式（Corollary 6.3-1）により <InlineMath math="1" /> に近づく。中間値の定理より <InlineMath math="k" /> をとる <InlineMath math="t" /> がある。</p>
+                <p>Theorem 7.1-1 より <InlineMath math="y = \mathrm{sn}\,u" /> は <InlineMath math="(y')^2 = (1 - y^2)(1 - k^2y^2)" />、<InlineMath math="y(0) = 0" />、<InlineMath math="y'(0) = 1" /> を満たすので、<InlineMath math="y" /> が単調な範囲で逆関数は第一種積分である。<InlineMath math="v \in (0, 1/2)" /> では無限積（Corollary 6.4-1）より <InlineMath math="\mathrm{cn}, \mathrm{dn}" /> が正なので、<InlineMath math="y" /> は <InlineMath math="0" /> から <InlineMath math="1" /> まで単調に増える。よって、<InlineMath math="K(k)" /> は <InlineMath math="v = 1/2" /> に対応する <InlineMath math="u = \pi\theta_3^2/2" /> である。</p>
+                <p><InlineMath math="\tau" /> を <InlineMath math="-1/\tau" /> にすると <InlineMath math="k" /> と <InlineMath math="k'" /> が入れ替わる。よって <InlineMath math="K(k') = (\pi/2)\theta_3(0, -1/\tau)^2 = -i\tau K(k)" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">以下では <InlineMath math="K = K(k)" />、<InlineMath math="K' = K(k')" /> と書きます。<InlineMath math="u = 2Kv" /> という簡単な関係があります。</p>
+
+            <ContentBox type="example" title="Example 7.1-2 (自己補的な場合)">
+                <p><InlineMath math="\tau = i" /> では <InlineMath math="k = k' = 1/\sqrt2" />、<InlineMath math="K = K'" /> である。このとき <InlineMath math="\theta_3^2 = 2K/\pi \approx 1.1803" /> となり、<InlineMath math="q = e^{-\pi}" /> の級数 <InlineMath math="\theta_3 \approx 1.086435" /> の2乗と一致する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="ノーム">
+                <p><InlineMath math="q = e^{-\pi K'/K}" /> を、母数 <InlineMath math="k" /> に対するノームといいます。<InlineMath math="k = 1/\sqrt2" /> でも <InlineMath math="q \approx 0.043" /> と小さいので、テータ級数は数項で十分な精度になります。楕円関数の数値計算では、まず <InlineMath math="K, K'" /> を算術幾何平均で求め、次にテータ級数を使うのが効率的です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>第一種不完全楕円積分の逆関数としてヤコビの <InlineMath math="\text{sn}(u, k)" /> 関数を定義した。</li>
-                    <li><InlineMath math="\text{sn}" /> 関数を用いて、<InlineMath math="\text{cn}(u, k)" /> および <InlineMath math="\text{dn}(u, k)" /> 関数を定義した。</li>
-                    <li>ヤコビの楕円関数は、第6章のテータ関数を用いて明示的に表示することができる。</li>
+                    <li><InlineMath math="\mathrm{sn}, \mathrm{cn}, \mathrm{dn}" /> はテータ関数の比として定まる（Definition 7.1-1）。</li>
+                    <li>相互関係式と微分公式はテータ関数の恒等式から従う（Theorem 7.1-1）。</li>
+                    <li>逆関数による定義と一致し、<InlineMath math="K = (\pi/2)\theta_3^2" />、<InlineMath math="\tau = iK'/K" /> である（Theorem 7.1-2）。</li>
                 </ul>
             </ContentBox>
         </section>

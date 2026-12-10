@@ -99,7 +99,7 @@ export default function CompactnessTheorem() {
             <p className="leading-relaxed">コンパクト性は、有限の場合の結果を無限の場合へ移す、強力な原理です。</p>
 
             <ContentBox type="remark" title="名前の由来は位相空間のコンパクト性">
-                <p>「有限部分がすべて条件を満たせば全体も満たせる」という形は、位相空間の有限交叉性による特徴づけと同じです。実際、命題論理のコンパクト性は、付値の空間 <InlineMath math="\{\mathrm{T}, \mathrm{F}\}^{\mathbb{N}}" /> がチコノフの定理によりコンパクトであること（3-13 位相幾何学の前提となる一般位相の内容）から直接従います。</p>
+                <p>「有限部分がすべて条件を満たせば全体も満たせる」という形は、位相空間の有限交叉性による特徴づけと同じです。実際、命題論理のコンパクト性は、付値の空間 <InlineMath math="\{\mathrm{T}, \mathrm{F}\}^{\mathbb{N}}" /> がチコノフの定理によりコンパクトであること（位相幾何学の前提となる一般位相の内容）から直接従います。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

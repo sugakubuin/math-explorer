@@ -109,7 +109,7 @@ export default function Exercises3_1_Chapter5() {
                         <p>Proposition 5.2-1 より <InlineMath math="\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t = (\det J)\,(\mathbf{r}_u \times \mathbf{r}_v) \circ \Phi" /> である。よって左辺の被積分関数は</p>
                         <BlockMath math="\mathbf{F}(\mathbf{r}(\Phi(s, t))) \cdot (\mathbf{r}_u \times \mathbf{r}_v)(\Phi(s, t))\,\det J(s, t)" />
                         <p className="mt-2">である。<InlineMath math="g(u, v) = \mathbf{F}(\mathbf{r}(u, v)) \cdot (\mathbf{r}_u \times \mathbf{r}_v)(u, v)" /> とおくと、<InlineMath math="g" /> は <InlineMath math="D" /> 上で連続である。</p>
-                        <p className="mt-2"><InlineMath math="\det J > 0" /> のとき <InlineMath math="\det J = |\det J|" /> なので、重積分の変数変換公式（2-2 微分積分学II）より</p>
+                        <p className="mt-2"><InlineMath math="\det J > 0" /> のとき <InlineMath math="\det J = |\det J|" /> なので、重積分の変数変換公式（微分積分学）より</p>
                         <BlockMath math="\iint_{D'} g(\Phi(s, t))\,|\det J|\,ds\,dt = \iint_D g(u, v)\,du\,dv" />
                         <p className="mt-2">であり、これは示すべき等式である。<InlineMath math="\det J < 0" /> のとき <InlineMath math="\det J = -|\det J|" /> なので、同じ変換公式より左辺は <InlineMath math="\displaystyle -\iint_D g\,du\,dv" /> となる。</p>
                         <p className="mt-2">Proposition 5.4-1 (1) と合わせると、流束は向きを保つ再パラメータ化で不変であり、パラメータの付け替えで法線の向きが反転すると符号が変わる（§5.1 備考）。</p>

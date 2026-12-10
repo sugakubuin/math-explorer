@@ -14,7 +14,7 @@ export default function OrthogonalCurvilinearFormulas() {
             <h2 className="text-2xl font-bold mt-8 mb-6">勾配と座標関数の勾配</h2>
 
             <p>
-                逆関数定理（2-3 実解析）より、各 <InlineMath math="u_i" /> は <InlineMath math="x, y, z" /> の <InlineMath math="C^1" /> 級関数とみなせます。まず勾配の一般公式です。
+                逆関数定理（実解析）より、各 <InlineMath math="u_i" /> は <InlineMath math="x, y, z" /> の <InlineMath math="C^1" /> 級関数とみなせます。まず勾配の一般公式です。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.4-1 (直交曲線座標系の勾配)">

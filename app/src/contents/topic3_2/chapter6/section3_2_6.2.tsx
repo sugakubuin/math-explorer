@@ -134,7 +134,7 @@ export default function SingularityClassification() {
             </p>
 
             <ContentBox type="remark" title="ピカールの大定理">
-                <p>Example 6.2-3 で見たように、<InlineMath math="e^{1/z}" /> は <InlineMath math="0" /> の近傍で <InlineMath math="0" /> 以外のすべての値をとりました。実はこれは一般的な現象であり、真性特異点の任意の近傍で、<InlineMath math="f" /> は高々1つの例外を除くすべての複素数値を無限回とることが知られています（ピカールの大定理）。その証明には、本トピックの範囲を超える道具が必要であり、4-2 複素解析II で扱います。</p>
+                <p>Example 6.2-3 で見たように、<InlineMath math="e^{1/z}" /> は <InlineMath math="0" /> の近傍で <InlineMath math="0" /> 以外のすべての値をとりました。実はこれは一般的な現象であり、真性特異点の任意の近傍で、<InlineMath math="f" /> は高々1つの例外を除くすべての複素数値を無限回とることが知られています（ピカールの大定理）。その証明には、本トピックの範囲を超える道具が必要であり、より進んだ複素解析で扱います。</p>
 
             </ContentBox>
 

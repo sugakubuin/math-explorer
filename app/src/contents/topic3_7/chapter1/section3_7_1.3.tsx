@@ -6,7 +6,7 @@ export default function ProbabilityMeasures() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                §1.2 で、確率を割り当てる事象の範囲として <InlineMath math="\sigma" />-加法族を定めました。この節では、事象に確率を割り当てる関数、すなわち確率測度を、コルモゴロフの公理として定義します。確率測度は全体の測度が 1 の測度にほかならず、3-3 測度論の結果がそのまま使えます。この節では、そこから確率計算の基本法則（余事象、包除原理など）と、極限と確率の交換を表す連続性を導きます。
+                §1.2 で、確率を割り当てる事象の範囲として <InlineMath math="\sigma" />-加法族を定めました。この節では、事象に確率を割り当てる関数、すなわち確率測度を、コルモゴロフの公理として定義します。確率測度は全体の測度が 1 の測度にほかならず、測度論の結果がそのまま使えます。この節では、そこから確率計算の基本法則（余事象、包除原理など）と、極限と確率の交換を表す連続性を導きます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

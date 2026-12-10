@@ -141,7 +141,7 @@ export default function Isomorphisms() {
             </ContentBox>
 
             <p>
-                直積が巡回群になるかどうかは、2-7 整数論I の中国剰余定理と結びつきます。
+                直積が巡回群になるかどうかは、整数論の中国剰余定理と結びつきます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.3-2 (巡回群の直積)">
@@ -152,7 +152,7 @@ export default function Isomorphisms() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="G = \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}" /> とおく。<InlineMath math="|G| = mn" /> である（Proposition 1.2-3）。</p>
                 <p className="mt-2"><InlineMath math="\gcd(m, n) = 1" /> とする。<InlineMath math="(\overline{1}, \overline{0})" /> の位数は <InlineMath math="m" />、<InlineMath math="(\overline{0}, \overline{1})" /> の位数は <InlineMath math="n" /> であり、<InlineMath math="G" /> はアーベル群なのでこれらは可換である。Proposition 2.3-4 より、その和 <InlineMath math="(\overline{1}, \overline{1})" /> の位数は <InlineMath math="mn = |G|" /> であり、<InlineMath math="G" /> は巡回群である。Theorem 5.3-1 より <InlineMath math="G \cong \mathbb{Z}/mn\mathbb{Z}" /> である。</p>
-                <p className="mt-2"><InlineMath math="d = \gcd(m, n) > 1" /> とする。<InlineMath math="L = \mathrm{lcm}(m, n) = mn/d < mn" /> とおく（2-7 整数論I）。<InlineMath math="m \mid L" />、<InlineMath math="n \mid L" /> なので、任意の <InlineMath math="(x, y) \in G" /> について <InlineMath math="L(x, y) = (Lx, Ly) = (\overline{0}, \overline{0})" /> であり、<InlineMath math="G" /> の元の位数はすべて <InlineMath math="L" /> 以下である。よって位数 <InlineMath math="mn" /> の元がなく、<InlineMath math="G" /> は巡回群でない。<InlineMath math="\mathbb{Z}/mn\mathbb{Z}" /> は巡回群なので、Proposition 5.3-2 (4) より両者は同型でない。</p>
+                <p className="mt-2"><InlineMath math="d = \gcd(m, n) > 1" /> とする。<InlineMath math="L = \mathrm{lcm}(m, n) = mn/d < mn" /> とおく（整数論）。<InlineMath math="m \mid L" />、<InlineMath math="n \mid L" /> なので、任意の <InlineMath math="(x, y) \in G" /> について <InlineMath math="L(x, y) = (Lx, Ly) = (\overline{0}, \overline{0})" /> であり、<InlineMath math="G" /> の元の位数はすべて <InlineMath math="L" /> 以下である。よって位数 <InlineMath math="mn" /> の元がなく、<InlineMath math="G" /> は巡回群でない。<InlineMath math="\mathbb{Z}/mn\mathbb{Z}" /> は巡回群なので、Proposition 5.3-2 (4) より両者は同型でない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

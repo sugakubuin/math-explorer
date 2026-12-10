@@ -194,7 +194,7 @@ export default function PowerSeriesAndRadiusOfConvergence() {
             </ContentBox>
 
             <ContentBox type="remark" title="収束区間の端点と複素数への拡張">
-                <p>収束区間の端点上では、収束することも発散することも起こりえます。べき級数を複素数の変数に拡張すると、収束する領域は収束円板になります（3-2 複素解析I）。</p>
+                <p>収束区間の端点上では、収束することも発散することも起こりえます。べき級数を複素数の変数に拡張すると、収束する領域は収束円板になります（複素解析）。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">

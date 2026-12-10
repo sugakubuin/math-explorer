@@ -27,7 +27,7 @@ export default function Colimits() {
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\mathbf{Top}" />：非交和に直和位相を入れたもの。</li>
                     <li><InlineMath math="\mathbf{Ab}" />：直和 <InlineMath math="A \oplus B" />。準同型 <InlineMath math="f, g" /> の組は <InlineMath math="(a, b) \mapsto f(a) + g(b)" /> とただ一通りに対応する。</li>
-                    <li><InlineMath math="\mathbf{Grp}" />：自由積 <InlineMath math="A \ast B" />（3-13 位相幾何学）。</li>
+                    <li><InlineMath math="\mathbf{Grp}" />：自由積 <InlineMath math="A \ast B" />（位相幾何学）。</li>
                     <li>順序集合：上限。</li>
                 </ul>
             </ContentBox>
@@ -60,7 +60,7 @@ export default function Colimits() {
             <ContentBox type="example" title="Example 5.3-4 (空間と群の押し出し)">
                 <p>位相空間 <InlineMath math="X" /> が開集合 <InlineMath math="U, V" /> の合併のとき、包含からなる <InlineMath math="U \leftarrow U \cap V \to V" /> の押し出しは <InlineMath math="X" /> である。<InlineMath math="U, V" /> で連続で <InlineMath math="U \cap V" /> で一致する写像は、貼り合わせて <InlineMath math="X" /> 上の連続写像になるからである。また <InlineMath math="\mathbf{Grp}" /> の押し出しは融合積である。</p>
             </ContentBox>
-            <p className="leading-relaxed">この2つを組み合わせると、3-13 位相幾何学のファン・カンペンの定理の意味がはっきりします。<InlineMath math="U" />、<InlineMath math="V" />、<InlineMath math="U \cap V" /> が弧状連結で、基点が共通部分にあるとき、定理は次の同型を主張しました。</p>
+            <p className="leading-relaxed">この2つを組み合わせると、位相幾何学のファン・カンペンの定理の意味がはっきりします。<InlineMath math="U" />、<InlineMath math="V" />、<InlineMath math="U \cap V" /> が弧状連結で、基点が共通部分にあるとき、定理は次の同型を主張しました。</p>
             <BlockMath math="\begin{aligned} \pi_1(X) &\cong \pi_1(U) \ast_{\pi_1(U \cap V)} \pi_1(V) \end{aligned}" />
             <p className="leading-relaxed">これは、関手 <InlineMath math="\pi_1" /> がこの形の押し出しを保つ、という主張です。基本群はすべての余極限を保つわけではないので、仮定が必要になります。</p>
             <p className="leading-relaxed">余積と余等化子があれば、すべての余極限が作れます。これは Theorem 5.2-1 の双対であり、別の証明は要りません。</p>

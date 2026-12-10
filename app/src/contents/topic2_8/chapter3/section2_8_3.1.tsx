@@ -6,7 +6,7 @@ export default function Cosets() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                Chapter 2 では部分群を調べ、<InlineMath math="S_3" /> や <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の部分群の位数がいつも群の位数の約数になっていることを観察しました。この現象を説明する鍵が剰余類です。本節では、部分群 <InlineMath math="H" /> を使って群 <InlineMath math="G" /> を互いに交わらない部分集合に分割する方法を学びます。2-7 整数論I で <InlineMath math="\mathbb{Z}" /> を <InlineMath math="n" /> で割った余りで分類したことの、一般の群への拡張にあたります。
+                Chapter 2 では部分群を調べ、<InlineMath math="S_3" /> や <InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の部分群の位数がいつも群の位数の約数になっていることを観察しました。この現象を説明する鍵が剰余類です。本節では、部分群 <InlineMath math="H" /> を使って群 <InlineMath math="G" /> を互いに交わらない部分集合に分割する方法を学びます。整数論で <InlineMath math="\mathbb{Z}" /> を <InlineMath math="n" /> で割った余りで分類したことの、一般の群への拡張にあたります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -27,7 +27,7 @@ export default function Cosets() {
             <ContentBox type="example" title={<span>Example 3.1-1 (<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類)</span>}>
                 <p><InlineMath math="G = \mathbb{Z}" />、<InlineMath math="H = 3\mathbb{Z}" /> とする。剰余類は</p>
                 <BlockMath math="\begin{aligned} 0 + 3\mathbb{Z} &= \{\ldots, -3, 0, 3, \ldots\}, \\ 1 + 3\mathbb{Z} &= \{\ldots, -2, 1, 4, \ldots\}, \\ 2 + 3\mathbb{Z} &= \{\ldots, -1, 2, 5, \ldots\} \end{aligned}" />
-                <p className="mt-2">の 3 個であり、2-7 整数論I の剰余類 <InlineMath math="\overline{0}, \overline{1}, \overline{2}" /> にほかならない。たとえば <InlineMath math="4 + 3\mathbb{Z} = 1 + 3\mathbb{Z}" /> のように、異なる元が同じ剰余類を与えることがある。<InlineMath math="\mathbb{Z}" /> はアーベル群なので、左剰余類と右剰余類は一致する。</p>
+                <p className="mt-2">の 3 個であり、整数論の剰余類 <InlineMath math="\overline{0}, \overline{1}, \overline{2}" /> にほかならない。たとえば <InlineMath math="4 + 3\mathbb{Z} = 1 + 3\mathbb{Z}" /> のように、異なる元が同じ剰余類を与えることがある。<InlineMath math="\mathbb{Z}" /> はアーベル群なので、左剰余類と右剰余類は一致する。</p>
 
             </ContentBox>
 
@@ -49,7 +49,7 @@ export default function Cosets() {
             <h2 className="text-2xl font-bold mt-8 mb-6">同値関係としての剰余類</h2>
 
             <p>
-                2-4 素朴集合論で学んだように、同値関係があると集合は同値類に分割されます。剰余類を与える同値関係は次のものです。
+                同値関係があると集合は同値類に分割されます。剰余類を与える同値関係は次のものです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.1-1 (剰余類を定める同値関係)">
@@ -81,7 +81,7 @@ export default function Cosets() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>同値関係の同値類全体は集合の分割をなし、二つの同値類が一致するのは代表元が同値であるときに限る（2-4 素朴集合論）。Proposition 3.1-1 の同値関係に適用すると、左剰余類全体は <InlineMath math="G" /> の分割をなし、<InlineMath math="aH = bH \Leftrightarrow a \sim b \Leftrightarrow a^{-1}b \in H" /> である。また <InlineMath math="a^{-1}b = h \in H" /> は <InlineMath math="b = ah \in aH" /> と同値である。</p>
+                <p>同値関係の同値類全体は集合の分割をなし、二つの同値類が一致するのは代表元が同値であるときに限る（素朴集合論）。Proposition 3.1-1 の同値関係に適用すると、左剰余類全体は <InlineMath math="G" /> の分割をなし、<InlineMath math="aH = bH \Leftrightarrow a \sim b \Leftrightarrow a^{-1}b \in H" /> である。また <InlineMath math="a^{-1}b = h \in H" /> は <InlineMath math="b = ah \in aH" /> と同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -103,7 +103,7 @@ export default function Cosets() {
             </p>
 
             <ContentBox type="remark" title="剰余類全体の集合">
-                <p>左剰余類全体の集合を <InlineMath math="G/H" />、右剰余類全体の集合を <InlineMath math="H \backslash G" /> と書きます。これらは同値関係による商集合（2-4 素朴集合論）です。たとえば <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> は、<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類全体の集合という意味の記号だったわけです。この段階の <InlineMath math="G/H" /> は単なる集合ですが、<InlineMath math="H" /> がよい性質をもつときには <InlineMath math="G/H" /> に群の構造が入ります。それが §4.2 の商群です。</p>
+                <p>左剰余類全体の集合を <InlineMath math="G/H" />、右剰余類全体の集合を <InlineMath math="H \backslash G" /> と書きます。これらは同値関係による商集合（素朴集合論）です。たとえば <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> は、<InlineMath math="\mathbb{Z}" /> の <InlineMath math="3\mathbb{Z}" /> による剰余類全体の集合という意味の記号だったわけです。この段階の <InlineMath math="G/H" /> は単なる集合ですが、<InlineMath math="H" /> がよい性質をもつときには <InlineMath math="G/H" /> に群の構造が入ります。それが §4.2 の商群です。</p>
 
             </ContentBox>
 

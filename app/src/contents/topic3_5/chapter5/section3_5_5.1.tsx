@@ -79,7 +79,7 @@ export default function SeparationOfVariablesProcedures() {
             </p>
 
             <ContentBox type="remark" title="フーリエ解析との接続">
-                <p>区間 <InlineMath math="(0, L)" /> の正弦展開は、<InlineMath math="f" /> を奇関数として周期 <InlineMath math="2L" /> に延長したもののフーリエ級数です（3-4 フーリエ解析）。そこで示したように、<InlineMath math="f" /> が連続で区分的に <InlineMath math="C^1" /> 級で <InlineMath math="f(0) = f(L) = 0" /> なら係数は絶対総和可能で、級数解は厳密な解を与えます。分離変数法で現れる固有関数が三角関数以外になる場合の一般論が、次節以降のシュトゥルム＝リウヴィル理論です。</p>
+                <p>区間 <InlineMath math="(0, L)" /> の正弦展開は、<InlineMath math="f" /> を奇関数として周期 <InlineMath math="2L" /> に延長したもののフーリエ級数です。フーリエ解析でよく知られているように、<InlineMath math="f" /> が連続で区分的に <InlineMath math="C^1" /> 級で <InlineMath math="f(0) = f(L) = 0" /> なら係数は絶対総和可能で、級数解は厳密な解を与えます。分離変数法で現れる固有関数が三角関数以外になる場合の一般論が、次節以降のシュトゥルム＝リウヴィル理論です。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.1 のまとめ">

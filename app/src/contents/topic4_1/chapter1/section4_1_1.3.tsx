@@ -89,7 +89,7 @@ export default function ConvergenceCauchyOpenSets() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="一様収束と平均収束">
-                <p>一様ノルムによる収束は、2-3 実解析で学んだ一様収束そのものです。<InlineMath math="L^p" /> ノルムによる収束は平均収束と呼ばれ、各点での収束を意味しません。ただし <InlineMath math="L^p" /> で収束する列は、ほとんど至るところ収束する部分列をもちます（3-3 測度論 Corollary 4.4-1）。</p>
+                <p>一様ノルムによる収束は、実解析の一様収束そのものです。<InlineMath math="L^p" /> ノルムによる収束は平均収束と呼ばれ、各点での収束を意味しません。ただし <InlineMath math="L^p" /> で収束する列は、ほとんど至るところ収束する部分列をもちます（3-3 測度論 Corollary 4.4-1）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

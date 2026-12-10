@@ -124,7 +124,7 @@ export default function RadonNikodymTheorem() {
             </p>
 
             <ContentBox type="remark" title="確率論への応用：条件付き期待値">
-                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の非負可積分な確率変数 <InlineMath math="Z" /> と、部分 <InlineMath math="\sigma" />-加法族 <InlineMath math="\mathcal{G} \subset \mathcal{F}" /> を考えます。<InlineMath math="\mathcal{G}" /> 上の測度 <InlineMath math="\displaystyle \nu(G) = \int_G Z \, dP" /> は <InlineMath math="P" /> の <InlineMath math="\mathcal{G}" /> への制限に関して絶対連続なので、ラドン＝ニコディムの定理より <InlineMath math="\mathcal{G}" /> 可測な密度が存在します。これが<b>条件付き期待値</b> <InlineMath math="E[Z \mid \mathcal{G}]" /> であり、「<InlineMath math="\mathcal{G}" /> の情報だけを使った <InlineMath math="Z" /> の最良の予測」を表します（3-7 確率論I）。</p>
+                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の非負可積分な確率変数 <InlineMath math="Z" /> と、部分 <InlineMath math="\sigma" />-加法族 <InlineMath math="\mathcal{G} \subset \mathcal{F}" /> を考えます。<InlineMath math="\mathcal{G}" /> 上の測度 <InlineMath math="\displaystyle \nu(G) = \int_G Z \, dP" /> は <InlineMath math="P" /> の <InlineMath math="\mathcal{G}" /> への制限に関して絶対連続なので、ラドン＝ニコディムの定理より <InlineMath math="\mathcal{G}" /> 可測な密度が存在します。これが<b>条件付き期待値</b> <InlineMath math="E[Z \mid \mathcal{G}]" /> であり、「<InlineMath math="\mathcal{G}" /> の情報だけを使った <InlineMath math="Z" /> の最良の予測」を表します（確率論）。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§7.3 のまとめ">

@@ -2,155 +2,111 @@ import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
 
-export default function ThetaFunctionBasicProperties() {
+export default function PropertiesOfThetaFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                前節ではヤコビのテータ関数を導入し、その絶対かつ一様な収束性を確認しました。本節では、テータ関数の最も本質的な性質である「準周期性（擬周期性）」と、複素平面上における零点の位置について詳しく調べます。これらの性質は、テータ関数を用いて楕円関数を構成する際の基礎となります。
-            </p>
+            <p className="leading-relaxed">テータ関数は整関数なので、定数でない限り二重周期はもてません。しかし周期を足すと簡単な因子がつくだけという、準周期性をもちます。本節では、準周期性から零点と恒等式を導きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">準周期性</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">準周期性と零点</h2>
 
-            <p>
-                テータ関数は完全な二重周期関数（すなわち楕円関数）ではありませんが、周期方向に変数をずらしたときに特定の因子が掛かるという「準周期性」を持っています。まずは代表的な <InlineMath math="\theta_3" /> について、この性質を確認しましょう。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 6.2-1 (<InlineMath math="\theta_3" /> の準周期性)</span>}>
-                <p>
-                    テータ関数 <InlineMath math="\theta_3(z|\tau)" /> は以下の性質を満たす。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="\pi" />-周期性: <InlineMath math="\theta_3(z+\pi|\tau) = \theta_3(z|\tau)" />
-                    </li>
-                    <li>
-                        <InlineMath math="\pi\tau" />-方向の擬周期性: <InlineMath math="\theta_3(z+\pi\tau|\tau) = q^{-1}e^{-2iz}\theta_3(z|\tau)" />
-                    </li>
-                </ul>
+            <ContentBox type="theorem" title="Theorem 6.2-1 (準周期性)">
+                <p><InlineMath math="\lambda(v) = q^{-1}e^{-2\pi iv}" /> とすると、次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \theta_1(v+1) &= -\theta_1(v), &\theta_1(v+\tau) &= -\lambda\theta_1(v) \\ \theta_2(v+1) &= -\theta_2(v), &\theta_2(v+\tau) &= \lambda\theta_2(v) \\ \theta_3(v+1) &= \theta_3(v), &\theta_3(v+\tau) &= \lambda\theta_3(v) \\ \theta_4(v+1) &= \theta_4(v), &\theta_4(v+\tau) &= -\lambda\theta_4(v) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    定義式 <InlineMath math="\theta_3(z|\tau) = \sum_{n=-\infty}^\infty q^{n^2}e^{2niz}" /> を用いて計算する。
-                    まず、<InlineMath math="z \mapsto z+\pi" /> のシフトを考える。
-                </p>
-                <BlockMath math="\theta_3(z+\pi|\tau) = \sum_{n=-\infty}^\infty q^{n^2}e^{2ni(z+\pi)} = \sum_{n=-\infty}^\infty q^{n^2}e^{2niz}e^{2\pi in}" />
-                <p>
-                    <InlineMath math="e^{2\pi in} = 1" /> であるから、これは <InlineMath math="\theta_3(z|\tau)" /> に一致する。
-                </p>
-                <p>
-                    次に、<InlineMath math="z \mapsto z+\pi\tau" /> のシフトを考える。<InlineMath math="q = e^{i\pi\tau}" /> に注意すると、
-                </p>
-                <BlockMath math="\begin{aligned} \theta_3(z+\pi\tau|\tau) &= \sum_{n=-\infty}^\infty q^{n^2}e^{2ni(z+\pi\tau)} \\ &= \sum_{n=-\infty}^\infty q^{n^2}e^{2niz}q^{2n} \\ &= \sum_{n=-\infty}^\infty q^{n^2+2n}e^{2niz} \end{aligned}" />
-                <p>
-                    ここで <InlineMath math="n^2+2n = (n+1)^2 - 1" /> と変形し、和の添字を <InlineMath math="m = n+1" /> と付け替えると、
-                </p>
-                <BlockMath math="\begin{aligned} \theta_3(z+\pi\tau|\tau) &= \sum_{m=-\infty}^\infty q^{m^2-1}e^{2(m-1)iz} \\ &= q^{-1}e^{-2iz} \sum_{m=-\infty}^\infty q^{m^2}e^{2miz} \\ &= q^{-1}e^{-2iz}\theta_3(z|\tau) \end{aligned}" />
-                <p>
-                    となり、証明が完了する。
-                </p>
+                <p><InlineMath math="v \to v + 1" /> は級数の各項の符号を調べればよい。<InlineMath math="\theta_3" /> では</p>
+                <BlockMath math="\theta_3(v + \tau) = \sum q^{n^2 + 2n}e^{2n\pi iv} = q^{-1}\sum q^{(n+1)^2}e^{2n\pi iv}" />
+                <p>となり、添字をずらすと <InlineMath math="\lambda\theta_3(v)" /> である。他の3つは Proposition 6.1-1 を使ってこの式に帰着する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">因子 <InlineMath math="\lambda" /> は零点をもたないので、零点の配置は格子 <InlineMath math="\mathbb{Z} + \tau\mathbb{Z}" /> で周期的です。</p>
 
-            <p>
-                このように、完全な周期関数ではないものの、極めて規則的な振る舞いを示します。他の3つのテータ関数についても、定義式における変数のシフトや符号の反転を用いることで、同様の準周期性を導くことができます。
-            </p>
-
-            <ContentBox type="example" title="Example 6.2-1">
-                <p>
-                    <InlineMath math="\theta_1" /> の準周期性を確認する。
-                </p>
-                <BlockMath math="\begin{aligned} \theta_1(z+\pi) &= -\theta_1(z) \\ \theta_1(z+\pi\tau) &= -q^{-1}e^{-2iz}\theta_1(z) \end{aligned}" />
-                <p>
-                    <InlineMath math="\theta_1" /> は奇関数であることと組み合わせて、これらの性質はテータ関数による楕円関数の構成において重要な役割を果たす。
-                </p>
-            </ContentBox>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">零点の位置</h2>
-
-            <p>
-                楕円関数をテータ関数の商として構成するためには、テータ関数の零点の位置を正確に把握しておく必要があります。整関数であるテータ関数の零点の個数と位置は、複素解析における偏角の原理と準周期性を用いることで完全に決定できます。
-            </p>
-
-            <ContentBox type="proposition" title={<span>Proposition 6.2-2 (<InlineMath math="\theta_1" /> の零点)</span>}>
-                <p>
-                    <InlineMath math="\theta_1(z|\tau)" /> の零点は <InlineMath math="z = m\pi + n\pi\tau" /> （<InlineMath math="m, n \in \mathbb{Z}" />）であり、これらはすべて1位の零点である。
-                </p>
+            <ContentBox type="theorem" title="Theorem 6.2-2 (零点の位置)">
+                <p>各テータ関数の零点はすべて1位で、<InlineMath math="\mathbb{Z} + \tau\mathbb{Z}" /> を法として次の1点である。</p>
+                <ul className="list-disc list-inside space-y-1">
+                    <li><InlineMath math="\theta_1" /> の零点は <InlineMath math="0" /> である。</li>
+                    <li><InlineMath math="\theta_2" /> の零点は <InlineMath math="1/2" /> である。</li>
+                    <li><InlineMath math="\theta_3" /> の零点は <InlineMath math="(1 + \tau)/2" /> である。</li>
+                    <li><InlineMath math="\theta_4" /> の零点は <InlineMath math="\tau/2" /> である。</li>
+                </ul>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>
-                    基本周期平行四辺形 <InlineMath math="P = \{ t\pi + s\pi\tau \mid 0 \leq t, s < 1 \}" /> の境界を <InlineMath math="\partial P" /> とする。
-                    <InlineMath math="\theta_1" /> の準周期性より、
-                </p>
-                <BlockMath math="\frac{\theta_1'(z+\pi)}{\theta_1(z+\pi)} = \frac{\theta_1'(z)}{\theta_1(z)}, \quad \frac{\theta_1'(z+\pi\tau)}{\theta_1(z+\pi\tau)} = -2i + \frac{\theta_1'(z)}{\theta_1(z)}" />
-                <p>
-                    偏角の原理を用いて、<InlineMath math="P" /> 内の零点の個数 <InlineMath math="N" /> を計算する。
-                </p>
-                <BlockMath math="N = \frac{1}{2\pi i} \oint_{\partial P} \frac{\theta_1'(z)}{\theta_1(z)} dz"
-                />
-                <p>
-                    対辺同士の積分を組み合わせると、<InlineMath math="\pi" /> 方向のシフトの寄与は打ち消し合い、<InlineMath math="\pi\tau" /> 方向のシフトの寄与として定数項 <InlineMath math="-2i" /> の積分が残る。
-                </p>
-                <BlockMath math="N = \frac{1}{2\pi i} \int_0^\pi (-(-2i)) dz = \frac{1}{2\pi i} (2i\pi) = 1"
-                />
-                <p>
-                    したがって、基本平行四辺形内に零点はちょうど1つ（重複度込みで）存在する。
-                    一方、<InlineMath math="\theta_1(z)" /> は奇関数であるから <InlineMath math="\theta_1(0) = 0" /> である。よって <InlineMath math="z=0" /> がその唯一の零点であり、1位である。
-                    準周期性より、零点は格子 <InlineMath math="\pi\mathbb{Z} + \pi\tau\mathbb{Z}" /> の点全体となる。
-                </p>
+                <p>零点を避けた周期平行四辺形の周で <InlineMath math="\theta_3'/\theta_3" /> を積分する。左右の辺は打ち消し合う。<InlineMath math="\theta_3'/\theta_3" /> は <InlineMath math="v \to v + \tau" /> で <InlineMath math="-2\pi i" /> だけ変化するので、上下の辺の寄与は <InlineMath math="2\pi i" /> となる。よって零点はちょうど1個である。他の関数も同じ計算で1個である。<InlineMath math="\theta_1" /> は奇関数だから零点は <InlineMath math="0" /> で、残りは Proposition 6.1-1 のずらしから決まる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">零点の位置から、ただちに次のことがわかります。</p>
 
-            <p>
-                <InlineMath math="\theta_1" /> 以外のテータ関数は、<InlineMath math="\theta_1" /> の変数を半周期だけずらしたものとして定義されているため、零点の位置もそれに応じて平行移動します。
-            </p>
-
-            <ContentBox type="example" title="Example 6.2-2">
-                <p>
-                    各テータ関数の基本平行四辺形内（<InlineMath math="\bmod \pi\mathbb{Z} + \pi\tau\mathbb{Z}" />）の零点の位置を整理する。
-                </p>
-                <ul>
-                    <li>
-                        <InlineMath math="\theta_1" /> の零点: <InlineMath math="0" />
-                    </li>
-                    <li>
-                        <InlineMath math="\theta_2" /> の零点: <InlineMath math="\frac{\pi}{2}" />
-                    </li>
-                    <li>
-                        <InlineMath math="\theta_3" /> の零点: <InlineMath math="\frac{\pi+\pi\tau}{2}" />
-                    </li>
-                    <li>
-                        <InlineMath math="\theta_4" /> の零点: <InlineMath math="\frac{\pi\tau}{2}" />
-                    </li>
-                </ul>
+            <ContentBox type="example" title={<span>Example 6.2-1 (テータ定数は <InlineMath math="0" /> でない)</span>}>
+                <p><InlineMath math="v = 0" /> は <InlineMath math="\theta_2, \theta_3, \theta_4" /> の零点でないので、3つのテータ定数は <InlineMath math="0" /> にならない。これはすべての <InlineMath math="\tau \in \mathbb{H}" /> で成り立つ。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="テータ関数の幾何学的意味">
-                <p>
-                    テータ関数の零点の配置は、複素トーラス上の因子の理論と深く結びついています。楕円関数をテータ関数の比で表す際、分子と分母の零点がそれぞれ楕円関数の零点と極に対応します。擬周期因子が上手く打ち消し合うようにテータ関数を組み合わせることで、任意の因子を持つ楕円関数を構成できるのです。
-                </p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">2乗の間の恒等式</h2>
+            <p className="leading-relaxed">同じ準周期性をもつ整関数の空間は有限次元です。これが恒等式の源になります。</p>
+
+            <ContentBox type="lemma" title="Lemma 6.2-1 (次元の上限)">
+                <p>正の整数 <InlineMath math="m" /> に対し、<InlineMath math="f(v + 1) = f(v)" /> と <InlineMath math="f(v + \tau) = \lambda(v)^mf(v)" /> を満たす整関数の空間は、次元が <InlineMath math="m" /> 以下である。</p>
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="f" /> は周期 <InlineMath math="1" /> をもつので、<InlineMath math="w = e^{2\pi iv}" /> の <InlineMath math="\mathbb{C} \setminus \{0\}" /> 上の正則関数とみなせる。そのローラン展開より <InlineMath math="\displaystyle f = \sum c_ne^{2n\pi iv}" /> と書ける。第2の条件の両辺の係数を比べると <InlineMath math="c_{n+m} = q^{m + 2n}c_n" /> となる。よって <InlineMath math="f" /> は <InlineMath math="c_0, \ldots, c_{m-1}" /> で決まる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">この補題を、テータ関数の2乗に適用します。</p>
+
+            <ContentBox type="theorem" title="Theorem 6.2-3 (2乗の関係式)">
+                <p>次の恒等式が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \theta_2^2\,\theta_4(v)^2 &= \theta_4^2\,\theta_2(v)^2 + \theta_3^2\,\theta_1(v)^2 \\ \theta_4^2\,\theta_4(v)^2 &= \theta_3^2\,\theta_3(v)^2 - \theta_2^2\,\theta_2(v)^2 \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>4つの2乗はすべて <InlineMath math="m = 2" /> の条件を満たす。<InlineMath math="\theta_2^2(v)" /> と <InlineMath math="\theta_1^2(v)" /> は零点が異なるので1次独立で、Lemma 6.2-1 より基底になる。<InlineMath math="\theta_4(v)^2 = a\theta_2(v)^2 + b\theta_1(v)^2" /> に <InlineMath math="v = 0, 1/2" /> を代入すると係数が決まり、第1式を得る。第2式は <InlineMath math="\theta_4(v)^2 = a\theta_3(v)^2 + b\theta_2(v)^2" /> とおき、<InlineMath math="v = 1/2" /> と <InlineMath math="v = (1+\tau)/2" /> を代入して係数を定める。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">第2式に <InlineMath math="v = 0" /> を代入すると、テータ定数の間の関係が得られます。</p>
+
+            <ContentBox type="corollary" title="Corollary 6.2-1 (ヤコビの恒等式)">
+                <p>テータ定数について次が成り立つ。</p>
+                <BlockMath math="\theta_3^4 = \theta_2^4 + \theta_4^4" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>Theorem 6.2-3 の第2式で <InlineMath math="v = 0" /> とすると <InlineMath math="\theta_4^4 = \theta_3^4 - \theta_2^4" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="q" /> の級数としては、まったく自明でない等式です。</p>
+
+            <ContentBox type="example" title="Example 6.2-2 (最初の項の確認)">
+                <p><InlineMath math="\theta_3^4 = 1 + 8q + \cdots" />、<InlineMath math="\theta_4^4 = 1 - 8q + \cdots" /> で、<InlineMath math="\theta_2^4 = 16q + \cdots" /> である。1次の項で両辺は一致する。</p>
+            </ContentBox>
+            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+
+            <ContentBox type="remark" title="直線束の切断">
+                <p>同じ準周期性をもつ整関数は、トーラス上のある直線束の正則な切断とみなせます。Lemma 6.2-1 の次元の評価は、次数 <InlineMath math="m" /> の除数に対するリーマン＝ロッホの定理 <InlineMath math="\ell(D) = m" /> にあたります。2乗の間の恒等式は、2次元の空間に4つの元を置いた結果なのです。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>
-                        テータ関数は完全な周期関数ではないが、周期方向に変数をずらすと指数関数的な因子が掛かる「準周期性」を持つ。
-                    </li>
-                    <li>
-                        基本周期平行四辺形内において、各テータ関数はちょうど1つの1位の零点を持つ。
-                    </li>
-                    <li>
-                        <InlineMath math="\theta_1" /> は <InlineMath math="0" /> で零点を取り、他のテータ関数の零点はそこから半周期ずつずれた位置にある。
-                    </li>
+                    <li>テータ関数は周期を足すと簡単な因子がつく（Theorem 6.2-1）。</li>
+                    <li>各テータ関数は、格子を法としてただ1つの零点をもつ（Theorem 6.2-2）。</li>
+                    <li>同じ準周期性の空間は有限次元で、2乗の関係式が従う（Lemma 6.2-1、Theorem 6.2-3）。</li>
+                    <li>テータ定数は <InlineMath math="\theta_3^4 = \theta_2^4 + \theta_4^4" /> を満たす（Corollary 6.2-1）。</li>
                 </ul>
             </ContentBox>
         </section>

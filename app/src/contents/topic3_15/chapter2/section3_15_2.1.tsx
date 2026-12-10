@@ -71,7 +71,7 @@ export default function FirstOrderLanguages() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>項は、可算個の記号からなる有限の記号列である。可算集合の有限列全体は可算なので（2-4 素朴集合論）、項全体は高々可算である。一方、変数 <InlineMath math="v_0, v_1, \dots" /> はすべて項なので、無限個ある。</p>
+                <p>項は、可算個の記号からなる有限の記号列である。可算集合の有限列全体は可算なので（素朴集合論）、項全体は高々可算である。一方、変数 <InlineMath math="v_0, v_1, \dots" /> はすべて項なので、無限個ある。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

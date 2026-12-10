@@ -6,7 +6,7 @@ export default function SectionDeterminantAndExteriorAlgebra() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                1-1 では、行列式を成分の式や余因子展開で扱いました。外積代数を使うと、行列式を基底によらずに「<InlineMath math="n" /> 次元の向き付き体積が何倍になるか」として定義できます。この節では、線形写像が外積空間に誘導する写像を定め、その最高次の部分として行列式を定義し、乗法性やライプニッツの公式を導きます。さらに、低い次数の外積空間に誘導される写像が小行列式を与えることを見ます。
+                線形代数学の初歩では、行列式を成分の式や余因子展開で扱います。外積代数を使うと、行列式を基底によらずに「<InlineMath math="n" /> 次元の向き付き体積が何倍になるか」として定義できます。この節では、線形写像が外積空間に誘導する写像を定め、その最高次の部分として行列式を定義し、乗法性やライプニッツの公式を導きます。さらに、低い次数の外積空間に誘導される写像が小行列式を与えることを見ます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -78,12 +78,12 @@ export default function SectionDeterminantAndExteriorAlgebra() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 4.3-1 より <InlineMath math="\Lambda^n(g \circ f) = \Lambda^n g \circ \Lambda^n f" /> で、右辺は <InlineMath math="\det f" /> 倍してから <InlineMath math="\det g" /> 倍する写像なので、乗法性が従う。<InlineMath math="\Lambda^n(\mathrm{id}) = \mathrm{id}" /> から <InlineMath math="\det \mathrm{id} = 1" /> である。</p>
-                <p className="mt-2"><InlineMath math="f" /> が可逆なら <InlineMath math="\det f \cdot \det f^{-1} = \det \mathrm{id} = 1" /> なので <InlineMath math="\det f \neq 0" /> で、<InlineMath math="\det f^{-1} = (\det f)^{-1}" /> である。<InlineMath math="f" /> が可逆でなければ、有限次元なので単射でもなく（2-1 §3.3 次元定理）、<InlineMath math="f(e_1), \ldots, f(e_n)" /> は一次従属である。Proposition 4.1-2 より <InlineMath math="f(e_1) \wedge \cdots \wedge f(e_n) = 0" /> となり、<InlineMath math="\det f = 0" /> である。</p>
+                <p className="mt-2"><InlineMath math="f" /> が可逆なら <InlineMath math="\det f \cdot \det f^{-1} = \det \mathrm{id} = 1" /> なので <InlineMath math="\det f \neq 0" /> で、<InlineMath math="\det f^{-1} = (\det f)^{-1}" /> である。<InlineMath math="f" /> が可逆でなければ、有限次元なので単射でもなく（次元定理、2-1 線形代数学II §3.3）、<InlineMath math="f(e_1), \ldots, f(e_n)" /> は一次従属である。Proposition 4.1-2 より <InlineMath math="f(e_1) \wedge \cdots \wedge f(e_n) = 0" /> となり、<InlineMath math="\det f = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
             <p className="leading-relaxed">
-                基底を選んで <InlineMath math="f(e_1) \wedge \cdots \wedge f(e_n)" /> を展開すると、1-1 で学んだ行列式の公式が再現されます。
+                基底を選んで <InlineMath math="f(e_1) \wedge \cdots \wedge f(e_n)" /> を展開すると、よく知られた行列式の公式が再現されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 4.3-2 (ライプニッツの公式)">
@@ -121,7 +121,7 @@ export default function SectionDeterminantAndExteriorAlgebra() {
             </p>
 
             <ContentBox type="remark" title="外積による定義の利点">
-                <p>1-1 では、行列式の積公式 <InlineMath math="\det(AB) = \det A \det B" /> を多重線形性と交代性、あるいは余因子展開を用いた計算で示しました（1-1 Theorem 4.5-4）。外積による定義では、同じ事実が <InlineMath math="\Lambda^n" /> の関手性（Proposition 4.3-1）から一行で従います。また、行列式が基底によらないこと、つまり <InlineMath math="\det(P^{-1}AP) = \det A" /> も、定義に基底を使っていないことから自動的に成り立ちます。行列式とは「<InlineMath math="1" /> 次元空間 <InlineMath math="\Lambda^n V" /> に誘導された写像の倍率」であり、この見方は Chapter 5 の体積の変換則につながります。</p>
+                <p>線形代数学の初歩では、行列式の積公式 <InlineMath math="\det(AB) = \det A \det B" /> を多重線形性と交代性、あるいは余因子展開を用いた計算で示しました（1-1 Theorem 4.5-4）。外積による定義では、同じ事実が <InlineMath math="\Lambda^n" /> の関手性（Proposition 4.3-1）から一行で従います。また、行列式が基底によらないこと、つまり <InlineMath math="\det(P^{-1}AP) = \det A" /> も、定義に基底を使っていないことから自動的に成り立ちます。行列式とは「<InlineMath math="1" /> 次元空間 <InlineMath math="\Lambda^n V" /> に誘導された写像の倍率」であり、この見方は Chapter 5 の体積の変換則につながります。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -44,7 +44,7 @@ export default function ApplicationsAndIndependenceOfChoice() {
             <p className="leading-relaxed">具体的な場合で、結果の使い方を見ておきます。</p>
 
             <ContentBox type="example" title="Example 7.3-2 (測度の理論との関係)">
-                <p>3-3 測度論で扱うルベーグ測度は、すべての部分集合には定義できない。可測集合の族（シグマ加法族）を指定する理由の一つがここにある。</p>
+                <p>測度論で扱うルベーグ測度は、すべての部分集合には定義できない。可測集合の族（シグマ加法族）を指定する理由の一つがここにある。</p>
             </ContentBox>
             <p className="leading-relaxed">空間ではさらに劇的な現象が起こります。</p>
 

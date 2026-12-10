@@ -6,7 +6,7 @@ export default function ClassificationOfPlaneIsometries() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                ユークリッド幾何で「2 つの図形が合同である」とは、一方を他方に重ねる運動が存在することでした。この節では、その運動である合同変換を、座標を用いて厳密に定義し、直交行列と平行移動で表されることを示します。2-1 線形代数学II で学んだ直交行列（Proposition 10.2-2）が、ここで幾何学的な役割を担います。続いて、平面の合同変換が平行移動・回転・鏡映・映進のいずれかに分類されることを証明します。
+                ユークリッド幾何で「2 つの図形が合同である」とは、一方を他方に重ねる運動が存在することでした。この節では、その運動である合同変換を、座標を用いて厳密に定義し、直交行列と平行移動で表されることを示します。線形代数学の直交行列（2-1 線形代数学II の Proposition 10.2-2）が、ここで幾何学的な役割を担います。続いて、平面の合同変換が平行移動・回転・鏡映・映進のいずれかに分類されることを証明します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

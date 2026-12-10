@@ -21,7 +21,7 @@ export default function SeminormsLocallyConvex() {
             <ContentBox type="example" title="Example 11.1-1 (各点収束の位相)">
                 <p>集合 <InlineMath math="S" /> 上の関数全体に、セミノルム <InlineMath math="p_s(f) = |f(s)|" />（<InlineMath math="s \in S" />）を与える。この位相での収束は各点収束であり、積位相と一致する。</p>
             </ContentBox>
-            <p className="leading-relaxed">この位相では、和と定数倍が連続になります。<InlineMath math="p(x + y - x_0 - y_0) \le p(x - x_0) + p(y - y_0)" /> のような不等式から確かめられます。収束と分離性は次のように述べられます。</p>
+            <p className="leading-relaxed">和と定数倍が連続になる位相を備えたベクトル空間を、位相ベクトル空間（topological vector space）といいます。いま定めた位相では、和と定数倍が連続になります。<InlineMath math="p(x + y - x_0 - y_0) \le p(x - x_0) + p(y - y_0)" /> のような不等式から確かめられます。収束と分離性は次のように述べられます。</p>
 
             <ContentBox type="proposition" title="Proposition 11.1-1 (収束とハウスドルフ性)">
                 <p>ネット <InlineMath math="(x_\alpha)" /> が <InlineMath math="x" /> に収束することは、すべての <InlineMath math="p \in \mathcal{P}" /> で <InlineMath math="p(x_\alpha - x) \to 0" /> となることと同値である。分離的な族が定める位相はハウスドルフである。</p>
@@ -98,7 +98,7 @@ export default function SeminormsLocallyConvex() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="超関数の舞台">
-                <p>超関数（シュワルツの分布）は、試験関数の空間 <InlineMath math="C_c^\infty(\Omega)" /> 上の連続な線形汎関数として定義されます。この空間の位相は、局所凸空間の帰納極限として与えられ、ノルムでも距離でも表せません。局所凸空間の理論は、超関数論の土台です（5-2 偏微分方程式）。</p>
+                <p>超関数（シュワルツの分布）は、試験関数の空間 <InlineMath math="C_c^\infty(\Omega)" /> 上の連続な線形汎関数として定義されます。この空間の位相は、局所凸空間の帰納極限として与えられ、ノルムでも距離でも表せません。局所凸空間の理論は、超関数論の土台です（偏微分方程式）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

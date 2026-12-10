@@ -125,7 +125,7 @@ export default function WeierstrassApproximationTheorem() {
 
 
             <ContentBox type="remark" title="ストーン＝ワイエルシュトラスの定理と確率論的解釈">
-                <p>ワイエルシュトラスの近似定理は、コンパクト空間上の連続関数に対するストーン＝ワイエルシュトラスの定理に一般化されます（4-1 関数解析）。また、<InlineMath math="B_n(f; x)" /> は、成功確率 <InlineMath math="x" /> のコインを <InlineMath math="n" /> 回投げたときの表の割合 <InlineMath math="S_n/n" /> に対する <InlineMath math="f(S_n/n)" /> の期待値であり、本節の証明は大数の法則（チェビシェフの不等式）の議論に対応しています（3-7 確率論I）。</p>
+                <p>ワイエルシュトラスの近似定理は、コンパクト空間上の連続関数に対するストーン＝ワイエルシュトラスの定理に一般化されます（関数解析）。また、<InlineMath math="B_n(f; x)" /> は、成功確率 <InlineMath math="x" /> のコインを <InlineMath math="n" /> 回投げたときの表の割合 <InlineMath math="S_n/n" /> に対する <InlineMath math="f(S_n/n)" /> の期待値であり、本節の証明は大数の法則（チェビシェフの不等式）の議論に対応しています（確率論）。</p>
             </ContentBox>
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">

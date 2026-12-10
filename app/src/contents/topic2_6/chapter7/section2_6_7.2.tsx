@@ -46,7 +46,7 @@ export default function LinearizationAndLocalStability() {
                 <p>固有値の実部の最大値を <InlineMath math="-\mu_0" />（<InlineMath math="\mu_0 > 0" />）とし、<InlineMath math="\mu = \mu_0/2" /> とおく。<InlineMath math="e^{At}" /> の各成分が、ある定数 <InlineMath math="K" /> について <InlineMath math="t \geq 0" /> で <InlineMath math="Ke^{-\mu t}" /> 以下であることを示せばよい。実際そうであれば、ベクトルの長さの評価から <InlineMath math="|e^{At}\boldsymbol{c}| \leq 2Ke^{-\mu t}|\boldsymbol{c}|" /> となるので、<InlineMath math="C = \max(1, 2K)" /> とすればよい。</p>
                 <p className="mt-2">（相異なる実固有値の場合）Theorem 6.2-2 より <InlineMath math="e^{At} = P\operatorname{diag}(e^{\lambda_1t}, e^{\lambda_2t})P^{-1}" /> であり、各成分は <InlineMath math="e^{\lambda_1t}" />、<InlineMath math="e^{\lambda_2t}" /> の定数係数の線形結合である。<InlineMath math="\lambda_k \leq -\mu_0" /> なので、各成分は <InlineMath math="K e^{-\mu_0t} \leq Ke^{-\mu t}" /> で抑えられる。</p>
                 <p className="mt-2">（複素固有値 <InlineMath math="\alpha \pm i\beta" /> の場合）Theorem 6.3-1 の実数解を並べた基本解行列を <InlineMath math="\Phi(t)" /> とすると、<InlineMath math="\Phi(t)\Phi(0)^{-1}" /> は <InlineMath math="t = 0" /> で単位行列となる基本解行列なので、Theorem 6.2-1 と一意性より <InlineMath math="e^{At} = \Phi(t)\Phi(0)^{-1}" /> である。各成分は <InlineMath math="e^{\alpha t}\cos\beta t" />、<InlineMath math="e^{\alpha t}\sin\beta t" /> の線形結合なので、<InlineMath math="\alpha = -\mu_0" /> より <InlineMath math="Ke^{-\mu_0t}" /> で抑えられる。</p>
-                <p className="mt-2">（重複する実固有値 <InlineMath math="\lambda = -\mu_0" /> の場合）ケーリー＝ハミルトンの定理（2-1 線形代数学II）より <InlineMath math="N = A - \lambda I" /> は <InlineMath math="N^2 = O" /> をみたす。<InlineMath math="\lambda I" /> と <InlineMath math="N" /> は可換なので二項定理が使え、<InlineMath math="A^k = \lambda^kI + k\lambda^{k-1}N" /> となる。Example 6.2-5 と同じ計算で <InlineMath math="e^{At} = e^{\lambda t}(I + tN)" /> を得る。各成分は <InlineMath math="K(1 + t)e^{-\mu_0t}" /> で抑えられ、<InlineMath math="(1 + t)e^{-\mu_0t/2}" /> は <InlineMath math="t \geq 0" /> で有界なので、<InlineMath math="K'e^{-\mu t}" /> で抑えられる。</p>
+                <p className="mt-2">（重複する実固有値 <InlineMath math="\lambda = -\mu_0" /> の場合）ケーリー＝ハミルトンの定理（線形代数学）より <InlineMath math="N = A - \lambda I" /> は <InlineMath math="N^2 = O" /> をみたす。<InlineMath math="\lambda I" /> と <InlineMath math="N" /> は可換なので二項定理が使え、<InlineMath math="A^k = \lambda^kI + k\lambda^{k-1}N" /> となる。Example 6.2-5 と同じ計算で <InlineMath math="e^{At} = e^{\lambda t}(I + tN)" /> を得る。各成分は <InlineMath math="K(1 + t)e^{-\mu_0t}" /> で抑えられ、<InlineMath math="(1 + t)e^{-\mu_0t/2}" /> は <InlineMath math="t \geq 0" /> で有界なので、<InlineMath math="K'e^{-\mu t}" /> で抑えられる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -192,7 +192,7 @@ export default function LinearizationAndLocalStability() {
             </p>
 
             <ContentBox type="remark" title="双曲型平衡点とハートマン＝グロブマンの定理">
-                <p>平衡点が双曲型であれば、その近くでの非線形系の相図は、線形化方程式の相図を連続的に変形したものと同じ形になることが知られています（ハートマン＝グロブマンの定理）。特に、ヤコビ行列に実部が正の固有値があれば、平衡点は不安定です。これらの一般的な証明は 3-5 微分方程式II で扱います。本書では、不安定性は振り子（Example 7.4-2）のように個別の議論で確かめます。</p>
+                <p>平衡点が双曲型であれば、その近くでの非線形系の相図は、線形化方程式の相図を連続的に変形したものと同じ形になることが知られています（ハートマン＝グロブマンの定理）。特に、ヤコビ行列に実部が正の固有値があれば、平衡点は不安定です。これらの一般的な証明はより進んだ微分方程式論で扱います。本書では、不安定性は振り子（Example 7.4-2）のように個別の議論で確かめます。</p>
 
             </ContentBox>
 

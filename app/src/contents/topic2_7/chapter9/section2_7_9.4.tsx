@@ -148,7 +148,7 @@ export default function RelatedDiophantineEquations() {
             </p>
 
             <ContentBox type="remark" title="2次形式と類数への展望">
-                <p>Proposition 9.4-3 で作った解 <InlineMath math="\mu\varepsilon^n" /> の全体を一つの系列と考えると、一般化されたペル方程式の解は有限個の系列に分かれることが知られています。例えば <InlineMath math="x^2 - 2y^2 = 7" /> では <InlineMath math="3 + \sqrt{2}" /> と <InlineMath math="3 - \sqrt{2}" /> から始まる二つの系列があります。どのような <InlineMath math="N" /> に対して解が存在するかという問題は、ガウスが『整数論研究』で展開した2元2次形式の理論や、類数と呼ばれる不変量に結びつきます。これらは 4-16 整数論II で扱います。</p>
+                <p>Proposition 9.4-3 で作った解 <InlineMath math="\mu\varepsilon^n" /> の全体を一つの系列と考えると、一般化されたペル方程式の解は有限個の系列に分かれることが知られています。例えば <InlineMath math="x^2 - 2y^2 = 7" /> では <InlineMath math="3 + \sqrt{2}" /> と <InlineMath math="3 - \sqrt{2}" /> から始まる二つの系列があります。どのような <InlineMath math="N" /> に対して解が存在するかという問題は、ガウスが『整数論研究』で展開した2元2次形式の理論や、類数と呼ばれる不変量に結びつきます。これらはより進んだ整数論で扱います。</p>
 
             </ContentBox>
 

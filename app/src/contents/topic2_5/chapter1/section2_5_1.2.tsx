@@ -100,7 +100,7 @@ export default function TopologyExamples() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\emptyset" /> は定義により開集合であり、<InlineMath math="X" /> の補集合は空集合で有限であるから、<InlineMath math="X" /> も開集合である。</p>
-                <p className="mt-2"><InlineMath math="U_1, \dots, U_n" /> を空でない開集合とすると、ド・モルガンの法則（2-4 §1.2）により、次が成り立つ。</p>
+                <p className="mt-2"><InlineMath math="U_1, \dots, U_n" /> を空でない開集合とすると、ド・モルガンの法則（2-4 素朴集合論 §1.2）により、次が成り立つ。</p>
                 <BlockMath math="X \setminus \bigcap_{i=1}^n U_i = \bigcup_{i=1}^n (X \setminus U_i)" />
                 <p className="mt-2">右辺は有限集合の有限個の和集合であるから有限である。<InlineMath math="U_i" /> の中に空集合が含まれる場合、共通部分は空集合で開集合である。</p>
                 <p className="mt-2">空でない開集合の族 <InlineMath math="\{U_\alpha\}" /> について、次が成り立つ。</p>

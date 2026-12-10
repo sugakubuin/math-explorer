@@ -88,7 +88,7 @@ export default function PhysicalApplicationsOfStokes() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各時刻でストークスの定理を適用すると <InlineMath math="\displaystyle \mathcal{E}(t) = \iint_S \mathrm{rot}\,\mathbf{E} \cdot d\mathbf{S} = -\iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。<InlineMath math="\displaystyle \Phi(t) = \iint_D \mathbf{B}(\mathbf{r}(u, v), t) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> の被積分関数の <InlineMath math="t" /> による偏導関数は <InlineMath math="D \times I" /> 上で連続なので、積分記号下の微分（2-3 実解析）により <InlineMath math="\displaystyle d\Phi/dt = \iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。よって <InlineMath math="\mathcal{E} = -d\Phi/dt" /> である。</p>
+                <p>各時刻でストークスの定理を適用すると <InlineMath math="\displaystyle \mathcal{E}(t) = \iint_S \mathrm{rot}\,\mathbf{E} \cdot d\mathbf{S} = -\iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。<InlineMath math="\displaystyle \Phi(t) = \iint_D \mathbf{B}(\mathbf{r}(u, v), t) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" /> の被積分関数の <InlineMath math="t" /> による偏導関数は <InlineMath math="D \times I" /> 上で連続なので、積分記号下の微分（実解析）により <InlineMath math="\displaystyle d\Phi/dt = \iint_S (\partial\mathbf{B}/\partial t) \cdot d\mathbf{S}" /> である。よって <InlineMath math="\mathcal{E} = -d\Phi/dt" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

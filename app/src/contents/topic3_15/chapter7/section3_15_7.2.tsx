@@ -62,7 +62,7 @@ export default function AxiomOfChoiceAndEquivalents() {
             <p className="leading-relaxed">この結果を具体例で確かめます。</p>
 
             <ContentBox type="example" title="Example 7.2-3 (極大イデアルの存在)">
-                <p>単位元 <InlineMath math="1 \neq 0" /> をもつ可換環の真のイデアル全体を、包含で順序づける。鎖の合併は <InlineMath math="1" /> を含まないイデアルなので上界になる。ツォルンの補題により極大イデアルが存在する（3-9 代数学II）。</p>
+                <p>単位元 <InlineMath math="1 \neq 0" /> をもつ可換環の真のイデアル全体を、包含で順序づける。鎖の合併は <InlineMath math="1" /> を含まないイデアルなので上界になる。ツォルンの補題により極大イデアルが存在する（環論）。</p>
             </ContentBox>
             <p className="leading-relaxed">次に、ツォルンの補題から整列定理を導きます。</p>
 

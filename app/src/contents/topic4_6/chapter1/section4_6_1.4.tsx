@@ -5,129 +5,72 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ExamplesOfManifolds() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                滑らかな多様体の厳密な定義を与えたところで、数学の様々な分野に現れる代表的な多様体の例を見ていきましょう。
-                球面やトーラスといった幾何学的な図形から、射影空間や行列のなす群といった代数的な対象まで、多様体は非常に広い範囲をカバーします。
-            </p>
+            <p className="leading-relaxed">定義を具体的な空間で確かめます。球面、トーラス、射影空間、行列の群は、以後の章で何度も登場する基本例です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">球面とトーラス</h2>
 
-            <p>
-                最も基本的なコンパクト多様体である球面とトーラスの構造を確認します。
-            </p>
-
-            <ContentBox type="example" title="Example 1.4-1">
-                <p>
-                    <strong><InlineMath math="n" /> 次元球面 <InlineMath math="S^n" /></strong>
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元球面は <InlineMath math="\mathbb{R}^{n+1}" /> 内の単位球面として定義される：
-                    <BlockMath math="S^n = \{ (x^1, \ldots, x^{n+1}) \in \mathbb{R}^{n+1} \mid (x^1)^2 + \cdots + (x^{n+1})^2 = 1 \}" />
-                </p>
-                <p className="mt-2">
-                    立体射影（2つのチャート）でもアトラスを構成できるが、ここでは <InlineMath math="2(n+1)" /> 個の「半球チャート」による構成を見る。
-                    各 <InlineMath math="i = 1, \ldots, n+1" /> に対して、上半球と下半球の開集合を定義する：
-                </p>
-                <BlockMath math="U_i^+ = \{ x \in S^n \mid x^i > 0 \}, \quad U_i^- = \{ x \in S^n \mid x^i < 0 \}" />
-                <p className="mt-2">
-                    これらの集合から <InlineMath math="\mathbb{R}^n" /> の単位開球 <InlineMath math="B^n" /> への射影 <InlineMath math="\varphi_i^\pm : U_i^\pm \to B^n" /> を、第 <InlineMath math="i" /> 成分を忘れる写像として定義する：
-                </p>
-                <BlockMath math="\varphi_i^\pm(x^1, \ldots, x^{n+1}) = (x^1, \ldots, x^{i-1}, x^{i+1}, \ldots, x^{n+1})" />
-                <p className="mt-2">
-                    逆写像は <InlineMath math="x^i = \pm\sqrt{1 - \sum_{j \neq i} (x^j)^2}" /> を補うことで与えられ、平方根の中身が正であるため <InlineMath math="C^\infty" /> 級となる。
-                    これらのチャート間の座標変換も <InlineMath math="C^\infty" /> 級となり、<InlineMath math="S^n" /> は <InlineMath math="n" /> 次元多様体となる。
-                </p>
-                <p className="mt-2">
-                    特に <InlineMath math="n=1" /> の円周 <InlineMath math="S^1" /> の場合、角度座標 <InlineMath math="\theta \mapsto (\cos\theta, \sin\theta)" /> を用いると、<InlineMath math="(0, 2\pi)" /> や <InlineMath math="(-\pi, \pi)" /> などの開区間をチャートとして採用することもできる。
-                </p>
+            <ContentBox type="example" title="Example 1.4-1 (球面)">
+                <p><InlineMath math="S^n = \{x \in \mathbb{R}^{n+1} \mid |x| = 1\}" /> を考える。北極と南極を除いた集合の上の立体射影を</p>
+                <BlockMath math="\begin{aligned} u &= \frac{(x_1, \ldots, x_n)}{1 - x_{n+1}}, \\ v &= \frac{(x_1, \ldots, x_n)}{1 + x_{n+1}} \end{aligned}" />
+                <p>とする。逆写像は <InlineMath math="x = (2u, |u|^2 - 1)/(|u|^2+1)" /> で連続である。座標変換は <InlineMath math="v = u/|u|^2" />（<InlineMath math="u \ne 0" />）で滑らかなので、<InlineMath math="S^n" /> は <InlineMath math="n" /> 次元の滑らかな多様体である。</p>
             </ContentBox>
+            <p className="leading-relaxed">直積をとれば、さらに多くの例が得られます。滑らかな多様体 <InlineMath math="M" />、<InlineMath math="N" /> のチャートの直積 <InlineMath math="\varphi \times \psi" /> はアトラスをなし、<InlineMath math="M \times N" /> は滑らかな多様体になります。</p>
 
-            <ContentBox type="example" title="Example 1.4-2">
-                <p>
-                    <strong><InlineMath math="n" /> 次元トーラス <InlineMath math="T^n" /></strong>
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元トーラスは、ユークリッド空間 <InlineMath math="\mathbb{R}^n" /> を整数格子の平行移動で割った商空間として定義される：
-                    <BlockMath math="T^n = \mathbb{R}^n / \mathbb{Z}^n" />
-                </p>
-                <p className="mt-2">
-                    商写像を <InlineMath math="\pi : \mathbb{R}^n \to T^n" /> とする。<InlineMath math="\mathbb{R}^n" /> の開集合 <InlineMath math="U" /> として、各辺の長さが <InlineMath math="1" /> 未満の開直方体をとれば、<InlineMath math="\pi|_U : U \to \pi(U)" /> は同相写像となる。
-                    この逆写像 <InlineMath math="\varphi = (\pi|_U)^{-1} : \pi(U) \to U \subset \mathbb{R}^n" /> をチャートとすれば、<InlineMath math="T^n" /> を被覆するアトラスが得られる。
-                </p>
-                <p className="mt-2">
-                    座標変換は単なる整数ベクトルの平行移動（<InlineMath math="x \mapsto x + k" />、<InlineMath math="k \in \mathbb{Z}^n" />）となるため、自明に <InlineMath math="C^\infty" /> 級である。
-                </p>
-                <p className="mt-2">
-                    特に <InlineMath math="T^2" /> は、2つの角度座標 <InlineMath math="(\theta_1, \theta_2)" /> を用いて、3次元空間内のドーナツの表面として視覚化される。
-                </p>
+            <ContentBox type="example" title="Example 1.4-2 (トーラス)">
+                <p><InlineMath math="T^n = S^1 \times \cdots \times S^1" />（<InlineMath math="n" /> 個）を <InlineMath math="n" /> 次元<b>トーラス（torus）</b>という。角 <InlineMath math="\theta_i" /> を長さ <InlineMath math="2\pi" /> 未満の区間で選んだものが局所座標で、座標変換は各成分に <InlineMath math="2\pi" /> の整数倍を加えるだけである。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">実射影空間とリー群</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">実射影空間</h2>
+            <p className="leading-relaxed">直線の全体のように、点そのものが図形である空間も多様体になります。</p>
 
-            <p>
-                幾何学だけでなく、代数的な構成から自然に現れる多様体も重要です。
-            </p>
-
-            <ContentBox type="example" title="Example 1.4-3">
-                <p>
-                    <strong>実射影空間 <InlineMath math="\mathbb{R}P^n" /></strong>
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n" /> 次元実射影空間 <InlineMath math="\mathbb{R}P^n" /> は、<InlineMath math="\mathbb{R}^{n+1}" /> の原点を通る直線の全体として定義される。
-                    点 <InlineMath math="x = (x^0, \ldots, x^n) \neq 0" /> が張る直線を斉次座標（homogeneous coordinates）を用いて <InlineMath math="[x^0 : \cdots : x^n]" /> と表す。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="\mathbb{R}P^n" /> 上の <InlineMath math="n+1" /> 個の開集合 <InlineMath math="U_i" /> を、第 <InlineMath math="i" /> 成分が <InlineMath math="0" /> でない直線の集合として定義する：
-                    <BlockMath math="U_i = \{ [x^0 : \cdots : x^n] \in \mathbb{R}P^n \mid x^i \neq 0 \}" />
-                </p>
-                <p className="mt-2">
-                    各 <InlineMath math="U_i" /> 上で、すべての成分を <InlineMath math="x^i" /> で割ることで、チャート <InlineMath math="\varphi_i : U_i \to \mathbb{R}^n" /> を次のように定義できる：
-                    <BlockMath math="\varphi_i([x^0 : \cdots : x^n]) = \left( \frac{x^0}{x^i}, \ldots, \frac{x^{i-1}}{x^i}, \frac{x^{i+1}}{x^i}, \ldots, \frac{x^n}{x^i} \right)" />
-                </p>
-                <p className="mt-2">
-                    これらのチャート間の座標変換は有理関数となり、分母が <InlineMath math="0" /> にならない領域で定義されているため <InlineMath math="C^\infty" /> 級である。
-                    なお、<InlineMath math="\mathbb{R}P^1" /> は円周 <InlineMath math="S^1" /> と微分同相であることが知られている。
-                </p>
+            <ContentBox type="definition" title="Definition 1.4-1 (実射影空間)">
+                <p><InlineMath math="\mathbb{R}^{n+1}" /> の原点を通る直線の全体を <InlineMath math="n" /> 次元<b>実射影空間（real projective space）</b>といい、<InlineMath math="\mathbb{R}P^n" /> と書く。<InlineMath math="x \ne 0" /> が張る直線を <InlineMath math="[x_0 : \cdots : x_n]" /> と表し、同次座標という。</p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 1.4-4">
-                <p>
-                    <strong>一般線形群 <InlineMath math="GL_n(\mathbb{R})" /></strong>
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n \times n" /> の正則行列（行列式が <InlineMath math="0" /> でない行列）の全体 <InlineMath math="GL_n(\mathbb{R})" /> を考える：
-                    <BlockMath math="GL_n(\mathbb{R}) = \{ A \in M_n(\mathbb{R}) \mid \det A \neq 0 \}" />
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="n \times n" /> 行列の空間 <InlineMath math="M_n(\mathbb{R})" /> は、各成分を並べることでユークリッド空間 <InlineMath math="\mathbb{R}^{n^2}" /> と自然に同一視できる。
-                    行列式関数 <InlineMath math="\det : \mathbb{R}^{n^2} \to \mathbb{R}" /> は多項式関数であるため連続である。
-                </p>
-                <p className="mt-2">
-                    <InlineMath math="GL_n(\mathbb{R})" /> は、この連続関数による開集合 <InlineMath math="\mathbb{R} \setminus \{0\}" /> の逆像 <InlineMath math="\det^{-1}(\mathbb{R} \setminus \{0\})" /> であるから、<InlineMath math="\mathbb{R}^{n^2}" /> の開集合となる。
-                    Example 1.1-2 で見たように、ユークリッド空間の開集合は自然に多様体となるため、<InlineMath math="GL_n(\mathbb{R})" /> は <InlineMath math="n^2" /> 次元の滑らかな多様体である。
-                </p>
+            <ContentBox type="example" title="Example 1.4-3 (射影直線)">
+                <p><InlineMath math="\mathbb{R}P^1" /> の点は <InlineMath math="[x_0 : x_1]" /> で、<InlineMath math="[2 : 4] = [1 : 2]" /> である。<InlineMath math="x_0 \ne 0" /> の直線は傾き <InlineMath math="t = x_1/x_0" /> で、<InlineMath math="x_1 \ne 0" /> の直線は <InlineMath math="s = x_0/x_1" /> で表される。重なりでは <InlineMath math="s = 1/t" /> である。</p>
+            </ContentBox>
+            <p className="leading-relaxed">一般の次元でも、同次座標の1つを <InlineMath math="1" /> に正規化すれば座標になります。</p>
+
+            <ContentBox type="proposition" title="Proposition 1.4-1 (射影空間の多様体構造)">
+                <p><InlineMath math="\mathbb{R}P^n" /> は <InlineMath math="n" /> 次元の滑らかなコンパクト多様体である。</p>
             </ContentBox>
 
-            <ContentBox type="remark" title="リー群（Lie Group）">
-                <p>
-                    <InlineMath math="GL_n(\mathbb{R})" /> は単なる多様体ではなく、行列の積によって「群」の構造も持っています。
-                    さらに、行列の積 <InlineMath math="(A, B) \mapsto AB" /> と逆行列 <InlineMath math="A \mapsto A^{-1}" /> を与える写像は、成分の多項式や有理関数で書けるため、多様体間の写像として <InlineMath math="C^\infty" /> 級になります。
-                </p>
-                <p className="mt-2">
-                    このように「多様体としての滑らかな構造」と「群としての代数構造」が両立している空間を <strong>リー群（Lie group）</strong> と呼びます。リー群は微分幾何学や理論物理学において極めて重要な対象であり、5-16 リー群とリー代数で本格的に扱われます。
-                </p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="U_i = \{x_i \ne 0\}" /> とし、<InlineMath math="\varphi_i" /> を、<InlineMath math="x_j/x_i" />（<InlineMath math="j \ne i" />）を並べる写像とする。<InlineMath math="\varphi_i : U_i \to \mathbb{R}^n" /> は全単射で、座標変換の成分は <InlineMath math="x_k/x_j = (x_k/x_i)/(x_j/x_i)" /> という有理式なので滑らかである。定義域は分母が <InlineMath math="0" /> でない開集合である。<InlineMath math="n+1" /> 個の <InlineMath math="U_i" /> が全体を覆う。2点 <InlineMath math="p \ne q" /> を通る直線の単位ベクトル <InlineMath math="a, b" /> に対し、<InlineMath math="\displaystyle \sum a_ic_i" /> と <InlineMath math="\displaystyle \sum b_ic_i" /> がともに <InlineMath math="0" /> でない <InlineMath math="c" /> をとれる。直交変換で <InlineMath math="c" /> を座標軸に移せば、<InlineMath math="p, q" /> は同じチャートに入る。直交変換は同次座標の1次式なので、移した後のチャートも元のアトラスと整合的である。よって Lemma 1.3-1 が使える。コンパクト性は、<InlineMath math="S^n \to \mathbb{R}P^n" />、<InlineMath math="x \mapsto [x]" /> が連続な全射であることによる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
             </ContentBox>
 
-            {/* まとめ */}
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">リー群</h2>
+            <p className="leading-relaxed">滑らかな多様体の構造と群の構造が両立する対象は、対称性を記述する基本的な道具です。ここで、多様体の間の写像が滑らかとは、チャートで表した写像が <InlineMath math="C^\infty" /> 級であることをいいます。詳しくは §2.1 で扱います。</p>
+
+            <ContentBox type="definition" title="Definition 1.4-2 (リー群)">
+                <p>群であり滑らかな多様体でもある <InlineMath math="G" /> で、積 <InlineMath math="G \times G \to G" /> と逆元をとる写像 <InlineMath math="G \to G" /> が滑らかなものを<b>リー群（Lie group）</b>という。</p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.4-4 (一般線形群)">
+                <p><b>一般線形群</b> <InlineMath math="GL(n,\mathbb{R})" />（<InlineMath math="GL_n(\mathbb{R})" /> とも書く）は、<InlineMath math="\det A \ne 0" /> となる <InlineMath math="n" /> 次実行列の全体である。<InlineMath math="\det" /> は連続なので、<InlineMath math="\mathbb{R}^{n^2}" /> の開集合で <InlineMath math="n^2" /> 次元の多様体である。積の成分は多項式、逆行列の成分は余因子を <InlineMath math="\det A" /> で割った有理式なので、リー群である。</p>
+            </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\mathbb{R}^n" />（和について）、<InlineMath math="S^1" />（複素数の積について）、<InlineMath math="T^n" /> もリー群です。直交群 <InlineMath math="O(n)" /> が多様体になることは、§3.4 の正則値定理で示します。</p>
+
+            <ContentBox type="remark" title="射影幾何と配置空間">
+                <p><InlineMath math="\mathbb{R}P^2" /> は、平行線が無限遠で交わる射影幾何の舞台です。ロボットの腕の姿勢の全体はトーラスに、剛体の向きの全体は回転群になります。力学で現れる「取りうる状態の空間」の多くは多様体です。</p>
+            </ContentBox>
+            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>球面 <InlineMath math="S^n" /> やトーラス <InlineMath math="T^n" /> は、自然なチャートによって滑らかな多様体となる。</li>
-                    <li>実射影空間 <InlineMath math="\mathbb{R}P^n" /> は、斉次座標を用いたチャートにより多様体構造をもつ。</li>
-                    <li>一般線形群 <InlineMath math="GL_n(\mathbb{R})" /> は <InlineMath math="\mathbb{R}^{n^2}" /> の開集合として多様体となり、群構造と両立する「リー群」の基本例である。</li>
+                    <li>球面は2枚の立体射影、トーラスは円周の直積として多様体になる（Example 1.4-1、Example 1.4-2）。</li>
+                    <li>実射影空間は、同次座標の比を座標とするコンパクト多様体である（Proposition 1.4-1）。</li>
+                    <li>群演算が滑らかな多様体がリー群で、一般線形群が基本例である（Definition 1.4-2）。</li>
                 </ul>
             </ContentBox>
         </section>

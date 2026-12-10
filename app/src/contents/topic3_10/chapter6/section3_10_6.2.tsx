@@ -110,7 +110,7 @@ export default function GaloisGroupOfCyclotomicFields() {
             </p>
 
             <ContentBox type="remark" title="クロネッカー＝ウェーバーの定理">
-                <p>ガロア群がアーベル群であるガロア拡大をアーベル拡大といいます。円分体の部分体はすべて <InlineMath math="\mathbb{Q}" /> のアーベル拡大です。逆に、<InlineMath math="\mathbb{Q}" /> の有限次アーベル拡大は必ずある円分体 <InlineMath math="\mathbb{Q}(\zeta_n)" /> に含まれる、というのがクロネッカー＝ウェーバーの定理です。たとえば任意の 2 次体 <InlineMath math="\mathbb{Q}(\sqrt{d})" /> は円分体に含まれますが、それは Proposition 6.2-1 と Example 6.2-2 から直接確かめられます。この定理は類体論の出発点であり、5-18 代数数論で扱います。</p>
+                <p>ガロア群がアーベル群であるガロア拡大をアーベル拡大といいます。円分体の部分体はすべて <InlineMath math="\mathbb{Q}" /> のアーベル拡大です。逆に、<InlineMath math="\mathbb{Q}" /> の有限次アーベル拡大は必ずある円分体 <InlineMath math="\mathbb{Q}(\zeta_n)" /> に含まれる、というのがクロネッカー＝ウェーバーの定理です。たとえば任意の 2 次体 <InlineMath math="\mathbb{Q}(\sqrt{d})" /> は円分体に含まれますが、それは Proposition 6.2-1 と Example 6.2-2 から直接確かめられます。この定理は類体論の出発点であり、代数数論で扱います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

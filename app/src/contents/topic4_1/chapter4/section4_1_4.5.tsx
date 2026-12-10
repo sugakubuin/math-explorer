@@ -42,6 +42,23 @@ export default function ClosedGraphTheorem() {
                 <p><InlineMath math="C[0,1]" /> では <InlineMath math="\|f\|_1 \le \|f\|_\infty" /> が成り立つが、2つのノルムは同値でない（Example 1.4-2）。<InlineMath math="\|\cdot\|_\infty" /> は完備なので、Corollary 4.5-1 より <InlineMath math="\|\cdot\|_1" /> は完備でない。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">2つの完備なノルムを比較する方法の応用として、2.4 節で触れたシャウダー基底の部分和を調べます。<InlineMath math="\displaystyle x = \sum \alpha_n e_n" /> に対して <InlineMath math="\displaystyle P_N x = \sum_{n \le N} \alpha_n e_n" /> と書きます。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.5-1 (部分和の作用素の一様有界性)">
+                <p>バナッハ空間 <InlineMath math="X" /> のシャウダー基底に対し、部分和の作用素 <InlineMath math="P_N" /> は有界で、次が成り立つ。</p>
+                <BlockMath math="\sup_N \|P_N\| < \infty" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="P_N x \to x" /> なので <InlineMath math="\displaystyle \|x\|_{\ast} = \sup_N \|P_N x\|" /> は有限で、<InlineMath math="\|x\| \le \|x\|_{\ast}" /> を満たすノルムになる。このノルムが完備であることを示す。<InlineMath math="(x^{(k)})" /> を <InlineMath math="\|\cdot\|_{\ast}" /> のコーシー列とすると、各 <InlineMath math="N" /> で <InlineMath math="P_N x^{(k)}" /> はある <InlineMath math="y_N" /> に収束し、収束は <InlineMath math="N" /> について一様である。差 <InlineMath math="P_n - P_{n-1}" /> を考えると第 <InlineMath math="n" /> 係数も収束するので、極限を <InlineMath math="\alpha_n" /> とすれば <InlineMath math="\displaystyle y_N = \sum_{n \le N} \alpha_n e_n" /> である。任意の <InlineMath math="k" /> で次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} \|y_N - y_M\| &\le 2\sup_L \|P_L x^{(k)} - y_L\| \\ &\quad + \|P_N x^{(k)} - P_M x^{(k)}\| \end{aligned}" />
+                <p><InlineMath math="k" /> を大きくとって第1項を小さくし、次に <InlineMath math="N, M" /> を大きくすると、<InlineMath math="(y_N)" /> はコーシー列とわかる。その極限を <InlineMath math="x" /> とすれば <InlineMath math="\displaystyle x = \sum \alpha_n e_n" />、<InlineMath math="P_N x = y_N" /> であり、<InlineMath math="\|x^{(k)} - x\|_{\ast} \to 0" /> となる。</p>
+                <p>よって2つのノルムはともに完備で比較できる。Corollary 4.5-1 より、定数 <InlineMath math="C" /> があって <InlineMath math="\|x\|_{\ast} \le C\|x\|" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">閉グラフ定理</h2>

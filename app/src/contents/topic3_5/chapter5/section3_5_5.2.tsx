@@ -94,7 +94,7 @@ export default function SturmLiouvilleProblemsSetting() {
             </p>
 
             <ContentBox type="remark" title="自己共役性の意味">
-                <p>実対称行列 <InlineMath math="S" /> は <InlineMath math="(Su)\cdot v = u\cdot(Sv)" /> を満たし、その固有値は実数で、異なる固有値の固有ベクトルは直交します。Theorem 5.2-1 は、内積 <InlineMath math="\int uv\,dx" /> のもとで <InlineMath math="\ell" /> が同じ対称性を持つことを表しています。次節では、ここから固有値の実数性と固有関数の直交性が導かれます。無限次元の関数空間での自己共役作用素の理論は、関数解析（4-1）で一般化されます。</p>
+                <p>実対称行列 <InlineMath math="S" /> は <InlineMath math="(Su)\cdot v = u\cdot(Sv)" /> を満たし、その固有値は実数で、異なる固有値の固有ベクトルは直交します。Theorem 5.2-1 は、内積 <InlineMath math="\int uv\,dx" /> のもとで <InlineMath math="\ell" /> が同じ対称性を持つことを表しています。次節では、ここから固有値の実数性と固有関数の直交性が導かれます。無限次元の関数空間での自己共役作用素の理論は、関数解析で一般化されます。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§5.2 のまとめ">

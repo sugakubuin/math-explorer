@@ -118,7 +118,7 @@ export default function FourierSeriesCalculus() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="j = 0, 1, \ldots, k" /> について、級数 <InlineMath math="\displaystyle \sum_n(in)^jc_ne^{inx}" /> の各項は <InlineMath math="|n|^j|c_n| \le |n|^k|c_n|" />（<InlineMath math="n \neq 0" />）で抑えられるので、M 判定法によりすべて一様収束する。項別微分した級数が一様収束する関数項級数は項別微分でき、極限は微分可能である（2-2 微分積分学II）。これを <InlineMath math="k" /> 回繰り返すと、<InlineMath math="g" /> は <InlineMath math="C^k" /> 級で導関数は主張の形になる。一様収束から <InlineMath math="c_m(g) = c_m(f)" /> であり、<InlineMath math="g" /> は連続なので <InlineMath math="L^2(\mathbb{T})" /> に属する。Corollary 1.3-1 (1) より、ほとんど至るところ <InlineMath math="f = g" /> である。</p>
+                <p><InlineMath math="j = 0, 1, \ldots, k" /> について、級数 <InlineMath math="\displaystyle \sum_n(in)^jc_ne^{inx}" /> の各項は <InlineMath math="|n|^j|c_n| \le |n|^k|c_n|" />（<InlineMath math="n \neq 0" />）で抑えられるので、M 判定法によりすべて一様収束する。項別微分した級数が一様収束する関数項級数は項別微分でき、極限は微分可能である（微分積分学）。これを <InlineMath math="k" /> 回繰り返すと、<InlineMath math="g" /> は <InlineMath math="C^k" /> 級で導関数は主張の形になる。一様収束から <InlineMath math="c_m(g) = c_m(f)" /> であり、<InlineMath math="g" /> は連続なので <InlineMath math="L^2(\mathbb{T})" /> に属する。Corollary 1.3-1 (1) より、ほとんど至るところ <InlineMath math="f = g" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

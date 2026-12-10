@@ -229,7 +229,7 @@ export default function Section2_2_11_4() {
             </p>
 
             <ContentBox type="remark" title="曲率と捩率による曲線の決定">
-                <p>曲率 <InlineMath math="\kappa(s)" /> と捩率 <InlineMath math="\tau(s)" /> は、曲線を合同変換（平行移動と回転）を除いて決定します。これを曲線論の基本定理といい、詳細は 3-14 微分幾何I で扱います。フルネ＝セレ標構は、曲線に沿って動く直交座標系であり、その回転の速さが <InlineMath math="\kappa" /> と <InlineMath math="\tau" /> で与えられるのです。</p>
+                <p>曲率 <InlineMath math="\kappa(s)" /> と捩率 <InlineMath math="\tau(s)" /> は、曲線を合同変換（平行移動と回転）を除いて決定します。これを曲線論の基本定理といい、詳細は微分幾何で扱います。フルネ＝セレ標構は、曲線に沿って動く直交座標系であり、その回転の速さが <InlineMath math="\kappa" /> と <InlineMath math="\tau" /> で与えられるのです。</p>
             </ContentBox>
 
             <ContentBox type="note" title="§11.4 のまとめ">

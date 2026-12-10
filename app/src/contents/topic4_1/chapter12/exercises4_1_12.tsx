@@ -67,7 +67,7 @@ export default function Exercises4_1_Chapter12() {
                 <ExerciseProblem chapterId="12" number={8}>
                     <p><InlineMath math="C_0" />半群 <InlineMath math="T" /> がノルムについて <InlineMath math="t = 0" /> で連続、すなわち <InlineMath math="\|T(t) - I\| \to 0" />（<InlineMath math="t \to 0+" />）ならば、生成作用素は有界で <InlineMath math="D(A) = X" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\displaystyle V_h = \frac1h\int_0^hT(s)\,ds" /> はノルム収束の意味で定まり、<InlineMath math="\displaystyle \|V_h - I\| \le \sup_{s\le h}\|T(s) - I\|" /> である。小さい <InlineMath math="h" /> で右辺は <InlineMath math="1" /> 未満なので、<InlineMath math="V_h" /> は可逆である（Theorem 3.2-2）。任意の <InlineMath math="x" /> に対し <InlineMath math="\displaystyle \int_0^hT(s)x\,ds = hV_hx" /> は <InlineMath math="D(A)" /> に属する（Theorem 12.1-2 の証明）。<InlineMath math="V_h" /> は全射なので <InlineMath math="D(A) = X" /> である。<InlineMath math="A" /> は閉作用素で全体で定義されるので、閉グラフ定理より有界である。</p>
+                        <p><InlineMath math="\displaystyle V_h = \frac1h\int_0^hT(s)\,ds" /> はノルム収束の意味で定まり（Proposition 12.1-1）、<InlineMath math="\displaystyle \|V_h - I\| \le \sup_{s\le h}\|T(s) - I\|" /> である。小さい <InlineMath math="h" /> で右辺は <InlineMath math="1" /> 未満なので、<InlineMath math="V_h" /> は可逆である（Theorem 3.2-2）。任意の <InlineMath math="x" /> に対し <InlineMath math="\displaystyle \int_0^hT(s)x\,ds = hV_hx" /> は <InlineMath math="D(A)" /> に属する（Theorem 12.1-2 の証明）。<InlineMath math="V_h" /> は全射なので <InlineMath math="D(A) = X" /> である。<InlineMath math="A" /> は閉作用素で全体で定義されるので、閉グラフ定理より有界である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

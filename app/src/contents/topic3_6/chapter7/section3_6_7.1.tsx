@@ -60,7 +60,7 @@ export default function IsoperimetricProblems() {
                 <p><b>Step 2（フーリエ展開）</b> <InlineMath math="x" />、<InlineMath math="y" /> のフーリエ係数を</p>
                 <BlockMath math="\begin{aligned} x &\sim \frac{a_0}{2} + \sum_{n \ge 1}(a_n\cos nt + b_n\sin nt), \\ y &\sim \frac{c_0}{2} + \sum_{n \ge 1}(c_n\cos nt + d_n\sin nt) \end{aligned}" />
                 <p>とする。<InlineMath math="x" /> は連続かつ区分的に <InlineMath math="C^1" /> 級なので、部分積分により <InlineMath math="x'" /> の係数は <InlineMath math="\cos nt" /> について <InlineMath math="nb_n" />、<InlineMath math="\sin nt" /> について <InlineMath math="-na_n" /> である。<InlineMath math="y'" /> も同様である。</p>
-                <p><b>Step 3（パーセバルの等式）</b> パーセバルの等式（3-4 フーリエ解析）を <InlineMath math="x'" />、<InlineMath math="y'" /> に使うと</p>
+                <p><b>Step 3（パーセバルの等式）</b> パーセバルの等式（フーリエ解析）を <InlineMath math="x'" />、<InlineMath math="y'" /> に使うと</p>
                 <BlockMath math="\begin{aligned} \frac{L^2}{2\pi^2} &= \frac{1}{\pi}\int_0^{2\pi}(x'^2 + y'^2)\,dt \\ &= \sum_{n \ge 1}n^2(a_n^2 + b_n^2 + c_n^2 + d_n^2) \end{aligned}" />
                 <p>である。また、内積についてのパーセバルの等式を <InlineMath math="x" /> と <InlineMath math="y'" /> に使うと（<InlineMath math="y'" /> の定数項は 0）</p>
                 <BlockMath math="A = \int_0^{2\pi}xy'\,dt = \pi\sum_{n \ge 1}n(a_nd_n - b_nc_n)" />

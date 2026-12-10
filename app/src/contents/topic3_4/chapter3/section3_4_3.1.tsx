@@ -50,10 +50,10 @@ export default function FourierTransformDefinitionAndProperties() {
                 <p>(1) <InlineMath math="|f(x)e^{-ix\xi}| = |f(x)|" /> から従う。</p>
                 <p>(2) <InlineMath math="h \in \mathbb{R}" /> に対して</p>
                 <BlockMath math="|\hat{f}(\xi + h) - \hat{f}(\xi)| \le \int|f(x)|\,|e^{-ixh} - 1|\,dx" />
-                <p>であり、右辺は <InlineMath math="\xi" /> によらない。被積分関数は <InlineMath math="2|f|" /> で抑えられ、<InlineMath math="h \to 0" /> で各点で 0 に収束するので、優収束定理（3-3 測度論）より右辺は 0 に収束する。</p>
+                <p>であり、右辺は <InlineMath math="\xi" /> によらない。被積分関数は <InlineMath math="2|f|" /> で抑えられ、<InlineMath math="h \to 0" /> で各点で 0 に収束するので、優収束定理（測度論）より右辺は 0 に収束する。</p>
                 <p>(3) まず <InlineMath math="f = \mathbf{1}_{[\alpha,\beta]}" /> のとき、<InlineMath math="\xi \neq 0" /> で</p>
                 <BlockMath math="|\hat{f}(\xi)| = \left|\frac{e^{-i\alpha\xi} - e^{-i\beta\xi}}{i\xi}\right| \le \frac{2}{|\xi|}" />
-                <p>なので主張が成り立つ。線形性から、階段関数（区間の定義関数の有限一次結合）でも成り立つ。階段関数は <InlineMath math="L^1(\mathbb{R})" /> で稠密である（3-3 測度論）。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\|f - s\|_1 < \varepsilon" /> となる階段関数 <InlineMath math="s" /> を取ると、(1) より <InlineMath math="|\hat{f}(\xi)| \le \varepsilon + |\hat{s}(\xi)|" /> なので、<InlineMath math="\displaystyle \limsup_{|\xi|\to\infty}|\hat{f}(\xi)| \le \varepsilon" /> である。</p>
+                <p>なので主張が成り立つ。線形性から、階段関数（区間の定義関数の有限一次結合）でも成り立つ。階段関数は <InlineMath math="L^1(\mathbb{R})" /> で稠密である（測度論）。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\|f - s\|_1 < \varepsilon" /> となる階段関数 <InlineMath math="s" /> を取ると、(1) より <InlineMath math="|\hat{f}(\xi)| \le \varepsilon + |\hat{s}(\xi)|" /> なので、<InlineMath math="\displaystyle \limsup_{|\xi|\to\infty}|\hat{f}(\xi)| \le \varepsilon" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

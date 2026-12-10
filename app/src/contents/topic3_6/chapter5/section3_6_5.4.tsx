@@ -79,7 +79,7 @@ export default function CanonicalTransformationHamiltonJacobi() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="作用と波面">
-                <p><InlineMath math="S" /> は、端点の関数としてみた作用積分です。等高線 <InlineMath math="S = " /> 一定は波面にあたり、正準方程式の解はそれを横切る光線にあたります。この力学と光学の類似は、シュレーディンガーが波動力学を作る手がかりになりました。シンプレクティック幾何の立場では、正準変換はシンプレクティック形式を保つ写像です（5-24 シンプレクティック幾何学）。</p>
+                <p><InlineMath math="S" /> は、端点の関数としてみた作用積分です。等高線 <InlineMath math="S = " /> 一定は波面にあたり、正準方程式の解はそれを横切る光線にあたります。この力学と光学の類似は、シュレーディンガーが波動力学を作る手がかりになりました。シンプレクティック幾何の立場では、正準変換はシンプレクティック形式を保つ写像です（シンプレクティック幾何学）。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

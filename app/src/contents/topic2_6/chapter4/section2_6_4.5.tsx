@@ -73,7 +73,7 @@ export default function CauchyEulerEquation() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="確定特異点への入り口">
-                <p>この方程式は <InlineMath math="x = 0" /> で最高階の係数が <InlineMath math="0" /> になる特異点をもちます。このような「おとなしい」特異点を確定特異点といいます。一般の確定特異点の近くでは、解を <InlineMath math="x^{\lambda}" /> と級数の積の形で探します（フロベニウス法、3-5 微分方程式II）。<InlineMath math="x < 0" /> では、<InlineMath math="x" /> を <InlineMath math="|x|" /> に置き換えた形の解になります。</p>
+                <p>この方程式は <InlineMath math="x = 0" /> で最高階の係数が <InlineMath math="0" /> になる特異点をもちます。このような「おとなしい」特異点を確定特異点といいます。一般の確定特異点の近くでは、解を <InlineMath math="x^{\lambda}" /> と級数の積の形で探します（フロベニウス法、発展的な微分方程式論）。<InlineMath math="x < 0" /> では、<InlineMath math="x" /> を <InlineMath math="|x|" /> に置き換えた形の解になります。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

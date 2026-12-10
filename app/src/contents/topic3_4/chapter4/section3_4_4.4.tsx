@@ -99,7 +99,7 @@ export default function UncertaintyPrincipleSection() {
                 <p><b>Step 1（整関数への延長）</b>：<InlineMath math="z \in \mathbb{C}" /> に対して <InlineMath math="\displaystyle F(z) = \int_{-R}^{R}f(x)e^{-ixz}\,dx" /> とおく。<InlineMath math="\displaystyle e^{-ixz} = \sum_n(-ixz)^n/n!" /> であり、<InlineMath math="|x| \le R" /> で <InlineMath math="\displaystyle \sum_n|xz|^n/n! \le e^{R|z|}" /> なので、項別積分ができて</p>
                 <BlockMath math="F(z) = \sum_{n=0}^{\infty}\frac{(-iz)^n}{n!}\int_{-R}^{R}x^nf(x)\,dx" />
                 <p>となる。係数は <InlineMath math="|\int x^nf| \le R^n\|f\|_1" /> を満たすので、この冪級数はすべての <InlineMath math="z" /> で収束し、<InlineMath math="F" /> は整関数である。実軸上では <InlineMath math="F(\xi) = \hat{f}(\xi)" /> である。</p>
-                <p><b>Step 2（一致の定理）</b>：<InlineMath math="\hat{f}" /> がある開区間で 0 ならば、<InlineMath math="F" /> は集積点を持つ集合の上で 0 なので、一致の定理（3-2 複素解析I）より <InlineMath math="F \equiv 0" /> である。特に <InlineMath math="\hat{f} \equiv 0" /> となり、一意性（Corollary 3.2-1）からほとんど至るところ <InlineMath math="f = 0" /> となって、仮定に反する。</p>
+                <p><b>Step 2（一致の定理）</b>：<InlineMath math="\hat{f}" /> がある開区間で 0 ならば、<InlineMath math="F" /> は集積点を持つ集合の上で 0 なので、一致の定理（複素解析）より <InlineMath math="F \equiv 0" /> である。特に <InlineMath math="\hat{f} \equiv 0" /> となり、一意性（Corollary 3.2-1）からほとんど至るところ <InlineMath math="f = 0" /> となって、仮定に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

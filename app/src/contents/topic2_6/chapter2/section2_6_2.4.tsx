@@ -6,7 +6,7 @@ export default function SuccessiveApproximation() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §2.3 では、逐次近似で作った関数列が収束することを、差の評価を積み重ねて示しました。本節では、この関数列をピカール反復列として改めて定義し、具体例で計算してみます。そのうえで、同じ結果を「縮小写像の原理」という一般的な原理から導き直します。この見方は、誤差の見積もりを与えるだけでなく、2-5 位相空間論 や関数解析で学ぶ不動点定理への入り口にもなります。
+                §2.3 では、逐次近似で作った関数列が収束することを、差の評価を積み重ねて示しました。本節では、この関数列をピカール反復列として改めて定義し、具体例で計算してみます。そのうえで、同じ結果を「縮小写像の原理」という一般的な原理から導き直します。この見方は、誤差の見積もりを与えるだけでなく、位相空間論や関数解析で学ぶ不動点定理への入り口にもなります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -158,7 +158,7 @@ export default function SuccessiveApproximation() {
             </p>
 
             <ContentBox type="remark" title="区間の制限と一般化">
-                <p>一様ノルムの代わりに重み付きのノルム <InlineMath math="\max_{x \in I}e^{-2L|x - x_0|}|\phi(x)|" /> を使うと、<InlineMath math="T" /> は区間 <InlineMath math="[x_0 - h, x_0 + h]" /> 全体で縮小率 <InlineMath math="1/2" /> の縮小写像になり、条件 <InlineMath math="Lh_1 < 1" /> を外せます（ビエレツキのノルム）。また縮小写像の原理は、<InlineMath math="C(I)" /> に限らず一般の完備距離空間で成り立ちます。その形は 2-5 位相空間論 で扱い、関数解析では偏微分方程式や積分方程式の解の存在を示す基本的な道具として使われます。</p>
+                <p>一様ノルムの代わりに重み付きのノルム <InlineMath math="\max_{x \in I}e^{-2L|x - x_0|}|\phi(x)|" /> を使うと、<InlineMath math="T" /> は区間 <InlineMath math="[x_0 - h, x_0 + h]" /> 全体で縮小率 <InlineMath math="1/2" /> の縮小写像になり、条件 <InlineMath math="Lh_1 < 1" /> を外せます（ビエレツキのノルム）。また縮小写像の原理は、<InlineMath math="C(I)" /> に限らず一般の完備距離空間で成り立ちます。その形は位相空間論で扱い、関数解析では偏微分方程式や積分方程式の解の存在を示す基本的な道具として使われます。</p>
 
             </ContentBox>
 
