@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1, Fig7_3_2 } from '../figures/Figures';
 
 export default function HeatInitialValueProblem() {
     return (
@@ -47,11 +49,21 @@ export default function HeatInitialValueProblem() {
                 <p>である。山の高さは <InlineMath math="(1 + 4\kappa at)^{-1/2}" /> に下がり、幅は <InlineMath math="\sqrt{1 + 4\kappa at}" /> 倍に広がる。</p>
             </ContentBox>
 
+            <Figure label="Figure 7.3-1" caption={<>ガウス型の初期値 <InlineMath math="e^{-x^2}" />（<InlineMath math="\kappa=1" />）の解。<InlineMath math="t=0,0.25,1" /> で、山の高さは <InlineMath math="(1+4t)^{-1/2}" /> に下がり、幅は広がる。</>}>
+                <Fig7_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">不連続な初期値の場合も計算します。</p>
+
             <ContentBox type="example" title="Example 7.3-2 (ステップ型の初期値)">
                 <p><InlineMath math="f" /> を <InlineMath math="x > 0" /> で 1、<InlineMath math="x < 0" /> で 0 とする。<InlineMath math="z = x - y" /> と置換し、誤差関数 <InlineMath math="\displaystyle \mathrm{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^ze^{-s^2}ds" /> を使うと</p>
                 <BlockMath math="\begin{aligned} u(x, t) &= \int_0^\infty K(x - y, t)\,dy = \int_{-\infty}^xK(z, t)\,dz \\ &= \frac{1}{2}\Big(1 + \mathrm{erf}\frac{x}{2\sqrt{\kappa t}}\Big) \end{aligned}" />
                 <p>である。<InlineMath math="t > 0" /> では不連続な初期値がただちに滑らかになり、<InlineMath math="x = 0" /> では常に <InlineMath math="u = 1/2" /> である。<InlineMath math="f" /> は <InlineMath math="x_0 \ne 0" /> で連続なので、そこでは Theorem 7.3-1 (3) のとおり <InlineMath math="u \to f(x_0)" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.3-2" caption={<>ステップ型の初期値の解（<InlineMath math="\kappa=1" />）。<InlineMath math="t=0.05,0.5,2" /> で、不連続性はただちに消え、<InlineMath math="x=0" /> では常に <InlineMath math="u=1/2" /> である。</>}>
+                <Fig7_3_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Example 7.3-2 で、<InlineMath math="t > 0" /> なら <InlineMath math="x" /> がどれほど負でも <InlineMath math="u > 0" /> です。熱方程式では、影響が無限の速さで伝わります。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function DFTDefinitionSection() {
     return (
@@ -76,6 +78,10 @@ export default function DFTDefinitionSection() {
                 <BlockMath math="W_4 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & -i & -1 & i \\ 1 & -1 & 1 & -1 \\ 1 & i & -1 & -i \end{pmatrix}" />
                 <p>である。定数列 <InlineMath math="x = (1, 1, 1, 1)" /> の DFT は、各行の和から <InlineMath math="X = (4, 0, 0, 0)" /> である。その逆 DFT は <InlineMath math="x_n = \frac{1}{4}\cdot 4\cdot\omega_4^0 = 1" /> となり、元の列に戻る。定数列は周波数 0 の成分だけを持つ。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>4次のフーリエ行列。<InlineMath math="\omega_4=-i" /> の冪 <InlineMath math="\omega_4^0=1" />、<InlineMath math="\omega_4^1=-i" />、<InlineMath math="\omega_4^2=-1" />、<InlineMath math="\omega_4^3=i" /> は、単位円周を4等分する点である。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 逆 DFT が実際に DFT の逆写像になっていることを、行列の言葉で示します。

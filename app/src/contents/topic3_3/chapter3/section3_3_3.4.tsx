@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function FatouLemma() {
     return (
@@ -39,6 +41,12 @@ export default function FatouLemma() {
                 <p>(1) <InlineMath math="f_n = \mathbf{1}_{[n, n + 1]}" /> は各点で <InlineMath math="0" /> に収束するので、左辺は <InlineMath math="\int 0 = 0" /> である。右辺は <InlineMath math="\liminf 1 = 1" /> であり、<InlineMath math="0 < 1" /> である。質量 <InlineMath math="1" /> が右へ逃げていく。</p>
                 <p>(2) <InlineMath math="f_n = n \mathbf{1}_{(0, 1/n)}" /> は、各 <InlineMath math="x" /> について <InlineMath math="n > 1/x" /> で <InlineMath math="f_n(x) = 0" /> となるので、各点で <InlineMath math="0" /> に収束する（<InlineMath math="x \le 0" /> では常に <InlineMath math="0" />）。一方 <InlineMath math="\int f_n = n \cdot \frac{1}{n} = 1" /> なので、ここでも左辺 <InlineMath math="0" />、右辺 <InlineMath math="1" /> となる。質量が原点に集中して消える。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>質量の逃亡。<InlineMath math="f_n=n\mathbf{1}_{(0,1/n)}" /> は各点で <InlineMath math="0" /> に収束するが、積分はつねに <InlineMath math="1" /> である。</>}>
+                <Fig3_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">交互に入れ替わる列でも、不等式が等号にならないことを見ます。</p>
 
             <ContentBox type="example" title="Example 3.4-2 (交互に入れ替わる列)">
                 <p><InlineMath math="n" /> が偶数のとき <InlineMath math="f_n = \mathbf{1}_{[0, 1]}" />、奇数のとき <InlineMath math="f_n = \mathbf{1}_{[1, 2]}" /> とする。<InlineMath math="x" /> を固定すると、<InlineMath math="f_n(x)" /> は2つの値 <InlineMath math="\mathbf{1}_{[0, 1]}(x)" /> と <InlineMath math="\mathbf{1}_{[1, 2]}(x)" /> を交互にとるので、</p>

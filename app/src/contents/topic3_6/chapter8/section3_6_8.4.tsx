@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function RayleighRitzMethod() {
     return (
@@ -70,6 +72,10 @@ export default function RayleighRitzMethod() {
             <ContentBox type="example" title="Example 8.4-3 (折れ線による近似)">
                 <p>区間を幅 <InlineMath math="h = 1/(n+1)" /> に分け、各節点で <InlineMath math="1" />、他の節点で <InlineMath math="0" /> をとる折れ線を <InlineMath math="\varphi_j" /> とする。<InlineMath math="u" /> の折れ線補間 <InlineMath math="v" /> は <InlineMath math="V_n" /> に属し、平均値の定理より <InlineMath math="|v' - u'| \leq h \max |u''|" />、<InlineMath math="|v - u| \leq h^2 \max |u''|" /> である。したがって <InlineMath math="\| u_n - u \|_a" /> は <InlineMath math="h" /> の定数倍で抑えられる。これが有限要素法の最も簡単な場合である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>折れ線（帽子）関数 <InlineMath math="\varphi_1,\varphi_2,\varphi_3" />（<InlineMath math="n=3" />、<InlineMath math="h=1/4" />）と、<InlineMath math="u=\sin\pi x" /> の折れ線補間 <InlineMath math="v" />。</>}>
+                <Fig8_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

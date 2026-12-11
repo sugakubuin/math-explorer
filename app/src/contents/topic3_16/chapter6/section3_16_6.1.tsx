@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1, Fig6_1_2 } from '../figures/Figures';
 
 export default function Adjunctions() {
     return (
@@ -23,6 +25,10 @@ export default function Adjunctions() {
             <ContentBox type="example" title="Example 6.1-1 (自由ベクトル空間)">
                 <p><InlineMath math="F S = k^{(S)}" />、<InlineMath math="U" /> を忘却関手とする。線形写像 <InlineMath math="f \colon k^{(S)} \to V" /> を基底への制限 <InlineMath math="\varphi(f) = f|_S" /> に送ると、全単射になる。<InlineMath math="a \colon S' \to S" />、<InlineMath math="b \colon V \to V'" /> について、<InlineMath math="b f F a" /> を <InlineMath math="s \in S'" /> に適用すると <InlineMath math="b(f(a(s)))" /> なので、自然性が成り立つ。よって <InlineMath math="F \dashv U" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>随伴の様子。一般の場合を示した。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -70,6 +76,10 @@ export default function Adjunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 6.1-2" caption={<>随伴の三角恒等式。</>}>
+                <Fig6_1_2 />
+            </Figure>
             <p className="leading-relaxed">随伴を作るもう一つの方法は、普遍射を使うことです。この形が、実際の応用では最もよく使われます。</p>
 
             <ContentBox type="theorem" title="Theorem 6.1-2 (普遍射による随伴の構成)">

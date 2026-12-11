@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function AffineTransformationsAndInvariants() {
     return (
@@ -65,6 +67,10 @@ export default function AffineTransformationsAndInvariants() {
             <ContentBox type="example" title="Example 2.4-2 (面積の変化)">
                 <p><InlineMath math="f(x, y) = (2x + y, x + 3y)" /> は <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" />、<InlineMath math="\det A = 5" /> である。三角形 <InlineMath math="(0, 0), (1, 0), (0, 1)" />（面積 <InlineMath math="1/2" />）の像は <InlineMath math="(0, 0), (2, 1), (1, 3)" /> で、面積は <InlineMath math="\frac{1}{2}|2 \cdot 3 - 1 \cdot 1| = 5/2" /> である。確かに <InlineMath math="5" /> 倍になっている。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<><InlineMath math="f(x,y)=(2x+y,x+3y)" /> による三角形の像。面積は <InlineMath math="1/2" /> から <InlineMath math="5/2" /> に変わる。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

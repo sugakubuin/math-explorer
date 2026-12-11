@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function ConstructionOfProjectivePlane() {
     return (
@@ -92,6 +94,10 @@ export default function ConstructionOfProjectivePlane() {
                 <p>2 元体 <InlineMath math="\mathbb{F}_2" /> 上の 3 次元空間 <InlineMath math="\mathbb{F}_2^3" /> で、零でないベクトルの 7 つを点とし、2 次元部分空間から零を除いた 7 つを直線とする。各直線は <InlineMath math="\{v, w, v + w\}" /> の形で 3 点を含み、各点は 3 本の直線上にある。</p>
                 <p>(P1) 相異なる 2 点 <InlineMath math="v, w" /> は 2 次元部分空間 <InlineMath math="\{0, v, w, v + w\}" /> を張り、これが唯一の直線である。(P2) 相異なる 2 つの 2 次元部分空間の交わりの次元は、次元公式から <InlineMath math="2 + 2 - 3 = 1" /> で、零でない元をちょうど 1 つ含む。(P3) <InlineMath math="e_1, e_2, e_3, e_1 + e_2 + e_3" /> はどの 3 つも一次独立で、同一直線上にない。この 7 点 7 直線の射影平面を<b>ファノ平面（Fano plane）</b>という。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>ファノ平面の 7 点と 7 直線。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 射影平面の位相的な性質について補足します。

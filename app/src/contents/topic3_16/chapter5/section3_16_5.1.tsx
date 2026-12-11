@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1, Fig5_1_9 } from '../figures/Figures';
 
 export default function DiagramsAndCones() {
     return (
@@ -24,6 +26,10 @@ export default function DiagramsAndCones() {
                     <li><InlineMath math="\mathcal{J}" /> が順序集合 <InlineMath math="\{0 \leq 1 \leq 2 \leq \cdots\}" />：図式は列 <InlineMath math="X_0 \to X_1 \to X_2 \to \cdots" /> である。</li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>図式の代表的な形。</>}>
+                <Fig5_1_1 />
+            </Figure>
             <p className="leading-relaxed">添字圏の恒等射と合成は、<InlineMath math="D" /> が関手であることにより自動的に対応します。そのため、図を描くときは恒等射と合成で得られる射を省きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -45,6 +51,10 @@ export default function DiagramsAndCones() {
             <ContentBox type="example" title="Example 5.1-3 (順序集合における錐)">
                 <p>前順序集合 <InlineMath math="P" /> の図式は、元の族 <InlineMath math="(a_j)" /> である。錐の頂点は、すべての <InlineMath math="j" /> で <InlineMath math="x \leq a_j" /> となる元 <InlineMath math="x" />、すなわち下界である。余錐の頂点は上界である。条件の等式は、<InlineMath math="P" /> では射が高々1本なので自動的に成り立つ。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-2" caption={<>図式に対する錐。一般の場合を示した。</>}>
+                <Fig5_1_9 />
+            </Figure>
             <p className="leading-relaxed">錐の条件は、自然性の条件と同じ形をしています。実際、定値関手を使うと、錐は自然変換そのものになります。</p>
 
             <ContentBox type="proposition" title="Proposition 5.1-1 (錐は定値関手からの自然変換)">

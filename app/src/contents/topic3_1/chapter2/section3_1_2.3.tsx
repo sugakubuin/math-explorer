@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1 } from '../figures/Figures';
 
 export default function SphericalCoordinates() {
     return (
@@ -28,6 +30,10 @@ export default function SphericalCoordinates() {
                 <p>点 <InlineMath math="(1, 1, \sqrt{2})" /> では <InlineMath math="r = \sqrt{1 + 1 + 2} = 2" />、<InlineMath math="\cos\phi = \sqrt{2}/2" /> より <InlineMath math="\phi = \pi/4" /> である。<InlineMath math="r\sin\phi = \sqrt{2}" /> なので <InlineMath math="\cos\theta = 1/\sqrt{2}" />、<InlineMath math="\sin\theta = 1/\sqrt{2}" /> となり <InlineMath math="\theta = \pi/4" /> である。よって球座標は <InlineMath math="(2, \pi/4, \pi/4)" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>球座標。点 <InlineMath math="(1,1,\sqrt{2})" /> は、<InlineMath math="r=2" />、<InlineMath math="\phi=\pi/4" />、<InlineMath math="\theta=\pi/4" /> を座標にもつ。</>}>
+                <Fig2_3_1 />
+            </Figure>
 
             <p>
                 球座標の基底を計算します。

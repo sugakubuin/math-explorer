@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function FundamentalTheoremOfAlgebraProof() {
     return (
@@ -74,6 +76,10 @@ export default function FundamentalTheoremOfAlgebraProof() {
             <ContentBox type="example" title="Example 3.2-3 (摂動しても巻き数は変わらない)">
                 <p><InlineMath math="f(t) = e^{4\pi i t}" />（<InlineMath math="n(f) = 2" />）と、<InlineMath math="g(t) = e^{4\pi i t} + 0.3\,e^{2\pi i t}" /> について、<InlineMath math="|g(t) - f(t)| = 0.3 < 1 = |f(t)|" /> であるから、Lemma 3.2-2 により <InlineMath math="n(g) = 2" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<><InlineMath math="f(t)=e^{4\pi it}" /> と、摂動 <InlineMath math="g(t)=f(t)+0.3e^{2\pi it}" />。どちらも原点のまわりを 2 周する。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

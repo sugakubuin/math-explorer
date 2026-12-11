@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function RetractionsAndDeformationRetracts() {
     return (
@@ -94,6 +96,10 @@ export default function RetractionsAndDeformationRetracts() {
             <ContentBox type="example" title="Example 1.3-4 (レトラクトだが変形レトラクトでない例)">
                 <p><InlineMath math="X = [0, 1] \cup [2, 3]" />、<InlineMath math="A = \{0\}" /> とする。定値写像 <InlineMath math="X \to A" /> はレトラクションであるから、<InlineMath math="A" /> は <InlineMath math="X" /> のレトラクトである。しかし、<InlineMath math="A" /> が変形レトラクトであるとすると、Proposition 1.3-2 により <InlineMath math="X" /> は 1 点とホモトピー同値、すなわち可縮になり、Proposition 1.2-2 により弧状連結になる。<InlineMath math="X" /> は 2 つの成分をもち弧状連結でないから矛盾で、<InlineMath math="A" /> は変形レトラクトではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="X=[0,1]\cup[2,3]" /> と <InlineMath math="A=\{0\}" />。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ここまでの内容について、補足を述べます。

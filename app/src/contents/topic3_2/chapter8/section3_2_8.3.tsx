@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1 } from '../figures/Figures';
 
 export default function RepresentativeConformalMaps() {
     return (
@@ -75,6 +77,10 @@ export default function RepresentativeConformalMaps() {
                 <p className="mt-2">である。<InlineMath math="r > 1" /> を固定すると、円周 <InlineMath math="|z| = r" /> の像は楕円 <InlineMath math="u^2/(r + 1/r)^2 + v^2/(r - 1/r)^2 = 1" /> であり、<InlineMath math="(r + 1/r)^2 - (r - 1/r)^2 = 4" /> なので焦点はすべて <InlineMath math="\pm 2" /> である。<InlineMath math="r = 1" /> なら <InlineMath math="J(e^{i\theta}) = 2\cos\theta" /> なので、単位円周は線分 <InlineMath math="[-2, 2]" /> を往復する曲線に写る。<InlineMath math="\theta" /> を固定し（<InlineMath math="\cos\theta\sin\theta \neq 0" />）、<InlineMath math="r" /> を動かすと、像は <InlineMath math="u^2/(4\cos^2\theta) - v^2/(4\sin^2\theta) = 1" /> を満たし、同じ焦点 <InlineMath math="\pm 2" /> をもつ双曲線の一部になる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<>ジューコフスキー変換。円周 <InlineMath math="|z|=r" /> は、焦点 <InlineMath math="\pm2" /> の楕円に、半直線 <InlineMath math="\arg z=\theta" /> は、同じ焦点の双曲線に写る。</>}>
+                <Fig8_3_1 />
+            </Figure>
 
             <p>
                 例で見たように、単位円周は線分 <InlineMath math="[-2, 2]" /> に潰れます。円の外部は、この線分を除いた平面全体に写ります。

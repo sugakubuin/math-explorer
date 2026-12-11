@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_1 } from '../figures/Figures';
 
 export default function HeatEquationSection() {
     return (
@@ -101,6 +103,12 @@ export default function HeatEquationSection() {
                 <BlockMath math="\begin{array}{c|c|c} \kappa t & u(0, t) & \text{評価} \\ \hline 0.01 & 1.0000 & 5.642 \\ 0.1 & 0.9747 & 1.784 \\ 1 & 0.5205 & 0.5642 \end{array}" />
                 <p>時間が短いうちは評価は意味を持たないが（<InlineMath math="|u| \le 1" /> の方が強い）、<InlineMath math="\kappa t" /> が大きくなると、<InlineMath math="\mathrm{erf}(z) \approx 2z/\sqrt{\pi}" />（<InlineMath math="z" /> が小さいとき）から <InlineMath math="u(0, t) \approx 1/\sqrt{\pi\kappa t}" /> となり、評価と一致していく。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>矩形の初期値 <InlineMath math="\mathbf{1}_{[-1,1]}" /> に対する熱方程式の解（<InlineMath math="\kappa=1" />）。<InlineMath math="t=0.05,0.5,2" /> で、中心の温度 <InlineMath math="u(0,t)=\mathrm{erf}(1/(2\sqrt{t}))" /> が下がる。</>}>
+                <Fig8_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">点源の場合を調べます。</p>
 
             <ContentBox type="example" title="Example 8.1-4 (点源)">
                 <p>初期値をデルタ関数 <InlineMath math="\delta" />（原点に置いた単位量の熱）とすると、Example 8.1-1 の導出で <InlineMath math="\hat{f} = 1" /> なので、解は熱核そのもの <InlineMath math="u(x, t) = G_{\kappa t}(x)" /> である。実際、<InlineMath math="G_{\kappa t}" /> は熱方程式を満たし（Theorem 8.1-1 の証明）、<InlineMath math="\int G_{\kappa t} = 1" /> で、<InlineMath math="t \to +0" /> で <InlineMath math="\delta" /> に収束する（§4.2）。<InlineMath math="t > 0" /> ではすべての点で <InlineMath math="G_{\kappa t}(x) > 0" /> であり、例えば <InlineMath math="\kappa t = 0.01" /> でも <InlineMath math="x = 1" /> での値は <InlineMath math="(0.04\pi)^{-1/2}e^{-25} \approx 3.9 \times 10^{-11}" /> と、小さいが正である。</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function PointAtInfinity() {
     return (
@@ -30,6 +32,10 @@ export default function PointAtInfinity() {
                 <p className="mt-2">を得る。<InlineMath math="z = 0" /> には南極 <InlineMath math="(0, 0, -1)" /> が、<InlineMath math="z = i" /> には <InlineMath math="(0, 1, 0)" /> が対応する。<InlineMath math="|z| = 1" /> なら <InlineMath math="x_3 = 0" /> なので単位円周は赤道に対応し、単位円板の内部は南半球に、外部は北半球に対応する。<InlineMath math="|z| \to \infty" /> のとき <InlineMath math="x_3 \to 1" /> であり、対応する点は北極 <InlineMath math="N" /> に近づく。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>立体射影の断面。南極は <InlineMath math="z=0" />、点 <InlineMath math="(0,1,0)" /> は <InlineMath math="z=i" />、北極は無限遠点に対応し、単位円周は赤道に対応する。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <p>
                 立体射影によって、無限遠点は球面上のふつうの1点になります。

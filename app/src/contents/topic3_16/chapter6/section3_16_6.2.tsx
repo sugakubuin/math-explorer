@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function ExamplesOfAdjunctions() {
     return (
@@ -71,6 +73,10 @@ export default function ExamplesOfAdjunctions() {
             <ContentBox type="example" title="Example 6.2-4 (切り上げと切り捨て)">
                 <p>包含 <InlineMath math="i \colon \mathbb{Z} \to \mathbb{R}" /> を考える。任意の実数 <InlineMath math="x" /> と整数 <InlineMath math="n" /> について、<InlineMath math="\lceil x \rceil \leq n" /> は <InlineMath math="x \leq n" /> と同値であり、<InlineMath math="n \leq x" /> は <InlineMath math="n \leq \lfloor x \rfloor" /> と同値である。よって、切り上げ <InlineMath math="\dashv i \dashv" /> 切り捨て、となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>切り上げ <InlineMath math="\lceil x\rceil" /> と切り捨て <InlineMath math="\lfloor x\rfloor" /> のグラフ。</>}>
+                <Fig6_2_1 />
+            </Figure>
             <p className="leading-relaxed">ガロア接続は、順序集合を圏とみたときの随伴そのものです。射の集合は高々1元なので、全単射の存在は2つの不等式の同値と同じであり、自然性は自動的に成り立ちます。</p>
             <p className="leading-relaxed">論理の量化子も、随伴の例です。</p>
 

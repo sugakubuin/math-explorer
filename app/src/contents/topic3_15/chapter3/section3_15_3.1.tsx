@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function StructuresForFirstOrderLogic() {
     return (
@@ -82,6 +84,10 @@ export default function StructuresForFirstOrderLogic() {
             <ContentBox type="example" title="Example 3.1-4 (指数関数による同型)">
                 <p>指数関数 <InlineMath math="h(x) = e^x" /> は、<InlineMath math="(\mathbb{R}, 0, +)" /> から <InlineMath math="(\mathbb{R}_{>0}, 1, \times)" /> への同型写像である。<InlineMath math="h(0) = 1" /> と <InlineMath math="h(a + b) = h(a) h(b)" /> が成り立つからである。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<><InlineMath math="h(x)=e^x" /> のグラフ。<InlineMath math="h(1+1)=h(1)h(1)" /> の場合を示した。</>}>
+                <Fig3_1_1 />
+            </Figure>
             <p className="leading-relaxed">同型写像は、項の値を保ちます。</p>
 
             <ContentBox type="proposition" title="Proposition 3.1-2 (同型と項の値)">

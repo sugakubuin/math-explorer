@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function ConvolutionTheoremSection() {
     return (
@@ -28,6 +30,10 @@ export default function ConvolutionTheoremSection() {
                 <BlockMath math="(f * g)(x) = \begin{cases} x & (0 \le x \le 1) \\ 2 - x & (1 \le x \le 2) \\ 0 & (\text{それ以外}) \end{cases}" />
                 <p>跳びを持つ箱関数から、連続な三角形の関数ができた。畳み込みは関数を滑らかにする。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>箱関数の畳み込み。<InlineMath math="f=g=\mathbf{1}_{[0,1]}" /> の畳み込み <InlineMath math="f*g" /> は、頂点 <InlineMath math="(1,1)" /> の三角形の関数であり、連続になる。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 可積分関数どうしの畳み込みは、常に可積分関数として定まります。

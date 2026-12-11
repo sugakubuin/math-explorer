@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1, Fig1_3_2 } from '../figures/Figures';
 
 export default function IsomorphismsMonosEpis() {
     return (
@@ -21,6 +23,10 @@ export default function IsomorphismsMonosEpis() {
             <ContentBox type="example" title="Example 1.3-1 (各圏の同型射)">
                 <p><InlineMath math="\mathbf{Set}" /> の同型射は全単射である。<InlineMath math="\mathbf{Grp}" /> では群の同型写像、<InlineMath math="\mathbf{Top}" /> では同相写像、<InlineMath math="\mathbf{hTop}" /> ではホモトピー同値を代表元にもつ射である。<InlineMath math="\mathbf{B}M" /> の同型射は <InlineMath math="M" /> の可逆元である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>同型射と逆射。一般の場合を示した。</>}>
+                <Fig1_3_1 />
+            </Figure>
             <p className="leading-relaxed">どの分野の「同型」も、一つの定義にまとまりました。逆射は一通りに定まります。</p>
 
             <ContentBox type="proposition" title="Proposition 1.3-1 (同型射の基本性質)">
@@ -90,6 +96,10 @@ export default function IsomorphismsMonosEpis() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 1.3-2" caption={<>分裂モノ射 <InlineMath math="m" /> と、その左逆 <InlineMath math="r" />。</>}>
+                <Fig1_3_2 />
+            </Figure>
             <p className="leading-relaxed">位相幾何学のレトラクション <InlineMath math="r \colon X \to A" /> は、包含写像 <InlineMath math="A \to X" /> が分裂モノ射であることを述べています。</p>
 
             <ContentBox type="remark" title="群の圏のエピ射">

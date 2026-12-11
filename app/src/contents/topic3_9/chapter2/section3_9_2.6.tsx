@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_6_1 } from '../figures/Figures';
 
 export default function CorrespondenceAndChineseRemainder() {
     return (
@@ -102,6 +104,12 @@ export default function CorrespondenceAndChineseRemainder() {
                 <BlockMath math="x = 2 \cdot (-5) + 3 \cdot 6 = 8" />
                 <p>とおくと、<InlineMath math="8 = 2 \cdot 3 + 2" />、<InlineMath math="8 = 5 + 3" /> で確かに条件を満たす。<InlineMath math="(3) \cap (5) = (15)" /> なので、解は <InlineMath math="x \equiv 8 \pmod{15}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.6-1" caption={<><InlineMath math="\mathbb{Z}/15\mathbb{Z}\cong\mathbb{Z}/3\mathbb{Z}\times\mathbb{Z}/5\mathbb{Z}" /> の対応表。各マスは <InlineMath math="(x\bmod 3,x\bmod 5)" /> に対応する <InlineMath math="x" /> を表し、<InlineMath math="x\equiv 2\pmod 3" />、<InlineMath math="x\equiv 3\pmod 5" /> の解は <InlineMath math="x=8" /> である。</>}>
+                <Fig2_6_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、整数以外の環でも、同じ同型が成り立つ例を見ます。</p>
 
             <ContentBox type="example" title={<span>Example 2.6-4 (<InlineMath math="\mathbb{Q}[x]/(x^2 - x) \cong \mathbb{Q} \times \mathbb{Q}" />)</span>}>
                 <p><InlineMath math="x^2 - x = x(x - 1)" /> で、<InlineMath math="(x)" /> と <InlineMath math="(x - 1)" /> は互いに素である（Example 2.6-2）。<InlineMath math="(x) \cap (x - 1) = (x)(x - 1) = (x^2 - x)" /> なので、Theorem 2.6-2 より</p>

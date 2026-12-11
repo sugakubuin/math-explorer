@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_1_1 } from '../figures/Figures';
 
 export default function CentralLimitTheoremStatement() {
     return (
@@ -84,6 +86,10 @@ export default function CentralLimitTheoremStatement() {
                 <BlockMath math="\Phi(1.1) - \Phi(-1.1) \approx 0.7287" />
                 <p>となり、小数第 4 位まで一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.1-1" caption={<><InlineMath math="\mathrm{Bin}(100,1/2)" /> の確率質量関数。<InlineMath math="45\le k\le55" />（赤）の和は <InlineMath math="0.7287" />、連続修正をした正規近似 <InlineMath math="\Phi(1.1)-\Phi(-1.1)" /> も約 <InlineMath math="0.7287" /> である。</>}>
+                <Fig9_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function FourierCoefficientsAndComplexSeries() {
     return (
@@ -139,6 +141,12 @@ export default function FourierCoefficientsAndComplexSeries() {
                 <BlockMath math="f(x) \sim \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right)" />
                 <p>となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>矩形波のフーリエ級数。<InlineMath math="\mathrm{sgn}\,x" /> を、<InlineMath math="(4/\pi)\sin x" />（青）、第2項まで（緑）、第8項まで（赤）の部分和で近づける。</>}>
+                <Fig1_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">一次関数の場合も計算します。</p>
 
             <ContentBox type="example" title="Example 1.1-6 (一次関数のフーリエ級数)">
                 <p><InlineMath math="f(x) = x" />（<InlineMath math="-\pi < x < \pi" />）を周期延長する。奇関数なので <InlineMath math="a_n = 0" /> であり、部分積分により</p>

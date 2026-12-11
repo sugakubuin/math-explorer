@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function ContinuumHypothesis() {
     return (
@@ -50,6 +52,10 @@ export default function ContinuumHypothesis() {
             <ContentBox type="example" title="Example 8.4-2 (カントール集合)">
                 <p>カントールの3進集合は、長さの合計が <InlineMath math="0" /> であるが、非可算な閉集合なので、実数全体と同じ濃度をもつ。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>カントールの 3 進集合の構成。</>}>
+                <Fig8_4_1 />
+            </Figure>
             <p className="leading-relaxed">一方、<InlineMath math="2^{\aleph_0}" /> が取れない値もあります。</p>
 
             <ContentBox type="theorem" title="Theorem 8.4-2 (ケーニヒの定理の一例)">

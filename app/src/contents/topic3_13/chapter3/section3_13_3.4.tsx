@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function BorsukUlamTheorem() {
     return (
@@ -132,6 +134,10 @@ export default function BorsukUlamTheorem() {
             <ContentBox type="example" title="Example 3.4-4 (2 つの円板の二等分)">
                 <p><InlineMath math="A_1" /> を中心 <InlineMath math="(0, 0)" />、<InlineMath math="A_2" /> を中心 <InlineMath math="(4, 0)" />、ともに半径 <InlineMath math="1" /> の円板とする。中心を通る直線 <InlineMath math="y = 0" /> は、各円板を面積 <InlineMath math="\pi/2" /> ずつの 2 つの半円板に分けるから、<InlineMath math="A_1, A_2" /> を同時に二等分する。これは、<InlineMath math="u = (0, 1, 0)" />（<InlineMath math="H_u = \{y < 0\}" />）に対応し、<InlineMath math="f_1(u) = f_2(u) = \pi/2" /> である。一方、直線 <InlineMath math="x = 2" /> は、各円板の全体を一方の側に置くから、どちらも二等分しない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>2 つの円板 <InlineMath math="A_1,A_2" /> と、直線 <InlineMath math="y=0" />、<InlineMath math="x=2" />。</>}>
+                <Fig3_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ここまでの内容について、補足を述べます。

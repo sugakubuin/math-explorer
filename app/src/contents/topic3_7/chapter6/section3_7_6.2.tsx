@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function ConvergenceInProbability() {
     return (
@@ -51,6 +53,10 @@ export default function ConvergenceInProbability() {
                 <p>(1) <InlineMath math="0 < \varepsilon < 1" /> なら <InlineMath math="P(|X_n| > \varepsilon) = 2^{-m} \to 0" />（<InlineMath math="n \to \infty" /> で <InlineMath math="m \to \infty" />）なので、<InlineMath math="X_n \xrightarrow{P} 0" /> である。</p>
                 <p>(2) 一方、どの <InlineMath math="\omega \in [0, 1]" /> についても、各 <InlineMath math="m" /> で <InlineMath math="\omega \in I_n" /> となる <InlineMath math="n" /> があるので <InlineMath math="X_n(\omega) = 1" /> が無限回起こる。また <InlineMath math="m \ge 1" /> では <InlineMath math="\omega \notin I_n" /> となる <InlineMath math="n" /> もあるので <InlineMath math="X_n(\omega) = 0" /> も無限回起こる。よって <InlineMath math="X_n(\omega)" /> はどの点でも収束せず、概収束しない。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>タイプライター列 <InlineMath math="X_n=1_{I_n}" />（<InlineMath math="n=1,\ldots,7" />）。長さ <InlineMath math="2^{-m}" /> の区間が <InlineMath math="[0,1]" /> を左から右へ覆う。</>}>
+                <Fig6_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function DAlembertSolution() {
     return (
@@ -87,6 +89,10 @@ export default function DAlembertSolution() {
             <ContentBox type="example" title="Example 6.2-4 (固定端での反射)">
                 <p><InlineMath math="x > 0" /> の弦で端を固定し（<InlineMath math="u(0, t) = 0" />）、<InlineMath math="g = 0" /> とする。<InlineMath math="f" /> を奇関数 <InlineMath math="\tilde{f}(-x) = -\tilde{f}(x)" /> に延長して全直線でダランベールの公式を使うと、<InlineMath math="u(0, t) = (\tilde{f}(ct) + \tilde{f}(-ct))/2 = 0" /> となり、境界条件が満たされる。<InlineMath math="f" /> が <InlineMath math="x = 3" /> の近くの山なら、左に進む半分の山は時刻 <InlineMath math="3/c" /> で端に達し、その後は延長部分から来た「上下逆の山」 <InlineMath math="-\tilde{f}" /> が右に進む。固定端では波は符号を反転して反射する。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>固定端での反射。<InlineMath math="c=1" />、山の中心 <InlineMath math="x=3" /> の場合に、<InlineMath math="t=0,3,6" /> の弦の形を示す。</>}>
+                <Fig6_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 有限伝播速度は、波動方程式の重要な特徴です。

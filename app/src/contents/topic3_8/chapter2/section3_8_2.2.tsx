@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function BurnsidesLemma() {
     return (
@@ -103,6 +105,10 @@ export default function BurnsidesLemma() {
                 <BlockMath math="\frac{24 + 2^3 + 2^3 + 2^2 + 2^2}{8} = \frac{48}{8} = 6" />
                 <p>通りである（24 は回転の寄与の和）。実際、黒の頂点が 0 個、1 個、隣り合う 2 個、向かい合う 2 個、3 個、4 個の 6 通りであり、これらはどれも回転だけで互いに移り合わないので、回転のみでも裏返しを許しても 6 通りになる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>正方形の頂点の 2 色塗りの 6 通り。黒の頂点が 0 個、1 個、隣り合う 2 個、向かい合う 2 個、3 個、4 個の場合である。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 なぜ不動点の個数を数える必要があるのかを、素朴な方法と比べて考えます。

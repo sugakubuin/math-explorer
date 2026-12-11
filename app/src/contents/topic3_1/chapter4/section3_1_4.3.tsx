@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1, Fig4_3_2 } from '../figures/Figures';
 
 export default function AreaFormulas() {
     return (
@@ -48,6 +50,10 @@ export default function AreaFormulas() {
                 <p className="mt-2">である。<InlineMath math="\displaystyle \int_0^{2\pi} \sin^2 2t\,dt = \pi" /> なので、面積は <InlineMath math="(1/2) \cdot (3a^2/4) \cdot \pi = 3\pi a^2/8" /> である。境界は <InlineMath math="t = 0, \pi/2, \pi, 3\pi/2" /> で尖点をもつが、区分的に滑らかである。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>アステロイド <InlineMath math="(a\cos^3t,a\sin^3t)" />（<InlineMath math="a=1" />）。尖点を4つもち、囲む面積は <InlineMath math="3\pi a^2/8" /> である。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -116,6 +122,10 @@ export default function AreaFormulas() {
                 <p className="mt-2">である。<InlineMath math="\theta = \pi" /> で <InlineMath math="g = 0" /> となるが、その1点を除けば公式の計算はそのまま成り立つ。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.3-2" caption={<>カージオイド <InlineMath math="r=1+\cos\theta" />。囲む面積は <InlineMath math="3\pi/2" /> である。</>}>
+                <Fig4_3_2 />
+            </Figure>
 
             <p>
                 境界をたどるだけで面積がわかるという事実は、実用的な器具にもなっています。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function ProductSigmaAlgebra() {
     return (
@@ -95,6 +97,10 @@ export default function ProductSigmaAlgebra() {
                 <BlockMath math="E_x = [-\sqrt{1 - x^2}, \ \sqrt{1 - x^2}]" />
                 <p>となり、<InlineMath math="|x| > 1" /> ならば <InlineMath math="1 - x^2 < 0" /> なので <InlineMath math="E_x = \emptyset" /> である。どちらも区間（または空集合）であり、ボレル集合である。<InlineMath math="x = \pm 1" /> では <InlineMath math="E_x = \{0\}" /> と1点になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>円板の切り口。<InlineMath math="x" /> を固定した切り口 <InlineMath math="E_x=[-\sqrt{1-x^2},\sqrt{1-x^2}]" /> は、区間である。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 次に、座標への射影 <InlineMath math="p_X(x, y) = x" />、<InlineMath math="p_Y(x, y) = y" /> を考えます。また、<InlineMath math="\mathbb{R}^2" /> には位相から定まるボレル集合族 <InlineMath math="\mathcal{B}(\mathbb{R}^2)" /> もあります。これが直積 <InlineMath math="\sigma" />-加法族と一致することを示します。

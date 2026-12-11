@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function LebesgueDifferentiation() {
     return (
@@ -60,6 +62,10 @@ export default function LebesgueDifferentiation() {
                 <BlockMath math="Mf(x) = \frac{1}{x} \quad (x > 1)" />
                 <p>である。同様に <InlineMath math="x < 0" /> では <InlineMath math="Mf(x) = 1/(1 - x)" />、<InlineMath math="0 \le x \le 1" /> では <InlineMath math="Mf(x) = 1" /> である。<InlineMath math="\displaystyle \int_1^\infty dx/x = \infty" /> なので、<InlineMath math="f \in L^1" /> であっても <InlineMath math="Mf \notin L^1(\mathbb{R})" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>極大関数。<InlineMath math="f=\mathbf{1}_{[0,1]}" /> の極大関数は、<InlineMath math="x>1" /> で <InlineMath math="1/x" />、<InlineMath math="x<0" /> で <InlineMath math="1/(1-x)" />、<InlineMath math="[0,1]" /> で <InlineMath math="1" /> である。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 このように <InlineMath math="Mf" /> は一般に可積分になりません。しかし、マルコフの不等式（Proposition 3.2-2）と同じ形の評価は、定数倍を除いて成り立ちます。

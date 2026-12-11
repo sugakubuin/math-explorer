@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function GaussianAndMeanCurvature() {
     return (
@@ -53,6 +55,10 @@ export default function GaussianAndMeanCurvature() {
                 <BlockMath math="K = \frac{\cos u}{r(R + r\cos u)}, \qquad H = \frac{R + 2r\cos u}{2r(R + r\cos u)}" />
                 <p>を得る。外側（<InlineMath math="\cos u > 0" />）で <InlineMath math="K > 0" />、内側（<InlineMath math="\cos u < 0" />）で <InlineMath math="K < 0" />、上下の円（<InlineMath math="\cos u = 0" />）で <InlineMath math="K = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>トーラス（<InlineMath math="R=2,\,r=1" /> の場合）の断面と <InlineMath math="K" /> の符号。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

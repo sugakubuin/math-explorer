@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function ZTransformDefinitionSection() {
     return (
@@ -58,6 +60,12 @@ export default function ZTransformDefinitionSection() {
                 <BlockMath math="X(z) = -\sum_{m=1}^{\infty}\Big(\frac{z}{a}\Big)^m = -\frac{z/a}{1 - z/a} = \frac{z}{z - a}" />
                 <p>である。2つの列の変換は同じ式だが、収束域 <InlineMath math="|z| > |a|" /> と <InlineMath math="|z| < |a|" /> が異なる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>同じ式で収束域の異なる2つの列。<InlineMath math="X(z)=z/(z-a)" /> の収束域は、因果的な列では <InlineMath math="|z|>|a|" />、反因果的な列では <InlineMath math="|z|<|a|" /> である。</>}>
+                <Fig7_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">両側に広がる列の収束域を調べます。</p>
 
             <ContentBox type="example" title="Example 7.1-5 (両側に広がる列)">
                 <p><InlineMath math="x_n = (1/2)^{|n|}" /> とする。<InlineMath math="n \ge 0" /> の部分は <InlineMath math="|z| > 1/2" /> で <InlineMath math="\frac{z}{z - 1/2}" />、<InlineMath math="n \le -1" /> の部分は <InlineMath math="\displaystyle \sum_{m\ge 1}(z/2)^m = \frac{z}{2 - z}" />（<InlineMath math="|z| < 2" />）である。よって収束域は <InlineMath math="1/2 < |z| < 2" /> であり</p>

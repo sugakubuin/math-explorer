@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function UniversalityOfPolynomialRings() {
     return (
@@ -69,6 +71,10 @@ export default function UniversalityOfPolynomialRings() {
                 <BlockMath math="\begin{aligned} f &= (x - 1)(x^2 - 5x + 6) \\ &= (x - 1)(x - 2)(x - 3) \end{aligned}" />
                 <p>である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<><InlineMath math="f=x^3-6x^2+11x-6=(x-1)(x-2)(x-3)" /> のグラフ。根 <InlineMath math="1,2,3" /> で <InlineMath math="x" /> 軸と交わる。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 整域上では、因数定理を繰り返し使うことで、根の個数を次数で抑えることができます。

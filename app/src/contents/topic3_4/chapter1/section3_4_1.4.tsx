@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1, Fig1_4_2 } from '../figures/Figures';
 
 export default function GibbsPhenomenonAndFejerSummation() {
     return (
@@ -52,6 +54,10 @@ export default function GibbsPhenomenonAndFejerSummation() {
                 <p>(3) <InlineMath math="m = 5" />：約 <InlineMath math="1.1823" />、<InlineMath math="m = 10" />：約 <InlineMath math="1.1798" /></p>
                 <p>極限は <InlineMath math="\displaystyle \frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}\,dt = \frac{2}{\pi}\cdot 1.85194 \approx 1.1790" /> である。跳びの大きさは <InlineMath math="1 - (-1) = 2" /> なので、超過量 <InlineMath math="0.179" /> は跳びの約 <InlineMath math="8.95\%" /> にあたる。超過が起きる点 <InlineMath math="x_m = \pi/(2m)" /> は不連続点に近づいていくが、超過の高さは減らない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>ギブス現象。矩形波の部分和 <InlineMath math="S_{19}f" />（<InlineMath math="m=10" />）は、跳びの近く <InlineMath math="x=\pi/20" /> で約 <InlineMath math="1.1798" /> まで超過する。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ギブス現象は、収束の仕方について次のことを教えています。
@@ -141,6 +147,10 @@ export default function GibbsPhenomenonAndFejerSummation() {
                 <BlockMath math="|\sigma_N f(x)| \le \frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x - t)|\,F_N(t)\,dt \le 1" />
                 <p>がすべての <InlineMath math="x" /> と <InlineMath math="N" /> で成り立つ。部分和が <InlineMath math="1.179" /> 付近まで超過する（Theorem 1.4-1）のに対し、チェザロ平均は決して <InlineMath math="f" /> の値域 <InlineMath math="[-1, 1]" /> をはみ出さない。たとえば <InlineMath math="\sigma_2 f(x) = \frac{2}{\pi}\sin x" /> であり、最大値は <InlineMath math="2/\pi \approx 0.637" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-2" caption={<>矩形波のチェザロ平均。<InlineMath math="\sigma_2f(x)=(2/\pi)\sin x" /> は、値域 <InlineMath math="[-1,1]" /> をはみ出さない。</>}>
+                <Fig1_4_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 フェイェールの定理から、連続関数はフーリエ係数で決まること、および部分和が収束するならその極限は正しい値であることが従います。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_2_1 } from '../figures/Figures';
 
 export default function MobiusTransformations() {
     return (
@@ -82,6 +84,10 @@ export default function MobiusTransformations() {
                 <p className="mt-2">なので、<InlineMath math="|T(z)| < 1" /> であることと <InlineMath math="\mathrm{Im}\, z > 0" /> は同値であり、<InlineMath math="|T(z)| = 1" /> であることと <InlineMath math="z" /> が実数であることは同値である。<InlineMath math="T(\infty) = 1" /> である。<InlineMath math="T" /> は <InlineMath math="\hat{\mathbb{C}}" /> の全単射なので、上半平面 <InlineMath math="H" /> を単位円板 <InlineMath math="\mathbb{D}" /> の上へ、<InlineMath math="\mathbb{R} \cup \{\infty\}" /> を単位円周の上へ1対1に写す（<InlineMath math="\mathbb{D}" /> の点の逆像は <InlineMath math="\infty" /> ではなく、上の同値性から <InlineMath math="H" /> に属する）。したがって <InlineMath math="H" /> と <InlineMath math="\mathbb{D}" /> は等角同値である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 8.2-1" caption={<>ケイリー変換 <InlineMath math="T(z)=(z-i)/(z+i)" />。上半平面 <InlineMath math="H" /> を単位円板 <InlineMath math="\mathbb{D}" /> へ写し、<InlineMath math="0\mapsto-1" />、<InlineMath math="1\mapsto-i" />、<InlineMath math="-1\mapsto i" />、<InlineMath math="i\mapsto0" /> となる。</>}>
+                <Fig8_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

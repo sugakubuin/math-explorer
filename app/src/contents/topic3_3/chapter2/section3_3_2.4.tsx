@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function ConvergenceConcepts() {
     return (
@@ -133,6 +135,10 @@ export default function ConvergenceConcepts() {
                 <p>(2) 各 <InlineMath math="x \in [0, 1]" /> と各 <InlineMath math="m" /> について、<InlineMath math="x" /> を含む区間 <InlineMath math="[j2^{-m}, (j + 1)2^{-m}]" /> があるので、<InlineMath math="f_n(x) = 1" /> となる <InlineMath math="n" /> は無限個ある。また <InlineMath math="m \ge 2" /> では <InlineMath math="x" /> を含まない区間もあるので、<InlineMath math="f_n(x) = 0" /> となる <InlineMath math="n" /> も無限個ある。よって <InlineMath math="f_n(x)" /> はどの点でも収束しない。</p>
                 <p>(3) 部分列 <InlineMath math="f_{2^m} = \mathbf{1}_{[0, 2^{-m}]}" /> は、<InlineMath math="x > 0" /> ならば <InlineMath math="2^{-m} < x" /> となる <InlineMath math="m" /> 以降で <InlineMath math="0" /> なので、<InlineMath math="x \neq 0" /> で <InlineMath math="0" /> に収束する。<InlineMath math="\lambda(\{0\}) = 0" /> なので、この部分列は <InlineMath math="0" /> に概収束する。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>タイプライター列。突起の幅が縮みながら、区間 <InlineMath math="[0,1]" /> を何度も走査する。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ここまでの結果を整理すると、収束概念どうしの関係が見えてきます。

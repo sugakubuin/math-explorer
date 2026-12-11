@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function CategoryAxioms() {
     return (
@@ -34,6 +36,10 @@ export default function CategoryAxioms() {
             <ContentBox type="example" title="Example 1.1-2 (モノイドは対象が1つの圏)">
                 <p><b>モノイド（monoid）</b>とは、結合法則を満たす演算と単位元をもつ集合である。モノイド <InlineMath math="M" /> に対し、対象をただ1つの記号 <InlineMath math="\ast" />、射の集合を <InlineMath math="\mathrm{Hom}(\ast, \ast) = M" />、合成を <InlineMath math="M" /> の演算、恒等射を単位元とすると圏になる。圏の公理は、モノイドの公理そのものである。この圏を <InlineMath math="\mathbf{B}M" /> と書く。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>圏の射と合成。一般の場合を示した。</>}>
+                <Fig1_1_1 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="\mathbf{B}M" /> の射は、写像ではありません。圏の射は「始域と終域をもち、合成できる何か」であれば十分で、元の対応である必要はないのです。矢印を並べた図で、どの道をたどって合成しても同じ射になるとき、その図は<b>可換（commutative）</b>であるといい、図そのものを<b>可換図式（commutative diagram）</b>と呼びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function Colimits() {
     return (
@@ -31,6 +33,10 @@ export default function Colimits() {
                     <li>順序集合：上限。</li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>余積と押し出しの普遍性。一般の場合を示した。</>}>
+                <Fig5_3_1 />
+            </Figure>
             <p className="leading-relaxed">集合の圏では、すべての余極限を一つの式で表せます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.3-1 (集合の圏は余完備)">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_1 } from '../figures/Figures';
 
 export default function ArgumentPrincipleAndRouche() {
     return (
@@ -103,6 +105,12 @@ export default function ArgumentPrincipleAndRouche() {
                 <p><InlineMath math="p(z) = z^7 - 5z^3 + z - 2" /> を考える。<InlineMath math="|z| = 2" /> 上では <InlineMath math="|-5z^3 + z - 2| \le 40 + 2 + 2 = 44 < 128 = |z^7|" /> なので、<InlineMath math="f = z^7" />、<InlineMath math="g = -5z^3 + z - 2" /> としてルーシェの定理より、<InlineMath math="p" /> は <InlineMath math="|z| < 2" /> に <InlineMath math="z^7" /> と同じ7個の根をもつ。<InlineMath math="|z| = 1" /> 上では <InlineMath math="|z^7 + z - 2| \le 1 + 1 + 2 = 4 < 5 = |-5z^3|" /> なので、<InlineMath math="f = -5z^3" /> として、<InlineMath math="p" /> は <InlineMath math="|z| < 1" /> に3個の根をもつ。したがって <InlineMath math="1 \le |z| < 2" /> に4個の根がある（<InlineMath math="|z| = 1" /> 上に根がないことも上の不等式からわかる）。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.4-1" caption={<>ルーシェの定理による根の個数。<InlineMath math="p(z)=z^7-5z^3+z-2" /> は、<InlineMath math="|z|<1" /> に3個、<InlineMath math="|z|<2" /> に7個、<InlineMath math="1\le|z|<2" /> に4個の根をもつ。</>}>
+                <Fig7_4_1 />
+            </Figure>
+
+            <p className="leading-relaxed">超越方程式の解の個数も数えます。</p>
 
             <ContentBox type="example" title="Example 7.4-3 (超越方程式の解の個数)">
                 <p>方程式 <InlineMath math="e^z = 3z" /> の <InlineMath math="|z| < 1" /> における解の個数を求める。<InlineMath math="|z| = 1" /> 上では <InlineMath math="|e^z| = e^{\mathrm{Re}\, z} \le e < 3 = |3z|" /> なので、<InlineMath math="f = 3z" />、<InlineMath math="g = -e^z" /> としてルーシェの定理より、<InlineMath math="3z - e^z" /> は <InlineMath math="|z| < 1" /> に <InlineMath math="3z" /> と同じ1個の零点をもつ。一方、実関数 <InlineMath math="h(x) = e^x - 3x" /> は <InlineMath math="h(0) = 1 > 0" />、<InlineMath math="h(1) = e - 3 < 0" /> なので <InlineMath math="(0, 1)" /> に根をもつ。解はただ1つなので、それはこの実数解である。</p>

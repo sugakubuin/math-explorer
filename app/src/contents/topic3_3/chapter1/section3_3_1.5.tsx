@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1 } from '../figures/Figures';
 
 export default function BorelAndLebesgueMeasurableSets() {
     return (
@@ -102,6 +104,10 @@ export default function BorelAndLebesgueMeasurableSets() {
                 <p>(2) <InlineMath math="1/4 = 0.020202\dots_{(3)}" />（<InlineMath math="\displaystyle \sum_{m \ge 1} 2 \cdot 9^{-m} = 2/8" /> で確かめられる）は <InlineMath math="C" /> に属し、<InlineMath math="\displaystyle c(1/4) = 0.010101\dots_{(2)} = \sum_{m \ge 1} 4^{-m} = 1/3" /> である。</p>
                 <p>(3) <InlineMath math="2/9 = 0.02_{(3)}" /> より <InlineMath math="c(2/9) = 0.01_{(2)} = 1/4" /> であり、区間 <InlineMath math="(1/9, 2/9)" /> 上で <InlineMath math="c = 1/4" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<>カントール関数 <InlineMath math="c" />。<InlineMath math="c(1/3)=c(2/3)=1/2" />、<InlineMath math="c(2/9)=1/4" />、<InlineMath math="c(1/4)=1/3" /> であり、取り除かれた区間の上で定数になる。</>}>
+                <Fig1_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 グラフを描くと、取り除かれた区間で水平になる無数の段からなる「階段」になります。それでいて、次に示すように連続です。

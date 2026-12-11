@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1 } from '../figures/Figures';
 
 export default function StrongLawOfLargeNumbers() {
     return (
@@ -103,6 +105,10 @@ export default function StrongLawOfLargeNumbers() {
                 <BlockMath math="F_n(x) = \frac{1}{n}\sum_{i=1}^n 1_{\{X_i \le x\}}" />
                 <p>と定める。<InlineMath math="x" /> を固定すると、<InlineMath math="1_{\{X_i \le x\}}" /> は <InlineMath math="\mathrm{Ber}(F(x))" /> の i.i.d. 列（Proposition 4.2-2）で、平均は <InlineMath math="F(x)" /> である。Theorem 8.3-2 より、各 <InlineMath math="x" /> で <InlineMath math="F_n(x) \to F(x)" /> a.s. である。データの中で <InlineMath math="x" /> 以下の値の割合を数えれば、真の分布関数の値が分かる。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<>経験分布関数 <InlineMath math="F_n(x)" />（<InlineMath math="n=8" />）と <InlineMath math="U(0,1)" /> の分布関数 <InlineMath math="F(x)=x" />（青破線）。標本は <InlineMath math="0.12,0.20,0.31,0.45,0.52,0.66,0.81,0.93" /> である。</>}>
+                <Fig8_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この例の収束は、実はさらに強い形で成り立ちます。

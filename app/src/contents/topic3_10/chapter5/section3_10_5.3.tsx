@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function FundamentalTheoremOfGaloisTheory() {
     return (
@@ -90,6 +92,10 @@ export default function FundamentalTheoremOfGaloisTheory() {
                 <BlockMath math="\sigma(\mathbb{Q}(\theta)) = K^{\langle\sigma^2\tau\rangle} = \mathbb{Q}(\omega\theta)" />
                 <p>となり、これは <InlineMath math="\sigma(\theta) = \omega\theta" /> と一致する。3 つの 3 次体 <InlineMath math="\mathbb{Q}(\theta)" />、<InlineMath math="\mathbb{Q}(\omega\theta)" />、<InlineMath math="\mathbb{Q}(\omega^2\theta)" /> は互いに共役で、位数 2 の 3 つの部分群が互いに共役であることに対応する。また (2) より、<InlineMath math="\langle\tau, \sigma\tau\rangle = G" /> なので <InlineMath math="\mathbb{Q}(\theta) \cap \mathbb{Q}(\omega^2\theta) = \mathbb{Q}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<><InlineMath math="x^3-2" /> の 3 根 <InlineMath math="\theta,\omega\theta,\omega^2\theta" />。<InlineMath math="\sigma" /> は <InlineMath math="120^\circ" /> の回転、<InlineMath math="\tau" /> は複素共役である。</>}>
+                <Fig5_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 基本定理から得られる副産物と、仮定の必要性について述べます。

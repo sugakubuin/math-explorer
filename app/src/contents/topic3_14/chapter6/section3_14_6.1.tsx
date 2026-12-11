@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function GeodesicDefinitionAndEquation() {
     return (
@@ -105,6 +107,10 @@ export default function GeodesicDefinitionAndEquation() {
             <ContentBox type="example" title="Example 6.1-4 (円柱の測地線)">
                 <p>円柱 <InlineMath math="\sigma(u, v) = (\cos v, \sin v, u)" /> では、<InlineMath math="E = G = 1" />、<InlineMath math="F = 0" /> で、すべての <InlineMath math="\Gamma^k_{ij} = 0" /> である。測地線の方程式は <InlineMath math="\ddot u = \ddot v = 0" /> で、解は、<InlineMath math="(u, v) = (u_0 + at, v_0 + bt)" /> である。<InlineMath math="b = 0" /> は母線、<InlineMath math="a = 0" /> は円周、それ以外は螺旋である。この結果は、円柱を平面に展開したとき、直線に対応する。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>円柱を平面に展開したときの測地線。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 測地線の方程式は、クリストッフェル記号だけを含むため、内的な性質です。したがって、等長写像で保たれます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function SectionClassificationOfSurfaces() {
     return (
@@ -71,6 +73,10 @@ export default function SectionClassificationOfSurfaces() {
             <ContentBox type="example" title="Example 5.3-3 (標準的な閉曲面の例)">
                 <p><InlineMath math="\Sigma_1" /> は、正方形を語 <InlineMath math="aba^{-1}b^{-1}" /> で貼り合わせたもので、トーラス <InlineMath math="T^2" /> である。<InlineMath math="N_1" /> は、2 角形を語 <InlineMath math="aa" /> で貼り合わせたもので、射影平面 <InlineMath math="\mathbb{R}P^2" /> である（円板の境界の対蹠点を同一視する Lemma 5.2-1 と同じ構成）。語 <InlineMath math="abab^{-1}" /> による正方形の貼り合わせは、<b>クラインの壺（Klein bottle）</b> <InlineMath math="K" /> を与える。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>標準的な閉曲面の貼り合わせの語。</>}>
+                <Fig5_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 これらの空間は、1 個の 0-胞体、いくつかの 1-胞体（辺の文字）、1 個の 2-胞体（多角形）からなる CW 複体です。Corollary 4.3-1 を適用して、基本群の表示を得ます。

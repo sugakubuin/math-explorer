@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function HyperbolicAxiomAndBasicProperties() {
     return (
@@ -56,6 +58,10 @@ export default function HyperbolicAxiomAndBasicProperties() {
             <ContentBox type="example" title="Example 6.1-2 (極限平行線の例)">
                 <p>Example 6.1-1 で、虚軸 <InlineMath math="\ell" /> の両端点は <InlineMath math="0" /> と <InlineMath math="\infty" /> である。<InlineMath math="P = 1 + i" /> を通り、これらを端点とする測地線が極限平行線であり、<InlineMath math="\infty" /> を端点とするのは <InlineMath math="\mathrm{Re}\,z = 1" />、<InlineMath math="0" /> を端点とするのは、中心が <InlineMath math="c" /> で <InlineMath math="|c| = |1 + i - c|" /> を満たす半円、すなわち <InlineMath math="c^2 = (1 - c)^2 + 1" /> より <InlineMath math="c = 1" />、半径 <InlineMath math="1" /> の半円である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>上半平面モデルの虚軸 <InlineMath math="\ell" /> と、点 <InlineMath math="P=1+i" /> を通る 3 本の測地線。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

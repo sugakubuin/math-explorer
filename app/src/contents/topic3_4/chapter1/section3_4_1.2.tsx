@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1, Fig1_2_2 } from '../figures/Figures';
 
 export default function PointwiseConvergenceAndDirichletTheorem() {
     return (
@@ -29,6 +31,10 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
                 <p>である。<InlineMath math="x = \pi/2" /> では <InlineMath math="S_1 f = 2" />、<InlineMath math="S_3 f = 2 - 0 - 2/3 = 4/3" /> であり、真の値 <InlineMath math="\pi/2 \approx 1.571" /> の両側を振動しながら近づいている。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.2-1" caption={<>一次関数の部分和。<InlineMath math="f(x)=x" /> に対し、<InlineMath math="x=\pi/2" /> で <InlineMath math="S_1f=2" />、<InlineMath math="S_3f=4/3" />、<InlineMath math="f=\pi/2\approx 1.571" /> である。</>}>
+                <Fig1_2_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 係数の定義を部分和に代入すると、和の部分は <InlineMath math="f" /> によらない関数にまとまります。それがディリクレ核です。
             </p>
@@ -42,6 +48,10 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
             <ContentBox type="example" title="Example 1.2-2 (ディリクレ核の値)">
                 <p><InlineMath math="D_0(t) = 1" />、<InlineMath math="D_1(t) = 1 + 2\cos t" /> である。<InlineMath math="t = 0" /> では各項が 1 なので <InlineMath math="D_N(0) = 2N + 1" /> であり、これは <InlineMath math="|D_N|" /> の最大値である。一方 <InlineMath math="D_1(\pi) = -1" /> のように、ディリクレ核は負の値も取る。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-2" caption={<>ディリクレ核。<InlineMath math="D_0=1" />、<InlineMath math="D_1(t)=1+2\cos t" /> であり、<InlineMath math="D_N(0)=2N+1" /> が最大値で、<InlineMath math="D_1(\pi)=-1" /> のように負の値もとる。</>}>
+                <Fig1_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ディリクレ核には閉じた形の表示があり、部分和はこの核との積分になります。

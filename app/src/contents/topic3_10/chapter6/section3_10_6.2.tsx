@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function GaloisGroupOfCyclotomicFields() {
     return (
@@ -55,6 +57,10 @@ export default function GaloisGroupOfCyclotomicFields() {
                 <p>はそれぞれ <InlineMath math="\sigma_7" />、<InlineMath math="\sigma_3" />、<InlineMath math="\sigma_5" />（<InlineMath math="\sigma_5(\zeta) = -\zeta" />）で固定されるので、3 つの 2 次部分体は <InlineMath math="\mathbb{Q}(\sqrt{2})" />、<InlineMath math="\mathbb{Q}(\sqrt{-2})" />、<InlineMath math="\mathbb{Q}(i)" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="(\mathbb{Z}/5\mathbb{Z})^\times" /> は <InlineMath math="2" /> で生成される位数 4 の巡回群なので、<InlineMath math="\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q})" /> は <InlineMath math="\sigma_2" /> で生成される巡回群であり、2 次部分体は <InlineMath math="\mathbb{Q}(\sqrt{5})" /> だけである（Example 5.5-5）。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<><InlineMath math="\mathbb{Q}(\zeta_8)" /> の部分体の束。3 つの 2 次部分体が、ガロア群の位数 2 の 3 つの部分群に対応する。</>}>
+                <Fig6_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

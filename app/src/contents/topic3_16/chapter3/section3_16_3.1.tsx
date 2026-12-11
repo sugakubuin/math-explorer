@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function NaturalTransformations() {
     return (
@@ -26,6 +28,10 @@ export default function NaturalTransformations() {
             <ContentBox type="example" title="Example 3.1-2 (群準同型の場合)">
                 <p>群の準同型 <InlineMath math="\varphi, \psi \colon G \to H" /> を関手 <InlineMath math="\mathbf{B}G \to \mathbf{B}H" /> とみなす。自然変換の成分は <InlineMath math="H" /> の元 <InlineMath math="c" /> 1つであり、自然性は任意の <InlineMath math="x \in G" /> で <InlineMath math="\psi(x) c = c \varphi(x)" />、すなわち <InlineMath math="\psi(x) = c \varphi(x) c^{-1}" /> となることである。自然変換は、2つの準同型を共役で結ぶ元にほかならない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>自然変換の自然性の四角形。一般の場合を示した。</>}>
+                <Fig3_1_1 />
+            </Figure>
             <p className="leading-relaxed">自然変換は、順に施すことができます。<InlineMath math="\theta \colon F \Rightarrow G" /> と <InlineMath math="\tau \colon G \Rightarrow H" /> に対し、成分ごとの合成 <InlineMath math="(\tau \theta)_A = \tau_A \theta_A" /> を考えます。次の計算により、これは自然変換です。</p>
             <BlockMath math="\begin{aligned} H f\, \tau_A\, \theta_A &= \tau_B\, G f\, \theta_A \\ &= \tau_B\, \theta_B\, F f \end{aligned}" />
             <p className="leading-relaxed">この合成を<b>垂直合成（vertical composition）</b>といいます。恒等射を成分とする <InlineMath math="\mathrm{id}_F" /> が単位になります。</p>

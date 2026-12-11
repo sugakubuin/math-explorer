@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function MethodOfCharacteristics() {
     return (
@@ -53,6 +55,12 @@ export default function MethodOfCharacteristics() {
                 <BlockMath math="u(x, t) = \phi(x - ct)" />
                 <p>である。初期の波形が形を保って速さ <InlineMath math="c" /> で右に進む。減衰項がある <InlineMath math="u_t + cu_x = -\alpha u" /> では、特性曲線に沿って <InlineMath math="U' = -\alpha U" /> なので <InlineMath math="u = \phi(x - ct)e^{-\alpha t}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>輸送方程式の解。<InlineMath math="\phi(x)=e^{-x^2}" />、<InlineMath math="c=1" /> のとき、<InlineMath math="u(x,t)=\phi(x-t)" /> は <InlineMath math="t=0,2,4" /> で形を保って右へ進む。</>}>
+                <Fig4_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">係数が変数に依存する場合も、特性曲線で解けます。</p>
 
             <ContentBox type="example" title="Example 4.2-3 (係数が変数に依存する場合)">
                 <p><InlineMath math="u_t + xu_x = 0" />、<InlineMath math="u(x, 0) = \phi(x)" /> では、特性曲線は <InlineMath math="xe^{-t} = x_0" />（Example 4.2-1）で、その上で <InlineMath math="u" /> は一定なので</p>

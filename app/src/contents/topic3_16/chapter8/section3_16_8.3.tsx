@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1, Fig8_3_2 } from '../figures/Figures';
 
 export default function ExactSequencesAndSnakeLemma() {
     return (
@@ -22,6 +24,10 @@ export default function ExactSequencesAndSnakeLemma() {
             <ContentBox type="example" title="Example 8.3-1 (整数の短完全系列)">
                 <p><InlineMath math="0 \to \mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0" /> は短完全系列である。2倍写像は単射で、射影は全射であり、射影の核は偶数全体、すなわち2倍写像の像である。短完全系列であることは、<InlineMath math="f" /> がモノ射、<InlineMath math="g" /> がエピ射で、<InlineMath math="B" /> で完全であることと同じである。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<>短完全系列。一般の場合を示した。</>}>
+                <Fig8_3_1 />
+            </Figure>
             <p className="leading-relaxed">関手が完全系列をどこまで保つかは、重要な性質です。</p>
 
             <ContentBox type="proposition" title="Proposition 8.3-1 (hom の左完全性)">
@@ -67,6 +73,10 @@ export default function ExactSequencesAndSnakeLemma() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 8.3-2" caption={<>蛇の補題の図式と連結射。</>}>
+                <Fig8_3_2 />
+            </Figure>
             <p className="leading-relaxed">連結射の定義は、「持ち上げて、下へ送り、また引き戻す」という蛇のような道順をたどります。実際に計算してみます。</p>
 
             <ContentBox type="example" title="Example 8.3-3 (連結射の計算)">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1, Fig5_1_2 } from '../figures/Figures';
 
 export default function ParametricSurfaces() {
     return (
@@ -33,6 +35,12 @@ export default function ParametricSurfaces() {
 
             </ContentBox>
 
+            <Figure label="Figure 5.1-1" caption={<>球面のパラメータ表示。経線（<InlineMath math="\theta" /> 一定）と緯線（<InlineMath math="\phi" /> 一定）が座標曲線であり、<InlineMath math="\mathbf{r}_\phi" />、<InlineMath math="\mathbf{r}_\theta" /> と外向きの法線 <InlineMath math="\mathbf{N}" /> が得られる。</>}>
+                <Fig5_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">一般のグラフや柱面、錐面も調べます。</p>
+
             <ContentBox type="example" title="Example 5.1-2 (グラフ・円柱面・円錐面)">
                 <p>(1) <InlineMath math="C^1" /> 級関数 <InlineMath math="f" /> のグラフ <InlineMath math="\mathbf{r}(x, y) = (x, y, f(x, y))" /> では、<InlineMath math="\mathbf{r}_x = (1, 0, f_x)" />、<InlineMath math="\mathbf{r}_y = (0, 1, f_y)" /> なので</p>
                 <BlockMath math="\mathbf{r}_x \times \mathbf{r}_y = (-f_x, -f_y, 1)" />
@@ -63,6 +71,10 @@ export default function ParametricSurfaces() {
                 <p className="mt-2">であり、整理すると <InlineMath math="z = 2x + 2y - 2" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 5.1-2" caption={<>放物面 <InlineMath math="z=x^2+y^2" /> の点 <InlineMath math="(1,1,2)" /> での接平面 <InlineMath math="z=2x+2y-2" /> と、法線ベクトル <InlineMath math="(-2,-2,1)" />。</>}>
+                <Fig5_1_2 />
+            </Figure>
 
             <p>
                 曲面が等値面の一部であるとき、法線ベクトルは勾配から求められます。

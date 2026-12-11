@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_5_1 } from '../figures/Figures';
 
 export default function GreensFunction() {
     return (
@@ -77,6 +79,12 @@ export default function GreensFunction() {
                 <BlockMath math="\begin{aligned} -\frac{\partial G}{\partial y_2} &= -\frac{1}{2\pi}\Big(\frac{-x_2}{|y - x|^2} - \frac{x_2}{|y - x|^2}\Big) \\ &= \frac{x_2}{\pi|y - x|^2} \end{aligned}" />
                 <p>である。これは上半平面のポアソン核で、フーリエ解析でフーリエ変換から求めたものと一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.5-1" caption={<>上半平面の鏡像法。境界 <InlineMath math="y_2=0" /> 上の点 <InlineMath math="y" /> では、<InlineMath math="|y-x|=|y-x^*|" /> が成り立つ。</>}>
+                <Fig8_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">単位円板でも、鏡像の考え方でグリーン関数が得られます。</p>
 
             <ContentBox type="example" title="Example 8.5-4 (単位円板のグリーン関数)">
                 <p>単位円板で、<InlineMath math="x \ne 0" /> の反転点を <InlineMath math="x^* = x/|x|^2" /> とし</p>

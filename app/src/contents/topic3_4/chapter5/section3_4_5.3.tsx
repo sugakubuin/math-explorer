@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function FFTAlgorithmSection() {
     return (
@@ -55,6 +57,10 @@ export default function FFTAlgorithmSection() {
                 <BlockMath math="\begin{aligned} &(0,1,2,3,4,5,6,7) \\ &\to (0,2,4,6 \mid 1,3,5,7) \\ &\to (0,4 \mid 2,6 \mid 1,5 \mid 3,7) \end{aligned}" />
                 <p>と並び替えられる。最終的な順序 <InlineMath math="0, 4, 2, 6, 1, 5, 3, 7" /> は、<InlineMath math="0, 1, \ldots, 7" /> を3桁の2進数で書いて桁を反転したもの（たとえば <InlineMath math="1 = (001)_2 \mapsto (100)_2 = 4" />、<InlineMath math="3 = (011)_2 \mapsto (110)_2 = 6" />）に一致する。1回の分割で最下位の桁による振り分けが行われるためである。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>8点のビット反転順序。偶奇の分割を2回繰り返すと、<InlineMath math="0,4,2,6,1,5,3,7" /> の順序になる。</>}>
+                <Fig5_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

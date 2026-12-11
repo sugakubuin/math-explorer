@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1, Fig2_1_2 } from '../figures/Figures';
 
 export default function CurvilinearCoordinates() {
     return (
@@ -62,6 +64,10 @@ export default function CurvilinearCoordinates() {
 
             </ContentBox>
 
+            <Figure label="Figure 2.1-1" caption={<>平面極座標。座標曲線は円と半直線であり、基底ベクトル <InlineMath math="\hat{\mathbf{e}}_r=(\cos\theta,\sin\theta)" />、<InlineMath math="\hat{\mathbf{e}}_\theta=(-\sin\theta,\cos\theta)" /> の向きは点によって変わる。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
             <p>
                 自然基底どうしが直交する座標系では、公式が特に簡単になります。
             </p>
@@ -75,6 +81,10 @@ export default function CurvilinearCoordinates() {
                 <p>平面極座標では <InlineMath math="(\cos\theta, \sin\theta) \cdot (-r\sin\theta, r\cos\theta) = -r\sin\theta\cos\theta + r\sin\theta\cos\theta = 0" /> なので直交系である。一方、斜交座標 <InlineMath math="x = u + v" />、<InlineMath math="y = v" /> では <InlineMath math="\partial\mathbf{r}/\partial u = (1, 0)" />、<InlineMath math="\partial\mathbf{r}/\partial v = (1, 1)" /> であり、ヤコビ行列式は <InlineMath math="1 \neq 0" /> なので曲線座標系ではあるが、内積は <InlineMath math="1 \neq 0" /> なので直交系ではない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.1-2" caption={<>直交系と非直交系。平面極座標では <InlineMath math="\partial\mathbf{r}/\partial r" /> と <InlineMath math="\partial\mathbf{r}/\partial \theta" /> が直交し、斜交座標 <InlineMath math="x=u+v,\ y=v" /> では <InlineMath math="(1,0)" /> と <InlineMath math="(1,1)" /> が直交しない。</>}>
+                <Fig2_1_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

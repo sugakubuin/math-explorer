@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function SphericalGeometry() {
     return (
@@ -57,6 +59,10 @@ export default function SphericalGeometry() {
             <ContentBox type="example" title="Example 7.1-2 (八分球面の三角形)">
                 <p><InlineMath math="A = (1, 0, 0)" />、<InlineMath math="B = (0, 1, 0)" />、<InlineMath math="C = (0, 0, 1)" /> では、辺はすべて <InlineMath math="\pi/2" />、角もすべて <InlineMath math="\pi/2" /> である。角の和は <InlineMath math="3\pi/2 > \pi" /> で、ユークリッド幾何と異なる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>八分球面の三角形 <InlineMath math="ABC" />。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 球面三角形の辺と角の関係は、球面余弦定理で与えられます。

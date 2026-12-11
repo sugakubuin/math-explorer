@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function BoundedVariation() {
     return (
@@ -103,6 +105,10 @@ export default function BoundedVariation() {
                 <BlockMath math="h(x) = \begin{cases} 0 & (0 \le x \le \pi/2) \\ 2 - 2\sin x & (\pi/2 \le x \le 3\pi/2) \\ 4 & (3\pi/2 \le x \le 2\pi) \end{cases}" />
                 <p>であり、<InlineMath math="g" /> も <InlineMath math="h" /> も単調増加で、<InlineMath math="\sin x = g(x) - h(x)" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>正弦関数の分解。<InlineMath math="\sin x=g(x)-h(x)" />（<InlineMath math="g(x)=V_0^x(f)" />、<InlineMath math="h=g-f" />）で、<InlineMath math="g" />、<InlineMath math="h" /> はどちらも単調増加である。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 単調関数の性質は、分解定理を通して有界変動関数に受け継がれます。まず不連続点について調べます。単調増加関数 <InlineMath math="f" /> は各点で左右の極限 <InlineMath math="f(x-)" />、<InlineMath math="f(x+)" /> をもち、不連続点ではその差（跳び）が正になります。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function IdealDefinition() {
     return (
@@ -101,6 +103,10 @@ export default function IdealDefinition() {
             <ContentBox type="example" title="Example 2.1-4 (12 と 18 を含むイデアル)">
                 <p><InlineMath math="\mathbb{Z}" /> のイデアル <InlineMath math="I" /> が <InlineMath math="12" /> と <InlineMath math="18" /> を含むとする。<InlineMath math="6 = 18 - 12 \in I" /> なので <InlineMath math="6\mathbb{Z} \subset I" /> である。Proposition 2.1-3 より <InlineMath math="I = n\mathbb{Z}" /> と書け、<InlineMath math="n \mid 6" /> なので <InlineMath math="I" /> は <InlineMath math="6\mathbb{Z}, 3\mathbb{Z}, 2\mathbb{Z}, \mathbb{Z}" /> のいずれかである。最小のものは <InlineMath math="6\mathbb{Z}" /> で、<InlineMath math="6 = \gcd(12, 18)" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<><InlineMath math="\mathbb{Z}" /> のイデアルの包含関係。<InlineMath math="12" /> と <InlineMath math="18" /> を含むイデアルのうち最小のものが <InlineMath math="6\mathbb{Z}=(12,18)" /> である。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 イデアルという名前の由来と、非可換環のイデアルについて補足します。

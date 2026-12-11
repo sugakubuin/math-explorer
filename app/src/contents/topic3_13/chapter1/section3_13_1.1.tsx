@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function HomotopyOfMaps() {
     return (
@@ -28,6 +30,10 @@ export default function HomotopyOfMaps() {
                 <BlockMath math="H(x, t) = (1 - t)f(x) + t\,g(x)" />
                 <p>は <InlineMath math="X \times I" /> 上の連続写像で、<InlineMath math="H(x, 0) = f(x)" />、<InlineMath math="H(x, 1) = g(x)" /> を満たす。したがって <InlineMath math="f \simeq g" /> である。たとえば <InlineMath math="X = \mathbb{R}" />、<InlineMath math="f(x) = x^2" />、<InlineMath math="g(x) = 1" /> では、<InlineMath math="H(x, t) = (1 - t)x^2 + t" /> が <InlineMath math="f" /> から <InlineMath math="g" /> へのホモトピーである。ここでは、<InlineMath math="\mathbb{R}^n" /> の凸性（2 点を結ぶ線分が <InlineMath math="\mathbb{R}^n" /> に含まれること）が本質的に使われている。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<><InlineMath math="f(x)=x^2" /> から <InlineMath math="g(x)=1" /> への直線ホモトピー <InlineMath math="H(x,t)=(1-t)x^2+t" />。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 「ホモトピック」は写像の間の関係ですが、写像を連続的に変形するという直感どおり、同値関係になります。これにより、連続写像全体をホモトピー類に分けて考えることができます。

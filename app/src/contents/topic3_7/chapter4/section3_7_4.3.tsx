@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1, Fig4_3_2 } from '../figures/Figures';
 
 export default function OperationsOnIndependentRandomVariables() {
     return (
@@ -134,11 +136,23 @@ export default function OperationsOnIndependentRandomVariables() {
                 <p>これは三角形型の密度で、和は中央の値 1 の近くをとりやすい。一様分布が平らなのとは対照的である。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.3-1" caption={<>独立な <InlineMath math="U(0,1)" /> の和 <InlineMath math="X+Y" /> の密度。三角形型で、<InlineMath math="z=1" /> で最大値 1 をとる。</>}>
+                <Fig4_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、指数分布の和を求めます。</p>
+
             <ContentBox type="example" title="Example 4.3-5 (指数分布の和)">
                 <p><InlineMath math="X, Y" /> が独立に <InlineMath math="\mathrm{Exp}(\lambda)" /> に従うとする。<InlineMath math="z > 0" /> では被積分関数が正となるのは <InlineMath math="0 < y < z" /> のときなので</p>
                 <BlockMath math="f_{X+Y}(z) = \int_0^z \lambda e^{-\lambda(z - y)}\,\lambda e^{-\lambda y}\,dy = \lambda^2 z e^{-\lambda z}" />
                 <p>であり、<InlineMath math="z \le 0" /> では 0 である。これはパラメータ <InlineMath math="(2, \lambda)" /> のガンマ分布の密度で、2 番目の客が来るまでの待ち時間の分布である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-2" caption={<>独立な <InlineMath math="\mathrm{Exp}(1)" /> の和の密度 <InlineMath math="ze^{-z}" />（赤）と、<InlineMath math="\mathrm{Exp}(1)" /> の密度 <InlineMath math="e^{-z}" />（青破線）。ピークは <InlineMath math="z=1" />、高さは <InlineMath math="1/e" /> である（<InlineMath math="\lambda=1" />）。</>}>
+                <Fig4_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">正規分布の和は、やはり正規分布になります。</p>
 
             <ContentBox type="example" title="Example 4.3-6 (正規分布の和)">
                 <p><InlineMath math="X \sim \mathcal{N}(\mu_1, \sigma_1^2)" />、<InlineMath math="Y \sim \mathcal{N}(\mu_2, \sigma_2^2)" /> が独立なら、<InlineMath math="X + Y \sim \mathcal{N}(\mu_1 + \mu_2, \sigma_1^2 + \sigma_2^2)" /> である。</p>

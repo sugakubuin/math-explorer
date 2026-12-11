@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_5_1 } from '../figures/Figures';
 
 export default function HierarchyOfDomains() {
     return (
@@ -58,6 +60,10 @@ export default function HierarchyOfDomains() {
             <ContentBox type="example" title="Example 7.5-5 (PID だが ED でない)">
                 <p><InlineMath math="\alpha = (1 + \sqrt{-19})/2" /> とし、<InlineMath math="D = \mathbb{Z}[\alpha]" /> を考える。<InlineMath math="\alpha" /> は <InlineMath math="\alpha^2 - \alpha + 5 = 0" /> を満たし、<InlineMath math="D = \{a + b\alpha \mid a, b \in \mathbb{Z}\}" /> は環になる。<InlineMath math="D" /> は PID であるが ED でないことが知られている。ED でないことは §6.2 の備考で述べたモツキンの判定法から示され、PID であることの証明には代数的整数論（類数の計算）が必要である。ここでは主張の紹介にとどめる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.5-1" caption={<>整域の包含関係と、各階層で止まる例。</>}>
+                <Fig7_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 最後に、各クラスで成り立つ性質を比較表にまとめます。

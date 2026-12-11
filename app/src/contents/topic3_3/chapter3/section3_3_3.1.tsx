@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function SimpleFunctionIntegral() {
     return (
@@ -33,6 +35,10 @@ export default function SimpleFunctionIntegral() {
                 <BlockMath math="\int \mathbf{1}_{\mathbb{Q}} \, d\lambda = 1 \cdot \lambda(\mathbb{Q}) + 0 \cdot \infty = 0" />
                 <p>である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>単関数の積分。<InlineMath math="s=3\mathbf{1}_{[0,1)}+5\mathbf{1}_{[1,2)}+2\mathbf{1}_{[2,3)}" /> の積分は、長方形の面積の和 <InlineMath math="3+5+2=10" /> である。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 実際の計算では、Example 2.3-1 のように重なりのある表示がよく現れます。積分は標準形で定義しましたが、どんな表示で計算しても同じ値になります。

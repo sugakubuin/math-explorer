@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function GreensTheoremStatement() {
     return (
@@ -26,6 +28,10 @@ export default function GreensTheoremStatement() {
                 <p>円環 <InlineMath math="D = \{1 \le x^2 + y^2 \le 4\}" /> の境界は、半径 <InlineMath math="2" /> と半径 <InlineMath math="1" /> の2つの円からなる。外側の円を反時計回り <InlineMath math="(2\cos t, 2\sin t)" /> にたどると、<InlineMath math="\mathbf{T} = (-\sin t, \cos t)" /> で、左向きのベクトル <InlineMath math="(-\cos t, -\sin t)" /> は中心の方、すなわち <InlineMath math="D" /> の内側を向く。内側の円を時計回り <InlineMath math="(\cos t, -\sin t)" /> にたどると、<InlineMath math="\mathbf{T} = (-\sin t, -\cos t)" /> で、左向きのベクトル <InlineMath math="(\cos t, -\sin t)" /> は中心から離れる方、すなわち <InlineMath math="D" /> の内側を向く。よって正の向きは、外側の円が反時計回り、内側の円が時計回りである。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>円環 <InlineMath math="1\le x^2+y^2\le 4" /> の境界の正の向き。外側の円は反時計回り、内側の円は時計回りであり、左向きのベクトルはどちらも領域の内側を向く。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

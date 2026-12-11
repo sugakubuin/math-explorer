@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function MaximalIdeals() {
     return (
@@ -74,6 +76,10 @@ export default function MaximalIdeals() {
             <ContentBox type="example" title="Example 3.2-3 (素イデアルだが極大でない例)">
                 <p><InlineMath math="\mathbb{Z}[x]" /> の <InlineMath math="(x)" /> は、<InlineMath math="\mathbb{Z}[x]/(x) \cong \mathbb{Z}" /> が整域なので素イデアルである（Example 3.1-2）。しかし <InlineMath math="\mathbb{Z}" /> は体でないので、<InlineMath math="(x)" /> は極大イデアルでない。これは Example 3.2-1 の包含 <InlineMath math="(x) \subsetneq (2, x)" /> と整合する。同様に <InlineMath math="\mathbb{Z}" /> の <InlineMath math="(0)" /> も素イデアルだが極大でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<><InlineMath math="\mathbb{Z}[x]" /> のイデアルの包含関係。<InlineMath math="(x)" /> は素イデアルだが極大でなく、<InlineMath math="(2,x)" /> は極大イデアルである。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ただし、有限環では素イデアルと極大イデアルの区別はなくなります。

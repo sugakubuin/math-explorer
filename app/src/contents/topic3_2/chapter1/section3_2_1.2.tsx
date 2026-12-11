@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function ComplexPlaneAndPolarForm() {
     return (
@@ -80,6 +82,10 @@ export default function ComplexPlaneAndPolarForm() {
                 <p><InlineMath math="1 + i" /> は <InlineMath math="|1 + i| = \sqrt{2}" /> で、点 <InlineMath math="(1, 1)" /> は実軸の正の方向から角 <InlineMath math="\pi/4" /> の方向にあるので <InlineMath math="1 + i = \sqrt{2}(\cos(\pi/4) + i\sin(\pi/4))" />、<InlineMath math="\mathrm{Arg}(1 + i) = \pi/4" /> である。<InlineMath math="-1" /> は <InlineMath math="\mathrm{Arg}(-1) = \pi" /> である（主値の範囲は <InlineMath math="\pi" /> を含み <InlineMath math="-\pi" /> を含まない）。<InlineMath math="-\sqrt{3} - i" /> は絶対値 <InlineMath math="2" /> で、<InlineMath math="\cos\theta = -\sqrt{3}/2" />、<InlineMath math="\sin\theta = -1/2" /> を満たす <InlineMath math="(-\pi, \pi]" /> の <InlineMath math="\theta" /> は <InlineMath math="-5\pi/6" /> なので、<InlineMath math="\mathrm{Arg}(-\sqrt{3} - i) = -5\pi/6" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>極形式。<InlineMath math="1+i" /> は絶対値 <InlineMath math="\sqrt{2}" />、偏角 <InlineMath math="\pi/4" />、<InlineMath math="-1" /> は偏角 <InlineMath math="\pi" />、<InlineMath math="-\sqrt{3}-i" /> は絶対値 <InlineMath math="2" />、偏角 <InlineMath math="-5\pi/6" /> である。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p>
                 極形式を使うと、積の幾何学的意味が明らかになります。

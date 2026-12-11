@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function PoincareModels() {
     return (
@@ -26,6 +28,10 @@ export default function PoincareModels() {
             <ContentBox type="example" title="Example 6.2-1 (測地線の計算)">
                 <p><InlineMath math="1 + i" /> と <InlineMath math="3 + i" /> を通る測地線を求める。中心 <InlineMath math="c" /> は実軸上にあり、<InlineMath math="|1 + i - c|^2 = (1 - c)^2 + 1" /> と <InlineMath math="|3 + i - c|^2 = (3 - c)^2 + 1" /> が等しいので <InlineMath math="c = 2" /> で、半径は <InlineMath math="\sqrt{2}" />、測地線は半円 <InlineMath math="|z - 2| = \sqrt{2}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<><InlineMath math="1+i" /> と <InlineMath math="3+i" /> を通る測地線。</>}>
+                <Fig6_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 このモデルでは、「相異なる 2 点を通る直線がただ 1 つ」という結合の公理が成り立ちます。

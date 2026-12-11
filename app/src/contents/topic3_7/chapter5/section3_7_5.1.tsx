@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function ElementaryConditionalExpectation() {
     return (
@@ -141,6 +143,10 @@ export default function ElementaryConditionalExpectation() {
                 <BlockMath math="E[X] = E\Big[\frac{Y}{2}\Big] = \frac{1}{2}\int_0^1 y \cdot 2y\,dy = \frac{1}{3}" />
                 <p>である。周辺密度 <InlineMath math="f_X(x) = 2(1 - x)" /> から直接計算しても <InlineMath math="\displaystyle \int_0^1 2x(1 - x)\,dx = 1/3" /> となり、一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>三角形 <InlineMath math="0<x<y<1" /> 上の一様分布。<InlineMath math="Y=y" /> のもとで <InlineMath math="X" /> は <InlineMath math="U(0,y)" /> に従い、<InlineMath math="E[X\mid Y]=Y/2" /> である。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 密度による条件付けは便利ですが、確率 0 の事象 <InlineMath math="\{Y = y\}" /> で条件付けていることには注意が必要です。

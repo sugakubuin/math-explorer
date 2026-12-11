@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function DeckTransformationGroup() {
     return (
@@ -49,6 +51,10 @@ export default function DeckTransformationGroup() {
             <ContentBox type="example" title="Example 7.1-2 (有限な被覆変換群)">
                 <p><InlineMath math="p_n : S^1 \to S^1" />、<InlineMath math="z \mapsto z^n" /> について、回転 <InlineMath math="\rho_k(z) = e^{2\pi i k/n} z" />（<InlineMath math="k = 0, \ldots, n - 1" />）は、<InlineMath math="p_n \circ \rho_k = p_n" /> を満たす。ファイバー <InlineMath math="p_n^{-1}(1) = \{e^{2\pi i k/n}\}" /> の各点は、<InlineMath math="\rho_k(1)" /> として得られるから、Proposition 7.1-1 により、<InlineMath math="\mathrm{Deck}(p_n) = \{\rho_k\} \cong \mathbb{Z}/n\mathbb{Z}" /> である。<InlineMath math="p : S^m \to \mathbb{R}P^m" /> では、対蹠写像 <InlineMath math="x \mapsto -x" /> が被覆変換で、<InlineMath math="\mathrm{Deck}(p) = \{\mathrm{id}, -\mathrm{id}\} \cong \mathbb{Z}/2\mathbb{Z}" /> である（ファイバーは 2 点）。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<><InlineMath math="p_3:S^1\to S^1,\,z\mapsto z^3" /> と被覆変換 <InlineMath math="\rho_k" />。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 上の例では、被覆変換群が、ファイバーの点をすべて入れ替えています。このような被覆を、正規被覆といいます。

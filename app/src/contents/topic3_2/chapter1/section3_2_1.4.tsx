@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function TopologyOfComplexPlane() {
     return (
@@ -40,6 +42,10 @@ export default function TopologyOfComplexPlane() {
                 <p><InlineMath math="S = D(0, 1)" /> の境界は単位円周 <InlineMath math="\{|z| = 1\}" /> であり、閉包は閉円板 <InlineMath math="\overline{D}(0, 1)" /> である。実際 <InlineMath math="|a| = 1" /> なら、<InlineMath math="a" /> の任意の近傍は <InlineMath math="(1 - t)a" />（<InlineMath math="t > 0" /> が小さい）という <InlineMath math="S" /> の点と、<InlineMath math="(1 + t)a" /> という <InlineMath math="S" /> 外の点を含む。<InlineMath math="|a| < 1" /> や <InlineMath math="|a| > 1" /> の点は、Example 1.4-1 より境界点でない。集合 <InlineMath math="S = \{1/n \mid n = 1, 2, \ldots\}" /> の集積点は <InlineMath math="0" /> だけである。<InlineMath math="0" /> の任意の近傍は十分大きな <InlineMath math="n" /> に対する <InlineMath math="1/n" /> を含むが、<InlineMath math="0" /> 以外の点 <InlineMath math="a" /> については、<InlineMath math="a" /> の小さな近傍に含まれる <InlineMath math="1/n" /> は高々1つだからである。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>境界点と集積点。単位円周上の点 <InlineMath math="a" /> の近傍は、内側の点 <InlineMath math="(1-t)a" /> と外側の点 <InlineMath math="(1+t)a" /> を含む。集合 <InlineMath math="\{1/n\}" /> の集積点は <InlineMath math="0" /> だけである。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <p>
                 閉集合は、点列の極限について閉じている集合として特徴づけられます。この特徴づけは証明の中で頻繁に使います。点列の収束は §2.2 で改めて定義しますが、ここでは <InlineMath math="|z_n - a| \to 0" /> の意味で用います。

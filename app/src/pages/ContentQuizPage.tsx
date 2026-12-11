@@ -120,7 +120,7 @@ export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
     if (!topic) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-                <SEO title="Topic not found | Math Explorer" />
+                <SEO title="Topic not found | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Topic not found</h1>
                     <Link to="/roadmap" className="text-primary hover:underline mt-4 inline-block">

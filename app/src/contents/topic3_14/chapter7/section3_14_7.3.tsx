@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function GlobalGaussBonnetTheorem() {
     return (
@@ -26,6 +28,10 @@ export default function GlobalGaussBonnetTheorem() {
             <ContentBox type="example" title="Example 7.3-1 (球面とトーラスのオイラー標数)">
                 <p>球面を、正八面体の形に分割すると、<InlineMath math="V = 6" />、<InlineMath math="E = 12" />、<InlineMath math="F = 8" /> で、<InlineMath math="\chi = 2" /> である。トーラスを、<InlineMath math="3 \times 3" /> の格子（周期的に張り合わせたもの）の各正方形を、対角線で 2 つに分けて三角形分割すると、<InlineMath math="V = 9" />、<InlineMath math="E = 27" />、<InlineMath math="F = 18" /> で、<InlineMath math="\chi = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>正八面体による球面の分割と、三角形分割したトーラス。</>}>
+                <Fig7_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 よく知られたトポロジーの事実として、コンパクトな正則曲面は、三角形分割をもち、<InlineMath math="\chi(M)" /> は、三角形分割のとり方によりません。さらに、向き付け可能な閉曲面は、穴の個数（種数 <InlineMath math="g" />）で分類され、<InlineMath math="\chi = 2 - 2g" /> です（これらは、本書では証明せずに用います）。また、三角形分割では、各三角形が 3 本の辺をもち、各辺が、ちょうど 2 つの三角形に共有されるため、次の関係が成り立ちます。

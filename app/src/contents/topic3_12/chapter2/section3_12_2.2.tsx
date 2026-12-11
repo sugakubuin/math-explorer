@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1, Fig2_2_2 } from '../figures/Figures';
 
 export default function IsometryGroupAndSymmetry() {
     return (
@@ -26,6 +28,10 @@ export default function IsometryGroupAndSymmetry() {
                 <BlockMath math="SS_0 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = R_{90°}" />
                 <p>で、<InlineMath math="90° = 2 \times 45°" /> の回転になる。2 つの鏡映の軸のなす角の 2 倍の回転が得られる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>2 つの鏡映の合成。点 <InlineMath math="P=(2,1)" /> は <InlineMath math="(2,-1)" />、<InlineMath math="(-1,2)" /> と移り、合成は <InlineMath math="90^\circ" /> の回転になる。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 合同変換にその線形部分（直交行列）を対応させる写像は、群の準同型であり、核が平行移動全体になります。
@@ -113,6 +119,10 @@ export default function IsometryGroupAndSymmetry() {
             <ContentBox type="example" title="Example 2.2-4 (正三角形と風車)">
                 <p>正三角形の対称性群は、<InlineMath math="0°, 120°, 240°" /> の 3 つの回転と、3 本の頂点と対辺の中点を結ぶ直線に関する 3 つの鏡映の計 6 元で、<InlineMath math="D_3" /> である。3 枚羽の風車（鏡映対称をもたない）は <InlineMath math="120°" /> の回転で自分自身に重なるだけで、対称性群は位数 <InlineMath math="3" /> の巡回群 <InlineMath math="C_3" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-2" caption={<>正三角形の対称性群 <InlineMath math="D_3" /> と、3 枚羽の風車の対称性群 <InlineMath math="C_3" />。</>}>
+                <Fig2_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 二面体群の記号や、有限でない対称性群への発展について補足します。

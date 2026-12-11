@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_2_1 } from '../figures/Figures';
 
 export default function TransfiniteInductionAndRecursion() {
     return (
@@ -58,6 +60,10 @@ export default function TransfiniteInductionAndRecursion() {
                 <BlockMath math="\begin{aligned} V_0 &= \emptyset, \\ V_{\alpha + 1} &= \mathcal{P}(V_\alpha), \\ V_\lambda &= \bigcup_{\alpha < \lambda} V_\alpha \quad (\lambda \text{ は極限}) \end{aligned}" />
                 <p>正則性公理のもとで、すべての集合はいずれかの <InlineMath math="V_\alpha" /> に属する。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.2-1" caption={<>累積階層の最初の段階 <InlineMath math="V_0,\dots,V_4" /> と元の個数。</>}>
+                <Fig8_2_1 />
+            </Figure>
             <p className="leading-relaxed">順序数の算術も、再帰の式で表せます。</p>
 
             <ContentBox type="proposition" title="Proposition 8.2-1 (和の再帰的な性質)">

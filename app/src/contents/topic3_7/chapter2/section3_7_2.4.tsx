@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function ContinuousRandomVariables() {
     return (
@@ -108,6 +110,10 @@ export default function ContinuousRandomVariables() {
                 <BlockMath math="\int_{-\infty}^\infty \frac{dx}{\pi(1 + x^2)} = \frac{1}{\pi}\Big(\frac{\pi}{2} - \Big(-\frac{\pi}{2}\Big)\Big) = 1" />
                 <p>となり密度である。この分布を<b>コーシー分布</b>という。分布関数は <InlineMath math="F(x) = 1/2 + \arctan(x)/\pi" /> である。正規分布と同じく左右対称の釣鐘形だが、裾が <InlineMath math="x^{-2}" /> の速さでしか減衰しない。このため §3.1 で見るように期待値が存在せず、大数の法則が成り立たない例（§8.2）として重要である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>コーシー分布の密度（赤）と標準正規分布の密度（青）。どちらも左右対称の釣鐘形だが、コーシー分布の裾は <InlineMath math="x^{-2}" /> の速さでしか減衰しない。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

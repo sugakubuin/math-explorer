@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function ClassificationOfPlaneIsometries() {
     return (
@@ -80,6 +82,10 @@ export default function ClassificationOfPlaneIsometries() {
             <ContentBox type="example" title="Example 2.1-3 (映進)">
                 <p><InlineMath math="f(x, y) = (x + 2, -y)" /> は、<InlineMath math="x" /> 軸に関する鏡映と平行移動 <InlineMath math="(2, 0)" /> の合成で、固定点をもたない（<InlineMath math="x = x + 2" /> が解をもたない）。<InlineMath math="f" /> を 2 回合成すると <InlineMath math="(x, y) \mapsto (x + 4, y)" /> となり、平行移動 <InlineMath math="(4, 0)" /> になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>映進 <InlineMath math="f(x,y)=(x+2,-y)" /> による三角形の像。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 平面の合同変換はこの 4 つ（と恒等変換）でつきることを示します。証明の鍵は、直交行列 <InlineMath math="A" /> が <InlineMath math="\det A = 1" /> なら回転行列、<InlineMath math="\det A = -1" /> なら鏡映の行列になることです。

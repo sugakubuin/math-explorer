@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function SolidAngleAndInverseSquare() {
     return (
@@ -31,6 +33,10 @@ export default function SolidAngleAndInverseSquare() {
                 <p className="mt-2">である。<InlineMath math="\alpha = \pi/2" />（半球面）では <InlineMath math="2\pi" />、<InlineMath math="\alpha = \pi" /> では <InlineMath math="4\pi" /> になる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>球冠の立体角。天頂角 <InlineMath math="\phi\le\alpha" /> の部分（赤）の立体角は <InlineMath math="2\pi(1-\cos\alpha)" /> である。</>}>
+                <Fig6_4_1 />
+            </Figure>
 
             <p>
                 立体角の幾何学的な意味は、平面角との類推で理解できます。

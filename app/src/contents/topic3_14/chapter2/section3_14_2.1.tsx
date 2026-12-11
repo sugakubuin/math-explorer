@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function RegularSurfaceDefinition() {
     return (
@@ -77,6 +79,10 @@ export default function RegularSurfaceDefinition() {
                 <BlockMath math="|\sigma_u \times \sigma_v| = r(R + r\cos u) > 0" />
                 <p>となり、<InlineMath math="\sigma" /> は正則である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>トーラス（<InlineMath math="R=2,\,r=0.8" /> の場合）の座標曲線。</>}>
+                <Fig2_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

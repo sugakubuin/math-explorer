@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_1 } from '../figures/Figures';
 
 export default function ConformalMappingDefinition() {
     return (
@@ -26,6 +28,10 @@ export default function ConformalMappingDefinition() {
                 <p><InlineMath math="f(z) = 2z" /> なら <InlineMath math="(f \circ \gamma_k)'(0) = 2\gamma_k'(0)" /> なので、比 <InlineMath math="(f \circ \gamma_2)'(0)/(f \circ \gamma_1)'(0) = \gamma_2'(0)/\gamma_1'(0)" /> は変わらず、<InlineMath math="f" /> は各点で等角である。一方 <InlineMath math="f(z) = \overline{z}" /> なら <InlineMath math="(f \circ \gamma_k)'(0) = \overline{\gamma_k'(0)}" /> なので、比は <InlineMath math="\overline{\gamma_2'(0)/\gamma_1'(0)}" /> となり、角の大きさは保たれるが向きが逆になる。たとえば実軸 <InlineMath math="\gamma_1(t) = t" /> と直線 <InlineMath math="\gamma_2(t) = (1 + i)t" /> のなす角 <InlineMath math="\pi/4" /> は <InlineMath math="-\pi/4" /> に写るので、<InlineMath math="\overline{z}" /> は等角でない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>等角でない写像。<InlineMath math="\overline{z}" /> は、実軸と直線 <InlineMath math="(1+i)t" /> のなす角 <InlineMath math="\pi/4" /> を <InlineMath math="-\pi/4" /> に写し、向きを逆にする。</>}>
+                <Fig8_1_1 />
+            </Figure>
 
             <p>
                 正則関数は、導関数が <InlineMath math="0" /> でない点で等角です。

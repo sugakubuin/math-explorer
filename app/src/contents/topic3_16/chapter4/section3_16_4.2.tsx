@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function YonedaLemma() {
     return (
@@ -28,6 +30,10 @@ export default function YonedaLemma() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>米田の補題の自然性の四角形。</>}>
+                <Fig4_2_1 />
+            </Figure>
             <p className="leading-relaxed">証明の要点は、成分 <InlineMath math="\theta_X(f)" /> がすべて、<InlineMath math="\theta_A(\mathrm{id}_A)" /> という1つの元から計算できることです。</p>
 
             <ContentBox type="example" title="Example 4.2-1 (群の忘却関手の自己変換)">

@@ -29,7 +29,7 @@ export default function ExercisePage() {
     if (!topic || !chapter) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-                <SEO title="演習問題が見つかりません | Math Explorer" />
+                <SEO title="演習問題が見つかりません | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Chapter not found</h1>
                     <Link to={`/roadmap/${topicId}`} className="text-primary hover:underline mt-4 inline-block">

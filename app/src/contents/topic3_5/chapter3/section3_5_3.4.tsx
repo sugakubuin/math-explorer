@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function PoincareBendixsonTheorem() {
     return (
@@ -24,6 +26,10 @@ export default function PoincareBendixsonTheorem() {
             <ContentBox type="example" title="Example 3.4-1 (単位円のリミットサイクル)">
                 <p>極座標で <InlineMath math="r' = r(1 - r^2)" />、<InlineMath math="\theta' = 1" /> となる系を考える。<InlineMath math="r = 1" /> は周期 <InlineMath math="2\pi" /> の周期軌道である。<InlineMath math="0 < r < 1" /> では <InlineMath math="r' > 0" />、<InlineMath math="r > 1" /> では <InlineMath math="r' < 0" /> なので、原点以外から出た解は <InlineMath math="r(t) \to 1" /> を満たしながら回転し続ける。よって原点以外の点の <InlineMath math="\omega" /> 極限集合は単位円全体である。単位円の近くに他の周期軌道はないので、単位円はリミットサイクルである。原点の <InlineMath math="\omega" /> 極限集合は <InlineMath math="\{0\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>単位円のリミットサイクル。<InlineMath math="r_0=0.2" />（青）と <InlineMath math="r_0=1.8" />（赤）から出た解は、どちらも単位円に巻きつく。</>}>
+                <Fig3_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 <InlineMath math="\omega" /> 極限集合の性質を調べるために、解が初期値に連続的に依存することを使います。

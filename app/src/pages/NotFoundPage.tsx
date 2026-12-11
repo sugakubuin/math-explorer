@@ -5,7 +5,7 @@ import SEO from '../components/seo/SEO';
 export default function NotFoundPage() {
     return (
         <div className="min-h-[80vh] flex items-center justify-center px-6">
-            <SEO title="404 - ページが見つかりません | Math Explorer" description="お探しのページは見つかりませんでした。" />
+            <SEO title="404 - ページが見つかりません | Math Explorer" description="お探しのページは見つかりませんでした。" noindex />
             <div className="text-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}

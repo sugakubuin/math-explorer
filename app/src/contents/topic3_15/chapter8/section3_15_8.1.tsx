@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_1 } from '../figures/Figures';
 
 export default function OrdinalNumbersAndArithmetic() {
     return (
@@ -19,6 +21,10 @@ export default function OrdinalNumbersAndArithmetic() {
             <ContentBox type="example" title="Example 8.1-1 (小さい順序数)">
                 <p><InlineMath math="0 = \emptyset" />、<InlineMath math="1 = \{0\}" />、<InlineMath math="2 = \{0, 1\}" /> は順序数である。自然数の全体 <InlineMath math="\omega" /> も順序数で、最初の無限順序数である。さらに <InlineMath math="\omega + 1 = \omega \cup \{\omega\}" /> も順序数である。一方、<InlineMath math="\{1\}" /> は推移的でないので順序数でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>小さい順序数の並び。</>}>
+                <Fig8_1_1 />
+            </Figure>
             <p className="leading-relaxed">順序数の基本性質を準備します。</p>
 
             <ContentBox type="lemma" title="Lemma 8.1-1 (順序数の元と部分集合)">

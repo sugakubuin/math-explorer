@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function TensorsOfTypePQ() {
     return (
@@ -101,6 +103,12 @@ export default function TensorsOfTypePQ() {
                 <BlockMath math="P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad Q = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}" />
                 <p>である。ベクトル <InlineMath math="v" />（成分 <InlineMath math="(3, 1)" />）の新しい成分は <InlineMath math="Qv = \frac{1}{2}(4, 2) = (2, 1)" /> で、実際 <InlineMath math="2e'_1 + e'_2 = 3e_1 + e_2" /> である。線形形式 <InlineMath math="\varphi" />（成分 <InlineMath math="(1, 2)" />）の新しい成分は <InlineMath math="\varphi P = (3, -1)" /> である。値 <InlineMath math="\varphi(v)" /> は、古い基底で <InlineMath math="1 \cdot 3 + 2 \cdot 1 = 5" />、新しい基底で <InlineMath math="3 \cdot 2 + (-1) \cdot 1 = 5" /> となり一致する。<InlineMath math="Q" /> と <InlineMath math="P" /> の効果が打ち消し合うからである。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>基底の取り替え <InlineMath math="e'_1=e_1+e_2,\,e'_2=e_1-e_2" /> と、ベクトル <InlineMath math="v=(3,1)" /> の成分。</>}>
+                <Fig3_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、2 階テンソルの成分が基底の取り替えでどう変わるかを見ます。</p>
 
             <ContentBox type="example" title="Example 3.1-4 (2 階テンソルの変換)">
                 <p>(1) <InlineMath math="(1, 1)" /> 型テンソル <InlineMath math="A" /> では、Theorem 3.1-1 より <InlineMath math="\displaystyle A'^i{}_j = \sum_{k, l} Q^i{}_k A^k{}_l P^l{}_j" />、行列で <InlineMath math="A' = P^{-1} A P" /> である。これは2-1 線形代数学II §3.5 の表現行列の基底変換の公式にほかならない。</p>

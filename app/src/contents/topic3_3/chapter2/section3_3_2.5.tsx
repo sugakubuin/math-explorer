@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1 } from '../figures/Figures';
 
 export default function EgorovsTheorem() {
     return (
@@ -44,6 +46,12 @@ export default function EgorovsTheorem() {
                 <BlockMath math="\sup_{0 \le x < 1 - \delta/2} x^n \le \Bigl(1 - \frac{\delta}{2}\Bigr)^n \to 0" />
                 <p>なので、<InlineMath math="[0, 1] \setminus E" /> 上で <InlineMath math="f_n \to 0" /> は一様収束である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<>エゴロフの定理の例。<InlineMath math="f_n(x)=x^n" /> は、<InlineMath math="E=[1-\delta/2,1]" /> の外で一様に <InlineMath math="0" /> に収束する（図は <InlineMath math="\delta=0.4" />）。</>}>
+                <Fig2_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、除外集合が必要な理由を調べます。</p>
 
             <ContentBox type="example" title="Example 2.5-2 (除外集合が必要な理由)">
                 <p>同じ <InlineMath math="f_n(x) = x^n" /> について、<InlineMath math="[0, 1)" /> 全体では</p>

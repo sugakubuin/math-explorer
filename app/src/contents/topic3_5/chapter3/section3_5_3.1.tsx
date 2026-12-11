@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1, Fig3_1_2 } from '../figures/Figures';
 
 export default function AutonomousSystemEquilibrium() {
     return (
@@ -85,11 +87,23 @@ export default function AutonomousSystemEquilibrium() {
                 <p><InlineMath math="A = \mathrm{diag}(1, -1)" /> では <InlineMath math="\Delta = -1 < 0" /> で鞍点である。解は <InlineMath math="x_1 = x_{10}e^t" />、<InlineMath math="x_2 = x_{20}e^{-t}" /> で、<InlineMath math="x_1x_2" /> は一定なので、軌道は双曲線 <InlineMath math="x_1x_2 = c" /> である。<InlineMath math="x_2" /> 軸上の解だけが原点に近づき（安定な直線）、<InlineMath math="x_1" /> 軸上の解は原点から遠ざかる（不安定な直線）。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.1-1" caption={<>鞍点。<InlineMath math="A=\mathrm{diag}(1,-1)" /> の軌道は双曲線 <InlineMath math="x_1x_2=c" /> で、<InlineMath math="x_2" /> 軸上（緑）だけが原点に近づく。</>}>
+                <Fig3_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、固有値が複素数の場合を調べます。</p>
+
             <ContentBox type="example" title="Example 3.1-4 (安定スパイラル)">
                 <p><InlineMath math="A = \begin{pmatrix}-1&2\\-2&-1\end{pmatrix}" /> では <InlineMath math="\tau = -2" />、<InlineMath math="\Delta = 5" />、<InlineMath math="\tau^2 - 4\Delta = -16 < 0" /> で、安定スパイラルである。<InlineMath math="A = -I + 2B" />、<InlineMath math="B = \begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> で <InlineMath math="I" /> と <InlineMath math="B" /> は可換なので</p>
                 <BlockMath math="e^{At} = e^{-t}\begin{pmatrix}\cos 2t&\sin 2t\\-\sin 2t&\cos 2t\end{pmatrix}" />
                 <p>である。回転行列はノルムを保つので <InlineMath math="|x(t)| = e^{-t}|x_0|" /> であり、解は時計回りに回転しながら原点に近づく。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-2" caption={<>安定スパイラル。<InlineMath math="x(t)=e^{-t}(\cos 2t,-\sin 2t)" />（<InlineMath math="x_0=(1,0)" />）は、時計回りに回転しながら原点に近づく。</>}>
+                <Fig3_1_2 />
+            </Figure>
+
+            <p className="leading-relaxed">単振り子の線形化も、この分類で調べられます。</p>
 
             <ContentBox type="example" title="Example 3.1-5 (単振り子の線形化の分類)">
                 <p>Example 3.1-2 の <InlineMath math="Df(0, 0)" /> は <InlineMath math="\tau = 0" />、<InlineMath math="\Delta = 1" /> で中心であり、<InlineMath math="Df(\pi, 0)" /> は <InlineMath math="\Delta = -1" /> で鞍点である。<InlineMath math="(\pi, 0)" /> は双曲型なので、元の系でも真上の平衡点の近くの相図は鞍点の形をしている。<InlineMath math="(0, 0)" /> は双曲型ではないので線形化だけでは判断できないが、エネルギー <InlineMath math="x_2^2/2 - \cos x_1" /> が保存されること（§3.3）から、元の系でも原点のまわりの軌道は閉曲線である。</p>

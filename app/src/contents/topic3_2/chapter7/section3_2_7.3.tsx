@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function ResidueApplicationsDetailed() {
     return (
@@ -91,6 +93,10 @@ export default function ResidueApplicationsDetailed() {
                 <p className="mt-2">である。また Example 7.1-3 より <InlineMath math="\mathrm{Res}(1/(z^2 + 1)^2; i) = -i/4" /> なので、<InlineMath math="\displaystyle \int_{-\infty}^{\infty} dx/(x^2 + 1)^2 = 2\pi i \cdot (-i/4) = \pi/2" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>有理関数の広義積分。<InlineMath math="1/(1+z^4)" /> の上半平面の極 <InlineMath math="c_1=e^{i\pi/4}" />、<InlineMath math="c_2=e^{3i\pi/4}" /> を、実軸と上半円で囲む。</>}>
+                <Fig7_3_1 />
+            </Figure>
 
             <p>
                 被積分関数に <InlineMath math="e^{iax}" /> が掛かっていると、分母の次数の条件を1つ弱めることができます。その鍵が次の補題です。

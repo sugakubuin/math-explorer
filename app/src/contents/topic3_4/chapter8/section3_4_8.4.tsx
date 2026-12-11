@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function LaplacePDESection() {
     return (
@@ -56,6 +58,10 @@ export default function LaplacePDESection() {
                 <BlockMath math="\begin{aligned} u(\tfrac{1}{2}, 0.1) &\approx \frac{8}{\pi^3}e^{-0.1\pi^2} \\ &\approx 0.2580 \times 0.3727 \approx 0.0962 \end{aligned}" />
                 <p>である。第2項（<InlineMath math="n = 3" />）の絶対値は <InlineMath math="\frac{8}{27\pi^3}e^{-0.9\pi^2} \approx 1.3 \times 10^{-6}" /> にすぎず、高次の項は急速に効かなくなる。初期値の中央の値 <InlineMath math="f(1/2) = 0.25" /> から、約 38% に下がっている。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>放物線の初期値。<InlineMath math="f(x)=x(1-x)" /> の解は時間とともに小さくなり、<InlineMath math="x=1/2" />、<InlineMath math="t=0.1" /> で <InlineMath math="u\approx0.0962" /> である（<InlineMath math="\kappa=1" />）。</>}>
+                <Fig8_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

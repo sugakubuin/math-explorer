@@ -546,6 +546,7 @@ export default function SectionPage() {
     if (!topic || !chapter || !section) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+                <SEO title="セクションが見つかりません | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Section not found</h1>
                     <Link to={`/roadmap/${topicId}/${chapterId}`} className="text-primary hover:underline mt-4 inline-block">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1 } from '../figures/Figures';
 
 export default function SimpleFunctionApproximation() {
     return (
@@ -96,6 +98,10 @@ export default function SimpleFunctionApproximation() {
                 <BlockMath math="s_2(x) = \begin{cases} 0 & (0 \le x < 1/4) \\ 1/4 & (1/4 \le x < 1/2) \\ 1/2 & (1/2 \le x < 3/4) \\ 3/4 & (3/4 \le x < 1) \\ 1 & (x = 1) \end{cases}" />
                 <p>各区間で <InlineMath math="f(x) - s_2(x)" /> は <InlineMath math="0" /> 以上 <InlineMath math="1/4" /> 未満であり、<InlineMath math="0 \le f - s_2 < 1/4" /> が確かめられる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>単関数による近似。<InlineMath math="f(x)=x" /> の近似 <InlineMath math="s_2(x)=\lfloor4x\rfloor/4" /> は階段状であり、<InlineMath math="0\le f-s_2<1/4" /> を満たす。</>}>
+                <Fig2_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 符号が変わる関数は、正部分と負部分に分けて近似します。

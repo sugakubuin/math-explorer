@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1, Fig1_1_2 } from '../figures/Figures';
 
 export default function EuclidElementsAndAxiomaticMethod() {
     return (
@@ -36,6 +38,10 @@ export default function EuclidElementsAndAxiomaticMethod() {
                 <p>で、辺ごとの差から <InlineMath math="2x - 1 = 0" />、すなわち <InlineMath math="x = 1/2" />、<InlineMath math="y^2 = 3/4" /> となる。交点 <InlineMath math="(1/2, \pm\sqrt{3}/2)" /> は <InlineMath math="\mathbb{Q}^2" /> の点ではない。したがって <InlineMath math="\mathbb{Q}^2" /> では公準 (1)〜(3) の意味での作図が行えても、命題 I.1 の三角形は存在しない。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.1-1" caption={<><InlineMath math="A=(0,0),\,B=(1,0)" /> を中心とする半径 <InlineMath math="1" /> の 2 円。交点 <InlineMath math="(1/2,\pm\sqrt{3}/2)" /> は <InlineMath math="\mathbb{Q}^2" /> の点ではない。</>}>
+                <Fig1_1_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 このような暗黙の仮定（円の交わり、点の順序、図形の連続性など）を洗い出し、すべて明示的な公理として書き下したのが、§1.2 で扱うヒルベルトの公理系です。その準備として、「公理系」「モデル」といった言葉を定義します。幾何学の対象である「点」「直線」の意味を問わず、公理がそれらの間の関係だけを規定するという立場に立つと、同じ公理系が複数の異なる解釈をもつことが自然に理解できます。
             </p>
@@ -51,6 +57,10 @@ export default function EuclidElementsAndAxiomaticMethod() {
                 <p>(iii) 同一直線上にない 3 点が存在する。</p>
                 <p>3 点 <InlineMath math="\{A, B, C\}" /> を点、<InlineMath math="\{A, B\}" />、<InlineMath math="\{B, C\}" />、<InlineMath math="\{C, A\}" /> を直線とすると、(i)〜(iii) がすべて成り立つ。また 4 点 <InlineMath math="\{A, B, C, D\}" /> を点、2 点からなる 6 個の部分集合を直線としても、(i)〜(iii) がすべて成り立つ。こうして同じ公理系が、点の数の異なる 2 つのモデルをもつことがわかる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-2" caption={<>同じ公理系 (i)〜(iii) の 2 つのモデル。</>}>
+                <Fig1_1_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

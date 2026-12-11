@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1, Fig5_3_2 } from '../figures/Figures';
 
 export default function SectionGramDeterminant() {
     return (
@@ -41,6 +43,10 @@ export default function SectionGramDeterminant() {
                 <BlockMath math="\Omega_g(u, w) = \cos\theta \cdot \cos\theta - \sin\theta \cdot (-\sin\theta) = 1" />
                 <p>であり、<InlineMath math="(u, w)" /> は正の正規直交基底である。一方 <InlineMath math="\Omega_g(w, u) = -1" /> なので、順序を入れ替えた <InlineMath math="(w, u)" /> は負の正規直交基底である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>回転した正規直交基底 <InlineMath math="(u,w)" />（<InlineMath math="\theta=30^\circ" /> の場合）。</>}>
+                <Fig5_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -91,6 +97,10 @@ export default function SectionGramDeterminant() {
                 <BlockMath math="\det(g_{ij}) = 1 \cdot 2 - 1 \cdot 1 = 1" />
                 <p>であり、<InlineMath math="\Omega_g = b^1 \wedge b^2" /> となる。実際、双対基底は <InlineMath math="b^1(x, y) = x - y" />、<InlineMath math="b^2(x, y) = y" /> なので <InlineMath math="b^1 \wedge b^2 = (e^1 - e^2) \wedge e^2 = e^1 \wedge e^2" /> であり、<InlineMath math="\Omega_g(b_1, b_2) = \det \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = 1" /> とも一致する。底辺 <InlineMath math="1" />、高さ <InlineMath math="1" /> の平行四辺形の面積が <InlineMath math="1" /> であることに対応する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-2" caption={<>斜交基底 <InlineMath math="b_1=(1,0),\,b_2=(1,1)" /> の張る平行四辺形。</>}>
+                <Fig5_3_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

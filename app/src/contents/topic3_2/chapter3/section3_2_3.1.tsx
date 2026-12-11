@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function ExponentialFunction() {
     return (
@@ -113,6 +115,10 @@ export default function ExponentialFunction() {
                 <p className="mt-2">すなわち第1象限にある円環 <InlineMath math="1 \le |w| \le e" /> の4分の1である。長方形の縦の辺は円弧に、横の辺は半径方向の線分に写る。直交する2本の線分が、直交する円弧と線分に写っていることに注意する。この角度の保存は Chapter 8 の等角写像の典型例である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>指数関数による長方形の像。長方形 <InlineMath math="0\le x\le1,\ 0\le y\le\pi/2" /> は、第1象限にある円環 <InlineMath math="1\le|w|\le e" /> の4分の1に写る。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p>
                 本節の要点をまとめます。

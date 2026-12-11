@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_5_1 } from '../figures/Figures';
 
 export default function LaplaceControlSection() {
     return (
@@ -72,6 +74,10 @@ export default function LaplaceControlSection() {
                 <p>(1) <InlineMath math="G(s) = \frac{1}{s^2 + 2s + 3}" /> の極は <InlineMath math="-1 \pm i\sqrt{2}" /> で、実部が負なので BIBO 安定である。ヘヴィサイドの展開定理より、インパルス応答は <InlineMath math="g(t) = \frac{1}{\sqrt{2}}e^{-t}\sin(\sqrt{2}\,t)" /> であり、指数的に減衰する。</p>
                 <p>(2) <InlineMath math="G(s) = \frac{1}{s^2 + 1}" /> の極 <InlineMath math="\pm i" /> は虚軸上にあり、BIBO 安定でない。実際、有界な入力 <InlineMath math="u = \sin t" /> に対する出力は <InlineMath math="\frac{1}{2}(\sin t - t\cos t)" />（Example 6.4-4）であり、有界でない。インパルス応答 <InlineMath math="g = \sin t" /> 自体は有界だが、可積分でないことが不安定性の原因である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.5-1" caption={<>伝達関数の極。<InlineMath math="1/(s^2+2s+3)" /> の極 <InlineMath math="-1\pm i\sqrt{2}" /> は左半平面にあり安定、<InlineMath math="1/(s^2+1)" /> の極 <InlineMath math="\pm i" /> は虚軸上にあり安定でない。</>}>
+                <Fig6_5_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 2次の分母については、根を求めなくても係数の符号だけで安定性が判定できます。

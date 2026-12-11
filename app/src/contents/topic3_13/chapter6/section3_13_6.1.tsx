@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function SectionDefinitionOfCoveringMap() {
     return (
@@ -60,6 +62,10 @@ export default function SectionDefinitionOfCoveringMap() {
             <ContentBox type="example" title="Example 6.1-3 (局所同相だが被覆でない写像)">
                 <p><InlineMath math="p : (0, 2) \to S^1" />、<InlineMath math="p(t) = e^{2\pi i t}" /> は、局所同相で、全射連続な写像である。しかし、<InlineMath math="1 \in S^1" /> のファイバーは 1 点 <InlineMath math="\{1\}" /> で、他の点のファイバーは 2 点である。次の Proposition 6.1-2 により、<InlineMath math="p" /> は被覆写像でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<><InlineMath math="p:(0,2)\to S^1" /> のファイバー。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 被覆写像のファイバーの濃度は、底空間が連結ならば一定です。

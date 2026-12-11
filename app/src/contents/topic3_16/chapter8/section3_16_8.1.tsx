@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_1 } from '../figures/Figures';
 
 export default function AdditiveAndAbelianCategories() {
     return (
@@ -62,6 +64,10 @@ export default function AdditiveAndAbelianCategories() {
             <ContentBox type="example" title="Example 8.1-3 (加群の核と余核)">
                 <p>加群の準同型 <InlineMath math="f \colon M \to N" /> の核は、部分加群 <InlineMath math="\{x \mid f(x) = 0\}" /> の包含である。余核は商への射影 <InlineMath math="N \to N / \mathrm{Im}\, f" /> である。<InlineMath math="g f = 0" /> を満たす <InlineMath math="g" /> は <InlineMath math="\mathrm{Im}\, f" /> を消すので、商をただ一通りに経由する。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>核の普遍性。一般の場合を示した。</>}>
+                <Fig8_1_1 />
+            </Figure>
             <p className="leading-relaxed">核は等化子なのでモノ射、余核はエピ射です（Proposition 5.2-2 とその双対）。また <InlineMath math="f" /> がモノ射であることは、「<InlineMath math="f x = 0" /> ならば <InlineMath math="x = 0" />」と同値です。差をとれば <InlineMath math="f x = f y" /> は <InlineMath math="f(x - y) = 0" /> となるからです。加群の圏では、さらに、すべての単射がある準同型の核になります。この性質を公理にします。</p>
 
             <ContentBox type="definition" title="Definition 8.1-4 (アーベル圏)">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_1, Fig2_3_2 } from '../figures/Figures';
 
 export default function DiscreteRandomVariables() {
     return (
@@ -79,6 +81,10 @@ export default function DiscreteRandomVariables() {
                 <p>となり、Proposition 2.3-1 (2) の条件が満たされる。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.3-1" caption={<>二項分布 <InlineMath math="B(4,1/2)" /> の確率質量関数。値は <InlineMath math="1/16,4/16,6/16,4/16,1/16" /> である。</>}>
+                <Fig2_3_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 次に、成功するまで試行をくり返すとき、何回目に初めて成功するかを考えます。<InlineMath math="k" /> 回目に初めて成功するのは、最初の <InlineMath math="k - 1" /> 回が失敗で <InlineMath math="k" /> 回目が成功する場合です。
             </p>
@@ -145,6 +151,10 @@ export default function DiscreteRandomVariables() {
                 <BlockMath math="P(X = 0) = 0.98^{100} \approx 0.1326" />
                 <p>である。<InlineMath math="\lambda = np = 2" /> のポアソン近似では <InlineMath math="e^{-2} \approx 0.1353" /> となり、誤差は約 <InlineMath math="0.003" /> である。<InlineMath math="P(X = 1)" /> は正確には <InlineMath math="100 \times 0.02 \times 0.98^{99} \approx 0.2707" />、近似は <InlineMath math="2e^{-2} \approx 0.2707" /> で、ほぼ一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-2" caption={<>二項分布 <InlineMath math="B(100,0.02)" />（青）とポアソン分布 <InlineMath math="Po(2)" />（赤）。<InlineMath math="P(X=0)" /> は <InlineMath math="0.1326" /> と <InlineMath math="0.1353" />、<InlineMath math="P(X=1)" /> はどちらも <InlineMath math="0.2707" /> である。</>}>
+                <Fig2_3_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ポアソン分布が「まれな事象の回数」のモデルとして使われる理由は、まさにこの定理にあります。

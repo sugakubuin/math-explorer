@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function FreeGroups() {
     return (
@@ -52,6 +54,10 @@ export default function FreeGroups() {
                 <p>(1) <InlineMath math="S = \{a\}" /> のとき、簡約語は <InlineMath math="a^m" />（<InlineMath math="m > 0" /> なら <InlineMath math="a" /> を <InlineMath math="m" /> 個、<InlineMath math="m < 0" /> なら <InlineMath math="a^{-1}" /> を <InlineMath math="|m|" /> 個並べたもの、<InlineMath math="m = 0" /> なら空語）であり、<InlineMath math="a^m \cdot a^{m'} = a^{m + m'}" /> である。よって <InlineMath math="F_1 \cong \mathbb{Z}" /> である。</p>
                 <p>(2) <InlineMath math="S = \{a, b\}" /> のとき、<InlineMath math="ab" /> と <InlineMath math="ba" /> は異なる簡約語なので <InlineMath math="ab \neq ba" /> であり、<InlineMath math="F_2" /> は非可換である。交換子 <InlineMath math="aba^{-1}b^{-1}" /> は簡約語で空語でないので、<InlineMath math="F_2" /> の単位元でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>自由群 <InlineMath math="F_2=\langle a,b\rangle" /> のケーリー・グラフ（長さ 2 まで）。<InlineMath math="ab\ne ba" /> であり、長さ 2 の簡約語は 12 個ある。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

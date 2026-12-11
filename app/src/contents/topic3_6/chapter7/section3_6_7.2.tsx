@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1, Fig7_2_2 } from '../figures/Figures';
 
 export default function LagrangeMultipliers() {
     return (
@@ -75,6 +77,12 @@ export default function LagrangeMultipliers() {
                 <p>となる。したがって解は半径 <InlineMath math="|\lambda|" /> の円弧である。境界条件の対称性から <InlineMath math="x_0 = 0" /> で、たとえば <InlineMath math="\ell = \pi a" /> なら半径 <InlineMath math="a" /> の半円になり、面積は <InlineMath math="\pi a^2/2" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 7.2-1" caption={<>ディドの問題の解。<InlineMath math="\ell=\pi a" />（<InlineMath math="a=1" />）のとき、半径 <InlineMath math="a" /> の半円で、面積は <InlineMath math="\pi a^2/2" /> である。</>}>
+                <Fig7_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、懸垂線の問題を解きます。</p>
+
             <ContentBox type="example" title="Example 7.2-4 (懸垂線)">
                 <p>Example 7.1-2 で、<InlineMath math="F - \lambda g = (u - \lambda)\sqrt{1 + u'^2}" /> は <InlineMath math="x" /> を含まない。<InlineMath math="w = u - \lambda" /> とおき、ベルトラミの公式（Proposition 2.1-1）を使うと</p>
                 <BlockMath math="w\sqrt{1 + w'^2} - \frac{w\,w'^2}{\sqrt{1 + w'^2}} = \frac{w}{\sqrt{1 + w'^2}} = c" />
@@ -84,6 +92,10 @@ export default function LagrangeMultipliers() {
                 <BlockMath math="\int_{-a}^a\cosh\frac{x}{c}\,dx = 2c\sinh\frac{a}{c} = \ell" />
                 <p>となる。<InlineMath math="a = 1" />、<InlineMath math="\ell = 3" /> では数値的に解いて <InlineMath math="c \approx 0.616" />、<InlineMath math="\lambda \approx -1.62" /> で、たるみ（端点と最下点の高さの差）は <InlineMath math="c(\cosh(1/c) - 1) \approx 1.01" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.2-2" caption={<>懸垂線。<InlineMath math="a=1" />、<InlineMath math="\ell=3" /> では <InlineMath math="c\approx0.616" />、<InlineMath math="\lambda\approx-1.62" /> で、たるみは約 <InlineMath math="1.01" /> である。</>}>
+                <Fig7_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 懸垂線の式 <InlineMath math="w = c\cosh((x - x_0)/c)" /> を厳密に導くこと、<InlineMath math="2c\sinh(a/c) = \ell" /> の解の一意性は、演習問題で扱います。

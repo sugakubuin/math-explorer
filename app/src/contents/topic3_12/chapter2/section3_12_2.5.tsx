@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1, Fig2_5_2 } from '../figures/Figures';
 
 export default function AffineTheoremsMenelausCevaBarycentric() {
     return (
@@ -67,6 +69,10 @@ export default function AffineTheoremsMenelausCevaBarycentric() {
             <ContentBox type="example" title="Example 2.5-2 (中線の確認)">
                 <p><InlineMath math="A = (0, 0)" />、<InlineMath math="B = (6, 0)" />、<InlineMath math="C = (0, 3)" /> では <InlineMath math="G = \frac{1}{3}(6, 3) = (2, 1)" />、辺 <InlineMath math="BC" /> の中点は <InlineMath math="M = (3, 3/2)" /> で、<InlineMath math="\frac{2}{3}M = (2, 1) = G" />、すなわち <InlineMath math="AG : GM = 2 : 1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<>三角形 <InlineMath math="A=(0,0),\,B=(6,0),\,C=(0,3)" /> の 3 本の中線と重心 <InlineMath math="G=(2,1)" />。</>}>
+                <Fig2_5_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -148,6 +154,10 @@ export default function AffineTheoremsMenelausCevaBarycentric() {
                 <BlockMath math="\begin{aligned} \overrightarrow{BD} &= (2, -2) = -\tfrac{1}{3}(-6, 6) = -\tfrac{1}{3}\overrightarrow{DC}, \\ \overrightarrow{CE} &= (0, -3) = 3(0, -1) = 3\overrightarrow{EA}, \\ \overrightarrow{AF} &= (2, 0) = 1 \cdot (2, 0) = 1 \cdot \overrightarrow{FB} \end{aligned}" />
                 <p>より <InlineMath math="x = -1/3" />、<InlineMath math="y = 3" />、<InlineMath math="z = 1" /> で <InlineMath math="xyz = -\frac{1}{3} \cdot 3 \cdot 1 = -1" /> となり、Theorem 2.5-2 と一致する。また重心の場合は <InlineMath math="x = y = z = 1" /> で、チェバの積は <InlineMath math="1" /> である（Theorem 2.5-1 と整合）。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-2" caption={<>三角形 <InlineMath math="ABC" /> と直線 <InlineMath math="x+2y=2" /> の 3 つの交点 <InlineMath math="D,E,F" />。</>}>
+                <Fig2_5_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この 2 つの定理の位置づけについて補足します。

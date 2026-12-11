@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function LebesgueMeasureConstruction() {
     return (
@@ -197,6 +199,10 @@ export default function LebesgueMeasureConstruction() {
                 <BlockMath math="\frac{2}{3^k} - \sum_{j > k} \frac{2}{3^j} = \frac{2}{3^k} - \frac{1}{3^k} = \frac{1}{3^k} > 0" />
                 <p>以上である。<InlineMath math="0, 2" /> の列全体はカントールの対角線論法により非可算なので、<InlineMath math="C" /> は非可算である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>カントール集合の構成。<InlineMath math="C_n" /> は長さ <InlineMath math="3^{-n}" /> の <InlineMath math="2^n" /> 個の閉区間からなり、総長は <InlineMath math="(2/3)^n" /> である。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 カントール集合は「非可算なのに長さ <InlineMath math="0" />」という、直感に反する集合です。こうした集合を正しく扱えることが、ルベーグの理論の強みです。

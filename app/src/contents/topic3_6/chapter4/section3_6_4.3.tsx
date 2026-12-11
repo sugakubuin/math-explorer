@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function JacobiEquationAndConjugatePoints() {
     return (
@@ -127,6 +129,10 @@ export default function JacobiEquationAndConjugatePoints() {
                 <BlockMath math="\begin{aligned} P &= \frac{\sin^2\theta}{(\theta'^2 + \sin^2\theta)^{3/2}} = 1, \\ F_{\theta\theta} &= \frac{\cos^2\theta - \sin^2\theta}{F} - \frac{\sin\theta\cos\theta\,F_\theta}{F^2} = -1 \end{aligned}" />
                 <p>で、<InlineMath math="F_{\theta\theta'} = -\sin\theta\cos\theta\,\theta'/F^3 = 0" /> なので <InlineMath math="Q = -1" /> である。ヤコビ方程式は <InlineMath math="h'' + h = 0" /> で、<InlineMath math="\varphi = 0" /> の共役点は <InlineMath math="\varphi = \pi" />、すなわち対蹠点である。Theorem 4.3-1 から、半周（長さ <InlineMath math="\pi" />）を超える大円の弧は弱極小でなく、最短経路ではない。対蹠点では、北極から南極への経線がすべて同じ長さになるように、極値曲線の族が一点に集まる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>球面の赤道（赤）と、<InlineMath math="\varphi=0" /> を通る他の大円（青）。すべて対蹠点 <InlineMath math="\varphi=\pi" /> で再び交わる。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 共役点で極値曲線が集まる様子は、光学の現象と同じ構造をしています。

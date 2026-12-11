@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_4_1 } from '../figures/Figures';
 
 export default function ProjectiveConicsAndPolarity() {
     return (
@@ -81,6 +83,10 @@ export default function ProjectiveConicsAndPolarity() {
             <ContentBox type="example" title="Example 5.4-3 (円の極線)">
                 <p>単位円 <InlineMath math="x^2 + y^2 - z^2 = 0" />（<InlineMath math="A = \mathrm{diag}(1, 1, -1)" />）で、点 <InlineMath math="(2, 0) = [2 : 0 : 1]" /> の極線は、線座標 <InlineMath math="Ap = (2, 0, -1)" /> より <InlineMath math="2x - z = 0" />、すなわち <InlineMath math="x = 1/2" /> である。この直線と円の交点 <InlineMath math="q_\pm = (1/2, \pm\sqrt{3}/2)" /> での接線は、線座標 <InlineMath math="Aq_\pm = (1/2, \pm\sqrt{3}/2, -1)" /> より <InlineMath math="\dfrac{x}{2} \pm \dfrac{\sqrt{3}}{2}y = 1" /> で、<InlineMath math="(2, 0)" /> を代入すると <InlineMath math="1 = 1" /> となり、<InlineMath math="p" /> を通る。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.4-1" caption={<>単位円に関する点 <InlineMath math="p=(2,0)" /> の極線 <InlineMath math="x=1/2" />。</>}>
+                <Fig5_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 極と極線の関係は対称的です。この対称性は、行列 <InlineMath math="A" /> が対称であることから従います。

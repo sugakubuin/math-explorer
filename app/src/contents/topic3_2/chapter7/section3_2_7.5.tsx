@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_5_1 } from '../figures/Figures';
 
 export default function OpenMappingTheorem() {
     return (
@@ -28,6 +30,10 @@ export default function OpenMappingTheorem() {
             <ContentBox type="example" title="Example 7.5-1 (2対1の写像)">
                 <p><InlineMath math="f(z) = z^2" />、<InlineMath math="a = 0" /> では <InlineMath math="m = 2" /> である。<InlineMath math="0" /> に近い <InlineMath math="w \neq 0" /> には、<InlineMath math="0" /> に近い解 <InlineMath math="\pm \sqrt{w}" /> がちょうど2個ある。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.5-1" caption={<>2対1の写像。<InlineMath math="f(z)=z^2" /> では、<InlineMath math="0" /> に近い <InlineMath math="w\ne0" /> に、<InlineMath math="\sqrt{w}" /> と <InlineMath math="-\sqrt{w}" /> の2点が対応する。</>}>
+                <Fig7_5_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

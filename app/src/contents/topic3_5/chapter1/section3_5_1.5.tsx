@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1 } from '../figures/Figures';
 
 export default function LegendreEquationsAndPolynomials() {
     return (
@@ -67,6 +69,10 @@ export default function LegendreEquationsAndPolynomials() {
                 <BlockMath math="P_3(x) = \frac{5x^3 - 3x}{2}" />
                 <p>である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<>ルジャンドル多項式 <InlineMath math="P_0=1" />、<InlineMath math="P_1=x" />、<InlineMath math="P_2=(3x^2-1)/2" />、<InlineMath math="P_3=(5x^3-3x)/2" /> のグラフ。すべて <InlineMath math="x=1" /> で値 1 をとる。</>}>
+                <Fig1_5_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

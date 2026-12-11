@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function TowardHomologicalAlgebra() {
     return (
@@ -23,6 +25,10 @@ export default function TowardHomologicalAlgebra() {
             <ContentBox type="example" title="Example 8.4-1 (三角形の周)">
                 <p>頂点 <InlineMath math="v_0, v_1, v_2" /> と辺 <InlineMath math="e_{01}, e_{12}, e_{02}" /> からなる三角形の周を考える。<InlineMath math="C_1 \cong \mathbb{Z}^3" />、<InlineMath math="C_0 \cong \mathbb{Z}^3" /> とし、<InlineMath math="d_1 e_{ij} = v_j - v_i" /> とする。ほかの次数は <InlineMath math="0" /> である。<InlineMath math="d_1" /> の核は <InlineMath math="e_{01} + e_{12} - e_{02}" /> で生成されるので <InlineMath math="H_1 \cong \mathbb{Z}" /> である。像は成分の和が <InlineMath math="0" /> の元の全体なので <InlineMath math="H_0 \cong \mathbb{Z}" /> である。<InlineMath math="H_1" /> は1つの穴を、<InlineMath math="H_0" /> は連結成分が1つであることを表す。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>三角形の周と、輪体 <InlineMath math="e_{01}+e_{12}-e_{02}" />。</>}>
+                <Fig8_4_1 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="H_n(C) = 0" /> であることは、列が <InlineMath math="C_n" /> で完全であることと同じです。ホモロジーは、完全でない度合いを測ります。鎖複体の間の射も定めます。</p>
 
             <ContentBox type="definition" title="Definition 8.4-2 (鎖写像)">

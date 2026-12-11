@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function ConicSectionsAndDandelinSpheres() {
     return (
@@ -29,6 +31,10 @@ export default function ConicSectionsAndDandelinSpheres() {
                 <p>(2) 平面 <InlineMath math="z = y + 1" /> では <InlineMath math="x^2 + y^2 = (y + 1)^2" />、すなわち <InlineMath math="x^2 = 2y + 1" />（<InlineMath math="xy" /> 平面への射影が放物線）。</p>
                 <p>(3) 平面 <InlineMath math="z = 2y + 1" /> では <InlineMath math="x^2 + y^2 = (2y + 1)^2" />、すなわち <InlineMath math="x^2 - 3y^2 - 4y = 1" />（射影が双曲線）。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>円錐面 <InlineMath math="x^2+y^2=z^2" /> の 3 つの切り口の <InlineMath math="xy" /> 平面への射影。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この例で見られる「平面の傾きによって曲線の型が変わる」という現象を、一般的に述べます。平面が水平面となす角を <InlineMath math="\beta" /> とすると、<InlineMath math="\alpha" /> と <InlineMath math="\beta" /> の大小だけで型が決まります。

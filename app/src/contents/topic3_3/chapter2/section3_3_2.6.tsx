@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_6_1 } from '../figures/Figures';
 
 export default function LusinsTheorem() {
     return (
@@ -86,6 +88,10 @@ export default function LusinsTheorem() {
                 <BlockMath math="\lambda(\{f \neq g\}) = \frac{\delta}{2} < \delta" />
                 <p>である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.6-1" caption={<>階段関数の連続化。<InlineMath math="\mathbf{1}_{[0,1/2]}" /> と連続関数 <InlineMath math="g" /> は、区間 <InlineMath math="(1/2,1/2+\delta/2)" /> の上だけで異なる（図は <InlineMath math="\delta=0.4" />）。</>}>
+                <Fig2_6_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ルジンの定理の「ほぼ連続」は、直観と食い違う面もあります。

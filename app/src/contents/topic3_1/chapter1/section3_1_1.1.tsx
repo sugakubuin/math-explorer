@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function ScalarFieldAndGradient() {
     return (
@@ -176,6 +178,10 @@ export default function ScalarFieldAndGradient() {
                 <p><InlineMath math="f(x, y) = x^2 + 4y^2" /> の点 <InlineMath math="(1, 1)" /> を通る等高線は楕円 <InlineMath math="x^2 + 4y^2 = 5" /> である。この楕円を点 <InlineMath math="(1, 1)" /> の近くで <InlineMath math="y" /> を <InlineMath math="x" /> の関数とみて微分すると <InlineMath math="2x + 8yy' = 0" /> なので、点 <InlineMath math="(1, 1)" /> で <InlineMath math="y' = -1/4" /> である。よって接ベクトルとして <InlineMath math="(4, -1)" /> がとれる。Example 1.1-4 の勾配 <InlineMath math="(2, 8)" /> との内積は <InlineMath math="8 - 8 = 0" /> であり、勾配が等高線に直交することが確かめられる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>等高線と勾配。<InlineMath math="f(x,y)=x^2+4y^2" /> の点 <InlineMath math="(1,1)" /> を通る等高線 <InlineMath math="x^2+4y^2=5" /> と、勾配 <InlineMath math="(2,8)" />、接ベクトル <InlineMath math="(4,-1)" />。両者は直交する。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <p>
                 勾配は物理学ではポテンシャルとして現れます。

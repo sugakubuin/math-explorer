@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function SeparationOfVariablesProcedures() {
     return (
@@ -73,6 +75,10 @@ export default function SeparationOfVariablesProcedures() {
                 <BlockMath math="u(x, y) = \frac{\sin x\,\sinh y}{\sinh 1}" />
                 <p>を得る。<InlineMath math="u_{xx} = -u" />、<InlineMath math="u_{yy} = u" /> なので調和であり、4 辺の条件も満たす。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>長方形での調和関数。<InlineMath math="u=\sin x\sinh y/\sinh 1" /> の等高線（<InlineMath math="u=0.2,0.4,0.6,0.8" />）。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 係数の計算と級数の収束は、すでに学んだフーリエ級数の理論そのものです。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function GreensTheoremProof() {
     return (
@@ -30,6 +32,10 @@ export default function GreensTheoremProof() {
                 <p className="mt-2">(3) 円環 <InlineMath math="\{1 \le x^2 + y^2 \le 4\}" /> と直線 <InlineMath math="x = 0" /> の共通部分は2つの線分 <InlineMath math="-2 \le y \le -1" />、<InlineMath math="1 \le y \le 2" /> に分かれるので、縦線型ではない。同様に横線型でもない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>単純領域の例と反例。単位円板と三角形 <InlineMath math="0\le y\le x\le 1" /> は縦線型であり、円環は直線 <InlineMath math="x=0" /> との共通部分が2つの線分に分かれるので縦線型でない。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p>
                 縦線型領域では、<InlineMath math="P" /> の項について次が成り立ちます。

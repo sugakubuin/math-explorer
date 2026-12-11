@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function CompositionSeries() {
     return (
@@ -29,6 +31,10 @@ export default function CompositionSeries() {
                 <BlockMath math="S_4 \supset A_4 \supset V \supset \langle (1\,2)(3\,4) \rangle \supset \{e\}" />
                 <p>で、<InlineMath math="A_4" /> は指数 2 なので <InlineMath math="S_4" /> で正規、<InlineMath math="V" /> は型 <InlineMath math="(2, 2)" /> の置換と <InlineMath math="e" /> からなるので共役で閉じて <InlineMath math="A_4" /> で正規、<InlineMath math="V" /> はアーベル群なので位数 2 の部分群は <InlineMath math="V" /> で正規である。位数は 24、12、4、2、1 なので、因子は <InlineMath math="\mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/3\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>正規列と因子。<InlineMath math="\mathbb{Z}/12\mathbb{Z}" /> の列の因子は <InlineMath math="2,2,3" /> 次の巡回群、<InlineMath math="S_4" /> の列の因子は <InlineMath math="2,3,2,2" /> 次の巡回群である。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 (2) の列は、正規列で各部分群が群全体で正規とは限らないことを示す例にもなっています。

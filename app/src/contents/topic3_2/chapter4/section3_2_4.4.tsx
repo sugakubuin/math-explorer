@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1, Fig4_4_2 } from '../figures/Figures';
 
 export default function PathDeformationPrinciple() {
     return (
@@ -80,6 +82,10 @@ export default function PathDeformationPrinciple() {
 
             </ContentBox>
 
+            <Figure label="Figure 4.4-1" caption={<>円環 <InlineMath math="A=\{1/2<|z|<3\}" /> での経路変形。単位円周と円周 <InlineMath math="|z|=2" /> は、<InlineMath math="H(t,s)=(1+s)e^{2\pi it}" /> で結ばれる。</>}>
+                <Fig4_4_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">回転数</h2>
@@ -154,6 +160,10 @@ export default function PathDeformationPrinciple() {
                 <p className="mt-2">である。<InlineMath math="\gamma" /> が円周 <InlineMath math="|z| = 2" /> なら Proposition 4.4-2 より <InlineMath math="n(\gamma, 1) = n(\gamma, 0) = 1" /> なので積分は <InlineMath math="0" /> であり、<InlineMath math="\gamma" /> が円周 <InlineMath math="|z| = 1/2" /> なら <InlineMath math="n(\gamma, 1) = 0" />、<InlineMath math="n(\gamma, 0) = 1" /> なので積分は <InlineMath math="-2\pi i" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.4-2" caption={<>回転数と積分。<InlineMath math="1/(z(z-1))" /> の積分は、円周 <InlineMath math="|z|=2" /> で <InlineMath math="0" />、円周 <InlineMath math="|z|=1/2" /> で <InlineMath math="-2\pi i" /> である。</>}>
+                <Fig4_4_2 />
+            </Figure>
 
             <p>
                 円周以外の一般の閉曲線については、回転数を直接計算するのは容易ではありません。

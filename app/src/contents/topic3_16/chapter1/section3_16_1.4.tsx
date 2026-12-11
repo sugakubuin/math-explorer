@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function ProductAndOppositeCategories() {
     return (
@@ -21,6 +23,10 @@ export default function ProductAndOppositeCategories() {
             <ContentBox type="example" title="Example 1.4-1 (順序の反転とモノイドの反転)">
                 <p>前順序集合 <InlineMath math="P" /> の定める圏の反対圏は、順序を逆にした前順序集合の定める圏である。<InlineMath math="\mathbf{B}M" /> の反対圏は、演算を <InlineMath math="x \ast y = y x" /> に取り替えたモノイドの定める圏である。いずれも <InlineMath math="(\mathcal{C}^{\mathrm{op}})^{\mathrm{op}} = \mathcal{C}" /> を満たす。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>反対圏での射の向き。一般の場合を示した。</>}>
+                <Fig1_4_1 />
+            </Figure>
             <p className="leading-relaxed">反対圏では、ある概念が別の概念に入れ替わります。</p>
 
             <ContentBox type="proposition" title="Proposition 1.4-1 (モノ射とエピ射の双対性)">

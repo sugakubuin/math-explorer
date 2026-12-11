@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function BrokenExtremals() {
     return (
@@ -26,6 +28,10 @@ export default function BrokenExtremals() {
                 <BlockMath math="u = \begin{cases} 0 & (0 \le x \le 1) \\ x - 1 & (1 \le x \le 2) \end{cases}" />
                 <p>は傾きが 0 と 1 だけなので被積分関数が 0 となり、<InlineMath math="J[u] = 0" /> で最小点である。一方、<InlineMath math="C^1" /> 級の許容関数で <InlineMath math="J = 0" /> なら、連続関数 <InlineMath math="u'" /> が 0 か 1 の値しかとらないので、中間値の定理から <InlineMath math="u'" /> は定数であり、<InlineMath math="u(2)" /> は 0 か 2 になって条件に反する。よって <InlineMath math="C^1" /> 級の最小点は存在しない。たとえば直線 <InlineMath math="u = x/2" /> では <InlineMath math="J = 2 \cdot (1/2)^2(1/2)^2 = 1/8" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>折れ線（赤、<InlineMath math="J=0" />）と直線 <InlineMath math="u=x/2" />（青破線、<InlineMath math="J=1/8" />）。境界条件は <InlineMath math="u(0)=0" />、<InlineMath math="u(2)=1" /> である。</>}>
+                <Fig3_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 折れ点を持つ関数では <InlineMath math="F_{u'}" /> が微分できるとは限らないので、E-L 方程式の導出で行った部分積分の向きを逆にします。そのための道具が次の補題です。区分的に連続とは、有限個の点を除いて連続で、それらの点で片側極限を持つことをいいます。

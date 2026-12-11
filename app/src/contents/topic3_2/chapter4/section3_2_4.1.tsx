@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function ComplexIntegralDefinition() {
     return (
@@ -51,6 +53,10 @@ export default function ComplexIntegralDefinition() {
                 <p className="mt-2">である。折れ線 <InlineMath math="0 \to 1 \to 1 + i" /> に沿っては、前半が <InlineMath math="\displaystyle \int_0^1 t\,dt = 1/2" />、後半が <InlineMath math="\gamma(t) = 1 + it" /> として <InlineMath math="\displaystyle \int_0^1 (1 - it)i\,dt = i + 1/2" /> なので、合計は <InlineMath math="1 + i" /> である。このように、複素積分の値は一般に始点と終点だけでは決まらない。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>経路による積分値の違い。<InlineMath math="\overline{z}" /> を <InlineMath math="0" /> から <InlineMath math="1+i" /> まで、線分に沿って積分すると <InlineMath math="1" />、折れ線 <InlineMath math="0\to1\to1+i" /> に沿って積分すると <InlineMath math="1+i" /> になる。</>}>
+                <Fig4_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

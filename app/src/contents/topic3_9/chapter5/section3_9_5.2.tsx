@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function GaussianIntegers() {
     return (
@@ -52,6 +54,10 @@ export default function GaussianIntegers() {
                 <p>である。同様に <InlineMath math="(1 + i)^2 = 2i" /> より <InlineMath math="2 = -i(1 + i)^2" /> である。一方、<InlineMath math="3" /> は <InlineMath math="a^2 + b^2 = 3" /> の整数解がないので、ノルムが <InlineMath math="1" /> と <InlineMath math="9" /> 以外の因子をもたず、<InlineMath math="\mathbb{Z}[i]" /> でも分解しない。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.2-1" caption={<><InlineMath math="\mathbb{Z}[i]" /> の格子上で、ノルム <InlineMath math="a^2+b^2" /> が <InlineMath math="5" /> の元は <InlineMath math="\pm2\pm i" />、<InlineMath math="\pm1\pm2i" /> の 8 個である。ノルムが <InlineMath math="3" /> の元はない。</>}>
+                <Fig5_2_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウス整数環はユークリッド整域</h2>
@@ -84,6 +90,12 @@ export default function GaussianIntegers() {
                 <BlockMath math="r = (7 + 2i) - (2 + 2i)(2 - i) = (7 + 2i) - (6 + 2i) = 1" />
                 <p>であり、<InlineMath math="N(r) = 1 < 5 = N(\beta)" /> である。よって <InlineMath math="7 + 2i = (2 + 2i)(2 - i) + 1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<><InlineMath math="\alpha=7+2i" /> を <InlineMath math="\beta=2-i" /> で割る。商 <InlineMath math="\alpha/\beta=2.4+2.2i" /> に最も近いガウス整数 <InlineMath math="q=2+2i" /> を選ぶ。</>}>
+                <Fig5_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、別の環でも同じ方法で割り算ができる例を見ます。</p>
 
             <ContentBox type="example" title={<span>Example 5.2-4 (<InlineMath math="\mathbb{Z}[\sqrt{-2}]" /> もユークリッド整域)</span>}>
                 <p><InlineMath math="\mathbb{Z}[\sqrt{-2}] = \{a + b\sqrt{-2}\}" /> でノルムを <InlineMath math="N(a + b\sqrt{-2}) = a^2 + 2b^2 = |a + b\sqrt{-2}|^2" /> とすると、これも乗法的である。同じ方法で商を選ぶと、誤差 <InlineMath math="(x - m) + (y - n)\sqrt{-2}" /> のノルムは</p>

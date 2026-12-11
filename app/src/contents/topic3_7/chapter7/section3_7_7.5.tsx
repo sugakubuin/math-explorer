@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_5_1 } from '../figures/Figures';
 
 export default function ProbabilityGeneratingFunctions() {
     return (
@@ -90,6 +92,10 @@ export default function ProbabilityGeneratingFunctions() {
             <ContentBox type="example" title="Example 7.5-4 (絶滅確率の計算)">
                 <p>Example 7.5-3 では <InlineMath math="s = (1 + 3s^2)/4" />、すなわち <InlineMath math="3s^2 - 4s + 1 = 0" /> を解く。解は <InlineMath math="s = 1/3, 1" /> なので、<InlineMath math="q = 1/3" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.5-1" caption={<>絶滅確率。<InlineMath math="g(s)=(1+3s^2)/4" /> と <InlineMath math="y=s" /> の交点は <InlineMath math="s=1/3,1" /> で、最小の不動点 <InlineMath math="q=1/3" /> が絶滅確率である。</>}>
+                <Fig7_5_1 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="組合せ論の母関数">

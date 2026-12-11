@@ -42,7 +42,7 @@ export default function ChapterPage() {
     if (!topic || !chapter) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-                <SEO title="Chapter not found | Math Explorer" />
+                <SEO title="Chapter not found | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Chapter not found</h1>
                     <Link to={`/roadmap/${topicId}`} className="text-primary hover:underline mt-4 inline-block">

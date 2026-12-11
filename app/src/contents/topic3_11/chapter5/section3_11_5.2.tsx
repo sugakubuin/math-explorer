@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function SectionVolumeForms() {
     return (
@@ -98,6 +100,10 @@ export default function SectionVolumeForms() {
                 <p>なので、面積は <InlineMath math="5" /> である。検算として、<InlineMath math="v, w" /> を辺とする平行四辺形を囲む <InlineMath math="4 \times 3" /> の長方形（面積 <InlineMath math="12" />）から、<InlineMath math="4" /> つの直角三角形（面積 <InlineMath math="\tfrac{3}{2}" /> が <InlineMath math="2" /> つと <InlineMath math="1" /> が <InlineMath math="2" /> つで計 <InlineMath math="5" />）と <InlineMath math="2" /> つの <InlineMath math="1 \times 1" /> の正方形（面積 <InlineMath math="2" />）を除くと、<InlineMath math="12 - 5 - 2 = 5" /> となり一致する。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.2-1" caption={<><InlineMath math="v=(3,1),\,w=(1,2)" /> の張る平行四辺形の面積。</>}>
+                <Fig5_2_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 線形写像で平行体を移すと、体積は行列式の絶対値倍になります。これは Theorem 4.4-2 の言い換えです。
             </p>
@@ -122,6 +128,10 @@ export default function SectionVolumeForms() {
                 <p className="mt-2">(1) <InlineMath math="\mathrm{diag}(2, 3)" /> は単位正方形を <InlineMath math="2e_1, 3e_2" /> の張る長方形に移し、面積は <InlineMath math="\Omega(2e_1, 3e_2) = 6 = \det \mathrm{diag}(2, 3)" /> である。</p>
                 <p className="mt-2">(2) せん断 <InlineMath math="\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}" /> は単位正方形を <InlineMath math="e_1, e_1 + e_2" /> の張る平行四辺形に移し、面積は <InlineMath math="\Omega(e_1, e_1 + e_2) = 1 \cdot 1 - 0 \cdot 1 = 1" /> である。行列式が <InlineMath math="1" /> なので面積は変わらない。形がゆがんでも、底辺と高さが変わらないことに対応する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<>単位正方形（灰）の像。</>}>
+                <Fig5_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 体積の変換則は、解析学の基本的な公式の線形版です。

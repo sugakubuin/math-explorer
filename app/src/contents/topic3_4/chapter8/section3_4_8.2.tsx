@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_2_1 } from '../figures/Figures';
 
 export default function WaveEquationSection() {
     return (
@@ -56,6 +58,10 @@ export default function WaveEquationSection() {
                 <BlockMath math="u(x, t) = \frac{1}{2}\Big(e^{-(x - ct)^2} + e^{-(x + ct)^2}\Big)" />
                 <p>である。<InlineMath math="t = 0" /> では高さ 1 の1つの山だが、時間がたつと高さ約 <InlineMath math="1/2" /> の2つの山が速さ <InlineMath math="c" /> で左右に進む。例えば <InlineMath math="ct = 3" /> では <InlineMath math="u(\pm 3, t) = \frac{1}{2}(1 + e^{-36}) \approx 0.5" />、中央の値は <InlineMath math="u(0, t) = e^{-9} \approx 1.2 \times 10^{-4}" /> である。熱方程式（Example 8.1-2）と異なり、山の形は崩れない。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.2-1" caption={<>左右に分かれる山。<InlineMath math="f(x)=e^{-x^2}" />、<InlineMath math="g=0" /> の解は、<InlineMath math="ct=3" /> で、高さ約 <InlineMath math="1/2" /> の2つの山 <InlineMath math="x=\pm3" /> に分かれる（図は <InlineMath math="c=1" />）。</>}>
+                <Fig8_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 熱方程式、波動方程式、そして次の節のラプラス方程式を、変換後の常微分方程式の形で比べておきます。

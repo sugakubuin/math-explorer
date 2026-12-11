@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1, Fig4_3_2 } from '../figures/Figures';
 
 export default function QuasilinearPDEAndShockWaves() {
     return (
@@ -26,6 +28,10 @@ export default function QuasilinearPDEAndShockWaves() {
                 <BlockMath math="u(x, t) = \frac{x}{t - 1} \qquad (t < 1)" />
                 <p>を得る。すべての特性曲線は <InlineMath math="t = 1" /> で原点に集まり、<InlineMath math="t \to 1" /> で <InlineMath math="u_x = 1/(t - 1) \to -\infty" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>特性曲線の集中。<InlineMath math="u(x,0)=-x" /> では、<InlineMath math="x=x_0(1-t)" /> がすべて <InlineMath math="t=1" /> で原点に集まる。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 一般に、初期値に減少する部分があれば特性曲線は交差し、その時刻が古典解の寿命になります。
@@ -102,6 +108,12 @@ export default function QuasilinearPDEAndShockWaves() {
                 <BlockMath math="s = \frac{1/2 - 0}{1 - 0} = \frac{1}{2}" />
                 <p>であり、<InlineMath math="u = 1" />（<InlineMath math="x < t/2" />）、<InlineMath math="u = 0" />（<InlineMath math="x > t/2" />）が弱解である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-2" caption={<>衝撃波。<InlineMath math="x<0" /> で <InlineMath math="u=1" />、<InlineMath math="x>0" /> で <InlineMath math="u=0" /> の初期値では、特性曲線が <InlineMath math="x=t/2" /> で止まり、不連続線の速さは <InlineMath math="s=1/2" /> である。</>}>
+                <Fig4_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">ただし、弱解は一意とは限りません。</p>
 
             <ContentBox type="example" title="Example 4.3-5 (弱解の非一意性)">
                 <p>初期値を逆にして <InlineMath math="u_0 = 0" />（<InlineMath math="x < 0" />）、<InlineMath math="u_0 = 1" />（<InlineMath math="x > 0" />）とする。速さ <InlineMath math="1/2" /> の不連続解 <InlineMath math="u = 0" />（<InlineMath math="x < t/2" />）、<InlineMath math="u = 1" />（<InlineMath math="x > t/2" />）はランキン＝ユゴニオ条件を満たすので弱解である。一方</p>

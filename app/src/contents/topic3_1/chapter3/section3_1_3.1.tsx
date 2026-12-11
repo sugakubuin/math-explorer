@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function ParametricCurves() {
     return (
@@ -32,6 +34,10 @@ export default function ParametricCurves() {
                 <p className="mt-2">(3) <InlineMath math="\mathbf{r}(t) = (t^2, t^3)" />（<InlineMath math="-1 \le t \le 1" />）は <InlineMath math="C^1" /> 級だが <InlineMath math="\mathbf{r}'(0) = (0, 0)" /> なので正則でない。像は <InlineMath math="y = \pm|x|^{3/2}" /> であり、原点で尖っている（尖点）。<InlineMath math="[-1, 0]" /> と <InlineMath math="[0, 1]" /> に分ければ区分的に滑らかな曲線である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>正則な曲線と尖点。円と螺旋は、速度ベクトルが零にならない正則な曲線である。<InlineMath math="(t^2,t^3)" /> は、<InlineMath math="t=0" /> で速度ベクトルが <InlineMath math="\mathbf{0}" /> になり、原点が尖点になる。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p>
                 正則な曲線では、速度ベクトルが曲線の向きを与えます。

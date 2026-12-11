@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function Limits() {
     return (
@@ -57,6 +59,10 @@ export default function Limits() {
             <ContentBox type="example" title="Example 5.2-3 (群と位相空間の場合)">
                 <p><InlineMath math="\mathbf{Grp}" /> の直積は直積群、<InlineMath math="\mathbf{Top}" /> の直積は直積位相をもつ直積である。<InlineMath math="\mathbf{Ab}" /> で <InlineMath math="f" /> と零写像の等化子は、<InlineMath math="\ker f" /> の包含である。引き戻しで <InlineMath math="B" /> を <InlineMath math="C" /> の部分集合とし <InlineMath math="g" /> を包含とすると、<InlineMath math="A \times_C B" /> は逆像 <InlineMath math="f^{-1}(B)" /> になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-1" caption={<>直積・等化子・引き戻しの普遍性。一般の場合を示した。</>}>
+                <Fig5_2_2 />
+            </Figure>
             <p className="leading-relaxed">等化子の射は、いつもモノ射になります。</p>
 
             <ContentBox type="proposition" title="Proposition 5.2-2 (等化子と引き戻しのモノ射)">
@@ -109,6 +115,10 @@ export default function Limits() {
             <ContentBox type="example" title="Example 5.2-4 (p 進整数)">
                 <p>素数 <InlineMath math="p" /> について、順序の反対向きの図式 <InlineMath math="\cdots \to \mathbb{Z}/p^3 \to \mathbb{Z}/p^2 \to \mathbb{Z}/p" />（射は自然な還元）を考える。<InlineMath math="\mathbf{Ring}" /> における極限は、整合的な剰余の列 <InlineMath math="(x_n)" />、<InlineMath math="x_{n+1} \equiv x_n \pmod{p^n}" /> の全体である。これが<b>p 進整数環（ring of p-adic integers）</b> <InlineMath math="\mathbb{Z}_p" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<><InlineMath math="\mathbb{Z}_p" /> と、還元写像の列。</>}>
+                <Fig5_2_1 />
+            </Figure>
             <p className="leading-relaxed">この例からもわかるように、極限は代数的な対象を新しく作り出す手段でもあります。</p>
 
             <ContentBox type="remark" title="極限という名前">

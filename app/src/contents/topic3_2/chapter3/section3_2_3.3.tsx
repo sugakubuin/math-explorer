@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function LogarithmicFunction() {
     return (
@@ -92,6 +94,10 @@ export default function LogarithmicFunction() {
                 <p><InlineMath math="U = \mathbb{C} \setminus [0, \infty)" /> 上で、<InlineMath math="z" /> の偏角を <InlineMath math="(0, 2\pi)" /> の範囲にとったものを <InlineMath math="\theta(z)" /> とし、<InlineMath math="L(z) = \log|z| + i\theta(z)" /> とおく。<InlineMath math="\theta(z) = \mathrm{Arg}(-z) + \pi" /> と書けるので、Theorem 3.3-1 の証明と同様に <InlineMath math="L" /> は <InlineMath math="U" /> 上で連続であり、<InlineMath math="e^{L(z)} = z" /> を満たすので分枝である。<InlineMath math="L(-1) = \pi i" />、<InlineMath math="L(-i) = 3\pi i/2" /> である。主値対数では <InlineMath math="\mathrm{Log}(-i) = -\pi i/2" /> なので、2つの分枝の値は <InlineMath math="\mathrm{Im}\, z < 0" /> の部分で <InlineMath math="2\pi i" /> だけ異なる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>正の実軸を切断とする分枝 <InlineMath math="L" />。偏角を <InlineMath math="(0,2\pi)" /> にとるので、<InlineMath math="L(-i)=3\pi i/2" /> であり、主値 <InlineMath math="\mathrm{Log}(-i)=-\pi i/2" /> と異なる。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p>
                 例で見た「分枝どうしは <InlineMath math="2\pi i" /> の整数倍だけずれる」という性質は、一般に成り立ちます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfMonads() {
     return (
@@ -39,6 +41,10 @@ export default function DefinitionOfMonads() {
             <ContentBox type="example" title="Example 7.1-3 (モノイドの作用のモナド)">
                 <p>モノイド <InlineMath math="M" /> を固定し、<InlineMath math="T A = M \times A" /> とする。<InlineMath math="\eta_A(a) = (1, a)" />、<InlineMath math="\mu_A(m, (n, a)) = (m n, a)" /> とする。結合律と単位律は、<InlineMath math="M" /> の結合法則と単位元の法則そのものである。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>モナドの単位律と結合律。一般の場合を示した。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

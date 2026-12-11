@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function VectorFieldAndDivergence() {
     return (
@@ -28,6 +30,10 @@ export default function VectorFieldAndDivergence() {
                 <p className="mt-2">(3) 重力場 <InlineMath math="\mathbf{H}(\mathbf{r}) = -GMm\,\mathbf{r}/r^3" />（<InlineMath math="\mathbf{r} \neq \mathbf{0}" />）：原点にある質量 <InlineMath math="M" /> の物体が点 <InlineMath math="\mathbf{r}" /> の質量 <InlineMath math="m" /> の物体に及ぼす万有引力である。点 <InlineMath math="(0, 0, 2)" /> での値は <InlineMath math="-GMm(0, 0, 2)/8 = (0, 0, -GMm/4)" /> で、大きさは距離の2乗に反比例する。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>ベクトル場の例。左から、放射状の場 <InlineMath math="\mathbf{F}=(x,y,z)" />（点 <InlineMath math="(1,2,2)" /> での値は <InlineMath math="(1,2,2)" />）、回転する流れ <InlineMath math="\mathbf{G}=(-y,x,0)" />、重力場 <InlineMath math="\mathbf{H}" />（点 <InlineMath math="(0,0,2)" /> での値は <InlineMath math="(0,0,-GMm/4)" />）。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p>
                 ベクトル場の形をとらえるには、流線を描くのが便利です。

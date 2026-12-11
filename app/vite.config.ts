@@ -1,9 +1,21 @@
-import { defineConfig } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig, type UserConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import contentBoxPlugin from './src/plugins/contentBoxPlugin'
 
-// https://vite.dev/config/
-export default defineConfig({
+let spaShellWritten = false
+
+function writeSpaShell(indexHTML: string) {
+  if (spaShellWritten) return
+  spaShellWritten = true
+  const outFile = path.resolve('dist', 'spa-shell.html')
+  fs.mkdirSync(path.dirname(outFile), { recursive: true })
+  fs.writeFileSync(outFile, indexHTML)
+}
+
+// ssgOptions は vite-react-ssg が読む。Vite の UserConfig 型には無いので、実行時のオブジェクトに残す。
+const config = {
   plugins: [react(), contentBoxPlugin()],
   build: {
     // gzip サイズ計測をスキップし、本番ビルド時のピークメモリを抑える
@@ -17,4 +29,15 @@ export default defineConfig({
     // react-katex は CJS のみのため、外部化せずバンドルして ESM の名前付き import を解決する
     noExternal: ['react-helmet-async', 'react-katex'],
   },
-})
+  ssgOptions: {
+    // プリレンダーしない経路（フロー、定義一覧、クイズ、404）用。
+    // ホームページの HTML を返すと、その canonical がトップのまま残る。
+    onBeforePageRender(route: string, indexHTML: string) {
+      void route
+      writeSpaShell(indexHTML)
+      return indexHTML
+    },
+  },
+}
+
+export default defineConfig(config as UserConfig)

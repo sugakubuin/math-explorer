@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_6_1, Fig3_6_2, Fig3_6_3 } from '../figures/Figures';
 
 export default function BifurcationAndChaosIntro() {
     return (
@@ -25,9 +27,21 @@ export default function BifurcationAndChaosIntro() {
                 <p><InlineMath math="x' = \mu - x^2" /> の平衡点は <InlineMath math="x^2 = \mu" /> の解である。<InlineMath math="\mu > 0" /> では <InlineMath math="\pm\sqrt{\mu}" /> の 2 個、<InlineMath math="\mu = 0" /> では 1 個、<InlineMath math="\mu < 0" /> では 0 個である。<InlineMath math="f'(x) = -2x" /> なので、<InlineMath math="\sqrt{\mu}" /> では <InlineMath math="f' < 0" /> で安定、<InlineMath math="-\sqrt{\mu}" /> では <InlineMath math="f' > 0" /> で不安定である（1 次元の線形化、Theorem 3.3-2）。<InlineMath math="\mu" /> を減らすと 2 つの平衡点が近づき、<InlineMath math="\mu = 0" /> で衝突して消える。これをサドル・ノード分岐（鞍点-ノード分岐）という。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.6-1" caption={<>サドル・ノード分岐の分岐図。<InlineMath math="\mu>0" /> で平衡点 <InlineMath math="\pm\sqrt{\mu}" /> が 2 個あり、<InlineMath math="\mu=0" /> で衝突して消える。</>}>
+                <Fig3_6_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、平衡点が 3 個に増える分岐を調べます。</p>
+
             <ContentBox type="example" title="Example 3.6-2 (ピッチフォーク分岐)">
                 <p><InlineMath math="x' = \mu x - x^3" /> では <InlineMath math="f'(x) = \mu - 3x^2" /> である。<InlineMath math="\mu < 0" /> では平衡点は 0 だけで、<InlineMath math="f'(0) = \mu < 0" /> なので安定である。<InlineMath math="\mu > 0" /> では <InlineMath math="f'(0) = \mu > 0" /> で原点は不安定になり、新たに平衡点 <InlineMath math="\pm\sqrt{\mu}" /> が生まれる。<InlineMath math="f'(\pm\sqrt{\mu}) = -2\mu < 0" /> なのでこれらは安定である。分岐図が熊手の形をしているので、ピッチフォーク分岐という。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.6-2" caption={<>ピッチフォーク分岐の分岐図。<InlineMath math="\mu>0" /> で <InlineMath math="0" /> は不安定になり、安定な <InlineMath math="\pm\sqrt{\mu}" /> が現れる。</>}>
+                <Fig3_6_2 />
+            </Figure>
+
+            <p className="leading-relaxed">平面の系では、周期軌道が生まれる分岐もあります。</p>
 
             <ContentBox type="example" title="Example 3.6-3 (ホップ分岐)">
                 <p>極座標で <InlineMath math="r' = r(\mu - r^2)" />、<InlineMath math="\theta' = 1" /> となる系を考える。直交座標では原点での線形化は <InlineMath math="\begin{pmatrix}\mu&-1\\1&\mu\end{pmatrix}" /> で、固有値は <InlineMath math="\mu \pm i" /> である。<InlineMath math="\mu < 0" /> では原点は安定スパイラルで、すべての解が原点に近づく。<InlineMath math="\mu > 0" /> では原点は不安定スパイラルとなり、<InlineMath math="r' = 0" /> から半径 <InlineMath math="\sqrt{\mu}" /> の周期軌道が現れる。<InlineMath math="r < \sqrt{\mu}" /> で <InlineMath math="r' > 0" />、<InlineMath math="r > \sqrt{\mu}" /> で <InlineMath math="r' < 0" /> なので、これは安定なリミットサイクルである。固有値の組が虚軸を横切るときに周期軌道が生まれるこの分岐を、ホップ分岐（アンドロノフ＝ホップ分岐）という。</p>
@@ -65,6 +79,10 @@ export default function BifurcationAndChaosIntro() {
                 <p>写像 <InlineMath math="x_{n+1} = g(x_n) = ax_n(1 - x_n)" />（<InlineMath math="0 < a \le 4" />）は <InlineMath math="[0, 1]" /> を自分自身に写す。<InlineMath math="0" /> でない不動点は <InlineMath math="x^* = 1 - 1/a" /> で、<InlineMath math="g'(x^*) = 2 - a" /> である。<InlineMath math="|g'(x^*)| < 1" />、すなわち <InlineMath math="1 < a < 3" /> のとき、近くの点列は <InlineMath math="x^*" /> に収束する。</p>
                 <p><InlineMath math="a = 3.8" /> で初期値 <InlineMath math="0.4" /> と <InlineMath math="0.4001" /> から反復すると、数値計算では差は 10 回で約 <InlineMath math="0.02" />、25 回で約 <InlineMath math="0.28" /> となり、30 回前後で 2 つの点列は無関係な値をとる。差の平均的な拡大率の対数（リャプノフ指数）<InlineMath math="\lim\frac{1}{N}\sum\ln|g'(x_n)|" /> は数値的に約 <InlineMath math="0.43 > 0" /> であり、初期値の誤差が平均して 1 回あたり約 <InlineMath math="e^{0.43} \approx 1.5" /> 倍に拡大する。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.6-3" caption={<>ロジスティック写像（<InlineMath math="a=3.8" />）の反復。初期値 <InlineMath math="0.4" /> と <InlineMath math="0.4001" /> の差は、10 回で約 <InlineMath math="0.02" />、25 回で約 <InlineMath math="0.28" /> になる。</>}>
+                <Fig3_6_3 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ロジスティック写像の例は、規則が完全に決まっていても、長期の予測が事実上不可能になることを示しています。

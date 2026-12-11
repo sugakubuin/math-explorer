@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function ComplexFunctions() {
     return (
@@ -57,6 +59,12 @@ export default function ComplexFunctions() {
                 <p><InlineMath math="a \neq 0" /> のとき、<InlineMath math="w = az + b" /> は、Proposition 1.2-2 より、原点のまわりの角 <InlineMath math="\arg a" /> の回転、<InlineMath math="|a|" /> 倍の拡大、<InlineMath math="b" /> だけの平行移動の合成である。たとえば <InlineMath math="w = (1 + i)z + 2" /> では <InlineMath math="1 + i = \sqrt{2}(\cos(\pi/4) + i\sin(\pi/4))" /> なので、<InlineMath math="\pi/4" /> の回転と <InlineMath math="\sqrt{2}" /> 倍の拡大を行ってから <InlineMath math="2" /> だけ平行移動する。単位円周 <InlineMath math="|z| = 1" /> の像は、<InlineMath math="|w - 2| = |1 + i||z| = \sqrt{2}" /> より、中心 <InlineMath math="2" />、半径 <InlineMath math="\sqrt{2}" /> の円周である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>1次関数 <InlineMath math="w=(1+i)z+2" /> による単位円周の像。中心 <InlineMath math="2" />、半径 <InlineMath math="\sqrt{2}" /> の円周になる。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、2次関数による写像を調べます。</p>
 
             <ContentBox type="example" title={<span>Example 2.1-3 (<InlineMath math="w = z^2" /> による写像)</span>}>
                 <p>Example 2.1-1 より <InlineMath math="u = x^2 - y^2" />、<InlineMath math="v = 2xy" /> である。直線 <InlineMath math="x = 1" /> の像は <InlineMath math="u = 1 - y^2" />、<InlineMath math="v = 2y" /> であり、<InlineMath math="y" /> を消去すると放物線 <InlineMath math="u = 1 - v^2/4" /> になる。また第1象限 <InlineMath math="\{x > 0,\ y > 0\}" /> の点を極形式 <InlineMath math="r(\cos\theta + i\sin\theta)" />（<InlineMath math="r > 0" />、<InlineMath math="0 < \theta < \pi/2" />）で表すと、ド・モアブルの定理より <InlineMath math="z^2 = r^2(\cos 2\theta + i\sin 2\theta)" />、<InlineMath math="0 < 2\theta < \pi" /> である。したがって第1象限は上半平面 <InlineMath math="\{v > 0\}" /> の上へ1対1に写る。</p>

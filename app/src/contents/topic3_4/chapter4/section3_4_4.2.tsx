@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function DistributionsSection() {
     return (
@@ -41,6 +43,10 @@ export default function DistributionsSection() {
             <ContentBox type="example" title="Example 4.2-2 (近似単位元のデルタ関数への収束)">
                 <p>ポアソン核 <InlineMath math="P_\varepsilon(x) = \frac{\varepsilon}{\pi(x^2 + \varepsilon^2)}" /> は偶関数なので <InlineMath math="P_\varepsilon(\phi) = \int P_\varepsilon(y)\phi(-y)\,dy = (P_\varepsilon * \phi)(0)" /> である。<InlineMath math="\phi" /> は有界連続なので、Proposition 3.3-2 (2) より <InlineMath math="\varepsilon \to 0" /> で <InlineMath math="P_\varepsilon(\phi) \to \phi(0) = \delta(\phi)" /> となる。すなわち <InlineMath math="P_\varepsilon \to \delta" />（<InlineMath math="\mathcal{S}'" /> の意味）である。熱核 <InlineMath math="G_t(x) = (4\pi t)^{-1/2}e^{-x^2/(4t)}" /> も、<InlineMath math="t \to 0" /> で同様に <InlineMath math="\delta" /> に収束する。どちらも関数としての各点の極限は <InlineMath math="x \neq 0" /> で 0、<InlineMath math="x = 0" /> で <InlineMath math="\infty" /> であり、関数の範囲では意味を持たない。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>ポアソン核 <InlineMath math="\displaystyle P_{\varepsilon}(x)=\frac{\varepsilon}{\pi(x^2+\varepsilon^2)}" /> は、<InlineMath math="\varepsilon\to0" /> でデルタ関数に集中する。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 超関数の微分は、部分積分の公式 <InlineMath math="\int f'\phi = -\int f\phi'" /> を定義として採用します。これにより、跳びのある関数も微分できるようになります。

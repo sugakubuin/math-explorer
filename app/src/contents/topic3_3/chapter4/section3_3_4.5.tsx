@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_5_1 } from '../figures/Figures';
 
 export default function LpDensity() {
     return (
@@ -83,6 +85,12 @@ export default function LpDensity() {
                 <BlockMath math="\|\mathbf{1}_{[0, 1]} - g_n\|_p^p \le \frac{2}{n} \to 0" />
                 <p>である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.5-1" caption={<>区間の特性関数の近似。<InlineMath math="\mathbf{1}_{[0,1]}" /> と台形の関数 <InlineMath math="g_n" />（図は <InlineMath math="n=4" />）は、長さ <InlineMath math="1/n" /> の2つの区間の上だけで異なる。</>}>
+                <Fig4_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、<InlineMath math="p = \infty" /> の場合を調べます。</p>
 
             <ContentBox type="example" title={<span>Example 4.5-4 (<InlineMath math="p = \infty" /> で崩れる例)</span>}>
                 <p><InlineMath math="g" /> を任意の連続関数とする。<InlineMath math="g(1) \ge 1/2" /> ならば、<InlineMath math="g" /> の連続性より、任意の <InlineMath math="\eta > 0" /> について <InlineMath math="1" /> の右側の区間 <InlineMath math="(1, 1 + \delta)" /> 上で <InlineMath math="g > 1/2 - \eta" /> であり、そこで <InlineMath math="\mathbf{1}_{[0, 1]} = 0" /> である。<InlineMath math="g(1) < 1/2" /> ならば、<InlineMath math="1" /> の左側の区間で <InlineMath math="g < 1/2 + \eta" />、<InlineMath math="\mathbf{1}_{[0, 1]} = 1" /> である。どちらの場合も、正の測度の集合上で <InlineMath math="|\mathbf{1}_{[0, 1]} - g| > 1/2 - \eta" /> なので、<InlineMath math="\|\mathbf{1}_{[0, 1]} - g\|_\infty \ge 1/2" /> である。よって連続関数は <InlineMath math="L^\infty(\mathbb{R})" /> で稠密でない。</p>

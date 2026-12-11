@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function GroupActionStabilizer() {
     return (
@@ -53,6 +55,10 @@ export default function GroupActionStabilizer() {
                 <p>(1) <InlineMath math="S_3" /> で <InlineMath math="(1\,2)" /> と可換な元を調べる。<InlineMath math="e" /> と <InlineMath math="(1\,2)" /> は可換である。<InlineMath math="(1\,3)(1\,2) = (1\,2\,3)" />、<InlineMath math="(1\,2)(1\,3) = (1\,3\,2)" /> なので <InlineMath math="(1\,3)" /> は可換でなく、同様に <InlineMath math="(2\,3)" />、<InlineMath math="(1\,2\,3)" />、<InlineMath math="(1\,3\,2)" /> も可換でない。よって <InlineMath math="C_{S_3}((1\,2)) = \{e, (1\,2)\}" /> である。</p>
                 <p>(2) <InlineMath math="D_4" /> の正方形の頂点 <InlineMath math="\{0, 1, 2, 3\}" /> への作用で、頂点 <InlineMath math="0" /> を固定する元を調べる。<InlineMath math="r^k(0) = k" /> なので回転のうちでは <InlineMath math="e" /> だけであり、鏡映 <InlineMath math="r^ks(x) = -x + k" /> は <InlineMath math="0 \mapsto k" /> なので <InlineMath math="s" /> だけである。よって固定部分群は <InlineMath math="\{e, s\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="D_4" /> の頂点 <InlineMath math="0" /> の固定部分群。回転以外で <InlineMath math="0" /> を固定するのは、頂点 <InlineMath math="0" />、<InlineMath math="2" /> を通る鏡映 <InlineMath math="s" /> だけで、固定部分群は <InlineMath math="\{e,s\}" /> である。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

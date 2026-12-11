@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function CanonicalEquations() {
     return (
@@ -43,11 +45,21 @@ export default function CanonicalEquations() {
                 <p>で、第 1 式から <InlineMath math="p' = ml^2u''" /> を第 2 式に代入すると <InlineMath math="u'' = -(g/l)\sin u" /> が得られる。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.2-1" caption={<>単振り子の相平面（<InlineMath math="m=l=g=1" />）。<InlineMath math="H=0.5,1.5" /> は往復、<InlineMath math="H=2" /> は分離線、<InlineMath math="H=3" /> は回転に対応する。</>}>
+                <Fig5_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">もっとも簡単な例として、調和振動子を調べます。</p>
+
             <ContentBox type="example" title="Example 5.2-2 (調和振動子と相平面の円)">
                 <p><InlineMath math="H = (p^2 + u^2)/2" /> の正準方程式は <InlineMath math="u' = p" />、<InlineMath math="p' = -u" /> である。その解は、定数 <InlineMath math="A \ge 0" />、<InlineMath math="x_0" /> を用いて</p>
                 <BlockMath math="\begin{aligned} u &= A\cos(x - x_0), \\ p &= -A\sin(x - x_0) \end{aligned}" />
                 <p>と書ける。<InlineMath math="u^2 + p^2 = A^2" /> なので、点 <InlineMath math="(u, p)" /> は半径 <InlineMath math="A = \sqrt{2H}" /> の円の上を時計回りに周期 <InlineMath math="2\pi" /> で回る。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<>調和振動子の相平面。<InlineMath math="A=0.5,1,1.5" /> の円を、時計回りに回る。</>}>
+                <Fig5_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Example 5.2-2 のように、正準方程式の解は <InlineMath math="(u, p)" /> 平面上の曲線として図示できます。この平面には固有の名前があります。

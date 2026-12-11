@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1, Fig3_2_2 } from '../figures/Figures';
 
 export default function FocusDirectrixAndReflection() {
     return (
@@ -53,6 +55,10 @@ export default function FocusDirectrixAndReflection() {
             <ContentBox type="example" title="Example 3.2-2 (楕円の焦点と準線)">
                 <p><InlineMath math="x^2/25 + y^2/9 = 1" /> では <InlineMath math="a = 5" />、<InlineMath math="b = 3" />、<InlineMath math="c = \sqrt{a^2 - b^2} = 4" />、<InlineMath math="e = c/a = 4/5" /> である。焦点は <InlineMath math="(\pm 4, 0)" />、準線は <InlineMath math="x = \pm a/e = \pm 25/4" /> である。点 <InlineMath math="P = (0, 3)" /> で、焦点 <InlineMath math="F = (4, 0)" /> との距離は <InlineMath math="\sqrt{16 + 9} = 5" />、準線 <InlineMath math="x = 25/4" /> との距離は <InlineMath math="25/4" /> で、比は <InlineMath math="5/(25/4) = 4/5 = e" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>楕円 <InlineMath math="x^2/25+y^2/9=1" /> の焦点・準線と点 <InlineMath math="P=(0,3)" />。</>}>
+                <Fig3_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 楕円や双曲線は、2 つの焦点と準線をもちます。それぞれの焦点からの距離の和（差）が一定であるという古典的な定義も、ここから得られます。
@@ -127,6 +133,10 @@ export default function FocusDirectrixAndReflection() {
             <ContentBox type="example" title="Example 3.2-4 (放物線の反射)">
                 <p><InlineMath math="y^2 = 4x" />（<InlineMath math="p = 1" />、<InlineMath math="F = (1, 0)" />）上の点 <InlineMath math="P = (4, 4)" /> での接線は <InlineMath math="4y = 2(x + 4)" />、すなわち <InlineMath math="y = x/2 + 2" /> で、<InlineMath math="x" /> 軸との交点は <InlineMath math="T = (-4, 0)" /> である。<InlineMath math="|FT| = 5" />、<InlineMath math="|PF| = \sqrt{3^2 + 4^2} = 5" /> で等しく、三角形 <InlineMath math="FPT" /> は二等辺三角形である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-2" caption={<>放物線 <InlineMath math="y^2=4x" /> の点 <InlineMath math="P=(4,4)" /> での接線と二等辺三角形 <InlineMath math="FPT" />。</>}>
+                <Fig3_2_2 />
+            </Figure>
 
             <p className="leading-relaxed">
                 離心率と惑星の運動との関係を補足します。

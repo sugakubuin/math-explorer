@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function PrimitiveRootsOfUnity() {
     return (
@@ -27,6 +29,10 @@ export default function PrimitiveRootsOfUnity() {
                 <p>(1) <InlineMath math="\mathbb{C}" /> で <InlineMath math="\mu_4 = \{1, i, -1, -i\}" /> であり、位数は順に 1, 4, 2, 4 なので、原始 4 乗根は <InlineMath math="\pm i" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="\zeta_n = e^{2\pi i/n}" /> は位数 <InlineMath math="n" /> なので原始 <InlineMath math="n" /> 乗根であり、<InlineMath math="\mu_n = \{1, \zeta_n, \ldots, \zeta_n^{n-1}\}" /> は位数 <InlineMath math="n" /> の巡回群である。<InlineMath math="\zeta_n^k" /> の位数は <InlineMath math="n/\gcd(k, n)" /> なので、<InlineMath math="\zeta_n^k" /> が原始 <InlineMath math="n" /> 乗根であるのは <InlineMath math="\gcd(k, n) = 1" /> のときに限る。たとえば原始 6 乗根は <InlineMath math="\zeta_6, \zeta_6^5" /> の 2 つである。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<><InlineMath math="\mu_4" /> と <InlineMath math="\mu_6" />。赤い点が原始冪根である。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 一般の体でも、標数が <InlineMath math="n" /> を割り切らなければ、<InlineMath math="\mathbb{C}" /> と同じ構造が得られます。

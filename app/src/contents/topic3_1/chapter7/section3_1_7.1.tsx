@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1, Fig7_1_2 } from '../figures/Figures';
 
 export default function StokesTheoremStatement() {
     return (
@@ -31,6 +33,10 @@ export default function StokesTheoremStatement() {
                 <p className="mt-2">(1) と (3) は打ち消し合い、(4) は退化しているので、<InlineMath math="\partial S" /> は赤道であり、その正の向きは上から見て反時計回りである。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>上半球面の境界。<InlineMath math="\theta=0" /> の経線は往復で打ち消し合い、境界は赤道になる。向きは、上から見て反時計回りである。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -64,6 +70,10 @@ export default function StokesTheoremStatement() {
                 <p className="mt-2">である。右辺について、<InlineMath math="\mathrm{rot}\,\mathbf{F} = (0 - 0,\ 0 - 0,\ 1 - (-1)) = (0, 0, 2)" /> であり、Proposition 5.4-1 (3) の被積分関数は <InlineMath math="-0 \cdot f_x - 0 \cdot f_y + 2 = 2" /> なので、流束は <InlineMath math="2 \cdot \pi = 2\pi" /> である。両辺は一致する。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.1-2" caption={<>放物面 <InlineMath math="z=1-x^2-y^2" />（<InlineMath math="z\ge0" />）と、境界の単位円。<InlineMath math="\mathbf{F}=(-y,x,z^2)" /> の循環は <InlineMath math="2\pi" />、<InlineMath math="\mathrm{rot}\,F=(0,0,2)" /> の流束も <InlineMath math="2\pi" /> である。</>}>
+                <Fig7_1_2 />
+            </Figure>
 
             <p>
                 右辺の流束が境界だけで決まることから、次の帰結が得られます。

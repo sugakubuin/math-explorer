@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1, Fig2_2_2 } from '../figures/Figures';
 
 export default function ClassicalExamples() {
     return (
@@ -35,6 +37,10 @@ export default function ClassicalExamples() {
                 <p>である。終点 <InlineMath math="(\pi, 2)" />（<InlineMath math="r = 1" />、<InlineMath math="\theta_1 = \pi" />）、<InlineMath math="g = 9.8" /> では <InlineMath math="T = \pi/\sqrt{9.8} \approx 1.00" /> 秒である。同じ 2 点を結ぶ線分（長さ <InlineMath math="L = \sqrt{\pi^2 + 4}" />、加速度 <InlineMath math="g \cdot 2/L" />）では <InlineMath math="L = \frac{1}{2}\cdot\frac{2g}{L}T^2" /> から <InlineMath math="T = L/\sqrt{g} \approx 1.19" /> 秒かかる。最短の道（線分）が最速の道ではない。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.2-1" caption={<>サイクロイド（赤）と、同じ 2 点 <InlineMath math="(0,0)" />、<InlineMath math="(\pi,2)" /> を結ぶ線分（青破線）。所要時間は、サイクロイドで約 1.00 秒、線分で約 1.19 秒である（<InlineMath math="r=1" />、<InlineMath math="g=9.8" />）。</>}>
+                <Fig2_2_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 サイクロイドは途中で一度深く潜ってから終点へ向かいます。最初に急に落ちて速さを稼ぐほうが、遠回りでも早く着くのです。
             </p>
@@ -56,6 +62,12 @@ export default function ClassicalExamples() {
                 <BlockMath math="J[z] = \int\sqrt{R^2 + z'^2}\,d\varphi" />
                 <p>である。<InlineMath math="F" /> は <InlineMath math="z" /> を含まないので（Proposition 2.1-1 (1)）、<InlineMath math="F_{z'} = z'/\sqrt{R^2 + z'^2}" /> が一定、したがって <InlineMath math="z'" /> が一定であり、<InlineMath math="z = c\varphi + d" /> を得る。これは<b>つる巻線</b>（螺旋）である。円柱を切り開いて平面に広げると、つる巻線は直線になり、平面の最短経路と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-2" caption={<>円柱面を切り開いた平面。つる巻線 <InlineMath math="z=c\varphi+d" /> は直線になる（<InlineMath math="c=0.4" />、<InlineMath math="d=0.3" />）。</>}>
+                <Fig2_2_2 />
+            </Figure>
+
+            <p className="leading-relaxed">球面でも、測地線を同じ方法で求めます。</p>
 
             <ContentBox type="example" title="Example 2.2-4 (球面の測地線)">
                 <p>半径 <InlineMath math="R" /> の球面を余緯度 <InlineMath math="\theta" />（北極からの角度）と経度 <InlineMath math="\varphi" /> で表すと <InlineMath math="ds^2 = R^2(d\theta^2 + \sin^2\theta\,d\varphi^2)" /> である。曲線 <InlineMath math="\varphi = \varphi(\theta)" /> の弧長は、定数 <InlineMath math="R" /> を除いて</p>

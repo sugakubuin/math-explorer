@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1, Fig3_3_2 } from '../figures/Figures';
 
 export default function MovingEndpointExamples() {
     return (
@@ -40,6 +42,12 @@ export default function MovingEndpointExamples() {
                 <p>である。点と直線の距離の公式で確かめると、<InlineMath math="(1/2, 1/4)" /> と <InlineMath math="x - y - 1 = 0" /> の距離は <InlineMath math="|1/2 - 1/4 - 1|/\sqrt{2} = 3/(4\sqrt{2}) = 3\sqrt{2}/8" /> で一致する。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.3-1" caption={<>放物線 <InlineMath math="y=x^2" /> と直線 <InlineMath math="y=x-1" /> の最短の線分。<InlineMath math="(1/2,1/4)" /> から <InlineMath math="(7/8,-1/8)" /> まで、長さは <InlineMath math="3\sqrt2/8" /> である。</>}>
+                <Fig3_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、端点の一方が円周上を動く場合を調べます。</p>
+
             <ContentBox type="example" title="Example 3.3-2 (点から円への最短距離)">
                 <p>原点から円 <InlineMath math="(x - 3)^2 + (y - 4)^2 = 1" /> への最短経路を求める。終点は円の下側の弧 <InlineMath math="\phi(x) = 4 - \sqrt{1 - (x - 3)^2}" /> 上にあるとする。極値曲線は原点を通る直線 <InlineMath math="u = mx" /> で、横断性条件から終点で円と直交する。円の法線は中心を通るので、線分は原点と中心 <InlineMath math="(3, 4)" /> を結ぶ直線上にあり、<InlineMath math="m = 4/3" /> である。終点は中心から原点の方向に半径 1 だけ戻った点 <InlineMath math="(3, 4) - \frac{1}{5}(3, 4) = (2.4, 3.2)" /> で、最短距離は <InlineMath math="5 - 1 = 4" /> である。実際、<InlineMath math="\phi'(2.4) = (2.4 - 3)/\sqrt{1 - 0.36} = -3/4" /> で、<InlineMath math="1 + m\phi' = 1 - 1 = 0" /> を満たす。</p>
             </ContentBox>
@@ -59,6 +67,12 @@ export default function MovingEndpointExamples() {
                 <BlockMath math="T = \pi\sqrt{\frac{r}{g}} = \sqrt{\frac{\pi x_1}{g}}" />
                 <p>である。<InlineMath math="x_1 = 1" /> m、<InlineMath math="g = 9.8\ \mathrm{m/s^2}" /> では <InlineMath math="T \approx 0.57" /> 秒である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-2" caption={<>鉛直線 <InlineMath math="x=1" /> への最速降下線。サイクロイド（<InlineMath math="r=1/\pi" />）の最下点 <InlineMath math="(1,2/\pi)" /> で、鉛直線に水平に到達する。</>}>
+                <Fig3_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">終点が斜めの直線上を動く場合も調べます。</p>
 
             <ContentBox type="example" title="Example 3.3-4 (斜めの直線への最速降下線)">
                 <p>原点から直線 <InlineMath math="x + y = c" />（<InlineMath math="c > 0" />、<InlineMath math="\phi = c - x" />）に最も早く到達する曲線を求める。<InlineMath math="F = \sqrt{1 + y'^2}/\sqrt{y}" /> の横断性条件は、Example 3.2-2 と同じ計算で</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function KleisliAndEilenbergMoore() {
     return (
@@ -52,6 +54,10 @@ export default function KleisliAndEilenbergMoore() {
             <ContentBox type="example" title="Example 7.3-2 (列のモナドの代数はモノイド)">
                 <p>列のモナドの代数 <InlineMath math="a \colon A^{\ast} \to A" /> をとる。<InlineMath math="x y = a((x, y))" />、<InlineMath math="e = a(())" /> とおく。第2の式を列の列 <InlineMath math="((x, y), (z))" /> に適用すると、<InlineMath math="a((xy, z)) = a((x, y, z))" /> となる。ここで <InlineMath math="a((z)) = z" /> を使った。同様に <InlineMath math="((x), (y, z))" /> から <InlineMath math="a((x, yz)) = a((x, y, z))" /> を得るので、<InlineMath math="(xy)z = x(yz)" /> である。<InlineMath math="((), (x))" /> と <InlineMath math="((x), ())" /> から <InlineMath math="e x = x = x e" /> を得る。逆にモノイドは、列を掛け合わせる写像により代数になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>モナドの代数の条件。一般の場合を示した。</>}>
+                <Fig7_3_1 />
+            </Figure>
             <p className="leading-relaxed">準同型の条件は、モノイド準同型の条件と一致します。よって、列のモナドのアイレンベルク＝ムーア圏は <InlineMath math="\mathbf{Mon}" /> と同型です。</p>
             <p className="leading-relaxed"><InlineMath math="\mu" /> 自身が、<InlineMath math="T A" /> の上の代数の構造を与えます。これを使うと、どのモナドも随伴から得られることがわかります。</p>
 

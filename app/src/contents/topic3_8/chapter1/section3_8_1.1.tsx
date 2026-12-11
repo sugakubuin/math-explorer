@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function GroupActionDefinition() {
     return (
@@ -111,6 +113,10 @@ export default function GroupActionDefinition() {
                 <p>(1) <InlineMath math="S_n" /> の自然な作用は推移的である。<InlineMath math="i \neq j" /> なら互換 <InlineMath math="(i\,j)" /> が <InlineMath math="i" /> を <InlineMath math="j" /> に移すからである。また、すべての点を固定する置換は恒等置換だけなので、忠実である。</p>
                 <p>(2) 二面体群 <InlineMath math="D_4" /> は、正方形の頂点 <InlineMath math="0, 1, 2, 3" /> の 2 本の対角線 <InlineMath math="d_1 = \{0, 2\}" />、<InlineMath math="d_2 = \{1, 3\}" /> の集合に作用する。回転 <InlineMath math="r" /> は <InlineMath math="d_1" /> と <InlineMath math="d_2" /> を入れ替えるので、作用は推移的である。一方、<InlineMath math="r^2(x) = x + 2" /> と <InlineMath math="s(x) = -x" /> はどちらも各対角線をそれ自身に移すので、核は <InlineMath math="\{e, r^2, s, r^2s\}" /> を含む。<InlineMath math="r" />、<InlineMath math="r^3" />、<InlineMath math="rs" />、<InlineMath math="r^3s" /> は 2 本を入れ替えるので、核はちょうどこの位数 4 の部分群であり、作用は忠実でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>2 本の対角線への作用。<InlineMath math="r" /> は <InlineMath math="d_1=\{0,2\}" /> と <InlineMath math="d_2=\{1,3\}" /> を入れ替え、<InlineMath math="r^2" />、<InlineMath math="s" /> は各対角線をそれ自身に移す。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 群が部分群の剰余類全体に作用する例は、第 3 章のシローの定理の証明で中心的な役割を果たします。

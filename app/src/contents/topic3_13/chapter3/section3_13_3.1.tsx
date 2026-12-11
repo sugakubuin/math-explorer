@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function FundamentalGroupOfCircle() {
     return (
@@ -65,6 +67,10 @@ export default function FundamentalGroupOfCircle() {
             <ContentBox type="example" title="Example 3.1-2 (巻き数の計算)">
                 <p><InlineMath math="\gamma_n(t) = e^{2\pi i n t}" /> は、<InlineMath math="\tilde{\gamma}_n(t) = nt" /> と持ち上げられる（<InlineMath math="p(nt) = \gamma_n(t)" />、<InlineMath math="\tilde{\gamma}_n(0) = 0" />）から、<InlineMath math="\deg \gamma_n = n" /> である。また、<InlineMath math="\gamma(t) = e^{2\pi i (t^2 + t)}" /> は <InlineMath math="\tilde{\gamma}(t) = t^2 + t" /> と持ち上げられて、<InlineMath math="\deg \gamma = 2" /> である。閉じた道 <InlineMath math="\gamma" /> の逆道 <InlineMath math="\bar{\gamma}" /> は、<InlineMath math="p(\tilde{\gamma}(1 - t)) = \gamma(1 - t)" /> により <InlineMath math="t \mapsto \tilde{\gamma}(1 - t)" /> を持ち上げにもつから、<InlineMath math="\deg \bar{\gamma} = \tilde{\gamma}(0) - \tilde{\gamma}(1) = -\deg \gamma" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>道 <InlineMath math="\gamma(t)=e^{2\pi i(t^2+t)}" /> の持ち上げ <InlineMath math="\tilde{\gamma}(t)=t^2+t" />。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function DistributionFunctions() {
     return (
@@ -59,6 +61,10 @@ export default function DistributionFunctions() {
                 <BlockMath math="F(x) = \sum_{k=1}^{\lfloor x \rfloor} 2^{-k} = 1 - 2^{-\lfloor x \rfloor}" />
                 <p>である。整数 <InlineMath math="k \ge 1" /> での跳びは <InlineMath math="F(k) - F(k-) = (1 - 2^{-k}) - (1 - 2^{-(k-1)}) = 2^{-k}" /> で、<InlineMath math="P(X = k)" /> に一致する。<InlineMath math="F(k)" /> は右側の区間 <InlineMath math="[k, k+1)" /> での値に等しく、右連続になっている。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>無限個の跳びをもつ分布関数。<InlineMath math="F(x)=1-2^{-\lfloor x\rfloor}" /> は、整数 <InlineMath math="k" /> で <InlineMath math="2^{-k}" /> だけ跳び、右連続である。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 跳びは無限個ありえますが、可算個を超えることはありません。

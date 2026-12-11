@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function NilpotentGroups() {
     return (
@@ -39,6 +41,10 @@ export default function NilpotentGroups() {
                 <p>(1) <InlineMath math="D_4" /> では <InlineMath math="[r, s] = r(sr^{-1}s^{-1}) = r \cdot r = r^2" /> なので <InlineMath math="\gamma_2 \ni r^2" /> であり、<InlineMath math="D_4/\{e, r^2\}" /> はアーベル群なので <InlineMath math="\gamma_2 \subset \{e, r^2\}" />（2-8 群論I の Proposition 4.4-2）である。よって <InlineMath math="\gamma_2 = \{e, r^2\}" /> である。<InlineMath math="r^2" /> は中心の元なので <InlineMath math="\gamma_3 = [\gamma_2, D_4] = \{e\}" /> である。</p>
                 <p>(2) <InlineMath math="S_3" /> では <InlineMath math="\gamma_2 = [S_3, S_3] = A_3" /> である。<InlineMath math="[(1\,2\,3), (1\,2)] = (1\,2\,3)\cdot(1\,2)(1\,3\,2)(1\,2)^{-1} = (1\,2\,3)(1\,2\,3) = (1\,3\,2)" /> は <InlineMath math="A_3" /> を生成するので、<InlineMath math="\gamma_3 = A_3" /> となり、以後 <InlineMath math="\gamma_i = A_3" /> のまま <InlineMath math="\{e\}" /> に達しない。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>下中心列。<InlineMath math="D_4" /> は <InlineMath math="\gamma_3=\{e\}" /> に達するが、<InlineMath math="S_3" /> は <InlineMath math="\gamma_2=\gamma_3=A_3" /> のままで <InlineMath math="\{e\}" /> に達しない。</>}>
+                <Fig6_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 2 つの例で、上中心列が <InlineMath math="G" /> に達するまでの段数と、下中心列が <InlineMath math="\{e\}" /> に達するまでの段数が一致しています。これは一般に成り立ちます。鍵になるのは、<InlineMath math="xZ_i" /> が <InlineMath math="G/Z_i" /> の中心に属することと、すべての <InlineMath math="g \in G" /> について <InlineMath math="[x, g] \in Z_i" /> であることが同値である、という事実です（<InlineMath math="xZ_i" /> と <InlineMath math="gZ_i" /> が可換であることは <InlineMath math="xgx^{-1}g^{-1} \in Z_i" /> と同値なので）。つまり <InlineMath math="Z_{i+1} = \{x \in G \mid [x, g] \in Z_i \ (\forall g \in G)\}" /> です。

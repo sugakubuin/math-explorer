@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function VectorLineIntegrals() {
     return (
@@ -66,6 +68,10 @@ export default function VectorLineIntegrals() {
                 <p className="mt-2">両者は異なるので、この場の線積分は経路に依存する。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>経路による線積分の違い。場 <InlineMath math="\mathbf{F}=(x^2,xy)" /> を、線分 <InlineMath math="(t,t)" /> に沿って積分すると <InlineMath math="2/3" />、放物線 <InlineMath math="(t,t^2)" /> に沿って積分すると <InlineMath math="11/15" /> になる。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

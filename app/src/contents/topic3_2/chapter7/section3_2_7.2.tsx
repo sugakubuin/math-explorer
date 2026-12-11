@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1 } from '../figures/Figures';
 
 export default function ResidueTheorem() {
     return (
@@ -60,6 +62,10 @@ export default function ResidueTheorem() {
                 <p><InlineMath math="\displaystyle \oint_{|z| = 3} (z + 1)/(z^2 - 1)\,dz" /> を求める。被積分関数の特異点は <InlineMath math="\pm 1" /> で、ともに円の内部にある。<InlineMath math="f = g/h" />、<InlineMath math="g = z + 1" />、<InlineMath math="h = z^2 - 1" /> とすると、<InlineMath math="1" /> では <InlineMath math="g(1) = 2 \neq 0" /> なので Proposition 7.1-1 より <InlineMath math="\mathrm{Res}(f; 1) = 2/h'(1) = 1" /> である。<InlineMath math="-1" /> では <InlineMath math="f(z) = 1/(z - 1)" />（<InlineMath math="z \neq -1" />）なので除去可能特異点であり、留数は <InlineMath math="0" /> である。よって積分は <InlineMath math="2\pi i(1 + 0) = 2\pi i" /> である。次に <InlineMath math="\displaystyle \oint_{|z| = 2} e^z/(z(z - 1)^2)\,dz" /> を求める。<InlineMath math="0" /> は単純極で <InlineMath math="\displaystyle \mathrm{Res} = \lim_{z \to 0} e^z/(z - 1)^2 = 1" />、<InlineMath math="1" /> は2位の極で <InlineMath math="\displaystyle \mathrm{Res} = \lim_{z \to 1}(e^z/z)' = \lim_{z \to 1} e^z(z - 1)/z^2 = 0" /> なので、積分は <InlineMath math="2\pi i" /> である。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<>留数定理による計算。円周 <InlineMath math="|z|=3" /> の内部に <InlineMath math="(z+1)/(z^2-1)" /> の特異点 <InlineMath math="\pm1" /> があり、円周 <InlineMath math="|z|=2" /> の内部に <InlineMath math="e^z/(z(z-1)^2)" /> の特異点 <InlineMath math="0" />、<InlineMath math="1" /> がある。</>}>
+                <Fig7_2_1 />
+            </Figure>
 
             <p>
                 留数定理は、これまでに学んだ積分定理をすべて含んでいます。

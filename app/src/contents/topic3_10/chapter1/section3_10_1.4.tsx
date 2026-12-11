@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function ConstructibleNumbers() {
     return (
@@ -29,6 +31,10 @@ export default function ConstructibleNumbers() {
                 <p className="mt-2">(2) <InlineMath math="i" /> を中心に <InlineMath math="0" /> を通る円と、<InlineMath math="1" /> を中心に <InlineMath math="0" /> を通る円は、<InlineMath math="0" /> と <InlineMath math="1 + i" /> で交わる。<InlineMath math="0" /> を中心に <InlineMath math="1 + i" /> を通る円は半径 <InlineMath math="\sqrt{2}" /> で、実軸と <InlineMath math="\pm\sqrt{2}" /> で交わる。よって <InlineMath math="\sqrt{2} \in \mathcal{C}" /> である。これは単位正方形の対角線の作図にあたる。</p>
                 <p className="mt-2">(3) <InlineMath math="0" /> と <InlineMath math="1 + i" /> を通る直線と、<InlineMath math="1" /> と <InlineMath math="i" /> を通る直線の交点として、正方形の中心 <InlineMath math="(1 + i)/2 \in \mathcal{C}" /> を得る。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>基本的な作図。単位円と、<InlineMath math="-1" /> を中心とする半径 <InlineMath math="2" /> の円、<InlineMath math="1" /> を中心とする半径 <InlineMath math="2" /> の円。後者の 2 円は <InlineMath math="\pm\sqrt{3}\,i" /> で交わり、その 2 点を通る直線が虚軸である。</>}>
+                <Fig1_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 作図可能数は四則演算と平方根で閉じています。証明では、中学校で学ぶ次の作図を自由に使います。2 点の垂直二等分線（2 点をそれぞれ中心とし他方を通る 2 円の交点を結ぶ）、直線上の点での垂線、直線外の点からの垂線、そして垂線を 2 回引くことによる平行線の作図です。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function LaurentExpansion() {
     return (
@@ -81,6 +83,10 @@ export default function LaurentExpansion() {
                 <p className="mt-2">である。同じ関数でも、円環が異なればローラン展開は異なる。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>円環によって異なるローラン展開。<InlineMath math="f(z)=1/(z(z-1))" /> は、円環 <InlineMath math="0<|z|<1" /> と <InlineMath math="|z|>1" /> で異なる展開をもつ。</>}>
+                <Fig6_1_1 />
+            </Figure>
 
             <p>
                 例からわかるように、ローラン係数を積分公式で計算する必要はほとんどありません。

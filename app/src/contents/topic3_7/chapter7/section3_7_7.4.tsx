@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_1 } from '../figures/Figures';
 
 export default function LevysContinuityTheorem() {
     return (
@@ -126,6 +128,10 @@ export default function LevysContinuityTheorem() {
                 <BlockMath math="\lambda(e^{is} - 1) - it\sqrt{\lambda} = -\frac{t^2}{2} + \lambda R, \quad |\lambda R| \le \frac{|t|^3}{6\sqrt{\lambda}}" />
                 <p>となる。よって <InlineMath math="\lambda \to \infty" /> のとき <InlineMath math="\varphi_{Y_\lambda}(t) \to e^{-t^2/2}" /> であり、Theorem 7.4-1 (2)（<InlineMath math="\lambda" /> を任意の列に沿って <InlineMath math="\infty" /> に近づける）と Proposition 7.1-2 より <InlineMath math="Y_\lambda \xrightarrow{d} \mathcal{N}(0, 1)" /> である。平均の大きいポアソン分布は、正規分布で近似できる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.4-1" caption={<>ポアソン分布 <InlineMath math="\mathrm{Po}(16)" /> の確率質量関数と、正規分布 <InlineMath math="N(16,16)" /> の密度（赤）。<InlineMath math="\lambda" /> が大きいとき、よく近似できる。</>}>
+                <Fig7_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この例の議論を一般の i.i.d. 和に広げたものが、第 9 章の中心極限定理です。

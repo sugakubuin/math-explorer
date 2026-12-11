@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function DivergenceTheoremStatement() {
     return (
@@ -69,6 +71,12 @@ export default function DivergenceTheoremStatement() {
                 <p className="mt-2">である。左辺について、面 <InlineMath math="x = 1" /> では <InlineMath math="\mathbf{n} = \mathbf{e}_1" />、<InlineMath math="F_1 = 1" /> なので流束は <InlineMath math="1" />、面 <InlineMath math="x = 0" /> では <InlineMath math="F_1 = 0" /> なので流束は <InlineMath math="0" /> である。<InlineMath math="y" />、<InlineMath math="z" /> 方向の面も同様なので、合計は <InlineMath math="3" /> となり一致する。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>単位立方体 <InlineMath math="[0,1]^3" /> と <InlineMath math="\mathbf{F}=(x^2,y^2,z^2)" />。面 <InlineMath math="x=1" /> では <InlineMath math="F_1=1" />、面 <InlineMath math="x=0" /> では <InlineMath math="F_1=0" /> であり、流束はそれぞれ <InlineMath math="1" />、<InlineMath math="0" /> である。</>}>
+                <Fig6_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">球面を通る流束も、発散定理を使って計算します。</p>
 
             <ContentBox type="example" title="Example 6.1-3 (球面を通る流束の計算)">
                 <p><InlineMath math="\mathbf{F} = (x^3, y^3, z^3)" /> が半径 <InlineMath math="R" /> の球面を外向きに通る流束を求める。直接計算すると手間がかかるが、<InlineMath math="\mathrm{div}\,\mathbf{F} = 3(x^2 + y^2 + z^2) = 3r^2" /> なので、発散定理と球座標より</p>

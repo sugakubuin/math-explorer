@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function FourierSeriesGeneralPeriod() {
     return (
@@ -85,6 +87,12 @@ export default function FourierSeriesGeneralPeriod() {
                 <BlockMath math="b_n = \frac{L}{\pi}\cdot\frac{2(-1)^{n+1}}{n}, \qquad a_n = 0" />
                 <p>である。跳びの点 <InlineMath math="x = L" /> では、部分和は左右極限の平均 <InlineMath math="(L + (-L))/2 = 0" /> に収束する（実際、すべての項 <InlineMath math="\sin n\pi" /> が 0 である）。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>のこぎり波。<InlineMath math="f(x)=x" />（<InlineMath math="-L\le x<L" />）の周期延長は、<InlineMath math="x=L,3L,\ldots" /> で跳ぶ。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed"></p>
 
             <ContentBox type="example" title={<span>Example 2.1-4 (<InlineMath math="e^x" /> の展開と係数の減衰)</span>}>
                 <p><InlineMath math="f(x) = e^x" />（<InlineMath math="-\pi \le x < \pi" />）を周期 <InlineMath math="2\pi" /> で延長する。<InlineMath math="e^{\pm in\pi} = (-1)^n" /> より</p>

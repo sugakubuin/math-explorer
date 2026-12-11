@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function SectionVectorSpaceOrientation() {
     return (
@@ -29,6 +31,10 @@ export default function SectionVectorSpaceOrientation() {
                 <p className="mt-2">(2) <InlineMath math="(e_1 + e_2, e_1 - e_2)" /> の変換行列は <InlineMath math="\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}" /> で <InlineMath math="\det P = -2" /> なので、逆の向きである。</p>
                 <p className="mt-2">(3) <InlineMath math="(e_1 + e_2, -e_1 + e_2)" /> の変換行列は <InlineMath math="\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" /> で <InlineMath math="\det P = 2" /> なので、同じ向きである。この基底は標準基底を <InlineMath math="45^\circ" /> 回転して <InlineMath math="\sqrt{2}" /> 倍したものである。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<><InlineMath math="\mathbb{R}^2" /> の基底の向きの比較。弧の矢印は 1 番目から 2 番目の基底ベクトルへの回転の向きを表す。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 「同じ向き」は同値関係であり、基底全体はちょうど <InlineMath math="2" /> つの類に分かれます。

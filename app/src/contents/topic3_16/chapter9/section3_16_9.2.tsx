@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_2_1 } from '../figures/Figures';
 
 export default function KanExtensions() {
     return (
@@ -21,6 +23,10 @@ export default function KanExtensions() {
             <ContentBox type="example" title="Example 9.2-1 (余極限はカン拡張)">
                 <p><InlineMath math="\mathcal{C}" /> が1点圏のとき、<InlineMath math="S" /> は <InlineMath math="\mathcal{A}" /> の対象 <InlineMath math="N" />、<InlineMath math="\alpha \colon T \Rightarrow S K" /> は <InlineMath math="T" /> からの余錐である。普遍性は余極限の定義と一致するので、<InlineMath math="\mathrm{Lan}_K T = \mathrm{colim}\, T" /> である。同様に、右カン拡張は極限である。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.2-1" caption={<>左カン拡張。一般の場合を示した。</>}>
+                <Fig9_2_1 />
+            </Figure>
             <p className="leading-relaxed">すべての <InlineMath math="T" /> に左カン拡張があれば、<InlineMath math="K" /> との合成の関手 <InlineMath math="K^{\ast} \colon S \mapsto S K" /> の左随伴が得られます（Theorem 6.1-2）。では、実際にはどう計算するのでしょうか。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

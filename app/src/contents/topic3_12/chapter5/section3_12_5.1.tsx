@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function CrossRatioAndHarmonicConjugates() {
     return (
@@ -176,6 +178,10 @@ export default function CrossRatioAndHarmonicConjugates() {
             <ContentBox type="example" title="Example 5.1-7 (平行四辺形での調和性)">
                 <p>Example 5.1-6 の完全四角形で、直線 <InlineMath math="QR" /> は <InlineMath math="R = (1, 1)" /> を通り <InlineMath math="y" /> 軸方向の直線 <InlineMath math="x = 1" /> で、直線 <InlineMath math="AB" />（<InlineMath math="y = 0" />）との交点は <InlineMath math="S = (1, 0)" />、すなわち <InlineMath math="AB" /> の中点である。<InlineMath math="P" /> は無限遠点であるから、<InlineMath math="(A, B; P, S) = (0, 2; \infty, 1) = \dfrac{1 - 2}{1 - 0} = -1" /> で、Example 5.1-5 の「中点と無限遠点は調和共役」と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>平行四辺形の完全四角形と調和点列。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 調和共役点の作図の意味と、標数 2 での例外を補足します。

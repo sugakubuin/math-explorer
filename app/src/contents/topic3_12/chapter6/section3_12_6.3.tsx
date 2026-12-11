@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function HyperbolicDistanceAndArea() {
     return (
@@ -106,6 +108,10 @@ export default function HyperbolicDistanceAndArea() {
                 <p>頂点 <InlineMath math="-1, 1, \infty" /> の理想三角形 <InlineMath math="\{|x| \leqq 1,\ y \geqq \sqrt{1 - x^2}\}" /> の面積は、次のように <InlineMath math="\pi" /> である。</p>
                 <BlockMath math="\int_{-1}^1 \int_{\sqrt{1 - x^2}}^\infty \frac{dy}{y^2}\,dx = \int_{-1}^1 \frac{dx}{\sqrt{1 - x^2}} = \pi" />
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>頂点 <InlineMath math="-1,1,\infty" /> の理想三角形。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 面積は、内角で決まります。

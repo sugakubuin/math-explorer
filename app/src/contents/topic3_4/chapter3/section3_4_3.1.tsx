@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function FourierTransformDefinitionAndProperties() {
     return (
@@ -34,6 +36,10 @@ export default function FourierTransformDefinitionAndProperties() {
                 <BlockMath math="\hat{f}(\xi) = \int_{-a}^{a}e^{-ix\xi}\,dx = \frac{e^{ia\xi} - e^{-ia\xi}}{i\xi} = \frac{2\sin a\xi}{\xi}" />
                 <p>であり、<InlineMath math="\hat{f}(0) = 2a" /> である（これは <InlineMath math="\xi \to 0" /> の極限に一致する）。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>区間の定義関数のフーリエ変換。<InlineMath math="\mathbf{1}_{[-a,a]}" /> の変換 <InlineMath math="\hat{f}(\xi)=2\sin(a\xi)/\xi" /> は、<InlineMath math="\xi=0" /> で <InlineMath math="2a" /> をとり、<InlineMath math="\xi=k\pi/a" /> で零になる（図は <InlineMath math="a=1" />）。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 2つの例の変換は、どちらも連続で、<InlineMath math="|\xi| \to \infty" /> で 0 に近づいています。これは一般に成り立つ性質です。

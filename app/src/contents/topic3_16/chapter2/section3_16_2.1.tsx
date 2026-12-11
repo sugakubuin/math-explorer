@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfFunctors() {
     return (
@@ -26,6 +28,10 @@ export default function DefinitionOfFunctors() {
                     <li><InlineMath math="\mathbf{B}M" /> から <InlineMath math="\mathbf{B}N" /> への関手は、モノイド準同型 <InlineMath math="M \to N" /> である。</li>
                 </ul>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>関手が対象と射を移す様子。一般の場合を示した。</>}>
+                <Fig2_1_1 />
+            </Figure>
             <p className="leading-relaxed">反変関手 <InlineMath math="F" /> は、射の向きを逆にします。すなわち <InlineMath math="f \colon A \to B" /> に <InlineMath math="F(f) \colon F(B) \to F(A)" /> を対応させ、<InlineMath math="F(g \circ f) = F(f) \circ F(g)" /> を満たします。</p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (関手は同型を保つ)">

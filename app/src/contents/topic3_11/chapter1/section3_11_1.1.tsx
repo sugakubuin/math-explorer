@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function DualSpaceAndDualBasis() {
     return (
@@ -57,6 +59,10 @@ export default function DualSpaceAndDualBasis() {
                 <BlockMath math="\begin{aligned} v^1(x, y) &= \frac{x + y}{2}, \\ v^2(x, y) &= \frac{x - y}{2} \end{aligned}" />
                 <p>である。実際、<InlineMath math="v^1(v_1) = 1" />、<InlineMath math="v^1(v_2) = 0" />、<InlineMath math="v^2(v_1) = 0" />、<InlineMath math="v^2(v_2) = 1" /> となる。<InlineMath math="v^1" /> は <InlineMath math="v_1" /> の方向の成分を読むが、その値は <InlineMath math="x" /> 座標だけでは決まらず、もう一方の基底ベクトル <InlineMath math="v_2" /> にも依存している。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<><InlineMath math="\mathbb{R}^2" /> の基底 <InlineMath math="v_1=(1,1),\,v_2=(1,-1)" /> と、双対基底 <InlineMath math="v^1,v^2" /> の等位線。<InlineMath math="v^1=0,1" /> と <InlineMath math="v^2=0,1" /> を描いた。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 双対基底という名前のとおり、<InlineMath math="e^1, \ldots, e^n" /> は実際に <InlineMath math="V^*" /> の基底になります。同時に、ベクトルと線形形式の成分がそれぞれどう読み取れるかもわかります。

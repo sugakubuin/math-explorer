@@ -1,112 +1,72 @@
 import fs from 'fs';
 import path from 'path';
-import { roadmapData } from '../src/data/roadmapData';
 import { fileURLToPath } from 'url';
+import { roadmapData } from '../src/data/roadmapData';
+import { STATIC_PUBLIC_PATHS, toCanonicalUrl } from '../src/site';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SITE_URL = 'https://mathematics-explorer.netlify.app';
-
-// public フォルダのパス
 const publicDir = path.resolve(__dirname, '../public');
-
-// sitemap の書き出し先
+const contentsDir = path.resolve(__dirname, '../src/contents');
 const sitemapPath = path.join(publicDir, 'sitemap.xml');
+const redirectsPath = path.join(publicDir, '_redirects');
 
-// sitemap に記載する日付
 const currentDate = new Date().toISOString();
 
-function createSitemap() {
-    let urls = `
-    <url>
-        <loc>${SITE_URL}/</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>${SITE_URL}/roadmap</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>${SITE_URL}/about</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>${SITE_URL}/privacy</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>${SITE_URL}/contact</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    `;
+/**
+ * contentAvailability と同じ基準（chapter 直下に tsx がある）で判定する。
+ * このスクリプトは tsx で動くため import.meta.glob は使わない。
+ */
+function hasTopicContent(topicId: string): boolean {
+    const topicDir = path.join(contentsDir, `topic${topicId.replace('-', '_')}`);
+    if (!fs.existsSync(topicDir)) return false;
+    for (const entry of fs.readdirSync(topicDir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || !entry.name.startsWith('chapter')) continue;
+        const chapterDir = path.join(topicDir, entry.name);
+        if (fs.readdirSync(chapterDir).some((name) => name.endsWith('.tsx'))) return true;
+    }
+    return false;
+}
 
-    // contentsディレクトリの存在チェックでコンテンツ有無を判定
-    const contentsDir = path.resolve(__dirname, '../src/contents');
-    const hasTopicContent = (topicId: string): boolean => {
-        const topicDir = path.join(contentsDir, `topic${topicId.replace('-', '_')}`);
-        return fs.existsSync(topicDir);
-    };
+function collectPaths(): string[] {
+    const paths: string[] = [...STATIC_PUBLIC_PATHS];
+    for (const stage of roadmapData) {
+        for (const topic of stage.topics) {
+            if (!hasTopicContent(topic.id)) continue;
+            paths.push(`/roadmap/${topic.id}`);
+            for (const chapter of topic.chapters) {
+                paths.push(`/roadmap/${topic.id}/${chapter.id}`);
+                paths.push(`/roadmap/${topic.id}/${chapter.id}/exercises`);
+                for (const section of chapter.sections) {
+                    paths.push(`/roadmap/${topic.id}/${chapter.id}/${section.id}`);
+                }
+            }
+        }
+    }
+    return paths;
+}
 
-    // トピック、チャプター、セクションの全URLを列挙
-    roadmapData.forEach(stage => {
-        stage.topics.forEach(topic => {
-            const hasContent = hasTopicContent(topic.id);
+function priorityFor(pathname: string): { changefreq: string; priority: string } {
+    if (pathname === '/') return { changefreq: 'daily', priority: '1.0' };
+    if (pathname === '/roadmap') return { changefreq: 'daily', priority: '0.9' };
+    if (/^\/roadmap\/[^/]+$/.test(pathname)) return { changefreq: 'weekly', priority: '0.8' };
+    if (/^\/roadmap\/[^/]+\/[^/]+$/.test(pathname)) return { changefreq: 'weekly', priority: '0.7' };
+    if (pathname.startsWith('/roadmap/')) return { changefreq: 'weekly', priority: '0.6' };
+    return { changefreq: 'monthly', priority: '0.5' };
+}
 
-            // コンテンツがない場合はトピック自体のURLや配下のURLをサイトマップに出力しない
-            if (!hasContent) return;
-
-            // トピックのURL
-            urls += `
+function createSitemap(paths: string[]) {
+    const urls = paths.map((pathname) => {
+        const { changefreq, priority } = priorityFor(pathname);
+        return `
     <url>
-        <loc>${SITE_URL}/roadmap/${topic.id}</loc>
+        <loc>${toCanonicalUrl(pathname)}</loc>
         <lastmod>${currentDate}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
+        <changefreq>${changefreq}</changefreq>
+        <priority>${priority}</priority>
     </url>`;
-
-            topic.chapters.forEach(chapter => {
-                // チャプターのURL
-                urls += `
-    <url>
-        <loc>${SITE_URL}/roadmap/${topic.id}/${chapter.id}</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>`;
-
-                // 演習問題のURL
-                urls += `
-    <url>
-        <loc>${SITE_URL}/roadmap/${topic.id}/${chapter.id}/exercises</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-    </url>`;
-
-                chapter.sections.forEach(section => {
-                    // セクションのURL
-                    urls += `
-    <url>
-        <loc>${SITE_URL}/roadmap/${topic.id}/${chapter.id}/${section.id}</loc>
-        <lastmod>${currentDate}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-    </url>`;
-                });
-            });
-        });
-    });
+    }).join('');
 
     const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -114,13 +74,35 @@ function createSitemap() {
 </urlset>
 `;
 
-    // publicディレクトリが存在しない場合は作成（通常は存在します）
-    if (!fs.existsSync(publicDir)) {
-        fs.mkdirSync(publicDir, { recursive: true });
-    }
-
     fs.writeFileSync(sitemapPath, sitemapContent);
-    console.log(`✅ Sitemap successfully generated at ${sitemapPath}`);
+    console.log(`Sitemap written: ${sitemapPath} (${paths.length} urls)`);
 }
 
-createSitemap();
+/**
+ * flat 出力（/about → about.html）を、末尾スラッシュなしの URL で 200 にする。
+ * プリレンダーしていない経路は spa-shell.html（canonical なし）へ落とす。
+ */
+function createRedirects(paths: string[]) {
+    const lines = [
+        '# Generated by scripts/generateSitemap.ts. Do not edit.',
+        '/assets/*  /404  404',
+    ];
+    for (const pathname of paths) {
+        if (pathname === '/') continue;
+        if (/\s/.test(pathname)) {
+            throw new Error(`Redirect path contains whitespace: ${pathname}`);
+        }
+        lines.push(`${pathname}  ${pathname}.html  200`);
+    }
+    lines.push('/*  /spa-shell.html  200');
+    lines.push('');
+    fs.writeFileSync(redirectsPath, lines.join('\n'));
+    console.log(`Redirects written: ${redirectsPath}`);
+}
+
+const paths = collectPaths();
+if (!fs.existsSync(publicDir)) {
+    fs.mkdirSync(publicDir, { recursive: true });
+}
+createSitemap(paths);
+createRedirects(paths);

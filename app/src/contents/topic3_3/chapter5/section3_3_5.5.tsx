@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_5_1, Fig5_5_2 } from '../figures/Figures';
 
 export default function NDimensionalLebesgue() {
     return (
@@ -90,6 +92,10 @@ export default function NDimensionalLebesgue() {
                 <p><InlineMath math="T = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" /> とする。単位正方形 <InlineMath math="[0, 1]^2" /> の像は、列ベクトル <InlineMath math="(2, 1)" /> と <InlineMath math="(1, 3)" /> が張る平行四辺形である。<InlineMath math="\det T = 2 \cdot 3 - 1 \cdot 1 = 5" /> なので、Theorem 5.5-1 よりその面積は <InlineMath math="5 \cdot 1 = 5" /> である。直接計算でも、平行四辺形の面積 <InlineMath math="|2 \cdot 3 - 1 \cdot 1|" /> と一致する。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.5-1" caption={<>線形変換による面積の変化。<InlineMath math="T=\begin{pmatrix}2&1\\1&3\end{pmatrix}" /> は単位正方形を平行四辺形に写し、面積は <InlineMath math="\det T=5" /> 倍になる。</>}>
+                <Fig5_5_1 />
+            </Figure>
+
             <p className="leading-relaxed">
                 非線形な変換でも、各点の近くでは微分（線形写像）で近似できるので、局所的な体積の変化率は <InlineMath math="|\det D\Phi|" /> になると予想されます。これを積分の形で述べたものが変数変換公式です。以下、<InlineMath math="\mathbb{R}^n" /> のノルムを <InlineMath math="\|x\|_\infty = \max_i |x_i|" /> とし、行列 <InlineMath math="A = (a_{ij})" /> のノルムを <InlineMath math="\displaystyle \|A\| = \max_i \sum_j |a_{ij}|" /> とします。このとき <InlineMath math="\|Ax\|_\infty \le \|A\| \|x\|_\infty" /> であり、中心 <InlineMath math="a" />、辺の長さ <InlineMath math="2r" /> の閉立方体は <InlineMath math="\{x \mid \|x - a\|_\infty \le r\}" /> と書けます。
             </p>
@@ -128,6 +134,12 @@ export default function NDimensionalLebesgue() {
                 <BlockMath math="\begin{aligned} \int_{\mathbb{R}^2} e^{-(x^2 + y^2)} \, dx \, dy &= \int_0^{2\pi} \int_0^\infty e^{-r^2} r \, dr \, d\theta \\ &= 2\pi \cdot \frac{1}{2} = \pi \end{aligned}" />
                 <p>である。一方、<InlineMath math="e^{-(x^2 + y^2)} = e^{-x^2} e^{-y^2}" /> なので、トネリの定理より左辺は <InlineMath math="\displaystyle (\int_{\mathbb{R}} e^{-x^2} \, dx)^2" /> に等しい。よって <InlineMath math="\displaystyle \int_{\mathbb{R}} e^{-x^2} \, dx = \sqrt{\pi}" /> であり、Example 5.4-1 と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.5-2" caption={<>極座標。長方形 <InlineMath math="dr\times d\theta" /> は、面積がおよそ <InlineMath math="r\,dr\,d\theta" /> の扇形の一部に写る。</>}>
+                <Fig5_5_2 />
+            </Figure>
+
+            <p className="leading-relaxed">次に、単位球の体積を求めます。</p>
 
             <ContentBox type="example" title="Example 5.5-5 (単位球の体積)">
                 <p>3次元の極座標 <InlineMath math="\Phi(r, \theta, \varphi) = (r\sin\theta\cos\varphi, \ r\sin\theta\sin\varphi, \ r\cos\theta)" /> は、<InlineMath math="U = (0, \infty) \times (0, \pi) \times (0, 2\pi)" /> から、<InlineMath math="\mathbb{R}^3" /> から半平面 <InlineMath math="\{(x, 0, z) \mid x \ge 0\}" /> を除いた集合への <InlineMath math="C^1" /> 級微分同相写像であり、ヤコビアンは <InlineMath math="J_\Phi = r^2 \sin\theta" /> である。除いた半平面は零集合なので、単位球 <InlineMath math="B" /> について</p>

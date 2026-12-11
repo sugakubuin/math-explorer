@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function GroupActionOrbit() {
     return (
@@ -55,6 +57,10 @@ export default function GroupActionOrbit() {
                 <BlockMath math="\{1, 2, 3\}, \quad \{4, 5\}, \quad \{6\}" />
                 <p>の 3 つである。これは <InlineMath math="\sigma" /> の巡回置換分解に現れる各巡回置換（長さ 1 の <InlineMath math="(6)" /> を含む）の台に一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<><InlineMath math="\sigma=(1\,2\,3)(4\,5)" /> が生成する巡回群の軌道。<InlineMath math="\{1,2,3\}" />、<InlineMath math="\{4,5\}" />、<InlineMath math="\{6\}" /> の 3 つである。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この例は、巡回置換分解の見方を与えてくれます。

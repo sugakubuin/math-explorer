@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1 } from '../figures/Figures';
 
 export default function MultivariateRandomVariables() {
     return (
@@ -98,6 +100,12 @@ export default function MultivariateRandomVariables() {
                 <BlockMath math="f_X(x) = \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}} \frac{dy}{\pi} = \frac{2}{\pi}\sqrt{1 - x^2}" />
                 <p>である（<InlineMath math="|x| > 1" /> では 0）。円板上の一様分布でも、周辺分布は一様分布ではなく、中央ほど密度が大きい半円形になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<>単位円板上の一様分布（密度 <InlineMath math="1/\pi" />）と、周辺密度 <InlineMath math="f_X(x)=(2/\pi)\sqrt{1-x^2}" />。<InlineMath math="x=0.6" /> での断面の長さは <InlineMath math="2\sqrt{1-0.36}=1.6" /> である。</>}>
+                <Fig2_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、表で与えられた離散分布の周辺分布を求めます。</p>
 
             <ContentBox type="example" title="Example 2.5-4 (表からの周辺確率質量関数)">
                 <p>Example 2.5-1 の結合確率質量関数を <InlineMath math="m" /> について足すと</p>

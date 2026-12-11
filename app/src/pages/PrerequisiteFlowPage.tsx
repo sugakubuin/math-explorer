@@ -16,6 +16,7 @@ import dagre from 'dagre';
 import { roadmapData, getTopicById } from '../data/roadmapData';
 import RoadmapNode from '../components/roadmap/RoadmapNode';
 import MathText from '../components/math/MathText';
+import SEO from '../components/seo/SEO';
 
 const nodeTypes = {
     custom: RoadmapNode,
@@ -167,6 +168,7 @@ export default function PrerequisiteFlowPage() {
     if (!targetTopic) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+                <SEO title="Topic not found | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Topic not found</h1>
                     <Link to="/roadmap" className="text-primary hover:underline mt-4 inline-block">
@@ -181,6 +183,11 @@ export default function PrerequisiteFlowPage() {
 
     return (
         <div className="flex flex-col h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] bg-slate-50 dark:bg-slate-950">
+            <SEO
+                title={`前提フロー | ${targetTopic.title} | Math Explorer`}
+                description={`${targetTopic.title}の前提科目の関係を図で示します。`}
+                url={`/roadmap/${targetTopic.id}/flow`}
+            />
             {/* Header / Breadcrumb */}
             <div className="bg-white border-b border-blue-100 shadow-sm z-30 dark:bg-slate-900 dark:border-slate-800 shrink-0 relative">
                 <div className="container mx-auto px-6 md:px-8 py-4">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function RotationAndCurl() {
     return (
@@ -35,6 +37,10 @@ export default function RotationAndCurl() {
                 <p className="mt-2">である。<InlineMath math="z" /> 軸のまわりを回る流れの回転は、<InlineMath math="z" /> 軸方向を向く。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>回転する流れ <InlineMath math="\mathbf{G}=(-y,x,0)" /> の回転 <InlineMath math="\mathrm{rot}\,G=(0,0,2)" /> は、<InlineMath math="z" /> 軸の正の向きを向く。</>}>
+                <Fig1_3_1 />
+            </Figure>
 
             <p>
                 平面上の流れでは、回転は1つの成分だけで表されます。

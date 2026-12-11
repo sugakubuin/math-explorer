@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_1 } from '../figures/Figures';
 
 export default function PairingAndContractionIntro() {
     return (
@@ -150,6 +152,10 @@ export default function PairingAndContractionIntro() {
                 <BlockMath math="v^\flat = \eta(v, \cdot) = e^1 - e^2" />
                 <p>である。実際 <InlineMath math="v^\flat(w) = w_1 - w_2 = \eta(v, w)" /> となる。<InlineMath math="v^\flat" /> 自身は <InlineMath math="0" /> でない線形形式だが、<InlineMath math="v^\flat(v) = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<><InlineMath math="\eta(v,w)=v_1w_1-v_2w_2" /> の零ベクトルの直線 <InlineMath math="v_1=\pm v_2" />。<InlineMath math="v=(1,1)" /> は零ベクトルでないが <InlineMath math="\eta(v,v)=0" /> である。</>}>
+                <Fig2_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 最もなじみ深い場合と、物理学での使われ方を補足しておきます。

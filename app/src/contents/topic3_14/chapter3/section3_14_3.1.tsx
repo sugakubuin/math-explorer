@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function FirstFundamentalFormDefinition() {
     return (
@@ -82,6 +84,10 @@ export default function FirstFundamentalFormDefinition() {
             <ContentBox type="example" title="Example 3.1-3 (球面の経線と緯線)">
                 <p>球面座標では <InlineMath math="F = 0" /> であるから、経線（<InlineMath math="\varphi" /> 一定）と緯線（<InlineMath math="\theta" /> 一定）は、常に直交する。回転面の座標曲線も、<InlineMath math="F = 0" /> により直交する。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>球面の経線と緯線。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

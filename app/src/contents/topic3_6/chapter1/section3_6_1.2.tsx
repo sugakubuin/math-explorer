@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function AdmissibleFunctionsAndBoundaryConditions() {
     return (
@@ -37,6 +39,10 @@ export default function AdmissibleFunctionsAndBoundaryConditions() {
                 <BlockMath math="\begin{aligned} J[u_n] &= \frac{1}{\arctan^2 n}\int_{-1}^1\frac{n^2x^2}{(1 + n^2x^2)^2}\,dx \\ &= \frac{1}{n\arctan^2 n}\int_{-n}^n\frac{t^2}{(1 + t^2)^2}\,dt \\ &\le \frac{\pi}{2n\arctan^2 n} \to 0 \end{aligned}" />
                 <p>である（<InlineMath math="\displaystyle \int_{-\infty}^\infty t^2/(1 + t^2)^2\,dt = \pi/2" />）。よって下限は 0 である。しかし <InlineMath math="J[u] = 0" /> なら連続関数 <InlineMath math="x^2u'^2" /> が恒等的に 0 なので、<InlineMath math="x \ne 0" /> で <InlineMath math="u' = 0" />、連続性から <InlineMath math="u'" /> は恒等的に 0 となり、<InlineMath math="u" /> は定数である。これは <InlineMath math="u(-1) \ne u(1)" /> に反する。下限を達成する関数は存在しない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>ワイエルシュトラスの例。<InlineMath math="u_n=\arctan(nx)/\arctan n" />（<InlineMath math="n=1,5,20" />）は許容関数で、<InlineMath math="J[u_n]\to0" /> だが、極限（破線）は許容関数でない。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ワイエルシュトラスの例の最小化列は、原点で急に立ち上がる階段関数に近づきます。階段関数は <InlineMath math="C^1" /> 級ではないので、最小点はクラスの外に逃げてしまいます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_4_1 } from '../figures/Figures';
 
 export default function FFTApplicationsSection() {
     return (
@@ -89,6 +91,10 @@ export default function FFTApplicationsSection() {
             <ContentBox type="example" title="Example 5.4-3 (区別できない2つの余弦波)">
                 <p><InlineMath math="N = 4" /> で <InlineMath math="\cos 3x" /> を標本化すると <InlineMath math="x_n = \cos(3\pi n/2) = (1, 0, -1, 0)" /> であり、<InlineMath math="\cos x" /> の標本 <InlineMath math="\cos(\pi n/2) = (1, 0, -1, 0)" /> と全く同じになる。エイリアシング公式では、<InlineMath math="\cos 3x" /> の係数 <InlineMath math="c_{\pm 3} = 1/2" /> が <InlineMath math="k = 1" />（<InlineMath math="-3 + 4 = 1" />）と <InlineMath math="k = 3" /> に現れ、<InlineMath math="X/4 = (0, 1/2, 0, 1/2)" /> となる。これは Example 5.2-5 の結果と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.4-1" caption={<>エイリアシング。<InlineMath math="N=4" /> で <InlineMath math="\cos x" /> と <InlineMath math="\cos 3x" /> を標本化すると、標本はどちらも <InlineMath math="(1,0,-1,0)" /> になる。</>}>
+                <Fig5_4_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 逆に、関数の周波数が限られていて標本化が十分に細かければ、標本値から関数全体を完全に復元できます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function ToddCoxeter() {
     return (
@@ -89,6 +91,12 @@ export default function ToddCoxeter() {
                 </table>
                 <p><InlineMath math="a" /> は置換 <InlineMath math="(1\,2)(3\,4)" />、<InlineMath math="b" /> は置換 <InlineMath math="(2\,3\,4)" /> として働く。各行から <InlineMath math="a^2" />、<InlineMath math="b^3" />、<InlineMath math="(ab)^3" /> をたどると元の行に戻ることが確かめられ（たとえば行 3 から <InlineMath math="(ab)^3" /> は <InlineMath math="3 \to 4 \to 2 \to 1 \to 1 \to 2 \to 3" />）、<InlineMath math="b" /> は行 1 を固定する。Theorem 5.3-1 より <InlineMath math="[G : H] = 4" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>剰余類表のグラフ。<InlineMath math="a" /> は <InlineMath math="(1\,2)(3\,4)" />、<InlineMath math="b" /> は <InlineMath math="(2\,3\,4)" /> として 4 つの剰余類 <InlineMath math="H,Ha,Hab,Haba" /> に作用する。</>}>
+                <Fig5_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、この表示で定まる群が <InlineMath math="A_4" /> であることを調べます。</p>
 
             <ContentBox type="example" title={<span>Example 5.3-3 (<InlineMath math="A_4" /> の表示)</span>}>
                 <p>Example 5.3-2 の <InlineMath math="G" /> で、<InlineMath math="H = \langle b \rangle" /> は <InlineMath math="b^3 = e" /> より位数 3 以下なので、<InlineMath math="|G| = 4|H| \leq 12" /> である。一方、<InlineMath math="A_4" /> の元 <InlineMath math="\alpha = (1\,2)(3\,4)" />、<InlineMath math="\beta = (1\,2\,3)" /> について、<InlineMath math="\alpha^2 = e" />、<InlineMath math="\beta^3 = e" /> であり、<InlineMath math="\alpha\beta" /> は（右を先に施して）<InlineMath math="(2\,4\,3)" /> となり位数 3 である。<InlineMath math="\alpha, \beta" /> が生成する部分群は位数 2 と 3 の元を含むので位数は 6 の倍数であり、<InlineMath math="A_4" /> は位数 6 の部分群をもたない（2-8 群論I の Proposition 7.2-3）ので <InlineMath math="A_4" /> 全体である。フォン・ディックの定理より全射 <InlineMath math="G \to A_4" /> があり、<InlineMath math="|G| \geq 12" /> である。よって</p>

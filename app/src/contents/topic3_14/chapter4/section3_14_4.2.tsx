@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1 } from '../figures/Figures';
 
 export default function ShapeOperatorAndPrincipalCurvatures() {
     return (
@@ -83,6 +85,10 @@ export default function ShapeOperatorAndPrincipalCurvatures() {
             <ContentBox type="example" title="Example 4.2-3 (球面・円柱・鞍点の主曲率)">
                 <p>球面（外向きの <InlineMath math="N" />）は、すべての点で <InlineMath math="\kappa_1 = \kappa_2 = -1/r" /> で、すべての点が臍点である。円柱では <InlineMath math="\kappa_1 = 1, \kappa_2 = 0" /> で、主方向は <InlineMath math="\sigma_v" /> と <InlineMath math="\sigma_u" /> である。曲面 <InlineMath math="z = uv" /> の原点では、<InlineMath math="g = I" />、<InlineMath math="h = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" /> で、固有値は <InlineMath math="\pm 1" />（主方向は <InlineMath math="(1, 1)/\sqrt{2}" /> と <InlineMath math="(1, -1)/\sqrt{2}" />）である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>曲面 <InlineMath math="z=uv" /> の原点での主方向。</>}>
+                <Fig4_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 対称行列のスペクトル定理により、主方向は直交する方向にとれます。

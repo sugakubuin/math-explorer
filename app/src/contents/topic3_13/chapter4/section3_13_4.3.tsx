@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function AttachingCellsAndCWComplexes() {
     return (
@@ -115,6 +117,10 @@ export default function AttachingCellsAndCWComplexes() {
                 <BlockMath math="\pi_1(T^2) \cong \langle a, b \mid aba^{-1}b^{-1} \rangle" />
                 <p>である。関係式は <InlineMath math="ab = ba" /> と同値であるから、この群は、<InlineMath math="a, b" /> で生成される可換群で、<InlineMath math="a^m b^n \mapsto (m, n)" /> は同型 <InlineMath math="\pi_1(T^2) \cong \mathbb{Z}^2" /> を与える。これは、§5.2 で積空間の基本群として求める結果と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>トーラスの 2-胞体。</>}>
+                <Fig4_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ここまでの内容について、補足を述べます。

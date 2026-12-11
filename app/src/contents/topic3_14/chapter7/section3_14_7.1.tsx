@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function GeodesicCurvatureAndAngleExcess() {
     return (
@@ -103,6 +105,10 @@ export default function GeodesicCurvatureAndAngleExcess() {
             <ContentBox type="example" title="Example 7.1-4 (平面と球面の八分円)">
                 <p>平面の三角形（辺は直線で、測地線である）では、<InlineMath math="e(T) = 0" /> である。単位球面の第 1 八分円 <InlineMath math="\{x, y, z \ge 0\}" /> は、3 つの大円の弧で囲まれ、3 つの内角はすべて <InlineMath math="\pi/2" /> であるから、<InlineMath math="e(T) = 3\pi/2 - \pi = \pi/2" /> である。この面積は <InlineMath math="4\pi/8 = \pi/2" /> で、角の余剰に等しい。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>単位球面の第 1 八分円。</>}>
+                <Fig7_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 この一致は、偶然ではありません。球面では、角の余剰が、面積に等しいことが、示されます。これを、ジラールの定理といいます。

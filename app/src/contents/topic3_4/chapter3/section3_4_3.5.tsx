@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_5_1 } from '../figures/Figures';
 
 export default function RepresentativeFourierTransforms() {
     return (
@@ -42,6 +44,10 @@ export default function RepresentativeFourierTransforms() {
                 <BlockMath math="\widehat{G_t}(\xi) = e^{-t\xi^2}" />
                 <p>である。特に <InlineMath math="\int G_t = \widehat{G_t}(0) = 1" /> である。<InlineMath math="s, t > 0" /> について、畳み込み定理から <InlineMath math="\widehat{G_t * G_s} = e^{-t\xi^2}e^{-s\xi^2} = \widehat{G_{t+s}}" /> であり、一意性（Corollary 3.2-1）からほとんど至るところ <InlineMath math="G_t * G_s = G_{t+s}" /> である。両辺は連続なので、すべての点で等しい。確率論では、分散 <InlineMath math="2t" /> と <InlineMath math="2s" /> の独立な正規分布に従う変数の和が、分散 <InlineMath math="2(t+s)" /> の正規分布に従うことに対応する。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.5-1" caption={<>熱核 <InlineMath math="G_t(x)=(4\pi t)^{-1/2}e^{-x^2/(4t)}" /> とそのフーリエ変換 <InlineMath math="e^{-t\xi^2}" />。<InlineMath math="t=0.1,0.5,2" /> の場合を示す。</>}>
+                <Fig3_5_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

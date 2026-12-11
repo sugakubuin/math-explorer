@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1, Fig6_3_2 } from '../figures/Figures';
 
 export default function ConstructibilityOfRegularPolygons() {
     return (
@@ -38,6 +40,10 @@ export default function ConstructibilityOfRegularPolygons() {
                 <BlockMath math="\mathbb{Q} \subset \mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)" />
                 <p>である（Example 5.5-5）。1 段目で <InlineMath math="\zeta_5 + \zeta_5^{-1} = (\sqrt{5} - 1)/2" /> が得られ、2 段目で <InlineMath math="\zeta_5" /> を 2 次方程式 <InlineMath math="x^2 - \frac{\sqrt{5} - 1}{2}x + 1 = 0" /> の根として得る。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>正五角形と <InlineMath math="\cos(2\pi/5)" />。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 Theorem 1.4-1 と Theorem 6.3-1 を合わせると、正多角形の作図可能性が完全に決定されます。
@@ -84,6 +90,12 @@ export default function ConstructibilityOfRegularPolygons() {
                 <BlockMath math="\eta_0 = \frac{-1 + \sqrt{17}}{2}, \quad \eta_1 = \frac{-1 - \sqrt{17}}{2}" />
                 <p>である（<InlineMath math="\eta_0 = 2(\cos\frac{2\pi}{17} + \cos\frac{4\pi}{17} + \cos\frac{8\pi}{17} + \cos\frac{16\pi}{17}) \approx 1.56 > 0" /> から符号が決まる）。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.3-2" caption={<>1 の原始 17 乗根と、平方剰余 <InlineMath math="Q" /> に対応するガウス周期の項の振り分け。</>}>
+                <Fig6_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、2 段目以降の 2 次方程式を順に立てます。</p>
 
             <ContentBox type="example" title="Example 6.3-4 (正 17 角形の第 2 段以降)">
                 <p>位数 4 の部分群 <InlineMath math="\{1, 4, 13, 16\}" /> の剰余類で 4 項ずつの周期を作る。</p>

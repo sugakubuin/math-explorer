@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_6_1 } from '../figures/Figures';
 
 export default function GlobalPlaneCurves() {
     return (
@@ -70,6 +72,10 @@ export default function GlobalPlaneCurves() {
             <ContentBox type="example" title="Example 1.6-3 (楕円の頂点)">
                 <p>楕円 <InlineMath math="x^2/a^2 + y^2/b^2 = 1" />（<InlineMath math="a > b" />）の曲率は、長軸の両端で最大、短軸の両端で最小になる。頂点はこの4点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.6-1" caption={<>楕円 <InlineMath math="x^2/9+y^2/4=1" />（<InlineMath math="a=3,\,b=2" /> の場合）の 4 つの頂点。</>}>
+                <Fig1_6_1 />
+            </Figure>
             <p className="leading-relaxed">楕円の頂点が4個であることは、偶然ではありません。</p>
 
             <ContentBox type="theorem" title="Theorem 1.6-3 (四頂点定理)">

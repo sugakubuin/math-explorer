@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function CurvatureAndPrincipalNormal() {
     return (
@@ -120,6 +122,10 @@ export default function CurvatureAndPrincipalNormal() {
                 <BlockMath math="\kappa(t) = \frac{2}{(1 + 4t^2)^{3/2}}" />
                 <p>である。曲率は <InlineMath math="t = 0" />（頂点）で最大値 <InlineMath math="2" /> をとり、<InlineMath math="|t| \to \infty" /> のとき <InlineMath math="0" /> に近づく。頂点での曲率半径は <InlineMath math="1/\kappa = 1/2" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>放物線 <InlineMath math="\alpha(t)=(t,t^2)" /> と、頂点での接触円（半径 <InlineMath math="1/2" />）。</>}>
+                <Fig1_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 ここまでの内容について、補足を述べます。

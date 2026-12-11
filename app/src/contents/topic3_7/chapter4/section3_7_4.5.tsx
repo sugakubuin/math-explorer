@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_5_1 } from '../figures/Figures';
 
 export default function GammaBetaDistributions() {
     return (
@@ -32,6 +34,10 @@ export default function GammaBetaDistributions() {
             <ContentBox type="example" title="Example 4.5-2 (形の違い)">
                 <p><InlineMath math="\mathrm{Be}(1, 1)" /> は区間 <InlineMath math="(0, 1)" /> の一様分布である。<InlineMath math="\mathrm{Be}(2, 2)" /> の密度は <InlineMath math="6x(1-x)" /> で中央が高い。<InlineMath math="\mathrm{Be}(1/2, 1/2)" /> は両端の密度が高い。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.5-1" caption={<>ベータ分布の密度。<InlineMath math="\mathrm{Be}(1,1)" />（一様）、<InlineMath math="\mathrm{Be}(2,2)" />（<InlineMath math="6x(1-x)" />、中央が高い）、<InlineMath math="\mathrm{Be}(1/2,1/2)" />（両端が高い）。</>}>
+                <Fig4_5_1 />
+            </Figure>
             <p className="leading-relaxed">モーメントは、定義の積分がそのまま使えます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.5-1 (平均と分散)">

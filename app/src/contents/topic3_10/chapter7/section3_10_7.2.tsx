@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1 } from '../figures/Figures';
 
 export default function GaloisGroupOfAnEquation() {
     return (
@@ -77,6 +79,10 @@ export default function GaloisGroupOfAnEquation() {
                 <p className="mt-2">(1) <InlineMath math="x^3 - 3x + 1" /> は有理根の候補 <InlineMath math="\pm 1" /> を代入すると <InlineMath math="-1, 3" /> で根をもたず、3 次なので既約である。<InlineMath math="\Delta = 81 = 9^2" /> なので <InlineMath math="G = A_3 \cong \mathbb{Z}/3\mathbb{Z}" /> である。実際、根 <InlineMath math="2\cos(2\pi k/9)" />（<InlineMath math="k = 1, 2, 4" />）はすべて実数で、分解体は 3 次の巡回拡大である。</p>
                 <p className="mt-2">(2) <InlineMath math="x^3 - 2" /> は <InlineMath math="\Delta = -108" /> が有理数の 2 乗でないので <InlineMath math="G = S_3" /> であり、Example 5.1-4 と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<><InlineMath math="f=x^3-3x+1" /> のグラフ。3 つの根はすべて実数である。</>}>
+                <Fig7_2_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

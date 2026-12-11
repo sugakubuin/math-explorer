@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function PhysicalApplicationsOfStokes() {
     return (
@@ -62,6 +64,12 @@ export default function PhysicalApplicationsOfStokes() {
                 <p className="mt-2">であり、電流のない導線の外では (1) と整合する。これは Example 3.4-6 の場の定数倍であり、回転が <InlineMath math="\mathbf{0}" /> でも循環が <InlineMath math="0" /> にならない例になっている。</p>
 
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>直線電流のまわりの磁場。<InlineMath math="z" /> 軸に沿う電流 <InlineMath math="I" /> がつくる磁場 <InlineMath math="\mathbf{B}" /> は、半径 <InlineMath math="R" /> の円の接線方向を向き、循環は <InlineMath math="\mu_0I" /> である。</>}>
+                <Fig7_3_1 />
+            </Figure>
+
+            <p className="leading-relaxed">太い導線の内部の磁場も調べます。</p>
 
             <ContentBox type="example" title="Example 7.3-2 (太い導線の内部の磁場)">
                 <p>半径 <InlineMath math="a" /> の円柱形の導線に、電流 <InlineMath math="I" /> が断面全体に一様に流れているとする。電流密度は <InlineMath math="\mathbf{J} = (I/(\pi a^2))\,\mathbf{e}_3" /> である。磁場が <InlineMath math="\mathbf{B} = B(r)\hat{\mathbf{e}}_\theta" /> の形だと仮定し、半径 <InlineMath math="r < a" /> の円板に (2) を適用すると、貫く電流は <InlineMath math="I r^2/a^2" /> なので <InlineMath math="B(r) \cdot 2\pi r = \mu_0 I r^2/a^2" />、すなわち <InlineMath math="B(r) = \mu_0 I r/(2\pi a^2)" /> である。微分形で確かめると、Proposition 2.2-4 より</p>
