@@ -30,6 +30,8 @@ const config = {
     noExternal: ['react-helmet-async', 'react-katex'],
   },
   ssgOptions: {
+    // 同時にプリレンダーするページ数。既定の 20 だと Netlify のビルドでメモリが尽きる。
+    concurrency: 8,
     // プリレンダーしない経路（フロー、定義一覧、クイズ、404）用。
     // ホームページの HTML を返すと、その canonical がトップのまま残る。
     onBeforePageRender(route: string, indexHTML: string) {
