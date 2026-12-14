@@ -11,6 +11,8 @@ export default function HeatEquationDerivation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱いコーヒーは冷め、室内の温度のむらは次第になくなります。こうした現象は、熱の量が保存されることと、熱の流れ方の法則という2つの事実から導けます。まず、棒という1次元の場合で考え、方程式を組み立てます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">熱方程式の物理的導出</h2>
 
             <p className="leading-relaxed">
@@ -52,6 +54,8 @@ export default function HeatEquationDerivation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">方程式が得られ、波長の短い模様ほど速く消えることがわかりました。次に、解全体に共通する性質を調べます。注目するのは、時間の向きによる違いです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">不可逆性</h2>
 
             <p className="leading-relaxed">
@@ -70,6 +74,8 @@ export default function HeatEquationDerivation() {
                 <p>である。境界条件から境界項は 0 である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">次は時間の向きについて考えます。</p>
 
             <p className="leading-relaxed">
                 波動方程式とは異なり、熱方程式は時間反転で別の方程式に移ります。

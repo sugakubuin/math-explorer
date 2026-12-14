@@ -11,7 +11,11 @@ export default function MatrixExponentialDefinitionsAndProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">連立方程式は、未知関数が互いの変化に影響し合う状況を表します。成分ごとに解こうとすると式が絡み合いますが、全体を1つのベクトルと見れば、形の上では1次元の方程式と同じになります。あとは指数関数に意味を与えれば解けます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">行列指数関数の定義</h2>
+
+            <p className="leading-relaxed">行列の冪は何度でも計算できるので、級数の各項には意味があります。問題は、無限に足し合わせた結果が定まるかどうかです。ノルムによる評価を使うと、数の指数関数の収束に帰着できます。</p>
 
             <p className="leading-relaxed">
                 指数関数のテイラー級数 <InlineMath math="e^a = \sum a^n/n!" /> で、<InlineMath math="a" /> を行列に置き換えます。級数の収束を論じるために、行列のノルムとして作用素ノルム <InlineMath math="\|A\| = \sup_{|x|=1}|Ax|" /> を使います。これは <InlineMath math="\|AB\| \le \|A\|\|B\|" /> を満たすので、<InlineMath math="\|A^n\| \le \|A\|^n" /> です。
@@ -68,6 +72,8 @@ export default function MatrixExponentialDefinitionsAndProperties() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">指数関数に行列を代入できることがわかりました。次に、時間の変数を掛けて微分し、微分方程式の解になっていることを確かめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分公式と初期値問題との接続</h2>
 

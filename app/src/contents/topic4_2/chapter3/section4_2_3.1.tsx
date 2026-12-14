@@ -9,6 +9,8 @@ export default function RiemannSurfaceDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">曲面の全体を1つの複素座標で表すことは、一般にはできません。そこで、地図帳のように局所的な座標をたくさん用意し、重なる部分では座標どうしが正則に移り変わることを要求します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">局所座標と適合条件</h2>
             <p className="leading-relaxed">曲面上の点を複素数で表すための道具を用意します。</p>
 
@@ -45,6 +47,8 @@ export default function RiemannSurfaceDefinition() {
             <p className="leading-relaxed">位相的には <InlineMath math="\mathbb{C}/\Lambda" /> はドーナツの表面です。格子の形が違うと、同じ位相でも複素構造が異なる場合があります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">具体例がそろったので、曲面の上で関数を考えます。平面の場合の定義を、座標を通して移すだけです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">曲面上の正則関数</h2>
             <p className="leading-relaxed">座標変換が正則なので、「正則」という性質は座標の選び方によりません。</p>
@@ -88,7 +92,7 @@ export default function RiemannSurfaceDefinition() {
             <ContentBox type="remark" title="何が移り、何が移らないか">
                 <p>正則性、零点の位数、孤立特異点の種類は、座標によらないので曲面上で意味をもちます。一方、導関数の値 <InlineMath math="f'(a)" /> や留数は、座標を替えると変化します。第9章では、座標によらない留数をもつ対象として微分形式を導入します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">局所座標と、座標の取り替えが正則であるという2つの約束から、曲面の上の関数論が始まります。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

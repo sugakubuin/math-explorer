@@ -24,6 +24,8 @@ export default function VariableTransformation() {
                 平面上の変数 <InlineMath math="(x,y)" /> を新しい変数 <InlineMath math="(u,v)" /> で表す（<InlineMath math="x = x(u,v), y = y(u,v)" />）とき、微小な面積要素 <InlineMath math="dx dy" /> に対して、それが新しい世界でどのような面積になるのかを調整する係数が必要です。
             </p>
 
+            <p className="leading-relaxed">1変数の置換積分では、<InlineMath math="dx" /> が <InlineMath math="g'(t) \, dt" /> に置き換わりました。<InlineMath math="g'(t)" /> は、変数の変換によって長さが何倍になるかを表します。2変数では、小さな長方形が、変換によって小さな平行四辺形に近い図形に移ります。その面積の倍率が、次の行列式で表されます。</p>
+
             <ContentBox type="definition" title="Definition 6.3-1 （ヤコビアン / Jacobian）">
                 <p>
                     2変数関数 <InlineMath math="x(u,v), y(u,v)" /> に対して、偏導関数を成分とする次の行列式（ヤコビ行列式）のことを、<InlineMath math="u,v" /> に関する <InlineMath math="x,y" /> の<strong>ヤコビアン</strong>といい、<InlineMath math="J" /> または <InlineMath math="\displaystyle \frac{\partial(x,y)}{\partial(u,v)}" /> と表す。
@@ -33,6 +35,8 @@ export default function VariableTransformation() {
                     ※ 1変数の置換積分における <InlineMath math="dx = \frac{dx}{du} du" /> の「<InlineMath math="\frac{dx}{du}" />」を多変数に拡張したものが、この「ヤコビの行列式 <InlineMath math="J" />」に当たります。行列式は「線形変換による面積の拡大率」を意味するため、まさに求めていた係数です。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">行列式が面積の倍率になることは、線形変換の場合を考えると分かります。2つの列ベクトルが張る平行四辺形の面積は、行列式の絶対値です。滑らかな変換は、狭い範囲では線形変換で近似できるので、各点でこの倍率を使います。</p>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 （二重積分の変数変換公式）">
                 <p>
@@ -52,6 +56,8 @@ export default function VariableTransformation() {
                 <BlockMath math="J = \frac{\partial(x,y,z)}{\partial(u,v,w)} = \det \begin{pmatrix} x_u & x_v & x_w \\ y_u & y_v & y_w \\ z_u & z_v & z_w \end{pmatrix}" />
                 <BlockMath math="\iiint_V f(x,y,z) \, dx dy dz = \iiint_W f(x,y,z) \, |J| \, du dv dw" />
             </ContentBox>
+
+            <p className="leading-relaxed">変換を選ぶ基準は2つあります。領域が簡単な形になること、そして被積分関数が簡単になることです。次の例の領域は、直交座標のままでは場合分けが必要ですが、境界の直線の式を新しい変数に選ぶと、長方形になります。</p>
 
             <ContentBox type="example" title="Example 6.3-1 （平行四辺形領域での変数変換）">
                 <p>
@@ -77,6 +83,8 @@ export default function VariableTransformation() {
             <Figure label="Figure 6.3-1" caption={<>変数変換 <InlineMath math="u = x + 2y,\ v = 2x - y" /> による対応。<InlineMath math="uv" /> 平面の長方形が、<InlineMath math="xy" /> 平面の平行四辺形 <InlineMath math="D" /> に写り、面積は <InlineMath math="\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|" /> 倍になる。</>}>
                 <Fig6_3_1 />
             </Figure>
+
+            <p className="leading-relaxed">変換のヤコビアンは、多くの場合、<InlineMath math="x, y" /> を <InlineMath math="u, v" /> で解いてから計算します。向きを取り違えると、倍率が逆数になるので注意してください。また、公式に入るのは行列式の絶対値です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_2 } from '../figures/Figures';
 
 export default function HahnBanachSeparation() {
     return (
@@ -108,6 +110,10 @@ export default function HahnBanachSeparation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>凸集合の分離。一般の場合を示した。</>}>
+                <Fig4_2_2 />
+            </Figure>
             <p className="leading-relaxed">とくに、1点と閉凸集合は分離できます。</p>
 
             <ContentBox type="example" title="Example 4.2-3 (点と閉凸集合)">

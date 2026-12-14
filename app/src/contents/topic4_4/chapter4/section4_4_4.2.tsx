@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_1, Fig4_2_2 } from '../figures/Figures';
 
 export default function ClassicalOrthogonalPolynomials() {
     return (
@@ -8,6 +10,8 @@ export default function ClassicalOrthogonalPolynomials() {
             <p className="leading-relaxed">数学や物理で繰り返し現れる直交多項式が、ルジャンドル、チェビシェフ、エルミート、ラゲールの多項式です。本節では母関数を出発点にして、直交性、ノルム、漸化式をまとめて導きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">4つの多項式は、区間と重みの違いで区別されます。有界な区間で重みが一様な場合がルジャンドル、実数全体でガウス型の重みがエルミート、半直線で指数型の重みがラゲールです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">母関数による定義</h2>
             <p className="leading-relaxed">多項式の列を1つの関数の展開係数として定めると、列全体の性質を一度に扱えます。</p>
@@ -20,6 +24,10 @@ export default function ClassicalOrthogonalPolynomials() {
             <ContentBox type="example" title="Example 4.2-1 (低い次数)">
                 <p>展開すると <InlineMath math="P_0 = 1" />、<InlineMath math="P_1 = x" />、<InlineMath math="P_2 = (3x^2-1)/2" /> である。また <InlineMath math="H_1 = 2x" />、<InlineMath math="H_2 = 4x^2-2" />、<InlineMath math="L_1^{\alpha} = \alpha+1-x" /> となる。<InlineMath math="P_n" />、<InlineMath math="H_n" />、<InlineMath math="L_n^{\alpha}" /> はいずれも <InlineMath math="n" /> 次で、後の2つの最高次の係数は <InlineMath math="2^n" />、<InlineMath math="(-1)^n/n!" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>ルジャンドル多項式 <InlineMath math="P_n" />。</>}>
+                <Fig4_2_1 />
+            </Figure>
             <p className="leading-relaxed">チェビシェフ多項式は、三角関数を使って定めるのが簡明です。</p>
 
             <ContentBox type="definition" title="Definition 4.2-2 (チェビシェフ多項式)">
@@ -31,7 +39,13 @@ export default function ClassicalOrthogonalPolynomials() {
                 <p><InlineMath math="T_2 = 2x^2-1" />、<InlineMath math="T_3 = 4x^3-3x" />、<InlineMath math="U_1 = 2x" /> である。加法定理から <InlineMath math="T_{n+1} = 2xT_n - T_{n-1}" /> が成り立つ。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.2-2" caption={<>チェビシェフ多項式 <InlineMath math="T_n" />。</>}>
+                <Fig4_2_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">母関数による定義と、三角関数による定義は、見かけは違いますが、どちらも列全体を1つの式で指定しています。展開の係数を比べることで、個々の多項式の性質が取り出せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">直交性とノルム</h2>
 
@@ -59,6 +73,8 @@ export default function ClassicalOrthogonalPolynomials() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ノルムの値は、展開の係数を計算するときの分母になります。関数を直交多項式の和で表すには、内積を計算してノルムの2乗で割ればよいのです。そのため、正確な値を知っておくことが重要です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">漸化式</h2>
             <p className="leading-relaxed">母関数を <InlineMath math="t" /> で微分すると、三項間漸化式が得られます。</p>
 
@@ -75,12 +91,14 @@ export default function ClassicalOrthogonalPolynomials() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">漸化式を使うと、低い次数の2つから、任意の次数の多項式が順に計算できます。母関数の満たす簡単な微分方程式が、係数の間の関係に翻訳されたものです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="チェビシェフ多項式の最小性">
                 <p>モニックな <InlineMath math="n" /> 次多項式の中で、区間 <InlineMath math="[-1,1]" /> での絶対値の最大値が最も小さいのは <InlineMath math="2^{1-n}T_n" /> です。このため、多項式補間の分点にチェビシェフ多項式の零点を使うと、等間隔の分点で起こる端での激しい振動（ルンゲ現象）を避けられます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これら4種類の多項式は、物理の固有値問題や近似理論で繰り返し現れます。次節では、それぞれが満たす微分方程式を統一的に導きます。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -23,6 +23,8 @@ export default function HigherOrderDerivatives() {
                 高階導関数は、関数の変化の変化（例えば速度の変化である<strong>加速度</strong>など）を表します。
             </p>
 
+            <p className="leading-relaxed">1次の導関数が「傾き」を表すのに対し、2次の導関数は「傾きがどう変わるか」を表します。2次の導関数が正であれば傾きは増えていき、負であれば減っていきます。この情報は、第2.7節でグラフの曲がり方を調べるときに使います。また、第4章のテイラー展開では、すべての次数の導関数の値が、関数を多項式で近似するための係数になります。</p>
+
             <ContentBox type="definition" title="Definition 2.5-1 （第 n 次導関数）">
                 <p>
                     関数 <InlineMath math="y = f(x)" /> を <InlineMath math="n" /> 回微分して得られる関数を、
@@ -52,6 +54,8 @@ export default function HigherOrderDerivatives() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">多項式は、微分するたびに次数が1つずつ下がり、何回か微分すると <InlineMath math="0" /> になります。これに対して、<InlineMath math="\sin x" /> は4回微分すると元に戻り、<InlineMath math="e^x" /> は何回微分しても変わりません。高階導関数のふるまいは、関数の種類をよく反映します。一般の第 <InlineMath math="n" /> 次導関数の式を求めたいときは、何回か計算して規則を見つけ、数学的帰納法で確かめる、という手順が基本です。</p>
+
             <ContentBox type="remark" title="Remark （物理的意味）">
                 <p>
                     位置 <InlineMath math="x" /> が時間 <InlineMath math="t" /> の関数 <InlineMath math="x = x(t)" /> で表されるとき：
@@ -74,6 +78,8 @@ export default function HigherOrderDerivatives() {
                 積の微分公式 <InlineMath math="\{fg\}' = f'g + fg'" /> を高階に拡張した公式です。
                 二項定理の展開式と全く同じ形をしています（係数が二項係数 <InlineMath math="{}_n\text{C}_k" /> になる）。
             </p>
+
+            <p className="leading-relaxed">2つの関数の積を何回も微分すると、項の数がどんどん増えていくように見えます。しかし、同じ形の項をまとめると、「一方を <InlineMath math="k" /> 回、他方を残りの回数だけ微分したもの」の形に整理できます。各項の係数は、<InlineMath math="n" /> 回の微分のうち、どの <InlineMath math="k" /> 回を一方に割り振るかの場合の数です。二項定理と同じ数え方なので、二項係数が現れます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.5-1 （積の高階微分公式 / ライプニッツの公式）">
                 <p>
@@ -112,6 +118,8 @@ export default function HigherOrderDerivatives() {
                 </p>
                 <BlockMath math="\begin{aligned} (e^x x^2)^{(n)} &= \binom{n}{0} e^x \cdot x^2 + \binom{n}{1} e^x \cdot 2x + \binom{n}{2} e^x \cdot 2 \\ &= 1 \cdot e^x x^2 + n \cdot e^x 2x + \frac{n(n-1)}{2} e^x \cdot 2 \\ &= e^x \{x^2 + 2nx + n(n-1)\} \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">この例では、<InlineMath math="x^2" /> の第3次以降の導関数が <InlineMath math="0" /> なので、和の中で残る項は3つだけです。多項式と、何回微分しても形の崩れない関数との積では、ライプニッツの公式が特に役立ちます。<InlineMath math="n" /> がどれだけ大きくても、計算の手間は変わりません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

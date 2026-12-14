@@ -22,6 +22,8 @@ export default function VectorOperations() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ベクトルの和と差</h2>
 
             {/* Definition 1.2-1 */}
+            <p className="leading-relaxed">数を並べただけでは、まだ何も計算できません。ベクトルが数学の道具として働くのは、ベクトルどうしを足したり、何倍かしたりできるからです。定め方として最も素直なのは、成分ごとに数の計算をすることです。たとえば2つの品物の個数表を合わせる操作は、項目ごとの足し算になります。まず和と差を定義します。</p>
+
             <ContentBox type="definition" title="Definition 1.2-1 （ベクトルの和・差）">
                 <p>
                     <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> を
@@ -83,6 +85,8 @@ export default function VectorOperations() {
             <h2 className="text-2xl font-bold mt-8 mb-6">スカラー倍</h2>
 
             {/* Definition 1.2-2 */}
+            <p className="leading-relaxed">同じベクトルを2回足すと、各成分が2倍になります。この操作を、任意の実数倍へ広げたものがスカラー倍です。和とは違って、ここで組み合わせるのは実数とベクトルという異なる種類の対象であることに注意してください。</p>
+
             <ContentBox type="definition" title="Definition 1.2-2 （スカラー倍）">
                 <p>
                     <InlineMath math="\mathbf{a} \in \mathbb{R}^n" /> および実数（<strong>スカラー</strong>）<InlineMath math="c \in \mathbb{R}" /> に対し、
@@ -211,6 +215,8 @@ export default function VectorOperations() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">この節で定めた2つの演算は、どちらも結果が再び <InlineMath math="\mathbb{R}^n" /> のベクトルになります。そのため、何度でも繰り返して <InlineMath math="c_1\mathbf{a}_1 + c_2\mathbf{a}_2" /> のような式を作れます。このような式は、後で一次独立を考えるときや、連立1次方程式の解を書き表すときの基本の形になります。</p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ベクトルの和・差は対応する成分どうしを足し引きする（Definition 1.2-1）。</li>

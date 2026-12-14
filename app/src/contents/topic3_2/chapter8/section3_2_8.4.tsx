@@ -9,6 +9,8 @@ export default function SchwarzReflectionPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">一致の定理によれば、解析接続はあっても一通りです。しかし、実際にどうやって延長するかは別の問題です。関数に対称性がある場合には、折り返しという具体的な操作で延長できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">実軸に関する鏡像の原理</h2>
             <p className="leading-relaxed">実軸に関して対称な領域 <InlineMath math="U" /> を考えます。上半平面の部分を <InlineMath math="U^+ = \{ z \in U \mid \mathrm{Im}\, z > 0 \}" />、下半平面の部分を <InlineMath math="U^-" />、実軸上の部分を <InlineMath math="I = U \cap \mathbb{R}" /> とします。まず、貼り合わせた関数が正則になる条件を調べます。</p>
 
@@ -45,6 +47,8 @@ export default function SchwarzReflectionPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実軸をはさんだ対称性を使いました。同じ考え方は、円周を境界とする場合にも通用します。円を直線に写して考えれば、折り返しに対応する操作が何かがわかります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">円周に関する鏡像と応用</h2>
             <p className="leading-relaxed">一次分数変換は円と直線を移し合うので、鏡像の原理は円周にも使えます。単位円 <InlineMath math="|z| = 1" /> に関する鏡像の点は <InlineMath math="1/\bar{z}" /> です。</p>
 
@@ -56,6 +60,8 @@ export default function SchwarzReflectionPrinciple() {
             <ContentBox type="example" title="Example 8.4-2 (単位円に関する鏡像)">
                 <p><InlineMath math="c = 0" />、<InlineMath math="R = 1" /> では <InlineMath math="z^{\ast} = 1/\bar{z}" /> である。<InlineMath math="z = 1/2" /> の鏡像は <InlineMath math="2" />、<InlineMath math="z = i/3" /> の鏡像は <InlineMath math="3i" /> である。円周上の点は自分自身に移る。</p>
             </ContentBox>
+            <p className="leading-relaxed">折り返しの考え方は、値が実数である場合だけでなく、境界の円周を円周に写す場合にも使えます。</p>
+
             <p className="leading-relaxed">次の命題は、円周を保つ関数が、鏡像の関係も保つことを示します。</p>
 
             <ContentBox type="proposition" title="Proposition 8.4-1 (単位円板の延長)">
@@ -79,6 +85,8 @@ export default function SchwarzReflectionPrinciple() {
             <ContentBox type="remark" title="境界値問題の鏡像法">
                 <p>静電気学では、接地した平面の前の点電荷の電場を、反対側に置いた逆符号の仮想の電荷で表します。鏡像の原理は、この「鏡像法」の正則関数版です。実軸上で実部が <InlineMath math="0" /> の調和関数を奇関数として延長する操作も、同じ考え方です。多角形領域への等角写像（シュワルツ＝クリストッフェルの公式）の導出でも、中心的な役割を果たします。</p>
             </ContentBox>
+            <p className="leading-relaxed">鏡像の原理は、境界での値の条件が、境界の外側での関数の姿まで決めてしまうことを示しています。正則関数の強い剛性が、ここにも現れています。</p>
+
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§8.4 のまとめ">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_2 } from '../figures/Figures';
 
 export default function InversionProblem() {
     return (
@@ -8,6 +10,8 @@ export default function InversionProblem() {
             <p className="leading-relaxed">積分 <InlineMath math="\displaystyle \int_0^x dt/\sqrt{1 - t^2}" /> は逆正弦関数ですが、扱いやすいのは逆関数の <InlineMath math="\sin" /> のほうです。アーベルとヤコビは、楕円積分でも逆関数を主役にするとよいことに気づきました。本節では、この発想を実軸上と複素数の範囲の両方で実現します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">逆関数を考える利点は、多価性が周期性に変わることにあります。積分の値が無限通りあるという不便さは、逆関数の側では「同じ値を繰り返す」という扱いやすい性質になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">実軸上の反転</h2>
             <p className="leading-relaxed"><InlineMath math="0 \le k < 1" /> のとき、<InlineMath math="F(\varphi, k)" /> は <InlineMath math="\varphi" /> の単調増加関数で、実数全体を実数全体へ写します。したがって逆関数がとれます。</p>
@@ -36,6 +40,8 @@ export default function InversionProblem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実軸の上では、周期は1つしか見えません。もう1つの周期は、変数を複素数にして初めて現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素数の範囲の反転</h2>
             <p className="leading-relaxed">変数を複素数にすると、積分の値は道の取り方に依存します。道を変えたときの値の差を<b>周期</b>と呼びます。まず、Legendreの曲線の周期を直接計算します。</p>
 
@@ -53,6 +59,8 @@ export default function InversionProblem() {
             </ContentBox>
             <p className="leading-relaxed">周期が2つあるので、逆関数は2方向に周期をもつと期待されます。次の定理は、この期待が一般に正しいことを示します。</p>
 
+            <p className="leading-relaxed">一般化して述べると、面の形と正則な微分形式という抽象的な言葉になりますが、内容は先ほどの計算と同じです。</p>
+
             <ContentBox type="theorem" title="Theorem 1.4-1 (楕円積分の反転定理)">
                 <p><InlineMath math="X" /> を種数 <InlineMath math="1" /> のコンパクトリーマン面、<InlineMath math="\omega" /> を <InlineMath math="0" /> でない正則1形式、<InlineMath math="\displaystyle \Lambda = \{\int_\gamma\omega : \gamma \text{ は閉曲線}\}" /> とする。このとき <InlineMath math="\Lambda" /> は格子で、次の写像は双正則である。</p>
                 <BlockMath math="X \to \mathbb{C}/\Lambda, \quad p \mapsto \int_{p_0}^p\omega \bmod \Lambda" />
@@ -69,12 +77,16 @@ export default function InversionProblem() {
             <ContentBox type="example" title="Example 1.4-2 (sn の2つの周期)">
                 <p>Theorem 1.4-1 を Proposition 1.4-2 の曲線に適用すると、<InlineMath math="x = \mathrm{sn}\,u" /> は <InlineMath math="\mathbb{C}" /> 全体の有理型関数に延長され、<InlineMath math="4K" /> と <InlineMath math="2iK'" /> を周期にもつ。実軸上の周期 <InlineMath math="4K" /> は Proposition 1.4-1 と一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<><InlineMath math="k=0.8" /> の <InlineMath math="\mathrm{sn}\,u" /> の実軸上のグラフと、周期平行四辺形。</>}>
+                <Fig1_4_2 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="逆にすると簡単になる理由">
                 <p>積分 <InlineMath math="u(x)" /> は、道の取り方で値が変わる多価関数です。無限通りの値の差は周期の整数結合ですから、逆関数 <InlineMath math="x(u)" /> の側ではそれが周期性になります。多価性という厄介な性質が、周期性という扱いやすい性質に変わるのです。第2章からは、この周期関数そのものを研究します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">楕円積分の逆関数は、2つの独立な周期をもつ関数でした。この二重周期性こそが、次章以降の主題になります。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

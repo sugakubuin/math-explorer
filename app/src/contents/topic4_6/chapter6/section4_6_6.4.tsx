@@ -9,6 +9,9 @@ export default function PullbackOfForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">1次形式の場合と同じように、高次の形式も、写像を使って値域側から定義域側へ移せます。写像が単射や全射である必要はありません。</p>
+            <p className="leading-relaxed">この性質は、ベクトル場にはない形式の大きな利点です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">引き戻し</h2>
 
             <ContentBox type="definition" title="Definition 6.4-1 (引き戻し)">
@@ -42,6 +45,8 @@ export default function PullbackOfForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">引き戻しが積と外微分の両方を保つので、座標表示の形式は、座標の式を代入して展開するだけで引き戻せます。計算は、ほとんど機械的に実行できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">最高次の形式</h2>
             <p className="leading-relaxed">同じ次元の場合、<InlineMath math="n" />-形式の引き戻しにはヤコビ行列式が現れます。</p>
 
@@ -56,6 +61,9 @@ export default function PullbackOfForms() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">絶対値がつかないことは、向きの情報が保たれていることを意味します。向きを逆にする写像で引き戻すと符号が変わるので、積分の理論では向きを指定する必要があります。</p>
+            <p className="leading-relaxed">極座標の例では、面積の形式の引き戻しに因子 <InlineMath math="r" /> が現れます。重積分の変数変換でおなじみの因子が、代入と展開だけで自然に得られることを確認してください。</p>
+
             <p className="leading-relaxed">多変数の積分の変数変換公式には <InlineMath math="|\det DF|" /> が現れました。微分形式の引き戻しは、絶対値のつかない <InlineMath math="\det DF" /> を自動的に与えます。向きを考えれば両者は一致します。これが第7章の積分の定義の根拠です。</p>
 
             <ContentBox type="example" title="Example 6.4-2 (部分多様体への制限)">
@@ -66,7 +74,7 @@ export default function PullbackOfForms() {
             <ContentBox type="remark" title="なぜ形式は引き戻せるのか">
                 <p>ベクトル場は、写像が単射や全射でないと移せません。形式は「移した先で測る」だけなので、どんな写像でも定義できます。コホモロジーが多様体の不変量になるのは、この自然さによります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">引き戻しは、部分多様体への制限や座標変換を、1つの操作で扱います。次節では、外微分とリー微分を結ぶ公式を導きます。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

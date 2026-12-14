@@ -72,6 +72,8 @@ export default function SphericalCoordinates() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">球座標は、点電荷の電場や球形の天体の重力のように、中心から見てどの向きも同じ問題に向いています。球対称な量は <InlineMath math="r" /> だけの関数になるので、3変数の問題が1変数の問題になります。なお、<InlineMath math="z" /> 軸の上では方位角が定まらないため、座標系の定義域から除かれています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">勾配と発散</h2>
 
             <p>
@@ -139,6 +141,8 @@ export default function SphericalCoordinates() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">発散の公式では、半径方向の項に <InlineMath math="r^2F_r" /> という組が現れます。半径 <InlineMath math="r" /> の球面の面積が <InlineMath math="r^2" /> に比例することに対応しています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">回転とラプラシアン</h2>
 

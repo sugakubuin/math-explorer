@@ -11,6 +11,8 @@ export default function SingularityClassification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">同じ「正則でない点」でも、近づいたときの関数の様子はさまざまです。値が有限にとどまる場合、無限に大きくなる場合、どちらでもなく激しく変動する場合があります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">孤立特異点とその分類</h2>
 
             <p>
@@ -45,6 +47,8 @@ export default function SingularityClassification() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">主要部がない、有限個の項からなる、無限に続く、という3つの場合に分けました。この区別を、関数の値の振る舞いから見分けることを考えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">特異点の判定</h2>
 

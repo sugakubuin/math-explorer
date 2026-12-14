@@ -9,6 +9,9 @@ export default function ProperConvexFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">値が <InlineMath math="-\infty" /> の点があると、最小化の問題は意味を失います。また、すべての点で <InlineMath math="+\infty" /> の関数も役に立ちません。このような例外を除いたものが、理論の対象となる関数です。</p>
+            <p className="leading-relaxed">そこで、扱う関数のクラスに名前を付けます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有効定義域と真の凸関数</h2>
             <p className="leading-relaxed">以下では <InlineMath math="f : \mathbb{R}^n \to [-\infty, +\infty]" /> とし、エピグラフが凸のとき凸関数と呼びます。</p>
 
@@ -34,6 +37,8 @@ export default function ProperConvexFunctions() {
             <p className="leading-relaxed">したがって、相対的内部の1点で有限な凸関数は真です。この事実は Chapter 6 の双対定理で使います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義域の端での値の定め方によって、閉であるかどうかが変わります。端の値を内部からの極限より大きくしても凸性は保たれますが、下半連続性は失われます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">閉真凸関数</h2>
             <p className="leading-relaxed">理論がもっともよく働くのは、次のクラスです。</p>
@@ -61,6 +66,8 @@ export default function ProperConvexFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">閉真凸関数は、下にあるアフィン関数の全体から復元できることが、後の共役の理論で示されます。本節のアフィン下界の定理は、その最初の一歩です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">関数の演算</h2>
             <p className="leading-relaxed">凸性は、次の操作で保たれます。とくに第3の下限をとる操作は、双対性の議論の中心になります。</p>

@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_5_2, Fig4_5_3 } from '../figures/Figures';
 
 export default function BoundaryAndSchwarzChristoffel() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">リーマンの写像定理は、領域の内部の対応だけを述べています。境界値問題に使うには、写像が境界でどう振る舞うかを知る必要があります。本節では、境界対応の定理、鏡像の原理、そして多角形領域への写像の公式を扱います。</p>
 
+            <p className="leading-relaxed">内部の対応を境界の対応へ広げます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">写像が境界まで連続に延びれば、境界で与えた条件を、写した先の境界の条件として扱えます。いつそれが可能かは、境界の形で決まります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">境界対応</h2>
             <p className="leading-relaxed">単純閉曲線（ジョルダン曲線）で囲まれた有界領域を<b>ジョルダン領域</b>といいます。</p>
@@ -55,6 +61,8 @@ export default function BoundaryAndSchwarzChristoffel() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">鏡像の原理は、写像の境界での振る舞いから、写像そのものの形を決める強力な道具です。境界が折れ線の場合には、具体的な公式が得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツ＝クリストッフェル変換</h2>
             <p className="leading-relaxed">上半平面から多角形の内部への写像は、積分で表せます。</p>
 
@@ -80,6 +88,10 @@ export default function BoundaryAndSchwarzChristoffel() {
                 <BlockMath math="f(z) = \int_0^z \frac{d\zeta}{\sqrt{1 - \zeta^2}} = \arcsin z" />
                 <p>となり、<InlineMath math="\mathbb{H}" /> は半帯状領域 <InlineMath math="\{|\mathrm{Re}\,w| < \pi/2, \mathrm{Im}\,w > 0\}" /> に写る。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.5-1" caption={<><InlineMath math="\arcsin z" /> による半帯状領域への写像。</>}>
+                <Fig4_5_2 />
+            </Figure>
             <p className="leading-relaxed">長方形の場合は、初等関数では表せない積分になります。</p>
 
             <ContentBox type="example" title="Example 4.5-3 (長方形と楕円積分)">
@@ -87,12 +99,16 @@ export default function BoundaryAndSchwarzChristoffel() {
                 <BlockMath math="f(z) = \int_0^z \frac{d\zeta}{\sqrt{(1-\zeta^2)(1-k^2\zeta^2)}}" />
                 <p>で、像は長方形である。これは第1種楕円積分で、逆関数は2重周期をもつ楕円関数になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.5-2" caption={<>上半平面から長方形への写像。</>}>
+                <Fig4_5_3 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="楕円関数への入口">
                 <p>長方形の写像の逆関数を鏡像の原理で繰り返し接続すると、平面全体の有理型関数が得られ、2つの方向の周期をもちます。こうして楕円関数は等角写像から自然に現れます。楕円関数論では、この2重周期性を出発点に理論を組み立てます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">境界の形から写像の振る舞いがわかるようになりました。次節では、基本的な写像を組み合わせて、具体的な領域を扱います。</p>
 
             <ContentBox type="note" title="§4.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

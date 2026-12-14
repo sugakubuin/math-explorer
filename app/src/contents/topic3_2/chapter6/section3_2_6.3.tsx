@@ -13,6 +13,9 @@ export default function PointAtInfinity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">平面の上で遠くへ向かう方向は無数にありますが、それらをすべて同じ1点に向かうとみなします。そうすると、遠方での振る舞いを、有限の点の場合と同じ言葉で述べられるようになります。</p>
+            <p className="leading-relaxed">そのための模型として、球面を使います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">リーマン球面</h2>
 
             <p>
@@ -47,6 +50,8 @@ export default function PointAtInfinity() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">球面という形にすると、無限遠点のまわりも他の点のまわりと同じように見えます。次に、この点の近くでの関数の性質を定義します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">無限遠点での正則性と特異性</h2>
 
@@ -111,6 +116,8 @@ export default function PointAtInfinity() {
                 <p className="mt-2">である。したがって <InlineMath math="f" /> の極は <InlineMath math="1" /> と <InlineMath math="-1" />（ともに単純極、主要部は <InlineMath math="(3/2)/(z - 1)" /> と <InlineMath math="(1/2)/(z + 1)" />）と <InlineMath math="\infty" /> である。<InlineMath math="g(w) = f(1/w) = 2/w + (2/w + 1)/(1/w^2 - 1) = 2/w + w(2 + w)/(1 - w^2)" /> であり、第2項は <InlineMath math="w = 0" /> で正則なので、<InlineMath math="\infty" /> は単純極で主要部に対応する多項式は <InlineMath math="Q(z) = 2z" /> である。Theorem 6.3-2 の分解 <InlineMath math="f = C + 2z + (3/2)/(z - 1) + (1/2)/(z + 1)" /> で、定数は <InlineMath math="C = 0" /> である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">無限遠点を含めて考えると、特異点が極だけの関数は有理関数に限られることがわかりました。関数の大域的な形が、特異点の情報だけで決まるのです。次の章では、特異点での情報を使って積分を計算します。</p>
 
             <p>
                 本節の要点をまとめます。

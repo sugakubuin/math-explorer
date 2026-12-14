@@ -44,6 +44,8 @@ export default function CurvilinearCoordinates() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">3つの座標のうち2つを固定して、残りの1つを動かすと、座標曲線が得られます。直交座標の座標曲線は座標軸に平行な直線ですが、一般の座標系では曲がった線になります。そのため、基準となる方向は点ごとに変わります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">自然基底・ラメ係数・直交曲線座標系</h2>
 
             <p>
@@ -87,6 +89,8 @@ export default function CurvilinearCoordinates() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">自然基底の長さは、一般には <InlineMath math="1" /> ではありません。ラメ係数は、座標の値を少し変えたときに点が実際にどれだけ動くかを表す換算率です。平面極座標の角度では、原点から遠いほどこの換算率が大きくなります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">線素と体積要素</h2>
 
@@ -132,6 +136,8 @@ export default function CurvilinearCoordinates() {
                 <p>自然基底が直交しない座標系では、線素は <InlineMath math="\displaystyle ds^2 = \sum_{i,j} g_{ij}\,du_i\,du_j" />（<InlineMath math="g_{ij} = (\partial\mathbf{r}/\partial u_i) \cdot (\partial\mathbf{r}/\partial u_j)" />）となり、交差項 <InlineMath math="du_i\,du_j" /> が現れます。この <InlineMath math="g_{ij}" /> を計量テンソルといいます。直交系は <InlineMath math="g_{ij}" /> が対角行列 <InlineMath math="\mathrm{diag}(h_1^2, h_2^2, h_3^2)" /> になる特別な場合です。曲面上の幾何では一般に直交座標がとれないため、計量テンソルを使った理論が必要になります。これは微分幾何で扱います。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">ラメ係数がわかれば、長さと体積はすぐに計算できます。残る課題は、勾配・発散・回転を曲線座標で表すことです。次節からは、円柱座標と球座標で具体的に求めます。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

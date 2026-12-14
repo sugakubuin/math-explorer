@@ -9,6 +9,8 @@ export default function RepresentationOfEllipticFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">多項式が <InlineMath math="z" /> から四則演算で作れるように、楕円関数はすべて <InlineMath math="\wp" /> と <InlineMath math="\wp'" /> から作れます。証明は、零点と極を数え上げ、同じ零点と極をもつ有理式を組み立てるという方針です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">偶の楕円関数</h2>
 
             <ContentBox type="lemma" title="Lemma 3.6-1 (半周期での位数)">
@@ -22,6 +24,8 @@ export default function RepresentationOfEllipticFunctions() {
                 </div>
             </ContentBox>
             <p className="leading-relaxed">したがって、偶の楕円関数の零点と極は、「半分」ずつに分けて数えられます。</p>
+
+            <p className="leading-relaxed">位数が偶数であることは、有理式で表すための必要条件になっています。<InlineMath math="\wp - \wp(c)" /> は、半周期で2位の零点をもつからです。</p>
 
             <ContentBox type="theorem" title="Theorem 3.6-1 (偶楕円関数の表示)">
                 <p>偶の楕円関数は、<InlineMath math="\wp" /> の有理式である。</p>
@@ -37,11 +41,15 @@ export default function RepresentationOfEllipticFunctions() {
             </ContentBox>
             <p className="leading-relaxed">具体的な作り方がそのまま証明になっています。</p>
 
+            <p className="leading-relaxed">具体的な関数で、実際に有理式を組み立ててみます。零点と極を調べることが出発点になります。</p>
+
             <ContentBox type="example" title="Example 3.6-1 (2倍角の関数)">
                 <p><InlineMath math="f(z) = \wp(2z)" /> は偶の楕円関数である。極は4つの点 <InlineMath math="0, \omega_j/2" /> でそれぞれ2位なので、分母は <InlineMath math="\displaystyle \prod(\wp - e_j) = (\wp')^2/4" /> である。具体的な式は5.3節で求める。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">偶関数の場合が片付けば、一般の場合は簡単です。奇関数は、<InlineMath math="\wp'" /> で割ると偶関数になるからです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般の楕円関数</h2>
 
@@ -58,6 +66,8 @@ export default function RepresentationOfEllipticFunctions() {
             </ContentBox>
             <p className="leading-relaxed">体の言葉でまとめると、楕円関数体の構造が代数的に記述できます。</p>
 
+            <p className="leading-relaxed">この記述は、有理関数の体に平方根を1つ付け加えた拡大という形をしています。代数学の言葉がそのまま適用できることがわかります。</p>
+
             <ContentBox type="corollary" title="Corollary 3.6-1 (楕円関数体の構造)">
                 <p>楕円関数体について次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} \mathcal{K}(\Lambda) &= \mathbb{C}(\wp, \wp') \\ &\cong \mathrm{Frac}\,\mathbb{C}[x, y]/(F) \end{aligned}" />
@@ -70,6 +80,8 @@ export default function RepresentationOfEllipticFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">代数的な関係式の存在は、加法公式などの具体的な恒等式を見いだす手がかりになります。どんな楕円関数も同じ土俵で扱えるのです。</p>
+
             <p className="leading-relaxed">とくに、任意の2つの楕円関数の間には、代数的な関係式があります。</p>
 
             <ContentBox type="example" title={<span>Example 3.6-2 (<InlineMath math="\wp''" /> の表示)</span>}>
@@ -80,7 +92,7 @@ export default function RepresentationOfEllipticFunctions() {
             <ContentBox type="remark" title="代数曲線の関数体">
                 <p>Corollary 3.6-1 は、解析的に定義した楕円関数の全体が、代数的に定義される3次曲線の有理関数の全体と一致することを述べています。コンパクトリーマン面が代数曲線であるという一般的な事実の、最も具体的な現れです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">楕円関数の体は、2つの生成元と1本の代数関係式で記述できました。超越的に見えた関数の世界が、代数の言葉で完全に書き表せたことになります。</p>
 
             <ContentBox type="note" title="§3.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

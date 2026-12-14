@@ -11,6 +11,8 @@ export default function MeanValueAndMaximumPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">平均値の性質を使うと、方程式を解かなくても、調和関数の多くの性質がわかります。正則関数で学んだコーシーの積分公式と同じように、内部の値が周りの値で決まるのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平均値定理</h2>
 
             <p className="leading-relaxed">
@@ -34,6 +36,8 @@ export default function MeanValueAndMaximumPrinciple() {
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">定理の意味をつかむために、平均値を実際に積分して、中心の値と比べます。</p>
 
             <p className="leading-relaxed">
                 具体的な関数で確かめます。
@@ -63,6 +67,8 @@ export default function MeanValueAndMaximumPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">平均という操作は、値をならす働きをもちます。そこから滑らかさが従いました。同じ事実は、内部で突出した値が現れないことも意味します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値原理と一意性</h2>
 
             <p className="leading-relaxed">
@@ -89,6 +95,8 @@ export default function MeanValueAndMaximumPrinciple() {
             <ContentBox type="example" title="Example 8.2-2 (鞍点と境界での最大値)">
                 <p>単位円板で <InlineMath math="u = x^2 - y^2" /> を考える。境界上では <InlineMath math="u = \cos 2\theta" /> なので、最大値 1 は <InlineMath math="(\pm 1, 0)" /> で、最小値 <InlineMath math="-1" /> は <InlineMath math="(0, \pm 1)" /> でとられる。原点では <InlineMath math="\nabla u = 0" /> だが、<InlineMath math="x" /> 方向には極小、<InlineMath math="y" /> 方向には極大の鞍点であり、極値ではない。調和関数の臨界点は、このように鞍点になる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">境界のデータから内部の解が定まることを確認します。</p>
 
             <p className="leading-relaxed">
                 最大値原理から、ディリクレ問題の解の一意性と安定性が従います。

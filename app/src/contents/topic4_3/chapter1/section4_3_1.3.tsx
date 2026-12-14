@@ -7,7 +7,11 @@ export default function ThirdKindIntegrals() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">前節の標準形への帰着では、分母に <InlineMath math="1 - nx^2" /> をもつ積分が残りました。これが第三種楕円積分です。本節では、その定義と基本的な値を調べ、3種類の違いを微分形式の特異点として整理します。</p>
 
+            <p className="leading-relaxed">分類の結果は、第10章で曲線の上の微分を扱うときにも現れます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">第三種の積分には、母数のほかに特性と呼ばれるもう1つのパラメータが現れます。分母が <InlineMath math="0" /> に近づくかどうかで積分の大きさが変わるので、このパラメータの範囲に注意します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義と特別な値</h2>
 
@@ -37,6 +41,8 @@ export default function ThirdKindIntegrals() {
             </ContentBox>
             <p className="leading-relaxed">特性が <InlineMath math="0" /> に近いときは、級数として第一種・第二種からの補正を読み取れます。</p>
 
+            <p className="leading-relaxed">特性と母数の関係によって、被積分関数の様子は大きく変わります。特性を小さいパラメータとみなせる場合には、項別の積分が有効な近似を与えます。</p>
+
             <ContentBox type="proposition" title="Proposition 1.3-2 (特性に関する展開)">
                 <p><InlineMath math="|n| < 1" />、<InlineMath math="0 < k < 1" /> で <InlineMath math="\displaystyle \Pi(n, k) = \sum_{m=0}^\infty n^mS_m" /> と展開でき、はじめの2項は次で与えられる。</p>
                 <BlockMath math="S_0 = K, \quad S_1 = \frac{K - E}{k^2}" />
@@ -55,6 +61,8 @@ export default function ThirdKindIntegrals() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">これまでは積分の形の違いとして3種類を区別しました。しかし置換の仕方を変えると、形は変わってしまいます。置換によらない区別の仕方を、複素解析の言葉で与えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分形式としての分類</h2>
             <p className="leading-relaxed">3種類の違いは、曲線 <InlineMath math="y^2 = (1 - x^2)(1 - k^2x^2)" /> の上の微分形式の特異点を見ると明確になります。</p>
@@ -86,7 +94,7 @@ export default function ThirdKindIntegrals() {
             <ContentBox type="remark" title="なぜ3種類で十分か">
                 <p>任意の有理型1形式は、第三種の微分で留数を打ち消し、第二種の微分で極の主要部を打ち消すと、最後に第一種の微分が残ります。楕円積分の3つの標準形への帰着は、この一般的な分解を、種数 <InlineMath math="1" /> の曲線で具体的に書いたものです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">3種類の積分の違いは、曲線の上の微分形式がもつ特異点の違いでした。解析的な性質で分類すると、置換に左右されない本質が見えます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_2 } from '../figures/Figures';
 
 export default function TopologicalManifolds() {
     return (
@@ -8,6 +10,9 @@ export default function TopologicalManifolds() {
             <p className="leading-relaxed">地球の表面は球面ですが、身の回りの狭い範囲は平面の地図で表せます。このように「局所的にはユークリッド空間と同じ」図形を、まとめて扱うための概念が多様体です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">多様体を考える動機は、曲がった空間の上でも微分や積分をしたいという点にあります。球面全体を1つの座標で表すことはできませんが、小さな部分ごとなら表せます。この事情を定義に取り込みます。</p>
+            <p className="leading-relaxed">たとえば球面は、2枚の地図で覆うことができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">位相多様体の3条件</h2>
             <p className="leading-relaxed">微積分は <InlineMath math="\mathbb{R}^n" /> の開集合の上で組み立てられています。各点の近くが <InlineMath math="\mathbb{R}^n" /> の開集合と同じ形をしていれば、局所的にはその道具を持ち込めるはずです。</p>
@@ -30,12 +35,20 @@ export default function TopologicalManifolds() {
                 <p>2本の直線 <InlineMath math="\mathbb{R} \times \{0\}" /> と <InlineMath math="\mathbb{R} \times \{1\}" /> で、<InlineMath math="x \ne 0" /> の点 <InlineMath math="(x,0)" /> と <InlineMath math="(x,1)" /> を同一視した商空間を考える。各点は直線の開区間と同相な近傍をもち、第二可算である。しかし2つの原点の近傍はつねに交わるので、ハウスドルフでない。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.1-1" caption={<>原点が2つある直線。</>}>
+                <Fig1_1_2 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、2つの直線が交わる例を見ます。</p>
+
             <ContentBox type="example" title="Example 1.1-3 (交差する2直線)">
                 <p>座標軸の和集合 <InlineMath math="\{xy = 0\}" /> は、原点で局所ユークリッドでない。原点の連結な近傍から原点を除くと4個の連結成分に分かれるが、<InlineMath math="\mathbb{R}" /> の区間から1点を除いても2個、<InlineMath math="\mathbb{R}^n" />（<InlineMath math="n \ge 2" />）の開球から1点を除くと1個にしかならないからである。</p>
             </ContentBox>
             <p className="leading-relaxed">ハウスドルフ性は極限の一意性を、第二可算性は「大きすぎない」ことを保証します。第二可算性は §1.5 の1の分割で本質的に使います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義の局所ユークリッド性が図形の局所的な形を指定し、残りの2つは全体としての病的な振る舞いを排除します。以下で出てくる例は、どの条件が何を防いでいるかを確かめるためのものです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">位相的な基本性質</h2>
             <p className="leading-relaxed">局所ユークリッド性から、<InlineMath math="\mathbb{R}^n" /> のよい性質が引き継がれます。</p>
@@ -68,7 +81,7 @@ export default function TopologicalManifolds() {
             <ContentBox type="remark" title="次元は定まるのか">
                 <p>同じ空間が、<InlineMath math="m \ne n" /> について <InlineMath math="m" /> 次元かつ <InlineMath math="n" /> 次元の多様体になることはありません。位相多様体でのこの事実（次元の位相不変性）の証明には、代数的トポロジーで学ぶホモロジーなどの道具が必要です。本科目で扱う滑らかな多様体については、微分を使って §1.3 で簡単に確かめられます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">この段階では、まだ微分はできません。位相多様体には、連続という概念しかないからです。次節以降で、座標を使って滑らかさを定める方法を整えます。</p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

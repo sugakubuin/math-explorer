@@ -18,9 +18,13 @@ export default function Determinant3x3() {
             {/* ──────────────────────────────
                  3次行列式とサラスの方法
             ────────────────────────────── */}
+            <p className="leading-relaxed">この節の目標は、3次の行列式を手早く正確に計算できるようになることです。あわせて、項の現れ方に規則があることを観察しておくと、のちに一般の次数へ拡張するときの助けになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">3次行列式とサラスの方法</h2>
 
             {/* Definition 4.2-1 */}
+            <p className="leading-relaxed">平面では行列式が面積を表しました。空間では、3本のベクトルが作る平行六面体の体積に対応する量があるはずです。前章で学んだスカラー三重積を成分で書き下すと、6つの項の和と差が現れます。これを3次の行列式の定義とします。</p>
+
             <ContentBox type="definition" title="Definition 4.2-1 （3次の行列式）">
                 <p>
                     <InlineMath math="3 \times 3" /> 行列 <InlineMath math="A = [a_{ij}]" /> の行列式は、次の式で定義される。
@@ -57,6 +61,8 @@ export default function Determinant3x3() {
                 <Fig4_2_1 />
             </Figure>
 
+            <p className="leading-relaxed">6つの項は、どれも各行と各列から成分を1つずつ選んだ積になっています。図の矢印は、その選び方を視覚的に覚えるためのものです。ただし、この斜めの覚え方は3次に限られ、4次以上の行列には使えないことに注意してください。</p>
+
             <p className="leading-relaxed">サラスの方法で、具体的に計算します。</p>
 
             {/* Example 4.2-1 */}
@@ -79,6 +85,8 @@ export default function Determinant3x3() {
                 <BlockMath math="|A| = 225 - 225 = 0" />
             </ContentBox>
 
+            <p className="leading-relaxed">公式の形を丸暗記するより、各行と各列から1つずつ選ぶという規則を意識すると、書き漏らしに気づきやすくなります。</p>
+
             <ContentBox type="note" title="Note">
                 <p>
                     この行列は、第2行から第1行を引くと <InlineMath math="(3, 3, 3)" />、第3行から第2行を引くと <InlineMath math="(3, 3, 3)" /> となり、
@@ -90,6 +98,8 @@ export default function Determinant3x3() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* Example 4.2-2 */}
+            <p className="leading-relaxed">計算を間違えにくくするには、プラスの3項とマイナスの3項を分けて書き出し、最後にまとめて引き算するのが確実です。成分に <InlineMath math="0" /> がある場合は、その成分を含む項が消えるので、手間が減ります。次の問題で、この点を確かめてください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">練習問題</h2>
 
             <ContentBox type="example" title="Example 4.2-2">
@@ -111,6 +121,8 @@ export default function Determinant3x3() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">3次の行列式は公式で直接計算できますが、項の個数は次数が上がると急激に増えます。4次では24項になり、書き下すのは現実的ではありません。次節では、大きな行列式を小さな行列式に分解して計算する方法を学びます。</p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="3 \times 3" /> 行列式には、斜めに掛ける「サラスの方法」が便利。</li>

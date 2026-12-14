@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_2 } from '../figures/Figures';
 
 export default function TangentSpaces() {
     return (
@@ -8,6 +10,8 @@ export default function TangentSpaces() {
             <p className="leading-relaxed">曲面の接平面は、曲面を <InlineMath math="\mathbb{R}^3" /> に置いて初めて意味をもつように見えます。しかし多様体は、外側の空間をもつとは限りません。そこで接ベクトルを、「関数をその方向に微分する操作」として内在的に定めます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">接ベクトルには、矢印という直観と、方向微分という働きの2つの面があります。外の空間がないと矢印は描けないので、働きのほうを定義に採用します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">導分としての接ベクトル</h2>
 
@@ -52,6 +56,8 @@ export default function TangentSpaces() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">アダマールの補題は、滑らかな関数を定数項と1次の部分に分ける道具です。導分に適用すると、定数は消え、1次の部分の係数の値だけが残ります。これが次元の計算の鍵です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">座標による基底</h2>
             <p className="leading-relaxed">チャート <InlineMath math="(U,\varphi)" />、局所座標 <InlineMath math="x^i" /> に対し、次の接ベクトルを考えます。</p>
 
@@ -63,6 +69,10 @@ export default function TangentSpaces() {
             <ContentBox type="example" title="Example 2.2-2 (極座標)">
                 <p>平面の極座標では、<InlineMath math="(\partial/\partial r)f = f_x\cos\theta + f_y\sin\theta" /> である。すなわち <InlineMath math="\partial/\partial r = \cos\theta\,\partial/\partial x + \sin\theta\,\partial/\partial y" /> となる。同様に <InlineMath math="\partial/\partial\theta = -r\sin\theta\,\partial/\partial x + r\cos\theta\,\partial/\partial y" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>極座標の座標ベクトル。</>}>
+                <Fig2_2_2 />
+            </Figure>
             <p className="leading-relaxed">これらが接空間の基底になります。</p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (接空間の基底)">
@@ -93,6 +103,8 @@ export default function TangentSpaces() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">座標ベクトルの変換則は、ヤコビ行列による線形変換です。成分の書き方は座標に依存しますが、接ベクトルそのものは座標によりません。この区別を意識することが大切です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">曲線の速度ベクトル</h2>
             <p className="leading-relaxed">接ベクトルは、曲線の速度としても表せます。開区間 <InlineMath math="I" /> から <InlineMath math="M" /> への滑らかな写像 <InlineMath math="\gamma" /> を曲線といい、<InlineMath math="0 \in I" />、<InlineMath math="\gamma(0) = p" /> とします。</p>

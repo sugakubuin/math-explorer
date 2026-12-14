@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function DistanceAndVolumeForm() {
     return (
@@ -22,6 +24,10 @@ export default function DistanceAndVolumeForm() {
                 <BlockMath math="L(c) = \int_0^{2\pi}\sin\theta_0\,dt = 2\pi\sin\theta_0" />
                 <p>赤道（<InlineMath math="\theta_0 = \pi/2" />）では <InlineMath math="2\pi" />、極に近づくと <InlineMath math="0" /> に近づく。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>球面の緯線。<InlineMath math="theta_0=\pi/3" /> の場合を示した。</>}>
+                <Fig1_2_1 />
+            </Figure>
             <p className="leading-relaxed">長さは、曲線の見かけのパラメータによらない量です。</p>
 
             <ContentBox type="proposition" title="Proposition 1.2-1 (再パラメータ化に対する不変性)">

@@ -9,6 +9,8 @@ export default function DifferentialForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">面を通過する流量は、面の2本の辺のベクトルから決まります。2本を入れ替えると面の向きが逆になり、符号が変わります。この性質をもつ量が微分形式です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">k次微分形式</h2>
             <p className="leading-relaxed">多重線形代数学で、交代 <InlineMath math="k" /> 形式の空間 <InlineMath math="\mathcal{A}^k(V)" /> と外積空間 <InlineMath math="\Lambda^kV^*" /> を同一視しました。この同一視では <InlineMath math="(\varphi^1 \wedge \cdots \wedge \varphi^k)(v_1, \ldots, v_k) = \det(\varphi^i(v_j))" /> です。</p>
 
@@ -22,6 +24,8 @@ export default function DifferentialForms() {
             <p className="leading-relaxed">微分形式は、交代的な <InlineMath math="(0,k)" /> 型テンソル場です。「滑らか」は、テンソル場として滑らかであることを意味します。したがって <InlineMath math="\Lambda^kT^*M" /> もベクトル束になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">交代性のため、同じベクトルを2回入れると値は <InlineMath math="0" /> になります。したがって、次元を超える次数の形式は、恒等的に <InlineMath math="0" /> になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">局所座標表示</h2>
             <p className="leading-relaxed">添字の増加列 <InlineMath math="I = (i_1 < \cdots < i_k)" /> に対し <InlineMath math="dx^I = dx^{i_1} \wedge \cdots \wedge dx^{i_k}" /> と書きます。</p>
@@ -38,6 +42,9 @@ export default function DifferentialForms() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">基底の個数は、次元と次数から決まる二項係数です。座標表示では、添字を小さい順に並べた基底だけを使うと、表し方が一意になります。</p>
+            <p className="leading-relaxed">3次元では、1次形式と2次形式がどちらも3個の成分をもつため、ベクトル解析では両方をベクトル場として扱っていました。</p>
+
             <p className="leading-relaxed">3次元の場合に、基底を書き下します。</p>
 
             <ContentBox type="example" title="Example 6.1-2 (3次元の場合)">
@@ -48,7 +55,7 @@ export default function DifferentialForms() {
             <ContentBox type="remark" title="向きをもつ面積">
                 <p>物理の流束は「面を通り抜ける量」で、面の向きを変えると符号が変わります。2-形式は、小さな面の切れ端に数を対応させる量として、この性質を最初から備えています。長さや面積の測り方（計量）を使わずに定義できる点が重要です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節で、積分される側の対象が定まりました。次節では、形式どうしの積を定義して、複雑な形式を単純な形式から組み立てます。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

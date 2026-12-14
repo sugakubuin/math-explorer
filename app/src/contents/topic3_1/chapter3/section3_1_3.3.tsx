@@ -15,6 +15,8 @@ export default function VectorLineIntegrals() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義と向き</h2>
 
+            <p className="leading-relaxed">力が一定で移動がまっすぐならば、仕事は力と変位の内積です。場所によって力が変わり、経路が曲がっている場合には、経路を短い区間に分けて内積を足し合わせます。この極限がベクトル場の線積分です。進行方向に直交する成分は、仕事をしません。</p>
+
             <p>
                 ベクトル場の線積分は、場と速度ベクトルの内積を積分したものです。
             </p>
@@ -74,6 +76,8 @@ export default function VectorLineIntegrals() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">計算の手順は共通です。曲線をパラメータで表し、場に代入し、速度との内積をとって、1変数の積分にします。経路が折れ線の場合には、辺ごとに計算して足し合わせます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">仕事・循環と評価</h2>
 
@@ -139,6 +143,8 @@ export default function VectorLineIntegrals() {
                 <p>質量 <InlineMath math="m" /> の質点が力 <InlineMath math="\mathbf{F}" /> を受けて運動方程式 <InlineMath math="m\mathbf{r}'' = \mathbf{F}(\mathbf{r})" /> に従って動くとき、<InlineMath math="\mathbf{F} \cdot \mathbf{r}' = m\mathbf{r}'' \cdot \mathbf{r}' = (d/dt)(m|\mathbf{r}'|^2/2)" /> です。両辺を積分すると、力がした仕事は運動エネルギーの変化に等しくなります。記号 <InlineMath math="d\mathbf{r}" /> は、曲線に沿った向きをもつ微小変位 <InlineMath math="\mathbf{r}'(t)\,dt" /> を表しています。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">値が経路によらない場では、線積分の計算はずっと簡単になります。どのような場がそうなるのかを、次節で調べます。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

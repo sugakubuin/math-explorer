@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function SubgradientsAndSubdifferential() {
     return (
@@ -8,6 +10,9 @@ export default function SubgradientsAndSubdifferential() {
             <p className="leading-relaxed">微分できる凸関数は、どの接平面よりも上にありました。この性質を逆に定義に使うと、尖った点でも「傾き」が定まります。傾きは1つとは限らず、集合になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最適化では、絶対値や最大値を含む、尖った点をもつ関数が自然に現れます。しかも最小点がその尖った点になることが少なくありません。微分を使わずに傾きを語る必要があります。</p>
+            <p className="leading-relaxed">それが劣勾配です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">劣勾配と劣微分</h2>
 
@@ -20,6 +25,10 @@ export default function SubgradientsAndSubdifferential() {
             <ContentBox type="example" title="Example 4.1-1 (絶対値の原点)">
                 <p><InlineMath math="f(x) = |x|" /> では、<InlineMath math="|z| \ge gz" /> がすべての <InlineMath math="z" /> で成り立つのは <InlineMath math="|g| \le 1" /> のときである。よって <InlineMath math="\partial f(0) = [-1,1]" /> となる。<InlineMath math="x > 0" /> では <InlineMath math="\partial f(x) = \{1\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>絶対値の劣勾配。</>}>
+                <Fig4_1_1 />
+            </Figure>
             <p className="leading-relaxed">劣勾配は、点 <InlineMath math="(x, f(x))" /> でエピグラフを下から支える超平面の傾きです。定義の条件は <InlineMath math="g" /> についての1次不等式の集まりなので、次の性質がわかります。</p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (閉凸性とグラフの閉性)">
@@ -36,6 +45,8 @@ export default function SubgradientsAndSubdifferential() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">劣勾配が <InlineMath math="0" /> を含むことは、その点が最小点であることを意味します。定義の不等式に <InlineMath math="g = 0" /> を代入すれば、すぐにわかります。この単純な事実が、後の最適性条件の中心です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">存在とコンパクト性</h2>
             <p className="leading-relaxed">劣勾配はいつ存在するでしょうか。定義域の相対的内部では必ず存在します。</p>
@@ -62,6 +73,9 @@ export default function SubgradientsAndSubdifferential() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">劣微分が空でないことは、支持超平面の定理から従います。エピグラフの境界の点を支える超平面が、垂直でなければ、その傾きが劣勾配になります。垂直になるのは定義域の端の場合です。</p>
+            <p className="leading-relaxed">劣勾配の集合の大きさは、その点でのグラフの尖り具合を表していると考えることができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値公式</h2>
             <p className="leading-relaxed">劣微分と方向微分は、支持関数の関係で結ばれます。</p>

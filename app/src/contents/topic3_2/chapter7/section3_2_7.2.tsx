@@ -13,6 +13,8 @@ export default function ResidueTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">コーシーの積分定理は特異点がない場合を、積分公式は特異点が1つの特別な場合を扱っていました。特異点がいくつあっても通用する一般的な公式を作るのが、この節の目標です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">留数定理</h2>
 
             <p>
@@ -54,6 +56,8 @@ export default function ResidueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">定理を使う手順は決まっています。まず特異点をすべて見つけ、次に積分路の内側にあるものを選び、それぞれの留数を求めて足し合わせます。外側の特異点は積分の値に影響しません。</p>
+
             <p>
                 留数を求めれば、周回積分は掛け算と足し算だけで計算できます。
             </p>
@@ -77,6 +81,8 @@ export default function ResidueTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">留数定理は、局所的な量である留数を集めると、大域的な量である周回積分が得られることを述べています。この視点を無限遠点にまで広げると、さらに便利な公式が現れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">留数の和と無限遠点</h2>
 

@@ -9,6 +9,8 @@ export default function PermutationDeterminant() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">この節の内容は、計算の技術というより理論の土台にあたります。まず、成分の選び方を数学の言葉で表すところから始めます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">置換とその符号</h2>
             <p className="leading-relaxed"><InlineMath math="3 \times 3" /> の行列式の6つの項は、各行・各列から成分を1つずつ選んだ積でした。選び方を表すのが置換です。</p>
 
@@ -76,6 +78,8 @@ export default function PermutationDeterminant() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">定理の証明では、行番号を1つ固定して、その行からどの列の成分を選んだかで項を分類しました。分類した各グループが、ちょうど成分と余因子の積になります。どの行を固定しても同じ和を分けているだけなので、展開の結果は行の選び方によりません。</p>
+
             <p className="leading-relaxed">行と列の役割を入れ替えられることも、公式から読み取れます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.4-1 (列についての公式)">
@@ -95,6 +99,8 @@ export default function PermutationDeterminant() {
             <ContentBox type="remark" title="定義の選び方">
                 <p>多くの教科書は、置換の和 <InlineMath math="D(A)" /> を行列式の定義とします。計算には余因子展開や掃き出し法が便利で、理論には置換の公式が便利です。項は <InlineMath math="n!" /> 個あるので、大きな行列の計算にこの公式を直接使うことはありません。置換と符号は、群論の対称群と交代群で改めて扱います。</p>
             </ContentBox>
+            <p className="leading-relaxed">置換の公式は、項の個数が階乗になるため数値計算には向きません。一方で、すべての成分が対等に扱われる形をしているので、行列式の性質を証明するのに適しています。次節では、この性質を整理して計算に活用します。</p>
+
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">

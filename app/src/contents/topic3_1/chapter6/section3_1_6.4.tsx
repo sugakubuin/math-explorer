@@ -38,6 +38,8 @@ export default function SolidAngleAndInverseSquare() {
                 <Fig6_4_1 />
             </Figure>
 
+            <p className="leading-relaxed">定義の被積分関数は、面積要素を原点からの距離の2乗で割り、法線と位置ベクトルのなす角の余弦を掛けた形です。遠い面ほど小さく見え、斜めから見た面ほど細く見えることを表しています。</p>
+
             <p>
                 立体角の幾何学的な意味は、平面角との類推で理解できます。
             </p>
@@ -48,6 +50,8 @@ export default function SolidAngleAndInverseSquare() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">立体角は、原点からの見え方で決まります。原点から出る半直線と1回だけ交わり、向きのそろった面ならば、同じ方向の範囲を覆う限り、遠くにあっても近くにあっても同じ値になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">逆二乗則の場の流束</h2>
 
@@ -88,6 +92,8 @@ export default function SolidAngleAndInverseSquare() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">証明では、原点のまわりの小さな球をくり抜いて、発散定理が使える領域を作ります。残った領域では発散が <InlineMath math="0" /> なので、外側の面の流束は、小さな球面の流束に等しくなります。小さな球面の流束は直接計算でき、半径によらず <InlineMath math="4\pi" /> です。</p>
+
             <p>
                 原点を囲む閉曲面の形によらず流束が <InlineMath math="4\pi" /> になるのは、どんな閉曲面も原点から見て空全体を覆っているからです。
             </p>
@@ -112,6 +118,9 @@ export default function SolidAngleAndInverseSquare() {
                 <p><InlineMath math="\mathbf{r}/r^3" /> の発散は原点以外で <InlineMath math="0" /> なのに、原点を囲む閉曲面の流束は <InlineMath math="4\pi" /> です。これは、湧き出しのすべてが原点の1点に集中していることを意味します。物理学ではこれを <InlineMath math="\mathrm{div}(\mathbf{r}/r^3) = 4\pi\delta(\mathbf{r})" /> と書き、<InlineMath math="\delta" /> をディラックのデルタ関数と呼びます。デルタ関数は通常の関数ではなく、測度や超関数として扱う必要があります。その厳密な取り扱いは測度論やフーリエ解析で学びます。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">特異点をもつ場に積分定理を使うときは、まず特異点を除いた領域で考えます。</p>
+            <p className="leading-relaxed">どの点が特異点かを、最初に確認してください。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

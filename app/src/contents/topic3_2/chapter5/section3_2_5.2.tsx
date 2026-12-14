@@ -11,6 +11,8 @@ export default function HolomorphicTheorems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これから示す定理には、実関数の世界に対応するものがありません。複素微分可能という条件が非常に強いために、局所的な性質が大域的な結論を引き起こすのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">モレラの定理</h2>
 
             <p>
@@ -66,6 +68,8 @@ export default function HolomorphicTheorems() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">次に目を向けるのは、複素平面全体で正則な関数です。定義域に境界がないので、評価式の半径をいくらでも大きくとれます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">リウヴィルの定理と代数学の基本定理</h2>
 
@@ -123,6 +127,8 @@ export default function HolomorphicTheorems() {
                 <p className="mt-2">である。共役な根の組をまとめると <InlineMath math="(z - 1 - i)(z - 1 + i) = (z - 1)^2 + 1 = z^2 - 2z + 2" />、<InlineMath math="(z + 1 - i)(z + 1 + i) = z^2 + 2z + 2" /> なので、実係数の範囲では <InlineMath math="z^4 + 4 = (z^2 - 2z + 2)(z^2 + 2z + 2)" /> と分解される。展開すると <InlineMath math="(z^2 + 2)^2 - 4z^2 = z^4 + 4" /> となり、確かに一致する。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">本節の定理は、いずれもコーシーの積分公式と高階導関数の公式という同じ源から得られました。とくに代数学の基本定理は、代数の主張が解析の道具で証明される印象深い例です。</p>
 
             <p>
                 本節の要点をまとめます。

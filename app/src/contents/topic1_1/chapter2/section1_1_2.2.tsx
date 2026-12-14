@@ -18,6 +18,8 @@ export default function MatrixOperations() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">和・差・スカラー倍</h2>
 
+            <p className="leading-relaxed">行列どうしの計算を定めていきます。和は型のそろった行列の間で、積は列の個数と行の個数がかみ合う行列の間で定義されます。どの場面でも、結果の型がどうなるかを先に確かめる習慣をつけると、計算の誤りを防げます。</p>
+
             <p>
                 行列の和・差およびスカラー倍（実数倍）は、ベクトルの場合と同様に、対応する成分ごとに計算します。
             </p>
@@ -131,6 +133,8 @@ export default function MatrixOperations() {
                 " />
             </ContentBox>
 
+            <p className="leading-relaxed">積の計算では、左の行列の行と、右の行列の列を1組ずつ取り出して内積をとります。結果の行の数は左の行列から、列の数は右の行列から受け継がれます。この規則は一見不思議ですが、1次式の代入を繰り返したときの係数の現れ方を、そのまま写したものです。</p>
+
             <h3 className="text-xl font-bold mt-10 mb-4">積の性質と非可換性</h3>
 
             <p>
@@ -191,6 +195,8 @@ export default function MatrixOperations() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">和とスカラー倍は数やベクトルと同じ感覚で扱えますが、積には注意が必要です。順序を入れ替えられないため、数の展開公式はそのままでは使えません。たとえば <InlineMath math="(A+B)^2" /> は <InlineMath math="A^2 + AB + BA + B^2" /> と書くのが正しい形です。</p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>和・差・スカラー倍</strong>: 成分ごとに計算する。</li>

@@ -13,6 +13,8 @@ export default function LegendreEquationsAndPolynomials() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">物理の問題では、解が球面のどの点でも有限であることが要求されます。この要求が、パラメータの値と解の形を強く制限し、多項式という扱いやすい解を選び出します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ルジャンドル方程式の解</h2>
 
             <p className="leading-relaxed">
@@ -76,6 +78,8 @@ export default function LegendreEquationsAndPolynomials() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">低次の多項式は漸化式から順に求められますが、次数が高くなると手間がかかります。また、積分を含む性質を調べるには、まとまった表示があると便利です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ロドリゲスの公式と直交性</h2>
 
             <p className="leading-relaxed">
@@ -138,6 +142,8 @@ export default function LegendreEquationsAndPolynomials() {
                 <BlockMath math="\int_{-1}^{1}P_1P_3\,dx = \frac{1}{2}(2 - 2) = 0" />
                 <p>である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">直交する多項式の列が得られたので、区間上の関数をこれらの一次結合で表すという考え方が自然に現れます。これは三角関数によるフーリエ展開と同じ発想です。</p>
 
             <p className="leading-relaxed">
                 ルジャンドル多項式は、球対称に近い物理系の解析で中心的な役割を果たします。

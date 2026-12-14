@@ -13,6 +13,8 @@ export default function AutonomousSystemEquilibrium() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解の式が得られない場合でも、まったく変化しない解、つまり定数の解は、代数方程式を解くだけで見つかります。そのまわりで何が起こるかを調べることが、系全体を理解する足がかりになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平衡点と線形化</h2>
 
             <p className="leading-relaxed">
@@ -55,6 +57,8 @@ export default function AutonomousSystemEquilibrium() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">非線形系を平衡点の近くで線形系に置き換えたので、次は線形系そのものの振る舞いを完全に把握します。2次元であれば、すべての場合を図に描けます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="2 \times 2" /> 線形系の相平面分類</h2>
 
             <p className="leading-relaxed">
@@ -78,6 +82,8 @@ export default function AutonomousSystemEquilibrium() {
                 <p>である（問題 2.4 と同様の計算）。よって <InlineMath math="z = P^{-1}x" /> の座標では、解は角速度 <InlineMath math="\beta" /> で回転しながら <InlineMath math="|z(t)| = e^{\alpha t}|z_0|" /> となる。<InlineMath math="\alpha \neq 0" /> ならスパイラル、<InlineMath math="\alpha = 0" /> なら <InlineMath math="z" /> 座標で円、元の座標で楕円を周期 <InlineMath math="2\pi/\beta" /> で回る周期解である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">定理の条件は、トレースと行列式を平面の座標と見ると、領域の分け方として理解できます。</p>
 
             <p className="leading-relaxed">
                 代表的な場合を、具体的な行列で確かめます。

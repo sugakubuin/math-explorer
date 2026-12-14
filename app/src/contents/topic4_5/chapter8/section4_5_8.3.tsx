@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_1 } from '../figures/Figures';
 
 export default function ProximalExamples() {
     return (
@@ -8,6 +10,10 @@ export default function ProximalExamples() {
             <p className="leading-relaxed">近接作用素が簡単な式で計算できることが、分割アルゴリズムが実用になる理由です。代表的な例をまとめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">近接作用素は、それ自体が最小化問題です。反復のたびに数値的に解いていては時間がかかります。実用になるのは、閉じた式や簡単な手順で求まる場合です。</p>
+            <p className="leading-relaxed">本節の公式は、統計、信号処理、機械学習で繰り返し現れるものです。どの関数が簡単に扱えるかを知っていることは、問題の定式化を選ぶときの重要な判断材料になります。</p>
+            <p className="leading-relaxed">分離できる関数、指示関数、2次関数、ノルムの順に、具体的な公式を確認していきます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">分離できる関数</h2>
             <p className="leading-relaxed">成分ごとの和は、成分ごとに解けます。</p>
@@ -32,7 +38,13 @@ export default function ProximalExamples() {
                 <p>となる。これを<b>ソフトしきい値処理（soft thresholding）</b>という。小さい成分は正確に <InlineMath math="0" /> になる。</p>
             </ContentBox>
 
+            <Figure label="Figure 8.3-1" caption={<>ソフトしきい値処理。</>}>
+                <Fig8_3_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">しきい値処理では、絶対値が小さい成分は <InlineMath math="0" /> になり、大きい成分は一定量だけ <InlineMath math="0" /> に近づきます。この性質のために、得られる解は多くの成分が <InlineMath math="0" /> になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">指示関数と2次関数</h2>
             <p className="leading-relaxed">指示関数の近接作用素は射影です。よく使う射影を挙げます。</p>
@@ -50,6 +62,8 @@ export default function ProximalExamples() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">射影は、多くの集合で簡単に計算できます。2次関数の場合には、連立1次方程式を解くことになります。係数行列が反復で変わらなければ、分解を一度だけ行って再利用できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルムの近接作用素</h2>
             <p className="leading-relaxed">分解定理を使うと、尖った関数の近接作用素も射影から求まります。</p>
@@ -77,7 +91,7 @@ export default function ProximalExamples() {
             <ContentBox type="remark" title="行列の場合">
                 <p>行列の特異値の和（核ノルム）の近接作用素は、特異値にソフトしきい値処理を行うことで得られます。低ランク行列の復元や、推薦システムの行列補完で中心的な役割を果たします。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">公式の表を手元にもっておくと、問題をどのように分割すればよいかが見えてきます。次節からは、これらを部品にしたアルゴリズムの収束を調べます。</p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

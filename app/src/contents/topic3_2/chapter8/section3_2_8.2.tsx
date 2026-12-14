@@ -13,6 +13,8 @@ export default function MobiusTransformations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">分子と分母が1次式という単純な形ですが、平行移動、回転、拡大、反転といった基本的な変換がすべてここに含まれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">メビウス変換と円円対応</h2>
 
             <p>
@@ -90,6 +92,8 @@ export default function MobiusTransformations() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ここまでで、メビウス変換が図形をどう写すかがわかりました。実際の問題では、与えられた領域を目的の領域に写す変換を作る必要があります。そのための道具を整えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">複比と不動点</h2>
 

@@ -11,6 +11,8 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">手順の発想は単純です。解を係数が未知の級数とおき、方程式に代入して、同じ次数の項どうしを比べます。ただし、そうして得た級数が収束しなければ解とは呼べないので、収束の保証が理論の中心になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">べき級数解の定義と収束</h2>
 
             <p className="leading-relaxed">
@@ -78,6 +80,8 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">収束の保証が得られたので、実際の計算に移ります。漸化式が何項おきの関係になるかによって、偶数次と奇数次の係数が別々に決まることがあります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">係数の逐次決定と具体例</h2>
 

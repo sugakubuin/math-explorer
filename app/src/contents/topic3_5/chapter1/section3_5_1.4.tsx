@@ -11,6 +11,8 @@ export default function BesselEquationsAndFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベッセル方程式は原点に確定特異点をもつので、前節までの理論がそのまま適用できます。指標は次数の正負2つになり、差が整数かどうかで第2の解の扱いが分かれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ベッセル方程式の解の構成</h2>
 
             <p className="leading-relaxed">
@@ -78,6 +80,8 @@ export default function BesselEquationsAndFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">級数の形で定義した関数は、値を1つずつ計算するだけでは性質が見えません。項別に微分したり積分したりすると、次数の異なる関数を結ぶ関係式や直交性が導けます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">漸化式・直交性と応用</h2>
 

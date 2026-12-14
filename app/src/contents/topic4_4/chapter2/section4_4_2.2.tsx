@@ -9,6 +9,8 @@ export default function LaplaceMethod() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">指数の肩に大きな数が掛かると、被積分関数の値は場所によって桁違いになります。最大の点の付近が圧倒的に大きく、ほかの部分は全体に比べて無視できます。そのため、最大点の近くの情報だけで積分が近似できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ワトソンの補題</h2>
             <p className="leading-relaxed">まず、指数が <InlineMath math="-xt" /> という基本の場合を扱います。</p>
 
@@ -40,6 +42,8 @@ export default function LaplaceMethod() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ワトソンの補題は、原点の近くでの関数の展開が、積分の大きなパラメータでの展開に翻訳されることを述べています。原点での指数が低い項ほど、展開の主要な項になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ラプラスの方法</h2>
 
             <ContentBox type="theorem" title="Theorem 2.2-2 (ラプラスの方法)">
@@ -55,6 +59,8 @@ export default function LaplaceMethod() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">内点で最大の場合、ピークの幅は <InlineMath math="x^{-1/2}" /> の程度です。その範囲では、指数の肩を2次式で置き換えられます。こうしてガウス積分に帰着することが、右辺に円周率の平方根が現れる理由です。</p>
+
             <p className="leading-relaxed">最大点が端にあると、形が少し変わります。</p>
 
             <ContentBox type="proposition" title="Proposition 2.2-1 (端点で最大の場合)">
@@ -74,12 +80,14 @@ export default function LaplaceMethod() {
                 <p><InlineMath math="\displaystyle I_0(x) = \dfrac1\pi\displaystyle\int_0^\pi e^{x\cos\theta}d\theta" /> では、<InlineMath math="\cos\theta" /> は端点 <InlineMath math="\theta = 0" /> で最大になる。上の注意より次を得る。</p>
                 <BlockMath math="I_0(x) \sim \frac{e^x}{\sqrt{2\pi x}}" />
             </ContentBox>
+            <p className="leading-relaxed">端点で最大で、そこでの傾きが <InlineMath math="0" /> でない場合は、ピークの幅が <InlineMath math="x^{-1}" /> の程度になり、指数関数の積分に帰着します。どの場合かによって、<InlineMath math="x" /> のべきが変わることに注意してください。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="統計学への応用">
                 <p>ベイズ統計では、事後分布を最大点のまわりのガウス分布で近似する方法を、ラプラス近似と呼びます。データの数が <InlineMath math="x" /> の役割を果たします。1774年のラプラスの研究が、現代の計算手法の名前に残っています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ラプラスの方法は、最大点を見つけ、そのまわりで2次まで展開し、ガウス積分を行うという手順にまとめられます。次節では、この手順をガンマ関数の積分に適用します。</p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

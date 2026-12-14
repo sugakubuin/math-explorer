@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_2 } from '../figures/Figures';
 
 export default function HyperbolicDistanceAndGeodesics() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">長さの測り方が決まれば、2点間の距離と、それを実現する最短の曲線が定まります。本節では双曲距離の明示的な公式と測地線の形を求め、三角形の面積の公式を導きます。</p>
 
+            <p className="leading-relaxed">距離の公式、最短の曲線の形、三角形の面積という順に調べます。どれも、自己同型で図形を扱いやすい位置に移すのが基本の手法です。計算の多くは、一方の点を原点に置くことで簡単になります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">計量が定まると、曲線の長さが測れます。2点を結ぶ曲線は無数にありますが、その中で最も短いものを調べることで、この幾何における「直線」が何かがわかります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">双曲距離の公式</h2>
 
@@ -33,6 +39,8 @@ export default function HyperbolicDistanceAndGeodesics() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">距離が式で書けると、具体的な計算ができるようになります。次に、その距離を実現する曲線の形を決定します。</p>
+
             <p className="leading-relaxed">上の式は <InlineMath math="\delta = \tanh(d/2)" /> と書き直せます。次に最短曲線の形を調べます。</p>
 
             <ContentBox type="theorem" title="Theorem 6.4-2 (測地線)">
@@ -45,6 +53,10 @@ export default function HyperbolicDistanceAndGeodesics() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>単位円板の測地線。一般の場合を示した。</>}>
+                <Fig6_4_2 />
+            </Figure>
             <p className="leading-relaxed">上半平面では、測地線は実軸に直交する半円と半直線になります。</p>
 
             <ContentBox type="proposition" title="Proposition 6.4-1 (上半平面の距離)">
@@ -65,6 +77,8 @@ export default function HyperbolicDistanceAndGeodesics() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">直線にあたる測地線がわかったので、それを辺とする図形を考えます。最も基本的な三角形について、ユークリッド幾何との違いを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">三角形の面積</h2>
             <p className="leading-relaxed">双曲幾何では、三角形の内角の和は <InlineMath math="\pi" /> より小さく、不足分が面積になります。頂点が境界上にある場合（角は <InlineMath math="0" />）も含めて考えます。</p>
@@ -92,7 +106,7 @@ export default function HyperbolicDistanceAndGeodesics() {
             <ContentBox type="remark" title="曲面のタイル張り">
                 <p>内角の和が小さいので、双曲平面は1つの頂点に正八角形を8枚集めて敷き詰めることができます。この八角形の辺を貼り合わせると、種数 <InlineMath math="2" /> の曲面が得られます。ガウス＝ボンネの公式から面積は <InlineMath math="4\pi = -2\pi\chi" /> となり、位相と幾何が一致します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">双曲幾何では、平行線の公理が成り立たず、三角形の内角の和は2直角より小さくなります。正則関数の理論の中に、非ユークリッド幾何が現れているのです。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function TopologyOfConvexSets() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">最適化の定理の多くは、制約を内側で満たす点があるという仮定を必要とします。ところが等式制約があると、通常の意味の内部は空になります。そこで、内部の概念を次元に合わせて修正します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">閉包と内部</h2>
             <p className="leading-relaxed"><InlineMath math="C" /> の閉包を <InlineMath math="\overline{C}" />、内部を <InlineMath math="\mathrm{int}\,C" /> と書きます。</p>
 
@@ -38,6 +40,8 @@ export default function TopologyOfConvexSets() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">線分の原理は、内部の点と閉包の点を結ぶと、端を除いてすべて内部に入るという主張です。境界に少し触れるだけの点も、内側の点の近くから近似できることがわかります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アフィン包と相対的内部</h2>
             <p className="leading-relaxed">集合が実際に広がっている「平らな入れもの」を定めます。</p>
@@ -89,6 +93,8 @@ export default function TopologyOfConvexSets() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">相対的内部は、集合がどの空間に置かれているかによらない性質です。平面の中の円板を3次元空間に置いても、相対的内点は変わりません。この点が、通常の内部との大きな違いです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">相対的内部の計算規則</h2>
             <p className="leading-relaxed">相対的内点は、「どの方向からでも少し先まで延長できる点」として判定できます。</p>

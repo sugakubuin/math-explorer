@@ -20,9 +20,13 @@ export default function Determinant2x2() {
             {/* ──────────────────────────────
                  2次行列式
             ────────────────────────────── */}
+            <p className="leading-relaxed">この節では、2次の場合を取り上げて、定義と図形的な意味の両方を確かめます。ここで得た見方は、次節以降で扱う大きな行列式を理解するときの手がかりになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">2次行列式</h2>
 
             {/* Definition 4.1-1 */}
+            <p className="leading-relaxed">2元の連立1次方程式 <InlineMath math="ax + by = e" />、<InlineMath math="cx + dy = f" /> を解くと、解の分母に <InlineMath math="ad - bc" /> という同じ式が現れます。この値が <InlineMath math="0" /> かどうかで、解がただ1つに定まるかが決まります。そこで、この式を行列から取り出した量として名前を付けます。</p>
+
             <ContentBox type="definition" title="Definition 4.1-1 （2次の行列式）">
                 <p>
                     <InlineMath math="2 \times 2" /> 行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> に対して、
@@ -55,6 +59,8 @@ export default function Determinant2x2() {
             {/* ──────────────────────────────
                  幾何学的意味
             ────────────────────────────── */}
+            <p className="leading-relaxed">定義の式は、斜めに掛けて引くという覚えやすい形をしています。引く順序を逆にすると符号が変わってしまうので注意してください。また、2つの行が比例している行列では、値は <InlineMath math="0" /> になります。次に、この値の図形的な意味を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">幾何学的意味（符号付き面積）</h2>
 
             <p>
@@ -94,6 +100,8 @@ export default function Determinant2x2() {
                 <Fig4_1_1 />
             </Figure>
 
+            <p className="leading-relaxed">この定理の要点は、面積が絶対値として得られ、符号は2本のベクトルの並ぶ向きを表すことです。<InlineMath math="\mathbf{a}" /> から <InlineMath math="\mathbf{b}" /> へ反時計回りに回る配置なら正、時計回りなら負になります。</p>
+
             <p className="leading-relaxed">具体的な行列で、確かめます。</p>
 
             {/* Example 4.1-2 */}
@@ -113,6 +121,8 @@ export default function Determinant2x2() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">行列式が <InlineMath math="0" /> になるのは、平行四辺形がつぶれて面積をもたないときです。これは2本の列ベクトルが一次従属であることと同じです。1つの数値を計算するだけで、ベクトルの位置関係がわかるわけです。</p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="2 \times 2" /> 行列式は「たすき掛けの差」: <InlineMath math="ad - bc" />。</li>

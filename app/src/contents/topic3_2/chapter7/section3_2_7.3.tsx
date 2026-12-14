@@ -13,6 +13,8 @@ export default function ResidueApplicationsDetailed() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実数の積分を複素数の積分に作り替えるには、積分区間を閉曲線にする工夫が必要です。区間が1周分の角度なら単位円周への置き換えが、実数全体なら半円を付け足す方法が有効です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">三角関数の有理式の積分</h2>
 
             <p>
@@ -58,6 +60,8 @@ export default function ResidueApplicationsDetailed() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">三角関数の積分では、付け足す経路は不要で、置き換えだけで閉曲線上の積分になりました。実軸全体の積分では事情が違い、補った円弧の部分が極限で消えることを示さなければなりません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">実軸上の広義積分</h2>
 
@@ -150,6 +154,8 @@ export default function ResidueApplicationsDetailed() {
                 <p className="mt-2">を得る。次に <InlineMath math="ze^{iz}/(1 + z^2)" /> の <InlineMath math="i" /> での留数は <InlineMath math="ie^{-1}/(2i) = 1/(2e)" /> なので、<InlineMath math="\displaystyle \lim_{R \to \infty}\int_{-R}^{R} xe^{ix}/(1 + x^2)\,dx = 2\pi i/(2e) = \pi i/e" /> である。虚部をとると <InlineMath math="\displaystyle \lim_{R \to \infty}\int_{-R}^{R} x\sin x/(1 + x^2)\,dx = \pi/e" /> である（実部 <InlineMath math="\displaystyle \int_{-R}^{R} x\cos x/(1 + x^2)\,dx" /> は被積分関数が奇関数なので <InlineMath math="0" /> であり、整合している）。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">どの計算でも、閉曲線の選び方と、余分な経路の寄与を評価することが要点です。前者は特異点の配置から、後者は被積分関数の遠方での減り方から判断します。</p>
 
             <p>
                 本節の方法には、さらに多くの変形があります。

@@ -9,6 +9,9 @@ export default function ADMM() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つの項が別々の変数をもつようにすると、それぞれの部分問題は単純になります。変数の間の関係は、制約として残し、乗数と2次の罰則で少しずつ満たすようにします。</p>
+            <p className="leading-relaxed">分散して計算する場合にも、この分離の構造が役立ちます。各部分問題を別々の計算機で解き、乗数の更新で情報を調整できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">アルゴリズムの構成</h2>
             <p className="leading-relaxed"><InlineMath math="f \in \Gamma_0(\mathbb{R}^n)" />、<InlineMath math="g \in \Gamma_0(\mathbb{R}^m)" /> とし、<InlineMath math="Ax + Bz = c" /> のもとで <InlineMath math="f(x) + g(z)" /> を最小化します。</p>
 
@@ -25,6 +28,8 @@ export default function ADMM() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">各反復では、一方の変数、もう一方の変数、乗数の順に更新します。同時に解くのではなく交互に解くことが、部分問題を簡単にする鍵です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">収束定理</h2>
             <p className="leading-relaxed"><InlineMath math="\rho = 0" /> のラグランジュ関数 <InlineMath math="L_0" /> が鞍点をもつことを仮定します。</p>
@@ -50,6 +55,10 @@ export default function ADMM() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">収束の定理では、目的関数の値と制約の残差が最適な状態に近づくことが保証されます。行列の条件が弱いと、変数そのものは収束しないこともある点に注意してください。</p>
+            <p className="leading-relaxed">停止の判定には、制約の残差と反復の変化量の両方を使うのが一般的です。</p>
+            <p className="leading-relaxed">どちらも小さくなれば、解に近いと判断できます。実装では、許容誤差を事前に決めておきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ダグラス＝ラクフォード法との関係</h2>
             <p className="leading-relaxed"><InlineMath math="A = I" />、<InlineMath math="B = -I" />、<InlineMath math="c = 0" /> の場合、ADMMは前節の方法と同じものです。</p>
 
@@ -72,7 +81,7 @@ export default function ADMM() {
             <ContentBox type="remark" title="分散最適化">
                 <p>データを多数の計算機に分けて持つ場合、ADMMでは各計算機が自分の部分問題を解き、結果を集めて平均や射影を取ります。1回の通信で小さなベクトルを交換するだけで済むので、統計や機械学習の大規模計算で広く使われています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本章のアルゴリズムは、単調作用素の理論で統一的に理解できました。凸解析の道具が、実際の計算方法と直接結びついていることを確認してください。</p>
 
             <ContentBox type="note" title="§8.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

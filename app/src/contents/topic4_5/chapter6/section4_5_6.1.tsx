@@ -9,6 +9,9 @@ export default function FenchelPrimalAndDual() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">最小値を求める問題では、候補の点を見つければ上からの評価が得られます。一方、下からの評価を得るには、別の工夫が必要です。双対問題は、下からの評価を体系的に作る方法です。</p>
+            <p className="leading-relaxed">本節で、その作り方を説明します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">主問題と双対問題</h2>
             <p className="leading-relaxed">以下では、<InlineMath math="f" /> を <InlineMath math="\mathbb{R}^n" /> 上、<InlineMath math="g" /> を <InlineMath math="\mathbb{R}^m" /> 上の真凸関数、<InlineMath math="A" /> を <InlineMath math="m \times n" /> 行列とします。</p>
 
@@ -28,6 +31,8 @@ export default function FenchelPrimalAndDual() {
             <p className="leading-relaxed">双対問題の目的関数は凹関数なので、これも凸最適化の問題です。もとの問題が凸でなくても、同じ式で双対問題は定義できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">双対問題の変数は、もとの問題の制約の次元をもちます。変数が非常に多くても制約が少なければ、双対のほうがずっと小さな問題になることがあります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">弱双対定理</h2>
 
@@ -56,6 +61,9 @@ export default function FenchelPrimalAndDual() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">証明書があると、解の正しさを誰でも簡単に確かめられます。解を見つける手間と、確かめる手間は別のものです。数値計算では、2つの値の差が停止の基準になります。</p>
+            <p className="leading-relaxed">アルゴリズムを途中で打ち切っても、差を見れば誤差の上限がわかるので、実用上も便利です。</p>
+
             <p className="leading-relaxed">最小ノルム解の場合に、この条件を確かめます。</p>
 
             <ContentBox type="example" title="Example 6.1-2 (最小ノルム解の検証)">
@@ -66,7 +74,7 @@ export default function FenchelPrimalAndDual() {
             <ContentBox type="remark" title="下界を作るという考え方">
                 <p>最小値が <InlineMath math="3" /> であることを示すには、値 <InlineMath math="3" /> をとる点を挙げるだけでは足りません。どの点でも <InlineMath math="3" /> 以上であることの証明が必要です。双対問題の解は、その証明を与える「証拠」になっています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">弱双対は仮定なしに成り立つ不等式でした。次節では、2つの最適値が一致し、双対の解が存在するための条件を調べます。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function UniformizingMultivaluedFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまでは、定義域を平面の中に固定して、値が複数あることを受け入れてきました。発想を逆にして、値が1つに定まるように定義域の方を作り替えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">芽の空間</h2>
             <p className="leading-relaxed">同じ点の近くで一致する関数要素は、区別する必要がありません。</p>
 
@@ -19,6 +21,8 @@ export default function UniformizingMultivaluedFunctions() {
             <ContentBox type="example" title="Example 2.3-1 (芽と収束べき級数)">
                 <p>芽 <InlineMath math="[f]_a" /> は <InlineMath math="a" /> でのテイラー級数と1対1に対応する。したがって <InlineMath math="\mathcal{O}_a" /> は、正の収束半径をもつ <InlineMath math="z - a" /> のべき級数の環と同一視できる。<InlineMath math="1" /> における <InlineMath math="\sqrt{z}" /> の芽は2つある。</p>
             </ContentBox>
+            <p className="leading-relaxed">芽は、1点のごく近くでの関数の情報だけを取り出したものです。大きさをもつ定義域を忘れることで、比較が簡単になります。</p>
+
             <p className="leading-relaxed">すべての点の芽を集めて、位相を入れます。</p>
 
             <ContentBox type="definition" title="Definition 2.3-2 (芽の空間)">
@@ -44,6 +48,8 @@ export default function UniformizingMultivaluedFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">位相が入ったことで、芽の空間の中を動くという言い方ができるようになりました。曲線に沿って接続する操作を、この空間の言葉で言い直します。</p>
+
             <p className="leading-relaxed">解析接続は、この空間の道として表現できます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.3-1 (接続と持ち上げ)">
@@ -58,6 +64,8 @@ export default function UniformizingMultivaluedFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">空間全体は、あらゆる正則関数の芽を含む非常に大きなものです。1つの関数に対応する部分だけを取り出します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">解析関数の自然な定義域</h2>
             <p className="leading-relaxed">1つの芽から接続で到達できる芽の全体は、道でつながった部分です。</p>
@@ -85,6 +93,8 @@ export default function UniformizingMultivaluedFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">抽象的な空間ではありますが、各点の近くでは元の平面と同じように計算できます。</p>
+
             <p className="leading-relaxed">こうして「定義域を取り替える」という方針が実現しました。ただし2つの点が残っています。分枝点自身は <InlineMath math="X" /> に含まれないこと、そして <InlineMath math="X" /> の形が抽象的で見えにくいことです。</p>
 
             <ContentBox type="remark" title="次章の方針">

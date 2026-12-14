@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_6_1 } from '../figures/Figures';
 
 export default function ConformalMappingApplications() {
     return (
@@ -8,6 +10,8 @@ export default function ConformalMappingApplications() {
             <p className="leading-relaxed">具体的な領域を円板や上半平面に写すには、基本的な写像を組み合わせます。本節では典型的な部品を整理し、境界値問題と流れの問題に応用します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一般の領域について写像の存在は保証されましたが、応用で必要なのは具体的な式です。よく現れる形については、簡単な関数の組み合わせで書けます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本写像の組み合わせ</h2>
             <p className="leading-relaxed">部品は、メビウス変換、べき関数、指数関数とその逆、ジューコフスキー変換です。</p>
@@ -34,6 +38,10 @@ export default function ConformalMappingApplications() {
                 <BlockMath math="f(z) = \left(\frac{1+z}{1-z}\right)^2" />
                 <p>は <InlineMath math="U" /> から <InlineMath math="\mathbb{H}" /> への双正則写像である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.6-1" caption={<>上半円板から上半平面への写像。</>}>
+                <Fig4_6_1 />
+            </Figure>
             <p className="leading-relaxed">切れ目のある領域には、平方して移動し、平方根をとる手法が使えます。</p>
 
             <ContentBox type="example" title="Example 4.6-2 (切れ目のある上半平面)">
@@ -43,6 +51,8 @@ export default function ConformalMappingApplications() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">領域を写せるようになったので、その使い道を見ます。調和関数は座標変換で調和なままなので、簡単な領域で解いて引き戻すという方針が有効です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ディリクレ問題への応用</h2>
             <p className="leading-relaxed">Theorem 4.1-3 により、境界値が区分的に定数の問題は、上半平面の偏角で解けます。</p>
@@ -70,6 +80,8 @@ export default function ConformalMappingApplications() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">温度分布と同じ数学は、流体の運動にも現れます。速度ポテンシャルが調和関数になるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">流れの問題への応用</h2>
             <p className="leading-relaxed">非圧縮で渦なしの平面流は、正則な<b>複素速度ポテンシャル</b> <InlineMath math="\Omega" /> で表されます。実部の勾配が速度で、虚部が一定の曲線が流線です。</p>
 
@@ -94,7 +106,7 @@ export default function ConformalMappingApplications() {
             <ContentBox type="remark" title="数値的な等角写像">
                 <p>一般の多角形では、シュワルツ＝クリストッフェルの公式の点 <InlineMath math="x_k" /> を辺の長さから決める問題が残ります。これは非線形方程式で、通常は数値的に解きます。現在では専用のソフトウェアがあり、格子生成や電磁場の解析に使われています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">等角写像は、解けない形の領域の問題を、解ける形の問題に移し替える道具です。写像の構成と解の引き戻しという2段階の考え方を覚えておきましょう。</p>
 
             <ContentBox type="note" title="§4.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

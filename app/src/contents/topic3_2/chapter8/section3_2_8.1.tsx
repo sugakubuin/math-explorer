@@ -13,6 +13,8 @@ export default function ConformalMappingDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">導関数は、点の近くでの関数の1次近似を与えます。複素数の掛け算は回転と拡大の組み合わせなので、近似的には、すべての方向が同じ角度だけ回されます。これが角度が保たれる理由です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">角の保存</h2>
 
             <p>
@@ -64,6 +66,8 @@ export default function ConformalMappingDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">導関数が <InlineMath math="0" /> になる点では、1次の近似が消えてしまいます。そのため、次に現れる高次の項が写像の様子を決めます。次に、この場合を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">臨界点と等角写像</h2>
 
             <p>
@@ -96,6 +100,8 @@ export default function ConformalMappingDefinition() {
                 <p><InlineMath math="f(z) = z^2" /> は <InlineMath math="f'(0) = 0" /> で、<InlineMath math="0" /> は <InlineMath math="f" /> の2位の零点である。正の実軸 <InlineMath math="\gamma_1(t) = t" /> と正の虚軸 <InlineMath math="\gamma_2(t) = it" /> のなす角は <InlineMath math="\pi/2" /> である。像は <InlineMath math="f(\gamma_1(t)) = t^2" />（正の実軸）と <InlineMath math="f(\gamma_2(t)) = -t^2" />（負の実軸）であり、<InlineMath math="v_{\gamma_1} = 1" />、<InlineMath math="v_{\gamma_2} = -1" /> なので、像のなす角は <InlineMath math="\pi = 2 \cdot \pi/2" /> である。直角が平角に開かれる。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">ここまでは1点の近くだけを見てきました。次に、領域どうしを対応させる写像を考えます。</p>
 
             <p>
                 局所的な性質である等角性に対し、領域全体での1対1の対応を等角写像と呼びます。
@@ -139,6 +145,8 @@ export default function ConformalMappingDefinition() {
                 <p>Theorem 8.1-2 より、等角写像 <InlineMath math="f : U \to V" /> の逆写像 <InlineMath math="f^{-1} : V \to U" /> も正則な全単射、すなわち等角写像です。また連鎖律より、等角写像の合成は等角写像です。恒等写像も等角写像なので、等角同値は領域の間の同値関係になります。さらに Theorem 8.1-1 より、等角写像は各点で角度を保ちます。等角写像によって領域を扱いやすい形（たとえば単位円板や上半平面）に写せば、その上で解いた問題を逆写像で引き戻すことができます。§8.2 以降では、このような写像を具体的に構成します。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">角度という局所的な性質と、領域の対応という大域的な性質の両方が、ここでそろいました。</p>
 
             <p>
                 本節の要点をまとめます。

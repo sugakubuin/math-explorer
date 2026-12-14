@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_2 } from '../figures/Figures';
 
 export default function GammaFunctionBasics() {
     return (
@@ -8,6 +10,8 @@ export default function GammaFunctionBasics() {
             <p className="leading-relaxed">特殊関数とは、微分方程式や積分にくり返し現れ、固有の名前と詳しい性質が知られている関数のことです。その中で最も基本的なのが、階乗を複素数へ拡張するガンマ関数です。本節では、積分による定義と基本性質を確認します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">階乗は非負整数にしか定まりません。これを実数や複素数の変数へ滑らかに延長したいという要求が、ガンマ関数の出発点です。組合せ論だけでなく、確率論や数論の公式にも、この関数は繰り返し現れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラー積分による定義</h2>
             <p className="leading-relaxed">階乗 <InlineMath math="n!" /> は積分 <InlineMath math="\displaystyle\int_0^\infty t^ne^{-t}dt" /> で表せます。この積分は <InlineMath math="n" /> が整数でなくても意味をもつので、これを定義に採用します。</p>
@@ -35,6 +39,8 @@ export default function GammaFunctionBasics() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義の積分は、下端と上端の両方で広義積分になっています。下端では <InlineMath math="\mathrm{Re}\,s > 0" /> という条件が、上端では指数関数の急速な減衰が、収束を保証します。正則性は、積分記号の下で極限をとれることから従います。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">関数等式と階乗</h2>
 
@@ -71,12 +77,20 @@ export default function GammaFunctionBasics() {
                 <BlockMath math="\Gamma\left(n + \tfrac12\right) = \frac{(2n)!}{4^n\,n!}\sqrt{\pi}" />
             </ContentBox>
 
+            <Figure label="Figure 1.1-1" caption={<>実軸上の <InlineMath math="\Gamma(x)" />（<InlineMath math="x>0" />）。半整数での値。</>}>
+                <Fig1_1_2 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、積分の尺度を変えた例を見ます。</p>
+
             <ContentBox type="example" title="Example 1.1-3 (尺度を変えた積分)">
                 <p><InlineMath math="a > 0" /> に対し、<InlineMath math="u = at" /> と置換すると次を得る。ラプラス変換の基本公式である。</p>
                 <BlockMath math="\int_0^\infty t^{s-1}e^{-at}\,dt = \frac{\Gamma(s)}{a^s}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">尺度を変えた積分は、実用上とてもよく使う形です。指数関数とべき関数の積の積分が現れたら、変数を置き換えてガンマ関数の定義の形に直せないかを考えてください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ボーア＝モレルップの定理</h2>
             <p className="leading-relaxed">関数等式を満たす関数は、<InlineMath math="\Gamma" /> に周期 <InlineMath math="1" /> の関数を掛けても作れるので、無数にあります。階乗の補間として <InlineMath math="\Gamma" /> を選び出すのは、対数の凸性という条件です。</p>
@@ -104,7 +118,7 @@ export default function GammaFunctionBasics() {
             <ContentBox type="remark" title="ガウスの記号とパイ関数">
                 <p>ガウスは <InlineMath math="\Pi(s) = \Gamma(s+1)" /> という記号を使いました。こちらは <InlineMath math="\Pi(n) = n!" /> となって自然に見えます。現在の標準はルジャンドルによる <InlineMath math="\Gamma" /> の記号です。<InlineMath math="\displaystyle \Gamma(s) = \int_0^\infty t^se^{-t}\,dt/t" /> と書くと、掛け算に関して不変な測度 <InlineMath math="dt/t" /> が現れ、ずれの理由が見えてきます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の性質の中で、今後最も多く使うのは関数等式です。これを使えば、ある幅 <InlineMath math="1" /> の帯での値から、ほかのすべての値が決まります。次節では、この考えで定義域を複素平面全体に広げます。</p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

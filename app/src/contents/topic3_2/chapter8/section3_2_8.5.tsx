@@ -11,6 +11,8 @@ export default function RiemannMappingTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つの領域が等角同値かどうかを調べるには、片方の領域の自己等角写像がどれだけあるかを知ることが役立ちます。同値な写像どうしは、自己等角写像の分だけの違いをもつからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">単位円板の自己等角写像</h2>
 
             <p>
@@ -55,6 +57,8 @@ export default function RiemannMappingTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">単位円板の対称性がわかったので、次は一般の領域を考えます。どのような領域が単位円板に写せるのかという問いに、驚くほど簡潔な答えがあります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">リーマンの写像定理</h2>
 
             <p>
@@ -65,6 +69,8 @@ export default function RiemannMappingTheorem() {
                 <p>等角写像 <InlineMath math="f : \mathbb{C} \to \mathbb{D}" /> があったとすると、<InlineMath math="f" /> は整関数で <InlineMath math="|f| < 1" /> を満たすので、リウヴィルの定理（Theorem 5.2-2）より定数である。これは <InlineMath math="f" /> が全単射であることに反する。したがって <InlineMath math="\mathbb{C}" /> は単連結であるにもかかわらず、<InlineMath math="\mathbb{D}" /> と等角同値でない。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">例が示すように、複素平面全体だけは、有界な領域に写すことができません。その理由はリウヴィルの定理にあります。</p>
 
             <p>
                 この例外を除けば、単連結領域はすべて単位円板と等角同値です。
@@ -96,6 +102,8 @@ export default function RiemannMappingTheorem() {
                 <p>上半平面 <InlineMath math="H" /> から <InlineMath math="\mathbb{D}" /> への等角写像で <InlineMath math="i" /> を <InlineMath math="0" /> に写すものは、ケイリー変換と Theorem 8.5-1 より <InlineMath math="f(z) = e^{i\theta}(z - i)/(z + i)" /> の形である。<InlineMath math="f'(z) = e^{i\theta} \cdot 2i/(z + i)^2" /> なので <InlineMath math="f'(i) = e^{i\theta} \cdot 2i/(2i)^2 = e^{i\theta}/(2i) = -ie^{i\theta}/2" /> であり、これが正になるのは <InlineMath math="e^{i\theta} = i" /> のときである。よって <InlineMath math="f(z) = i(z - i)/(z + i)" /> である。また、帯 <InlineMath math="\{0 < \mathrm{Im}\, z < \pi\}" /> は <InlineMath math="e^z" /> により <InlineMath math="H" /> に写り（Example 8.1-4）、扇形 <InlineMath math="S_{\pi/n}" /> は <InlineMath math="z^n" /> により <InlineMath math="H" /> に写り（Proposition 8.3-1）、上半円板は <InlineMath math="((1 + z)/(1 - z))^2" /> により <InlineMath math="H" /> に写る（Example 8.3-3）。これらにケイリー変換を合成すると、いずれも <InlineMath math="\mathbb{D}" /> と等角同値であることが具体的に確かめられる。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">定理が保証するのは存在であり、写像の具体的な式までは教えてくれません。</p>
 
             <p>
                 最後に、リーマンの写像定理の意義と限界について述べます。

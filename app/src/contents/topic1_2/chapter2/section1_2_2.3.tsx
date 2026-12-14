@@ -26,6 +26,8 @@ export default function CompositeInverseDerivatives() {
                 「<InlineMath math="x" /> に対する <InlineMath math="u" /> の変化率」と「<InlineMath math="u" /> に対する <InlineMath math="y" /> の変化率」の掛け算で表現できます。
             </p>
 
+            <p className="leading-relaxed">たとえば、半径が時間とともに大きくなる円の面積を考えると、面積は半径の関数で、半径は時間の関数です。面積が時間に対してどれだけ速く増えるかは、2つの変化の速さを掛けることで求まります。</p>
+
             <ContentBox type="theorem" title="Theorem 2.3-1 （連鎖律：Chain Rule）">
                 <p>
                     関数 <InlineMath math="u = g(x)" /> が <InlineMath math="x" /> で微分可能であり、関数 <InlineMath math="y = f(u)" /> が <InlineMath math="u" /> で微分可能であるとき、
@@ -72,6 +74,8 @@ export default function CompositeInverseDerivatives() {
                 <BlockMath math="\begin{aligned} \frac{dy}{dx} &= \frac{dy}{du} \cdot \frac{du}{dx} \\ &= 5u^4 \cdot (6x) \\ &= 5(3x^2 + 1)^4 \cdot 6x \\ &= 30x(3x^2 + 1)^4 \end{aligned}" />
             </ContentBox>
 
+            <p className="leading-relaxed">合成関数の微分では、外側の関数を微分してから、内側の関数の導関数を掛けます。内側の導関数を掛け忘れるのが、最もよくある誤りです。展開してから微分することもできますが、指数が大きいほど、連鎖律の方がはるかに速く計算できます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -83,6 +87,8 @@ export default function CompositeInverseDerivatives() {
                 関数 <InlineMath math="y = f(x)" /> が単調増加（または減少）の場合、<strong>逆関数</strong> <InlineMath math="x = f^{-1}(y)" /> を持ちます。
                 逆関数のグラフは元のグラフを直線 <InlineMath math="y=x" /> で折り返したものなので、その接線の傾きも逆数になります。
             </p>
+
+            <p className="leading-relaxed">指数関数の逆が対数関数であるように、すでに知っている関数の逆として定義される関数は少なくありません。そのような関数は、元の関数の導関数を使って微分できます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.3-2 （逆関数の微分法則）">
                 <p>
@@ -246,6 +252,8 @@ export default function CompositeInverseDerivatives() {
                     点 <InlineMath math="(3, 4)" /> においては、<InlineMath math="y' = -\frac{3}{4}" /> となる。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">得られた傾きは、原点と点を結ぶ半径の傾き <InlineMath math="\frac{4}{3}" /> と掛けると <InlineMath math="-1" /> になります。円の接線は半径に直交する、という図形の性質と一致しており、計算の確かめになります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

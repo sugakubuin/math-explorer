@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_3 } from '../figures/Figures';
 
 export default function StirlingFormula() {
     return (
@@ -8,6 +10,8 @@ export default function StirlingFormula() {
             <p className="leading-relaxed">大きな階乗を直接計算するのは大変です。スターリングの公式は、<InlineMath math="n!" /> の大きさを初等関数で近似します。ラプラスの方法を使うと短く証明でき、さらに精密な展開も得られます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">階乗は非常に速く増大します。大きさの程度を知りたいだけなら、すべての積を計算する必要はありません。<InlineMath math="x" /> のべきと指数関数を使った式で、相対誤差の小さい近似が得られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">主要項</h2>
 
@@ -32,6 +36,8 @@ export default function StirlingFormula() {
             <p className="leading-relaxed">この誤差の項まで含めて、展開できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">主要項の相対誤差は、ほぼ <InlineMath math="1/(12x)" /> の大きさです。したがって、引数が大きくなるほど相対的には正確になります。ただし、差そのものは大きくなるので、比で近似していることを忘れないでください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ビネの公式と精密化</h2>
             <p className="leading-relaxed">主要項からのずれを、次の関数で表します。</p>
@@ -83,12 +89,19 @@ export default function StirlingFormula() {
             <ContentBox type="example" title="Example 2.3-3 (補正した近似)">
                 <p><InlineMath math="\log 10!" /> の近似に <InlineMath math="1/(12\cdot 10)" /> を加えると、<InlineMath math="\sqrt{20\pi}(10/e)^{10}e^{1/120} \approx 3628810" /> となる。相対誤差は約 <InlineMath math="3\times10^{-6}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<><InlineMath math="n!" /> とスターリングの近似の比。</>}>
+                <Fig2_3_3 />
+            </Figure>
+            <p className="leading-relaxed">組合せの数や確率を評価するときは、階乗の対数をとった形がよく使われます。積と商が和と差になり、大きな項どうしの打ち消し合いを見通しよく計算できるからです。</p>
+            <p className="leading-relaxed">精度がどこまで必要かに応じて、主要項だけを使うか、補正項を加えるかを選びます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="統計力学のエントロピー">
                 <p>統計力学では、<InlineMath math="N" /> 個の粒子の配置の数に <InlineMath math="N!" /> が現れます。<InlineMath math="N" /> がアボガドロ数の程度なので、<InlineMath math="\log N! \approx N\log N - N" /> という近似で十分です。ボルツマンのエントロピーの計算は、この公式に支えられています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">スターリングの公式は、漸近解析の方法が具体的な成果を生む典型例です。次節では、指数が純虚数や複素数になる場合へ、方法を拡張します。</p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

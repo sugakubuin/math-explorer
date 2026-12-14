@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1 } from '../figures/Figures';
 
 export default function BetaFunction() {
     return (
@@ -8,6 +10,8 @@ export default function BetaFunction() {
             <p className="leading-relaxed">ガンマ関数と並んで、オイラーはもう1つの積分を調べました。有界な区間上の積分で定まるベータ関数です。多くの定積分がベータ関数に帰着し、さらにガンマ関数で書けます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">被積分関数は、区間の両端でべき関数のようにふるまいます。2つの指数の実部が正であるという条件は、両端の積分が収束するための条件です。変数を <InlineMath math="1 - t" /> に置き換えれば、2つの指数の役割が入れ替わることもわかります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラーのベータ積分</h2>
 
@@ -19,6 +23,10 @@ export default function BetaFunction() {
             <ContentBox type="example" title="Example 1.3-1 (簡単な値)">
                 <p><InlineMath math="B(p, 1) = 1/p" /> である。また <InlineMath math="\displaystyle B(2, 3) = \displaystyle\int_0^1t(1-t)^2dt = 1/12" /> となる。<InlineMath math="t" /> を <InlineMath math="1-t" /> に置き換えると、対称性 <InlineMath math="B(p,q) = B(q,p)" /> がわかる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<><InlineMath math="B(2,3)" /> の被積分関数。</>}>
+                <Fig1_3_1 />
+            </Figure>
             <p className="leading-relaxed">置換を行うと、ベータ関数はさまざまな姿をとります。</p>
 
             <ContentBox type="proposition" title="Proposition 1.3-1 (別の積分表示)">
@@ -34,6 +42,8 @@ export default function BetaFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">別の表示を知っていると、与えられた積分がベータ関数に帰着するかを見抜きやすくなります。三角関数のべきの積、有理式の半直線上の積分などは、見かけが違っても同じ関数です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガンマ関数との関係</h2>
             <p className="leading-relaxed">ベータ関数は、ガンマ関数で完全に表せます。</p>
@@ -61,6 +71,8 @@ export default function BetaFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">この関係式の証明では、2つのガンマ関数の積を平面の上の積分とみて、変数を取り替えます。1変数の積の問題を2変数の積分に直すという方法は、ガウス積分の計算でも使われた考え方です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">三角関数の積分と体積</h2>
 
@@ -100,12 +112,14 @@ export default function BetaFunction() {
                 <p><InlineMath math="u = x^4" /> と置換すると、次の値が得られる。</p>
                 <BlockMath math="\int_0^1\frac{dx}{\sqrt{1 - x^4}} = \frac14B\left(\tfrac14, \tfrac12\right) \approx 1.3110" />
             </ContentBox>
+            <p className="leading-relaxed">このように、ベータ関数を経由すると、個別には難しい定積分が、ガンマ関数の値として統一的に表されます。値が初等的に書けない場合でも、ガンマ関数の性質を使って比較や変形ができます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="確率論のベータ分布">
                 <p>被積分関数を <InlineMath math="B(p,q)" /> で割ったものは、区間 <InlineMath math="[0,1]" /> 上の確率密度になります。これがベータ分布で、確率や割合の不確かさを表すのに使われます。ベイズ統計では、二項分布の観測に対して分布の形が保たれるという便利な性質をもちます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の流れは、積分を定義し、置換で形を変え、ガンマ関数に帰着させるというものでした。次節では、ガンマ関数の値どうしを結ぶ、より深い公式を調べます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

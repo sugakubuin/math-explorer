@@ -7,7 +7,11 @@ export default function InfiniteProducts() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">多項式は、零点を使って1次式の積に分解できます。整関数は無限個の零点をもちうるので、同じことをするには無限個の積が必要です。本節では、無限積の収束を定義し、級数の収束と結びつけます。</p>
 
+            <p className="leading-relaxed">数の場合の定義と判定法を整えてから、関数の場合へ進みます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">多項式の因数分解は、零点の情報から関数を組み立て直す操作と見ることができます。同じことを整関数で行うには、無限個の因子の積に意味を与えなければなりません。和の場合の級数にあたる理論を、積について作ります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">無限積の収束</h2>
             <p className="leading-relaxed">単純に部分積の極限と定めると、<InlineMath math="0" /> への収束という不都合な場合が混じります。</p>
@@ -37,6 +41,8 @@ export default function InfiniteProducts() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">収束の定義と、級数との関係がわかりました。級数と同じように、順序を気にせず扱える収束の概念があると便利です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">絶対収束</h2>
             <p className="leading-relaxed">順序を入れ替えても値が変わらないための条件を考えます。</p>
@@ -68,6 +74,8 @@ export default function InfiniteProducts() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">数の無限積の性質がそろったので、因子を関数に取り替えます。目標は、積で定めた関数が正則になり、その零点が各因子の零点の集まりになることです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">正則関数の無限積</h2>
             <p className="leading-relaxed">関数を因子とする積では、広義一様収束が必要です。</p>
 
@@ -97,7 +105,7 @@ export default function InfiniteProducts() {
             <ContentBox type="remark" title="オイラー積">
                 <p>素数 <InlineMath math="p" /> にわたる積 <InlineMath math="\displaystyle \prod_p (1 - p^{-s})^{-1}" /> は、実部が <InlineMath math="1" /> より大きい <InlineMath math="s" /> で絶対収束し、ゼータ関数 <InlineMath math="\displaystyle \sum n^{-s}" /> に等しくなります。素因数分解の一意性を解析的に表した式です。絶対収束する積は零にならないので、この範囲でゼータ関数は零点をもたないことがわかります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">無限積の収束は、対数をとることで級数の収束に帰着できました。次節では、この理論を使って、指定した零点をもつ整関数を作ります。</p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

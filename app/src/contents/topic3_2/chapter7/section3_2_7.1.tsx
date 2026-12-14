@@ -11,6 +11,8 @@ export default function ResidueDefinitionAndCalculation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">特異点を囲む円周上で関数を積分すると、ローラン展開を項ごとに積分できます。このとき、ほとんどの項の積分は <InlineMath math="0" /> になり、生き残るのは1つの項だけです。その係数さえわかれば積分が求まるので、これを効率よく取り出す方法を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">留数の定義</h2>
 
             <p>
@@ -39,6 +41,8 @@ export default function ResidueDefinitionAndCalculation() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義に従えば、留数はローラン展開を書き下して読み取ります。しかし展開全体を求めるのは、しばしば必要以上の作業です。特異点が極の場合には、極限や微分の計算で目的の係数だけを直接取り出せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極における留数の計算公式</h2>
 
@@ -99,6 +103,8 @@ export default function ResidueDefinitionAndCalculation() {
                 <p className="mt-2">である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">単純極では分母の微分を使う公式が手軽で、高位の極では微分の公式か展開の直接計算を使います。特異点の種類を先に見分けてから方法を選ぶと、計算の見通しがよくなります。</p>
 
             <p>
                 本節の要点をまとめます。

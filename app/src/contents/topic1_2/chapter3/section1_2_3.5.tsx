@@ -21,6 +21,8 @@ export default function IntegrationByParts() {
                 被積分関数を2つの関数の積 <InlineMath math="f'(x)g(x)" /> と見なして、一方を積分し、もう一方を後で微分する、という手順を踏みます。
             </p>
 
+            <p className="leading-relaxed">積の微分法則は <InlineMath math="(fg)' = f'g + fg'" /> でした。両辺を積分すると、2つの積分の和が <InlineMath math="fg" /> になります。つまり、片方の積分が計算できれば、もう片方も分かります。部分積分は、難しい積分を、より易しい積分に取り替える方法です。</p>
+
             <ContentBox type="theorem" title="Theorem 3.5-1 （部分積分：不定積分）">
                 <p>
                     関数 <InlineMath math="f(x), g(x)" /> が微分可能であるとき、次が成り立つ：
@@ -74,6 +76,8 @@ export default function IntegrationByParts() {
                 <BlockMath math="\begin{aligned} &\int \underbrace{(\sin x)}_{f'} \cdot \underbrace{x}_{g} \, dx \\ &\quad = \underbrace{(-\cos x)}_{f} \cdot \underbrace{x}_{g} - \int \underbrace{(-\cos x)}_{f} \cdot \underbrace{(x)'}_{g'} \, dx \\ &\quad = -x \cos x - \int (-\cos x \cdot 1) \, dx \\ &\quad = -x \cos x + \int \cos x \, dx \\ &\quad = -x \cos x + \sin x + C \end{aligned}" />
             </ContentBox>
 
+            <p className="leading-relaxed">もし反対に、<InlineMath math="x" /> の方を先に積分すると、<InlineMath math="x^2" /> が現れて、積分はかえって複雑になります。どちらを微分する側にするかの選び方が、成否を分けます。結果は、微分して <InlineMath math="x \sin x" /> に戻ることで確かめられます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -84,6 +88,8 @@ export default function IntegrationByParts() {
             <p>
                 区間を持った定積分にも、そのまま部分積分の公式を適用できます。
             </p>
+
+            <p className="leading-relaxed">定積分の場合は、<InlineMath math="fg" /> の部分に端点の値を代入して差をとります。途中の段階で代入して数値にしておけるので、不定積分を完全に求めてから代入するより、計算が短くなることがよくあります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.5-1 （定積分の部分積分）">
                 <p>
@@ -106,6 +112,8 @@ export default function IntegrationByParts() {
                     （この結果から、不定積分 <InlineMath math="\displaystyle \int \log x \, dx = x \log x - x + C" /> も有名公式として知られています）
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">対数関数は積の形をしていませんが、<InlineMath math="1" /> と <InlineMath math="\log x" /> の積とみなすと部分積分が使えます。微分すると簡単になる <InlineMath math="\log x" /> を微分する側に回すのがこつで、同じ考え方は、逆三角関数の積分にも使えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

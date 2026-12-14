@@ -9,6 +9,8 @@ export default function IsomorphismClassification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">前節までに、トーラスと曲線の対応ができました。そこで、どのようなものが同じとみなせるかを整理し、全体を一望できる形にします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">同型の条件</h2>
 
             <ContentBox type="theorem" title="Theorem 5.4-1 (同型類の対応)">
@@ -25,6 +27,8 @@ export default function IsomorphismClassification() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">同型であるかどうかは、1つの数の比較で判定できます。次に、その数の取りうる値を調べます。</p>
+
             <p className="leading-relaxed">残る問題は、どんな値が <InlineMath math="j" /> になりうるかです。</p>
 
             <ContentBox type="theorem" title={<span>Theorem 5.4-2 (<InlineMath math="j" /> の全射性)</span>}>
@@ -47,6 +51,8 @@ export default function IsomorphismClassification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">分類には、格子の比 <InlineMath math="\tau" /> を使う方法もあります。上半平面の点がトーラスを表しますが、異なる点が同じトーラスを表すことがあります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">上半平面による記述</h2>
             <p className="leading-relaxed">格子は相似により <InlineMath math="\mathbb{Z} + \tau\mathbb{Z}" />（<InlineMath math="\mathrm{Im}\,\tau > 0" />）の形にできます。上半平面を <InlineMath math="\mathbb{H}" /> と書き、この格子を <InlineMath math="\Lambda_\tau" /> と書きます。</p>
 
@@ -66,6 +72,8 @@ export default function IsomorphismClassification() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">自己同型</h2>
+            <p className="leading-relaxed">一般の楕円曲線の対称性は、符号を変える操作だけです。正方格子や六角格子のように形が特別な場合には、回転の対称性が加わります。</p>
+
             <p className="leading-relaxed">特別な <InlineMath math="j" /> の値では、曲線は余分な対称性をもちます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.4-3 (自己同型群)">
@@ -83,6 +91,9 @@ export default function IsomorphismClassification() {
             <ContentBox type="example" title="Example 5.4-2 (曲線の上の作用)">
                 <p><InlineMath math="j = 1728" /> の曲線 <InlineMath math="y^2 = 4x^3 - 4x" /> は、<InlineMath math="(x, y) \mapsto (-x, iy)" /> という位数 <InlineMath math="4" /> の自己同型をもつ。<InlineMath math="j = 0" /> の曲線 <InlineMath math="y^2 = 4x^3 - 1" /> は <InlineMath math="(x, y) \mapsto (\rho x, -y)" /> という位数 <InlineMath math="6" /> の自己同型をもつ。</p>
             </ContentBox>
+            <p className="leading-relaxed">分類の道具として、不変量 <InlineMath math="j" /> と、上半平面の点 <InlineMath math="\tau" /> の2つが得られました。前者は係数から四則演算で計算でき、後者は格子の形を直接表します。2つを結ぶ関数 <InlineMath math="j(\tau)" /> は、8.2節で詳しく調べます。自己同型の有無も、この値から読み取れます。</p>
+            <p className="leading-relaxed">同じ曲線を別の方程式で表しても、この値は変わりません。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="モジュライ空間">

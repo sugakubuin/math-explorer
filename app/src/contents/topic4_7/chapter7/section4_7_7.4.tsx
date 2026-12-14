@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_2 } from '../figures/Figures';
 
 export default function HolonomyGroups() {
     return (
@@ -42,6 +44,10 @@ export default function HolonomyGroups() {
             <ContentBox type="example" title="Example 7.4-2 (リーマン多様体の平行移動)">
                 <p><InlineMath math="O(M)" /> 上のレビ＝チビタ接続では、<InlineMath math="O(M)" /> の元は、正規直交標構 <InlineMath math="p = (e_1,\ldots,e_n)" /> で、水平持ち上げは、<InlineMath math="\gamma" /> に沿った平行な標構 <InlineMath math="(e_1(t),\ldots,e_n(t))" /> である。実際、<InlineMath math="\nabla_{\gamma'}e_j = 0" /> は、Proposition 7.3-3 の記号で <InlineMath math="A(\gamma') = 0" /> を意味し、水平条件 <InlineMath math="g' = -A(\gamma')g" /> に一致する。ここから、<InlineMath math="TM = O(M)\times_{O(n)}\mathbb{R}^n" /> の平行移動は、通常の平行移動に一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.4-1" caption={<>球面上の平行移動。</>}>
+                <Fig7_4_2 />
+            </Figure>
             <p className="leading-relaxed">平行移動は、群の作用と可換で、曲線のつなぎ方と整合します。</p>
 
             <ContentBox type="proposition" title="Proposition 7.4-2 (平行移動の性質)">

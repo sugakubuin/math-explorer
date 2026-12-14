@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function ComplexTori() {
     return (
@@ -8,6 +10,8 @@ export default function ComplexTori() {
             <p className="leading-relaxed">二重周期をもつ関数は、周期の分だけ離れた点を同じものとみなした空間の上の関数と考えられます。この空間が複素トーラスです。本節では、トーラスの構造と、その間の正則写像を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">周期の分だけ離れた点を貼り合わせると、平行四辺形の向かい合う辺がつながります。できあがる曲面はドーナツの表面の形です。二重周期関数は、この曲面の上の関数にほかなりません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">商としてのトーラス</h2>
 
@@ -18,6 +22,10 @@ export default function ComplexTori() {
             <ContentBox type="example" title="Example 2.2-1 (向かい合う辺の貼り合わせ)">
                 <p><InlineMath math="\mathbb{C}/(\mathbb{Z} + i\mathbb{Z})" /> は、単位正方形の向かい合う辺を同じ向きに貼り合わせた空間である。左右を貼ると円筒になり、上下を貼るとドーナツの表面になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>正方形の辺の貼り合わせ。</>}>
+                <Fig2_2_1 />
+            </Figure>
             <p className="leading-relaxed">4-2 複素解析II の Proposition 3.1-1 で見たように、<InlineMath math="\pi" /> の局所的な逆写像が座標を与えます。その大域的な性質をまとめます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (種数1のリーマン面)">
@@ -33,6 +41,8 @@ export default function ComplexTori() {
             <p className="leading-relaxed">位相的にはすべてのトーラスは同じですが、複素構造は格子の形によって異なります。この違いを調べるには、正則写像を決定する必要があります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">曲面としての構造がわかったので、次は曲面の間の対応を調べます。写像を平面に持ち上げることが、解析の基本的な手段になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">トーラスの間の正則写像</h2>
 
@@ -61,6 +71,8 @@ export default function ComplexTori() {
             </ContentBox>
             <p className="leading-relaxed"><InlineMath math="\Lambda_2 = \alpha\Lambda_1" /> となる格子は<b>相似（homothetic）</b>であるといいます。相似は、回転と拡大で重なることを意味します。</p>
 
+            <p className="leading-relaxed">格子の相似という幾何学的な条件が、曲面の同型という解析的な条件と一致したことになります。具体例で確かめます。</p>
+
             <ContentBox type="example" title="Example 2.2-2 (正方格子と六角格子)">
                 <p>正方格子の最短の <InlineMath math="0" /> でないベクトルは4個、六角格子では6個である。回転と拡大は最短ベクトルの個数を保つので、2つのトーラスは同相だが双正則ではない。</p>
             </ContentBox>
@@ -69,7 +81,7 @@ export default function ComplexTori() {
             <ContentBox type="remark" title="平坦なトーラス">
                 <p><InlineMath math="\mathbb{C}/\Lambda" /> には、平面の距離がそのまま定まります。この距離では曲率が至る所 <InlineMath math="0" /> で、空間内のドーナツの形とは異なります。複素解析の一意化定理の立場からは、種数 <InlineMath math="1" /> の面が平面を普遍被覆にもつことに対応しています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">トーラスの正則写像は、平面の1次関数で表されました。そのため、複素構造の分類は、格子の形の分類という具体的な問題になります。この問題には、後で <InlineMath math="j" /> 不変量が答えます。</p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

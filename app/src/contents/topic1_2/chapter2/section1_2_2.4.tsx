@@ -14,6 +14,8 @@ export default function HyperbolicFunctions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">双曲線関数の定義と恒等式</h2>
             <p className="leading-relaxed">指数関数は、偶関数の部分と奇関数の部分に分けられます。この2つに名前を付けます。</p>
 
+            <p className="leading-relaxed">2つの部分は、指数関数 <InlineMath math="e^x" /> を、偶関数と奇関数の平均の形に分けて得られます。どんな関数でも、<InlineMath math="f(x)" /> と <InlineMath math="f(-x)" /> の和の半分と差の半分に分けられ、前者は偶関数、後者は奇関数になります。</p>
+
             <ContentBox type="definition" title="Definition 2.4-1 (双曲線関数)">
                 <p>実数 <InlineMath math="x" /> に対し、次の関数を定める。順に<b>双曲線余弦（ハイパボリックコサイン、hyperbolic cosine）</b>、<b>双曲線正弦（ハイパボリックサイン、hyperbolic sine）</b>、<b>双曲線正接（hyperbolic tangent）</b>といい、これらを<b>双曲線関数（hyperbolic functions）</b>と総称する。</p>
                 <BlockMath math="\begin{aligned} \cosh x &= \frac{e^x + e^{-x}}{2}, \\ \sinh x &= \frac{e^x - e^{-x}}{2}, \\ \tanh x &= \frac{\sinh x}{\cosh x} \end{aligned}" />
@@ -42,6 +44,8 @@ export default function HyperbolicFunctions() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">導関数とグラフ</h2>
             <p className="leading-relaxed">指数関数の微分から、双曲線関数の微分はすぐに計算できます。</p>
+
+            <p className="leading-relaxed">三角関数では、<InlineMath math="\cos x" /> を微分すると符号が変わって <InlineMath math="-\sin x" /> になりました。双曲線関数では、この符号の変化が起こりません。そのため、2回微分すると元の関数に戻り、微分方程式 <InlineMath math="y'' = y" /> の解として自然に現れます。</p>
 
             <ContentBox type="proposition" title="Proposition 2.4-2 (双曲線関数の微分)">
                 <p>次が成り立つ。</p>
@@ -95,6 +99,8 @@ export default function HyperbolicFunctions() {
             <ContentBox type="example" title="Example 2.4-4 (根号を含む積分)">
                 <BlockMath math="\int_0^{3/4} \frac{dx}{\sqrt{x^2 + 1}} = \sinh^{-1} \frac{3}{4} = \log 2" />
             </ContentBox>
+
+            <p className="leading-relaxed">この積分は、三角置換のような工夫をしなくても、逆双曲線関数を知っていれば一度で計算できます。根号の中が <InlineMath math="x^2 + 1" /> の形をしているときは、<InlineMath math="x = \sinh t" /> と置くと、恒等式によって根号が外れるからです。</p>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="オイラーの公式との対応">

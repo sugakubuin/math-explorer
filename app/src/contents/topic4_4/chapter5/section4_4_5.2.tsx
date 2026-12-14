@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_3 } from '../figures/Figures';
 
 export default function BesselRecurrencesAndIntegrals() {
     return (
@@ -8,6 +10,8 @@ export default function BesselRecurrencesAndIntegrals() {
             <p className="leading-relaxed">ベッセル関数は、隣り合う次数どうしを結ぶ漸化式と、三角関数の積分による表示をもちます。次数が半整数のときは、初等関数で書けます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">三角関数には、微分すると互いに移り合うという性質がありました。ベッセル関数では、次数を1つ上げたり下げたりする操作がこれにあたります。この関係があるので、少数の次数から他の次数の値が計算できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">漸化式</h2>
 
@@ -43,6 +47,8 @@ export default function BesselRecurrencesAndIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">漸化式は、数値計算にも使えます。ただし、次数を上げる方向に繰り返すと、誤差が大きく拡大することがあります。大きい次数から下げる方向に計算するのが安全です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">積分表示</h2>
 
             <ContentBox type="theorem" title="Theorem 5.2-2 (ベッセルの積分とポアソンの積分)">
@@ -68,6 +74,8 @@ export default function BesselRecurrencesAndIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">積分表示では、次数と変数が積分の中の三角関数に現れるだけです。そのため、大きさの評価や大きな変数での近似に適しています。停留位相法を適用すれば、振動しながら減衰する様子が導けます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">半整数次と球ベッセル関数</h2>
 
             <ContentBox type="proposition" title={<span>Proposition 5.2-1 (次数が <InlineMath math="\pm1/2" /> の場合)</span>}>
@@ -91,6 +99,10 @@ export default function BesselRecurrencesAndIntegrals() {
             <ContentBox type="example" title="Example 5.2-3 (0次と1次)">
                 <p>Proposition 5.2-1 と漸化式から、<InlineMath math="j_0(z) = \sin z/z" />、<InlineMath math="j_1(z) = \sin z/z^2 - \cos z/z" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-1" caption={<>球ベッセル関数 <InlineMath math="j_0" />、<InlineMath math="j_1" />。</>}>
+                <Fig5_2_3 />
+            </Figure>
             <p className="leading-relaxed">球ベッセル関数には、微分だけで計算する公式があります。</p>
 
             <ContentBox type="proposition" title="Proposition 5.2-2 (レイリーの公式)">
@@ -122,12 +134,14 @@ export default function BesselRecurrencesAndIntegrals() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">加法定理は、和の変数での値を、それぞれの変数での値の積の和に分解します。級数は無限に続きますが、次数が大きい項は急速に小さくなるので、近似計算にも使えます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="回折格子と円形の開口">
                 <p>円形の穴を通った光の回折模様は、中心の明るい円とそれを囲む暗い輪からなります。振幅は穴の上の指数関数の積分で、ポアソンの積分表示により <InlineMath math="J_1(x)/x" /> に比例します。最初の暗い輪の位置は <InlineMath math="J_1" /> の最初の零点で決まり、望遠鏡の分解能の限界を与えます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">半整数次という特別な場合には、ベッセル関数は初等関数になりました。球対称な問題が比較的やさしく解けるのは、このためです。次節では、零点と直交性を調べます。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

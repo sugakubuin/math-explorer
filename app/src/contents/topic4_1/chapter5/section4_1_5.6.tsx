@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_6_1 } from '../figures/Figures';
 
 export default function KreinMilmanTheorem() {
     return (
@@ -19,6 +21,10 @@ export default function KreinMilmanTheorem() {
             <ContentBox type="example" title="Example 5.6-1 (正方形と円板)">
                 <p>正方形 <InlineMath math="[-1,1]^2" /> の端点は4つの頂点で、各辺は端集合である。閉円板 <InlineMath math="\{x \in \mathbb{R}^2 \mid \|x\|_2 \le 1\}" /> の端点は円周上のすべての点である。開円板には端点がない。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.6-1" caption={<>正方形と閉円板の端点。</>}>
+                <Fig5_6_1 />
+            </Figure>
             <p className="leading-relaxed">定理を <InlineMath math="X^*" /> の弱*位相でも使えるようにするため、この位相での分離定理を用意します。有限次元への射影に帰着できます。</p>
 
             <ContentBox type="lemma" title="Lemma 5.6-1 (弱*位相での分離)">

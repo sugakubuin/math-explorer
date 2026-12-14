@@ -22,6 +22,8 @@ export default function SolutionExistence() {
             <h2 className="text-2xl font-bold mt-8 mb-6">階数（Rank）</h2>
 
             {/* Definition 3.4-1 */}
+            <p className="leading-relaxed">3本の式があっても、そのうち1本がほかの2本から導けるなら、実質的な条件は2つしかありません。見かけの本数ではなく、本当に効いている条件の数を表すのが階数です。階段形に変形したときに残る行の数として定義します。</p>
+
             <ContentBox type="definition" title="Definition 3.4-1 （階数）">
                 <p>
                     行列 <InlineMath math="A" /> を行基本変形によって階段行列に変形したとき、
@@ -50,7 +52,11 @@ export default function SolutionExistence() {
             {/* ──────────────────────────────
                  解の存在条件
             ────────────────────────────── */}
+            <p className="leading-relaxed">簡約行階段形が1通りに定まるので、この定義は変形の手順によらず意味をもちます。階数は、行の個数も列の個数も超えません。次に、この数を使って方程式の解の様子を分類します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">解の存在と一意性</h2>
+
+            <p className="leading-relaxed">解の集合がどうなるかは、実際に解ききる前に、階段形の形を見るだけでわかります。</p>
 
             <p>
                 連立方程式 <InlineMath math="Ax=b" /> の解の様子は、係数行列 <InlineMath math="A" /> と拡大係数行列 <InlineMath math="[A|b]" /> の階数を比較することで完全に分類できます。
@@ -106,6 +112,8 @@ export default function SolutionExistence() {
             <Figure label="Figure 3.4-1" caption={<>2元連立1次方程式の解の個数。2直線が1点で交われば解は1つ、平行ならば解なし、一致すれば解は無数にある。</>}>
                 <Fig3_4_1 />
             </Figure>
+
+            <p className="leading-relaxed">定理の条件は、拡大係数行列を階段形にすれば、まとめて読み取れます。左側がすべて <InlineMath math="0" /> なのに右端が <InlineMath math="0" /> でない行が現れれば、解はありません。そうでなければ、未知数の個数から階数を引いた数だけの自由な変数が残ります。</p>
 
             <p className="leading-relaxed">3つの場合を、具体的な連立方程式で確かめます。</p>
 
@@ -178,6 +186,8 @@ export default function SolutionExistence() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">連立1次方程式の解は、存在しないか、ただ1つか、無数にあるかのいずれかです。ちょうど2個や3個になることはありません。この章の結果は、ベクトルの一次独立の判定にもそのまま使えます。</p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>階数（Rank）</strong>: 階段行列にしたときの非零行の数。</li>

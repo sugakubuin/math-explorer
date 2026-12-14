@@ -113,6 +113,8 @@ export default function VectorDefinition() {
                 </ContentBox>
 
                 {/* Definition 1.1-2: Zero Vector */}
+                <p className="leading-relaxed">次に、成分がすべて <InlineMath math="0" /> の特別なベクトルに名前を付けます。数の <InlineMath math="0" /> は、足しても相手を変えない数でした。同じ役割を果たすベクトルがあると、次節で定める和の計算規則や、方程式の解を述べるときに便利です。矢印として見れば、始点と終点が一致した、長さも向きも持たないベクトルにあたります。</p>
+
                 <ContentBox type="definition" title="Definition 1.1-2 （零ベクトル）">
                     <p className="mb-2">全成分が <InlineMath math="0" /> のベクトル</p>
                     <BlockMath math="\mathbf{0} = \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{pmatrix}" />

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1, Fig3_4_2 } from '../figures/Figures';
 
 export default function TopologicalClassification() {
     return (
@@ -8,6 +10,8 @@ export default function TopologicalClassification() {
             <p className="leading-relaxed">コンパクトリーマン面は、位相空間としてはどのような形をしているのでしょうか。答えは非常に簡潔で、穴の個数（種数）だけで決まります。本節ではその内容と、種数を計算する道具であるオイラー標数を説明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">複素構造をいったん忘れて、面の形だけに注目します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">向き付け可能性</h2>
             <p className="leading-relaxed">まず、リーマン面には自然な向きがあることを確認します。</p>
@@ -27,6 +31,8 @@ export default function TopologicalClassification() {
             <p className="leading-relaxed">したがって、メビウスの帯を含む曲面やクラインの壺には、複素構造を入れることができません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">向きが定まることがわかったので、残るは穴の数を数える方法です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラー標数</h2>
             <p className="leading-relaxed">曲面を三角形に分けて数える不変量を使います。<b>三角形分割</b>とは、曲面を有限個の曲がった三角形に分け、どの2つも辺か頂点を共有するか交わらないようにすることです。この数え方が意味をもつには、分割が存在することと、結果が分割によらないことが必要です。</p>
@@ -67,6 +73,10 @@ export default function TopologicalClassification() {
             <ContentBox type="example" title="Example 3.4-1 (球面とトーラス)">
                 <p>球面を四面体の表面に分割すると <InlineMath math="V = 4" />、<InlineMath math="E = 6" />、<InlineMath math="F = 4" /> で <InlineMath math="\chi = 2" /> である。トーラスの正方形表示を <InlineMath math="3 \times 3" /> の小正方形に分け、各々を対角線で2分すると <InlineMath math="V = 9" />、<InlineMath math="E = 27" />、<InlineMath math="F = 18" /> で <InlineMath math="\chi = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>球面とトーラスの分割。</>}>
+                <Fig3_4_1 />
+            </Figure>
             <p className="leading-relaxed">分割は自由に選べるので、計算しやすいものを使えば十分です。次に、この数を使って曲面の形を分類します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -93,6 +103,10 @@ export default function TopologicalClassification() {
             <ContentBox type="example" title="Example 3.4-2 (低い種数)">
                 <p><InlineMath math="\hat{\mathbb{C}}" /> の種数は <InlineMath math="0" />、複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> の種数は <InlineMath math="1" /> である。種数 <InlineMath math="2" /> の面は、2つ穴のドーナツの表面の形をしている。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-2" caption={<>種数 0、1、2 の曲面。</>}>
+                <Fig3_4_2 />
+            </Figure>
             <p className="leading-relaxed">種数が確かに位相不変量であること、そしてオイラー標数との関係を確かめます。</p>
 
             <ContentBox type="theorem" title="Theorem 3.4-2 (種数とオイラー標数)">

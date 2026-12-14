@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_3, Fig4_2_4 } from '../figures/Figures';
 
 export default function SubdifferentialExamples() {
     return (
@@ -8,6 +10,8 @@ export default function SubdifferentialExamples() {
             <p className="leading-relaxed">よく現れる関数の劣微分を計算しておきます。ノルム、最大値、指示関数の3つを知っていれば、後の計算規則と組み合わせて大半の問題を扱えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">劣微分を定義から直接求めるには、すべての点で成り立つ不等式を調べる必要があります。代表的な関数の結果を知っておけば、実際の計算はずっと簡単になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルムの劣微分</h2>
 
@@ -21,6 +25,8 @@ export default function SubdifferentialExamples() {
             <p className="leading-relaxed">原点でのノルムの劣微分は、「傾きの許容範囲」を表しています。この集合が大きいことが、1ノルムを使った最小化で解の成分が <InlineMath math="0" /> になりやすい理由です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">原点以外では通常の勾配で、原点では単位球全体になります。尖った点では、周囲の点の勾配の極限がすべて劣勾配に含まれ、その間を埋めたものが集合全体だと理解できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値関数</h2>
             <p className="leading-relaxed">滑らかな関数の最大値は、切り替わる点で尖ります。</p>
@@ -44,7 +50,14 @@ export default function SubdifferentialExamples() {
                 <p><InlineMath math="f(x) = \max\{-x, 0, 2x - 2\}" /> では、<InlineMath math="x = 0" /> で有効な傾きは <InlineMath math="-1" /> と <InlineMath math="0" /> なので <InlineMath math="\partial f(0) = [-1, 0]" /> である。<InlineMath math="x = 1" /> では <InlineMath math="0" /> と <InlineMath math="2" /> が有効で <InlineMath math="\partial f(1) = [0, 2]" /> となる。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.2-1" caption={<>折れ線の関数の劣勾配。</>}>
+                <Fig4_2_3 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最大値関数では、その点で最大を実現している関数だけが劣微分に寄与します。実現していない関数は、点を少し動かしても値に影響しないからです。</p>
+            <p className="leading-relaxed">1ノルムの結果は、成分ごとに1変数の絶対値の場合を並べたものです。変数が分かれている関数は、このように成分ごとに計算できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">指示関数と法線錐</h2>
             <p className="leading-relaxed">指示関数の劣微分は、集合の幾何を表します。</p>
@@ -58,6 +71,10 @@ export default function SubdifferentialExamples() {
             <ContentBox type="example" title="Example 4.2-4 (区間と球の法線錐)">
                 <p><InlineMath math="C = [0,1]" /> では <InlineMath math="N_C(0) = (-\infty, 0]" />、<InlineMath math="N_C(1) = [0, \infty)" /> で、内点では <InlineMath math="\{0\}" /> である。単位球の境界点 <InlineMath math="x" /> では <InlineMath math="N_C(x) = \{\lambda x \mid \lambda \ge 0\}" /> となる。内点の法線錐はつねに <InlineMath math="\{0\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-2" caption={<>区間と球の法線錐。</>}>
+                <Fig4_2_4 />
+            </Figure>
             <p className="leading-relaxed">劣勾配の定義を <InlineMath math="\delta_C" /> に当てはめると、<InlineMath math="\partial\delta_C(x) = N_C(x)" /> です。また Theorem 2.1-2 は、<InlineMath math="p = P_C x" /> が <InlineMath math="x - p \in N_C(p)" /> と同値であることを述べています。多面体では、法線錐が具体的に書けます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.2-1 (多面体の法線錐)">

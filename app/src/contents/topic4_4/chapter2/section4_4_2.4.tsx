@@ -9,6 +9,8 @@ export default function StationaryPhaseAndSteepestDescent() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">指数が実数の場合は、大きさの違いによって1点の近くが支配的になりました。指数が純虚数の場合は、大きさはどこでも同じです。代わりに、速い振動の正と負が打ち消し合うことで、寄与の大部分が消えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">停留位相法</h2>
             <p className="leading-relaxed">打ち消し合いが起こらないのは、位相の変化が止まる点の近くだけです。</p>
 
@@ -47,6 +49,8 @@ export default function StationaryPhaseAndSteepestDescent() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">停留点の近くでは位相がほとんど変化しないため、打ち消し合いが起こりません。その幅は <InlineMath math="x^{-1/2}" /> の程度で、主要項の大きさもこれで決まります。位相の2階微分の符号は、結果の位相のずれに反映されます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">最急降下法</h2>
             <p className="leading-relaxed">被積分関数が正則なら、積分路を変えても値は変わりません。そこで、振動せずに大きさが急速に減る道を選びます。</p>
 
@@ -80,12 +84,14 @@ export default function StationaryPhaseAndSteepestDescent() {
                 <BlockMath math="\frac{1}{n!} = \frac{e^n}{2\pi n^n} \int_{-\pi}^{\pi}e^{n(e^{i\theta} - 1 - i\theta)}d\theta" />
                 <p>となる。指数の実部は <InlineMath math="\theta = 0" /> で最大で、主要項は <InlineMath math="\dfrac{e^n}{n^n\sqrt{2\pi n}}" /> となる。スターリングの公式と一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">2つの方法は、別のものではありません。複素平面で道を選び直せば、振動する積分は減衰する積分に変わります。停留位相法の停留点は、最急降下法では鞍点として現れます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="波の伝わる速さ">
                 <p>分散性の波は、さまざまな波数の振動を重ね合わせた積分で表されます。停留位相法を適用すると、時刻 <InlineMath math="t" />、位置 <InlineMath math="x" /> では、群速度が <InlineMath math="x/t" /> に等しい波数の成分だけが残ることがわかります。群速度がエネルギーの伝わる速さである理由が、ここにあります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本章の積分の方法は、いずれも、寄与が集中する点を見つけるという共通の考えに基づいています。次節では、積分ではなく微分方程式の解の漸近的な形を調べます。</p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

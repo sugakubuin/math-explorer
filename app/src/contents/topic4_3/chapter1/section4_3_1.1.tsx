@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function OriginsOfEllipticIntegrals() {
     return (
@@ -8,6 +10,8 @@ export default function OriginsOfEllipticIntegrals() {
             <p className="leading-relaxed">楕円関数論の出発点は、楕円の弧長や振り子の周期を計算しようとすると現れる積分です。これらは、どれほど工夫しても初等関数では表せません。本節では、この積分がどこから生じるかを見て、表せない理由を説明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">三角関数の置換で解ける積分と、どうしても解けない積分の境目はどこにあるのでしょうか。まず、幾何と力学の身近な問題が同じ形の積分に行き着くことを確かめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">弧長と振り子</h2>
             <p className="leading-relaxed">楕円 <InlineMath math="x = a\sin\theta" />、<InlineMath math="y = b\cos\theta" />（<InlineMath math="a \ge b > 0" />）の弧長は</p>
@@ -24,6 +28,10 @@ export default function OriginsOfEllipticIntegrals() {
                 <BlockMath math="s(r) = \int_0^r\frac{dt}{\sqrt{1 - t^4}}" />
                 <p>である。これは <InlineMath math="P(t) = 1 - t^4" /> の楕円積分である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>レムニスケートと、原点から点 <InlineMath math="P" /> までの弧。</>}>
+                <Fig1_1_1 />
+            </Figure>
             <p className="leading-relaxed">力学にも同じ形の積分が現れます。長さ <InlineMath math="l" /> の振り子の振れ角 <InlineMath math="\theta" /> は <InlineMath math="\theta'' = -(g/l)\sin\theta" /> に従います。次の命題は、その周期を楕円積分で表します。</p>
 
             <ContentBox type="proposition" title="Proposition 1.1-1 (振り子の周期)">
@@ -94,7 +102,7 @@ export default function OriginsOfEllipticIntegrals() {
             <ContentBox type="remark" title="曲線の種数という見方">
                 <p>Theorem 1.1-2 の証明で効いたのは、曲線の種数が <InlineMath math="1" /> であることでした。種数 <InlineMath math="0" /> の曲線は有理関数でパラメータ表示でき、積分は初等的です。種数が <InlineMath math="1" /> 以上になると、零点も極ももたない、または極をもたない微分形式が現れ、新しい超越関数が必要になります。積分の難しさは、曲線の形で決まるのです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">楕円積分は、計算の失敗から生まれたのではなく、新しい関数の入口でした。次節では、無数にある楕円積分を少数の基本形に整理します。</p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

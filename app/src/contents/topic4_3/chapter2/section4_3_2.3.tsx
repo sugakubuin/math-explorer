@@ -9,6 +9,8 @@ export default function DoublyPeriodicFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">二重周期をもつ正則関数は、基本領域の上で有界になるため定数しかありません。そこで、極を許します。この定義のもとでどのような関数があるのかを、順に調べていきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">楕円関数</h2>
 
             <ContentBox type="definition" title="Definition 2.3-1 (楕円関数)">
@@ -21,6 +23,8 @@ export default function DoublyPeriodicFunctions() {
                 <p>定数関数は楕円関数である。<InlineMath math="f \in \mathcal{K}(\Lambda)" /> なら、<InlineMath math="f(z + \omega) = f(z)" /> を微分して <InlineMath math="f' \in \mathcal{K}(\Lambda)" /> となる。定数でない例は、第1章の <InlineMath math="\mathrm{sn}" />（格子 <InlineMath math="4K\mathbb{Z} + 2iK'\mathbb{Z}" />）である。</p>
             </ContentBox>
             <p className="leading-relaxed">条件は基底の2つの周期について確かめれば十分です。代数的な構造は次の通りです。</p>
+
+            <p className="leading-relaxed">この同一視により、平面の上の周期関数の問題は、コンパクトな曲面の上の有理型関数の問題に言い換えられます。どちらの見方も使えるようにしておきましょう。</p>
 
             <ContentBox type="proposition" title="Proposition 2.3-1 (楕円関数体)">
                 <p><InlineMath math="\mathcal{K}(\Lambda)" /> は微分で閉じた体で、複素トーラス <InlineMath math="\mathbb{C}/\Lambda" /> の有理型関数体と同一視できる。</p>
@@ -35,6 +39,8 @@ export default function DoublyPeriodicFunctions() {
             <p className="leading-relaxed">したがって、複素解析のコンパクトリーマン面の理論がそのまま使えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義では、与えられた格子を周期にもつことを要求しました。関数の側から見て、周期がもっと多いことはありうるのか、またどのような集まりになるのかを確認します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">周期の全体</h2>
             <p className="leading-relaxed">一般の有理型関数について、周期がどれだけありうるかを確認します。</p>
@@ -54,6 +60,8 @@ export default function DoublyPeriodicFunctions() {
             <ContentBox type="example" title="Example 2.3-2 (周期群の3つの型)">
                 <p><InlineMath math="f = z" /> の周期群は <InlineMath math="\{0\}" />、<InlineMath math="f = e^z" /> では <InlineMath math="2\pi i\mathbb{Z}" />、<InlineMath math="f = \mathrm{sn}" /> では <InlineMath math="4K\mathbb{Z} + 2iK'\mathbb{Z}" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">周期群の形がわかりました。最後に、楕円関数の全体を見通しよくする分解を準備します。</p>
+
             <p className="leading-relaxed">楕円関数を調べるときには、偶関数と奇関数に分けると見通しがよくなります。</p>
 
             <ContentBox type="proposition" title="Proposition 2.3-2 (偶部と奇部)">
@@ -71,7 +79,7 @@ export default function DoublyPeriodicFunctions() {
             <ContentBox type="remark" title="存在は自明でない">
                 <p>定数でない楕円関数が本当にあるかは、定義からはわかりません。平行移動の和 <InlineMath math="\displaystyle \sum_{\omega}(z - \omega)^{-n}" /> を考えると、<InlineMath math="n \ge 3" /> なら収束して楕円関数になりますが、<InlineMath math="n = 2" /> では収束の工夫が必要です。第3章の <InlineMath math="\wp" /> 関数は、この工夫の結果です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">楕円関数の全体は、四則演算と微分で閉じた体をなします。ただし、定数以外の元が実際にあることは、まだ示していません。次節で性質を調べ、第3章で構成します。</p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

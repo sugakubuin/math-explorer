@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_2 } from '../figures/Figures';
 
 export default function MinimalSubmanifolds() {
     return (
@@ -98,6 +100,12 @@ export default function MinimalSubmanifolds() {
                 <BlockMath math="2\vec H = \Bigl(\frac{h_{zz}}{g_{zz}} + \frac{h_{\phi\phi}}{g_{\phi\phi}}\Bigr)\nu = \Bigl(\frac{r''}{w^3} - \frac{1}{rw}\Bigr)\nu" />
                 <p>よって、極小であることは <InlineMath math="rr'' = 1 + r'^2" /> と同値で、<InlineMath math="r(z) = a\cosh(z/a)" /> がその解である（<InlineMath math="rr'' = \cosh^2(z/a) = 1 + \sinh^2(z/a)" />）。この曲面を<b>カテノイド（catenoid）</b>という。主曲率は <InlineMath math="\pm1/(a\cosh^2(z/a))" /> で、<InlineMath math="K = -1/(a^2\cosh^4(z/a)) < 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>カテノイド。</>}>
+                <Fig6_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、別の極小曲面の例を見ます。</p>
 
             <ContentBox type="example" title="Example 6.3-3 (クリフォードトーラス)">
                 <p><InlineMath math="S^3 \subset \mathbb{R}^4" /> の曲面 <InlineMath math="T = \{(\cos\alpha,\sin\alpha,\cos\beta,\sin\beta)/\sqrt2\}" /> を考える。<InlineMath math="X_\alpha = (-\sin\alpha,\cos\alpha,0,0)/\sqrt2" />、<InlineMath math="X_\beta = (0,0,-\sin\beta,\cos\beta)/\sqrt2" /> は直交し、長さは <InlineMath math="1/\sqrt2" /> である。<InlineMath math="\nu = (\cos\alpha,\sin\alpha,-\cos\beta,-\sin\beta)/\sqrt2" /> は、<InlineMath math="S^3" /> の接ベクトルで <InlineMath math="T" /> に直交する単位ベクトルである。<InlineMath math="S^3" /> の中での第二基本形式は、<InlineMath math="\nu \perp X" /> なので <InlineMath math="h_{ij} = \langle\partial_i\partial_jX,\nu\rangle" /> と書け（<InlineMath math="S^3" /> の接続は <InlineMath math="D_XY + \langle X,Y\rangle X" /> で、<InlineMath math="\nu" /> との内積は変わらない）、<InlineMath math="h_{\alpha\alpha} = -1/2" />、<InlineMath math="h_{\beta\beta} = 1/2" />、<InlineMath math="h_{\alpha\beta} = 0" /> である。</p>

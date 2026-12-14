@@ -9,6 +9,8 @@ export default function SmoothManifolds() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つのアトラスが見かけ上違っていても、座標の読み替えがすべて滑らかなら、同じ関数が滑らかと判定されます。そのような違いは、区別する意味がありません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">極大アトラスと滑らかな構造</h2>
 
             <ContentBox type="definition" title="Definition 1.3-1 (滑らかな多様体)">
@@ -18,6 +20,8 @@ export default function SmoothManifolds() {
             <ContentBox type="example" title="Example 1.3-1 (ユークリッド空間の標準構造)">
                 <p><InlineMath math="\mathbb{R}^n" /> では、恒等写像1枚のアトラスを含む極大アトラスを標準構造とする。そのチャートは、開集合 <InlineMath math="U" /> から開集合 <InlineMath math="\varphi(U)" /> への、<InlineMath math="\varphi" /> も <InlineMath math="\varphi^{-1}" /> も滑らかな写像の全体である。極座標もその1つである。</p>
             </ContentBox>
+            <p className="leading-relaxed">滑らかな構造を指定するとは、どの関数を滑らかと呼ぶかを決めることです。同じ位相空間でも、その決め方は、与えるアトラスによって変わりえます。実際には、1つのアトラスを示せば構造が定まります。</p>
+
             <p className="leading-relaxed">極大アトラスは巨大ですが、実際には少数のチャートを指定すれば十分です。</p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (極大アトラスの存在と一意性)">
@@ -44,6 +48,8 @@ export default function SmoothManifolds() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">極大にとるという操作は、代表元を選ぶ手間を省くためのものです。実際の計算では、都合のよいチャートを必要なときに持ち出せるようになります。球面の極座標と立体射影は、どちらも使えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">多様体を作る補題</h2>
             <p className="leading-relaxed">接束や射影空間のように、最初は位相が与えられていない集合を多様体にしたいことがあります。次の補題は、座標とその読み替えだけから位相と構造を同時に作ります。</p>
@@ -73,7 +79,7 @@ export default function SmoothManifolds() {
             <ContentBox type="remark" title="異なる滑らかな構造">
                 <p><InlineMath math="\mathbb{R}" /> にチャート <InlineMath math="\psi(x) = x^3" /> 1枚で定めた構造は、標準構造と異なります（Example 1.2-3）。ただし §2.1 で見るように、2つは微分同相です。次元4の <InlineMath math="\mathbb{R}^4" /> には、互いに微分同相でない滑らかな構造が無限にあります。これは4次元のトポロジーの深い結果です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節で、滑らかな多様体という対象が正式に定まりました。次節では、この定義を満たす具体例を集め、座標の作り方に慣れます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

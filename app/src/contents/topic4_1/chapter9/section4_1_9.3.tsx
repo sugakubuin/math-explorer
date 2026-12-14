@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_3_2 } from '../figures/Figures';
 
 export default function CompactSelfAdjointSpectrum() {
     return (
@@ -69,6 +71,10 @@ export default function CompactSelfAdjointSpectrum() {
                 <BlockMath math="\begin{aligned} e_n(t) &= \sqrt{2}\sin\bigl((n - \tfrac12)\pi t\bigr), \\ \lambda_n &= \frac{1}{(n - \tfrac12)^2\pi^2} \end{aligned}" />
                 <p>を得る。<InlineMath math="\mathrm{Ker}\,G = \{0\}" /> なので、<InlineMath math="(e_n)" /> は <InlineMath math="L^2(0,1)" /> の完全正規直交系である。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.3-1" caption={<>核 <InlineMath math="\min(s,t)" /> の固有値と固有関数。</>}>
+                <Fig9_3_2 />
+            </Figure>
             <p className="leading-relaxed">この例を使うと、第3章で予告したヴォルテラ作用素のノルムが計算できます。</p>
 
             <ContentBox type="example" title="Example 9.3-3 (ヴォルテラ作用素のノルム)">

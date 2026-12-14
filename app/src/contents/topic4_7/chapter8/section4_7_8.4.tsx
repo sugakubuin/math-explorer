@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_3 } from '../figures/Figures';
 
 export default function EulerClassAndGaussBonnetChern() {
     return (
@@ -116,6 +118,10 @@ export default function EulerClassAndGaussBonnetChern() {
             <ContentBox type="example" title="Example 8.4-3 (毛玉の定理とトーラス)">
                 <p><InlineMath math="\chi(S^{2m}) = 2 \ne 0" /> なので、偶数次元球面には、消えないベクトル場がない（毛玉の定理。4-6 多様体論の Theorem 8.4-2）。向き付けられた閉曲面では、種数 <InlineMath math="g \ne 1" /> ならば <InlineMath math="\chi = 2 - 2g \ne 0" /> で、消えないベクトル場がなく、トーラス（<InlineMath math="\chi = 0" />）には存在する（座標ベクトル場 <InlineMath math="\partial_x" />）。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>平坦トーラスの消えないベクトル場。</>}>
+                <Fig8_4_3 />
+            </Figure>
             <p className="leading-relaxed">補足を述べます。</p>
 
             <ContentBox type="remark" title="オイラー類の意味と指数定理へ">

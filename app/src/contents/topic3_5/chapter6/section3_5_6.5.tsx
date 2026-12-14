@@ -11,6 +11,8 @@ export default function HigherDimensionWave() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">部屋の中で手をたたくと、音は球面状に広がり、通り過ぎた後には残りません。一方、池に石を落とすと、波が通った後も水面はしばらく揺れ続けます。この違いは空間の次元から生まれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">3 次元の球対称解</h2>
 
             <p className="leading-relaxed">
@@ -32,6 +34,8 @@ export default function HigherDimensionWave() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">球対称という仮定は、空間の次元を実質的に1つに減らす役割をもちます。</p>
+
             <p className="leading-relaxed">
                 この公式を使うと、3 次元では波が通り過ぎた後に完全に静止することがわかります。
             </p>
@@ -44,6 +48,8 @@ export default function HigherDimensionWave() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">3次元の球対称な場合には、<InlineMath math="ru" /> を考えると1次元の波動方程式になり、ダランベールの公式がそのまま使えました。2次元では同じ手は使えません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">次元による違い</h2>
 
@@ -62,6 +68,8 @@ export default function HigherDimensionWave() {
                 <BlockMath math="\begin{aligned} u(0, t) &= \frac{1}{2\pi c}\int_0^a\frac{2\pi\rho\,d\rho}{\sqrt{c^2t^2 - \rho^2}} \\ &= \frac{1}{c}\Big(ct - \sqrt{c^2t^2 - a^2}\Big) \end{aligned}" />
                 <p>である。これは <InlineMath math="ct > a" /> で決して 0 にならず、<InlineMath math="t \to \infty" /> で <InlineMath math="a^2/(2c^2t)" /> のように緩やかに減衰する。2 次元では波が通り過ぎた後も「尾」が残る。水面に石を投げると、波紋の内側もしばらく揺れ続けるのはこのためである。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">音声で会話ができるのは、空間が3次元で、信号が尾を引かずに伝わるからだと考えることもできます。次の章では、波とは対照的な性質をもつ拡散の現象を扱います。</p>
 
             <p className="leading-relaxed">
                 以上の例は、一般の次元について次のようにまとめられます。

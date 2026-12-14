@@ -24,6 +24,8 @@ export default function IntegrationApplications() {
                 2つの曲線にはさまれた領域の面積は、上の曲線から下の曲線を引いたものを積分することで求められます。
             </p>
 
+            <p className="leading-relaxed">どの応用も、考え方は共通です。求めたい量を、細い部分の量の和として近似し、分割を細かくした極限を定積分で表します。面積であれば、細い部分は縦長の長方形で、その高さは2つの曲線の上下の差です。</p>
+
             <ContentBox type="proposition" title="Proposition 3.6-1 （曲線で囲まれた面積）">
                 <p>
                     区間 <InlineMath math="[a, b]" /> 上で、常に <InlineMath math="f(x) \ge g(x)" /> であるとする。
@@ -52,6 +54,8 @@ export default function IntegrationApplications() {
                 </p>
                 <BlockMath math="\begin{aligned} S &= \int_0^3 \{(-x^2 + 4x) - x\} \, dx \\ &= \int_0^3 (-x^2 + 3x) \, dx \\ &= \left[ -\frac{x^3}{3} + \frac{3x^2}{2} \right]_0^3 \\ &= -\frac{27}{3} + \frac{27}{2} = -9 + 13.5 = 4.5 = \frac{9}{2} \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">この計算では、まず2つのグラフの交点を求めて積分区間を決め、次に区間内でどちらが上にあるかを確かめました。途中で上下が入れ替わる場合は、区間を分けて、それぞれで差をとる必要があります。</p>
 
             <Figure label="Figure 3.6-1" caption={<>放物線 <InlineMath math="y=-x^2+4x" /> と直線 <InlineMath math="y=x" /> で囲まれた領域。細い帯の高さ <InlineMath math="(-x^2+4x)-x" /> を、<InlineMath math="0" /> から <InlineMath math="3" /> まで足し合わせると、面積 <InlineMath math="9/2" /> になる。</>}>
                 <Fig3_6_1 />
@@ -99,6 +103,8 @@ export default function IntegrationApplications() {
                 <p className="mt-2 text-sm">公式「身の上に心配（4/3πR³）」が微積分から証明されました。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">半径 <InlineMath math="x" /> の位置で切った断面は円板なので、その面積を軸に沿って積分すると体積になります。結果は、球の体積としてよく知られた公式と一致します。公式を覚えていなくても、断面の形が分かれば、同じ方法で体積を計算できます。</p>
+
             <Figure label="Figure 3.6-2" caption={<>半円 <InlineMath math="y=\sqrt{R^2-x^2}" /> の回転体（円板法）。<InlineMath math="x" /> での断面は半径 <InlineMath math="\sqrt{R^2-x^2}" /> の円板で、体積は <InlineMath math="\tfrac{4}{3}\pi R^3" /> になる。</>}>
                 <Fig3_6_2 />
             </Figure>
@@ -113,6 +119,8 @@ export default function IntegrationApplications() {
             <p>
                 曲線を微小な直線片の集まりで近似することで長さを求められます。
             </p>
+
+            <p className="leading-relaxed">曲線の長さは、面積や体積と違って、長方形を並べる方法では近似できません。階段状の折れ線は、どれだけ細かくしても、曲線より長いままになることがあります。そこで、曲線上の点を結んだ線分を使います。</p>
 
             <ContentBox type="theorem" title="Theorem 3.6-1 （曲線の長さ）">
                 <p>

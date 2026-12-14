@@ -9,6 +9,8 @@ export default function ThetaRepresentationOfEllipticFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed"><InlineMath math="\sigma" /> は格子点に1位の零点をもつ整関数で、<InlineMath math="\theta_1" /> も同じ位置に零点をもちます。したがって、2つは零点をもたない因子だけ違うはずです。その因子が指数関数の簡単な形になることを確かめます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\sigma" /> 関数の表示</h2>
 
             <ContentBox type="theorem" title={<span>Theorem 6.5-1 (<InlineMath math="\sigma" /> のテータ表示)</span>}>
@@ -45,6 +47,8 @@ export default function ThetaRepresentationOfEllipticFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">展開の形にすると、各量が <InlineMath math="q" /> の速く収束する級数で計算できます。格子の和として定義した量は収束が遅いので、数値計算では、この表示を使うのが実用的です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="\wp - e_k" /> の平方根</h2>
             <p className="leading-relaxed">半周期の値を引くと、<InlineMath math="\wp" /> はテータ関数の比の2乗になります。半周期 <InlineMath math="\omega_1/2, \omega_2/2, (\omega_1+\omega_2)/2" /> は、それぞれ <InlineMath math="\theta_2, \theta_4, \theta_3" /> の零点にあたります。</p>
 
@@ -75,6 +79,8 @@ export default function ThetaRepresentationOfEllipticFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">半周期の値の差がテータ定数の4乗で書けることは、2つの理論を結ぶ辞書の中心です。3つの差の間には明らかな和の関係があり、それはヤコビの恒等式そのものになっています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">4平方和への応用</h2>
             <p className="leading-relaxed">2つの表示を比べると、数論の古典的な定理が証明できます。</p>
 
@@ -103,6 +109,8 @@ export default function ThetaRepresentationOfEllipticFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">4平方和の定理は、同じ量をワイエルシュトラス流とヤコビ流の2通りに展開し、係数を比べることで得られました。解析的な恒等式から、すべての正の整数についての主張が出てくる点は、非常に印象的です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="2つの流儀">

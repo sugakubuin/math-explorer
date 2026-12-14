@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function IndicatorFunctions() {
     return (
@@ -8,6 +10,8 @@ export default function IndicatorFunctions() {
             <p className="leading-relaxed">値 <InlineMath math="+\infty" /> を使う最大の利点は、制約を目的関数に組み込めることです。集合そのものが関数になり、集合の理論と関数の理論が1つになります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">制約条件は、許される点と許されない点を区別するものです。許されない点の値を無限大にすれば、最小化の際に自然に避けられます。この発想で、条件を関数に変換します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">指示関数</h2>
 
@@ -18,6 +22,10 @@ export default function IndicatorFunctions() {
             <ContentBox type="example" title="Example 3.4-1 (区間の指示関数)">
                 <p><InlineMath math="C = [0,1]" /> では、<InlineMath math="\delta_C" /> は区間の上で <InlineMath math="0" />、外で <InlineMath math="+\infty" /> である。そのエピグラフは <InlineMath math="[0,1]\times[0,\infty)" /> という半帯である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.4-1" caption={<>区間の指示関数とそのエピグラフ。</>}>
+                <Fig3_4_1 />
+            </Figure>
             <p className="leading-relaxed">測度論の特性関数 <InlineMath math="1_C" /> とは値の取り方が違うことに注意します。指示関数の性質は、集合の性質をそのまま反映します。</p>
 
             <ContentBox type="proposition" title="Proposition 3.4-1 (指示関数の性質)">
@@ -35,6 +43,8 @@ export default function IndicatorFunctions() {
             <p className="leading-relaxed">とくに <InlineMath math="C" /> が空でない閉凸集合ならば、<InlineMath math="\delta_C \in \Gamma_0(\mathbb{R}^n)" /> です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">指示関数は値が2種類しかないので単純ですが、凸解析では集合そのものを代表する重要な関数です。集合についての定理の多くは、指示関数に関する定理として書き直せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">制約の表現</h2>
             <p className="leading-relaxed">制約つきの最小化問題は、指示関数を足すと制約なしの問題になります。</p>
@@ -57,6 +67,8 @@ export default function IndicatorFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">制約を目的関数に入れると、問題は見かけ上は無制約になります。難しさが消えるわけではありませんが、和の形の問題として統一的に扱えるので、理論とアルゴリズムの見通しがよくなります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">支持関数との関係</h2>
             <p className="leading-relaxed">第2章の支持関数は、指示関数からある操作で得られます。</p>
 
@@ -76,7 +88,7 @@ export default function IndicatorFunctions() {
             <ContentBox type="remark" title="障壁関数と罰金関数">
                 <p>指示関数は不連続なので、数値計算ではそのまま微分できません。境界に近づくと発散する対数関数で近似するのが内点法の考え方です。逆に、外側で緩やかに増える関数で近似するのが罰金法です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">集合を関数で表す方法と、関数を集合で表すエピグラフの方法がそろいました。次節では、凸関数がもつ連続性と微分可能性を調べます。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

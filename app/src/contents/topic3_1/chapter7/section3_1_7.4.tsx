@@ -77,6 +77,8 @@ export default function HelmholtzDecomposition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトルポテンシャルを選び直せる自由は、計算を簡単にする条件を付け加えるときに利用されます。どのように選んでも、回転をとれば同じ場が得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ヘルムホルツの分解</h2>
 
             <p>

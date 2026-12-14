@@ -13,6 +13,8 @@ export default function SeparationOfVariablesProcedures() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解を <InlineMath math="x" /> の関数と <InlineMath math="t" /> の関数の積と仮定するのは、大胆な制限に見えます。実際、ほとんどの解はこの形をしていません。それでも、この形の特別な解を数多く集めて足し合わせると、一般の解が表せるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分離変数法の基本手順</h2>
 
             <p className="leading-relaxed">
@@ -46,6 +48,8 @@ export default function SeparationOfVariablesProcedures() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">ここまでで、固有関数を求める手順がはっきりしました。</p>
+
             <p className="leading-relaxed">
                 分離変数法がいつでも使えるわけではありません。
             </p>
@@ -55,6 +59,8 @@ export default function SeparationOfVariablesProcedures() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">空間の固有値問題を解くと、許される分離定数はとびとびの値になり、それぞれに1つずつ積の解が対応しました。残る課題は、与えられた初期状態をこれらで表すことです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">初期条件の処理とフーリエ係数</h2>
 
@@ -79,6 +85,8 @@ export default function SeparationOfVariablesProcedures() {
             <Figure label="Figure 5.1-1" caption={<>長方形での調和関数。<InlineMath math="u=\sin x\sinh y/\sinh 1" /> の等高線（<InlineMath math="u=0.2,0.4,0.6,0.8" />）。</>}>
                 <Fig5_1_1 />
             </Figure>
+
+            <p className="leading-relaxed">2つの例に共通するのは、斉次の条件を使って固有関数を決め、残った非斉次の条件を級数の係数で満たすという順序です。この順序を守ることが、分離変数法を正しく使うこつです。</p>
 
             <p className="leading-relaxed">
                 係数の計算と級数の収束は、すでに学んだフーリエ級数の理論そのものです。

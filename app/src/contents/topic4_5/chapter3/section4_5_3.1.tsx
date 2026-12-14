@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function ConvexFunctionsAndExamples() {
     return (
@@ -8,6 +10,9 @@ export default function ConvexFunctionsAndExamples() {
             <p className="leading-relaxed">1変数の解析では、区間上の凸関数が現れます。ここでは定義域を <InlineMath math="\mathbb{R}^n" /> の凸集合に広げます。グラフの2点を結ぶ線分がグラフより上にある、という条件が基本です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">凸関数が重要なのは、局所的に最小の点がそのまま全体の最小の点になるからです。一般の関数では、谷がいくつもあって、どれが最も深いかを調べるのが困難ですが、凸関数ではその心配がありません。</p>
+            <p className="leading-relaxed">ノルムやアフィン関数は、その基本的な例です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義とイェンセンの不等式</h2>
 
@@ -20,6 +25,10 @@ export default function ConvexFunctionsAndExamples() {
             <ContentBox type="example" title="Example 3.1-1 (ノルムと1次関数)">
                 <p>任意のノルムは、三角不等式と斉次性より凸である。アフィン関数 <InlineMath math="\langle a, x\rangle + \beta" /> は等号が成り立つので凸かつ凹である。<InlineMath math="x^2" /> は狭義凸、<InlineMath math="|x|" /> は凸だが狭義凸でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>凸関数のグラフと弦。一般の場合を示した。</>}>
+                <Fig3_1_1 />
+            </Figure>
             <p className="leading-relaxed">2点の不等式は、そのまま有限個の点に広がります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.1-1 (イェンセンの不等式)">
@@ -40,6 +49,8 @@ export default function ConvexFunctionsAndExamples() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">イェンセンの不等式は、平均をとってから関数に代入した値が、代入してから平均した値を超えないという形をしています。確率論では期待値について同じ不等式が成り立ち、広く使われます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分による判定</h2>
             <p className="leading-relaxed">微分できる場合は、凸性を導関数で判定できます。</p>
@@ -83,6 +94,8 @@ export default function ConvexFunctionsAndExamples() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2階の条件は、具体的な関数を調べるときに便利です。ただし、微分できない凸関数もたくさんあります。ノルムや最大値で表される関数は、定義や操作の規則から凸性を確かめます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">凸性を保つ操作</h2>
             <p className="leading-relaxed">例を増やすには、操作の規則が便利です。</p>
 
@@ -101,7 +114,7 @@ export default function ConvexFunctionsAndExamples() {
             <ContentBox type="remark" title="凸関数はどこに現れるか">
                 <p>最小2乗法の目的関数 <InlineMath math="\|Ax - b\|^2" />、統計の対数尤度の符号を変えたもの、機械学習のロジスティック損失は、いずれも凸関数です。凸であれば、見つけた局所的な最小値が全体の最小値であることが保証されます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の判定法をまとめると、定義の不等式、接平面の不等式、ヘッセ行列、操作の規則の4つになります。扱う関数の形に応じて、使いやすいものを選んでください。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

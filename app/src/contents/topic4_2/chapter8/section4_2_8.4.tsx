@@ -50,6 +50,8 @@ export default function TowardNevanlinnaTheory() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">第1主要定理は、値によらない量として特性関数があることを示しました。次に、この量が関数の増大の速さを正しく測っていることを確かめます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">増大度と有理関数</h2>
             <p className="leading-relaxed">特性関数は、整関数の最大値の対数と同じ程度の大きさです。</p>
 
@@ -137,7 +139,7 @@ export default function TowardNevanlinnaTheory() {
             <ContentBox type="remark" title="数論との類似">
                 <p>ヴォイタは、ネヴァンリンナ理論とディオファントス近似の間に驚くべき対応があることを指摘しました。値の接近関数は有理数による近似の良さに、特性関数は高さに対応します。第2主要定理に対応する数論の主張がロスの定理で、この類似は現在も研究を導いています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">値分布を定量化する理論は、ピカールの定理を大きく精密化します。どの値も、ほぼ同じ頻度でとられるというのがその趣旨です。</p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

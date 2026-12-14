@@ -9,6 +9,8 @@ export default function JacobiAndWeierstrass() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つの理論は、歴史的には別の道筋で作られました。<InlineMath math="\wp" /> は格子から直接定まり、<InlineMath math="\mathrm{sn}" /> は母数の積分から定まります。両者をつなぐ鍵は、3次式の3つの根 <InlineMath math="e_1, e_2, e_3" /> です。根の差の比が母数を与えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">基本の対応式</h2>
 
             <ContentBox type="theorem" title={<span>Theorem 7.3-1 (<InlineMath math="\wp" /> と sn の関係)</span>}>
@@ -40,6 +42,8 @@ export default function JacobiAndWeierstrass() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">3つの半周期の値からの差は、それぞれ <InlineMath math="\mathrm{cn}" />、<InlineMath math="\mathrm{dn}" />、<InlineMath math="\mathrm{sn}" /> の簡単な比になります。どの差を使うかを選ぶことで、問題に適した表示に切り替えられます。</p>
+
             <p className="leading-relaxed">実の場合には、対応がとくに明快になります。</p>
 
             <ContentBox type="example" title="Example 7.3-1 (長方形の格子)">
@@ -53,6 +57,8 @@ export default function JacobiAndWeierstrass() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">周期が根から計算できることは、応用の上でも重要です。方程式の係数だけが与えられた場合でも、3つの根を求め、母数を作り、完全楕円積分を計算すれば、周期が得られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">母数の関数としての <InlineMath math="j" /></h2>
             <p className="leading-relaxed"><InlineMath math="k^2" /> を <InlineMath math="\tau" /> の関数とみたものを、<b>モジュラー・ラムダ関数</b>といい <InlineMath math="\lambda(\tau)" /> と書きます。<InlineMath math="j" /> との間には代数的な関係があります。</p>
@@ -75,6 +81,9 @@ export default function JacobiAndWeierstrass() {
             <ContentBox type="example" title="Example 7.3-3 (特別な値)">
                 <p><InlineMath math="\lambda = 1/2" /> を代入すると <InlineMath math="j = 1728" /> となる。<InlineMath math="\lambda = e^{\pi i/3}" /> では <InlineMath math="1 - \lambda + \lambda^2 = 0" /> なので <InlineMath math="j = 0" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">同じ楕円曲線でも、根の番号の付け方によって <InlineMath math="\lambda" /> の値は変わります。<InlineMath math="j" /> はその選び方によらないので、同型類を区別する量として使えます。<InlineMath math="\lambda" /> は細かい情報をもち、<InlineMath math="j" /> は対称化した情報をもちます。</p>
+            <p className="leading-relaxed">実際、<InlineMath math="\lambda" /> を <InlineMath math="1 - \lambda" /> に取り替えても、<InlineMath math="j" /> の値は変わりません。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ルジャンドル形式">

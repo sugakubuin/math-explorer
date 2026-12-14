@@ -11,6 +11,8 @@ export default function ComplexDefinitionAndArithmetic() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">進め方は次のとおりです。まず実数の組に和と積を定め、それが体になることを確かめます。これによって、実数で身に付けた式の変形を安心して使えるようになります。次に、複素数に特有の操作である共役を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素数の定義と四則演算</h2>
 
             <p>
@@ -74,6 +76,8 @@ export default function ComplexDefinitionAndArithmetic() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ここまでは、実数と共通する性質を見てきました。次に扱う共役は、虚部の符号だけを変えるという、複素数ならではの操作です。<InlineMath math="z" /> と <InlineMath math="\overline{z}" /> があれば、実部と虚部を取り出すことも、大きさを測ることもできます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">共役複素数</h2>
 

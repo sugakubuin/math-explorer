@@ -9,6 +9,8 @@ export default function IntegrationOfForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">積分を定義するときの難しさは、座標の取り方によらないことを保証する点にあります。<InlineMath math="n" /> 次の形式は、座標変換でヤコビ行列式が掛かるので、変数変換の公式とちょうど合います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">準備：累次積分</h2>
             <p className="leading-relaxed">累次積分は、長方形の上の場合がよく知られています。ここでは <InlineMath math="n" /> 変数の場合を確かめておきます。</p>
 
@@ -27,6 +29,8 @@ export default function IntegrationOfForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">累次積分の補題は、後でストークスの定理を証明するときに使います。1つの変数について先に積分し、微積分の基本定理を適用するためです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">形式の積分</h2>
             <p className="leading-relaxed">台がコンパクトな <InlineMath math="n" />-形式の全体を <InlineMath math="\Omega^n_c" /> と書きます。<InlineMath math="\mathbb{R}^n" /> の開集合の <InlineMath math="\omega = f\,dx^1 \wedge \cdots \wedge dx^n \in \Omega^n_c" /> には、<InlineMath math="\int\omega = \int f\,dx^1 \cdots dx^n" /> を対応させます。積分は、台を含む直方体の上でとります。</p>
 
@@ -43,6 +47,9 @@ export default function IntegrationOfForms() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">向きを保つという条件は、行列式の絶対値を外すために必要です。向きを逆にする座標では、積分の符号が反対になります。</p>
+            <p className="leading-relaxed">定義では1の分割を使いますが、実際の計算では、測度が <InlineMath math="0" /> の部分を除いた1つか2つのチャートで済むことが多いです。除いた部分は、積分の値に影響しないからです。この方法は、球面やトーラスの積分でよく使われます。</p>
+
             <p className="leading-relaxed">この不変性があるので、局所的な積分を貼り合わせられます。</p>
 
             <ContentBox type="definition" title="Definition 7.3-1 (形式の積分)">
@@ -73,7 +80,7 @@ export default function IntegrationOfForms() {
             <ContentBox type="remark" title="向きと符号">
                 <p><InlineMath math="\displaystyle \int_a^bf\,dx = -\int_b^af\,dx" /> という約束は、区間の向きを考えていたことになります。絶対値つきの変数変換公式を使う重積分と違い、形式の積分は向きの情報を保ちます。ストークスの定理で境界との関係が簡潔になるのは、このためです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節により、多様体の上の積分が座標に依存しない形で定まりました。次節では、端のある多様体を導入して、基本定理の舞台を整えます。</p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

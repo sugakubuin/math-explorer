@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_2 } from '../figures/Figures';
 
 export default function SimplicialComplexesAndRealization() {
     return (
@@ -50,6 +52,10 @@ export default function SimplicialComplexesAndRealization() {
                 <p>(2) 三角形の3つの辺と3つの頂点（6個）だけからなる集合は、単体的複体で、円周の形をしている。<InlineMath math="s_0 = 3,\ s_1 = 3" /> である。</p>
                 <p>(3) 平面上の2つの三角形が、辺の一部分だけで重なる場合は、共通部分が、どちらの面でもないので、条件 (2) を満たさず、単体的複体ではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>単体的複体の例と反例。</>}>
+                <Fig2_1_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

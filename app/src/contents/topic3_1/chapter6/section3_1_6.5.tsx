@@ -40,6 +40,8 @@ export default function GreensIdentities() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">第一恒等式は、一方の関数の微分を他方に移し替える公式と読むことができます。その代わりに、境界の上の積分が現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ラプラス方程式の解の一意性</h2>
             <p className="leading-relaxed"><InlineMath math="\Delta u = 0" /> を満たす関数を調和関数といいます。恒等式を使うと、境界の値だけで解が決まることがわかります。</p>
 
@@ -64,6 +66,9 @@ export default function GreensIdentities() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一意性の証明は、解を具体的に求めずに、積分の等式だけから結論を導くところに特徴があります。</p>
+            <p className="leading-relaxed">同じ考え方は、ほかの方程式の解の一意性を示すときにも使われます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本解と表現公式</h2>
             <p className="leading-relaxed">第二恒等式の <InlineMath math="\psi" /> に、1点で特異な調和関数を選ぶと、関数の値が積分で表せます。</p>

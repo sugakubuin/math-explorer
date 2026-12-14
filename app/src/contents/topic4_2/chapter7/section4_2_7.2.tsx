@@ -7,7 +7,11 @@ export default function WeierstrassFactorization() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">好きな点を零点にもつ整関数を作ることはできるでしょうか。素朴な積 <InlineMath math="\displaystyle \prod(1 - z/a_n)" /> は収束しないことがあります。ワイエルシュトラスは、零点を増やさない指数因子を掛けて収束させる方法を考えました。</p>
 
+            <p className="leading-relaxed">収束を助ける因子の性質を調べ、それを使って整関数を構成し、最後に一般の整関数を分解します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">零点を <InlineMath math="a_n" /> とする因子をそのまま掛け合わせると、零点の増え方がゆっくりな場合には積が発散してしまいます。指数関数は零点をもたないので、零点の情報を変えずに収束を助けることができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本因子</h2>
 
@@ -39,6 +43,8 @@ export default function WeierstrassFactorization() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">基本因子は、原点の近くで <InlineMath math="1" /> に非常に近いことがわかりました。次数を上げるほど近さが増すので、零点の分布がどれほど密でも、積を収束させられます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">整関数の構成と分解</h2>
             <p className="leading-relaxed">これで、任意の零点列をもつ整関数が作れます。</p>
@@ -78,6 +84,8 @@ export default function WeierstrassFactorization() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">整関数についての結果が得られると、有理型関数についても同じように構造がわかります。分母と分子に分けて考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有理型関数への帰結</h2>
             <p className="leading-relaxed">分解定理は、有理型関数の構造も明らかにします。</p>
 
@@ -101,7 +109,7 @@ export default function WeierstrassFactorization() {
             <ContentBox type="remark" title="一般の領域で">
                 <p>同じ定理は任意の領域 <InlineMath math="D" /> でも成り立ちます。<InlineMath math="D" /> 内に集積点をもたない点列を指定すると、ちょうどそれを零点にもつ正則関数が存在します。このことから、どんな領域にも、境界を越えて接続できない正則関数があることがわかります。境界のすべての点に零点が集積するように選べばよいのです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">零点を自由に指定できることと、整関数が零点と指数関数の因子に分解できることがわかりました。次節では、近似という別の問題を扱います。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

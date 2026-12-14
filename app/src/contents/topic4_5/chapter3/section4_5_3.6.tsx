@@ -9,6 +9,9 @@ export default function StronglyConvexFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ふつうの凸性は、直線的な部分を許します。そのため、最小点が複数あったり、無限の彼方に逃げたりします。下に向かって一定以上の曲がりをもつことを要求すると、こうした現象が排除されます。</p>
+            <p className="leading-relaxed">これが強凸性です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">強凸性の定義</h2>
 
             <ContentBox type="definition" title="Definition 3.6-1 (強凸関数)">
@@ -51,6 +54,8 @@ export default function StronglyConvexFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定数 <InlineMath math="\mu" /> は、曲がりの強さの下限を表します。大きいほど最小点の位置がはっきりと定まります。最適化アルゴリズムの収束の速さは、この定数に大きく左右されます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">最小値の存在と一意性</h2>
 
             <ContentBox type="theorem" title="Theorem 3.6-1 (強凸関数の最小点)">
@@ -66,17 +71,21 @@ export default function StronglyConvexFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">さらに、最小点から離れた点の値は、距離の2乗の割合以上に大きくなります。値が最小値に近ければ、点も最小点に近いと結論できるのです。</p>
+
             <p className="leading-relaxed">任意の凸関数に2次の項を加えると、強凸になります。</p>
 
             <ContentBox type="example" title="Example 3.6-2 (正則化)">
                 <p>凸関数 <InlineMath math="h \in \Gamma_0" /> と点 <InlineMath math="z" /> に対し、<InlineMath math="h(x) + \|x - z\|^2/2" /> は <InlineMath math="1" />-強凸である。よって最小点がただ1つ存在する。この最小点が、Chapter 8 の近接作用素である。</p>
             </ContentBox>
+            <p className="leading-relaxed">正則化という言葉は、解が不安定だったり、複数あったりする問題に項を加えて、扱いやすくする操作を指します。2次の項はその最も代表的な例です。加える項の大きさを小さくしていくと、もとの問題の解との関係が調べられます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="正則化と条件数">
                 <p>目的関数に <InlineMath math="\lambda\|x\|^2" /> を加える方法は、統計ではリッジ回帰、数値解析ではチホノフ正則化と呼ばれます。解が一意になり、データの小さな変化に対して安定になります。勾配のリプシッツ定数と <InlineMath math="\mu" /> の比は条件数と呼ばれ、反復法の収束の速さを左右します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">2次の項を加える操作は、後の章の近接写像でも中心的な役割を果たします。凸関数の問題を、解が必ずただ1つある問題に置き換える手段だと考えてください。</p>
 
             <ContentBox type="note" title="§3.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

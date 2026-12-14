@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function StrongWhitneyEmbeddingTheorem() {
     return (
@@ -21,6 +23,10 @@ export default function StrongWhitneyEmbeddingTheorem() {
             <ContentBox type="example" title="Example 2.2-1 (8の字の二重点)">
                 <p>はめ込み <InlineMath math="f : S^1 \to \mathbb{R}^2" />、<InlineMath math="f(t) = (\sin t, \sin t \cos t)" /> を考える。<InlineMath math="f(t) = f(t')" /> とすると、<InlineMath math="\sin t = \sin t'" /> より <InlineMath math="t' = t" /> または <InlineMath math="t' = \pi - t" /> で、後者のとき <InlineMath math="\cos t' = -\cos t" /> なので、第2成分の等式から <InlineMath math="\sin t \cos t = 0" /> が必要である。これを満たす <InlineMath math="t' \ne t" /> は <InlineMath math="(t, t') = (0, \pi), (\pi, 0)" /> のみで、二重点は <InlineMath math="f(0) = f(\pi) = (0, 0)" /> の1つ（順序を除く）である。<InlineMath math="f'(t) = (\cos t, \cos^2 t - \sin^2 t)" /> より、<InlineMath math="f'(0) = (1, 1)" />、<InlineMath math="f'(\pi) = (-1, 1)" /> は一次独立なので、この二重点は横断的である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>8 の字の二重点。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">任意のはめ込みを少し動かして、二重点が有限個で、すべて横断的になるようにできることを示します。証明の鍵は、横断性定理（Theorem 1.4-1）を、<InlineMath math="(x, y)" /> の組に対する写像 <InlineMath math="f(x) - f(y)" /> に適用することです。</p>
 

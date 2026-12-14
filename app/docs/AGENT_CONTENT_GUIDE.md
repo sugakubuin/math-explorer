@@ -4,9 +4,9 @@ This document outlines the standards for creating educational content in the Mat
 
 ## 0. Content progress sheet (mandatory)
 
-After **adding or completing** section content (`section*.tsx`) for a topic/chapter, you MUST record progress in **`app/docs/CONTENT_PROGRESS.md`**: for that **Topic** and **Chapter** row, set the **Section** column to `[x]` once **all** roadmap-listed section files for that chapter exist on disk.
+After **adding or revising** section content (`section*.tsx`), you MUST regenerate **`app/docs/CONTENT_PROGRESS.md`** by running `npx tsx scripts/gen-content-progress.ts` from `app/`.
 
-To **sync the sheet with files on disk**, run from `app/`: `npx tsx scripts/gen-content-progress.ts`.
+The sheet is generated from the files on disk. For each chapter it shows the chapter title, the number of sections, the average number of prose (地の文) characters per section, and the average number of figures per section. Chapters not yet created show `-`. **Do not edit it by hand.**
 
 Do not leave the progress sheet outdated after a content delivery.
 
@@ -275,6 +275,15 @@ How to add a figure:
   - Offers intuitive interpretation or context (e.g., "直感的には〜ということです")
   - **IMPORTANT**: Consciously reference previous or upcoming sections and chapters to create a cohesive learning experience (e.g., "Chapter X で学んだ〜の概念を応用して", "この結果は次節 §Y.Y で不可欠になります"). This ensures the content reads like a continuous textbook rather than disjointed articles.
   Refer to Chapter 13 (`topic2_1/chapter13/`) as the gold standard for prose density.
+- **Amount of prose (mandatory)**: Each `section*.tsx` file MUST contain **about 600 Japanese characters or more of prose (地の文)**. More is welcome. 
+  - What counts: the text of paragraphs and list items **outside** `ContentBox` and `Figure` (headings, `BlockMath`, and text inside boxes do not count; count one inline formula as one character).
+  - Do not reach the number with filler such as 「次の例を見ます。」 or by repeating what a box already says. Write what the reader cannot get from the boxes:
+    - at the start of the section, the question the section answers and why it matters,
+    - before a definition, the situation that makes it necessary,
+    - around a theorem, what it means and the idea of the proof,
+    - after an example, what to read off from it,
+    - at the end, what was obtained and how the next section uses it.
+  - A claim made in prose must be as accurate as one made in a box (§5, "Facts and concepts used as known").
 - **Columns and Remarks (コラム)**: Each section file SHOULD include at least one `<ContentBox type="remark">` that provides supplementary context beyond the core mathematics. 
   - **IMPORTANT**: The title of the remark box MUST be descriptive of its content (e.g., `title="バナッハ空間との違い"` or `title="物理学への応用"`). Do NOT use simply `title="Remark"` or `title="Remark (内容)"`.
   Good candidates include:
@@ -288,7 +297,7 @@ How to add a figure:
 After creating the content, the agent MUST perform a self-check on the following items.
 
 ### 6.1 Technical & Formal Checks
-- [ ] **Progress sheet**: Update `app/docs/CONTENT_PROGRESS.md` — set **Section** to `[x]` for the topic/chapter row when all its `section*.tsx` files are present, or regenerate with `npx tsx scripts/gen-content-progress.ts` from `app/`.
+- [ ] **Progress sheet**: Regenerate **`app/docs/CONTENT_PROGRESS.md`** by running `npx tsx scripts/gen-content-progress.ts` from `app/`. Do not edit it by hand.
 - [ ] **Build Check**: Run `npx tsc -b` to ensure there are no type or syntax errors.
 - [ ] **Math Components**: Ensure `InlineMath` and `BlockMath` are used exclusively, and no raw literals like `$` or `$$` remain.
 - [ ] **Math in headings and box titles**: Formulas in subsection headings (`<h2>`, `<h3>`) and `ContentBox` titles are TeX via `<InlineMath>`. No Unicode math symbols (φ, ∈, ℝ, …) and no raw `\phi` or `$...$`.
@@ -308,6 +317,7 @@ After creating the content, the agent MUST perform a self-check on the following
 - [ ] **End of Proof Mark**: Ensure the `\square` (KaTeX component) is correctly placed at the very end of every proof.
 
 ### 6.3 Structure & Readability (UI/UX)
+- [ ] **Amount of prose**: Every section has about 600 characters or more of prose outside boxes and figures (§5, "Amount of prose").
 - [ ] **Sufficient Prose**: ContentBoxes are not consecutive without a `<p>`, except a Definition followed immediately by its Example. Between consecutive Example boxes, prose is optional: include it when the transition is more natural.
 - [ ] **Logical Transitions**: Ensure appropriate transitional phrases are used (e.g., "Next, let's consider...", "Using this, we can see...").
 - [ ] **Mobile-Friendly**: Ensure long formulas are broken down using the `aligned` environment or similar, so horizontal scrolling does not occur on mobile. No `<BlockMath>` line, and no row of an `aligned` block, is longer than about 40 rendered characters. Chains are broken before relation symbols. Comma-separated parallel formulas (`X = \ldots, \qquad Y = \ldots`) longer than about 35 characters are put on separate rows (§2.2).

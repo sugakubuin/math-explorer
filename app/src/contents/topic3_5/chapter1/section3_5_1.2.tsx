@@ -11,6 +11,8 @@ export default function RegularSingularPointsAndIndicialEquations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">特異点は、解が悪い振る舞いをする可能性のある場所です。しかし、悪さの程度には段階があります。程度の軽いものであれば、級数に非整数の冪を掛けるという小さな修正で解を作れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">特異点の分類</h2>
 
             <p className="leading-relaxed">
@@ -52,6 +54,8 @@ export default function RegularSingularPointsAndIndicialEquations() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">分類ができたので、確定特異点で解がどのような形になるかを調べます。鍵になるのは、特異点のごく近くでは、方程式がオイラー方程式とほとんど同じに見えることです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">指標方程式の導出</h2>
 

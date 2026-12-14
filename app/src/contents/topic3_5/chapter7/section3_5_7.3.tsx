@@ -13,6 +13,8 @@ export default function HeatInitialValueProblem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱方程式は線形なので、解を足し合わせても解になります。点ごとに置いた熱量が別々に広がり、その結果を加え合わせたものが全体の温度分布です。和が無限個になるので、積分の形で表します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">畳み込み解の構成</h2>
 
             <p className="leading-relaxed">
@@ -38,6 +40,8 @@ export default function HeatInitialValueProblem() {
                 <p>である（残りの部分では <InlineMath math="|x - y| > \delta/2" />）。Proposition 7.2-1 (3) から第 2 項は <InlineMath math="t \to +0" /> で 0 に収束するので、<InlineMath math="\limsup|u - f(x_0)| \le \varepsilon" /> である。<InlineMath math="\varepsilon" /> は任意なので主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">抽象的な積分の公式だけでは様子がわかりにくいので、計算できる例を見ます。</p>
 
             <p className="leading-relaxed">
                 ガウス型の初期値では、解を閉じた形で書けます。
@@ -71,6 +75,8 @@ export default function HeatInitialValueProblem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ここまでは、熱の出入りがない場合を扱いました。実際には、外から加熱したり内部で発熱したりすることがあります。このような場合にも、同じ熱核が使えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">非斉次問題とデュアメルの原理</h2>
 
             <p className="leading-relaxed">
@@ -98,6 +104,8 @@ export default function HeatInitialValueProblem() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">熱源の形が単純であれば、積分は手で実行できます。</p>
+
             <p className="leading-relaxed">
                 簡単な熱源で、公式を確かめます。
             </p>
@@ -108,6 +116,8 @@ export default function HeatInitialValueProblem() {
                 <BlockMath math="u = \sin x\int_0^te^{-\kappa(t-s)}\,ds = \frac{1 - e^{-\kappa t}}{\kappa}\sin x" />
                 <p>である。検算すると <InlineMath math="u_t = e^{-\kappa t}\sin x" />、<InlineMath math="\kappa u_{xx} = -(1 - e^{-\kappa t})\sin x" /> で、差は <InlineMath math="\sin x" /> である。<InlineMath math="t \to \infty" /> で <InlineMath math="u" /> は定常解 <InlineMath math="\sin x/\kappa" /> に近づく。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この節の2つの公式を合わせると、初期値と熱源の両方がある問題の解が、それぞれの寄与の和として書けます。全直線の問題は、これで熱核を使った積分に帰着しました。</p>
 
             <p className="leading-relaxed">
                 デュアメルの原理は、常微分方程式でおなじみの考え方の拡張です。

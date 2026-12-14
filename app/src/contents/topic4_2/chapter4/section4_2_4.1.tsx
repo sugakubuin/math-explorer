@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function ConformalMapBasics() {
     return (
@@ -8,6 +10,8 @@ export default function ConformalMapBasics() {
             <p className="leading-relaxed">この章の目標は、平面の領域を正則写像で標準的な形に写すことです。まず本節では、正則写像が角度を保つという幾何学的性質と、その逆、そして面積や調和関数への影響を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">正則関数の微分 <InlineMath math="f'(a)" /> は、1つの複素数です。これを掛けることは、すべての方向を同じだけ回転し、同じ倍率で伸ばすことを意味します。この事実が、角度の保存の源です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">角度の保存</h2>
             <p className="leading-relaxed">写像が点 <InlineMath math="a" /> で<b>等角（conformal）</b>であるとは、<InlineMath math="a" /> を通る2つの滑らかな曲線のなす向き付きの角が、像でも変わらないことでした。実は、この性質は正則性を特徴づけます。</p>
@@ -32,7 +36,13 @@ export default function ConformalMapBasics() {
                 <p><InlineMath math="f(z) = z^2 = (x^2 - y^2) + 2ixy" /> は、直線 <InlineMath math="x = c" />（<InlineMath math="c \ne 0" />）を放物線 <InlineMath math="u = c^2 - v^2/(4c^2)" /> に、直線 <InlineMath math="y = d" /> を放物線 <InlineMath math="u = v^2/(4d^2) - d^2" /> に写す。2つの放物線群は、原点以外の交点で直交する。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.1-1" caption={<><InlineMath math="z^2" /> による直交格子の像。</>}>
+                <Fig4_1_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">角度が保たれることは方向についての性質でした。次に、長さや面積がどう変わるかを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">局所的な伸縮</h2>
             <p className="leading-relaxed">正則写像は、微小な図形を <InlineMath math="|f'(a)|" /> 倍に拡大し、<InlineMath math="\arg f'(a)" /> だけ回転します。面積は <InlineMath math="|f'|^2" /> 倍になります。</p>
@@ -57,6 +67,8 @@ export default function ConformalMapBasics() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">幾何学的な量の変化がわかりました。解析の側からも、重要な不変性があります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">調和関数の不変性</h2>
             <p className="leading-relaxed">物理への応用で重要なのは、調和関数が正則な座標変換で保たれることです。</p>
@@ -92,7 +104,7 @@ export default function ConformalMapBasics() {
             <ContentBox type="remark" title="共形写像と地図">
                 <p>角度を保つ写像は、地図の作成で古くから使われてきました。メルカトル図法は球面を平面に写す等角な写像で、航路の方位が正しく表されます。ただし面積は緯度が高いほど拡大されます。角度と面積を両方保つことは、球面の曲がりのためにできません。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">正則であることと角度を保つことの対応により、解析の問題を図形の変形として扱えるようになりました。次節では、最も基本的な写像である1次分数変換を調べます。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

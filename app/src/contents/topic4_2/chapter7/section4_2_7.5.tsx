@@ -7,7 +7,11 @@ export default function JensenFormula() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">整関数の零点が多ければ、関数は大きく増大しなければなりません。この関係を正確に表すのがイェンセンの公式です。本節では公式を示し、増大度から零点の個数を評価します。</p>
 
+            <p className="leading-relaxed">等式を1つ示し、そこから不等式を取り出すのが流れです。まず零点が有限個の場合の計算が基礎になります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">整関数の零点の個数と増大の速さは、無関係ではありません。零点が多ければ、その間で関数は大きな値をとる必要があります。この直感を、円周上の平均を使って等式にします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">イェンセンの公式</h2>
 
@@ -31,6 +35,8 @@ export default function JensenFormula() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">公式は、零点の位置と円周上の値を結び付けています。零点の個数の関数を使うと、この関係がさらに扱いやすくなります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">零点の個数</h2>
             <p className="leading-relaxed">和の項は、零点の個数を数える関数の積分で書けます。</p>
@@ -62,6 +68,8 @@ export default function JensenFormula() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">個数と最大値の関係がわかったので、増大の速さそのものを1つの数で表し、零点の分布との関係を述べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">位数と零点の分布</h2>
             <p className="leading-relaxed">整関数の増大の速さを数値化します。</p>
@@ -100,7 +108,7 @@ export default function JensenFormula() {
             <ContentBox type="remark" title="ブラシュケ条件">
                 <p>単位円板の有界な正則関数にイェンセンの公式を使うと、零点は <InlineMath math="\displaystyle \sum(1 - |a_n|) < \infty" /> を満たすことがわかります。逆にこの条件を満たす点列には、ブラシュケ因子の無限積で有界な正則関数が作れます。ハーディ空間の理論の出発点です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">零点の個数は、関数の増大の速さによって上から抑えられます。次節では、この事実を使って、分解定理を精密にします。</p>
 
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

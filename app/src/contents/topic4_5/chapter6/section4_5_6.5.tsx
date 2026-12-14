@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_5_1 } from '../figures/Figures';
 
 export default function MinimaxAndSaddlePoints() {
     return (
@@ -8,6 +10,9 @@ export default function MinimaxAndSaddlePoints() {
             <p className="leading-relaxed">2人が対立するゲームでは、一方は値を小さく、他方は大きくしようとします。どちらが先に手を決めるかで結果が変わらない条件が、ミニマックス定理です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最初に手を決める側は、相手に対応の余地を与えるので不利になります。この順序による差がなくなる状況があれば、両者にとって合理的な手と、ゲームの値が定まります。</p>
+            <p className="leading-relaxed">凸と凹の形をした関数が、その代表例です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">鞍点と2つの値</h2>
 
@@ -20,6 +25,10 @@ export default function MinimaxAndSaddlePoints() {
             <ContentBox type="example" title="Example 6.5-1 (鞍の形と硬貨合わせ)">
                 <p><InlineMath math="K(x,y) = x^2 - y^2" /> は原点を鞍点にもつ。<InlineMath math="X = Y = \{-1, 1\}" />、<InlineMath math="K = xy" /> では鞍点がない。実際 <InlineMath math="\displaystyle \min_x\max_y xy = 1" />、<InlineMath math="\displaystyle \max_y\min_x xy = -1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.5-1" caption={<><InlineMath math="K(x,y)=x^2-y^2" /> の等高線。</>}>
+                <Fig6_5_1 />
+            </Figure>
             <p className="leading-relaxed">2つの値の大小は、つねに次のように定まります。</p>
 
             <ContentBox type="proposition" title="Proposition 6.5-1 (ミニマックス不等式)">
@@ -36,6 +45,8 @@ export default function MinimaxAndSaddlePoints() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">硬貨合わせを純粋な手だけで考えると、相手の手を知れば必ず勝てます。そのため、2つの値は一致しません。手を確率的に選ぶことで、この問題が解消されます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">フォン・ノイマンのミニマックス定理</h2>
             <p className="leading-relaxed">混合戦略を許すと、硬貨合わせのゲームにも鞍点が生まれます。これはフェンシェル双対性から導けます。</p>
@@ -60,6 +71,9 @@ export default function MinimaxAndSaddlePoints() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定理の仮定では、戦略の集合が確率単体のようなコンパクトな凸集合であることが使われます。確率単体の上の双線形な利得では、ミニマックスの等式は線形計画の強双対性と同じ内容です。</p>
+            <p className="leading-relaxed">この同値性は、線形計画の理論の見方の1つでもあります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">シオンのミニマックス定理</h2>
             <p className="leading-relaxed">双線形でなくても、凸と凹の形が合っていれば同じ結論が成り立ちます。レベル集合の凸性だけを使います。</p>
@@ -103,7 +117,7 @@ export default function MinimaxAndSaddlePoints() {
             <ContentBox type="remark" title="ゲーム理論と敵対的学習">
                 <p>フォン・ノイマンの定理は1928年に証明され、ゲーム理論の出発点になりました。2人零和ゲームでは、混合戦略の均衡がつねに存在します。近年は、生成モデルや頑健な学習の定式化として、ミニマックス問題が広く現れます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ミニマックス定理は、最適化、ゲーム理論、統計の意思決定をつなぐ結果です。次章からは、解を実際に計算するための不動点の理論に移ります。</p>
 
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

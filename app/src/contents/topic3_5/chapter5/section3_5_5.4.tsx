@@ -11,6 +11,8 @@ export default function EigenfunctionExpansionCompleteness() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">三角関数で関数を展開するフーリエ級数は、この一般的な枠組みの最も基本的な例です。一般の場合にも、係数は直交性を使って積分1つで取り出せます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有関数展開の収束</h2>
 
             <p className="leading-relaxed">
@@ -80,6 +82,8 @@ export default function EigenfunctionExpansionCompleteness() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">これで、展開の理論的な裏付けを与える準備が整います。</p>
+
             <p className="leading-relaxed">
                 境界値問題を積分作用素に書き直すと、この補題から次の完全性定理が得られます。
             </p>
@@ -96,6 +100,8 @@ export default function EigenfunctionExpansionCompleteness() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">展開できることがわかれば、微分方程式の問題を係数についての計算に置き換えられます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">PDE の解の構成への応用</h2>
 

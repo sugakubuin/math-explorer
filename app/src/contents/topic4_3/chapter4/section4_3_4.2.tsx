@@ -9,6 +9,8 @@ export default function LegendreRelation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">格子を決めると、周期2個と擬周期2個の計4個の数が定まります。格子を指定する自由度は2つですから、4個の数の間には何か関係があってもおかしくありません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">関係式の証明</h2>
 
             <ContentBox type="theorem" title="Theorem 4.2-1 (ルジャンドルの関係式)">
@@ -24,6 +26,8 @@ export default function LegendreRelation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">証明では、向かい合う辺の積分を組にします。<InlineMath math="\zeta" /> は周期的でないので打ち消し合わず、擬周期の分だけが残ります。それが留数定理の値と等しくなるのです。</p>
+
             <p className="leading-relaxed">右辺が格子の形によらない定数であることが、この関係式の要点です。</p>
 
             <ContentBox type="example" title="Example 4.2-1 (正方格子の擬周期)">
@@ -33,6 +37,8 @@ export default function LegendreRelation() {
             <p className="leading-relaxed">超越的な級数の値が、対称性と関係式だけから求まりました。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">関係式の右辺は <InlineMath math="0" /> でないので、左辺の4つの数には制約がつきます。ここから直ちにわかることを取り出します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">帰結</h2>
 
@@ -46,6 +52,8 @@ export default function LegendreRelation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">格子の基底の取り方には自由度がありました。関係式がその自由度と両立することは、結果が基底でなく格子に付随する情報であることを示します。</p>
+
             <p className="leading-relaxed">基底を取り替えても、関係式は形を変えません。</p>
 
             <ContentBox type="proposition" title="Proposition 4.2-1 (基底の取り替え)">
@@ -64,12 +72,14 @@ export default function LegendreRelation() {
             <ContentBox type="example" title="Example 4.2-2 (六角格子の擬周期)">
                 <p><InlineMath math="\Lambda = \mathbb{Z} + \rho\mathbb{Z}" />（<InlineMath math="\rho = e^{2\pi i/3}" />）では <InlineMath math="\rho\Lambda = \Lambda" /> より <InlineMath math="\eta_2 = \rho^{-1}\eta_1" /> である。関係式は <InlineMath math="\eta_1(\rho - \rho^{-1}) = 2\pi i" />、すなわち <InlineMath math="\eta_1\cdot i\sqrt3 = 2\pi i" /> となり、<InlineMath math="\eta_1 = 2\pi/\sqrt3" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">実際の計算では、4つの量のうち3つがわかれば、残りの1つは関係式から決まります。数値計算の検算にも使える便利な式です。向きの条件を逆にすると、右辺の符号が変わることに注意してください。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="楕円積分の関係式との対応">
                 <p><InlineMath math="\omega_j" /> は第一種、<InlineMath math="\eta_j" /> は第二種の完全楕円積分で表せます。その言葉に直すと、本節の定理は第1章のルジャンドルの関係式（Theorem 1.2-3）になります。母数に関する微分の計算で示した恒等式が、ここでは留数定理の1行で説明されます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">1本の簡単な恒等式が、超越的な4つの量を結びつけています。対称な格子では、この式だけで擬周期の値まで決まりました。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

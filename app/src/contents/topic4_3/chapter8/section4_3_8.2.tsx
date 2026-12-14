@@ -9,6 +9,10 @@ export default function ModularityOfJ() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">第5章では、<InlineMath math="j" /> が楕円曲線の同型類を完全に区別することを見ました。その値を <InlineMath math="\tau" /> の関数として調べると、分類の空間そのものの座標が得られます。解析的な性質を順に確かめていきます。</p>
+            <p className="leading-relaxed">変数を <InlineMath math="\tau" /> に取ることで、曲線の族全体を1つの関数で扱えます。個々の曲線ではなく、曲線がどう動くかを調べるのが、ここからの視点です。</p>
+            <p className="leading-relaxed">不変であることは、値が格子の相似類だけで決まることから従います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">不変性と正則性</h2>
 
             <ContentBox type="theorem" title={<span>Theorem 8.2-1 (<InlineMath math="j" /> 関数のモジュラー性)</span>}>
@@ -55,6 +59,8 @@ export default function ModularityOfJ() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">展開の係数がすべて整数であることは、定義の式からは見えにくい事実です。主要項 <InlineMath math="1/Q" /> は、<InlineMath math="\tau" /> の虚部が大きくなるとき、つまり格子が非常に細長くなるとき、<InlineMath math="j" /> が無限大になることを示します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">値の取り方</h2>
 
             <ContentBox type="theorem" title={<span>Theorem 8.2-2 (<InlineMath math="j" /> の全単射性)</span>}>
@@ -74,6 +80,8 @@ export default function ModularityOfJ() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">全単射性から、任意の複素数は、基本領域の点での <InlineMath math="j" /> の値としてちょうど1回現れます（境界の同一視を除きます）。特別な点 <InlineMath math="i" /> と <InlineMath math="\rho" /> では、値がそれぞれ <InlineMath math="1728" /> と <InlineMath math="0" /> になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">モジュラー関数</h2>
 
@@ -96,6 +104,8 @@ export default function ModularityOfJ() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この定理は、有理型関数が球面の上では有理関数に限るという事実と同じ構造をもちます。<InlineMath math="j" /> は、商の空間と複素平面を結ぶ座標の役割を果たしています。1つの関数が、不変な関数の全体を生み出すのです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="モジュラー形式へ">

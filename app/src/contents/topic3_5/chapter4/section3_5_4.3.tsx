@@ -13,6 +13,8 @@ export default function QuasilinearPDEAndShockWaves() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">渋滞では、車の密度が高いほど流れが遅くなり、後ろから来た車が次々に追いつきます。波の速さが量そのものに依存すると、このような現象が数学の上でも起こります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">準線形方程式と特性曲線の交差</h2>
 
             <p className="leading-relaxed">
@@ -61,6 +63,8 @@ export default function QuasilinearPDEAndShockWaves() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">解が不連続になると、偏微分はもはや意味をもちません。そこで、方程式の意味を広げて、不連続な関数も解と呼べるようにします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">衝撃波とランキン＝ユゴニオ条件</h2>
 

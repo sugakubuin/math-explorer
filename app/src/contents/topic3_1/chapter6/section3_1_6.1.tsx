@@ -39,6 +39,8 @@ export default function DivergenceTheoremStatement() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed"><InlineMath math="z" /> 方向に単純とは、大まかには、<InlineMath math="z" /> 軸に平行な直線と立体の共通部分が1つの線分になることです。球や直方体は、3つのどの方向にも単純です。</p>
+
             <p>
                 定理の両辺を球で計算して確かめます。
             </p>
@@ -115,6 +117,8 @@ export default function DivergenceTheoremStatement() {
                 <p className="mt-2">合計は <InlineMath math="3\pi R^2 H" /> であり、<InlineMath math="1/3" /> を掛けると体積 <InlineMath math="\pi R^2 H" /> を得る。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">発散定理は、面積分と体積積分のうち、計算しやすいほうを選ぶための道具でもあります。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function InverseFunctionTheorem() {
     return (
@@ -8,6 +10,9 @@ export default function InverseFunctionTheorem() {
             <p className="leading-relaxed">微分は写像の1次近似です。近似である線形写像が同型ならば、もとの写像も局所的に逆をもつと期待できます。微分積分学の逆写像定理を、多様体の言葉に直します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ある点で微分が同型であるという条件は、行列式を1つ調べるだけで確かめられます。点ごとの線形代数の情報から、点の近くの写像の性質が従うところが、この定理の強みです。</p>
+            <p className="leading-relaxed">まずユークリッド空間の場合の事実を整え、それを座標を通して多様体に移します。次に、その帰結をまとめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ユークリッド空間での準備</h2>
             <p className="leading-relaxed">微分積分学の逆写像定理（2-2 微分積分学II Theorem 9.2-2）は、<InlineMath math="C^1" /> 級の写像に対して <InlineMath math="C^1" /> 級の局所逆写像を与えます。滑らかな写像では、逆も滑らかになることを確かめます。</p>
@@ -25,6 +30,8 @@ export default function InverseFunctionTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">補題の内容は、逆写像の微分が、もとの微分の逆行列になるという公式に基づいています。逆行列の成分は元の成分の有理式なので、滑らかさが順に引き継がれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">多様体の逆関数定理</h2>
 
             <ContentBox type="definition" title="Definition 3.1-1 (局所微分同相写像)">
@@ -34,6 +41,10 @@ export default function InverseFunctionTheorem() {
             <ContentBox type="example" title="Example 3.1-1 (直線を円周に巻く)">
                 <p><InlineMath math="F : \mathbb{R} \to S^1" />、<InlineMath math="F(t) = (\cos t, \sin t)" /> は、長さ <InlineMath math="2\pi" /> 未満の開区間を開弧に微分同相に移すので、局所微分同相写像である。<InlineMath math="F(0) = F(2\pi)" /> なので、微分同相写像ではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>直線を円周に巻く写像。</>}>
+                <Fig3_1_1 />
+            </Figure>
             <p className="leading-relaxed">微分が同型な点の近くでは、局所的な微分同相が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (逆関数定理)">
@@ -70,6 +81,8 @@ export default function InverseFunctionTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">定理の結論は、あくまで点の近くについてのものです。どの点でも局所的に逆があるからといって、全体で逆があるとは限りません。円周に巻く写像が典型的な例です。</p>
+
             <p className="leading-relaxed">座標の例で、局所と大域の違いを確かめます。</p>
 
             <ContentBox type="example" title="Example 3.1-2 (極座標が使える範囲)">
@@ -80,7 +93,7 @@ export default function InverseFunctionTheorem() {
             <ContentBox type="remark" title="仮定を外すと">
                 <p><InlineMath math="f(x) = x^3" /> は滑らかな全単射ですが、<InlineMath math="f'(0) = 0" /> で、逆写像は <InlineMath math="0" /> で微分できません。微分が同型であることは、逆が「滑らかに」存在するための本質的な条件です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">逆関数定理は、多様体の局所理論の土台です。次節では、微分が同型でない場合に、写像がどのような標準の形になるかを調べます。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

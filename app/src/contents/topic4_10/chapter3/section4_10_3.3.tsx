@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function HandleDecomposition() {
     return (
@@ -22,6 +24,10 @@ export default function HandleDecomposition() {
             <ContentBox type="example" title="Example 3.3-1 (トーラスの下位集合)">
                 <p>立てて置いたトーラスの高さ関数 <InlineMath math="f = z" /> を考える（Example 3.2-4）。最下点の値を <InlineMath math="c_0" />、穴の下側の点の値を <InlineMath math="c_1" />、穴の上側の点の値を <InlineMath math="c_2" />、最上点の値を <InlineMath math="c_3" /> とする。<InlineMath math="c_0 < a < c_1" /> のとき、<InlineMath math="M^a" /> は円板、<InlineMath math="c_1 < a < c_2" /> のとき円筒、<InlineMath math="c_2 < a < c_3" /> のとき穴の開いたトーラス、<InlineMath math="a > c_3" /> のとき、トーラス全体 <InlineMath math="T^2" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>トーラスの下位集合。</>}>
+                <Fig3_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">臨界値を含まない区間では、下位集合の形は変わりません。証明では、<InlineMath math="f" /> の勾配に沿った流れを使います。</p>
 

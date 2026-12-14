@@ -21,6 +21,8 @@ export default function IndefiniteIntegral() {
                 関数 <InlineMath math="f(x)" /> が与えられたとき、「微分すると <InlineMath math="f(x)" /> になる関数」を見つけることを考えます。
             </p>
 
+            <p className="leading-relaxed">前章では、関数から導関数を求めました。ここでは向きを逆にして、導関数の方が分かっているときに、元の関数を復元することを考えます。速度の記録から位置を求める、増加の割合から総量を求める、といった問題は、どれもこの形をしています。</p>
+
             <ContentBox type="definition" title="Definition 3.1-1 （原始関数）">
                 <p>
                     ある区間で定義された関数 <InlineMath math="f(x)" /> に対して、その区間内のすべての <InlineMath math="x" /> で
@@ -38,6 +40,8 @@ export default function IndefiniteIntegral() {
                     任意の定数 <InlineMath math="C" /> を足した <InlineMath math="F(x) + C" /> もすべて <InlineMath math="f(x)" /> の原始関数になります。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">原始関数は、1つ見つかれば、定数を足したものも原始関数になります。つまり、答えは1つの関数ではなく、関数の集まりです。そこで、この集まり全体をまとめて表す記号を用意します。</p>
 
             <ContentBox type="definition" title="Definition 3.1-2 （不定積分）">
                 <p>
@@ -62,6 +66,8 @@ export default function IndefiniteIntegral() {
             <p>
                 微分の公式を逆から読むことで、直ちに積分の公式が得られます。
             </p>
+
+            <p className="leading-relaxed">積分の公式を確かめる方法は、いつも同じです。右辺を微分して、左辺の被積分関数に戻るかどうかを見ます。微分は機械的に計算できるので、積分の結果に自信がないときは、微分して検算する習慣をつけるとよいでしょう。</p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 （基本的な不定積分の公式）">
                 <p>
@@ -113,6 +119,8 @@ export default function IndefiniteIntegral() {
                 微分の線形性（和・差・定数倍の微分）から、不定積分でも線形性が成り立ちます。
             </p>
 
+            <p className="leading-relaxed">表にある関数の定数倍や和で書ける関数は、項ごとに積分できます。一方、積や商については、このような単純な規則はありません。積の積分は、第3.4節と第3.5節で扱う置換積分と部分積分で、工夫して計算することになります。</p>
+
             <ContentBox type="proposition" title="Proposition 3.1-1 （不定積分の線形性）">
                 <p>
                     関数 <InlineMath math="f(x), g(x)" /> と定数 <InlineMath math="k" /> について次が成り立つ：
@@ -146,6 +154,8 @@ export default function IndefiniteIntegral() {
                 <p>線形性と基本積分公式を用いると：</p>
                 <BlockMath math="\begin{aligned} \int \left(3x^2 - 4x + \frac{2}{x}\right) \, dx &= 3\int x^2 \, dx - 4\int x \, dx + 2\int \frac{1}{x} \, dx \\ &= 3\left(\frac{x^3}{3}\right) - 4\left(\frac{x^2}{2}\right) + 2\log|x| + C \\ &= x^3 - 2x^2 + 2\log|x| + C \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">項ごとに積分すると、それぞれの項から積分定数が現れますが、定数の和はまた定数なので、最後に <InlineMath math="C" /> を1つだけ書けば十分です。また、微分して <InlineMath math="3x^2 - 4x + \frac{2}{x}" /> に戻ることを確かめておきましょう。</p>
 
         </section>
     );

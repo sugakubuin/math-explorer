@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_2 } from '../figures/Figures';
 
 export default function KillingFields() {
     return (
@@ -42,6 +44,10 @@ export default function KillingFields() {
             <ContentBox type="example" title="Example 1.4-2 (平行移動と回転)">
                 <p><InlineMath math="\mathbb{R}^n" /> で <InlineMath math="\partial_i" /> のフローは平行移動 <InlineMath math="x \mapsto x + te_i" /> で、これは Example 1.3-4 の等長変換である。また <InlineMath math="X = x^i\partial_j - x^j\partial_i" /> のフローは、<InlineMath math="(x^i,x^j)" /> 平面での角度 <InlineMath math="t" /> の回転で、直交行列による変換なので等長変換である。Proposition 1.4-1 より、これらはキリング場である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>平行移動と回転のキリング場。</>}>
+                <Fig1_4_2 />
+            </Figure>
             <p className="leading-relaxed">実際に条件を調べるには、フローを求めるより、座標での方程式を使うほうが簡単です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -9,6 +9,8 @@ export default function FirstAndSecondKindIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">多項式 <InlineMath math="P" /> の形や有理関数 <InlineMath math="R" /> の取り方は自由なので、楕円積分の種類は無限にあるように見えます。しかし実際には、置換によって平方根の中をそろえ、部分積分で次数を下げることができます。最後に残る形を特定しておけば、数表や数値計算はその形についてだけ用意すれば十分です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ルジャンドルの標準形</h2>
 
             <ContentBox type="definition" title="Definition 1.2-1 (第一種・第二種楕円積分)">
@@ -24,6 +26,8 @@ export default function FirstAndSecondKindIntegrals() {
             <BlockMath math="\int_0^{\sin\varphi}\frac{dx}{\sqrt{(1 - x^2)(1 - k^2x^2)}}" />
             <p className="leading-relaxed">母数 <InlineMath math="k" /> は、平方根の中の4つの根 <InlineMath math="\pm 1, \pm 1/k" /> の配置を決めるパラメータです。次の定理は、これらの形が基本的である理由を述べます。</p>
 
+            <p className="leading-relaxed">数値計算の観点からは、母数の範囲を限定できることも重要です。</p>
+
             <ContentBox type="theorem" title="Theorem 1.2-1 (標準形への帰着)">
                 <p>任意の楕円積分は、初等関数と、第一種・第二種・第三種の楕円積分の1次結合で表せる。</p>
             </ContentBox>
@@ -36,6 +40,8 @@ export default function FirstAndSecondKindIntegrals() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積分区間を <InlineMath math="0" /> から <InlineMath math="\pi/2" /> までにしたものは、特に重要です。振り子の周期や楕円の周長など、1周期分の量はこの形になります。母数の関数として、どう変化するかを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">完全楕円積分の性質</h2>
 
@@ -115,7 +121,7 @@ export default function FirstAndSecondKindIntegrals() {
             <ContentBox type="remark" title="母数の記法の違い">
                 <p>文献や数式ソフトでは、母数 <InlineMath math="k" /> の代わりにパラメータ <InlineMath math="m = k^2" /> を引数にする流儀があります。同じ記号 <InlineMath math="K(0.5)" /> でも値が異なるので、数値を利用するときは定義を確認してください。本トピックでは、一貫して母数 <InlineMath math="k" /> を使います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">完全楕円積分は母数の関数として、単調性、級数展開、微分の関係式をもつ、よく性質のわかった関数です。</p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

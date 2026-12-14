@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfThetaFunctions() {
     return (
@@ -8,6 +10,8 @@ export default function DefinitionOfThetaFunctions() {
             <p className="leading-relaxed"><InlineMath math="\wp" /> の級数は収束が遅く、数値計算には向きません。ヤコビのテータ関数は、非常に速く収束する級数で定義される整関数です。本節では4つのテータ関数を定義し、互いの関係を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">4つの関数は、指数が整数かその半整数のずれか、そして項の符号が交互かどうかという、2つの違いで区別されます。定義の形はよく似ていますが、零点の位置や偶奇が異なります。<InlineMath math="\theta_1" /> だけが奇関数で、ほかの3つは偶関数です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">4つのテータ関数</h2>
             <p className="leading-relaxed"><InlineMath math="\tau" /> を上半平面 <InlineMath math="\mathbb{H}" /> の点とし、<InlineMath math="q = e^{\pi i\tau}" /> とおきます。<InlineMath math="\mathrm{Im}\,\tau > 0" /> より <InlineMath math="|q| < 1" /> です。べき <InlineMath math="q^{\alpha}" /> は <InlineMath math="e^{\pi i\alpha\tau}" /> と定めます。</p>
@@ -23,7 +27,13 @@ export default function DefinitionOfThetaFunctions() {
                 <BlockMath math="\begin{aligned} \theta_1(v) &= 2q^{1/4}(\sin\pi v - q^2\sin 3\pi v + \cdots) \\ \theta_3(v) &= 1 + 2q\cos 2\pi v + 2q^4\cos 4\pi v + \cdots \end{aligned}" />
                 <p>したがって <InlineMath math="\theta_1" /> は奇関数、<InlineMath math="\theta_2, \theta_3, \theta_4" /> は偶関数で、<InlineMath math="\theta_1(0) = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<><InlineMath math="\theta_1" /> と <InlineMath math="\theta_3" /> のグラフ（<InlineMath math="q=0.3" />）。</>}>
+                <Fig6_1_1 />
+            </Figure>
             <p className="leading-relaxed">指数が <InlineMath math="n^2" /> で増えるので、収束は非常に速くなります。</p>
+
+            <p className="leading-relaxed">級数を扱う前に、収束の性質を保証しておきます。指数の2乗の項は、変数 <InlineMath math="v" /> の虚部による指数的な増大よりも速く小さくなります。そのため、整関数が定まります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.1-1 (収束)">
                 <p>4つの級数は、<InlineMath math="v \in \mathbb{C}" />、<InlineMath math="\tau \in \mathbb{H}" /> のコンパクト集合上で絶対一様収束する。したがって <InlineMath math="\theta_k(v, \tau)" /> は2変数の正則関数である。</p>
@@ -42,6 +52,8 @@ export default function DefinitionOfThetaFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">数値の目安からわかるように、実用上は最初の数項だけで十分な精度が得られます。楕円関数の値を計算するとき、テータ関数を経由するのが便利なのはこのためです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">相互の関係</h2>
             <p className="leading-relaxed">4つの関数は、引数を半分の周期だけずらすと移り合います。</p>
@@ -70,6 +82,8 @@ export default function DefinitionOfThetaFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">熱方程式は、変数 <InlineMath math="\tau" /> の動きを、変数 <InlineMath math="v" /> についての2階微分で表します。後で現れるモジュラー変換を調べるときにも、この2つの変数の関係が背景にあります。テータ関数は、<InlineMath math="v" /> と <InlineMath math="\tau" /> の2変数の関数として見ることが大切です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="熱の拡散との関係">

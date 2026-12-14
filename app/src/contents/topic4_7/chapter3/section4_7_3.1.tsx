@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_3, Fig3_1_5 } from '../figures/Figures';
 
 export default function GeodesicEquation() {
     return (
@@ -49,6 +51,10 @@ export default function GeodesicEquation() {
                 <BlockMath math="\begin{aligned} \ddot x - \frac2y\,\dot x\dot y &= 0, \\ \ddot y + \frac1y\,\dot x^2 - \frac1y\,\dot y^2 &= 0 \end{aligned}" />
                 <p>鉛直線 <InlineMath math="(x_0,e^t)" /> は、<InlineMath math="\dot x = 0" /> で第1式が成り立ち、<InlineMath math="e^t - e^{2t}/e^t = 0" /> で第2式が成り立つ。また半円 <InlineMath math="(a + R\tanh t,\ R/\cosh t)" /> は、<InlineMath math="\dot x = R/\cosh^2t" />、<InlineMath math="\dot y = -R\sinh t/\cosh^2t" /> から、第1式の両辺が <InlineMath math="-2R\sinh t/\cosh^3t" /> になり、第2式も代入して確かめられる。速さは <InlineMath math="\sqrt{\dot x^2 + \dot y^2}/y = 1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>上半平面の測地線。</>}>
+                <Fig3_1_3 />
+            </Figure>
             <p className="leading-relaxed">測地線方程式は2階の常微分方程式なので、位置と速度を与えれば、ただ1つの測地線が決まるはずです。次に、これを正確に述べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -111,6 +117,10 @@ export default function GeodesicEquation() {
                 <p>反射 <InlineMath math="\rho(x,y,z) = (x,y,-z)" /> は <InlineMath math="S^2" /> の等長変換である（Example 1.3-5）。赤道を単位速さで <InlineMath math="\gamma(t) = (\cos t,\sin t,0)" /> と表すと、<InlineMath math="\rho\circ\gamma = \gamma" /> なので、<InlineMath math="d\rho(\gamma') = \gamma'" /> である。<InlineMath math="A = D\gamma'/dt" /> とおくと、Proposition 3.1-3 の証明の式より <InlineMath math="d\rho(A) = A" /> である。点 <InlineMath math="\gamma(t)" /> で <InlineMath math="d\rho" /> が固定するベクトルは、<InlineMath math="T_{\gamma(t)}S^2 = \gamma(t)^\perp" /> の中で第3成分が <InlineMath math="0" /> のもの、すなわち <InlineMath math="\gamma'(t)" /> の定数倍だけである。よって <InlineMath math="A = \lambda\gamma'" /> である。一方、速さが一定なので <InlineMath math="g(A,\gamma') = \tfrac12\,\tfrac{d}{dt}|\gamma'|^2 = 0" /> で、<InlineMath math="\lambda = 0" />、すなわち <InlineMath math="A = 0" /> となり、赤道は測地線である。</p>
                 <p>任意の点 <InlineMath math="p" /> と単位ベクトル <InlineMath math="v \in T_pS^2" /> に対し、<InlineMath math="O(3)" /> の元で赤道上の点と接ベクトルを <InlineMath math="(p,v)" /> に移すものがある。Proposition 3.1-3 より、その像の大円は測地線で、Theorem 3.1-1 の一意性より、<InlineMath math="S^2" /> の測地線は、一定の速さで進む大円にほかならない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-2" caption={<>球面の大円。</>}>
+                <Fig3_1_5 />
+            </Figure>
             <p className="leading-relaxed">ここで、測地線の物理的な意味に触れておきます。</p>
 
             <ContentBox type="remark" title="測地線と自由粒子">

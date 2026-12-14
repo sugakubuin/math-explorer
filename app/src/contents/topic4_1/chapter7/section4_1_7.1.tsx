@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1, Fig7_1_2 } from '../figures/Figures';
 
 export default function ProjectionTheorem() {
     return (
@@ -36,6 +38,10 @@ export default function ProjectionTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>閉凸集合への射影と変分不等式。一般の場合を示した。</>}>
+                <Fig7_1_1 />
+            </Figure>
             <p className="leading-relaxed">この点 <InlineMath math="y_0" /> を <InlineMath math="P_C x" /> と書き、<InlineMath math="x" /> の <InlineMath math="C" /> への<b>射影（projection）</b>といいます。射影は、内積の不等式で特徴づけられます。</p>
 
             <ContentBox type="theorem" title="Theorem 7.1-2 (射影の変分不等式)">
@@ -71,6 +77,10 @@ export default function ProjectionTheorem() {
             <ContentBox type="example" title="Example 7.1-2 (閉単位球と非負錐への射影)">
                 <p>閉単位球への射影は、<InlineMath math="\|x\| \le 1" /> なら <InlineMath math="x" />、<InlineMath math="\|x\| > 1" /> なら <InlineMath math="x/\|x\|" /> である。実 <InlineMath math="L^2(\mu)" /> の非負関数の集合への射影は、正の部分 <InlineMath math="f^+ = \max(f, 0)" /> である。実際、<InlineMath math="g \ge 0" /> に対し <InlineMath math="\int (f - f^+)(g - f^+) = -\int f^- g \le 0" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-2" caption={<>閉単位球への射影。</>}>
+                <Fig7_1_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

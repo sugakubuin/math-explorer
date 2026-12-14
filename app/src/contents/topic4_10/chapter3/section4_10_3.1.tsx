@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function MorseFunctionsAndNondegenerateCriticalPoints() {
     return (
@@ -38,6 +40,10 @@ export default function MorseFunctionsAndNondegenerateCriticalPoints() {
             <ContentBox type="example" title="Example 3.1-1 (球面の高さ関数)">
                 <p><InlineMath math="f : S^n \to \mathbb{R}" />、<InlineMath math="f(x) = x_{n+1}" /> の臨界点は、北極 <InlineMath math="N = (0, \dots, 0, 1)" /> と南極 <InlineMath math="S = (0, \dots, 0, -1)" /> である。北極の近くでは、<InlineMath math="(x_1, \dots, x_n)" /> を局所座標として、<InlineMath math="f = \sqrt{1 - |x|^2} = 1 - \tfrac12 |x|^2 + \cdots" /> となる。ヘッシアン行列は <InlineMath math="-I_n" /> で、非退化、<InlineMath math="\mathrm{ind}_N(f) = n" /> である。同様に、南極では <InlineMath math="f = -\sqrt{1 - |x|^2} = -1 + \tfrac12 |x|^2 + \cdots" /> で、ヘッシアン行列は <InlineMath math="I_n" />、<InlineMath math="\mathrm{ind}_S(f) = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>球面の高さ関数の臨界点。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">非退化臨界点は、孤立しています。これは、第1章の臨界点の概念を、2階微分で精密にしたものです。</p>
 

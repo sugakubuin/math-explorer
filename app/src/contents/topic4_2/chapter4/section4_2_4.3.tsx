@@ -7,7 +7,11 @@ export default function NormalFamiliesAndMontel() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">リーマンの写像定理は、ある最大値問題の解を取り出して証明します。そのためには、関数の列から収束する部分列を選べる条件が必要です。本節で学ぶ正規族の理論は、有界な実数列から収束部分列を選ぶ定理の、関数版にあたります。</p>
 
+            <p className="leading-relaxed">流れとしては、まず収束の意味を定め、次に一般の位相的な判定法を示し、最後に正則関数の場合に適用します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最大値を実現する関数を作るには、候補の列をとり、その極限が存在することを示すのが標準的な方法です。無限次元の関数の空間では、有界というだけでは収束部分列が取れないのが難点です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">広義一様収束と正規族</h2>
 
@@ -34,6 +38,8 @@ export default function NormalFamiliesAndMontel() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">極限が正則性を保つことはわかりました。残るは、そもそも収束する部分列が取れるのはいつかという問題です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アスコリ＝アルツェラの定理</h2>
             <p className="leading-relaxed">部分列を取り出す一般的な原理を準備します。</p>
@@ -62,6 +68,8 @@ export default function NormalFamiliesAndMontel() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一般の原理に、正則関数ならではのコーシーの評価式を組み合わせます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">モンテルの定理</h2>
             <p className="leading-relaxed">正則関数では、有界性だけから同程度連続性が出ます。これは実関数にはない性質です。</p>
@@ -114,7 +122,7 @@ export default function NormalFamiliesAndMontel() {
             <ContentBox type="remark" title="コンパクト性の言葉で">
                 <p><InlineMath math="\mathcal{O}(D)" /> に広義一様収束の位相を入れると距離づけ可能な完備空間になります。モンテルの定理は「この空間では、有界閉集合がコンパクトである」と言い換えられます。無限次元ノルム空間では閉単位球がコンパクトでないことと対照的です。関数解析の言葉では、<InlineMath math="\mathcal{O}(D)" /> はノルム空間ではないフレシェ空間です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">有界性という確かめやすい条件から、収束する部分列の存在が従うことがわかりました。次節では、この事実を使って、目的の写像を極値問題の解として取り出します。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

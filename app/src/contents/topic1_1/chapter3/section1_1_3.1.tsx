@@ -23,6 +23,8 @@ export default function LinearSystemsMatrix() {
             </p>
 
             {/* Definition 3.1-1 */}
+            <p className="leading-relaxed">複数の条件を同時に満たす値を探す問題は、数学のいたるところに現れます。条件がすべて1次式の場合は、解き方を完全に整理することができます。未知数や式の本数がいくつであっても通用するように、一般の形で定義します。</p>
+
             <ContentBox type="definition" title="Definition 3.1-1 （連立1次方程式）">
                 <p>
                     <InlineMath math="n" /> 個の未知数 <InlineMath math="x_1, x_2, \dots, x_n" /> に関する <InlineMath math="m" /> 本の一次方程式の組
@@ -55,12 +57,16 @@ export default function LinearSystemsMatrix() {
                 <BlockMath math="\begin{pmatrix} 2 & 3 \\ 4 & -1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 5 \\ -2 \end{pmatrix}" />
             </ContentBox>
 
+            <p className="leading-relaxed">行列の形に書くと、何本もの式が <InlineMath math="A\mathbf{x} = \mathbf{b}" /> というたった1本の式になります。数の方程式 <InlineMath math="ax = b" /> とそっくりの形です。ただし行列には一般に割り算がないので、解くためには別の工夫が必要になります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
                  拡大係数行列
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">拡大係数行列</h2>
+
+            <p className="leading-relaxed">解を求める操作で実際に変化するのは、係数と定数項の数値だけです。未知数の文字は、どの列にあるかという位置の情報で表せます。そこで、右辺の定数項まで含めた1つの行列にまとめておくと、あとの計算を見通しよく進められます。これを定義します。</p>
 
             <p>
                 連立方程式を解く際、未知数の文字（<InlineMath math="x, y, \dots" />）や等号を書くのは面倒です。
@@ -100,6 +106,8 @@ export default function LinearSystemsMatrix() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">この節では、解き方にはまだ立ち入らず、問題の書き表し方を整えました。拡大係数行列は、方程式の情報を過不足なく含んでいます。次節では、解を変えずにこの行列を簡単な形へ書き換える操作を調べます。</p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連立1次方程式は <strong><InlineMath math="A\mathbf{x} = \mathbf{b}" /></strong> の形に書ける。</li>

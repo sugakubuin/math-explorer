@@ -13,6 +13,8 @@ export default function ScalarSurfaceIntegrals() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義と基本性質</h2>
 
+            <p className="leading-relaxed">密度が場所によって異なる薄い膜の質量を考えます。膜を小さな部分に分け、各部分の密度に面積を掛けて足し合わせれば、全体の質量の近似になります。分割を細かくした極限が面積分です。線積分で弧の長さを使ったところで、面積を使うわけです。</p>
+
             <p>
                 曲面積の定義の被積分関数に、スカラー場の値を掛けます。
             </p>
@@ -30,6 +32,8 @@ export default function ScalarSurfaceIntegrals() {
                 <p className="mt-2">である。対称性からも確かめられる。球面は <InlineMath math="x, y, z" /> の入れ替えで変わらないので <InlineMath math="\displaystyle \iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS" /> であり、3つの和は <InlineMath math="\displaystyle \iint_S R^2\,dS = 4\pi R^4" /> なので、それぞれ <InlineMath math="4\pi R^4/3" /> である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">定数 <InlineMath math="1" /> を積分すると曲面積になります。また、対称性があると計算が簡単になることがあります。原点中心の球面の上では <InlineMath math="x^2, y^2, z^2" /> の面積分は互いに等しく、その和は定数 <InlineMath math="R^2" /> の面積分なので、パラメータ表示を使わずに値を求めることもできます。</p>
 
             <p>
                 面積分も、パラメータの取り方によらず、大きさを評価できます。
@@ -67,6 +71,8 @@ export default function ScalarSurfaceIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">面積分の計算は、曲面をパラメータで表し、面積要素を求め、被積分関数に代入して二重積分を実行する、という順に進めます。どの表示を選んでも値は同じなので、計算しやすい表示を選んでください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">質量・重心・慣性モーメント</h2>
 
             <p>
@@ -102,6 +108,9 @@ export default function ScalarSurfaceIntegrals() {
                 <p>立方体の表面や円柱の表面（側面と上下の円板）のように、有限個の正則曲面を辺でつないだ曲面を区分的に滑らかな曲面といいます。その上の面積分は、各面の面積分の和として定めます。面どうしの共有部分は曲線であり面積 <InlineMath math="0" /> なので、和をとっても重複は問題になりません。Chapter 6 の閉曲面は、主にこの形のものを扱います。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">次節では、ベクトル場の面積分を扱います。そこでは、曲面の表と裏の区別が値の符号に影響します。</p>
+            <p className="leading-relaxed">角のある曲面では、面ごとに積分して足し合わせます。面をどのパラメータで表すかは、面ごとに変えてかまいません。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

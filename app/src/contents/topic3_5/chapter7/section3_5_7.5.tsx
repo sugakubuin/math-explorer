@@ -11,6 +11,8 @@ export default function HeatMaximumPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解の式がわからなくても、解がとりうる値の範囲は知ることができます。この種の評価は、解の一意性や、数値計算の誤差が増えないことを保証するうえで欠かせません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値原理</h2>
 
             <p className="leading-relaxed">
@@ -26,6 +28,8 @@ export default function HeatMaximumPrinciple() {
             <ContentBox type="example" title="Example 7.5-1 (放物的境界の確認)">
                 <p><InlineMath math="L = 1" /> とすると、<InlineMath math="\Gamma_T" /> は底辺 <InlineMath math="\{(x, 0) : 0 \le x \le 1\}" /> と、側面 <InlineMath math="\{(0, t)\}" />、<InlineMath math="\{(1, t)\}" />（<InlineMath math="0 \le t \le T" />）である。点 <InlineMath math="(1/2, T)" /> は長方形の境界上にあるが、<InlineMath math="\Gamma_T" /> には含まれない。上辺の値は初期値と境界値から熱方程式で決まる「結果」であり、データではないからである。時間の向きがあるため、上辺は内部の点と同じように扱われる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">物理的には、熱源がなければ内部に新しい高温の場所は生まれない、という主張です。</p>
 
             <p className="leading-relaxed">
                 最大値原理は、熱が湧き出さない（<InlineMath math="u_t - \kappa u_{xx} \le 0" />）ならば最大値は放物的境界でとられる、と主張します。
@@ -58,6 +62,8 @@ export default function HeatMaximumPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">最大値原理は不等式の形の主張ですが、2つの解の差に適用すると、解の個数や差の大きさについての結論が得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一意性と安定性</h2>
 
             <p className="leading-relaxed">
@@ -72,6 +78,8 @@ export default function HeatMaximumPrinciple() {
                 <p><InlineMath math="w = u_1 - u_2" /> は <InlineMath math="w_t - \kappa w_{xx} = 0" /> を満たし、<InlineMath math="\Gamma_T" /> 上で 0 である。Theorem 7.5-1 を <InlineMath math="w" /> と <InlineMath math="-w" /> に使うと <InlineMath math="w \le 0" /> かつ <InlineMath math="-w \le 0" /> なので <InlineMath math="w = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">誤差の伝わり方も、この原理で評価できます。</p>
 
             <p className="leading-relaxed">
                 同じ議論で、データの差が小さければ解の差も小さいことがわかります。
@@ -96,6 +104,8 @@ export default function HeatMaximumPrinciple() {
                 <p>(1) 両端を 0 に保ち、初期温度を <InlineMath math="f" /> から <InlineMath math="f + 0.01" /> に変えると、<InlineMath math="\Gamma_T" /> 上の差の最大値は 0.01 なので、すべての時刻で解の差は 0.01 以下である。解を級数で求めなくても、この評価が得られる。</p>
                 <p>(2) 初期値と境界値がすべて 0 以上なら、<InlineMath math="-u" /> に Theorem 7.5-1 を使って <InlineMath math="-u \le 0" />、つまり <InlineMath math="u \ge 0" /> である。より一般に、データが <InlineMath math="f_1 \le f_2" /> なら解も <InlineMath math="u_1 \le u_2" /> である（比較原理）。温度が負にならないという物理的要請と整合する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">証明で使ったのは、最大値をとる点では時間微分と2階の空間微分の符号が定まるという、初等的な事実でした。同じ着想は、ほかの方程式にも応用できます。</p>
 
             <p className="leading-relaxed">
                 最大値原理は、熱方程式以外にも広く成り立つ原理です。

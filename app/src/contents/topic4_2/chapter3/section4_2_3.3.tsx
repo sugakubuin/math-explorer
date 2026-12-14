@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function RiemannSphereAndCompactification() {
     return (
@@ -8,6 +10,8 @@ export default function RiemannSphereAndCompactification() {
             <p className="leading-relaxed">平面に無限遠点を1つ加えると、コンパクトなリーマン面ができます。複素解析の初歩で現れるリーマン球面を、本節ではリーマン面の枠組みで作り直し、コンパクトな面に特有の性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">平面では、遠くへ行く点列には行き先がありません。行き先となる1点を加えると面はコンパクトになり、強い定理が使えるようになります。まず、加えた点の近くの座標を定めます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">リーマン球面</h2>
 
@@ -37,7 +41,13 @@ export default function RiemannSphereAndCompactification() {
                 </div>
             </ContentBox>
 
+            <Figure label="Figure 3.3-1" caption={<>立体射影（断面図）。</>}>
+                <Fig3_3_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">コンパクトであることは、関数に対して非常に強い制限を与えます。連続関数は必ず最大値をとり、正則関数は内部で最大値をとれないからです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">コンパクトリーマン面の正則関数</h2>
             <p className="leading-relaxed">コンパクトな面の上には、定数でない正則関数がありません。</p>
@@ -52,6 +62,8 @@ export default function RiemannSphereAndCompactification() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">正則な関数だけでは豊かな理論は作れないことがわかりました。値として無限大を許すと、球面への正則写像という自然な形で極を扱えます。</p>
+
             <p className="leading-relaxed">そこで、極を許した関数を考えます。</p>
 
             <ContentBox type="definition" title="Definition 3.3-2 (有理型関数)">
@@ -92,6 +104,8 @@ export default function RiemannSphereAndCompactification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">球面は、コンパクトなリーマン面のうち最も単純なものです。より複雑な例は、代数方程式から作られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">代数曲線のコンパクト化</h2>
             <p className="leading-relaxed">前節の曲線は無限遠で開いていました。点を加えて閉じることができます。</p>
 
@@ -110,7 +124,7 @@ export default function RiemannSphereAndCompactification() {
             <ContentBox type="remark" title="コンパクト化の利点">
                 <p>コンパクトにすると、関数や微分形式の全体が有限次元の空間に収まり、数え上げができるようになります。零点と極の個数が等しいことや、第9章のリーマン＝ロッホの定理は、コンパクト性があって初めて成り立ちます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">面がコンパクトになると、正則な関数は定数だけになり、有理型関数が主役になります。この事情は、第9章の理論の出発点です。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

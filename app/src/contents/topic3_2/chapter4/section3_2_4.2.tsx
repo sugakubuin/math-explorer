@@ -11,6 +11,8 @@ export default function PrimitiveFunctionsAndIntegration() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">経路を指定して積分を定義しましたが、パラメータ表示に直して計算するのは手間がかかります。実数の場合の微分積分学の基本定理にあたるものがあれば、端点の値だけで計算できます。その前提となるのが原始関数の存在です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">原始関数と積分</h2>
 
             <p>
@@ -49,6 +51,8 @@ export default function PrimitiveFunctionsAndIntegration() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">証明の中身は、合成関数 <InlineMath math="F(\gamma(t))" /> を <InlineMath math="t" /> で微分して、実変数の基本定理を使うことです。結果は途中の経路に依存しないので、原始関数をもつ関数の積分は、端点だけで決まります。</p>
+
             <p>
                 この定理を使えば、曲線の形をまったく調べずに積分が計算できます。
             </p>
@@ -70,6 +74,8 @@ export default function PrimitiveFunctionsAndIntegration() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">このように、原始関数の有無は、関数の式だけでなく定義域の形にも左右されます。どのような条件があれば存在が保証されるのかを、次に整理します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">経路独立性</h2>
 
@@ -109,6 +115,8 @@ export default function PrimitiveFunctionsAndIntegration() {
                 <p className="mt-2">である。よって <InlineMath math="\overline{z}" /> はどんな開集合上でも原始関数をもたない。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">原始関数の存在は、閉曲線上の積分がすべて <InlineMath math="0" /> になることと言い換えられました。したがって次の目標は、どんな正則関数と閉曲線に対してこの積分が <InlineMath math="0" /> になるのかを突き止めることです。</p>
 
             <p>
                 本節の要点をまとめます。

@@ -23,6 +23,8 @@ export default function DerivativeRules() {
                 同様に足し合わせたり定数倍したりできます。極限の性質から直接導かれます。
             </p>
 
+            <p className="leading-relaxed">定義にさかのぼって極限を計算する作業を、関数ごとに繰り返すのは手間がかかります。そこで、すでに導関数が分かっている関数を部品として、それらを組み合わせた関数の導関数を機械的に求める規則を用意します。本節で扱う組み合わせは、足し算、定数倍、掛け算、割り算の4つです。</p>
+
             <ContentBox type="proposition" title="Proposition 2.2-1 （和・差・スカラー倍の微分）">
                 <p>
                     関数 <InlineMath math="f(x)" /> と <InlineMath math="g(x)" /> が微分可能であり、<InlineMath math="k" /> を定数とするとき、次が成り立つ：
@@ -49,6 +51,8 @@ export default function DerivativeRules() {
                 <BlockMath math="\begin{aligned} y' &= (3x^4)' - (2x^2)' + (5x)' - (7)' \\ &= 3(x^4)' - 2(x^2)' + 5(x)' - 0 \\ &= 3(4x^3) - 2(2x) + 5(1) \\ &= 12x^3 - 4x + 5 \end{aligned}" />
             </ContentBox>
 
+            <p className="leading-relaxed">多項式は、べき関数の定数倍を足し合わせたものですから、この2つの規則だけで、どんな多項式でも微分できます。定数項が消えるのは、定数の関数は変化しないからです。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -60,6 +64,8 @@ export default function DerivativeRules() {
                 関数の積 <InlineMath math="f(x)g(x)" /> の微分は、それぞれの微分の積 <InlineMath math="f'(x)g'(x)" /> <strong>ではありません</strong>。
                 複雑な関係を持ち、ライプニッツの法則と呼ばれる公式に従います。
             </p>
+
+            <p className="leading-relaxed">なぜ単純な積にならないのかは、長方形の面積を考えると分かります。2辺の長さが <InlineMath math="f" /> と <InlineMath math="g" /> の長方形で、辺がそれぞれ少し伸びると、面積の増加分は、縦方向の帯と横方向の帯の2つの部分が主になります。角にできる小さな長方形は、2つの微小な量の積なので、極限では消えます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 （ライプニッツ則 / 積の微分法則）">
                 <p>
@@ -104,6 +110,8 @@ export default function DerivativeRules() {
             <p>
                 関数の商（分数）になっている形の微分法則です。
             </p>
+
+            <p className="leading-relaxed">最後は割り算です。商は、分子と「分母の逆数」の積とみなせます。したがって、まず逆数 <InlineMath math="\frac{1}{g(x)}" /> の微分を求め、それを積の微分法則と組み合わせれば、新しい計算をすることなく公式が得られます。分子の引き算は順序を入れ替えると符号が変わるので、注意が必要です。</p>
 
             <ContentBox type="proposition" title="Proposition 2.2-2 （商の微分）">
                 <p>
@@ -154,6 +162,8 @@ export default function DerivativeRules() {
                 <p><InlineMath math="\sin^2 x + \cos^2 x = 1" /> より：</p>
                 <BlockMath math="(\tan x)' = \frac{1}{\cos^2 x}" />
             </ContentBox>
+
+            <p className="leading-relaxed">同じ方法で、<InlineMath math="\cos x" /> を <InlineMath math="\sin x" /> で割った関数なども微分できます。基本となる <InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> の導関数さえ覚えておけば、他の三角関数の導関数は、その場で組み立てられます。次の節では、残る組み合わせ方である「合成」を扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

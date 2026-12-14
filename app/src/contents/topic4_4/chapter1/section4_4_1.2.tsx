@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1 } from '../figures/Figures';
 
 export default function AnalyticContinuationOfGamma() {
     return (
@@ -8,6 +10,8 @@ export default function AnalyticContinuationOfGamma() {
             <p className="leading-relaxed">オイラー積分は <InlineMath math="\mathrm{Re}\,s > 0" /> でしか収束しません。しかし関数等式を逆向きに使うと、ガンマ関数は複素平面全体に延長できます。さらに、零点の情報をもつ無限積の表示が得られます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積分による定義には、下端の収束のための制限がありました。しかし、この制限は関数そのものの限界ではなく、表示の限界にすぎません。別の表示に移れば、より広い範囲で同じ関数を扱うことができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">解析接続</h2>
 
@@ -30,7 +34,13 @@ export default function AnalyticContinuationOfGamma() {
                 <p>関数等式より <InlineMath math="\Gamma(-1/2) = \Gamma(1/2)/(-1/2) = -2\sqrt{\pi}" /> である。同様に <InlineMath math="\Gamma(-3/2) = 4\sqrt{\pi}/3" /> となる。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.2-1" caption={<>解析接続された <InlineMath math="\Gamma(z)" /> の実軸上のグラフ。</>}>
+                <Fig1_2_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">負の整数とゼロでは、関数は1位の極をもちます。関数等式の分母が順に <InlineMath math="0" /> になることが原因です。極の間では値の符号が交互に入れ替わり、実軸上のグラフは特徴的な形になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">無限積の道具</h2>
             <p className="leading-relaxed">零点を指定する表示には、無限積を使います。必要な収束の事実を先に述べます。</p>
@@ -82,6 +92,8 @@ export default function AnalyticContinuationOfGamma() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">積の表示の大きな利点は、平面全体で一度に通用することです。積分表示のように、定義域を区切って考える必要がありません。零点と極の情報も、因子を眺めるだけで読み取れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ディガンマ関数</h2>
             <p className="leading-relaxed">積の表示は対数微分と相性がよく、次の関数が自然に現れます。</p>
 
@@ -111,7 +123,7 @@ export default function AnalyticContinuationOfGamma() {
             <ContentBox type="remark" title="零点がないことの意味">
                 <p><InlineMath math="\Gamma" /> が零点をもたないため、<InlineMath math="1/\Gamma" /> は整関数になります。理論では <InlineMath math="\Gamma" /> よりも <InlineMath math="1/\Gamma" /> のほうが扱いやすい場面が多くあります。複素解析では、整関数の因数分解の一般論の例として、この積表示を扱っています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ガンマ関数の表し方には、積分、関数等式による接続、無限積の3つがありました。目的によって使い分けることが大切です。次節では、もう1つの基本的な積分であるベータ関数を調べます。</p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

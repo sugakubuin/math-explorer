@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_1_3 } from '../figures/Figures';
 
 export default function SpectrumAndResolvent() {
     return (
@@ -37,6 +39,10 @@ export default function SpectrumAndResolvent() {
             <ContentBox type="example" title="Example 10.1-3 (シフト作用素)">
                 <p><InlineMath math="\ell^2" /> の左シフトは、<InlineMath math="|\lambda| < 1" /> に対し固有ベクトル <InlineMath math="(1, \lambda, \lambda^2, \ldots)" /> をもつ。<InlineMath math="\|S_l\| = 1" /> なので <InlineMath math="\sigma(S_l)" /> は閉単位円板で、内部が点スペクトル、円周が連続スペクトルである。右シフト <InlineMath math="S_r = S_l^\ast" /> は固有値をもたず、<InlineMath math="|\lambda| < 1" /> は剰余スペクトルになる。</p>
             </ContentBox>
+
+            <Figure label="Figure 10.1-1" caption={<>左シフトと右シフトのスペクトル。</>}>
+                <Fig10_1_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

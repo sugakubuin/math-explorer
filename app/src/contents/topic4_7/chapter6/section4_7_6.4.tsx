@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function SymmetricSpaces() {
     return (
@@ -20,6 +22,10 @@ export default function SymmetricSpaces() {
             <ContentBox type="example" title="Example 6.4-1 (測地的対称の例)">
                 <p><InlineMath math="\mathbb{R}^n" /> では <InlineMath math="\exp_p(v) = p+v" /> なので、<InlineMath math="s_p(x) = 2p - x" /> である。<InlineMath math="S^n" /> では、Example 3.3-2 の式から、<InlineMath math="s_p(x) = -x + 2\langle x,p\rangle p" />（<InlineMath math="p" /> を通る軸のまわりの <InlineMath math="\pi" /> 回転）で、<InlineMath math="O(n+1)" /> の元である。上半平面 <InlineMath math="\mathbb{H}^2" /> の点 <InlineMath math="i" /> では、<InlineMath math="s_i(z) = -1/z" /> である（<InlineMath math="f'(i) = -1" /> で、Example 1.3-6 の等長変換）。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>測地的対称。</>}>
+                <Fig6_4_1 />
+            </Figure>
             <p className="leading-relaxed">測地的対称が、等長写像であるような空間を扱います。</p>
 
             <ContentBox type="definition" title="Definition 6.4-2 (局所対称空間と対称空間)">

@@ -23,6 +23,8 @@ export default function DefiniteIntegral() {
                 グラフで囲まれた面積を、有限個の細長い長方形で近似して計算するアイデアです。
             </p>
 
+            <p className="leading-relaxed">長方形や三角形の面積は公式で求まりますが、曲線で囲まれた図形には、そのような公式がありません。そこで、幅の狭い長方形を並べて図形を覆い、長方形の面積の和で近似します。幅を狭くするほど、はみ出しや隙間は小さくなります。</p>
+
             <ContentBox type="definition" title="Definition 3.2-1 （区間の分割）">
                 <p>
                     閉区間 <InlineMath math="[a, b]" /> に対し、いくつかの点 <InlineMath math="x_i" /> をとって
@@ -34,6 +36,8 @@ export default function DefiniteIntegral() {
                     その最大幅を <InlineMath math="|\Delta| = \max_{1 \le i \le n} \Delta x_i" /> と書く。<InlineMath math="|\Delta|" /> を分割の<strong>大きさ</strong>または<strong>細かさ</strong>と呼ぶ。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">分割の各小区間に長方形を立てるには、高さを決める必要があります。高さには、その小区間の中の1点における関数の値を使います。どの点を選んでもよい、という自由を残しておくことが、あとの定義で重要になります。</p>
 
             <ContentBox type="definition" title="Definition 3.2-2 （リーマン和）">
                 <p>
@@ -65,9 +69,7 @@ export default function DefiniteIntegral() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">定積分の定義（リーマン積分）</h2>
 
-            <p>
-                分割の最大幅を限りなく <InlineMath math="0" /> に近づけた（<InlineMath math="n \to \infty" /> とした）極限が常に一定の値に収束するとき、その値を定積分を定義します。
-            </p>
+            <p className="leading-relaxed">分割を細かくしていくと、長方形の面積の和は、ある一定の値に近づくと期待されます。分割の最大幅を限りなく <InlineMath math="0" /> に近づけたとき、分割の仕方や代表点の選び方によらず、和が同じ値に収束するならば、その値を定積分と定めます。</p>
 
             <ContentBox type="definition" title="Definition 3.2-3 （リーマン積分）">
                 <p>
@@ -97,6 +99,8 @@ export default function DefiniteIntegral() {
             <p>
                 極限と和（<InlineMath math="\Sigma" />）から定義されているため、定積分はシグマ記号の様々なよい性質（線形性や不等式の保存など）を引き継ぎます。
             </p>
+
+            <p className="leading-relaxed">この定義に従えば、定積分は和の極限なので、和がもつ性質は、そのまま定積分の性質になります。関数が <InlineMath math="x" /> 軸より下にある部分は、長方形の「高さ」が負になるため、面積が負として数えられることにも注意してください。</p>
 
             <ContentBox type="proposition" title="Proposition 3.2-1 （定積分の線形性）">
                 <p>関数 <InlineMath math="f(x), g(x)" /> が積分可能で、<InlineMath math="k" /> が定数のとき：</p>
@@ -137,6 +141,8 @@ export default function DefiniteIntegral() {
                     （途中の点 <InlineMath math="c" /> で積分区間を分割したり、繋げたりできる。）
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">ここまでは <InlineMath math="a < b" /> の場合を考えてきました。加法性の式を、点の大小の順序によらず使えるようにしておくと、後で便利です。なお、定義から直接に和の極限を計算するのは、簡単な関数でも手間がかかります。次の節では、この困難を解消する定理を学びます。</p>
 
             <ContentBox type="remark" title="定義の拡張">
                 <p>

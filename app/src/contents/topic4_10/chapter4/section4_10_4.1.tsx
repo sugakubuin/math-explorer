@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_3 } from '../figures/Figures';
 
 export default function IntersectionNumberOfOrientedManifolds() {
     return (
@@ -57,6 +59,10 @@ export default function IntersectionNumberOfOrientedManifolds() {
             <ContentBox type="example" title="Example 4.1-3 (トーラス上の2つの円周)">
                 <p>トーラス <InlineMath math="T^2 = S^1 \times S^1" /> に、積の向きを入れる。<InlineMath math="a = S^1 \times \{1\}" />、<InlineMath math="b = \{1\} \times S^1" /> は、点 <InlineMath math="(1, 1)" /> でのみ交わり、そこで <InlineMath math="Ta = \mathbb{R} e_1" />、<InlineMath math="Tb = \mathbb{R} e_2" /> で、基底 <InlineMath math="(e_1, e_2)" /> は、積の向きと一致する。したがって、<InlineMath math="I(a, b) = +1" /> である。また、<InlineMath math="a' = S^1 \times \{-1\}" /> は <InlineMath math="b" /> と <InlineMath math="(1, -1)" /> で交わり、<InlineMath math="I(a', b) = +1" /> であるが、<InlineMath math="a" /> と <InlineMath math="a'" /> は交わらないので、<InlineMath math="I(a, a') = 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>トーラス上の 2 つの円周の交わり。</>}>
+                <Fig4_1_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

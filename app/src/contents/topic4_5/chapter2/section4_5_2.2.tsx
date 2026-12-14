@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1, Fig2_2_2 } from '../figures/Figures';
 
 export default function SeparationTheorems() {
     return (
@@ -8,6 +10,8 @@ export default function SeparationTheorems() {
             <p className="leading-relaxed">交わらない2つの凸集合は、超平面で隔てられます。幾何的には当たり前に見えるこの事実が、凸解析の双対性のすべての源です。射影を使うと、短い議論で証明できます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">超平面は、空間を2つの半空間に分けます。2つの集合がそれぞれ別の側にあれば、1次関数の値で区別できます。分離とは、集合の違いを1次関数で証言することだと言えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">点と閉凸集合の分離</h2>
             <p className="leading-relaxed">まず、閉凸集合とその外の1点を分けます。</p>
@@ -46,7 +50,13 @@ export default function SeparationTheorems() {
                 <p>単位円板の境界点 <InlineMath math="x_0" /> では、接線 <InlineMath math="\langle x_0, y\rangle = 1" /> がただ1つの支持超平面である。正方形の頂点では、支持超平面は無数にある。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.2-1" caption={<>円板と正方形の支持超平面。</>}>
+                <Fig2_2_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">この見方では、凸集合は点の集まりであると同時に、満たす1次不等式の集まりでもあります。2つの表し方を行き来することが、双対性と呼ばれる考え方の出発点です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">固有分離</h2>
             <p className="leading-relaxed">2つの凸集合を分けるときは、「両方とも超平面に含まれる」という無意味な分け方を除く必要があります。</p>
@@ -60,6 +70,10 @@ export default function SeparationTheorems() {
             <ContentBox type="example" title="Example 2.2-2 (固有でない分離)">
                 <p><InlineMath math="\mathbb{R}^2" /> で <InlineMath math="C = [0,1]\times\{0\}" />、<InlineMath math="D = [2,3]\times\{0\}" /> とする。<InlineMath math="a = (0,1)" /> は分離するが、両集合が超平面上にあるので固有でない。<InlineMath math="a = (1,0)" /> は固有分離を与える。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-2" caption={<>固有でない分離と、固有分離。</>}>
+                <Fig2_2_2 />
+            </Figure>
             <p className="leading-relaxed">固有分離できるための条件は、相対的内部が交わらないことです。まず、原点を分ける場合を示します。</p>
 
             <ContentBox type="lemma" title="Lemma 2.2-1 (原点の分離)">
@@ -100,6 +114,8 @@ export default function SeparationTheorems() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">固有分離定理の仮定は、相対的内部が交わらないことだけです。境界で接している2つの集合も分けられます。仮定が弱いので、後の章で最適性条件を導くときに広く使えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">双極定理</h2>
             <p className="leading-relaxed">分離定理の最初の応用として、Proposition 1.2-1 (3) の残りを埋めます。</p>

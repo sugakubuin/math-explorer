@@ -9,6 +9,8 @@ export default function VolumeForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">向きのついたアトラスを直接指定するのは手間がかかります。どこでも消えない最高次の形式があれば、値の正負で向きを判定できるので、便利です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">体積形式と向き付け可能性</h2>
 
             <ContentBox type="definition" title="Definition 7.2-1 (体積形式)">
@@ -34,6 +36,8 @@ export default function VolumeForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定理の証明の一方向では、各チャートの座標の体積形式を1の分割で足し合わせます。向きがそろっているので、足しても打ち消し合わず、<InlineMath math="0" /> になりません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">超曲面と射影空間</h2>
 
             <ContentBox type="proposition" title="Proposition 7.2-1 (正則な超曲面の向き)">
@@ -53,6 +57,9 @@ export default function VolumeForms() {
                 <BlockMath math="\omega_0 = \sum_{i=1}^{n+1}(-1)^{i-1}x^i\, dx^1 \wedge \cdots \widehat{dx^i} \cdots \wedge dx^{n+1}" />
                 <p>対蹠写像 <InlineMath math="a(x) = -x" /> では、各項に符号が <InlineMath math="n+1" /> 回現れて <InlineMath math="a^*\omega_0 = (-1)^{n+1}\omega_0" /> となる。</p>
             </ContentBox>
+            <p className="leading-relaxed">超曲面では、法線の向きを選ぶことが、接空間の向きを選ぶことに対応します。関数の正則値の逆像として定まる超曲面は、勾配が法線を与えるので、向き付け可能になります。</p>
+            <p className="leading-relaxed">射影空間の場合は、対蹠写像が球面の向きを保つかどうかが問題になります。対蹠写像は、すべての座標の符号を反転します。そのため、次元の偶奇によって、向きを保つかどうかが変わります。これが、射影空間の向き付けが次元の偶奇で分かれる理由です。具体的な低い次元で確かめると、射影直線は円周なので向き付け可能で、射影平面は向き付け不可能です。</p>
+
             <p className="leading-relaxed">対蹠写像の符号から、射影空間の向き付け可能性が決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 7.2-2 (射影空間の向き付け)">
@@ -70,7 +77,7 @@ export default function VolumeForms() {
             <ContentBox type="remark" title="体積と密度">
                 <p>向き付け不可能な多様体には体積形式がありません。それでも、符号を無視した「密度」という対象を使えば、関数の積分は定義できます。向きが必要なのは、流束のように符号をもつ量を積分する場面です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">体積形式は、向きの指定と積分の基準という2つの役割をもちます。次節では、いよいよ微分形式の積分を定義します。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

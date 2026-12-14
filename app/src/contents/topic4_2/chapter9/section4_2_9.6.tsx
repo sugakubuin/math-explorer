@@ -7,7 +7,11 @@ export default function AbelTheoremAndJacobiInversion() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">球面では次数 <InlineMath math="0" /> の除数はすべて主除数でしたが、トーラスではそうではありませんでした。一般の種数で、どの除数が主除数かを判定するのがアーベルの定理です。判定には、正則形式の積分を使います。</p>
 
+            <p className="leading-relaxed">周期を使って受け皿となる空間を作り、写像を定め、その核と像を順に決定します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">除数が主除数になるには、次数が <InlineMath math="0" /> であるだけでは足りません。何がさらに必要かを、形式を積分した値で表します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">周期格子とヤコビ多様体</h2>
             <p className="leading-relaxed">種数 <InlineMath math="g \ge 1" /> とし、<InlineMath math="\Omega(X)" /> の基底 <InlineMath math="\omega_1, \ldots, \omega_g" /> と、可換化した基本群の生成元となる閉曲線 <InlineMath math="\gamma_1, \ldots, \gamma_{2g}" /> をとります。<InlineMath math="\omega = (\omega_1, \ldots, \omega_g)" /> と書きます。</p>
@@ -35,6 +39,8 @@ export default function AbelTheoremAndJacobiInversion() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積分の値は道の取り方に依存しますが、その違いは格子にまとまります。格子で割ることで、点から定まる値が一意になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アーベル＝ヤコビ写像</h2>
             <p className="leading-relaxed">基点 <InlineMath math="p_0" /> からの積分は道に依存しますが、その違いは周期です。</p>
@@ -66,6 +72,8 @@ export default function AbelTheoremAndJacobiInversion() {
             <p className="leading-relaxed">したがって <InlineMath math="u" /> は、次数 <InlineMath math="0" /> の除数類群から <InlineMath math="J(X)" /> への単射を定めます。全射性が次の問題です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">アーベルの定理は、写像の核を決定しました。残るのは、すべての点が像として現れるかという全射性の問題です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ヤコビの逆問題</h2>
 
@@ -108,7 +116,7 @@ export default function AbelTheoremAndJacobiInversion() {
             <ContentBox type="remark" title="楕円積分からヤコビ多様体へ">
                 <p>問題の起源は楕円積分の逆関数です。アーベルとヤコビは、積分そのものより逆関数の方が自然な性質をもつことを発見しました。種数が <InlineMath math="2" /> 以上では1つの積分の逆は定まらず、<InlineMath math="g" /> 個の点の組を考える必要があります。これがヤコビの逆問題で、その解はリーマンのテータ関数で表されます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">主除数の判定と逆問題の解決により、次数 <InlineMath math="0" /> の除数の類全体は、複素トーラスと同一視できることがわかりました。解析と代数と位相が結び付く、本トピックの到達点です。</p>
 
             <ContentBox type="note" title="§9.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

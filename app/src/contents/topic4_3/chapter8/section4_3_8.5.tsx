@@ -9,6 +9,8 @@ export default function TowardAbelianVarieties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">超楕円曲線の積分では、3次式や4次式より高い次数の多項式の平方根が現れます。このとき、積分の逆関数は1変数の関数としてはうまく定まりません。複数の積分をまとめて考え、多変数の周期関数を使う必要があります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">高次元の複素トーラス</h2>
 
             <ContentBox type="definition" title="Definition 8.5-1 (複素トーラスとアーベル多様体)">
@@ -28,6 +30,8 @@ export default function TowardAbelianVarieties() {
             <ContentBox type="example" title="Example 8.5-2 (1次元と対角行列)">
                 <p><InlineMath math="g = 1" /> では <InlineMath math="\Omega = \tau" /> で、<InlineMath math="\theta" /> は <InlineMath math="\theta_3(z, \tau)" /> である。<InlineMath math="\Omega" /> が対角行列なら、<InlineMath math="\theta" /> は <InlineMath math="\theta_3(z_j, \Omega_{jj})" /> の積になる。</p>
             </ContentBox>
+            <p className="leading-relaxed">条件の虚部が正定値であることは、1次元の場合の <InlineMath math="\mathrm{Im}\,\tau > 0" /> の拡張です。この条件があるので、級数の項は急速に小さくなり、整関数が定まります。</p>
+
             <p className="leading-relaxed">この級数の基本性質は、1変数の場合とよく似ています。</p>
 
             <ContentBox type="proposition" title="Proposition 8.5-1 (収束と準周期性)">
@@ -56,6 +60,8 @@ export default function TowardAbelianVarieties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">このように、すべての複素トーラスが代数的な図形になるわけではありません。次元が <InlineMath math="1" /> の場合には常に曲線として実現できたことは、特別な事情だったのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">曲線のヤコビ多様体</h2>
             <p className="leading-relaxed">アーベル多様体の最も重要な例は、代数曲線から作られます。</p>
 
@@ -74,6 +80,8 @@ export default function TowardAbelianVarieties() {
             <ContentBox type="example" title="Example 8.5-3 (超楕円積分)">
                 <p><InlineMath math="y^2 = x^5 - 1" /> は種数 <InlineMath math="2" /> で、正則形式は <InlineMath math="dx/y, x\,dx/y" /> である。1つの積分の逆関数は一価にならないが、2点の積分の和を2つ並べた写像は反転でき（4-2 複素解析II の Theorem 9.6-3）、2変数のアーベル関数が得られる。</p>
             </ContentBox>
+            <p className="leading-relaxed">曲線の上の点の組とヤコビ多様体の点を対応させる問題は、ヤコビの逆問題と呼ばれます。第1章で楕円積分の逆関数を考えたことの、高い種数への拡張にあたります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="楕円関数論の先へ">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfSingularHomology() {
     return (
@@ -23,6 +25,10 @@ export default function DefinitionOfSingularHomology() {
             <ContentBox type="example" title="Example 3.1-1 (低次元の標準単体)">
                 <p><InlineMath math="\Delta^0" /> は1点、<InlineMath math="\Delta^1" /> は線分で、<InlineMath math="t \mapsto (1-t, t)" /> により、閉区間 <InlineMath math="[0,1]" /> と同一視される。<InlineMath math="\delta^0 : \Delta^0 \to \Delta^1" /> は終点 <InlineMath math="e_1" /> へ、<InlineMath math="\delta^1" /> は始点 <InlineMath math="e_0" /> への写像である。<InlineMath math="\Delta^2" /> は三角形で、面写像 <InlineMath math="\delta^0, \delta^1, \delta^2" /> は、それぞれ辺 <InlineMath math="[e_1, e_2]" />、<InlineMath math="[e_0, e_2]" />、<InlineMath math="[e_0, e_1]" /> への写像である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>標準単体と面写像。</>}>
+                <Fig3_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">空間 <InlineMath math="X" /> の特異単体を基底とする自由アーベル群を作り、面写像を使って、境界作用素を定めます。</p>
 

@@ -9,6 +9,8 @@ export default function EulerIntegralAndGaussSum() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">級数は係数の性質を調べるのに向いていますが、大きな変数での様子を知るのには向きません。積分表示は、変数が積分の中に閉じた形で現れるので、解析接続や極限の計算に適しています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの積分表示</h2>
             <p className="leading-relaxed">ベータ関数の積分に、べき関数を1つ掛けた形を考えます。</p>
 
@@ -45,6 +47,8 @@ export default function EulerIntegralAndGaussSum() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積分表示の形からは、パラメータの条件の意味も読み取れます。<InlineMath math="b" /> と <InlineMath math="c - b" /> の実部が正であることは、積分の両端が収束するための条件です。積分表示を使って示した公式の多くは、パラメータについての解析接続で、より広い範囲に延長できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの和公式</h2>
             <p className="leading-relaxed">積分表示で <InlineMath math="z \to 1" /> とすると、被積分関数は再びベータ関数の形になります。</p>
@@ -86,12 +90,15 @@ export default function EulerIntegralAndGaussSum() {
                 <p><InlineMath math="r \le n" /> とする。Corollary 3.2-2 の <InlineMath math="n" /> を <InlineMath math="r" /> に、<InlineMath math="b" /> を <InlineMath math="-m" /> に、<InlineMath math="c" /> を <InlineMath math="n-r+1" /> にとり、両辺に <InlineMath math="\binom{n}{r}" /> を掛けると、次の二項係数の恒等式になる。左辺は <InlineMath math="m+n" /> 個から <InlineMath math="r" /> 個を選ぶ方法を、2つの組に分けて数えたものである。</p>
                 <BlockMath math="\sum_{k=0}^r\binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}" />
             </ContentBox>
+            <p className="leading-relaxed">和公式の値は、ガンマ関数の4つの値の比です。無限級数の和がこれほど簡単に書けるのは、特別なことです。二項係数を含む多くの恒等式が、この公式から統一的に導かれます。</p>
+            <p className="leading-relaxed">たとえば <InlineMath math="b = c" /> で <InlineMath math="\mathrm{Re}\,a < 0" /> の場合には、超幾何関数は <InlineMath math="(1-z)^{-a}" /> になるので、左辺の <InlineMath math="z = 1" /> での値は <InlineMath math="0" /> です。右辺も、分母の <InlineMath math="\Gamma(c-b)" /> が発散するので <InlineMath math="0" /> になります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="超幾何恒等式の機械的な証明">
                 <p>二項係数を含む多くの和は、超幾何級数の特別な値として書き直せます。この見方により、個別の工夫に見える恒等式が、少数の和公式の特殊化として整理されます。現在では、ザイルバーガーのアルゴリズムにより、こうした恒等式を計算機で証明できます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">積分表示は解析接続を与え、端点の値は和公式を与えました。次節では、微分方程式の側から、超幾何関数の位置づけを調べます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -11,6 +11,8 @@ export default function SeparationOfVariablesWave() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">端を固定された弦では、波は端で反射して戻ってきます。往復する波が干渉すると、その場で振動する定まった形が現れます。これが楽器の音の高さを決めています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定在波と固有モード</h2>
 
             <p className="leading-relaxed">
@@ -24,6 +26,8 @@ export default function SeparationOfVariablesWave() {
                 <BlockMath math="u_n = \sin\frac{n\pi x}{L}\big(A_n\cos\omega_nt + B_n\sin\omega_nt\big)" />
                 <p>を得る。<InlineMath math="\omega_n" /> を固有角振動数という。初期条件は <InlineMath math="\sum A_n\sin(n\pi x/L) = f" />、<InlineMath math="\sum\omega_nB_n\sin(n\pi x/L) = g" /> となり、<InlineMath math="A_n" /> と <InlineMath math="\omega_nB_n" /> はそれぞれ <InlineMath math="f, g" /> の正弦係数である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">各モードは単独でも解です。任意の初期状態を扱うには、無限個のモードを足し合わせる必要があり、項別に微分できるかという解析的な問題が生じます。</p>
 
             <p className="leading-relaxed">
                 級数が収束して解になることは、次の定理で保証されます。奇関数延長がなめらかであるという条件は、境界での <InlineMath math="f(0) = f(L) = 0" />、<InlineMath math="f''(0) = f''(L) = 0" />、<InlineMath math="g(0) = g(L) = 0" /> のような整合条件を含んでいます。
@@ -59,6 +63,8 @@ export default function SeparationOfVariablesWave() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解が級数で書けることがわかりました。次に、物理的な量であるエネルギーの観点から、同じ解を見直します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">エネルギー解釈と倍音</h2>
 
             <p className="leading-relaxed">
@@ -77,6 +83,8 @@ export default function SeparationOfVariablesWave() {
                 <p>である。境界条件 <InlineMath math="u(0, t) = 0" /> を <InlineMath math="t" /> で微分すると <InlineMath math="u_t(0, t) = 0" /> で、<InlineMath math="x = L" /> でも同様なので、<InlineMath math="E'(t) = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">エネルギーという見方は、次節の議論でも中心になります。</p>
 
             <p className="leading-relaxed">
                 1 つのモードについてエネルギーを計算すると、運動エネルギーと位置エネルギーが交互に入れ替わることがわかります。

@@ -9,6 +9,8 @@ export default function RiemannRochApplications() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">次元の公式が手に入ったので、具体的な関数が確かに存在することがわかります。存在する関数の次数や極の位置から、面の形を特定していきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">種数と有理型関数</h2>
 
             <ContentBox type="theorem" title="Theorem 9.5-1 (低次の写像の存在)">
@@ -45,6 +47,8 @@ export default function RiemannRochApplications() {
             <p className="leading-relaxed">複素トーラスの場合に <InlineMath math="x, y" /> を具体的に与えるのがワイエルシュトラスの <InlineMath math="\wp" /> 関数で、楕円関数論で扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">低い種数の面の分類ができました。次に、任意の面を方程式で定まる図形として実現できるかを考えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">射影的埋め込み</h2>
             <p className="leading-relaxed">次に、<InlineMath math="X" /> を射影空間に写します。<InlineMath math="f_0, \ldots, f_n" /> を <InlineMath math="L(D)" /> の基底として</p>
@@ -119,7 +123,7 @@ export default function RiemannRochApplications() {
             <ContentBox type="remark" title="標準埋め込み">
                 <p>超楕円でない種数 <InlineMath math="g \ge 3" /> の面では、正則形式の基底による写像 <InlineMath math="\varphi_K" /> が埋め込みになり、<InlineMath math="\mathbb{P}^{g-1}" /> の中の次数 <InlineMath math="2g - 2" /> の曲線が得られます。種数 <InlineMath math="3" /> なら平面4次曲線です。面の内在的な構造だけから、座標系の選び方を除いて一意な射影的実現が決まるのです。また Example 9.5-4 に関して、有限個の例外の点を除けば、空隙値は <InlineMath math="1, 2, \ldots, g" /> であることが知られています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">リーマン＝ロッホの定理から、低い種数の面の形と、射影空間への埋め込みが導かれました。抽象的なリーマン面は、代数曲線として実現できるのです。</p>
 
             <ContentBox type="note" title="§9.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function LatticesAndPeriodParallelograms() {
     return (
@@ -8,6 +10,8 @@ export default function LatticesAndPeriodParallelograms() {
             <p className="leading-relaxed">第1章では、楕円積分の逆関数が2つの周期をもつことを見ました。2つの周期の整数結合の全体は、平面上の格子をなします。本節では、格子とその基本領域を整理します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">関数が2つの周期をもつと、周期の整数倍を足し合わせた点でも同じ値をとります。これらの点は平面上に規則正しく並びます。この並び方そのものを、まず調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">格子</h2>
 
@@ -20,6 +24,12 @@ export default function LatticesAndPeriodParallelograms() {
             <ContentBox type="example" title="Example 2.1-1 (正方格子と六角格子)">
                 <p><InlineMath math="\mathbb{Z} + i\mathbb{Z}" /> はガウス整数の全体で、<b>正方格子</b>という。<InlineMath math="\rho = e^{2\pi i/3}" /> とした <InlineMath math="\mathbb{Z} + \rho\mathbb{Z}" /> は、正三角形を敷き詰めた頂点の全体で、<b>六角格子</b>という。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>正方格子と六角格子。</>}>
+                <Fig2_1_1 />
+            </Figure>
+            <p className="leading-relaxed">格子を指定する2つの基底は、一意には決まりません。異なる基底が同じ格子を作る条件を知っておくと、格子の性質と基底の性質を区別できます。</p>
+
             <p className="leading-relaxed">同じ格子に、基底の取り方は無数にあります。次の命題はその関係を述べます。</p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (基底の変換)">
@@ -43,6 +53,8 @@ export default function LatticesAndPeriodParallelograms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">格子の点は飛び飛びに並んでいるので、平面はそれを頂点とする合同な平行四辺形に分割されます。周期関数の値は、その1枚の上で決まります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">基本周期平行四辺形</h2>
 
             <ContentBox type="definition" title="Definition 2.1-2 (基本周期平行四辺形)">
@@ -55,6 +67,8 @@ export default function LatticesAndPeriodParallelograms() {
             </ContentBox>
             <p className="leading-relaxed">平行移動すると、平行四辺形は平面を隙間も重なりもなく覆います。</p>
 
+            <p className="leading-relaxed">この事実により、周期をもつ関数の性質は、有限の大きさをもつ1枚の図形の上で調べれば十分になります。</p>
+
             <ContentBox type="proposition" title="Proposition 2.1-2 (代表元の一意性)">
                 <p>任意の <InlineMath math="z \in \mathbb{C}" /> に対し、<InlineMath math="z - \omega \in P_a" /> となる <InlineMath math="\omega \in \Lambda" /> がただ1つ存在する。また <InlineMath math="P_a" /> の面積は <InlineMath math="|\mathrm{Im}(\overline{\omega_1}\omega_2)|" /> で、基底の取り方によらない。</p>
             </ContentBox>
@@ -65,6 +79,8 @@ export default function LatticesAndPeriodParallelograms() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ここまでは、格子が与えられたとして議論しました。逆に、どのような点の集まりが格子になるのかを、群の性質だけから特定します。</p>
+
             <p className="leading-relaxed">格子は、次の意味で「離散的」な部分群の典型です。</p>
 
             <ContentBox type="theorem" title="Theorem 2.1-1 (離散部分群の分類)">
@@ -82,7 +98,7 @@ export default function LatticesAndPeriodParallelograms() {
             <ContentBox type="remark" title="周期は3つ以上にならない">
                 <p>Theorem 2.1-1 は、独立な周期は高々2つであることを意味します。たとえば <InlineMath math="1" /> と <InlineMath math="\sqrt2" /> をともに含む部分群は <InlineMath math="\mathbb{R}" /> で稠密になり、離散ではありません。2.3節で見るように、定数でない有理型関数の周期の全体は離散なので、二重周期が最大の周期性です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">格子、基底、基本領域という3つの言葉が、以後の議論の土台になります。次節では、平面を格子で割って得られる曲面を調べます。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

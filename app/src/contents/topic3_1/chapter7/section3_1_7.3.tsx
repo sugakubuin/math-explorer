@@ -15,6 +15,8 @@ export default function PhysicalApplicationsOfStokes() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アンペールの法則</h2>
 
+            <p className="leading-relaxed">どちらの法則も、ある閉曲線に沿った循環と、その曲線を縁とする曲面を貫く量を結びつけています。ストークスの定理を使うと、これを各点で成り立つ微分方程式と結びつけられます。</p>
+
             <p>
                 §6.3 の局所化の補題に対応して、面積分についての局所化の補題を示します。点 <InlineMath math="\mathbf{p}" /> を中心とし、単位ベクトル <InlineMath math="\mathbf{m}" /> に垂直な半径 <InlineMath math="\varepsilon" /> の平らな円板を <InlineMath math="D_\varepsilon(\mathbf{p}, \mathbf{m})" /> と書き、<InlineMath math="\mathbf{m}" /> で向きづけます。
             </p>
@@ -80,6 +82,8 @@ export default function PhysicalApplicationsOfStokes() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">対称性を利用できる場合には、循環の積分は、磁場の大きさに円周の長さを掛けたものになります。そのため、円板を貫く電流がわかれば、磁場の大きさが求まります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ファラデーの電磁誘導の法則</h2>
 
             <p>
@@ -112,6 +116,8 @@ export default function PhysicalApplicationsOfStokes() {
                 <p className="mt-2">である。実際、<InlineMath math="\mathbf{E} = -(B_0\omega\cos\omega t/2)(-y, x, 0)" /> とすると <InlineMath math="\mathrm{rot}\,\mathbf{E} = -B_0\omega\cos\omega t\,\mathbf{e}_3 = -\partial\mathbf{B}/\partial t" /> であり、Example 3.3-4 より円に沿った循環は <InlineMath math="-(B_0\omega\cos\omega t/2) \cdot 2\pi a^2" /> となって一致する。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">磁場が時間とともに変化すると、回路に沿った電場の循環が生じます。右辺の負の符号は、生じる起電力が磁束の変化を妨げる向きであることを表しています。</p>
 
             <p>
                 本章と前章の法則をまとめると、電磁気学の基礎方程式が得られます。

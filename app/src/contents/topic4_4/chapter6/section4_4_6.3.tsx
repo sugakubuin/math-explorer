@@ -9,6 +9,8 @@ export default function RepresentationAndIntegrableSystems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまで、特殊関数の公式は計算によって導いてきました。同じ公式を対称性の立場から見直すと、なぜ直交性や加法定理が成り立つのかが理解できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">回転群と球面調和関数</h2>
             <p className="leading-relaxed">対称性を扱う言葉を用意します。</p>
 
@@ -41,6 +43,8 @@ export default function RepresentationAndIntegrableSystems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">既約であるとは、回転で保たれる部分空間にそれ以上分けられないという意味です。球面調和関数の次数は、回転群の表現の種類を区別する番号になっています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平面の運動群とベッセル関数</h2>
             <p className="leading-relaxed">平面の平行移動と回転を合わせた変換の全体は群になり、<b>平面の運動群</b>といいます。ベッセル関数はこの群に対応します。</p>
 
@@ -58,6 +62,8 @@ export default function RepresentationAndIntegrableSystems() {
             <p className="leading-relaxed">表現の性質 <InlineMath math="T_{v+w} = T_vT_w" /> を行列要素で書くと、ベッセル関数の加法定理（Proposition 5.2-3）になります。このように、加法定理は群の掛け算の反映です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">同じ構造は、他の特殊関数にも当てはまります。どの群のどの表現の行列要素になるかがわかると、直交性、微分方程式、加法定理を、表現の性質として統一的に理解できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">直交多項式と戸田格子</h2>
             <p className="leading-relaxed">直交多項式の重みを時間とともに変形すると、漸化式の係数が可積分な力学系に従います。</p>
@@ -78,6 +84,8 @@ export default function RepresentationAndIntegrableSystems() {
             <ContentBox type="example" title="Example 6.3-3 (ガウス型の重み)">
                 <p><InlineMath math="d\mu = e^{-x^2}dx" /> の場合も同じ計算ができる。重みは中心が <InlineMath math="t/2" /> にずれたガウス型になるので、<InlineMath math="\alpha_n = t/2" />、<InlineMath math="\beta_n = n/2" /> である。<InlineMath math="\alpha_n' = 1/2 = \beta_{n+1} - \beta_n" /> が確かに成り立つ。</p>
             </ContentBox>
+            <p className="leading-relaxed">時間に依存する重みを考えると、直交多項式の理論は力学系の解を与えます。静的な関数の性質が、時間発展する系の厳密な解に結びつくのです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="この先の分野">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_2 } from '../figures/Figures';
 
 export default function PullbackMetricAndIsometries() {
     return (
@@ -49,6 +51,10 @@ export default function PullbackMetricAndIsometries() {
                 <BlockMath math="f(s,t) = (\cos s, \sin s, t)" />
                 <p>の微分は <InlineMath math="df(\partial_s) = (-\sin s,\cos s,0)" />、<InlineMath math="df(\partial_t) = (0,0,1)" /> で、これらは正規直交である。よって <InlineMath math="f^*g_C = ds^2 + dt^2" /> となり、<InlineMath math="f" /> は局所等長写像である。<InlineMath math="f(s+2\pi,t) = f(s,t)" /> なので、<InlineMath math="f" /> は単射でなく、等長写像ではない。紙を円柱に丸めても、紙の上で測った長さは変わらないことに対応する。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>円柱の展開。</>}>
+                <Fig1_3_2 />
+            </Figure>
             <p className="leading-relaxed">局所等長写像は、曲線の長さを保ちます。等長写像は、距離も保ちます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.3-2 (長さと距離の保存)">

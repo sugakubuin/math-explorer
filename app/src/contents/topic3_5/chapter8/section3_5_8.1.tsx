@@ -11,6 +11,8 @@ export default function HarmonicFunctionsIntro() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定常状態では時間変化がないので、熱方程式の時間微分の項が消えます。重力や静電気のポテンシャルも、物質や電荷のない場所では同じ方程式に従います。そのため、この方程式は物理の広い範囲に現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">調和関数の定義</h2>
 
             <p className="leading-relaxed">
@@ -49,6 +51,8 @@ export default function HarmonicFunctionsIntro() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">具体的な境界値問題で使ってみます。</p>
+
             <p className="leading-relaxed">
                 この結果を使うと、球殻での境界値問題が解けます。
             </p>
@@ -68,6 +72,8 @@ export default function HarmonicFunctionsIntro() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">球対称な解と正則関数という2つの方法で、多くの具体例が手に入りました。次は、個々の例ではなく、すべての調和関数に共通する性質を調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">解析性と無限回微分可能性</h2>
 
@@ -96,6 +102,8 @@ export default function HarmonicFunctionsIntro() {
                 <p>である。各次数の項がそれぞれ調和な多項式になっている。</p>
                 <p>(2) <InlineMath math="z^3 = (x + iy)^3" /> を展開すると <InlineMath math="\mathrm{Re}\,z^3 = x^3 - 3xy^2" /> で、<InlineMath math="\Delta(x^3 - 3xy^2) = 6x - 6x = 0" /> と確かめられる。共役調和関数は <InlineMath math="\mathrm{Im}\,z^3 = 3x^2y - y^3" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">2階微分までしか仮定していないのに、何回でも微分できることが従うのは、方程式の強い拘束力の現れです。熱方程式の平滑化と似た性質が、定常状態にも見られます。</p>
 
             <p className="leading-relaxed">
                 3 次元以上では複素関数は使えませんが、滑らかさは別の方法で示せます。

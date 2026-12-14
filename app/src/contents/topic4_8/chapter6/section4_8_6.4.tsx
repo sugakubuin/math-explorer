@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function HomoclinicOrbitsAndBifurcation() {
     return (
@@ -20,6 +22,10 @@ export default function HomoclinicOrbitsAndBifurcation() {
                 <BlockMath math="y^2 = x^2\Bigl(1-\frac{2x}{3}\Bigr)" />
                 <p>これは <InlineMath math="0\le x\le3/2" /> の範囲で、原点を通る閉曲線 <InlineMath math="y = \pm x\sqrt{1-2x/3}" /> をなす。この曲線上の軌道は、<InlineMath math="t\to\pm\infty" /> で原点に収束するので、ホモクリニック軌道である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>ホモクリニック軌道。</>}>
+                <Fig6_4_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

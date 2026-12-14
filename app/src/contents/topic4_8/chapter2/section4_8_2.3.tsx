@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_3 } from '../figures/Figures';
 
 export default function CircleMapsAndRotationNumber() {
     return (
@@ -87,6 +89,10 @@ export default function CircleMapsAndRotationNumber() {
             <ContentBox type="example" title="Example 2.3-3 (回転数の階段)">
                 <p><InlineMath math="F_\alpha(x) = x+\alpha+\dfrac{1}{4\pi}\sin(2\pi x)" /> を考える。固定点（<InlineMath math="F_\alpha(x) = x" />）は、<InlineMath math="\alpha = -\sin(2\pi x)/(4\pi)" /> の解で、これが存在する条件は <InlineMath math="|\alpha|\le1/(4\pi)" /> である。したがってこの範囲では Theorem 2.3-2 により <InlineMath math="\rho(F_\alpha) = 0" /> であり、回転数は <InlineMath math="\alpha" /> の区間 <InlineMath math="[-1/(4\pi),1/(4\pi)]" /> で定数 <InlineMath math="0" /> をとる。他の有理数 <InlineMath math="p/q" /> に対しても、回転数が <InlineMath math="p/q" /> となるパラメータの領域が現れる。パラメータが2つのときに、この領域がつくる舌状の図形は、アーノルドの舌とよばれる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>回転数の階段。</>}>
+                <Fig2_3_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

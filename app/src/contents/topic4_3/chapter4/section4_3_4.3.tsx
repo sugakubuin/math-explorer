@@ -9,6 +9,8 @@ export default function WeierstrassSigmaFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">有理関数の部品は1次式 <InlineMath math="z - a" /> でした。周期的な世界で同じ役割を果たすには、格子点すべてに零点をもつ整関数が必要です。零点を与えた整関数の作り方は、ワイエルシュトラスの無限積でした。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定義</h2>
 
             <ContentBox type="definition" title={<span>Definition 4.3-1 (ワイエルシュトラスの <InlineMath math="\sigma" /> 関数)</span>}>
@@ -19,6 +21,8 @@ export default function WeierstrassSigmaFunction() {
             <ContentBox type="example" title="Example 4.3-1 (原点の近く)">
                 <p>各因子の対数は <InlineMath math="-z^3/(3\omega^3) - \cdots" /> で、2次以下の項がない。さらに <InlineMath math="\omega" /> と <InlineMath math="-\omega" /> の3次の項は打ち消し合う。よって <InlineMath math="\sigma(z) = z + O(z^5)" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">指数の因子は、積を収束させるためのもので、零点を増やしません。原点の近くでは、この関数はほとんど <InlineMath math="z" /> そのものです。</p>
+
             <p className="leading-relaxed">収束と基本性質を確認します。</p>
 
             <ContentBox type="theorem" title={<span>Theorem 4.3-1 (<InlineMath math="\sigma" /> の性質)</span>}>
@@ -34,6 +38,8 @@ export default function WeierstrassSigmaFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">整関数は二重周期をもてないので、周期のずれは避けられません。ただし、そのずれは指数関数という簡単な形をしています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">擬周期性</h2>
 
@@ -62,18 +68,23 @@ export default function WeierstrassSigmaFunction() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">この指数因子の形を知っていれば、いくつかの <InlineMath math="\sigma" /> の積や商が周期的になる条件を書き下せます。次節で、その条件を使います。</p>
+
             <p className="leading-relaxed">退化した場合には、<InlineMath math="\sigma" /> は初等関数になります。</p>
 
             <ContentBox type="example" title="Example 4.3-2 (正方格子の場合)">
                 <p><InlineMath math="\Lambda = \mathbb{Z} + i\mathbb{Z}" /> では <InlineMath math="\eta_1 = \pi" />、<InlineMath math="\eta_2 = -i\pi" /> である（Example 4.2-1）。したがって次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} \sigma(z + 1) &= -e^{\pi(z + 1/2)}\,\sigma(z) \\ \sigma(z + i) &= -e^{-i\pi(z + i/2)}\,\sigma(z) \end{aligned}" />
             </ContentBox>
+            <p className="leading-relaxed"><InlineMath math="\zeta" /> は <InlineMath math="\sigma" /> の対数微分、<InlineMath math="\wp" /> は <InlineMath math="\zeta" /> の導関数に符号をつけたものです。したがって <InlineMath math="\sigma" /> がわかれば、残りの2つは微分だけで求まります。3つの中で最も基本的な関数は <InlineMath math="\sigma" /> だと言えます。</p>
+            <p className="leading-relaxed">定義の積は一見複雑ですが、使うときには性質だけを知っていれば十分です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="三角関数との対応">
                 <p><InlineMath math="\sigma, \zeta, \wp" /> は、それぞれ <InlineMath math="\sin z" />、<InlineMath math="\cot z" />、<InlineMath math="\sin^{-2}z" /> の類似です。対数微分で <InlineMath math="\zeta" /> が、もう一度微分して符号を変えると <InlineMath math="\wp" /> が得られる関係も同じです。周期が1つの三角関数の理論を、周期2つへ広げたものと考えると見通しがよくなります。実際、<InlineMath math="\omega_2 \to i\infty" /> の極限で格子が <InlineMath math="\pi\mathbb{Z}" /> に退化すると、<InlineMath math="\sigma(z)" /> は <InlineMath math="\sin z\cdot e^{z^2/6}" /> に近づきます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">3種類のワイエルシュトラスの関数は、対数微分でつながった一族です。整関数、1位の極をもつ関数、2位の極をもつ楕円関数という順に並んでいます。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1, Fig1_2_2, Fig1_2_3 } from '../figures/Figures';
 
 export default function ConvexHullsAndPolarCones() {
     return (
@@ -8,6 +10,8 @@ export default function ConvexHullsAndPolarCones() {
             <p className="leading-relaxed">与えられた点の集まりから、凸集合を作る操作を考えます。ここで現れる凸包と凸錐包は、有限個の点で集合を記述する基本の道具です。さらに、内積を使って錐の「裏側」にあたる極錐を定義します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">凸でない集合に対する問題も、まず凸な集合に広げてから考えることがあります。1次関数の最大値のように、広げても答えが変わらない量があるからです。このことが、凸包が役に立つ理由の1つです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">凸包</h2>
             <p className="leading-relaxed">凸でない集合 <InlineMath math="S" /> を、できるだけ小さく広げて凸集合にします。凸集合の共通部分は凸なので、最小のものが存在します。</p>
@@ -19,6 +23,10 @@ export default function ConvexHullsAndPolarCones() {
             <ContentBox type="example" title="Example 1.2-1 (3点と円周の凸包)">
                 <p>同一直線上にない3点の凸包は、それらを頂点とする三角形（内部を含む）である。<InlineMath math="\mathbb{R}^2" /> の単位円周の凸包は、閉単位円板である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<>3 点の凸包と、円周の凸包。</>}>
+                <Fig1_2_1 />
+            </Figure>
             <p className="leading-relaxed">定義は「外側から」ですが、「内側から」点を作る表示もできます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.2-1 (凸包の表示)">
@@ -34,6 +42,8 @@ export default function ConvexHullsAndPolarCones() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">外側からの定義は、存在と最小性がすぐにわかります。内側からの表示は、具体的な点を作ったり、ある点が属することを示したりするのに便利です。2つの見方を使い分けてください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">凸錐包</h2>
             <p className="leading-relaxed">係数の和が <InlineMath math="1" /> という条件を外すと、錐が得られます。</p>
 
@@ -44,9 +54,15 @@ export default function ConvexHullsAndPolarCones() {
             <ContentBox type="example" title="Example 1.2-2 (平面の有限生成錐)">
                 <p><InlineMath math="\mathrm{cone}\{(1,0), (1,1)\}" /> は、<InlineMath math="0 \le x_2 \le x_1" /> で表される扇形である。<InlineMath math="\mathrm{cone}\{(1,0), (-1,0), (0,1)\}" /> は上半平面になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-2" caption={<>平面の有限生成錐。</>}>
+                <Fig1_2_2 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="\mathrm{cone}\,S" /> は和と非負定数倍で閉じているので、Proposition 1.1-3 より凸錐です。<InlineMath math="S" /> を含むどの凸錐も、これらの結合をすべて含みます。したがって <InlineMath math="\mathrm{cone}\,S" /> は、<InlineMath math="S" /> を含む最小の凸錐です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">生成元を指定して錐を表す方法は、線形代数学で基底から部分空間を作る方法に似ています。違いは、係数が非負に限られることです。この制限のために、向かい合う方向は自動的には含まれません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極錐</h2>
             <p className="leading-relaxed">部分空間には直交補空間がありました。錐に対して同じ役割をするのが、次の集合です。</p>
@@ -60,6 +76,10 @@ export default function ConvexHullsAndPolarCones() {
             <ContentBox type="example" title="Example 1.2-3 (象限と部分空間)">
                 <p><InlineMath math="(\mathbb{R}^n_+)^\circ" /> は非正象限 <InlineMath math="-\mathbb{R}^n_+" /> である。実際 <InlineMath math="y_i \le 0" /> ならば条件が成り立ち、逆に <InlineMath math="x = e_i" /> を代入すると <InlineMath math="y_i \le 0" /> を得る。また部分空間 <InlineMath math="V" /> では、<InlineMath math="x" /> と <InlineMath math="-x" /> がともに <InlineMath math="V" /> に属するので <InlineMath math="V^\circ = V^\perp" />（直交補空間）となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-3" caption={<>象限とその極錐。</>}>
+                <Fig1_2_3 />
+            </Figure>
             <p className="leading-relaxed">極錐は、つねに閉じた凸錐になります。</p>
 
             <ContentBox type="proposition" title="Proposition 1.2-1 (極錐の基本性質)">

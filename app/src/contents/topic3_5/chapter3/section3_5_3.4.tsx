@@ -13,6 +13,8 @@ export default function PoincareBendixsonTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">太鼓の振動や心拍のように、一定の周期で繰り返す現象は、微分方程式では閉じた軌道として現れます。そうした軌道がいつ存在するかを調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の主張と適用条件</h2>
 
             <p className="leading-relaxed">
@@ -94,6 +96,8 @@ export default function PoincareBendixsonTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">存在を示す方法と同じくらい、存在しないことを示す方法も役に立ちます。周期解がないとわかれば、解の行き先の候補が大きく絞られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">閉軌道の非存在条件</h2>
 

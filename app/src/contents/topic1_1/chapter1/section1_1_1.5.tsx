@@ -80,6 +80,8 @@ export default function CrossProduct() {
             <p className="leading-relaxed">外積を使うと、体積も表せます。</p>
             <p className="leading-relaxed">面積の次は体積です。外積と内積を組み合わせます。</p>
 
+            <p className="leading-relaxed">平行四辺形を底面にして、もう1本のベクトル方向に厚みをつけると、平行六面体ができます。その体積を1つの数で表すために、外積で作ったベクトルと残りの1本との内積をとります。</p>
+
             <ContentBox type="definition" title="Definition 1.5-2 (スカラー三重積)">
                 <p><InlineMath math="\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})" /> を、<InlineMath math="\mathbf{a}, \mathbf{b}, \mathbf{c}" /> の<b>スカラー三重積（scalar triple product）</b>といい、<InlineMath math="[\mathbf{a}, \mathbf{b}, \mathbf{c}]" /> とも書く。</p>
             </ContentBox>
@@ -98,6 +100,8 @@ export default function CrossProduct() {
             <ContentBox type="remark" title="物理に現れる外積">
                 <p>力 <InlineMath math="\mathbf{F}" /> が位置 <InlineMath math="\mathbf{r}" /> の点に働くときの力のモーメント（トルク）は <InlineMath math="\mathbf{r} \times \mathbf{F}" /> です。磁場の中を動く荷電粒子が受ける力も、外積で表されます。外積は3次元に特有の演算で、一般の次元への拡張は多重線形代数学の外積代数で扱います。</p>
             </ContentBox>
+            <p className="leading-relaxed">外積は3次元に特有の演算で、結果がベクトルになる点が内積との大きな違いです。</p>
+
             <p className="leading-relaxed">次節では、内積と外積を使って、直線と平面を式で表します。</p>
 
             <ContentBox type="note" title="§1.5 のまとめ">

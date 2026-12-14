@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_1_2 } from '../figures/Figures';
 
 export default function DeRhamCohomology() {
     return (
@@ -8,6 +10,9 @@ export default function DeRhamCohomology() {
             <p className="leading-relaxed">閉形式はいつも完全形式でしょうか。角の形式 <InlineMath math="\omega_\theta" /> はそうでない例でした。この「ずれ」の大きさは、多様体の穴のあき方を反映します。これを測るのがド・ラームコホモロジーです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed"><InlineMath math="d\eta = \omega" /> という方程式は、局所的には、閉であれば解けます。全体で解けるかどうかは、空間の形に依存します。解けない度合いを、ベクトル空間の次元で測ります。</p>
+            <p className="leading-relaxed">この空間がコホモロジーです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義</h2>
             <p className="leading-relaxed"><InlineMath math="d \circ d = 0" /> より、完全形式は閉形式です。そこで商空間を考えます。</p>
@@ -36,6 +41,8 @@ export default function DeRhamCohomology() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">コホモロジーの元は、閉形式を、完全形式の違いを無視して同一視した類です。同じ類の形式は、閉じた図形の上での積分値が一致します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">写像との両立</h2>
             <p className="leading-relaxed">引き戻しは <InlineMath math="d" /> と可換なので、コホモロジーに作用します。</p>
 
@@ -51,17 +58,24 @@ export default function DeRhamCohomology() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">引き戻しがコホモロジーに作用することから、微分同相な多様体のコホモロジーは同型になります。したがって、コホモロジーの次元は、多様体を区別する不変量です。</p>
+            <p className="leading-relaxed">円周の場合は、1次のコホモロジーが1次元になります。閉じた曲線を1周する積分の値が、類を完全に区別するからです。このように、積分は類を調べる具体的な手段になります。</p>
+
             <p className="leading-relaxed">非自明なコホモロジーは、積分で検出できます。</p>
 
             <ContentBox type="example" title="Example 8.1-2 (穴のあいた平面)">
                 <p><InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の <InlineMath math="\omega_\theta" /> は閉で、単位円周上の線積分が <InlineMath math="2\pi \ne 0" /> なので完全でない（Theorem 5.2-1）。よって <InlineMath math="[\omega_\theta] \ne 0" />、<InlineMath math="H^1 \ne 0" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.1-1" caption={<>穴のあいた平面の閉形式。</>}>
+                <Fig8_1_2 />
+            </Figure>
             <p className="leading-relaxed">一般に、<InlineMath math="M" /> がコンパクトで境界のない向き付けられた <InlineMath math="n" /> 次元多様体ならば、体積形式の積分は正です。Corollary 7.5-1 より完全でないので、<InlineMath math="H^n(M) \ne 0" /> となります。</p>
 
             <ContentBox type="remark" title="解析と位相の橋">
                 <p>コホモロジーは微分方程式 <InlineMath math="d\eta = \omega" /> の可解性という解析の問題から定義されます。ところが次節以降で見るように、その次元は多様体の形だけで決まります。解析の言葉で位相の情報が取り出せるのです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">コホモロジーを定義から直接計算するのは難しいことが多いです。次節以降で、ホモトピーや分割を使った計算の方法を整えます。</p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

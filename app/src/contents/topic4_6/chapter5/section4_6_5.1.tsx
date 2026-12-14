@@ -9,6 +9,8 @@ export default function CotangentBundle() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">接ベクトルは動く方向を表すものでした。それに対して、方向を受け取って数を返すものも重要です。関数の勾配は、本来はこちらの側の対象です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">余接空間</h2>
 
             <ContentBox type="definition" title="Definition 5.1-1 (余接空間)">
@@ -31,6 +33,9 @@ export default function CotangentBundle() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">余ベクトルの変換則は、接ベクトルのものと逆の形をしています。両者を組み合わせた値が座標によらないように、互いに打ち消し合う規則になるのです。</p>
+            <p className="leading-relaxed">物理では、接ベクトルの成分を反変、余ベクトルの成分を共変と呼び分けます。添字の上下の位置は、この変換の違いを表しています。式の添字の位置を確かめると、誤りを防げます。</p>
+
             <p className="leading-relaxed">極座標で、この変換則を確かめます。</p>
 
             <ContentBox type="example" title="Example 5.1-2 (極座標の余ベクトル)">
@@ -39,6 +44,8 @@ export default function CotangentBundle() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">接束と同じように、余接空間をすべて集めたものも多様体になります。違いは、座標変換の成分部分に、ヤコビ行列の逆の転置が現れることだけです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">余接束</h2>
 
@@ -57,7 +64,7 @@ export default function CotangentBundle() {
             <ContentBox type="remark" title="解析力学の相空間">
                 <p>力学で、位置 <InlineMath math="q" /> の空間を多様体 <InlineMath math="M" /> とすると、運動量 <InlineMath math="\displaystyle p = \sum p_i\,dq^i" /> は余ベクトルです。位置と運動量の組の全体は余接束 <InlineMath math="T^*M" /> で、これを相空間といいます。ハミルトン力学は、この余接束の上のベクトル場の理論として定式化されます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">内積がなければ、余ベクトルと接ベクトルを同一視することはできません。次節では、余接束の切断である1次微分形式と、その積分を扱います。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

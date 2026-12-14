@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_3 } from '../figures/Figures';
 
 export default function SymplecticDynamicsOutlook() {
     return (
@@ -86,6 +88,10 @@ export default function SymplecticDynamicsOutlook() {
                 <BlockMath math="p' = p+K\sin q,\qquad q' = q+p'\pmod{2\pi}" />
                 <p>ヤコビ行列は、<InlineMath math="\partial p'/\partial p = 1" />、<InlineMath math="\partial p'/\partial q = K\cos q" />、<InlineMath math="\partial q'/\partial p = 1" />、<InlineMath math="\partial q'/\partial q = 1+K\cos q" /> なので、行列式は <InlineMath math="(1+K\cos q)-K\cos q = 1" /> である。したがって、標準写像は面積保存で、シンプレクティックである（Example 8.4-1）。<InlineMath math="K = 0" /> では、各 <InlineMath math="p" /> で回転数が <InlineMath math="p/2\pi" /> の回転になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>標準写像の相図（<InlineMath math="K=0.5" /> の場合）。</>}>
+                <Fig8_4_3 />
+            </Figure>
 
             <p className="leading-relaxed">保存系の力学系の全体像について、展望を述べます。</p>
 

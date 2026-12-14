@@ -13,6 +13,8 @@ export default function ComplexFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実関数であれば、グラフを描いて全体の様子をつかめました。複素関数では入力も出力も2次元なので、その方法が使えません。代わりになる2つの見方を、この節で用意します。1つは実部と虚部に分ける方法、もう1つは図形がどこへ写るかを追う方法です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素関数と実部・虚部</h2>
 
             <p>
@@ -43,6 +45,8 @@ export default function ComplexFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">実部と虚部に分ければ、実2変数の微分積分の道具がそのまま使えます。一方で、分けてしまうと、複素数としてのまとまった構造は見えにくくなります。両方の表示を行き来できるようにしておきましょう。次は、幾何学的な見方です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">写像としての複素関数</h2>
 
@@ -77,6 +81,8 @@ export default function ComplexFunctions() {
                 <p className="mt-2">であり、<InlineMath math="u^2 + v^2 = 1/(1 + y^2) = u" /> を満たす。これは <InlineMath math="(u - 1/2)^2 + v^2 = 1/4" />、すなわち円周 <InlineMath math="|w - 1/2| = 1/2" /> である。<InlineMath math="u > 0" /> なので原点は像に含まれず、逆に原点以外のこの円周上の点はすべて <InlineMath math="y = -v/u" /> により像になる。直線が円に写るというこの現象は、§8.2 のメビウス変換で一般的に扱う。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">2つの例から、同じ関数でも、調べる図形の選び方によって見える性質が違うことがわかります。円や直線、扇形など、関数の形に合った図形を選ぶのがこつです。次節では、この対応が連続であることの意味を、極限を使って定式化します。</p>
 
             <p>
                 本節の要点をまとめます。

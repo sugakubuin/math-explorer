@@ -17,9 +17,13 @@ export default function CofactorExpansion() {
             {/* ──────────────────────────────
                  余因子展開
             ────────────────────────────── */}
+            <p className="leading-relaxed">サラスの方法は4次以上には使えないので、次数によらない計算法が必要です。この節で学ぶ方法は、任意の次数の行列式に適用できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">余因子展開（一般の行列式）</h2>
 
             {/* Definition 4.3-1 */}
+            <p className="leading-relaxed">3次の行列式の6つの項を、第1行の成分でくくってみると、かっこの中には2次の行列式が現れます。つまり大きな行列式は、小さな行列式の組み合わせで表せます。この仕組みを一般化するために、まず部品となる量に名前を付けます。</p>
+
             <ContentBox type="definition" title="Definition 4.3-1 （余因子）">
                 <p>
                     <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> の第 <InlineMath math="i" /> 行と第 <InlineMath math="j" /> 列を取り除いてできる
@@ -38,6 +42,8 @@ export default function CofactorExpansion() {
             </ContentBox>
 
             {/* Theorem 4.3-1 */}
+            <p className="leading-relaxed">余因子には、位置に応じた符号 <InlineMath math="(-1)^{i+j}" /> が付いています。符号は左上が正で、隣に移るたびに入れ替わり、市松模様になります。小行列式の値そのものと、符号を付けた余因子とを混同しないようにしてください。</p>
+
             <ContentBox type="theorem" title="Theorem 4.3-1 （余因子展開）">
                 <p>
                     行列式 <InlineMath math="|A|" /> は、任意の行または列に沿って展開できる。
@@ -61,6 +67,8 @@ export default function CofactorExpansion() {
             </ContentBox>
 
             {/* Example 4.3-1 */}
+            <p className="leading-relaxed">定理は、どの行、どの列を選んで展開しても同じ値になることを主張しています。したがって、計算する側は一番楽な行や列を自由に選べます。まずは第1行で展開して、手順を確認します。</p>
+
             <ContentBox type="example" title="Example 4.3-1 （余因子展開による計算）">
                 <p>次の行列の行列式を、第1行で展開して求めよ。</p>
                 <BlockMath math="A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}" />
@@ -88,6 +96,8 @@ export default function CofactorExpansion() {
             </ContentBox>
 
             {/* Example 4.3-2 */}
+            <p className="leading-relaxed">上の例では、第1行の3つの成分それぞれに2次の行列式を計算しました。成分が <InlineMath math="0" /> の位置では、余因子を計算する必要がありません。次の例で、この利点を生かします。</p>
+
             <ContentBox type="example" title="Example 4.3-2 （0の多い行での展開）">
                 <p>次の行列式を求めよ。</p>
                 <BlockMath math="B = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 0 & 2 & 0 & 0 \\ 5 & 6 & 7 & 8 \\ 9 & 0 & 1 & 2 \end{pmatrix}" />
@@ -114,6 +124,8 @@ export default function CofactorExpansion() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">余因子展開は、次数を1つずつ下げていく手順です。理論上はどんな大きさの行列にも使えますが、<InlineMath math="0" /> が少ない大きな行列では計算量が膨大になります。実際の計算では、次節以降の性質を使って <InlineMath math="0" /> を増やしてから展開します。</p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>余因子展開</strong>: 大きな行列式を小さな行列式の和に分解する手法。</li>

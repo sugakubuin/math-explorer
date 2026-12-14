@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_3, Fig7_4_4 } from '../figures/Figures';
 
 export default function StrangeAttractors() {
     return (
@@ -61,6 +63,10 @@ export default function StrangeAttractors() {
                 <p>判別式 <InlineMath math="(1-b)^2+4a>0" /> のとき、不動点は2つ存在する。標準的な <InlineMath math="a = 1.4,\ b = 0.3" /> では、判別式は <InlineMath math="0.49+5.6 = 6.09>0" /> で、<InlineMath math="x_+\approx0.631" />、<InlineMath math="x_-\approx-1.131" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 7.4-1" caption={<>エノン写像の軌道と不動点。</>}>
+                <Fig7_4_3 />
+            </Figure>
+
             <p className="leading-relaxed">エノン写像は、次の性質をもちます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.4-2 (エノン写像の性質)">
@@ -91,6 +97,11 @@ export default function StrangeAttractors() {
             <ContentBox type="example" title="Example 7.4-4 (ローレンツ方程式の平衡点)">
                 <p>原点は常に平衡点である。<InlineMath math="r>1" /> では、さらに2つの平衡点 <InlineMath math="C_\pm = (\pm\sqrt{b(r-1)},\ \pm\sqrt{b(r-1)},\ r-1)" /> が存在する。実際、<InlineMath math="\dot x = 0" /> から <InlineMath math="y = x" />、<InlineMath math="\dot z = 0" /> から <InlineMath math="z = x^2/b" />、<InlineMath math="\dot y = 0" /> から <InlineMath math="rx-x-x\cdot x^2/b = 0" />、すなわち <InlineMath math="x^2 = b(r-1)" /> が従う。原点での線形化の行列は、<InlineMath math="\begin{pmatrix}-\sigma&\sigma\\r&-1\end{pmatrix}" /> と <InlineMath math="-b" /> のブロックで、<InlineMath math="r>1" /> のとき、固有値の積 <InlineMath math="\sigma-\sigma r<0" /> から、鞍点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.4-2" caption={<>ローレンツ方程式の軌道と平衡点。</>}>
+                <Fig7_4_4 />
+            </Figure>
+
             <p className="leading-relaxed">ローレンツ方程式は、3次元の流れに、一様な体積の縮小と、有界な吸収領域があることが、次の命題から分かります。</p>
 
             <ContentBox type="proposition" title="Proposition 7.4-3 (体積の縮小と吸収領域)">

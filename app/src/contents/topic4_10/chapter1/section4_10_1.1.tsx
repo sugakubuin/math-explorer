@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_3 } from '../figures/Figures';
 
 export default function CriticalPointsAndCriticalValues() {
     return (
@@ -75,6 +77,10 @@ export default function CriticalPointsAndCriticalValues() {
                 <p>(2) 高さ関数 <InlineMath math="h : S^1 \to \mathbb{R}" />、<InlineMath math="h(x, y) = y" /> は、<InlineMath math="\dim M = 1 = \dim N" /> である。臨界値は <InlineMath math="\pm 1" /> のみで、<InlineMath math="|c| < 1" /> のとき <InlineMath math="\# h^{-1}(c) = 2" />、<InlineMath math="|c| > 1" /> のとき <InlineMath math="\# h^{-1}(c) = 0" /> である。個数は、正則値の連結成分では一定であるが、臨界値 <InlineMath math="\pm 1" /> をまたぐと変わる（<InlineMath math="c = \pm 1" /> では、逆像は1点である）。</p>
                 <p>(3) <InlineMath math="M" /> がコンパクトでない場合、(1) は成り立たない。<InlineMath math="f : \mathbb{R} \to S^1" />、<InlineMath math="f(t) = e^{it}" /> は、すべての値が正則値で、逆像は無限集合 <InlineMath math="\{\theta + 2\pi k : k \in \mathbb{Z}\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>逆像の個数の変化。</>}>
+                <Fig1_1_3 />
+            </Figure>
 
             <p className="leading-relaxed">以上の例では、臨界値は有限個または測度ゼロの小さな集合でした。この観察が、微分トポロジー全体の方針を決めます。</p>
 

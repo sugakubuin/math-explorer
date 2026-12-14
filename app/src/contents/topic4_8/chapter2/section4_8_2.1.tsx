@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1, Fig2_1_3 } from '../figures/Figures';
 
 export default function IntervalMapsAndLogisticMap() {
     return (
@@ -21,6 +23,11 @@ export default function IntervalMapsAndLogisticMap() {
             <ContentBox type="example" title="Example 2.1-1 (ロジスティック写像の軌道)">
                 <p><InlineMath math="r = 2" /> で <InlineMath math="x_0 = 0.1" /> とすると、<InlineMath math="x_1 = 0.18,\ x_2 = 0.2952,\ x_3\approx0.4161,\ x_4\approx0.4859" /> となり、<InlineMath math="1/2" /> に近づく。<InlineMath math="r = 4" /> で <InlineMath math="x_0 = 0.1" /> とすると、<InlineMath math="x_1 = 0.36,\ x_2 = 0.9216,\ x_3\approx0.2890,\ x_4\approx0.8219" /> と、周期的な規則性は見えない。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>ロジスティック写像（<InlineMath math="r=4" />）の軌道。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
             <p className="leading-relaxed">パラメータ <InlineMath math="r" /> を増やすと、固定点の安定性が入れ替わります。</p>
 
             <ContentBox type="proposition" title="Proposition 2.1-1 (固定点の安定性)">
@@ -83,6 +90,11 @@ export default function IntervalMapsAndLogisticMap() {
             <ContentBox type="example" title="Example 2.1-3 (テント写像の軌道)">
                 <p><InlineMath math="y_0 = 1/5" /> では <InlineMath math="T(1/5) = 2/5,\ T(2/5) = 4/5,\ T(4/5) = 2/5" /> となり、<InlineMath math="2/5 \leftrightarrow 4/5" /> の周期2の軌道に入る。<InlineMath math="y_0 = 1/7" /> では <InlineMath math="1/7\to2/7\to4/7\to6/7\to2/7" /> となり、<InlineMath math="1/7" /> は最終周期点で、周期軌道は <InlineMath math="\{2/7,4/7,6/7\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-2" caption={<>テント写像の軌道。</>}>
+                <Fig2_1_3 />
+            </Figure>
+
             <p className="leading-relaxed">ロジスティック写像 <InlineMath math="f_4" /> とテント写像は、三角関数で結びつきます。</p>
 
             <ContentBox type="proposition" title={<span>Proposition 2.1-3 (<InlineMath math="f_4" /> とテント写像の共役)</span>}>

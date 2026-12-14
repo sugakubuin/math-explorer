@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_1 } from '../figures/Figures';
 
 export default function ImmersionsAndEmbeddings() {
     return (
@@ -8,6 +10,8 @@ export default function ImmersionsAndEmbeddings() {
             <p className="leading-relaxed">はめ込みは局所的には「折れ曲がらずに置く」写像ですが、全体としては像が自分と交わったり、限りなく自分に近づいたりします。像がきれいな部分図形になる条件を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">曲線を平面に描くとき、各点で速度が <InlineMath math="0" /> でなくても、線が交差することがあります。局所的な条件だけでは、像全体の形は保証されません。位相の条件を追加します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">埋め込み</h2>
 
@@ -18,6 +22,10 @@ export default function ImmersionsAndEmbeddings() {
             <ContentBox type="example" title="Example 3.3-1 (8の字曲線)">
                 <p><InlineMath math="\beta : (-\pi,\pi) \to \mathbb{R}^2" />、<InlineMath math="\beta(t) = (\sin 2t, \sin t)" /> は単射なはめ込みである。しかし像は8の字の形のコンパクト集合で、定義域はコンパクトでない。よって像への同相写像ではなく、埋め込みではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>8 の字曲線。</>}>
+                <Fig3_3_1 />
+            </Figure>
             <p className="leading-relaxed">単射なはめ込みでも埋め込みとは限りません。定義域がコンパクトな場合は、この違いがなくなります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.3-1 (コンパクトな場合)">
@@ -32,6 +40,8 @@ export default function ImmersionsAndEmbeddings() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">コンパクト性があれば、閉集合の像は閉集合になります。そのため、逆写像の連続性が自動的に得られます。定義域がコンパクトでないと、像の端が別の場所に近づくことがあります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">部分多様体</h2>
             <p className="leading-relaxed">多様体の中の「平らに置かれた」部分集合を定義します。</p>
@@ -69,6 +79,8 @@ export default function ImmersionsAndEmbeddings() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">部分多様体の定義は、適当な座標をとれば、いくつかの座標が <InlineMath math="0" /> という形で切り取られることを要求します。多様体の中に、平らな部分空間が入っているのと局所的に同じです。</p>
+
             <p className="leading-relaxed">像が部分多様体にならない、単射なはめ込みの例を挙げます。</p>
 
             <ContentBox type="example" title="Example 3.3-3 (トーラス上の直線)">
@@ -79,7 +91,7 @@ export default function ImmersionsAndEmbeddings() {
             <ContentBox type="remark" title="埋め込み定理への展望">
                 <p>すべての <InlineMath math="n" /> 次元の滑らかな多様体は、<InlineMath math="\mathbb{R}^{2n}" /> に埋め込めます（ホイットニーの埋め込み定理）。つまり抽象的に定義した多様体も、ユークリッド空間の中の図形として実現できます。証明は微分トポロジーで扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節では、部分多様体を写像の像として得る方法を調べました。次節では、方程式の解の集合、つまり逆像として得る方法を扱います。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

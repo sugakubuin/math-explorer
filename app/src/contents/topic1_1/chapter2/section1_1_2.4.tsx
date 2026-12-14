@@ -31,6 +31,8 @@ export default function SpecialMatrices() {
                 <BlockMath math="O = \begin{pmatrix} 0 & \cdots & 0 \\ \vdots & \ddots & \vdots \\ 0 & \cdots & 0 \end{pmatrix}" />
             </ContentBox>
 
+            <p className="leading-relaxed">零行列が本当に数の <InlineMath math="0" /> の役割を果たすことを確認します。ただし行列の場合は型があるため、式に現れる零行列の大きさは、足す相手や掛ける相手に合わせて決まります。</p>
+
             <ContentBox type="theorem" title="Theorem 2.4-1 （零行列の性質）">
                 <p>任意の行列 <InlineMath math="A" /> に対して、型が適合する限り以下が成り立つ。</p>
                 <ul className="list-disc list-inside space-y-1">
@@ -39,6 +41,8 @@ export default function SpecialMatrices() {
                     <li><InlineMath math="AO = O, \quad OA = O" /></li>
                 </ul>
             </ContentBox>
+
+            <p className="leading-relaxed">数との違いも知っておく必要があります。数では、積が <InlineMath math="0" /> ならばどちらかが <InlineMath math="0" /> です。行列では、零行列でない2つの行列の積が零行列になることがあります。そのため、<InlineMath math="AB = O" /> から <InlineMath math="A = O" /> または <InlineMath math="B = O" /> と結論してはいけません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -88,6 +92,8 @@ export default function SpecialMatrices() {
             </p>
 
             {/* Definition 2.4-3 */}
+            <p className="leading-relaxed">対角成分以外が <InlineMath math="0" /> の行列は、積の計算がとても簡単です。対角行列どうしの積は、対角成分どうしを掛けるだけで求まります。後で学ぶ対角化は、一般の行列の計算をこの簡単な場合に帰着させる手法です。</p>
+
             <ContentBox type="definition" title="Definition 2.4-3 （対角行列）">
                 <p>
                     正方行列 <InlineMath math="A = [a_{ij}]" /> において、<InlineMath math="i \neq j" /> ならば <InlineMath math="a_{ij} = 0" /> であるとき、
@@ -106,6 +112,8 @@ export default function SpecialMatrices() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">この節で紹介した特別な行列は、成分に <InlineMath math="0" /> が多いために扱いやすいものばかりです。零行列は和の、単位行列は積の基準となります。単位行列は、次の章で連立1次方程式を解いた結果の形としても現れ、逆行列を定義するときの要にもなります。</p>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>零行列 <InlineMath math="O" /></strong>: 全成分が <InlineMath math="0" />。和の単位元。</li>

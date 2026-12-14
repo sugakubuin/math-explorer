@@ -9,6 +9,8 @@ export default function RungeApproximationTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">テイラー展開は、中心の周りの円板という形の集合では強力ですが、穴のある集合では使えないことがあります。多項式より広い、有理関数を使うことで、この制限を取り払います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有理関数による近似</h2>
             <p className="leading-relaxed">まず、コンパクト集合の外側を通る経路でコーシーの積分公式を作ります。</p>
 
@@ -38,6 +40,8 @@ export default function RungeApproximationTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">積分公式から有理関数の近似が得られ、極の位置はかなり自由に動かせることがわかりました。どこまで動かせるかは、補集合の連結成分で決まります。</p>
+
             <p className="leading-relaxed">2つの補題を合わせます。</p>
 
             <ContentBox type="theorem" title="Theorem 7.3-1 (ルンゲの定理)">
@@ -70,6 +74,8 @@ export default function RungeApproximationTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">近似できるかどうかは、集合の形、とくに穴の有無と関係していました。この関係を、領域の位相的な性質の言葉で述べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">単連結性との関係</h2>
             <p className="leading-relaxed">領域全体での近似可能性は、単連結性を特徴づけます。</p>
 
@@ -94,7 +100,7 @@ export default function RungeApproximationTheorem() {
             <ContentBox type="remark" title="メルゲリャンの定理">
                 <p>ルンゲの定理は <InlineMath math="K" /> の近傍で正則な関数を扱いました。メルゲリャンは1951年に、補集合が連結なコンパクト集合上で連続かつ内部で正則な関数なら、多項式で一様近似できることを示しました。<InlineMath math="K" /> が線分の場合はワイエルシュトラスの多項式近似定理になります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">正則関数は有理関数で近似でき、多項式で足りるかどうかは穴の有無で決まります。この定理は、次節で大域的な関数を作るときの道具になります。</p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

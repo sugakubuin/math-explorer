@@ -16,6 +16,8 @@ export default function CharacteristicEquation() {
             {/* ──────────────────────────────
                  特性方程式の導出
             ────────────────────────────── */}
+            <p className="leading-relaxed">固有値を先に求められれば、固有ベクトルは連立1次方程式を解くだけで得られます。そのための手がかりは、解が零ベクトル以外にも存在する、という条件です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">特性方程式の導出</h2>
 
             <p>
@@ -34,6 +36,8 @@ export default function CharacteristicEquation() {
             </p>
 
             {/* Definition 6.2-1 */}
+            <p className="leading-relaxed">特性方程式は、ベクトルを含まず <InlineMath math="\lambda" /> だけを未知数とする方程式です。2次の行列なら2次方程式、一般に <InlineMath math="n" /> 次の行列なら <InlineMath math="n" /> 次方程式になります。この方程式に名前を付けます。</p>
+
             <ContentBox type="definition" title="Definition 6.2-1 （特性方程式）">
                 <p>
                     <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> は、次の方程式の解として得られる。
@@ -105,6 +109,8 @@ export default function CharacteristicEquation() {
             {/* ──────────────────────────────
                  トレースと行列式
             ────────────────────────────── */}
+            <p className="leading-relaxed">例で見たように、固有値が重解になることもあります。重解の場合にどのような違いが生じるかは、固有ベクトルを求める段階で明らかになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値とトレース・行列式の関係</h2>
 
             <p>
@@ -187,6 +193,8 @@ export default function CharacteristicEquation() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">固有値の和はトレースに、積は行列式に一致します。この2つは成分からすぐに計算できるので、求めた固有値の検算に使えます。また、固有値に <InlineMath math="0" /> があることと、行列が正則でないことは同じ条件です。実数の行列でも、固有値が虚数になることがあります。</p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>固有値は特性方程式 <InlineMath math="\det(A - \lambda I) = 0" /> の解として求まる。</li>

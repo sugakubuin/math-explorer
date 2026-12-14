@@ -22,6 +22,8 @@ export default function ConvergenceTests() {
                 正項級数の場合、部分和 <InlineMath math="S_n" /> は単調増加になるので、「上に有界かどうか」だけで収束が判定できます。
             </p>
 
+            <p className="leading-relaxed">部分和が単調に増える数列は、上に有界であれば必ず収束します。これは、第1章で学んだ数列の性質です。したがって、正項級数では、和がいくらになるかを知らなくても、部分和が無限に大きくならないことを示せば、収束が分かります。</p>
+
             <ContentBox type="theorem" title="Theorem 4.2-1 （比較判定法 / Comparison test）">
                 <p>
                     2つの正項級数 <InlineMath math="\displaystyle \sum a_n" /> と <InlineMath math="\displaystyle \sum b_n" /> について、常にある番号以降で <InlineMath math="0 \le a_n \le b_n" /> が成り立つとする。
@@ -69,6 +71,8 @@ export default function ConvergenceTests() {
                 隣り合う項の「比」や、第 <InlineMath math="n" /> 項の「<InlineMath math="n" />乗根」をとることで、等比級数（幾何級数）の公比と比較する強力な判定法です。
             </p>
 
+            <p className="leading-relaxed">比較判定法を使うには、比べる相手の級数を自分で見つける必要があります。次の2つの判定法は、相手として等比級数を自動的に選ぶ方法で、級数の項そのものだけから計算できます。</p>
+
             <ContentBox type="theorem" title="Theorem 4.2-2 （ダランベールの比判定法 / Ratio test）">
                 <p>
                     すべての <InlineMath math="n" /> に対して <InlineMath math="a_n > 0" /> となる正項級数において、
@@ -108,6 +112,8 @@ export default function ConvergenceTests() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">階乗やべきを含む項では、隣り合う項の比をとると、多くの因子が約分されます。そのため、比判定法と相性がよいのです。ただし、極限が <InlineMath math="1" /> になる場合は、この方法では何も結論できないので、別の判定法を使います。</p>
+
             <ContentBox type="theorem" title="Theorem 4.2-3 （コーシーの根判定法 / Root test）">
                 <p>
                     <InlineMath math="a_n \ge 0" /> の正項級数において、
@@ -135,6 +141,8 @@ export default function ConvergenceTests() {
                 これまではすべて正の数である級数（正項級数）を扱ってきました。
                 ここからは、正と負が混ざる級数を扱います。
             </p>
+
+            <p className="leading-relaxed">正と負の項が混ざると、部分和は増えたり減ったりするので、有界であるだけでは収束しません。一方で、正負が打ち消し合うことによって、絶対値の和は発散するのに、級数は収束する、という現象も起こります。</p>
 
             <ContentBox type="theorem" title="Theorem 4.2-4 （ライプニッツの定理 / Alternating Series Test）">
                 <p>
@@ -167,6 +175,8 @@ export default function ConvergenceTests() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">この2種類の収束は、区別する価値があります。絶対収束する級数は、項の順序を入れ替えても和が変わりませんが、条件収束する級数では、入れ替えによって和が変わることがあります。前者はここでは証明しません。後者は、このあと具体例で確かめます。</p>
 
             <ContentBox type="definition" title="Definition 4.2-1 （絶対収束と条件収束）">
                 <p>
@@ -207,6 +217,23 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">有限個の和では、足す順序を変えても結果は同じです。しかし、無限級数の和は部分和の極限なので、順序を変えると部分和の列そのものが別のものになります。交代調和級数の項を、正の項を1つ、負の項を2つの順に並べ替えてみます。</p>
+
+            <ContentBox type="example" title="Example 4.2-2 （項の入れ替えで和が変わる級数）">
+                <p>交代調和級数</p>
+                <BlockMath math="S = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots" />
+                <p className="mt-2">は、ライプニッツの定理（Theorem 4.2-4）より収束し、調和級数は発散するので、条件収束する。2項ずつまとめると各組は正で、最初の組は <InlineMath math="\frac{1}{2}" /> だから、<InlineMath math="S \geq \frac{1}{2} > 0" /> である。</p>
+                <p className="mt-4">同じ項を、正の項を1つ、負の項を2つの順に並べ替える。</p>
+                <BlockMath math="\begin{aligned} &1 - \frac{1}{2} - \frac{1}{4} + \frac{1}{3} - \frac{1}{6} - \frac{1}{8} \\ &\quad + \frac{1}{5} - \frac{1}{10} - \frac{1}{12} + \cdots \end{aligned}" />
+                <p className="mt-2">分母が奇数の正の項と、分母が偶数の負の項は、どれもちょうど1回ずつ現れる。<InlineMath math="k" /> 番目の3項の和は</p>
+                <BlockMath math="\begin{aligned} &\frac{1}{2k-1} - \frac{1}{4k-2} - \frac{1}{4k} \\ &= \frac{1}{4k-2} - \frac{1}{4k} \\ &= \frac{1}{2} \left( \frac{1}{2k-1} - \frac{1}{2k} \right) \end{aligned}" />
+                <p className="mt-2">である。したがって、もとの級数の部分和を <InlineMath math="S_n" />、並べ替えた級数の部分和を <InlineMath math="T_n" /> とすると</p>
+                <BlockMath math="T_{3N} = \frac{1}{2} S_{2N} \to \frac{S}{2}" />
+                <p className="mt-2">となる。<InlineMath math="T_{3N+1}" /> と <InlineMath math="T_{3N+2}" /> は、<InlineMath math="T_{3N}" /> との差が <InlineMath math="0" /> に収束するので、同じ極限をもつ。よって、並べ替えた級数の和は <InlineMath math="\frac{S}{2}" /> であり、<InlineMath math="S > 0" /> なので、もとの和 <InlineMath math="S" /> とは異なる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">足している数の集まりはまったく同じなのに、和は半分になりました。並べ替えた級数では、負の項を正の項の2倍の速さで使っているためです。条件収束する級数の和は、項の集まりだけでは決まらず、足す順序を含めて決まる値だということになります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
@@ -216,6 +243,7 @@ export default function ConvergenceTests() {
                     <li>部分和を取らずに式の形から収束を判定できる強力な道具が、<strong>ダランベールの比判定法</strong>や<strong>コーシーの根判定法</strong>（<InlineMath math="L<1" />なら収束）。</li>
                     <li>符号が交互に変わる交代級数は、<InlineMath math="a_n \searrow 0" /> ならば収束する（<strong>ライプニッツの定理</strong>）。</li>
                     <li>絶対値をとって作った級数が収束することを<strong>絶対収束</strong>といい、絶対収束する級数は元の状態でも必ず収束する（Proposition 4.2-1）。</li>
+                    <li>条件収束する級数は、項の順序を入れ替えると和が変わることがある（Example 4.2-2）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -9,6 +9,8 @@ export default function AGMAndLandenTransformation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つの正の数の平均には、足して2で割る方法と、掛けて平方根をとる方法があります。この2つを交互にではなく同時に繰り返すと、2つの数列は急速に同じ値に近づきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">算術幾何平均</h2>
 
             <ContentBox type="definition" title="Definition 1.6-1 (算術幾何平均)">
@@ -36,6 +38,8 @@ export default function AGMAndLandenTransformation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">算術幾何平均が定まり、非常に速く収束することがわかりました。次に、この数が積分で表せることを示します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの公式</h2>
             <p className="leading-relaxed">次の積分は、算術平均と幾何平均に取り替えても値が変わりません。これがすべての鍵です。</p>
 
@@ -55,6 +59,8 @@ export default function AGMAndLandenTransformation() {
                 </div>
             </ContentBox>
             <p className="leading-relaxed"><InlineMath math="a = 1" />、<InlineMath math="b = k'" /> とすると、左辺は <InlineMath math="K(k)" /> です。</p>
+
+            <p className="leading-relaxed">右辺の算術幾何平均は、電卓でも数回の操作で求められます。積分を数値的に近似するより、はるかに効率的です。</p>
 
             <ContentBox type="corollary" title="Corollary 1.6-1 (完全楕円積分の表示)">
                 <p><InlineMath math="0 \le k < 1" /> に対して次が成り立つ。</p>
@@ -77,6 +83,8 @@ export default function AGMAndLandenTransformation() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ランデン変換</h2>
             <p className="leading-relaxed">Theorem 1.6-1 の証明の1段階を母数の言葉で書くと、母数を小さくする変換になります。</p>
+
+            <p className="leading-relaxed">母数が小さいほど積分は簡単な値に近づくので、この変換は計算を易しい場合に帰着させる方法だといえます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.6-2 (ランデン変換)">
                 <p><InlineMath math="0 < k < 1" /> に対し <InlineMath math="k_1 = (1 - k')/(1 + k')" /> とおくと、<InlineMath math="k_1 < k" /> で次が成り立つ。</p>
@@ -101,7 +109,7 @@ export default function AGMAndLandenTransformation() {
             <ContentBox type="remark" title="円周率の計算">
                 <p>Corollary 1.6-1 をルジャンドルの関係式（Theorem 1.2-3）と組み合わせると、円周率を AGM で表す公式が得られます。ブレント＝サラミンの算法と呼ばれ、反復のたびに正しい桁数がほぼ2倍になります。200年前のガウスの発見が、現代の高精度計算に使われています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">反復計算という素朴な手続きが、超越的な積分の値を高速に与えます。母数を小さくする変換は、楕円関数の理論の中で繰り返し現れます。</p>
 
             <ContentBox type="note" title="§1.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

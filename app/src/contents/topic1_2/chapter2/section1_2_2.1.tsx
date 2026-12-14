@@ -25,6 +25,8 @@ export default function DerivativeDefinition() {
                 平均的な変化の割合を考えます。
             </p>
 
+            <p className="leading-relaxed">例として、車の位置が時刻の関数で与えられている場合を考えます。移動した距離を経過時間で割った値は、その時間の平均の速さです。しかし、速度計が示すのは、ある一瞬の速さです。時間の幅を <InlineMath math="0" /> にすると分子も分母も <InlineMath math="0" /> になるので、そのままでは割り算ができません。そこで、まず幅を <InlineMath math="h \ne 0" /> に保って比を作り、あとで極限をとる、という順序を踏みます。</p>
+
             <ContentBox type="definition" title="Definition 2.1-1 （差分商）">
                 <p>
                     関数 <InlineMath math="f(x)" /> において、<InlineMath math="x" /> の増分 <InlineMath math="h" />（または <InlineMath math="\Delta x" />）に対する <InlineMath math="f(x)" /> の増分 <InlineMath math="f(x+h) - f(x)" /> の比：
@@ -81,6 +83,8 @@ export default function DerivativeDefinition() {
                 <p>よって、<InlineMath math="(x^2)' = 2x" />。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">この計算では、分子を展開して整理すると <InlineMath math="h" /> が約分できました。<InlineMath math="h \to 0" /> の極限をとる前に、分母の <InlineMath math="h" /> を消しておくことが要点です。定義に従う計算は、多くの場合この形で進みます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -91,6 +95,8 @@ export default function DerivativeDefinition() {
             <p>
                 微分可能である（滑らかに変化する）ことは、連続である（グラフが繋がっている）ことよりも強い条件です。
             </p>
+
+            <p className="leading-relaxed">グラフが <InlineMath math="x = a" /> で接線をもつほど滑らかであれば、少なくともそこで途切れてはいないはずです。次の定理は、この直感を式で裏付けます。証明では、<InlineMath math="f(x) - f(a)" /> を差分商と <InlineMath math="x - a" /> の積に書き直し、前者が有限の値に近づき、後者が <InlineMath math="0" /> に近づくことを使います。</p>
 
             <ContentBox type="theorem" title="Theorem 2.1-1 （微分可能性は連続性を含意する）">
                 <p>
@@ -128,6 +134,8 @@ export default function DerivativeDefinition() {
                     両者が一致しないため、<InlineMath math="h \to 0" /> の極限は存在せず、<InlineMath math="x = 0" /> では微分不可能です（グラフが原点で尖っているため）。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この例から、連続であっても、グラフに折れ曲がり（尖った点）があると微分できないことが分かります。右側から見た傾きと左側から見た傾きが食い違うので、接線を1本に決められないのです。定理の逆は成り立たない、ということになります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function GroupLawAnalytic() {
     return (
@@ -8,6 +10,8 @@ export default function GroupLawAnalytic() {
             <p className="leading-relaxed"><InlineMath math="\mathbb{C}/\Lambda" /> は加法群です。同型 <InlineMath math="\Phi" /> で移すと、楕円曲線の点にも加法が定まります。この加法が、直線を使った幾何学的な作図と一致することを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">円周の点は、角度の足し算によって群になります。楕円曲線の点にも同様の足し算があり、しかも図形の操作で表せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">弦と接線による加法</h2>
 
@@ -18,7 +22,13 @@ export default function GroupLawAnalytic() {
             <ContentBox type="example" title="Example 5.3-1 (逆元)">
                 <p>点 <InlineMath math="P = (x, y)" /> を通る垂直な直線は、<InlineMath math="(x, -y)" /> と <InlineMath math="O" /> で曲線と交わる。よって <InlineMath math="-P = (x, -y)" /> である。したがって <InlineMath math="P + Q" /> は、直線 <InlineMath math="PQ" /> の第3の交点 <InlineMath math="R" /> を <InlineMath math="x" /> 軸に関して折り返した点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>楕円曲線の群法則。一般の場合を示した。</>}>
+                <Fig5_3_1 />
+            </Figure>
             <p className="leading-relaxed">この定義が群になること、とくに結合法則は、図からは明らかではありません。解析的な対応を使うと、一度に解決します。</p>
+
+            <p className="leading-relaxed">直線と曲線の交点の条件を、対応する複素数の言葉で言い換えます。言い換えができれば、群の性質は複素数の足し算から自動的に従います。</p>
 
             <ContentBox type="theorem" title="Theorem 5.3-1 (共線条件)">
                 <p><InlineMath math="\mathbb{C}/\Lambda" /> の点 <InlineMath math="z_1, z_2, z_3" /> に対し、<InlineMath math="\Phi(z_1), \Phi(z_2), \Phi(z_3)" /> が1直線と <InlineMath math="E_\Lambda" /> の交点の全体であることは、次の条件と同値である。</p>
@@ -63,6 +73,8 @@ export default function GroupLawAnalytic() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">加法公式は、2点の座標から和の座標を求める具体的な手続きを与えます。2点が一致する場合は、直線を接線に取り替えます。</p>
+
             <p className="leading-relaxed"><InlineMath math="v \to u" /> の極限は、接線の場合にあたります。</p>
 
             <ContentBox type="corollary" title="Corollary 5.3-2 (2倍公式)">
@@ -81,12 +93,15 @@ export default function GroupLawAnalytic() {
             <ContentBox type="example" title="Example 5.3-2 (点の加法の計算)">
                 <p><InlineMath math="y^2 = 4x^3 - 4x" /> の3点 <InlineMath math="(0,0), (1,0), (-1,0)" /> は直線 <InlineMath math="y = 0" /> 上にある。よって <InlineMath math="(0,0) + (1,0) = -(-1,0) = (-1,0)" /> である。また垂直な接線より <InlineMath math="2(0,0) = O" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">具体的な点で計算すると、直線の作図と代数の計算が一致することを確かめられます。公式を使う前に、2点が一致するか、互いに逆元かを必ず確認してください。</p>
+            <p className="leading-relaxed">逆元は、<InlineMath math="y" /> 座標の符号を反転するだけで求まります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="アーベルの定理との関係">
                 <p><InlineMath math="\Phi" /> の逆写像は積分 <InlineMath math="\displaystyle u(P) = \int_O^Pdx/y" /> です。したがって <InlineMath math="\Phi" /> が群の同型であるという主張は、第1章のアーベルの加法定理（Theorem 1.5-2）と同じ内容です。積分の関係式が、曲線上の点の演算として理解できました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">超越関数を使って証明した事実が、座標の四則演算だけで実行できる操作になりました。係数の体の中で点の計算が閉じるため、整数論で重要な役割を果たします。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

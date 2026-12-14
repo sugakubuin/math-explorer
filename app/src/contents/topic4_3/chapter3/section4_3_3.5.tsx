@@ -7,7 +7,11 @@ export default function DiscriminantAndJInvariant() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed"><InlineMath math="g_2, g_3" /> は格子を決定しますが、相似な格子では値が変わります。相似で変わらない量を作ると、格子の形、つまり複素トーラスの同型類を1つの数で表せます。</p>
 
+            <p className="leading-relaxed">はじめに3次式の根が重ならないことを数で表し、次にそれを使って不変量を定義し、最後に相似の判定に使えることを示します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">2つの格子が相似であれば、対応するトーラスは同型です。そこで、相似な格子では同じ値をとる数を作れば、トーラスを区別する手がかりになります。不変量の重さを打ち消し合わせるのが方針です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">判別式</h2>
 
@@ -20,6 +24,8 @@ export default function DiscriminantAndJInvariant() {
                 <p>正方格子では <InlineMath math="g_3 = 0" /> なので <InlineMath math="\Delta = g_2^3" />、六角格子では <InlineMath math="g_2 = 0" /> なので <InlineMath math="\Delta = -27g_3^2" /> である。</p>
             </ContentBox>
             <p className="leading-relaxed">この組み合わせは、3次式の根が重ならないことを表しています。</p>
+
+            <p className="leading-relaxed">3次式が重根をもつと、対応する曲線は自分自身と交わったり、とがった点をもったりします。格子から作った曲線では、そのようなことが起こらないことを示します。</p>
 
             <ContentBox type="proposition" title="Proposition 3.5-1 (判別式は消えない)">
                 <p>次の等式が成り立ち、とくに <InlineMath math="\Delta \ne 0" /> である。</p>
@@ -36,6 +42,8 @@ export default function DiscriminantAndJInvariant() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">判別式が <InlineMath math="0" /> にならないことが確かめられたので、安心して分母に使うことができます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="j" /> 不変量</h2>
 
             <ContentBox type="definition" title={<span>Definition 3.5-2 (<InlineMath math="j" /> 不変量)</span>}>
@@ -47,6 +55,8 @@ export default function DiscriminantAndJInvariant() {
                 <p>正方格子では <InlineMath math="\Delta = g_2^3" /> より <InlineMath math="j = 1728" /> である。六角格子では <InlineMath math="g_2 = 0" /> より <InlineMath math="j = 0" /> である。</p>
             </ContentBox>
             <p className="leading-relaxed">分子と分母の重さが等しいので、<InlineMath math="j" /> は相似で変わりません。逆も成り立ちます。</p>
+
+            <p className="leading-relaxed">この定理により、複素トーラスの分類は、1つの複素数の値で表されることになります。代数的な不変量が、幾何学的な形を完全に区別するのです。</p>
 
             <ContentBox type="theorem" title={<span>Theorem 3.5-1 (<InlineMath math="j" /> による相似の判定)</span>}>
                 <p>格子 <InlineMath math="\Lambda_1, \Lambda_2" /> が相似であることと、<InlineMath math="j(\Lambda_1) = j(\Lambda_2)" /> は同値である。</p>
@@ -61,6 +71,8 @@ export default function DiscriminantAndJInvariant() {
             </ContentBox>
             <p className="leading-relaxed">Corollary 2.2-1 と合わせると、<InlineMath math="j" /> は複素トーラスの同型類を区別する量です。</p>
 
+            <p className="leading-relaxed">長方形の格子は、横と縦の比という1つの実数で形が決まります。このとき不変量の値がどうなるかを見ると、抽象的な定理の内容が具体的につかめます。</p>
+
             <ContentBox type="example" title="Example 3.5-3 (長方形の格子)">
                 <p><InlineMath math="\Lambda = \mathbb{Z} + it\mathbb{Z}" />（<InlineMath math="t > 0" />）では <InlineMath math="e_j" /> はすべて実数で <InlineMath math="\Delta > 0" />、<InlineMath math="g_2 > 0" /> なので <InlineMath math="j \ge 1728" /> となる。<InlineMath math="t = 1" /> が正方格子で、最小値 <InlineMath math="1728" /> を与える。<InlineMath math="t \to \infty" /> で <InlineMath math="j \to \infty" /> となることは第8章で確認する。</p>
             </ContentBox>
@@ -69,7 +81,7 @@ export default function DiscriminantAndJInvariant() {
             <ContentBox type="remark" title="1728 という係数">
                 <p>係数 <InlineMath math="1728 = 12^3" /> は、<InlineMath math="j" /> を <InlineMath math="\tau" /> の関数として展開したときに、最初の項の係数が <InlineMath math="1" /> になるように選ばれています。この規格化により、展開の係数はすべて整数になります。第8章で、最初の2項を計算します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">1つの複素数 <InlineMath math="j" /> が、複素トーラスの形を完全に指定します。すべての複素数が値として現れるかどうかは、第9章で保型関数の理論を使って調べます。</p>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

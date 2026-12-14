@@ -9,6 +9,8 @@ export default function SumRuleAndConstraintQualification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">複雑な目的関数は、単純な関数の和として書かれることがほとんどです。各項の劣微分から全体の劣微分を組み立てられれば、計算が可能になります。その規則が和の公式です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一般に成り立つ包含</h2>
 
             <ContentBox type="proposition" title="Proposition 4.3-1 (和の包含)">
@@ -29,6 +31,8 @@ export default function SumRuleAndConstraintQualification() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">反例では、2つの定義域が1点で接しているだけでした。個々の関数の情報を足しても、接していることから生じる方向は出てきません。定義域がしっかり交わることが必要です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">和の公式</h2>
             <p className="leading-relaxed">定義域の相対的内部が交われば、このような退化は起こりません。</p>
@@ -61,6 +65,9 @@ export default function SumRuleAndConstraintQualification() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定理の証明では、分離定理が使われます。和の劣勾配を2つに分けるということは、2つのエピグラフに関する集合の間に超平面を差し込むことにあたります。</p>
+            <p className="leading-relaxed">指示関数に適用すると、制約が複数ある場合の法線錐が、各制約の法線錐の和になることがわかります。これは最適性条件で乗数が現れる原因です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">法線錐の共通部分</h2>
             <p className="leading-relaxed">指示関数に適用すると、集合の共通部分の法線錐の公式になります。</p>
 
@@ -80,7 +87,7 @@ export default function SumRuleAndConstraintQualification() {
             <ContentBox type="remark" title="多面体では条件が弱くてよい">
                 <p><InlineMath math="C, D" /> がともに多面体ならば、<InlineMath math="C \cap D \ne \emptyset" /> だけで法線錐の公式が成り立ちます。Proposition 4.2-1 から直接確かめられます。線形制約では制約想定が不要になるのは、この事実の現れです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">和の公式の仮定は、以後の定理にも繰り返し現れます。実際の問題では、一方の関数が全体で有限であれば自動的に満たされるので、確認は簡単なことが多いです。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

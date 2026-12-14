@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_3_2 } from '../figures/Figures';
 
 export default function TubularNeighborhoodTheorem() {
     return (
@@ -55,6 +57,10 @@ export default function TubularNeighborhoodTheorem() {
             <ContentBox type="example" title="Example 2.3-2 (球面の管状近傍)">
                 <p><InlineMath math="X = S^n \subset \mathbb{R}^{n+1}" /> では、Example 2.3-1 (1) より、<InlineMath math="E(x, tx) = (1 + t) x" /> である（<InlineMath math="|t| < \varepsilon" />）。<InlineMath math="\varepsilon = 1" /> のとき、像は <InlineMath math="\mathbb{R}^{n+1} \setminus \{0\}" /> を含み、<InlineMath math="E" /> は、<InlineMath math="S^n \times (-1, 1) \to \mathbb{R}^{n+1} \setminus \{0\}" />、<InlineMath math="(x, t) \mapsto (1 + t) x" /> という微分同相写像である（逆は <InlineMath math="y \mapsto (y/|y|, |y| - 1)" />）。したがって、<InlineMath math="\varepsilon \le 1" /> として、<InlineMath math="\{1 - \varepsilon < |y| < 1 + \varepsilon\}" /> が管状近傍である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.3-1" caption={<>円周の管状近傍。</>}>
+                <Fig2_3_2 />
+            </Figure>
 
             <p className="leading-relaxed">定理の証明では、端点写像が零切断のまわりで局所微分同相であることと、コンパクト性による単射性の議論を組み合わせます。</p>
 

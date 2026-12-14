@@ -67,6 +67,8 @@ export default function FundamentalTheorem() {
                 <Fig3_3_1 />
             </Figure>
 
+            <p className="leading-relaxed">面積を表す関数の変化率が、なぜ元の関数の値になるのかは、図で考えると明快です。右端を <InlineMath math="h" /> だけ動かすと、面積は、幅 <InlineMath math="h" /> で高さがほぼ <InlineMath math="f(x)" /> の細い帯の分だけ増えます。増加分を <InlineMath math="h" /> で割れば、帯の高さが残ります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -110,6 +112,8 @@ export default function FundamentalTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">定理が働くためには、原始関数が1つあれば十分です。どの原始関数を選んでも、定数の差は、端点の値を引き算するときに打ち消し合います。そのため、定積分の計算では、積分定数を書く必要がありません。</p>
+
             <ContentBox type="example" title="Example 3.3-1 （定積分の計算）">
                 <p>
                     次の定積分を計算せよ。
@@ -122,6 +126,8 @@ export default function FundamentalTheorem() {
                 </p>
                 <BlockMath math="\begin{aligned} \int_1^3 x^2 \, dx &= \left[ \frac{x^3}{3} \right]_1^3 \\ &= \frac{3^3}{3} - \frac{1^3}{3} \\ &= 9 - \frac{1}{3} = \frac{26}{3} \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">リーマン和の定義に戻って同じ値を計算するには、分割の和を求めてから極限をとる必要があります。それに比べて、原始関数を使う方法は、端点の値を2つ代入するだけです。ただし、原始関数が、知っている関数の組み合わせで書けない場合もあります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

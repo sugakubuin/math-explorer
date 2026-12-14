@@ -15,6 +15,8 @@ export default function StokesTheoremStatement() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">境界の向きの規約</h2>
 
+            <p className="leading-relaxed">空間の曲面には表と裏の2つの側があり、曲面の縁は曲線になります。定理は、縁に沿った循環と、曲面を貫く回転の流束が等しいことを主張します。縁をどちら向きにたどるかは、どちらの側を表にするかに合わせて決める必要があります。</p>
+
             <p>
                 ストークスの定理では、曲面の向き（法線の向き）と境界曲線の向きを対応させる必要があります。
             </p>
@@ -39,6 +41,8 @@ export default function StokesTheoremStatement() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">この約束は、右手の親指を法線の向きに合わせると、残りの指の曲がる向きが境界の正の向きになる、と覚えられます。法線の側に立って境界を歩くと、曲面は左側に見えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ストークスの定理</h2>
 
@@ -101,6 +105,8 @@ export default function StokesTheoremStatement() {
                 <p>Example 7.1-2 の放物面を、同じ境界をもつ <InlineMath math="xy" /> 平面上の単位円板（上向き）に取り替える。円板上では <InlineMath math="\mathbf{n} = \mathbf{e}_3" /> なので <InlineMath math="\mathrm{rot}\,\mathbf{F} \cdot \mathbf{n} = 2" /> であり、流束は <InlineMath math="2\pi" /> である。放物面での計算と一致する。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">同じ境界をもつ曲面ならば、どれを選んでも回転の流束は同じです。曲がった面の代わりに平らな面を使えるのは、計算上の大きな利点です。ただし、取り替えた先の曲面の上でも、場が <InlineMath math="C^1" /> 級でなければなりません。</p>
 
             <p>
                 ストークスの定理は、グリーンの定理を含んでいます。

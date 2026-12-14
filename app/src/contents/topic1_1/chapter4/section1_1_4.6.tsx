@@ -17,9 +17,13 @@ export default function CramersRule() {
             {/* ──────────────────────────────
                  クラメルの公式
             ────────────────────────────── */}
+            <p className="leading-relaxed">未知数と式の個数が同じで、解がただ1つに定まる場合を考えます。このとき解は、係数と定数項から決まるはずです。その決まり方を明示します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">クラメルの公式</h2>
 
             {/* Theorem 4.6-1 */}
+            <p className="leading-relaxed">ガウスの消去法は、具体的な数値の方程式を解くのに適した手順でした。一方で、解が係数にどう依存するかは見えにくい形をしています。行列式を使うと、解を係数の式として1つの公式にまとめることができます。</p>
+
             <ContentBox type="theorem" title="Theorem 4.6-1 （クラメルの公式）">
                 <p>
                     <InlineMath math="n" /> 元連立1次方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> において、
@@ -44,7 +48,11 @@ export default function CramersRule() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">証明では、定数項のベクトルを係数行列の列の一次結合として書き直し、行列式の列に関する多重線形性と交代性を使います。余分な項は、同じ列が2回現れて消えます。</p>
+
             {/* Example 4.6-1 */}
+            <p className="leading-relaxed">公式の形は単純です。第 <InlineMath math="i" /> 成分を求めるには、係数行列の第 <InlineMath math="i" /> 列を定数項のベクトルに置き換えた行列式を、もとの行列式で割ります。分母は全成分に共通なので、一度だけ計算すれば済みます。</p>
+
             <ContentBox type="example" title="Example 4.6-1 （クラメルの公式による解法）">
                 <p>次の連立方程式をクラメルの公式を用いて解け。</p>
                 <BlockMath math="\begin{cases} 2x + 3y = 7 \\ 5x - y = 9 \end{cases}" />
@@ -70,6 +78,8 @@ export default function CramersRule() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">クラメルの公式が使えるのは、式の本数と未知数の個数が等しく、係数行列の行列式が <InlineMath math="0" /> でない場合に限られます。それ以外の場合は、解がないか無数にあるので、前章の階数による判定に戻って調べます。</p>
+
             <ContentBox type="note" title="Note （計算量の問題）">
                 <p>
                     <InlineMath math="n" /> 変数の連立方程式を解くとき、ガウスの消去法の計算量は <InlineMath math="O(n^3)" /> ですが、
@@ -81,6 +91,8 @@ export default function CramersRule() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">この公式の価値は、計算の速さではなく理論的な見通しにあります。解が係数の有理式で表されること、係数を少し変えても行列式が <InlineMath math="0" /> でない限り解が連続的に変化することが、式の形から直ちに読み取れます。</p>
+
             <ContentBox type="note" title="§4.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>クラメルの公式</strong>: 解を行列式の比で表す公式。</li>

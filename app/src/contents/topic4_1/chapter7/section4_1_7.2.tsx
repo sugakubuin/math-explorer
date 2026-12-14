@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_2_1, Fig7_2_4 } from '../figures/Figures';
 
 export default function OrthogonalDecomposition() {
     return (
@@ -26,6 +28,10 @@ export default function OrthogonalDecomposition() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 7.2-1" caption={<>直交分解。一般の場合を示した。</>}>
+                <Fig7_2_1 />
+            </Figure>
             <p className="leading-relaxed">このとき <InlineMath math="H" /> は <InlineMath math="M" /> と <InlineMath math="M^\perp" /> の<b>直交直和（orthogonal direct sum）</b>であるといい、<InlineMath math="H = M \oplus M^\perp" /> と書きます。</p>
 
             <ContentBox type="example" title="Example 7.2-1 (定数と平均0の分解)">
@@ -88,6 +94,10 @@ export default function OrthogonalDecomposition() {
             <ContentBox type="example" title="Example 7.2-4 (1次式による最良近似)">
                 <p><InlineMath math="L^2(-1,1)" /> で <InlineMath math="t^2" /> を1次以下の多項式で近似する。<InlineMath math="1, t" /> は直交し、<InlineMath math="\langle t^2, 1\rangle = 2/3" />、<InlineMath math="\|1\|^2 = 2" />、<InlineMath math="\langle t^2, t\rangle = 0" /> なので、最良近似は定数 <InlineMath math="1/3" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.2-2" caption={<><InlineMath math="t^2" /> の最良近似 <InlineMath math="1/3" />。</>}>
+                <Fig7_2_4 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

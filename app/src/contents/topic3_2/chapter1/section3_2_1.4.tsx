@@ -66,6 +66,8 @@ export default function TopologyOfComplexPlane() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ここまでの概念は、点の集合の形を述べるためのものでした。次は、関数を定義する場所として適した集合と、最大値や収束部分列の存在を保証する集合を取り出します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">領域とコンパクト集合</h2>
 
             <p>

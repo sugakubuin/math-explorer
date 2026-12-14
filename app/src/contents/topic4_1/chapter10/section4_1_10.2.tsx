@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig10_2_2 } from '../figures/Figures';
 
 export default function SpectrumProperties() {
     return (
@@ -71,6 +73,10 @@ export default function SpectrumProperties() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 10.2-1" caption={<>スペクトル半径とスペクトル。一般の場合を示した。</>}>
+                <Fig10_2_2 />
+            </Figure>
             <p className="leading-relaxed">正規作用素では <InlineMath math="\|T^n\| = \|T\|^n" /> なので、半径はノルムに等しくなります。</p>
 
             <ContentBox type="corollary" title="Corollary 10.2-1 (正規作用素のスペクトル半径)">

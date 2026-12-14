@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1, Fig4_4_2 } from '../figures/Figures';
 
 export default function ZerosAndGaussQuadrature() {
     return (
@@ -8,6 +10,8 @@ export default function ZerosAndGaussQuadrature() {
             <p className="leading-relaxed">直交多項式の零点は、規則正しく並びます。この零点を分点に選ぶと、少ない点数で非常に精度の高い数値積分公式が得られます。これがガウス型求積公式です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">直交多項式は、区間の中で何度も符号を変えながら振動します。零点がどこにどう並ぶかは、直交性だけから決まります。そして、その零点が数値積分の最適な分点を与えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">零点の分布</h2>
 
@@ -41,7 +45,13 @@ export default function ZerosAndGaussQuadrature() {
                 <p><InlineMath math="P_2" /> の零点は <InlineMath math="\pm1/\sqrt{3}" />、<InlineMath math="P_3" /> の零点は <InlineMath math="0" /> と <InlineMath math="\pm\sqrt{3/5}" /> である。<InlineMath math="-0.775 < -0.577 < 0 < 0.577 < 0.775" /> と交互に並ぶ。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.4-1" caption={<><InlineMath math="P_2" /> と <InlineMath math="P_3" /> の零点の交錯。</>}>
+                <Fig4_4_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ふつうの補間型の公式では、分点を <InlineMath math="n" /> 個とると、次数が <InlineMath math="n" /> 未満の多項式を正確に積分できます。分点の位置も自由に選べば、その範囲はほぼ2倍に広がります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウス型求積公式</h2>
 
@@ -68,6 +78,10 @@ export default function ZerosAndGaussQuadrature() {
                 <p><InlineMath math="n = 2" /> のとき分点は <InlineMath math="\pm1/\sqrt{3}" />、重みはともに <InlineMath math="1" /> である。3次以下の多項式について、次の式は正確である。</p>
                 <BlockMath math="\int_{-1}^1f\,dx = f\left(-\tfrac{1}{\sqrt{3}}\right) + f\left(\tfrac{1}{\sqrt{3}}\right)" />
             </ContentBox>
+
+            <Figure label="Figure 4.4-2" caption={<>2 点のガウス＝ルジャンドル公式。</>}>
+                <Fig4_4_2 />
+            </Figure>
             <p className="leading-relaxed">一般の滑らかな関数に対する誤差も、直交多項式で表せます。</p>
 
             <ContentBox type="lemma" title="Lemma 4.4-1 (エルミート補間)">
@@ -113,12 +127,15 @@ export default function ZerosAndGaussQuadrature() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">重みがすべて正であることは、数値計算の安定性にとって重要です。関数値の誤差が打ち消し合いによって拡大することがなく、点数を増やしても公式が不安定になりません。</p>
+            <p className="leading-relaxed">ガウス型の公式では、分点と重みをあらかじめ計算して表にしておけます。関数の値を分点で求めて重みを掛けて足すだけなので、実際の計算はとても簡単です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="なぜ精度が高いのか">
                 <p>分点と重みを合わせると自由度は <InlineMath math="2n" /> 個です。ガウスの公式は、そのすべてを使って <InlineMath math="2n" /> 次元の空間（<InlineMath math="2n-1" /> 次以下の多項式）を正確に積分します。分点を等間隔に固定する公式では、正確に積分できる次数はおよそ半分にとどまります。また重みが常に正なので、数値的にも安定です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">直交性という抽象的な性質が、数値計算の実用的な公式を生みました。次節では、直交多項式で一般の関数を展開できることを調べます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

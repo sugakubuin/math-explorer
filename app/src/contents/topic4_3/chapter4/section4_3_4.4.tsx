@@ -9,6 +9,8 @@ export default function RepresentationBySigma() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまでの表示定理は、<InlineMath math="\wp" /> と <InlineMath math="\wp'" /> を使うものでした。零点や極の位置がわかっている場合には、別の形の表示が便利です。位置の情報がそのまま式に現れるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">積による表示</h2>
 
             <ContentBox type="theorem" title={<span>Theorem 4.4-1 (<InlineMath math="\sigma" /> による表示)</span>}>
@@ -37,6 +39,8 @@ export default function RepresentationBySigma() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">条件を満たす零点と極の組には、必ず対応する関数があります。第4定理が必要条件だけでなく十分条件でもあることがわかりました。</p>
+
             <p className="leading-relaxed">最も簡単な場合を、具体的に作ってみます。</p>
 
             <ContentBox type="example" title="Example 4.4-1 (位数2の関数)">
@@ -44,6 +48,8 @@ export default function RepresentationBySigma() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積による表示は、恒等式を作る道具としても強力です。同じ零点と極をもつ関数を2通りに書くと、定数倍を除いて一致するからです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">加法公式</h2>
             <p className="leading-relaxed">この例を <InlineMath math="\wp" /> と比べると、基本的な恒等式が得られます。</p>
@@ -74,18 +80,22 @@ export default function RepresentationBySigma() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">加法公式が、解析的な議論だけから導けました。同じ公式が曲線の上の直線という図形から得られることは、次章の見どころの1つです。</p>
+
             <p className="leading-relaxed">この式をさらに微分すると <InlineMath math="\wp" /> の加法公式になります。5.3節では、幾何学的な方法で同じ公式を導きます。</p>
 
             <ContentBox type="example" title="Example 4.4-2 (2倍公式)">
                 <p>Corollary 4.4-2 で <InlineMath math="v \to u" /> とすると、右辺の分数は <InlineMath math="\wp''(u)/\wp'(u)" /> に収束する。</p>
                 <BlockMath math="\zeta(2u) = 2\zeta(u) + \frac{\wp''(u)}{2\,\wp'(u)}" />
             </ContentBox>
+            <p className="leading-relaxed">加法公式や2倍公式は、点の座標どうしの代数的な関係を与えます。関数の値だけを使って、和や2倍の点の値が計算できるのです。この性質が、次章で楕円曲線の点の群構造として現れます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="3つの表示の使い分け">
                 <p>楕円関数の表し方は、これで3通りになりました。<InlineMath math="\wp" /> と <InlineMath math="\wp'" /> の有理式（3.6節）は代数的な計算に、<InlineMath math="\zeta" /> と導関数の和（4.1節）は積分に、<InlineMath math="\sigma" /> の積は零点と極の指定に向いています。有理関数の多項式の比、部分分数分解、因数分解にそれぞれ対応します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">楕円関数は、目的に応じて、有理式、部分分数、積という3つの形に表せます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

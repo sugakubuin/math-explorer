@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_3 } from '../figures/Figures';
 
 export default function JordanBrouwerAndInvarianceOfDomain() {
     return (
@@ -86,6 +88,10 @@ export default function JordanBrouwerAndInvarianceOfDomain() {
             <ContentBox type="example" title="Example 4.4-3 (ジョルダンの曲線定理)">
                 <p><InlineMath math="n = 2" /> の場合は、ジョルダンの曲線定理である。平面 <InlineMath math="\mathbb{R}^2" /> 内の単純閉曲線 <InlineMath math="C" /> の補集合は、有界な成分（内部）と、非有界な成分（外部）の2つの弧状連結成分をもつ。ただし、どの成分が内部になるかは、この定理からは決まらない。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<>ジョルダン曲線の補集合の 2 つの成分。</>}>
+                <Fig4_4_3 />
+            </Figure>
 
             <p className="leading-relaxed">次に、ユークリッド空間の開集合の間の単射な連続写像が、開写像になることを示します。</p>
 

@@ -22,6 +22,8 @@ export default function InnerProductAndNorm() {
             <h2 className="text-2xl font-bold mt-8 mb-6">内積</h2>
 
             {/* Definition 1.3-1 */}
+            <p className="leading-relaxed">長さや角度を数で表すには、2つのベクトルから1つの実数を取り出す仕組みが必要です。内積は、対応する成分を掛けて足し合わせるという単純な計算でその役割を果たします。結果はベクトルではなく実数であることに、最初に注意してください。定義は次のとおりです。</p>
+
             <ContentBox type="definition" title="Definition 1.3-1 （内積）">
                 <p>
                     <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、<strong>内積</strong>（inner product）<InlineMath math="\mathbf{a} \cdot \mathbf{b}" /> を
@@ -44,6 +46,8 @@ export default function InnerProductAndNorm() {
             <h3 className="text-xl font-bold mt-10 mb-4">内積の基本性質</h3>
 
             {/* Proposition 1.3-1 */}
+            <p className="leading-relaxed">内積は、数の積とよく似た計算規則に従います。成分に戻らなくても式を展開できるようにするため、基本となる性質をまとめます。いずれも、実数の交換法則と分配法則を成分ごとに使えば確かめられます。</p>
+
             <ContentBox type="proposition" title="Proposition 1.3-1 （内積の基本性質）">
                 <p><InlineMath math="\mathbf{a}, \mathbf{b}, \mathbf{c} \in \mathbb{R}^n" />、<InlineMath math="\lambda \in \mathbb{R}" /> に対し、以下が成り立つ。</p>
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
@@ -67,6 +71,8 @@ export default function InnerProductAndNorm() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルム</h2>
 
             {/* Definition 1.3-2 */}
+            <p className="leading-relaxed">平面のベクトル <InlineMath math="(a_1, a_2)" /> の矢印の長さは、三平方の定理から <InlineMath math="\sqrt{a_1^2 + a_2^2}" /> です。根号の中は、自分自身との内積にほかなりません。この観察を、次元によらない長さの定義として採用します。</p>
+
             <ContentBox type="definition" title="Definition 1.3-2 （ノルム・大きさ）">
                 <p>
                     <InlineMath math="\mathbf{a} \in \mathbb{R}^n" /> に対し、<strong>ノルム</strong>（norm）または<strong>大きさ</strong>（magnitude）<InlineMath math="\|\mathbf{a}\|" /> を
@@ -110,6 +116,8 @@ export default function InnerProductAndNorm() {
             <h3 className="text-xl font-bold mt-10 mb-4">単位ベクトル</h3>
 
             {/* Definition 1.3-3 */}
+            <p className="leading-relaxed">向きだけを問題にしたいときには、長さをそろえておくと便利です。零でないベクトルをそのノルムで割ると、向きを変えずに長さ <InlineMath math="1" /> のベクトルが得られます。この操作を正規化といいます。</p>
+
             <ContentBox type="definition" title="Definition 1.3-3 （単位ベクトル）">
                 <p>
                     ノルムが <InlineMath math="1" /> であるベクトル、すなわち <InlineMath math="\|\mathbf{a}\| = 1" /> を満たす <InlineMath math="\mathbf{a}" /> を
@@ -211,6 +219,8 @@ export default function InnerProductAndNorm() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">内積という1つの計算から、長さと角度という2つの幾何学的な量が取り出せました。4次元以上では矢印を描けませんが、式のほうはそのまま意味をもちます。ここで長さや角度の基礎になっているのが、次節で証明する不等式です。</p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>内積 <InlineMath math="\mathbf{a} \cdot \mathbf{b} = \sum a_i b_i" /> は対応する成分の積の和で、値はスカラー（Definition 1.3-1）。</li>

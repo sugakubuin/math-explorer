@@ -9,6 +9,9 @@ export default function PropertiesOfJacobiFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">三角関数は周期を1つもつ関数でした。ヤコビの楕円関数は、実軸方向と虚軸方向の2つの周期をもちます。実の周期は第一種完全楕円積分 <InlineMath math="K" /> で、虚の周期は補母数に対する <InlineMath math="K'" /> で表されます。</p>
+            <p className="leading-relaxed">また、加法公式をもつことも三角関数と共通しています。周期、極、加法公式の3つを順に確かめていくと、三角関数との似ている点と異なる点がはっきりします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">周期と極</h2>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (周期性)">
@@ -41,6 +44,8 @@ export default function PropertiesOfJacobiFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">周期と極がわかれば、楕円関数の一般論がそのまま使えます。たとえば、基本周期平行四辺形の中の極の個数から位数が決まり、同じ値をとる点の個数もわかります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">加法公式</h2>
 
@@ -78,6 +83,8 @@ export default function PropertiesOfJacobiFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">加法公式は、<InlineMath math="\sin" /> の加法定理を母数 <InlineMath math="k" /> について変形したものと見ることができます。分母の <InlineMath math="1 - k^2 s_1^2 s_2^2" /> は、<InlineMath math="k = 0" /> とすると <InlineMath math="1" /> になり、通常の三角関数の公式に戻ります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">退化</h2>
             <p className="leading-relaxed">母数が両端に近づくと、2つの周期の一方が無限大になります。</p>
 
@@ -94,6 +101,8 @@ export default function PropertiesOfJacobiFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">退化の極限では、楕円関数は三角関数か双曲線関数になります。1つの周期が無限に長くなって、二重周期が単一の周期に変わるのです。楕円関数は、この2つの初等関数の世界を母数で連続的につないでいます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="12個の関数">

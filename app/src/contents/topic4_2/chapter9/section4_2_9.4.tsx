@@ -9,6 +9,8 @@ export default function RiemannRochTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">除数の条件を満たす関数の個数は、単純な数え上げでは求まりません。条件が互いに独立でないことがあるからです。そのずれを正確に表すのが、正則な形式の空間です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の主張</h2>
 
             <ContentBox type="theorem" title="Theorem 9.4-1 (リーマン＝ロッホの定理)">

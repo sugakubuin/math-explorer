@@ -11,6 +11,8 @@ export default function CauchyIntegralFormula() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">鍵となるのは、<InlineMath math="1/(\zeta - z)" /> という単純な形の関数です。コーシーの積分定理を使うと、積分路を点 <InlineMath math="z" /> のまわりの小さな円に縮めることができ、そこでは <InlineMath math="f" /> の値がほとんど <InlineMath math="f(z)" /> に等しくなります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">コーシーの積分公式</h2>
 
             <p>
@@ -58,6 +60,8 @@ export default function CauchyIntegralFormula() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">公式の右辺では、変数 <InlineMath math="z" /> は分母の簡単な式の中にしか現れません。<InlineMath math="z" /> についての微分を、積分の中で行える形をしているのです。この観察を厳密にします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">グルサの公式</h2>
 

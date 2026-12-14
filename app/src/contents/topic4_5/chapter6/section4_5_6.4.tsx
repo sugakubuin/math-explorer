@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_4_1 } from '../figures/Figures';
 
 export default function KKTConditions() {
     return (
@@ -8,6 +10,9 @@ export default function KKTConditions() {
             <p className="leading-relaxed">主問題と双対問題の解が同時に満たす条件を書き下すと、最適性の条件が連立の式になります。微分できない関数では、勾配を劣微分に置き換えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">これまでは、最適値どうしの関係を調べました。実際に解を求めるには、解が満たす方程式や不等式が必要です。鞍点という考え方が、主と双対の条件を1つにまとめます。</p>
+            <p className="leading-relaxed">凸でない問題では、鞍点が存在するとは限りません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">鞍点条件</h2>
 
@@ -20,6 +25,10 @@ export default function KKTConditions() {
             <ContentBox type="example" title="Example 6.4-1 (1変数の鞍点)">
                 <p><InlineMath math="x \ge 1" /> のもとで <InlineMath math="x^2" /> を最小化する。<InlineMath math="f_1 = 1 - x" /> で <InlineMath math="L = x^2 + \lambda(1 - x)" /> である。<InlineMath math="(\bar{x}, \bar{\lambda}) = (1, 2)" /> では、<InlineMath math="L(1, \lambda) = 1" />、<InlineMath math="L(x, 2) = (x-1)^2 + 1 \ge 1" /> となり、鞍点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.4-1" caption={<>ラグランジュ関数の鞍点。</>}>
+                <Fig6_4_1 />
+            </Figure>
             <p className="leading-relaxed">鞍点は、主と双対の解の組にほかなりません。</p>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (鞍点定理)">
@@ -39,6 +48,8 @@ export default function KKTConditions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">鞍点では、主の変数について最小で、乗数について最大になっています。双方がこれ以上動かしても得をしない、釣り合いの状態です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">KKT条件</h2>
             <p className="leading-relaxed">鞍点の条件を、各変数の最適性の式に分解します。</p>
 
@@ -56,6 +67,8 @@ export default function KKTConditions() {
             <ContentBox type="example" title="Example 6.4-2 (半平面への射影)">
                 <p><InlineMath math="x_1 + x_2 \ge 2" /> のもとで <InlineMath math="\|x\|^2" /> を最小にする。停留性は <InlineMath math="2x - \lambda(1,1) = 0" /> で <InlineMath math="x_1 = x_2 = \lambda/2" /> となる。<InlineMath math="\lambda = 0" /> なら <InlineMath math="x = 0" /> で実行可能でないので、相補性より制約は等号になり、<InlineMath math="x = (1,1)" />、<InlineMath math="\lambda = 2" /> を得る。</p>
             </ContentBox>
+            <p className="leading-relaxed">射影の例では、条件の式を解くことで解が直接求まりました。制約が有効かどうかで場合を分け、乗数の符号が正しいかを確かめる、という手順がよく使われます。</p>
+
             <p className="leading-relaxed">凸計画では、KKT条件が最適性の必要十分条件になります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.4-2 (KKT定理)">
@@ -71,6 +84,9 @@ export default function KKTConditions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">相補性は、余裕のある制約の価格が <InlineMath math="0" /> になることを意味します。使い切っていない資源には価値がない、という経済学の解釈もできます。</p>
+            <p className="leading-relaxed">注水定理の名前は、深さの異なる器に水を注ぐと、水面の高さがそろうという図に由来します。解の形を図で思い浮かべると、どの成分が正になるかが理解しやすくなります。</p>
+
             <p className="leading-relaxed">乗数の相補性が働く、少し進んだ例を見ます。</p>
 
             <ContentBox type="example" title="Example 6.4-3 (注水定理)">
@@ -83,7 +99,7 @@ export default function KKTConditions() {
             <ContentBox type="remark" title="非凸の場合との違い">
                 <p>滑らかな非凸問題でも、KKT条件は適切な制約想定のもとで必要条件になります。しかし十分条件ではありません。凸性があるからこそ、式を解くだけで大域的な最適解が得られます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">KKT条件は、凸でスレーターの条件があれば、解の必要十分条件です。次節では、鞍点の考え方を、2人のゲームの問題に広げます。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

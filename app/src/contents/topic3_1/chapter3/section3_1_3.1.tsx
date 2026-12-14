@@ -59,6 +59,8 @@ export default function ParametricCurves() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">単位接ベクトルは、曲線の進む向きだけを取り出したもので、速さの情報を含みません。同じ曲線を速くたどっても遅くたどっても、進む向きが同じならば単位接ベクトルは変わりません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">弧長</h2>
 
             <p>
@@ -115,6 +117,8 @@ export default function ParametricCurves() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">弧長がパラメータの選び方によらないことは、長さが曲線そのものの量であることを意味します。一方、速度ベクトルはパラメータの選び方に依存します。この違いは、次節以降の線積分でも重要になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">弧長パラメータ</h2>
 
             <p>
@@ -156,6 +160,8 @@ export default function ParametricCurves() {
                 <p>弧長パラメータ表示 <InlineMath math="\boldsymbol{\gamma}(s)" /> では、単位接ベクトル <InlineMath math="\mathbf{T} = \boldsymbol{\gamma}'(s)" /> の変化の速さ <InlineMath math="|\mathbf{T}'(s)|" /> が曲がり具合（曲率）を表します。空間曲線ではさらに、曲線が平面からねじれる度合い（捩率）が定義されます。フルネ＝セレの公式はこれらを結ぶ関係式であり、曲線や曲面の形の理論は微分幾何で本格的に扱います。本トピックでは弧長を積分の道具として使います。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">弧長の積分は、初等関数で表せないことも多くあります。楕円の周の長さがその例です。弧長パラメータは、実際の計算の道具というより、理論を簡潔に述べるための道具として使われます。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

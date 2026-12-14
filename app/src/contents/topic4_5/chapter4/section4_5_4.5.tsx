@@ -9,6 +9,8 @@ export default function OptimalityConditions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">最適化の理論の中心は、与えられた点が解であるかを判定する条件です。凸の場合には、局所的な条件が、解であることの必要かつ十分な条件になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">無制約の最適性条件</h2>
 
             <ContentBox type="theorem" title="Theorem 4.5-1 (フェルマーの規則)">
@@ -33,6 +35,8 @@ export default function OptimalityConditions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">具体例では、場合分けをしながら条件を解きました。劣微分が集合になる点が解の候補として特別な役割をもち、ある範囲のデータに対して解が同じ点にとどまります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">制約つきの最適性条件</h2>
             <p className="leading-relaxed">制約は指示関数で表して、和の公式を使います。</p>
@@ -64,6 +68,9 @@ export default function OptimalityConditions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">制約つきの条件は、解では目的関数を減らす向きが、制約に妨げられて進めない向きだけになる、ということを述べています。勾配の逆向きが法線錐に入るという図形的な形です。</p>
+            <p className="leading-relaxed">射影の場合を思い出すと、制約がある最小化では、解で勾配が <InlineMath math="0" /> になる必要はありません。境界の外へ向かって下がっていても、そちらへは進めないからです。</p>
+
             <p className="leading-relaxed">条件 (3) は不動点の形をしているので、そのまま反復法になります。これは射影勾配法と呼ばれ、Chapter 8 の前向き後向き分割の特別な場合です。</p>
 
             <ContentBox type="example" title="Example 4.5-3 (単体上の線形関数)">
@@ -74,7 +81,7 @@ export default function OptimalityConditions() {
             <ContentBox type="remark" title="局所最適が大域最適">
                 <p>凸問題では、条件 <InlineMath math="0 \in \partial f(x)" /> が必要かつ十分です。非凸の問題では、この条件は停留点を与えるだけで、最小とは限りません。機械学習の理論で、凸性の有無が重視されるのはこのためです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の条件は解を特徴づけますが、解を直接与えるとは限りません。条件を不動点の形に書き直して反復する方法を、第8章で詳しく調べます。</p>
 
             <ContentBox type="note" title="§4.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

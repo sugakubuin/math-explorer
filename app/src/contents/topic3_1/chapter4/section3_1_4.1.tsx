@@ -35,6 +35,8 @@ export default function GreensTheoremStatement() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">向きの約束は、領域を進行方向の左側に見る、と覚えると便利です。外側の境界は反時計回り、穴の境界は時計回りになります。向きを誤ると線積分の符号が逆になるので、定理を使う前に確認してください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">グリーンの定理</h2>
 
             <p>
@@ -57,6 +59,8 @@ export default function GreensTheoremStatement() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">定理は、境界に沿った線積分と、内部にわたる二重積分が等しいことを述べています。そのため、どちらの向きにも使えます。閉曲線に沿った線積分の計算が複雑なときには、二重積分に置き換えると簡単になることがよくあります。</p>
+
             <p>
                 定理の両辺を具体的な例で計算して確かめます。
             </p>
@@ -75,6 +79,8 @@ export default function GreensTheoremStatement() {
                 <p>単位円板 <InlineMath math="D" /> で <InlineMath math="P = -y" />、<InlineMath math="Q = x" /> とする。右辺は <InlineMath math="\displaystyle \iint_D 2\,dx\,dy = 2\pi" /> である。左辺は、<InlineMath math="(\cos t, \sin t)" /> に沿って <InlineMath math="-y\,dx + x\,dy = (\sin^2 t + \cos^2 t)\,dt = dt" /> なので <InlineMath math="2\pi" /> であり、一致する。単位円板は <InlineMath math="g_{1,2}(x) = \mp\sqrt{1 - x^2}" />、<InlineMath math="k_{1,2}(y) = \mp\sqrt{1 - y^2}" /> で縦線型かつ横線型である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">2つの例では、左辺と右辺の計算の仕方がまったく異なるのに、値が一致しました。線積分では境界のパラメータ表示が必要で、二重積分では偏導関数と領域の表し方が必要です。問題に応じて、簡単なほうを選びます。</p>
 
             <p>
                 グリーンの定理は微分積分学でも現れる定理です。本章の位置づけと、定理の直感的な意味を述べておきます。

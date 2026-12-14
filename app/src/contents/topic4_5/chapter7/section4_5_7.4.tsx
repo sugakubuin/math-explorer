@@ -9,6 +9,9 @@ export default function ZeroProblemsAndOptimization() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">問題の種類ごとに別々のアルゴリズムを作ると、収束の証明も別々に必要になります。共通の形に書き直せれば、一度の証明ですべての場合が片付きます。これが抽象化の利点です。</p>
+            <p className="leading-relaxed">たとえば最小化問題では、零点は最適性条件を満たす点です。鞍点の問題では、各変数の条件を並べた対応の零点になります。変分不等式では、法線錐と写像の和の零点です。どれも、解を求めるという作業が、1つの対応の値に <InlineMath math="0" /> が含まれる点を探す作業に置き換わります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">零点問題</h2>
 
             <ContentBox type="definition" title="Definition 7.4-1 (零点)">
@@ -33,8 +36,12 @@ export default function ZeroProblemsAndOptimization() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">零点の集合が閉凸であることは、解が複数ある場合でも、その全体が扱いやすい形であることを意味します。2つの解があれば、それらを結ぶ線分上の点もすべて解になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">和の極大性と分割</h2>
             <p className="leading-relaxed">問題の多くは、「扱いやすい非滑らかな部分」と「滑らかな部分」の和になります。</p>
+
+            <p className="leading-relaxed">扱いやすい部分と滑らかな部分への分け方は1通りではありません。分け方によって、各反復の計算の手間や、収束の速さが変わります。</p>
 
             <ContentBox type="theorem" title="Theorem 7.4-1 (リプシッツ写像との和)">
                 <p><InlineMath math="A" /> を極大単調、<InlineMath math="B : \mathbb{R}^n \to \mathbb{R}^n" /> を単調でリプシッツ連続とする。このとき <InlineMath math="A + B" /> は極大単調である。</p>
@@ -73,7 +80,7 @@ export default function ZeroProblemsAndOptimization() {
             <ContentBox type="remark" title="関数解析への展望">
                 <p>ここで述べた理論は、ヒルベルト空間でそのまま成り立つものが多くあります。関数解析で学ぶ弱収束を使うと、無限次元の最適化や偏微分方程式に適用できます。有限次元で使ったコンパクト性は、弱コンパクト性に置き換わります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">和の形の問題は、片方にはレゾルベントを、もう片方には値の計算を使うという役割分担で解けます。次章では、この分担に基づくアルゴリズムを具体的に調べます。</p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

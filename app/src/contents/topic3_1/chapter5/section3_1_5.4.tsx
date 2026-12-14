@@ -13,6 +13,8 @@ export default function FluxIntegrals() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">向きつき曲面</h2>
 
+            <p className="leading-relaxed">水の流れの中に網を置くと、単位時間に網を通る水の量は、流れの速さだけでなく、網の向きにもよります。流れに正対していれば多く通り、流れに平行ならば通りません。通る量を決めるのは、速度の法線方向の成分です。</p>
+
             <p>
                 曲面の向きとは、表側を指す法線ベクトルを連続的に選ぶことです。
             </p>
@@ -39,6 +41,8 @@ export default function FluxIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">向きを定めるには、法線の向きが曲面の上で急に反転しないことが大切です。球面のような閉曲面では、ふつう外向きを正の向きに選びます。グラフの曲面では、上向きか下向きかを指定します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">流束の定義と計算</h2>
 
             <p>
@@ -56,6 +60,8 @@ export default function FluxIntegrals() {
                 <p>一様な流れ <InlineMath math="\mathbf{F} = (0, 0, 1)" /> が、<InlineMath math="xy" /> 平面上の単位円板 <InlineMath math="S" /> を上向き（<InlineMath math="\mathbf{n} = \mathbf{e}_3" />）に通る流束は、<InlineMath math="\mathbf{F} \cdot \mathbf{n} = 1" /> より <InlineMath math="\displaystyle \iint_S 1\,dS = \pi" /> である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">同じように考えると、上向きに向きづけたグラフの曲面を通る一様な流れ <InlineMath math="(0, 0, 1)" /> の流束は、<InlineMath math="xy" /> 平面に射影した領域の面積になります。曲面がどれだけ起伏していても、値は変わりません。</p>
 
             <p>
                 実際の計算では、単位法線を求めずにパラメータ表示から直接計算できます。
@@ -108,6 +114,8 @@ export default function FluxIntegrals() {
                 <p><InlineMath math="\mathbf{v}" /> を流体の速度場とすると、<InlineMath math="\mathbf{v} \cdot \mathbf{n}\,dS" /> は単位時間に面積要素 <InlineMath math="dS" /> を表側へ通り抜ける流体の体積です。したがって流束 <InlineMath math="\displaystyle \iint_S \mathbf{v} \cdot d\mathbf{S}" /> は、単位時間に曲面を通過する流体の体積を表します。密度 <InlineMath math="\rho" /> を掛けた <InlineMath math="\rho\mathbf{v}" /> の流束は、通過する質量です。電磁気学では、電場 <InlineMath math="\mathbf{E}" /> の流束を電束、磁場 <InlineMath math="\mathbf{B}" /> の流束を磁束と呼びます。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">向きを逆にすると、流束の符号が変わります。計算の最初に、どちらの側を表とするかを確認してください。次章の発散定理では、閉曲面の外側を表とします。</p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function PoissonIntegralAndHarnack() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ディリクレ問題は、物理の定常状態の問題そのものであると同時に、複素解析で写像や関数を構成するための道具にもなります。円板は対称性が高く、解を積分の公式で書けるので、すべての出発点になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">円板のディリクレ問題</h2>
             <p className="leading-relaxed">領域 <InlineMath math="D" /> 上の <InlineMath math="C^2" /> 級の実関数 <InlineMath math="u" /> が <InlineMath math="\Delta u = 0" /> を満たすとき調和というのでした。円板では局所的に <InlineMath math="u = \mathrm{Re}\,f" />（<InlineMath math="f" /> は正則）と書けるので、平均値の性質と最大値原理が成り立ちます。</p>
 
@@ -63,6 +65,8 @@ export default function PoissonIntegralAndHarnack() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">積分公式で解が作れることを見ました。公式の意味を考えると、中心での値は境界値の平均です。次に、この平均の性質だけから調和性が従うことを示します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平均値の性質による特徴づけ</h2>
             <p className="leading-relaxed">調和性は、微分を使わずに平均値の性質で表せます。</p>
 
@@ -81,6 +85,8 @@ export default function PoissonIntegralAndHarnack() {
             <p className="leading-relaxed">したがって、調和関数の広義一様極限は調和です。平均値の等式は一様収束で保たれるからです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">調和関数は非常に滑らかで、しかも値の分布に強い制約があります。正の値をとる場合には、その制約を不等式の形ではっきり述べられます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ハルナックの原理</h2>
             <p className="leading-relaxed">正の調和関数は、値の変動が強く制限されます。</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_5 } from '../figures/Figures';
 
 export default function RiemannianMetricDefinition() {
     return (
@@ -76,6 +78,10 @@ export default function RiemannianMetricDefinition() {
             <ContentBox type="example" title="Example 1.1-5 (上半平面での長さの測り方)">
                 <p><InlineMath math="\mathbb{H}^2" /> の点 <InlineMath math="(x,y)" /> で、接ベクトル <InlineMath math="v = \partial_x" /> の長さは <InlineMath math="\sqrt{g(v,v)} = 1/y" /> である。同じ見かけの長さのベクトルでも、<InlineMath math="y" /> が小さい（境界に近い）ほど長く、<InlineMath math="y" /> が大きいほど短い。たとえば水平な線分 <InlineMath math="\{(t,y) : 0 \le t \le 1\}" /> の長さは <InlineMath math="1/y" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>上半平面で、同じ見かけの長さの水平線分。</>}>
+                <Fig1_1_5 />
+            </Figure>
             <p className="leading-relaxed">倍率が点ごとに変わる計量を、一般的な枠組みで扱います。</p>
 
             <ContentBox type="definition" title="Definition 1.1-3 (共形計量)">

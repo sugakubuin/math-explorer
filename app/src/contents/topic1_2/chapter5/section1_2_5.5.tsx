@@ -29,6 +29,8 @@ export default function ExtremaOfMultivariableFunctions() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">1変数の場合と同じく、山の頂上や谷の底では、どの方向に切っても接線が水平です。したがって、2つの偏微分がどちらも <InlineMath math="0" /> になります。ただし、逆は成り立ちません。ある方向には谷、別の方向には山になる鞍点でも、偏微分は <InlineMath math="0" /> になります。</p>
+
             <ContentBox type="proposition" title="Proposition 5.5-1 （極値の必要条件）">
                 <p>
                     関数 <InlineMath math="f(x, y)" /> が全微分可能であるとき、点 <InlineMath math="(a, b)" /> で極値（極大値または極小値）をとるならば、その点は必ず臨界点（<InlineMath math="f_x(a,b)=0, f_y(a,b)=0" />）である。
@@ -57,6 +59,8 @@ export default function ExtremaOfMultivariableFunctions() {
                 <BlockMath math="D = \det H = f_{xx}(a,b) \cdot f_{yy}(a,b) - \{ f_{xy}(a,b) \}^2" />
                 <p className="text-sm">※ シュワルツの定理より <InlineMath math="f_{xy} = f_{yx}" /> と仮定しています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">判定の考え方は、臨界点の近くで関数を2次式で近似することです。1次の項は消えるので、残る2次の項がどの方向でも正なら極小、どの方向でも負なら極大になります。行列式の符号は、この区別を一度に行う道具です。</p>
 
             <ContentBox type="theorem" title="Theorem 5.5-1 （2変数関数の極値判定定理）">
                 <p>
@@ -102,6 +106,8 @@ export default function ExtremaOfMultivariableFunctions() {
                     極小値は <InlineMath math="f(2,-1) = 4 + 2 - 8 - 4 = -6" />。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この例の関数は、平方完成をすると、2つの2乗の和と定数の形になるので、得られた点が最小値を与えることも確かめられます。判定定理が教えるのは、あくまで臨界点の近くの様子だけです。全体の最大値や最小値を知るには、定義域の端や遠方でのふるまいも調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

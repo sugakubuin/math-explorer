@@ -16,9 +16,13 @@ export default function Diagonalization() {
             {/* ──────────────────────────────
                  対角化の定義
             ────────────────────────────── */}
+            <p className="leading-relaxed">これまでに求めた固有値と固有ベクトルを組み合わせると、行列そのものを単純な形に書き直せます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">対角化とは</h2>
 
             {/* Definition 6.4-1 */}
+            <p className="leading-relaxed">対角行列は、各座標を別々に何倍かするだけの、最も単純な行列でした。固有ベクトルを座標の軸に選び直せば、一般の行列もこの形に見えるはずです。この座標の取り替えを、行列 <InlineMath math="P" /> を使って表します。</p>
+
             <ContentBox type="definition" title="Definition 6.4-1 （対角化）">
                 <p>
                     <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> に対して、ある正則行列 <InlineMath math="P" /> を用いて
@@ -37,6 +41,8 @@ export default function Diagonalization() {
             {/* ──────────────────────────────
                  対角化の手順
             ────────────────────────────── */}
+            <p className="leading-relaxed">対角化できるかどうかを決めるのは、独立な固有ベクトルが次数の本数だけ集まるかどうかです。その場合の具体的な手順を見ます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">対角化の手順</h2>
 
             <p>
@@ -76,6 +82,8 @@ export default function Diagonalization() {
             </ContentBox>
 
             {/* Example 6.4-1 */}
+            <p className="leading-relaxed">定理の式 <InlineMath math="AP = PD" /> は、各列ごとに見ると固有ベクトルの定義式そのものです。<InlineMath math="P" /> の列に並べる固有ベクトルの順序と、<InlineMath math="D" /> の対角線に並べる固有値の順序は、対応させなければなりません。</p>
+
             <ContentBox type="example" title="Example 6.4-1">
                 <p>
                     Example 6.2-1, 6.3-1 の行列 <InlineMath math="A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}" /> を対角化せよ。
@@ -159,6 +167,8 @@ export default function Diagonalization() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">対角化は、行列の計算を数の計算に帰着させる手法でした。固有ベクトルが足りない行列は対角化できませんが、その場合にも近い形へ変形する方法があり、後の線形代数学でジョルダン標準形として学びます。</p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="P^{-1}AP = D" /> に変形することを対角化という。</li>

@@ -9,6 +9,8 @@ export default function HypergeometricSeries() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">超幾何級数の特徴は、隣り合う係数の比が <InlineMath math="n" /> の有理式になることです。指数関数や二項級数もこの性質をもちます。比の分子と分母にどんな1次式が現れるかを指定すれば、級数が定まります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">超幾何級数</h2>
             <p className="leading-relaxed">まず、積を短く書く記号を用意します。</p>
 
@@ -55,6 +57,8 @@ export default function HypergeometricSeries() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">具体例からわかるように、パラメータを選ぶだけで、なじみのある多くの関数が現れます。1つの族についての定理を証明すれば、それらすべての性質を同時に調べたことになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">超幾何微分方程式</h2>
             <p className="leading-relaxed">係数の簡単な漸化式は、微分方程式に翻訳できます。そのために、オイラー作用素 <InlineMath math="\theta = z\,\dfrac{d}{dz}" /> を使います。<InlineMath math="\theta z^n = nz^n" /> が成り立ちます。</p>
 
@@ -99,12 +103,14 @@ export default function HypergeometricSeries() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">微分方程式は、級数が収束する円の外で関数を考える手がかりになります。方程式の解は、特異点を避ける道に沿って解析接続できるからです。次節以降では、この延長を具体的な公式で表します。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="名前の由来">
                 <p>超幾何という名前は、公比が一定の幾何級数（等比級数）を超える、という意味です。係数の比が <InlineMath math="n" /> の有理式である級数を一般超幾何級数 <InlineMath math="{}_pF_q" /> といい、<InlineMath math="{}_2F_1" /> はその <InlineMath math="p = 2" />、<InlineMath math="q = 1" /> の場合です。ガウスは1812年に、この級数の組織的な研究を発表しました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節で定義した級数と方程式が、本章の出発点です。次節では、積分による表示を用意し、収束円の境界での値を計算します。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function ConfluentHypergeometric() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">超幾何方程式では、3つの特異点はすべて確定特異点でした。そのうち2つを重ねると、解は無限遠で指数関数的にふるまうようになります。このような関数は、応用で非常によく現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">クンマー関数</h2>
 
             <ContentBox type="definition" title="Definition 3.5-1 (合流型超幾何関数)">
@@ -37,6 +39,8 @@ export default function ConfluentHypergeometric() {
             <p className="leading-relaxed">超幾何方程式の特異点 <InlineMath math="z = 1" /> は、変数を <InlineMath math="z/b" /> にすると <InlineMath math="z = b" /> に移り、極限で <InlineMath math="\infty" /> と合流します。これが名前の由来です。このように確定でない特異点を<b>不確定特異点</b>といいます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">合流の操作では、パラメータ <InlineMath math="b" /> と変数の尺度を同時に動かします。級数の各項で極限をとると、<InlineMath math="b" /> を含む因子が打ち消し合い、すべての <InlineMath math="z" /> で収束する級数が残ります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">積分表示と漸近挙動</h2>
 
@@ -71,6 +75,8 @@ export default function ConfluentHypergeometric() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">大きな正の変数では指数的に増大し、負の方向ではべき的に変化します。方向によってふるまいがまったく異なることが、不確定特異点の特徴です。クンマー変換は、この2つの方向を結びつけます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ベッセル関数との関係</h2>
             <p className="leading-relaxed">円柱座標の問題に現れるベッセル関数は、次の級数で定まります（詳しくは第5章で扱います）。</p>
             <BlockMath math="J_\nu(z) = \sum_{m=0}^\infty \frac{(-1)^m}{m!\,\Gamma(m+\nu+1)} \left(\frac z2\right)^{2m+\nu}" />
@@ -95,6 +101,8 @@ export default function ConfluentHypergeometric() {
             <ContentBox type="example" title="Example 3.5-2 (多項式になる場合)">
                 <p><InlineMath math="a = -n" /> のとき <InlineMath math="M(-n;c;x)" /> は <InlineMath math="n" /> 次多項式である。たとえば <InlineMath math="M(-1;c;x) = 1 - x/c" /> となる。<InlineMath math="c = \alpha+1" /> のとき、定数倍をとったものが第4章のラゲール多項式である。</p>
             </ContentBox>
+            <p className="leading-relaxed">このように、合流型超幾何関数の族は、誤差関数、多項式、ベッセル関数をまとめて含みます。次章では、多項式になる場合を、直交性という別の観点から詳しく調べます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="水素原子の波動関数">

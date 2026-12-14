@@ -13,6 +13,8 @@ export default function ComplexPlaneAndPolarForm() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">代数的には、複素数の積の定義はやや人工的に見えます。しかし平面の上に描いてみると、和はベクトルの和に、積は回転と拡大の組み合わせになります。この見方を身に付けることが、本節の目標です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素平面と絶対値</h2>
 
             <p>
@@ -66,6 +68,8 @@ export default function ComplexPlaneAndPolarForm() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">絶対値だけでは、点は原点を中心とする円周上のどこにあるかが決まりません。残る情報が角度です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">偏角と極形式</h2>
 
@@ -129,6 +133,8 @@ export default function ComplexPlaneAndPolarForm() {
                 <p className="mt-2">幾何学的には、Proposition 1.2-2 は「<InlineMath math="w" /> を掛ける写像 <InlineMath math="z \mapsto wz" /> は、原点を中心とする角 <InlineMath math="\arg w" /> の回転と <InlineMath math="|w|" /> 倍の拡大の合成である」ことを意味します。とくに <InlineMath math="i" /> を掛けることは <InlineMath math="\pi/2" /> の回転です。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">直交座標の表示は和の計算に、極形式は積と累乗の計算に向いています。問題に応じて2つの表示を使い分けることが、複素数の計算の基本になります。次節では、極形式の利点をさらに引き出します。</p>
 
             <p>
                 本節の要点をまとめます。

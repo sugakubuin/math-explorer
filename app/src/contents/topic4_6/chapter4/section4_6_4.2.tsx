@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_2 } from '../figures/Figures';
 
 export default function TangentBundleAndVectorFields() {
     return (
@@ -8,6 +10,9 @@ export default function TangentBundleAndVectorFields() {
             <p className="leading-relaxed">すべての接空間を集めると、それ自身が <InlineMath math="2n" /> 次元の多様体になります。その切断が、各点に滑らかに接ベクトルを配るベクトル場です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ベクトル場は、風の速度の分布のように、各点に矢印を1本ずつ与えるものです。矢印が点とともに滑らかに変わることを、接束への滑らかな写像という形で表します。</p>
+            <p className="leading-relaxed">これが切断の考え方です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">接束</h2>
 
@@ -30,6 +35,8 @@ export default function TangentBundleAndVectorFields() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">接束の座標は、底の点の座標と、接ベクトルの成分を並べたものです。座標変換は、点については元の読み替え、成分についてはヤコビ行列の掛け算になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル場</h2>
 
             <ContentBox type="definition" title="Definition 4.2-1 (ベクトル場)">
@@ -40,6 +47,10 @@ export default function TangentBundleAndVectorFields() {
             <ContentBox type="example" title="Example 4.2-2 (回転のベクトル場)">
                 <p><InlineMath math="\mathbb{R}^3" /> の <InlineMath math="X = -y\,\partial/\partial x + x\,\partial/\partial y" /> は、<InlineMath math="z" /> 軸まわりの回転の速度場である。各点で <InlineMath math="X(x^2+y^2+z^2) = 0" /> なので、<InlineMath math="S^2" /> に接し、<InlineMath math="S^2" /> のベクトル場を定める。南北の極で <InlineMath math="0" /> になる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>球面上の回転のベクトル場。</>}>
+                <Fig4_2_2 />
+            </Figure>
             <p className="leading-relaxed">ベクトル場は関数に作用し、<InlineMath math="(Xf)(p) = X_pf" /> となります。この作用で滑らかさを判定でき、さらにベクトル場は作用だけで特徴づけられます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.2-1 (関数への作用)">
@@ -70,6 +81,8 @@ export default function TangentBundleAndVectorFields() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトル場には2つの見方がありました。各点の矢印としての見方と、関数を関数に移す微分作用素としての見方です。後者を使うと、座標を使わない計算ができるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">写像で関係するベクトル場</h2>
             <p className="leading-relaxed">写像 <InlineMath math="F" /> でベクトル場を移すことは、一般にはできません。そこで次の関係を考えます。</p>
 
@@ -87,7 +100,7 @@ export default function TangentBundleAndVectorFields() {
             <ContentBox type="remark" title="球面の毛はとかせない">
                 <p><InlineMath math="S^2" /> には、いたるところ <InlineMath math="0" /> でないベクトル場がありません。地球上の風は、どこかで必ず無風になります。したがって <InlineMath math="TS^2" /> は自明束ではありません。この事実の証明は §8.4 で扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">写像でベクトル場を移すには、特別な条件が必要でした。次節では、ベクトル場に沿って点を動かすという、時間発展の見方を導入します。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

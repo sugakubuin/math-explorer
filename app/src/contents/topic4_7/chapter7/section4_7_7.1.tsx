@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_4 } from '../figures/Figures';
 
 export default function VectorBundleReview() {
     return (
@@ -64,6 +66,10 @@ export default function VectorBundleReview() {
             <ContentBox type="example" title="Example 7.1-4 (自明な束の例と非自明な束の例)">
                 <p><InlineMath math="TS^1" /> は自明である（円周上の単位ベクトル場 <InlineMath math="-y\partial_x + x\partial_y" /> が、至るところ零でない切断で、階数 <InlineMath math="1" />）。<InlineMath math="TS^2" /> は自明でない（球面上のいたるところ零でない連続なベクトル場は存在しない、毛玉定理）。この事実を、後に特性類（§8.4）で、オイラー数 <InlineMath math="\chi(S^2) = 2 \ne 0" /> から再証明する。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>自明な接束と自明でない接束。</>}>
+                <Fig7_1_4 />
+            </Figure>
             <p className="leading-relaxed">同型の条件を、変換関数の言葉で述べます。次の補題は、§7.2 以降で束を貼り合わせて作るときに使います。</p>
 
             <ContentBox type="proposition" title="Proposition 7.1-2 (同型の条件)">

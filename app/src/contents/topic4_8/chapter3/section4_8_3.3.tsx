@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_2 } from '../figures/Figures';
 
 export default function StableManifoldTheorem() {
     return (
@@ -51,6 +53,11 @@ export default function StableManifoldTheorem() {
             <ContentBox type="example" title="Example 3.3-2 (振り子の鞍点の安定・不安定多様体)">
                 <p><InlineMath math="\dot x = y,\ \dot y = -\sin x" /> は、エネルギー <InlineMath math="H = y^2/2-\cos x" /> を保存する。鞍点 <InlineMath math="(\pi,0)" /> でのエネルギーは <InlineMath math="H = 1" /> で、この準位集合は <InlineMath math="y^2 = 2(1+\cos x) = 4\cos^2(x/2)" />、すなわち <InlineMath math="y = \pm2\cos(x/2)" /> である。<InlineMath math="Df(\pi,0) = \begin{pmatrix}0&1\\1&0\end{pmatrix}" /> の固有値 <InlineMath math="-1,\ 1" /> の固有ベクトルは <InlineMath math="(1,-1)" /> と <InlineMath math="(1,1)" /> で、<InlineMath math="y = 2\cos(x/2)" /> の <InlineMath math="x = \pi" /> での傾き <InlineMath math="-\sin(\pi/2) = -1" /> は <InlineMath math="E^s" /> の方向に一致する。実際、<InlineMath math="y = 2\cos(x/2)" /> の上では、<InlineMath math="x<\pi" /> で <InlineMath math="\dot x = y>0" />、<InlineMath math="x>\pi" /> で <InlineMath math="\dot x<0" /> となり、解は <InlineMath math="(\pi,0)" /> に近づく。よってこの曲線が <InlineMath math="W^s" /> で、同様に <InlineMath math="y = -2\cos(x/2)" /> が <InlineMath math="W^u" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-1" caption={<>振り子の相図と鞍点の安定・不安定多様体。</>}>
+                <Fig3_3_2 />
+            </Figure>
+
             <p className="leading-relaxed">局所的な多様体を、流れで引き延ばして、大域的な安定集合を得ます。</p>
 
             <ContentBox type="corollary" title="Corollary 3.3-1 (大域的な安定集合)">

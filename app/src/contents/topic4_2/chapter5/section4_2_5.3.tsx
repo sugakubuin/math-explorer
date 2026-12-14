@@ -9,6 +9,8 @@ export default function PerronMethodAndGreenFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">劣調和関数の上限をとるという発想は単純ですが、得られた関数が調和になること、そして境界値をもつことは、別々に証明しなければなりません。前者は常に成り立ち、後者は境界の形に依存します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ペロンの方法</h2>
             <p className="leading-relaxed"><InlineMath math="D" /> を有界領域、<InlineMath math="g" /> を境界 <InlineMath math="\partial D" /> 上の連続な実関数とします。</p>
 
@@ -85,6 +87,8 @@ export default function PerronMethodAndGreenFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">境界の形の条件がわかったので、解を使って領域に固有の量を作ります。1点に集中した源がつくるポテンシャルにあたるものです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">グリーン関数</h2>
             <p className="leading-relaxed">ディリクレ問題の解を使って、領域に固有の関数を定義します。</p>

@@ -7,7 +7,11 @@ export default function DefinitionOfWeierstrassP() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">位数 <InlineMath math="1" /> の楕円関数はないので、最も簡単な楕円関数は位数 <InlineMath math="2" /> です。本節では、格子点に2位の極をもつワイエルシュトラスの <InlineMath math="\wp" /> 関数を、無限和で構成します。</p>
 
+            <p className="leading-relaxed">まず収束の判定法を用意し、次に定義を述べ、最後に項別微分で導関数を求めます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">周期関数を作る素朴な方法は、1つの関数を周期ずつ平行移動して、すべて足し合わせることです。足した結果は、添字をずらしても変わらないように見えるからです。問題は、無限個の和が収束するかどうかです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">格子の上の級数</h2>
             <p className="leading-relaxed">各格子点に極 <InlineMath math="(z - \omega)^{-2}" /> を置いて足し合わせたいのですが、その収束を判定する必要があります。基本になるのは次の補題です。以下、<InlineMath math="\displaystyle \sum'" /> は <InlineMath math="\omega \in \Lambda \setminus \{0\}" /> にわたる和を表します。</p>
@@ -36,6 +40,8 @@ export default function DefinitionOfWeierstrassP() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義の級数が収束することは、定義に先立って確かめておくべきことです。補正項の役割に注目して、証明を追ってください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">収束の証明</h2>
 
@@ -66,6 +72,8 @@ export default function DefinitionOfWeierstrassP() {
             </ContentBox>
             <p className="leading-relaxed">こちらの級数には <InlineMath math="\omega = 0" /> の項も含まれ、補正は不要です。</p>
 
+            <p className="leading-relaxed">導関数の級数は形がそろっているので、格子の対称性が見やすくなっています。原点を含むすべての格子点が、同じ役割をもちます。</p>
+
             <ContentBox type="example" title="Example 3.1-2 (実数値)">
                 <p>長方形の格子 <InlineMath math="a\mathbb{Z} + ib\mathbb{Z}" />（<InlineMath math="a, b > 0" />）は複素共役で不変である。よって <InlineMath math="\overline{\wp(z)} = \wp(\overline{z})" /> で、<InlineMath math="\wp" /> は実軸上で実数値をとる。<InlineMath math="z \to +0" /> では <InlineMath math="\wp(z) \to +\infty" /> である。</p>
             </ContentBox>
@@ -74,7 +82,7 @@ export default function DefinitionOfWeierstrassP() {
             <ContentBox type="remark" title="収束させるための定数">
                 <p>引き去った <InlineMath math="\omega^{-2}" /> は定数なので、極の位置や主要部を変えません。変わるのは級数の収束だけです。同じ考え方は、複素解析のミッタク＝レフラーの定理（4-2 複素解析II の Theorem 7.4-1）の特別な場合です。指定した主要部をもつ関数を作るときの、標準的な手法といえます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">補正項を引くという工夫で、格子点に2位の極をもつ有理型関数が得られました。ただし、補正のために周期性は自明でなくなっています。次節でこれを示します。</p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

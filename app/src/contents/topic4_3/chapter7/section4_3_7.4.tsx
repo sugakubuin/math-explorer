@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_1 } from '../figures/Figures';
 
 export default function ApplicationsOfJacobiFunctions() {
     return (
@@ -8,6 +10,8 @@ export default function ApplicationsOfJacobiFunctions() {
             <p className="leading-relaxed">楕円関数は、非線形の運動方程式の厳密な解を与えます。本節では、大きく振れる振り子、非線形の復元力をもつ振動子、浅い水の波という3つの例を扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">これらの方程式に共通するのは、1回積分すると、速度の2乗が変数の多項式の形になることです。多項式の次数が3次か4次のとき、解は楕円関数で書けます。小さい振れだけを考える線形近似との違いにも注目してください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">振り子</h2>
             <p className="leading-relaxed">運動方程式の解を1つ見つけたとき、それが求める解だと言うには、解の一意性が必要です。</p>
@@ -49,7 +53,13 @@ export default function ApplicationsOfJacobiFunctions() {
                 <p><InlineMath math="\alpha = 90^\circ" /> では周期は小振幅の約 <InlineMath math="1.180" /> 倍、<InlineMath math="\alpha = 179^\circ" /> では約 <InlineMath math="3.9" /> 倍になる。<InlineMath math="\alpha \to 180^\circ" /> では <InlineMath math="k \to 1" /> で周期は無限大に発散し、解は <InlineMath math="\theta = 2\arcsin(\tanh\kappa t)" /> に近づく。</p>
             </ContentBox>
 
+            <Figure label="Figure 7.4-1" caption={<>最大の振れ角と周期の関係。</>}>
+                <Fig7_4_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">小さい振幅では周期は振幅によらないとみなせますが、大きく振ると周期は明らかに長くなります。厳密解は、この違いを第一種完全楕円積分の値として正確に与えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ダフィング振動子</h2>
             <p className="leading-relaxed">復元力に3次の項を加えた振動子も、<InlineMath math="\mathrm{cn}" /> で解けます。</p>
@@ -77,6 +87,8 @@ export default function ApplicationsOfJacobiFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">振り子では振幅が大きいほど周期が長くなり、この振動子では短くなります。復元力が線形の場合より弱いか強いかで、傾向が逆になるのです。解の形を知ると、このような定性的な違いも読み取れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">浅水波</h2>
             <p className="leading-relaxed">浅い水の波を記述する KdV 方程式は <InlineMath math="f_t + 6ff_x + f_{xxx} = 0" /> です。一定の速さ <InlineMath math="c" /> で進む波 <InlineMath math="f(x - ct)" /> を探します。</p>
 
@@ -100,6 +112,8 @@ export default function ApplicationsOfJacobiFunctions() {
                 <BlockMath math="f(\xi) = \frac{2b^2}{\cosh^2b\xi}, \quad c = 4b^2" />
                 <p>となる。これは1つの山だけが形を保って進む孤立波（ソリトン）である。高い波ほど速く進む。</p>
             </ContentBox>
+            <p className="leading-relaxed">波の例では、母数 <InlineMath math="k" /> が波の形を連続的に変えます。小さい <InlineMath math="k" /> では正弦波に近く、<InlineMath math="1" /> に近づくと孤立した山が並ぶ形になります。1つの公式が、線形の波と孤立波の両方を含んでいるのです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="解ける理由">

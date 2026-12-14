@@ -13,6 +13,8 @@ export default function GreensFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">基本解の畳み込みは境界を考慮していません。境界で指定された値をもつ解を作るには、境界の影響を打ち消す補正が必要です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">グリーン関数の定義</h2>
 
             <p className="leading-relaxed">
@@ -54,6 +56,8 @@ export default function GreensFunction() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">まず一番簡単な区間の場合で、公式の形を確かめます。</p>
+
             <p className="leading-relaxed">
                 1 次元の例で、公式の 2 つの項の役割を確かめます。
             </p>
@@ -65,6 +69,8 @@ export default function GreensFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">表示の公式は一般の領域で成り立ちますが、グリーン関数そのものを式で書けるのは、形の整った領域に限られます。代表的な場合を構成します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">半空間と球でのグリーン関数の構成</h2>
 
@@ -84,6 +90,8 @@ export default function GreensFunction() {
                 <Fig8_5_1 />
             </Figure>
 
+            <p className="leading-relaxed">円の場合には、直線の場合の折り返しの代わりに、反転という操作を使います。</p>
+
             <p className="leading-relaxed">単位円板でも、鏡像の考え方でグリーン関数が得られます。</p>
 
             <ContentBox type="example" title="Example 8.5-4 (単位円板のグリーン関数)">
@@ -101,6 +109,8 @@ export default function GreensFunction() {
             <ContentBox type="remark" title="グリーン関数の普遍性">
                 <p>グリーン関数は、境界条件を満たす系に点 <InlineMath math="x" /> で単位の入力を与えたときの応答です。線形な系なら、一般の入力に対する応答は点入力の応答の重ね合わせになります。同じ考え方は常微分方程式の境界値問題のグリーン関数（§5.4）や、量子力学の伝播関数、電磁気学の遅延ポテンシャルにも現れます。これらは数理物理学で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">以上で、拡散、波動、定常状態という3種類の方程式の基本的な解法がそろいました。いずれも、線形性による重ね合わせが中心的な役割を果たしています。</p>
 
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

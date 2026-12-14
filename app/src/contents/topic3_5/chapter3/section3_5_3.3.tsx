@@ -11,6 +11,8 @@ export default function LyapunovFunctionMethod() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">谷底に置いた球は、摩擦があれば、少し揺らしても底に戻ります。高さという1つの量が減り続けることが、その理由です。同じ役割をする量を一般の系で見つけることを考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフ関数の定義</h2>
 
             <p className="leading-relaxed">
@@ -45,6 +47,8 @@ export default function LyapunovFunctionMethod() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">関数の値の変化が、解を解かずに計算できることがわかりました。あとは、その符号から解の振る舞いを結論する定理を整えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフの安定性定理</h2>
 

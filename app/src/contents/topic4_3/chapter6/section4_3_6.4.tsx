@@ -9,6 +9,8 @@ export default function JacobiTripleProduct() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">有理関数を零点で因数分解するように、整関数も零点の情報から積に分解できます。ただし、零点の位置だけでは、零点をもたない因子が決まりません。その因子を正確に定めるところが、この公式の本質です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">三重積公式</h2>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (ヤコビの三重積公式)">
@@ -38,6 +40,8 @@ export default function JacobiTripleProduct() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">積の表示では、どこで関数が <InlineMath math="0" /> になるかが一目でわかります。各因子が <InlineMath math="0" /> になる条件を調べれば、零点の位置の定理が再び確かめられます。和の表示は微分や係数の比較に、積の表示は零点や対数の計算に向いています。</p>
+
             <p className="leading-relaxed">積の形からは、微分の値も計算できます。</p>
 
             <ContentBox type="corollary" title="Corollary 6.4-2 (ヤコビの微分公式)">
@@ -59,6 +63,8 @@ export default function JacobiTripleProduct() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">このように、1つの公式から数論的な恒等式が次々に得られます。解析的な関数の性質が、整数についての事実に翻訳されるのです。次の応用でも、級数の係数を比べることが鍵になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">2つの平方数の和</h2>
             <p className="leading-relaxed"><InlineMath math="\theta_3(0)^k" /> を展開すると、<InlineMath math="q^N" /> の係数は <InlineMath math="N" /> を <InlineMath math="k" /> 個の整数の2乗の和で表す方法の数 <InlineMath math="r_k(N)" /> です。</p>
@@ -94,6 +100,8 @@ export default function JacobiTripleProduct() {
             <ContentBox type="example" title="Example 6.4-2 (素数を2平方の和で表す)">
                 <p>奇素数 <InlineMath math="p" /> の約数は <InlineMath math="1, p" /> である。<InlineMath math="p \equiv 1 \pmod 4" /> なら <InlineMath math="r_2(p) = 8" /> で、<InlineMath math="p = a^2 + b^2" /> と表せる。<InlineMath math="p \equiv 3 \pmod 4" /> なら <InlineMath math="r_2(p) = 0" /> である。たとえば <InlineMath math="5 = (\pm1)^2 + (\pm2)^2" /> の順序を込めた表し方は <InlineMath math="8" /> 通りである。</p>
             </ContentBox>
+            <p className="leading-relaxed">2平方和の定理は、素数が2つの平方数の和になるかどうかを、余りの条件だけで判定します。テータ関数は、その表し方の個数まで正確に教えてくれます。存在だけでなく個数がわかることが、母関数を使う方法の強みです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="積と和が出会うとき">

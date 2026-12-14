@@ -23,6 +23,8 @@ export default function TotalDifferential() {
                 1変数関数の微分が「曲線を接線で一次近似できること」を意味したように、2変数関数の全微分可能であるということは「曲面を接平面で一次近似できること」を意味します。
             </p>
 
+            <p className="leading-relaxed">偏微分ができるというだけでは、実は不十分です。偏微分は、軸に平行な2方向の変化しか見ていないからです。斜めの方向でのふるまいまで含めて、1次式でよく近似できることを要求するのが、次の定義です。</p>
+
             <ContentBox type="definition" title="Definition 5.3-1 （全微分可能性）">
                 <p>
                     2変数関数 <InlineMath math="z = f(x, y)" /> について、独立変数 <InlineMath math="x, y" /> の微小な増分をそれぞれ <InlineMath math="\Delta x, \Delta y" /> とし、
@@ -50,6 +52,8 @@ export default function TotalDifferential() {
                     （または <InlineMath math="\displaystyle dz = \frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy" />）を <InlineMath math="z" /> の<strong>全微分 (Total differential)</strong> という。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">全微分の式は、<InlineMath math="x" /> の変化による寄与と、<InlineMath math="y" /> の変化による寄与を足した形をしています。2つの変化が小さければ、互いの影響は無視できる、という意味に読めます。測定値の誤差が、計算結果にどれくらい影響するかを見積もるときにも使われます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -133,6 +137,8 @@ export default function TotalDifferential() {
                     電卓で極めて正確に計算した値（<InlineMath math="\approx 4.98801" />）に非常に近いことがわかる。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この例では、値が簡単に分かる点を基準に選び、そこからのずれを1次式で見積もりました。ずれが小さいほど、近似は正確になります。根号の計算を、掛け算と足し算に置き換えたことになります。</p>
 
             <Figure label="Figure 5.3-1" caption={<>曲面 <InlineMath math="z=\sqrt{x^2+y^2}" /> の点 <InlineMath math="(3,4,5)" /> における接平面。接点の近くでは、曲面は接平面でよく近似される。</>}>
                 <Fig5_3_1 />

@@ -9,6 +9,8 @@ export default function PropertiesOfThetaFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">周期 <InlineMath math="1" /> の方向では、各関数は符号を除いて元に戻ります。一方、周期 <InlineMath math="\tau" /> の方向では、指数関数の因子が現れます。零点をもたない因子なので、零点の位置の議論には影響しません。まず、この変換の規則を確かめます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">準周期性と零点</h2>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 (準周期性)">
@@ -42,6 +44,8 @@ export default function PropertiesOfThetaFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">4つの関数の零点は、格子の原点と3つの半周期にちょうど分かれています。これは、ワイエルシュトラスの理論で <InlineMath math="\wp'" /> の零点が3つの半周期だったことと対応しています。</p>
+
             <p className="leading-relaxed">零点の位置から、ただちに次のことがわかります。</p>
 
             <ContentBox type="example" title={<span>Example 6.2-1 (テータ定数は <InlineMath math="0" /> でない)</span>}>
@@ -49,6 +53,8 @@ export default function PropertiesOfThetaFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">値 <InlineMath math="v = 0" /> でのテータ関数の値は、テータ定数と呼ばれ、<InlineMath math="\tau" /> だけの関数です。以後の公式の多くは、この定数を係数にもちます。<InlineMath math="0" /> にならないことが、割り算を行うときの保証になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">2乗の間の恒等式</h2>
             <p className="leading-relaxed">同じ準周期性をもつ整関数の空間は有限次元です。これが恒等式の源になります。</p>
@@ -94,6 +100,8 @@ export default function PropertiesOfThetaFunctions() {
             <ContentBox type="example" title="Example 6.2-2 (最初の項の確認)">
                 <p><InlineMath math="\theta_3^4 = 1 + 8q + \cdots" />、<InlineMath math="\theta_4^4 = 1 - 8q + \cdots" /> で、<InlineMath math="\theta_2^4 = 16q + \cdots" /> である。1次の項で両辺は一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">2乗の間の恒等式は、三角関数の <InlineMath math="\cos^2 + \sin^2 = 1" /> にあたる関係です。次章でヤコビの楕円関数を定義すると、この恒等式がそのまま <InlineMath math="\mathrm{sn}" />、<InlineMath math="\mathrm{cn}" />、<InlineMath math="\mathrm{dn}" /> の間の関係式になります。次元が有限であることが、このような関係を生む理由です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="直線束の切断">

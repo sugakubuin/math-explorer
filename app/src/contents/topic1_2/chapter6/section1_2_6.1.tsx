@@ -7,10 +7,7 @@ import { Fig6_1_1 } from '../figures/Figures';
 export default function DoubleIntegrals() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                1変数の定積分は「曲線の下側の面積」を表していましたが、多変数関数（2変数関数）の積分は「曲面の下側の<strong>体積</strong>」を表形式に拡張したものです。
-                本章では、多変数関数における積分の概念である<strong>重積分 (Multiple Integral)</strong> と、その具体的な計算手法について学びます。
-            </p>
+            <p className="leading-relaxed">1変数の定積分は、曲線の下側の面積を表していました。これを2変数関数に広げると、曲面の下側の体積を表す積分が得られます。本章では、この多変数関数の積分である重積分（Multiple Integral）と、その具体的な計算方法を学びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -22,6 +19,8 @@ export default function DoubleIntegrals() {
             <p>
                 「細かく分割して足し合わせる」というリーマン和の考え方を、1次元の区間から2次元の領域へと拡張します。
             </p>
+
+            <p className="leading-relaxed">違いは、積分する範囲の形にあります。1次元では区間だけを考えれば十分でしたが、平面の領域には、長方形、円、三角形など、様々な形があります。そのため、関数だけでなく、領域の形が計算の難しさを左右します。</p>
 
             <ContentBox type="definition" title="Definition 6.1-1 （二重リーマン積分 / Double Integral）">
                 <p>
@@ -43,6 +42,8 @@ export default function DoubleIntegrals() {
                     これを極限まで足し合わせた二重積分 <InlineMath math="\displaystyle \iint_D f(x, y) \, dx dy" /> は、領域 <InlineMath math="D" /> の上と曲面 <InlineMath math="z = f(x,y)" /> の下で囲まれた<strong>立体の体積</strong>になります。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">次の性質は、和の極限として定義されたことから直接に従います。1変数の定積分がもつ性質と、同じ形をしています。</p>
 
             <ContentBox type="proposition" title="Proposition 6.1-1 （二重積分の線形性と大小比較）">
                 <ul className="list-disc pl-5 mt-2 space-y-2">
@@ -72,6 +73,8 @@ export default function DoubleIntegrals() {
                 極限を用いた定義の通りに計算するのは現実的ではありません。
                 二重積分を「1変数の積分を2回繰り返す（累次積分）」ことで計算可能にする大定理が<strong>フビニの定理</strong>です。
             </p>
+
+            <p className="leading-relaxed">考え方は、パンを薄く切って体積を求めるのと同じです。<InlineMath math="x" /> を固定して切ると、断面の面積は <InlineMath math="y" /> についての1変数の積分で表されます。その断面積を、<InlineMath math="x" /> の方向に積分すれば、全体の体積になります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.1-1 （フビニの定理 / Fubini's Theorem）">
                 <p>
@@ -145,6 +148,8 @@ export default function DoubleIntegrals() {
                 <BlockMath math="I = \frac{1}{2} \int_0^1 e^u \, du = \frac{1}{2} \Big[ e^u \Big]_0^1 = \frac{e - 1}{2}" />
                 <p>順序を交換したおかげで、無理なく積分を実行できた。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この例では、もとの順序のままでは、内側の積分の原始関数を初等的な関数で表せません。順序を入れ替えると、内側で生じる因子が、外側の積分をちょうど置換積分できる形にします。順序を変えるときは、式を形式的に入れ替えるのではなく、領域の図を描いて、区間を読み直すことが大切です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

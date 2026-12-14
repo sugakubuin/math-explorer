@@ -9,6 +9,8 @@ export default function UniquenessOfContinuation() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">接続という操作が数学的に意味をもつためには、結果が、途中で選んだ円板の取り方などに左右されてはいけません。まず、この点を一致の定理から確かめます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">曲線に沿った接続の一意性</h2>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (解析接続の一意性)">
@@ -25,6 +27,8 @@ export default function UniquenessOfContinuation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">証明は、2つの接続が一致する時刻の全体が、区間の中で開かつ閉であることを示すものです。区間は連結なので、それは区間全体になります。</p>
+
             <p className="leading-relaxed">したがって「<InlineMath math="f_0" /> を <InlineMath math="\gamma" /> に沿って接続した結果」という言い方が意味をもちます。円板の大きさの取り方には依存しません。</p>
 
             <ContentBox type="example" title="Example 1.3-1 (平方根の一周)">
@@ -54,6 +58,8 @@ export default function UniquenessOfContinuation() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ここまでで、接続の結果が曲線だけで定まり、代数的な関係も保たれることがわかりました。次に問題になるのは、接続を続けるときに使える円板の大きさです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">収束半径の変化</h2>
             <p className="leading-relaxed">次に、接続の途中でのべき級数の収束半径を調べます。これは次章のモノドロミー定理の証明で使います。</p>
@@ -87,6 +93,8 @@ export default function UniquenessOfContinuation() {
             <ContentBox type="example" title="Example 1.3-3 (収束半径と特異点)">
                 <p><InlineMath math="\log z" /> を <InlineMath math="\gamma(t) = 1 - t/2" /> に沿って接続すると、<InlineMath math="\gamma(t)" /> での収束半径は原点までの距離 <InlineMath math="R(t) = 1 - t/2" /> である。曲線が原点に達すると <InlineMath math="R" /> は <InlineMath math="0" /> になり、接続は続けられない。</p>
             </ContentBox>
+            <p className="leading-relaxed">端点が同じでも曲線が違えば結果が違いうる、という問題が残っています。次章のモノドロミー定理は、この点に答えを与えます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="一意性の範囲">

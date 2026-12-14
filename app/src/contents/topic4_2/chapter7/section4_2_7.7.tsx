@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_7_2 } from '../figures/Figures';
 
 export default function GammaFunctionViaProducts() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">階乗を複素数へ拡張したガンマ関数は、無限積の理論の最良の応用例です。本節では積表示を定義とし、関数等式、相反公式、積分表示を順に導きます。</p>
 
+            <p className="leading-relaxed">はじめに積の形で定義するので、収束と零点の様子はこれまでの理論からすぐにわかります。そのうえで、関数が満たす等式を順に導き、最後に積分による表示と一致することを確かめます。扱う等式は、解析数論や確率論でも頻繁に使われるものです。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">階乗 <InlineMath math="n!" /> は自然数でしか定義されていません。これを複素数の関数に広げる方法は無数にありますが、自然な条件を満たすものがガンマ関数です。零点の列から積を作る方法で定義します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">積表示による定義</h2>
             <p className="leading-relaxed"><InlineMath math="\displaystyle \sum 1/n^2 < \infty" /> なので、<InlineMath math="\displaystyle \prod(1 + z/n)e^{-z/n}" /> は非正の整数を零点とする整関数です。</p>
@@ -61,7 +67,13 @@ export default function GammaFunctionViaProducts() {
                 <p><InlineMath math="z = 1/2" /> とすると <InlineMath math="\Gamma(1/2)^2 = \pi" /> で、<InlineMath math="\Gamma(1/2) = \sqrt\pi" /> である。関数等式より <InlineMath math="\Gamma(z) = \Gamma(z+n+1)/(z(z+1)\cdots(z+n))" /> なので、<InlineMath math="z = -n" /> の留数は <InlineMath math="(-1)^n/n!" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 7.7-1" caption={<>実軸上のガンマ関数。</>}>
+                <Fig7_7_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">積表示からは零点と極の位置、関数等式、相反公式が読み取れました。実際の計算や応用では、積分の形の表示もよく使われます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">積分表示と倍数公式</h2>
             <p className="leading-relaxed">右半平面では、よく知られた積分で表されます。</p>
@@ -106,7 +118,7 @@ export default function GammaFunctionViaProducts() {
             <ContentBox type="remark" title="位数と零点">
                 <p><InlineMath math="1/\Gamma(z)" /> は位数 <InlineMath math="1" /> の整関数ですが、<InlineMath math="M(r)" /> はおよそ <InlineMath math="e^{r\log r}" /> で、<InlineMath math="e^{cr}" /> より速く増大します。零点の収束指数が <InlineMath math="1" /> で、<InlineMath math="\displaystyle \sum 1/n" /> が発散する境目の場合にあたります。ガンマ関数の漸近的な大きさは、スターリングの公式で表されます。なお、正の実軸で <InlineMath math="\log G" /> が凸という条件を加えると、Example 7.7-3 の自由度はなくなり <InlineMath math="\Gamma" /> だけが残ります（ボーア＝モレルップの定理）。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ガンマ関数は、積、極限、積分という複数の表示をもち、目的に応じて使い分けます。零点をもたないという性質や、整数に並ぶ極は、積の表示から最も読み取りやすいものです。次章では、値分布の話題に進みます。</p>
 
             <ContentBox type="note" title="§7.7 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function OrthogonalPolynomialsGeneralTheory() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">直交という考えは、有限次元の内積空間のものと同じです。関数どうしの内積を、重みを掛けた積分で定めます。重みは、区間のどの部分を重視するかを決めるものだと考えてください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">直交多項式</h2>
 
             <ContentBox type="definition" title="Definition 4.1-1 (直交多項式系)">
@@ -34,6 +36,8 @@ export default function OrthogonalPolynomialsGeneralTheory() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">存在の証明は、線形代数学のグラム・シュミットの方法そのものです。最高次の係数を <InlineMath math="1" /> にそろえることで、定数倍の自由度がなくなり、一意になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">三項間漸化式</h2>
 
@@ -68,6 +72,8 @@ export default function OrthogonalPolynomialsGeneralTheory() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ふつうの直交化では、新しいベクトルを作るのに、それ以前のすべてを使います。直交多項式では直前の2つだけで足ります。<InlineMath math="x" /> を掛ける操作が、内積に関して対称であることが理由です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ファヴァールの定理</h2>
             <p className="leading-relaxed">逆に、この形の漸化式で定まる多項式の列は、何らかの内積に関する直交多項式になります。</p>
 
@@ -93,12 +99,15 @@ export default function OrthogonalPolynomialsGeneralTheory() {
             <ContentBox type="example" title="Example 4.1-2 (チェビシェフ型の係数)">
                 <p><InlineMath math="\alpha_n = 0" />、<InlineMath math="\beta_1 = 1/2" />、<InlineMath math="\beta_n = 1/4" />（<InlineMath math="n \ge 2" />）とすると、<InlineMath math="p_n = 2^{1-n}T_n" />（<InlineMath math="n \ge 1" />）となる。ここで <InlineMath math="T_n(\cos\theta) = \cos n\theta" /> である。測度は <InlineMath math="dx/(\pi\sqrt{1-x^2})" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">漸化式の係数は、多項式の列の情報をすべてもっています。数値計算で直交多項式の値を求めるときも、定義の直交化ではなく、漸化式を使うのが標準的です。</p>
+            <p className="leading-relaxed">係数がわかれば、列全体が復元できます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ヤコビ行列とスペクトル">
                 <p>漸化式は、直交多項式を基底にとると、<InlineMath math="x" /> を掛ける作用素が三重対角行列になることを意味します。この行列をヤコビ行列といいます。直交測度はヤコビ行列のスペクトル測度にあたり、直交多項式の理論は自己共役作用素のスペクトル理論の最も具体的なモデルになっています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の性質は、重みによらず成り立つ一般論でした。次節では、重みを具体的に選んで、よく使われる4種類の多項式を調べます。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

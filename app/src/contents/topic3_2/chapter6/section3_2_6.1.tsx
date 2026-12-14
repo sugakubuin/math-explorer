@@ -13,7 +13,11 @@ export default function LaurentExpansion() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">テイラー展開は、中心の近くで正則な関数にしか使えません。中心で関数が定義できないときには、<InlineMath math="(z - c)^{-1}" /> のような負の冪を許すことで、同じような展開が可能になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ローラン展開</h2>
+
+            <p className="leading-relaxed">実数の場合と違って、展開の中心は定義域に含まれていなくてもかまいません。必要なのは、中心のまわりを一周できる範囲で関数が正則であることです。そのような範囲がどのような形をしているかを、まず言葉にします。</p>
 
             <p>
                 まず、展開を考える領域と、負の冪を含む級数の収束を定めます。
@@ -32,6 +36,8 @@ export default function LaurentExpansion() {
                 <p className="mt-2">である。この和は <InlineMath math="z = 1" /> と <InlineMath math="z = 2" /> で正則でなく、円環の内側と外側の境界に特異点がある。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">両側の級数は、非負冪の部分が円の内側で、負冪の部分が円の外側で収束します。両方が同時に収束する範囲が、ドーナツ形の円環になるわけです。</p>
 
             <p>
                 逆に、円環上の正則関数はこのような級数で表されます。
@@ -58,6 +64,8 @@ export default function LaurentExpansion() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">係数は、円環の中の円周に沿った積分で与えられ、どの半径の円を選んでも同じ値になります。展開が一通りに定まるので、実際には、既知の級数を組み合わせるなど、求めやすい方法で得た展開がそのままローラン展開になります。</p>
 
             <p>
                 ローラン展開の負冪の部分と非負冪の部分には名前がついています。
@@ -96,6 +104,8 @@ export default function LaurentExpansion() {
                 <p>Theorem 6.1-1 の積分公式は係数の存在と一意性を保証するためのもので、実際の計算には向きません。実用上は、等比級数や既知のテイラー展開を組み合わせて、何らかの方法で円環上で収束する両側級数を作ります。一意性により、それが求めるローラン展開です。たとえば <InlineMath math="\sin z/z^4 = 1/z^3 - 1/(6z) + z/120 - \cdots" /> は、<InlineMath math="\sin z" /> のテイラー展開を <InlineMath math="z^4" /> で割るだけで得られます。逆に、積分公式を読み替えると、ローラン係数がわかれば積分の値がわかります。とくに <InlineMath math="c_{-1} = \frac{1}{2\pi i}\oint f\,d\zeta" /> であり、これが Chapter 7 の留数の考え方の出発点です。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">ローラン展開は、どの円環で考えるかを指定して初めて1つに定まります。特異点のすぐ近くでの展開は、次節で特異点を分類するための基礎になります。</p>
 
             <p>
                 本節の要点をまとめます。

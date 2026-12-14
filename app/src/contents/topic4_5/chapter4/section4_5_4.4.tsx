@@ -9,6 +9,9 @@ export default function ChainRules() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">応用では、データ行列を掛けたあとで誤差の関数を適用する形が頻繁に現れます。変数の次元と残差の次元が異なっても使える公式が必要になります。</p>
+            <p className="leading-relaxed">劣微分では、写像の行列の転置が現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">スカラー倍とアフィン写像との合成</h2>
             <p className="leading-relaxed">正の定数倍については、定義の不等式を定数倍すれば <InlineMath math="\partial(\alpha f)(x) = \alpha\,\partial f(x)" />（<InlineMath math="\alpha > 0" />）がわかります。</p>
 
@@ -38,6 +41,8 @@ export default function ChainRules() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">アフィン写像の場合には、行列の転置が現れます。これは、合成関数の微分の連鎖律と同じ構造です。劣微分が集合なので、集合全体を転置行列で写すことになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">凸関数との合成</h2>
             <p className="leading-relaxed">内側が非線形の場合を考えます。<InlineMath math="f_1, \ldots, f_m" /> を凸関数とし、<InlineMath math="F = (f_1, \ldots, f_m)" /> とします。</p>
 
@@ -58,6 +63,9 @@ export default function ChainRules() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">外側の関数が単調増加でないと、内側の凸性が合成で保たれないことがあります。公式に現れる係数が非負であることは、この単調性を反映しています。</p>
+            <p className="leading-relaxed">外側と内側の両方の劣勾配を組み合わせる形は、通常の合成関数の微分と同じ構造です。ただし、内側の関数が尖っている点では、選び方に自由度があり、結果は集合になります。そのすべての選び方を集めて、凸集合ができます。係数を外側から、向きを内側から選ぶと考えるとよいでしょう。</p>
+
             <p className="leading-relaxed">合成の公式を、2乗の場合に確かめます。</p>
 
             <ContentBox type="example" title="Example 4.4-2 (2乗の合成)">
@@ -70,7 +78,7 @@ export default function ChainRules() {
             <ContentBox type="remark" title="単調性を外せない理由">
                 <p><InlineMath math="\varphi(t) = -t" /> と <InlineMath math="f(x) = x^2" /> を合成すると <InlineMath math="-x^2" /> になり、凸でありません。外側の関数が単調非減少であることは、凸性そのものを保つために必要です。内側がアフィンの場合は不等号が等号になるので、単調性は要りません。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">和の公式と合成の公式がそろうと、多くの目的関数の劣微分が機械的に計算できます。次節では、それを最適性条件に適用します。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

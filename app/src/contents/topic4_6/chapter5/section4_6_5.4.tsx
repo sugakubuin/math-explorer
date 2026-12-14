@@ -9,6 +9,9 @@ export default function LieDerivative() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">関数なら、流れに沿った値の変化をそのまま微分できます。しかしベクトルやテンソルは点ごとに別の空間にあるので、そのままでは引き算ができません。</p>
+            <p className="leading-relaxed">工夫が必要です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">フローによる微分</h2>
             <p className="leading-relaxed"><InlineMath math="X" /> のフローを <InlineMath math="\theta_t" /> とします。<InlineMath math="\theta_t" /> は点の近くで微分同相なので、すべての型のテンソル場 <InlineMath math="T" /> を引き戻せます。接ベクトルの部分には <InlineMath math="d\theta_{-t}" /> を、余接ベクトルの部分には1次形式の引き戻しを使います。</p>
 
@@ -36,6 +39,8 @@ export default function LieDerivative() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトル場のリー微分が括弧積になるという結果は、定義の異なる2つの対象が一致するという大切な事実です。計算では括弧積を使い、意味はフローで理解できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">計算法則</h2>
             <p className="leading-relaxed">引き戻しはテンソル積と縮約を保つので、微分すると積の法則になります。</p>
 
@@ -51,6 +56,8 @@ export default function LieDerivative() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">積の法則があるので、複雑なテンソルのリー微分は、部品ごとの微分に分解できます。座標での成分計算をするときも、この法則を順に適用すれば済みます。</p>
+
             <p className="leading-relaxed">縮約と積の法則を組み合わせると、一般の共変テンソルの公式が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.4-2 (共変テンソルの公式)">
@@ -76,7 +83,7 @@ export default function LieDerivative() {
             <ContentBox type="remark" title="対称性と保存量">
                 <p>計量 <InlineMath math="g" /> を保つベクトル場、すなわち <InlineMath math="L_Xg = 0" /> となる <InlineMath math="X" /> をキリングベクトル場といいます。時空の対称性を表し、一般相対性理論では保存量を与えます。リー微分は、対称性を無限小で記述する言葉です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">リー微分は、接続などの追加の構造を必要としない微分です。次章では、交代的なテンソル場である微分形式に対して、別の微分を定義します。</p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

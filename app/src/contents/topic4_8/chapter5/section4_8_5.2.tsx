@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_2_1, Fig5_2_2 } from '../figures/Figures';
 
 export default function CodimensionOneEquilibriumBifurcations() {
     return (
@@ -19,6 +21,11 @@ export default function CodimensionOneEquilibriumBifurcations() {
             <ContentBox type="example" title="Example 5.2-1 (サドル・ノード分岐の分岐図)">
                 <p><InlineMath math="\dot x = \mu-x^2" /> の平衡点の集合は放物線 <InlineMath math="\mu = x^2" /> で、<InlineMath math="f_x = -2x" /> より、<InlineMath math="x>0" /> の枝が安定（実線）、<InlineMath math="x<0" /> の枝が不安定（破線）である。<InlineMath math="\mu<0" /> では枝がなく、<InlineMath math="\mu>0" /> で2つの枝が現れ、<InlineMath math="\mu = 0" /> が分岐点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-1" caption={<>サドル・ノード分岐の分岐図。</>}>
+                <Fig5_2_1 />
+            </Figure>
+
             <p className="leading-relaxed">一般の1次元の系で、サドル・ノード分岐が起こる条件を述べます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (サドル・ノード分岐)">
@@ -70,6 +77,10 @@ export default function CodimensionOneEquilibriumBifurcations() {
             <ContentBox type="example" title="Example 5.2-2 (超臨界・劣臨界の熊手分岐)">
                 <p><InlineMath math="\dot x = \mu x-x^3" /> では、<InlineMath math="c = 1,\ d = -6" /> で、<InlineMath math="\mu>0" /> に <InlineMath math="x = \pm\sqrt\mu" /> が現れる。<InlineMath math="f_x = \mu-3x^2 = -2\mu<0" /> なので新しい枝は安定である（<b>超臨界</b>）。一方 <InlineMath math="\dot x = \mu x+x^3" /> では、<InlineMath math="d = 6" /> で、<InlineMath math="\mu<0" /> に <InlineMath math="x = \pm\sqrt{-\mu}" /> が現れる。<InlineMath math="f_x = \mu+3x^2 = -2\mu>0" /> なので新しい枝は不安定である（<b>劣臨界</b>）。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.2-2" caption={<>超臨界・劣臨界の熊手分岐。</>}>
+                <Fig5_2_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -16,9 +16,13 @@ export default function InverseMatrixCalculation() {
             {/* ──────────────────────────────
                  2次正方行列の逆行列
             ────────────────────────────── */}
+            <p className="leading-relaxed">逆行列が存在するとわかっても、実際に使うには成分を求めなければなりません。小さな行列には、成分から直接書き下せる公式があります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">2次正方行列の逆行列公式</h2>
 
             {/* Proposition 5.2-1 */}
+            <p className="leading-relaxed">まず、最もよく使う2次の場合を扱います。公式は、対角の2成分を入れ替え、残りの2成分の符号を変えて、行列式で割るという形です。覚えやすく、手計算ではこの公式を使うのが最も速い方法です。</p>
+
             <ContentBox type="proposition" title="Proposition 5.2-1 （2次逆行列の公式）">
                 <p>
                     <InlineMath math="2 \times 2" /> 行列 <InlineMath math="A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}" /> が <InlineMath math="ad-bc \neq 0" /> のとき、
@@ -45,6 +49,8 @@ export default function InverseMatrixCalculation() {
                 <BlockMath math="A^{-1} = \frac{1}{1} \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}" />
             </ContentBox>
 
+            <p className="leading-relaxed">公式で求めた逆行列は、もとの行列に掛けて単位行列になるかどうかで確かめられます。この検算はわずかな手間で済むので、習慣にすることをおすすめします。</p>
+
             <ContentBox type="note" title="Verification （検算）">
                 <p>
                     求めた行列が本当に逆行列になっているか確認してみましょう。
@@ -60,11 +66,15 @@ export default function InverseMatrixCalculation() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">余因子行列による一般公式</h2>
 
+            <p className="leading-relaxed">2次の公式は、次に述べる一般の公式の特別な場合になっています。</p>
+
             <p>
                 <InlineMath math="3 \times 3" /> 以上の行列についても、余因子を使った公式が存在します。
             </p>
 
             {/* Definition 5.2-1 */}
+            <p className="leading-relaxed">3次以上では、余因子展開で使った余因子を並べて行列を作ります。並べるときに行と列を入れ替える点に注意してください。この転置を忘れると、正しい逆行列になりません。</p>
+
             <ContentBox type="definition" title="Definition 5.2-1 （余因子行列）">
                 <p>
                     行列 <InlineMath math="A" /> の各成分 <InlineMath math="a_{ij}" /> を余因子 <InlineMath math="C_{ij}" /> に置き換えて転置した行列
@@ -108,6 +118,8 @@ export default function InverseMatrixCalculation() {
                 <BlockMath math="B^{-1} = \frac{1}{9} \begin{pmatrix} 1 & -2 & 4 \\ 4 & 1 & -2 \\ -2 & 4 & 1 \end{pmatrix}" />
             </ContentBox>
 
+            <p className="leading-relaxed">一般公式は、行列と余因子行列の積を計算すると、対角成分に行列式が並び、ほかの成分は <InlineMath math="0" /> になることから得られます。<InlineMath math="0" /> になるのは、2つの行が同じ行列の展開とみなせるからです。</p>
+
             <ContentBox type="note" title="Note">
                 <p>
                     <InlineMath math="3 \times 3" /> の場合でも余因子を9個計算するのは大変です。
@@ -118,6 +130,8 @@ export default function InverseMatrixCalculation() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">余因子行列による公式は、逆行列の成分がどのように決まるかを明示してくれます。その反面、次数が大きいと多数の小行列式を計算しなければなりません。次節では、より少ない手間で済む方法を紹介します。</p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="2 \times 2" /> 逆行列は公式 <InlineMath math="\frac{1}{\det A} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}" /> で即答できるように。</li>

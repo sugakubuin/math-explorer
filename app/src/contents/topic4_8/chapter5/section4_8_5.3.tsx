@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_3 } from '../figures/Figures';
 
 export default function HopfBifurcation() {
     return (
@@ -66,6 +68,11 @@ export default function HopfBifurcation() {
             <ContentBox type="example" title="Example 5.3-3 (ファン・デル・ポール方程式)">
                 <p><InlineMath math="\dot x = y,\ \dot y = -x+\mu(1-x^2)y" /> のヤコビ行列は、原点で <InlineMath math="\begin{pmatrix}0&1\\-1&\mu\end{pmatrix}" /> で、固有値は <InlineMath math="\mu/2\pm i\sqrt{1-\mu^2/4}" /> である。(H1)(H2) は成り立つが、<InlineMath math="\mu = 0" /> で系は線形（<InlineMath math="\ddot x = -x" />）なので、<InlineMath math="c_1 = 0" />、すなわち <InlineMath math="\ell_1 = 0" /> で、(H3) が成り立たない。実際、<InlineMath math="\mu>0" /> が小さいときの周期軌道の半径は、<InlineMath math="\mu\to0" /> で <InlineMath math="2" /> に近づき、<InlineMath math="0" /> には収束しない。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>ファン・デル・ポール方程式の軌道（<InlineMath math="\mu=0.3" /> の場合）。</>}>
+                <Fig5_3_3 />
+            </Figure>
+
             <p className="leading-relaxed">最後に、離散時間への拡張に触れます。</p>
 
             <ContentBox type="remark" title="離散時間のホップ分岐と周期軌道の現れ方">

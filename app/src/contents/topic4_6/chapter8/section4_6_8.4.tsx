@@ -9,6 +9,9 @@ export default function CohomologyComputations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">計算の方針は、空間をよくわかる部分に分けて、次元についての帰納法を行うことです。球面では、南北の2つの開集合が可縮で、重なりは次元の低い球面に縮みます。</p>
+            <p className="leading-relaxed">球面、射影空間、トーラスの順に扱います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">球面</h2>
 
             <ContentBox type="theorem" title="Theorem 8.4-1 (球面のコホモロジー)">
@@ -40,6 +43,8 @@ export default function CohomologyComputations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトル場の定理は、位相的な情報が解析的な対象の存在を妨げることを示す例です。どこにも <InlineMath math="0" /> がない場があれば、球面の恒等写像を対蹠写像に変形できてしまいます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">実射影空間</h2>
             <p className="leading-relaxed">局所微分同相 <InlineMath math="\pi : S^n \to \mathbb{R}P^n" /> を使います。</p>
 
@@ -56,6 +61,8 @@ export default function CohomologyComputations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">射影空間は球面の対蹠点を同一視したものなので、その形式は、対蹠写像で不変な球面の形式と対応します。球面の計算結果がそのまま利用できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">トーラス</h2>
 
             <ContentBox type="proposition" title="Proposition 8.4-1 (円周との直積)">
@@ -71,6 +78,8 @@ export default function CohomologyComputations() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">トーラスは円周の直積なので、円周の情報を順に掛け合わせることで計算できます。次元は二項係数になり、各次数の基底は角の形式のウェッジ積で与えられます。具体的な基底を書き下せる点も、この例の利点です。</p>
+
             <p className="leading-relaxed">この漸化式を、トーラスに適用します。</p>
 
             <ContentBox type="example" title="Example 8.4-1 (トーラス)">
@@ -83,7 +92,7 @@ export default function CohomologyComputations() {
             <ContentBox type="remark" title="毛玉の定理の一般化">
                 <p>偶数次元の球面のオイラー標数は <InlineMath math="2" /> で <InlineMath math="0" /> ではありません。コンパクトな多様体上のベクトル場の零点の指数の和は、オイラー標数に等しいことが知られています（ポアンカレ＝ホップの定理）。この一般化は微分トポロジーで扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これらの計算から、球面、射影空間、トーラスが互いに微分同相でないことが、次元を比べるだけでわかる場合があります。次節では、位相的な見方との関係を述べます。</p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

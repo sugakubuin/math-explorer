@@ -9,6 +9,8 @@ export default function SecondKindAndModifiedBessel() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">次数が整数のとき、<InlineMath math="J_\nu" /> と <InlineMath math="J_{-\nu}" /> は一方が他方の定数倍になります。そこで、次数が整数でないときの適切な組み合わせを作り、その極限をとることで、第2の解を定義します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">第2種ベッセル関数</h2>
 
             <ContentBox type="definition" title="Definition 5.4-1 (ノイマン関数とハンケル関数)">
@@ -37,6 +39,8 @@ export default function SecondKindAndModifiedBessel() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">第2種の関数は原点で発散します。そのため、原点を含む領域の問題では使われず、原点を除く領域や円の外側の問題で必要になります。解を選ぶときは、原点と無限遠の両方の挙動を確かめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">変形ベッセル関数</h2>
 
@@ -70,6 +74,8 @@ export default function SecondKindAndModifiedBessel() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">変形ベッセル関数は、変数を純虚数にした解です。一方は増大し、他方は減衰します。指数関数の <InlineMath math="e^{x}" /> と <InlineMath math="e^{-x}" /> の関係に似ていると考えると、覚えやすいでしょう。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">大きな引数での挙動</h2>
 
             <ContentBox type="theorem" title="Theorem 5.4-3 (漸近公式)">
@@ -95,12 +101,15 @@ export default function SecondKindAndModifiedBessel() {
             <ContentBox type="example" title="Example 5.4-3 (境界条件による選び方)">
                 <p>円の内部の問題では、原点で有界な解だけを残すので <InlineMath math="J" /> や <InlineMath math="I" /> を使う。円の外部で遠方に減衰する解は <InlineMath math="K" />、外向きに放射される波は <InlineMath math="H^{(1)}" /> で表す（時間依存を <InlineMath math="e^{-i\omega t}" /> とする場合）。</p>
             </ContentBox>
+            <p className="leading-relaxed">漸近公式には、共通の因子 <InlineMath math="1/\sqrt{x}" /> が現れます。円形に広がる波では、エネルギーが円周の長さに分散するので、振幅がこの割合で減ると理解できます。</p>
+            <p className="leading-relaxed">どの関数を使うべきかは、解に要求する条件で決まります。物理的な意味を考えると判断しやすくなります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ストークス現象">
                 <p>漸近公式は、複素平面の方向によって形が切り替わります。たとえば <InlineMath math="e^{x}" /> の大きい項に隠れていた <InlineMath math="e^{-x}" /> の項が、ある方向を越えると主要になります。ストークスはエアリー関数の計算でこの現象に気づきました。現在も漸近解析の中心的な話題です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これで、ベッセルの方程式の解を、目的に応じて選べるようになりました。次節では、実際の偏微分方程式の境界値問題に適用します。</p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

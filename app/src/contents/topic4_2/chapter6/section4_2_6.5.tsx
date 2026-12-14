@@ -9,6 +9,8 @@ export default function UniformizationTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">リーマンの写像定理は、平面内の領域という制限の下での結果でした。抽象的なリーマン面には、埋め込まれる平面がありません。それでも単連結であれば、3種類の標準的な面のどれかになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の主張</h2>
 
             <ContentBox type="theorem" title="Theorem 6.5-1 (一様化定理)">
@@ -41,6 +43,8 @@ export default function UniformizationTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">単連結でないリーマン面も、被覆をとれば単連結になります。そのため、一様化定理はすべてのリーマン面の構造を理解する鍵になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般のリーマン面への帰結</h2>
             <p className="leading-relaxed">一般の面は、普遍被覆を通して単連結の場合に帰着します。そのために、普遍被覆にも複素構造が入ることを確認します。</p>
@@ -101,6 +105,8 @@ export default function UniformizationTheorem() {
             <ContentBox type="example" title="Example 6.5-2 (種数と型)">
                 <p>種数 <InlineMath math="0" /> のコンパクト面は球面型、種数 <InlineMath math="1" /> は平面型（トーラス）である。種数 <InlineMath math="2" /> 以上のコンパクト面は、(1)(2) に現れないので円板型である。<InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> も円板型である。</p>
             </ContentBox>
+            <p className="leading-relaxed">型の違いは、面の上にどのような計量が入るかの違いとしても現れます。位相、複素構造、幾何学の3つがここで結び付きます。</p>
+
             <p className="leading-relaxed">円板型の面には、双曲計量が定まります。</p>
 
             <ContentBox type="corollary" title="Corollary 6.5-1 (定曲率計量の存在)">
@@ -123,7 +129,7 @@ export default function UniformizationTheorem() {
             <ContentBox type="remark" title="歴史と幾何化">
                 <p>一様化定理は、クラインとポアンカレが予想し、1907年にポアンカレとケーベが独立に証明しました。曲面はすべて一定の曲率をもつ幾何を備える、というこの描像の3次元版がサーストンの幾何化予想です。2000年代にペレルマンがリッチフローを使って証明し、ポアンカレ予想も同時に解決されました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">一様化定理により、リーマン面の研究は3つの標準的な面の上の群の研究に帰着します。第9章ではコンパクトな面を、別の方法で詳しく調べます。</p>
 
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

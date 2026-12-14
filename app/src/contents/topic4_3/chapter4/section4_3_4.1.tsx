@@ -9,6 +9,8 @@ export default function WeierstrassZetaFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">有理関数の積分では、1位の極から対数が、高位の極から再び有理関数が現れました。楕円関数を積分するときにも、基本となる関数が必要です。<InlineMath math="\wp" /> の原始関数を、収束する級数の形で作ることから始めます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定義</h2>
 
             <ContentBox type="definition" title={<span>Definition 4.1-1 (ワイエルシュトラスの <InlineMath math="\zeta" /> 関数)</span>}>
@@ -19,6 +21,8 @@ export default function WeierstrassZetaFunction() {
             <ContentBox type="example" title="Example 4.1-1 (項の大きさ)">
                 <p>括弧の中を通分すると <InlineMath math="z^2/(\omega^2(z - \omega))" /> になる。<InlineMath math="|\omega|" /> が大きいとき大きさは <InlineMath math="O(|\omega|^{-3})" /> なので、Lemma 3.1-1 より級数はコンパクト集合上で絶対一様収束する。</p>
             </ContentBox>
+            <p className="leading-relaxed">各項には、収束を助けるための多項式が加えてあります。<InlineMath math="\wp" /> の定義で定数を引いたのと同じ工夫です。</p>
+
             <p className="leading-relaxed">項別に微分すると、<InlineMath math="\wp" /> との関係が見えます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (基本性質)">
@@ -36,6 +40,8 @@ export default function WeierstrassZetaFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed"><InlineMath math="\wp" /> は周期関数なので、その原始関数を周期だけずらしても、導関数は変わりません。したがって、差は定数になります。この定数が <InlineMath math="0" /> でないことが、この関数の特徴です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">擬周期性</h2>
 
@@ -60,6 +66,8 @@ export default function WeierstrassZetaFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ずれが定数に限られるという性質は、扱いやすいものです。いくつかを足し合わせて定数の和が打ち消し合えば、周期関数が作れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">部分分数による表示</h2>
             <p className="leading-relaxed"><InlineMath math="\zeta" /> とその導関数は、指定した主要部を作る部品になります。</p>
 
@@ -79,12 +87,14 @@ export default function WeierstrassZetaFunction() {
             <ContentBox type="example" title="Example 4.1-3 (積分の計算)">
                 <p><InlineMath math="a \not\equiv 0" /> とする。<InlineMath math="f" /> が <InlineMath math="0" /> に留数 <InlineMath math="-1" />、<InlineMath math="a" /> に留数 <InlineMath math="1" /> の1位の極だけをもつなら、<InlineMath math="f = C + \zeta(z - a) - \zeta(z)" /> である。原始関数は、次節以降の <InlineMath math="\sigma" /> 関数の対数で書ける。</p>
             </ContentBox>
+            <p className="leading-relaxed">このように、主要部がわかれば、積分の計算は部品ごとの積分に分かれます。残るのは、周期の定数の扱いだけです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="第二種の積分">
                 <p><InlineMath math="\zeta" /> は <InlineMath math="\wp" /> の原始関数なので、第二種楕円積分にあたります。第二種の積分は周期を回ると定数だけ増え、その増分が <InlineMath math="\eta_j" /> です。第一種の周期 <InlineMath math="\omega_j" /> と第二種の周期 <InlineMath math="\eta_j" /> の間には、次節の著しい関係があります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">周期性を少しだけ失う代わりに、1位の極をもつ部品が手に入りました。極の主要部を指定すれば楕円関数を組み立てられることは、有理関数の部分分数分解にあたります。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

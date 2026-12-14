@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function FlowsOfVectorFields() {
     return (
@@ -8,6 +10,8 @@ export default function FlowsOfVectorFields() {
             <p className="leading-relaxed">ベクトル場を速度の場とみると、各点から出発する粒子の運動が定まります。その軌跡が積分曲線、全体をまとめた時間発展がフローです。数学的には、常微分方程式の解の理論を多様体の上で行います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ベクトル場を風の流れと考えると、粒子を置けば流れに沿って動いていきます。微分方程式の解の理論を使うと、この運動が局所的に一意に定まります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">解の初期値への依存</h2>
             <p className="leading-relaxed">常微分方程式の基本定理は、解の存在と一意性を保証します。フローを扱うには、解が初期値にも滑らかに依存することが必要です。まず、パラメータをもつ線形方程式を調べます。以下、<InlineMath math="x" /> は <InlineMath math="\mathbb{R}^n" /> の閉球 <InlineMath math="W" /> を動くパラメータ、<InlineMath math="J = [-\varepsilon, \varepsilon]" /> とします。</p>
@@ -43,6 +47,8 @@ export default function FlowsOfVectorFields() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解が初期値に滑らかに依存するという性質は、当たり前に見えて証明の必要な事実です。この性質があるので、流れに沿った変形を、微分同相写像として使うことができます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">積分曲線とフロー</h2>
 
             <ContentBox type="definition" title="Definition 4.3-1 (積分曲線)">
@@ -54,6 +60,10 @@ export default function FlowsOfVectorFields() {
             <ContentBox type="example" title="Example 4.3-1 (回転の積分曲線)">
                 <p><InlineMath math="X = -y\,\partial/\partial x + x\,\partial/\partial y" /> の積分曲線は <InlineMath math="x' = -y" />、<InlineMath math="y' = x" /> の解で、<InlineMath math="(x_0,y_0)" /> を通るものは、原点中心の円周上の角速度 <InlineMath math="1" /> の回転である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>回転の積分曲線。</>}>
+                <Fig4_3_1 />
+            </Figure>
             <p className="leading-relaxed">座標で書けば <InlineMath math="x' = X(x)" /> という方程式なので、Theorem 4.3-1 より、各点を通る積分曲線が局所的に存在し、一意です。多様体はハウスドルフなので、2つの積分曲線が一致する時刻の集合は閉集合でもあり、共通の区間全体で一致します。したがって、<InlineMath math="p" /> を時刻 <InlineMath math="0" /> で通る積分曲線をすべて合わせた、最大の定義区間 <InlineMath math="I_p" /> をもつ解がただ1つあります。</p>
 
             <ContentBox type="definition" title="Definition 4.3-2 (フロー)">
@@ -80,6 +90,8 @@ export default function FlowsOfVectorFields() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">フローは、時刻をパラメータとする写像の族で、時間を続けて進めると合成になります。この群の性質が、以後のリー微分の計算で何度も使われます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">完備なベクトル場</h2>
 

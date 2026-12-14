@@ -2,7 +2,7 @@
 
 This document outlines the standards for creating **exercise content** (演習問題) in the Math Explorer application. Future agents MUST follow these guidelines to ensure consistency. For section content (教材) creation, refer to `AGENT_CONTENT_GUIDE.md`.
 
-**Progress sheet:** After delivering an exercise file, update **`app/docs/CONTENT_PROGRESS.md`** (see §6.1). You may run `npx tsx scripts/gen-content-progress.ts` from `app/` to regenerate the sheet from disk.
+**Progress sheet:** The progress sheet `app/docs/CONTENT_PROGRESS.md` has no column for exercises (it summarizes section content only), so an exercise delivery needs no update to it.
 
 ## 0. Source Material: Chapter Section Files (Not the Syllabus)
 
@@ -258,7 +258,6 @@ export default function ExercisesX_Y_ChapterN() {
 After creating exercise content, the agent MUST verify the following.
 
 ### 6.1 Technical Checks
-- [ ] **Progress sheet**: Regenerate `app/docs/CONTENT_PROGRESS.md` by running `npx tsx scripts/gen-content-progress.ts` from `app/`. **Avoid manual editing** to prevent formatting errors and row mismatches.
 - [ ] **Build check**: Run `npx tsc -b` in `app/` — no type or syntax errors.
 - [ ] **Math components**: All math uses `<InlineMath>` / `<BlockMath>` — no raw `$` or `$$`.
 - [ ] **Unused imports**: Remove any unused imports.

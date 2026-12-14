@@ -13,6 +13,8 @@ export default function ArgumentPrincipleAndRouche() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">方程式の解が指定した円の中に何個あるかを、解を求めずに知ることができると便利です。零点の近くで関数の対数微分が特徴的な形になることを利用すると、個数が積分で数えられます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">偏角の原理</h2>
 
             <p>
@@ -75,6 +77,8 @@ export default function ArgumentPrincipleAndRouche() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">偏角の原理は、零点と極の個数の差を、境界上の値だけから決めます。次に、この事実を2つの関数の比較に使います。境界の上での大小関係だけから、内部の解の個数がわかるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ルーシェの定理</h2>
 
             <p>
@@ -127,6 +131,8 @@ export default function ArgumentPrincipleAndRouche() {
                 <p className="mt-2">です。ルーシェの定理より、<InlineMath math="p" /> は <InlineMath math="|z| < R" /> に <InlineMath math="z^n" /> と同じ <InlineMath math="n" /> 個の根（重複を込めて）をもちます。この証明は、根の個数がちょうど <InlineMath math="n" /> であることと、根がある円板の中にあることまで同時に示しています。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">ルーシェの定理の使い方は、難しい関数を、解の個数がわかる簡単な部分と小さな残りに分けることです。分け方は円の半径によって変わるので、境界上の大きさを見比べて選びます。</p>
 
             <p>
                 本節の要点をまとめます。

@@ -24,6 +24,8 @@ export default function DerivativeApplications() {
                 微分学における最も重要で根幹をなす定理です。「関数の平均変化率（割線の傾き）と一致する瞬間変化率（接線の傾き）を持つ点が、区間のどこかに必ず存在する」ことを保証します。
             </p>
 
+            <p className="leading-relaxed">平均値の定理を示す準備として、まず特別な場合を考えます。区間の両端で同じ高さにある滑らかな曲線は、途中で上がれば下がり、下がれば上がらなければなりません。折り返す場所では、接線が水平になるはずです。</p>
+
             <ContentBox type="theorem" title="Theorem 2.7-1 （ロルの定理 / Rolle's Theorem）">
                 <p>
                     関数 <InlineMath math="f(x)" /> が閉区間 <InlineMath math="[a, b]" /> で連続、開区間 <InlineMath math="(a, b)" /> で微分可能であり、
@@ -120,6 +122,8 @@ export default function DerivativeApplications() {
                 導関数の符号は関数の増減と直結しています。
             </p>
 
+            <p className="leading-relaxed">次の命題は、平均値の定理の代表的な応用です。区間内の2点をとると、その間の変化量は、ある点での導関数の値と幅の積で表されます。導関数の符号が一定であれば、変化量の符号も決まるわけです。</p>
+
             <ContentBox type="proposition" title="Proposition 2.7-1 （導関数の符号と単調性）">
                 <p>
                     ある区間において：
@@ -143,6 +147,8 @@ export default function DerivativeApplications() {
                     極大値と極小値を合わせて<strong>極値</strong>と呼びます。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">極値は、グラフの山の頂上や谷の底にあたります。区間全体での最大値や最小値とは限らず、「その点の近くだけで見て」一番大きい、または小さい値です。滑らかな関数では、そのような点で接線は水平になります。</p>
 
             <ContentBox type="theorem" title="Theorem 2.7-3 （極値の第1次判定条件）">
                 <p>
@@ -305,6 +311,8 @@ export default function DerivativeApplications() {
                     </table>
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">この関数では、<InlineMath math="f'(x) = 3(x+1)(x-1)" /> の符号が <InlineMath math="x = \pm 1" /> で入れ替わるので、そこで極大と極小になります。逆に、<InlineMath math="f(x) = x^3" /> のように、<InlineMath math="f'(0) = 0" /> でも符号が変わらなければ、極値ではありません。候補を見つけたら、前後の符号を必ず確かめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

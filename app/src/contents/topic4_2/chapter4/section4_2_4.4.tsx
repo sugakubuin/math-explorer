@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1 } from '../figures/Figures';
 
 export default function RiemannMappingTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">平面の単連結領域は、どれほど複雑な形をしていても、全平面でない限り単位円板と双正則です。このリーマンの写像定理を、前節の正規族を使って完全に証明します。</p>
 
+            <p className="leading-relaxed">証明は本トピック前半の総合演習のような形をしています。自己同型、平方根の分枝、正規族という、これまでの道具がすべて登場します。先に一意性を確かめ、続いて存在を示します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">円板、半平面、多角形の内部など、単連結な領域の形はさまざまです。それらがすべて複素解析の目で見れば同じものだというのは、驚くべき主張です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の主張と一意性</h2>
 
@@ -26,6 +32,8 @@ export default function RiemannMappingTheorem() {
             <p className="leading-relaxed">全平面を除く理由は明らかです。<InlineMath math="\mathbb{C}" /> から <InlineMath math="\mathbb{D}" /> への正則写像は、リウヴィルの定理より定数です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一意性は、円板の自己同型がわかっていることから簡単に従いました。難しいのは存在の方です。3つの段階に分けて進めます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">存在の証明</h2>
             <p className="leading-relaxed">単射な写像の族 <InlineMath math="\mathcal{F} = \{f \in \mathcal{O}(D) : f \text{ は単射}, f(D) \subset \mathbb{D}, f(a) = 0\}" /> を考えます。目標は、この族の中で <InlineMath math="|f'(a)|" /> が最大のものが求める写像であることです。</p>
@@ -85,6 +93,10 @@ export default function RiemannMappingTheorem() {
                 <BlockMath math="f(z) = \frac{\sqrt{z} - 1}{\sqrt{z} + 1}" />
                 <p>は <InlineMath math="f(1) = 0" />、<InlineMath math="f'(1) = 1/4 > 0" /> を満たすので、定理の写像である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<>切れ目の入った平面から単位円板への写像。</>}>
+                <Fig4_4_1 />
+            </Figure>
             <p className="leading-relaxed">位相的な帰結も大切です。</p>
 
             <ContentBox type="corollary" title="Corollary 4.4-1 (単連結領域の同相類)">
@@ -102,7 +114,7 @@ export default function RiemannMappingTheorem() {
             <ContentBox type="remark" title="リーマンの議論と厳密化">
                 <p>リーマンは1851年に、ある積分を最小にする関数の存在（ディリクレの原理）を使ってこの定理を示しました。しかし最小値が存在することの保証がなく、ワイエルシュトラスの批判を受けました。正規族を使う本節の証明は、フェイエールとリース、カラテオドリ、ケーベらによって20世紀初頭に整えられたものです。ディリクレの原理自体も、後にヒルベルトによって正当化されました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">証明の構造は、よい性質をもつ写像の族を考え、ある量を最大にするものを選ぶというものでした。存在を示すためのこの方法は、解析学のさまざまな場面で現れます。具体的な写像の形は、次節以降で調べます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

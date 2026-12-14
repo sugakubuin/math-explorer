@@ -9,6 +9,9 @@ export default function ProximalPointAndSplitting() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">劣勾配法と違って、ここでは刻み幅を固定したままで解に収束します。反復写像が距離を広げず、しかも動いた分だけ不動点に近づくという性質があるからです。</p>
+            <p className="leading-relaxed">射影や近接作用素は、この性質をもつ代表例です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">近接点法</h2>
             <p className="leading-relaxed">まず、堅非拡大写像の反復が収束することを示します。</p>
 
@@ -43,6 +46,8 @@ export default function ProximalPointAndSplitting() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">近接点法は、1回の反復で正則化した問題を解くので、それ自体の計算は重いことがあります。しかし理論の基準として重要で、他の方法もこの形に帰着させて解析できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">前向き後向き分割</h2>
             <p className="leading-relaxed"><InlineMath math="f + g" /> の形で、<InlineMath math="f" /> が滑らか、<InlineMath math="g" /> の近接作用素が計算できる場合を考えます。<InlineMath math="\nabla f" /> には次の性質があります。</p>
@@ -84,6 +89,8 @@ export default function ProximalPointAndSplitting() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">前向き後向き分割では、滑らかな部分は勾配を使い、尖った部分は近接作用素を使います。それぞれの得意な操作を使い分けるので、多くの応用で効率よく働きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ダグラス＝ラクフォード分割</h2>
             <p className="leading-relaxed">2つとも滑らかでない場合は、それぞれのレゾルベントを順に使います。</p>
 
@@ -104,7 +111,7 @@ export default function ProximalPointAndSplitting() {
             <ContentBox type="remark" title="加速法">
                 <p>前向き後向き分割の関数値の誤差は <InlineMath math="1/k" /> の程度です。直前の2点を外挿する工夫（ネステロフの加速、FISTA）を加えると <InlineMath math="1/k^2" /> になります。反復1回の計算量はほとんど変わりません。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">3つの方法は、問題の滑らかさに応じて使い分けます。次節では、変数を分割して交互に更新する方法を扱います。</p>
 
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

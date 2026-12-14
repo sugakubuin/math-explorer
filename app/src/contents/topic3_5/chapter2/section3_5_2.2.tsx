@@ -11,6 +11,8 @@ export default function MatrixExponentialViaJordanNormalForm() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">計算の方針は、行列をできるだけ単純な形に変えてから指数をとることです。相似な行列の指数は、同じ変換行列で結ばれるので、標準形の指数がわかれば元の行列の指数もわかります。まず、標準形を構成する部品を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ジョルダン細胞の指数関数</h2>
 
             <p className="leading-relaxed">
@@ -42,6 +44,8 @@ export default function MatrixExponentialViaJordanNormalForm() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ジョルダン細胞では、指数関数が指数因子と多項式の積に分かれました。一般の行列はこの部品を並べたものと相似なので、部品ごとの結果を組み合わせれば全体が求まります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般行列への拡張と計算手順</h2>
 
@@ -79,6 +83,9 @@ export default function MatrixExponentialViaJordanNormalForm() {
                 <BlockMath math="\begin{pmatrix}-2 + 6&-2 + 3\\4 - 6&4 - 3\end{pmatrix} = \begin{pmatrix}4&1\\-2&1\end{pmatrix} = A" />
                 <p>となり、Theorem 2.1-1 と整合する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この表示から、長い時間が経ったときの解の大きさは、固有値の実部でほぼ決まることが読み取れます。重複した固有値があるときには、多項式の因子が加わります。次節では、解全体の構造を整理します。</p>
+            <p className="leading-relaxed">具体的な計算では、固有値を求め、重複の有無を確かめてから方法を選びます。</p>
 
             <p className="leading-relaxed">
                 以上から、<InlineMath math="e^{At}" /> の成分は常に <InlineMath math="t^me^{\lambda t}" /> の線形結合であることがわかります。

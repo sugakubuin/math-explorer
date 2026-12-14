@@ -9,6 +9,8 @@ export default function ContinuityAndDifferentiability() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">凸関数のグラフは、弦より下にあります。この制約があるため、値が急に跳んだり、激しく振動したりすることができません。定義の不等式から、傾きの大きさを周りの値で抑えられるのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">連続性</h2>
 
             <ContentBox type="theorem" title="Theorem 3.5-1 (内点での局所リプシッツ性)">
@@ -27,6 +29,8 @@ export default function ContinuityAndDifferentiability() {
             <p className="leading-relaxed">アフィン包の中で考えれば、<InlineMath math="f" /> は <InlineMath math="\mathrm{ri}(\mathrm{dom}\,f)" /> 上で連続です。とくに、<InlineMath math="\mathbb{R}^n" /> 全体で有限な凸関数は連続です。境界では不連続になりえます（Example 3.3-2）。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">仮定の内部という条件は重要です。定義域の端では、凸関数でも値が跳ぶことがあります。連続性が保証されるのは、すべての方向に少し動ける点の近くです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">方向微分</h2>
             <p className="leading-relaxed">微分できない点でも、各方向への片側の変化率は定まります。</p>
@@ -71,6 +75,8 @@ export default function ContinuityAndDifferentiability() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">方向微分は、方向の関数として見ると凸で正の斉次性をもちます。それが線形になるときが、微分可能な点です。尖った点では、線形でない劣線形の関数になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ほとんど至るところの微分可能性</h2>
             <p className="leading-relaxed">凸関数は局所リプシッツなので、次の一般的な定理が使えます。証明のために、測度論の補題を1つ準備します。</p>
@@ -121,7 +127,7 @@ export default function ContinuityAndDifferentiability() {
             <ContentBox type="remark" title="アレクサンドロフの定理">
                 <p>凸関数はさらに、ほとんどすべての点で2次のテイラー展開をもちます。これをアレクサンドロフの定理といいます。非線形偏微分方程式の粘性解の理論や、最適輸送の理論で重要な役割を果たします。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">尖った点は存在しても、測度の意味ではごく少数です。それでも最小点がちょうど尖った点になることは多いため、次章では、尖った点でも使える微分の概念を用意します。</p>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -22,6 +22,8 @@ export default function VectorCauchySchwarz() {
             <h2 className="text-2xl font-bold mt-8 mb-6">コーシー＝シュワルツの不等式</h2>
 
             {/* Theorem 1.4-1 */}
+            <p className="leading-relaxed">内積を使って角度を定めようとすると、<InlineMath math="\mathbf{a} \cdot \mathbf{b}" /> をノルムの積で割った値が、<InlineMath math="-1" /> 以上 <InlineMath math="1" /> 以下に収まる必要があります。2次元や3次元では図から当然に見えますが、一般の <InlineMath math="n" /> 次元では証明しなければなりません。それを保証するのが次の定理です。</p>
+
             <ContentBox type="theorem" title="Theorem 1.4-1 （コーシー＝シュワルツの不等式）">
                 <p>
                     任意の <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、次の不等式が成り立つ。
@@ -86,6 +88,8 @@ export default function VectorCauchySchwarz() {
             {/* ──────────────────────────────
                  三角不等式
             ────────────────────────────── */}
+            <p className="leading-relaxed">証明では、<InlineMath math="t" /> の2次式が負にならないことから、判別式の条件を取り出しました。内積の性質だけを使っていて、成分の個数には依存していません。同じ論法は、内積をもつもっと一般の空間でもそのまま通用します。次に、この不等式から長さについての性質を導きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">三角不等式</h2>
 
             <p>
@@ -175,6 +179,8 @@ export default function VectorCauchySchwarz() {
                 <Fig1_4_2 />
             </Figure>
 
+            <p className="leading-relaxed">図で見たように、平面の2本のベクトルが一次従属になるのは、一方が他方の直線上に乗ってしまうときです。このとき2本を組み合わせても、その直線の外へは出られません。一次独立であれば、平面のどの点にも到達できます。</p>
+
             <p className="leading-relaxed">具体的なベクトルで、一次独立かどうかを調べます。</p>
 
             {/* Example 1.4-1 */}
@@ -206,6 +212,8 @@ export default function VectorCauchySchwarz() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">一次独立かどうかの判定は、結局のところ、係数を未知数とする連立1次方程式が零以外の解をもつかを調べる作業になります。第3章で学ぶ解法を使うと、本数や次元が大きくなっても機械的に判定できます。</p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>

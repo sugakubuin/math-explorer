@@ -14,6 +14,8 @@ export default function LinesAndPlanes() {
             <h2 className="text-2xl font-bold mt-8 mb-6">直線のベクトル方程式</h2>
             <p className="leading-relaxed">直線は、出発点から一定の方向へ進んでできる点の集まりです。この素朴な見方を式にします。</p>
 
+            <p className="leading-relaxed">通る点の位置ベクトルを <InlineMath math="\mathbf{p}" />、進む向きを <InlineMath math="\mathbf{d}" /> とします。パラメータ <InlineMath math="t" /> の値を1つ決めるごとに直線上の点が1つ定まり、<InlineMath math="t" /> をすべての実数にわたって動かすと直線全体が描かれます。</p>
+
             <ContentBox type="definition" title="Definition 1.6-1 (直線のベクトル方程式)">
                 <p>点の位置ベクトル <InlineMath math="\mathbf{p}" /> と <InlineMath math="\mathbf{0}" /> でないベクトル <InlineMath math="\mathbf{d}" /> に対し、次の式で表される点 <InlineMath math="\mathbf{x}" /> の全体を、<InlineMath math="\mathbf{p}" /> を通り<b>方向ベクトル（direction vector）</b> <InlineMath math="\mathbf{d}" /> をもつ<b>直線</b>という。この表示を<b>ベクトル方程式（パラメータ表示）</b>という。</p>
                 <BlockMath math="\mathbf{x} = \mathbf{p} + t \mathbf{d} \qquad (t \in \mathbb{R})" />
@@ -33,6 +35,8 @@ export default function LinesAndPlanes() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">平面の方程式</h2>
             <p className="leading-relaxed">平面の傾きは、平面に垂直なベクトル1本で指定できます。</p>
+
+            <p className="leading-relaxed">平面上の点 <InlineMath math="\mathbf{x}" /> は、基準の点 <InlineMath math="\mathbf{p}" /> からの変位 <InlineMath math="\mathbf{x} - \mathbf{p}" /> が法線ベクトルと直交する、という条件で特徴づけられます。直交は内積が <InlineMath math="0" /> になることでしたから、平面は1本の式で表せます。</p>
 
             <ContentBox type="definition" title="Definition 1.6-2 (平面の方程式と法線ベクトル)">
                 <p><InlineMath math="\mathbf{n} \neq \mathbf{0}" /> を <InlineMath math="\mathbb{R}^3" /> のベクトルとする。点 <InlineMath math="\mathbf{p}" /> を通り <InlineMath math="\mathbf{n}" /> に垂直な<b>平面</b>は、次を満たす点 <InlineMath math="\mathbf{x}" /> の全体である。</p>
@@ -82,6 +86,8 @@ export default function LinesAndPlanes() {
                 <p>空間の1次方程式は1枚の平面を表します。したがって、3元の連立1次方程式を解くことは、何枚かの平面の共通部分を求めることです。共通部分が1点になるか、直線になるか、空になるかは、Chapter 3 で学ぶ解の個数の分類に対応します。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
+            <p className="leading-relaxed">直線はパラメータを使う形で、平面は1本の方程式で表すと扱いやすいことがわかりました。パラメータ表示は図形の点を作り出すのに向き、方程式は与えられた点が図形上にあるかを調べるのに向いています。この2つの見方は、連立1次方程式の解集合を記述するときにも現れます。</p>
 
             <ContentBox type="note" title="§1.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

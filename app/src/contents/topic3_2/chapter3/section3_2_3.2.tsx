@@ -11,6 +11,8 @@ export default function TrigAndHyperbolic() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実数の範囲では、三角関数は円の性質から、双曲線関数は指数関数から定義され、見かけはまったく別のものでした。複素数の範囲では、どちらも指数関数の簡単な組み合わせになります。そのため、公式の多くは指数法則に帰着します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素三角関数</h2>
 
             <p>
@@ -83,6 +85,8 @@ export default function TrigAndHyperbolic() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">正弦と余弦は、複素数に広げると値がいくらでも大きくなります。実数のときに <InlineMath math="1" /> を超えなかったという性質は、実軸上に限った特別なものでした。続いて、もう1組の関数を同じ方法で定めます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">双曲線関数</h2>
 
             <p>
@@ -130,6 +134,8 @@ export default function TrigAndHyperbolic() {
                 <p>実数の範囲では、<InlineMath math="\cos x" /> は有界で周期的、<InlineMath math="\cosh x" /> は非有界で周期をもたず、まったく別の関数に見えます。しかし Proposition 3.2-2 によれば、<InlineMath math="\cosh" /> は <InlineMath math="\cos" /> の変数を <InlineMath math="i" /> 倍、すなわち <InlineMath math="\pi/2" /> だけ回転させたものにすぎません。実軸に沿って見ると <InlineMath math="\cos" /> が、虚軸に沿って見ると <InlineMath math="\cosh" /> が現れます。たとえば双曲線関数の加法定理 <InlineMath math="\cosh(z + w) = \cosh z\cosh w + \sinh z\sinh w" /> は、<InlineMath math="\cos" /> の加法定理で <InlineMath math="z" />、<InlineMath math="w" /> を <InlineMath math="iz" />、<InlineMath math="iw" /> に置き換えれば得られます。<InlineMath math="\cosh" /> が周期 <InlineMath math="2\pi i" /> をもつことも、<InlineMath math="\cos" /> が周期 <InlineMath math="2\pi" /> をもつことの言い換えです。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">2組の関数は、変数を <InlineMath math="i" /> 倍することで互いに移り合います。そのため、片方の公式を知っていれば、もう片方の対応する公式を符号の違いまで含めて導けます。次節では、指数関数の逆の対応である対数を扱います。</p>
 
             <p>
                 本節の要点をまとめます。

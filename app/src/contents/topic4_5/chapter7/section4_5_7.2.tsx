@@ -9,6 +9,9 @@ export default function MaximalMonotonicity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">単調な作用素のグラフは、点を取り除いても単調なままです。そのため、単調性だけを仮定すると、解が存在するはずの点が抜け落ちていることがありえます。抜けのないものを選ぶ必要があります。</p>
+            <p className="leading-relaxed">これが極大性の考え方です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">極大単調性</h2>
 
             <ContentBox type="definition" title="Definition 7.2-1 (極大単調作用素)">
@@ -49,6 +52,8 @@ export default function MaximalMonotonicity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">連続な単調写像が極大であることは、直線に沿った極限をとる議論で示されます。この方法は、変分不等式の理論でもよく現れます。連続性が、抜けた点がないことを保証するのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">劣微分の極大単調性</h2>
             <p className="leading-relaxed">閉真凸関数の劣微分は極大単調です。証明には、2次の項を加えた最小化問題を使います。</p>
 
@@ -64,6 +69,8 @@ export default function MaximalMonotonicity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">劣微分が極大単調であることは、凸最適化を単調作用素の理論に組み込むための要です。最小化問題の解の存在やアルゴリズムの収束が、一般論から従うようになります。</p>
+
             <p className="leading-relaxed">定理の典型例は、指示関数の場合です。</p>
 
             <ContentBox type="example" title="Example 7.2-2 (法線錐)">
@@ -74,7 +81,7 @@ export default function MaximalMonotonicity() {
             <ContentBox type="remark" title="閉性を外すと">
                 <p><InlineMath math="f" /> が下半連続でないと、<InlineMath math="\partial f" /> は極大でなくなることがあります。区間 <InlineMath math="(-1,1)" /> で <InlineMath math="0" />、端点で <InlineMath math="1" /> の関数では、端点の劣微分が空になります。指示関数 <InlineMath math="\delta_{[-1,1]}" /> の劣微分は、これを真に含む単調作用素です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節では、極大性という性質と、その代表例を確認しました。次節では、極大性を方程式の可解性という扱いやすい条件に言い換えます。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

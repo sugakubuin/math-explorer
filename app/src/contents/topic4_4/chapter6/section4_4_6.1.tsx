@@ -9,6 +9,8 @@ export default function QAnalogues() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">変形を考える利点は、1つのパラメータを加えることで、公式の構造がよく見えるようになることです。組合せ論では、数え上げに重みを付けることにあたります。極限をとれば、元の公式が得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">q 類似</h2>
 
             <ContentBox type="definition" title="Definition 6.1-1 (q シフト階乗と q 整数)">
@@ -33,6 +35,8 @@ export default function QAnalogues() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">分母に現れる <InlineMath math="q" /> シフト階乗は、通常の階乗の役割を果たします。条件 <InlineMath math="|q| < 1" /> があるので、無限積は収束します。有限の <InlineMath math="n" /> での値は、無限積の比としても表せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">q 二項定理</h2>
             <p className="leading-relaxed">二項級数 <InlineMath math="(1-z)^{-a}" /> にあたる公式が、基本になります。</p>
@@ -81,6 +85,8 @@ export default function QAnalogues() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed"><InlineMath math="q" /> 二項定理の証明では、両辺が同じ関数方程式を満たすことを使います。微分方程式の代わりに、<InlineMath math="z" /> を <InlineMath math="qz" /> に置き換える差分の方程式が活躍するのが、<InlineMath math="q" /> の世界の特徴です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">極限と q ガンマ関数</h2>
 
             <ContentBox type="proposition" title="Proposition 6.1-1 (超幾何級数への極限)">
@@ -104,12 +110,15 @@ export default function QAnalogues() {
             <ContentBox type="example" title="Example 6.1-3 (関数等式)">
                 <p><InlineMath math="(q^x;q)_\infty = (1-q^x)(q^{x+1};q)_\infty" /> より、<InlineMath math="\Gamma_q(x+1) = [x]_q\Gamma_q(x)" /> が成り立つ。ただし <InlineMath math="[x]_q = (1-q^x)/(1-q)" /> である。<InlineMath math="\Gamma_q(1) = 1" /> なので、<InlineMath math="\Gamma_q(n+1)" /> は階乗の <InlineMath math="q" /> 類似になる。</p>
             </ContentBox>
+            <p className="leading-relaxed">ガンマ関数の関数等式に対応して、<InlineMath math="q" /> ガンマ関数は <InlineMath math="q" /> 整数を掛ける関係を満たします。多くの公式が同じ形で成り立ち、<InlineMath math="q \to 1" /> の極限で古典的な公式に戻ります。</p>
+            <p className="leading-relaxed">組合せ論や表現論でもよく現れます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="分割数と組合せ論">
                 <p><InlineMath math="1/(q;q)_\infty" /> を <InlineMath math="q" /> で展開すると、<InlineMath math="q^n" /> の係数は整数 <InlineMath math="n" /> の分割の数になります。オイラーの恒等式やロジャーズ＝ラマヌジャン恒等式は、条件の異なる分割の個数が一致することを表しています。また <InlineMath math="q" /> が素数のべきのとき、<InlineMath math="q" /> 二項係数は有限体上の部分空間の個数を数えます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節では、超幾何関数の理論に離散的な変形があることを見ました。次節では、別の方向への拡張として、非線形の微分方程式から生まれる関数を紹介します。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

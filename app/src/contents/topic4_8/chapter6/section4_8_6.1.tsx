@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_1_2 } from '../figures/Figures';
 
 export default function PoincareMapDefinition() {
     return (
@@ -40,6 +42,10 @@ export default function PoincareMapDefinition() {
                 <BlockMath math="P(r) = \Bigl[1+(r^{-2}-1)e^{-4\pi}\Bigr]^{-1/2}" />
                 <p><InlineMath math="r = 1" /> が固定点で、<InlineMath math="P'(1) = e^{-4\pi}\approx3.5\times10^{-6}" /> である。これは、軌道が極めて速く、周期軌道 <InlineMath math="r = 1" /> に近づくことを表している。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.1-1" caption={<>リミットサイクルとポアンカレ写像。</>}>
+                <Fig6_1_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

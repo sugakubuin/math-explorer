@@ -9,6 +9,9 @@ export default function InteriorProductAndCartanFormula() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">形式のリー微分を定義から計算するには、フローを解く必要があります。公式があれば、外微分と代入という代数的な操作だけで計算できます。</p>
+            <p className="leading-relaxed">ここで鍵になるのが内部積です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">内部積</h2>
 
             <ContentBox type="definition" title="Definition 6.5-1 (内部積)">
@@ -38,6 +41,8 @@ export default function InteriorProductAndCartanFormula() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">内部積は、形式の最初の引数にベクトル場を代入する操作です。次数が1つ下がります。外微分が次数を1つ上げるので、両者を組み合わせると次数が保たれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">カルタンの公式</h2>
             <p className="leading-relaxed">まず、形式のリー微分の性質を確かめます。フローの引き戻しはウェッジ積と外微分を保つので、<InlineMath math="t" /> で微分して次を得ます。</p>
 
@@ -64,6 +69,9 @@ export default function InteriorProductAndCartanFormula() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">公式の証明は、両辺が同じ計算法則を満たし、関数とその微分の上で一致することを確かめる、という方針です。生成元の上で一致すれば、全体で一致します。</p>
+            <p className="leading-relaxed">体積形式に適用すると、流れによる体積の変化率が発散になることがわかります。発散が <InlineMath math="0" /> のベクトル場の流れは体積を保ちます。流体の非圧縮性は、この条件として表されます。このように、公式は物理的な意味を明らかにします。</p>
+
             <p className="leading-relaxed">公式を使うと、フローが体積をどう変えるかがわかります。</p>
 
             <ContentBox type="example" title="Example 6.5-2 (発散の意味)">
@@ -76,7 +84,7 @@ export default function InteriorProductAndCartanFormula() {
             <ContentBox type="remark" title="ハミルトン力学">
                 <p><InlineMath math="\mathbb{R}^2" /> の <InlineMath math="\Omega = dq \wedge dp" /> に対し、<InlineMath math="\iota_X\Omega = dH" /> で定まる <InlineMath math="X" /> がハミルトンベクトル場です。カルタンの公式から <InlineMath math="L_X\Omega = d(dH) = 0" /> となり、ハミルトン系の流れは相空間の面積を保ちます。これはリウヴィルの定理と呼ばれます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">カルタンの公式は、力学系の保存量や体積の保存を調べる基本の道具です。次章では、微分形式を多様体の上で積分します。</p>
 
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -19,6 +19,8 @@ export default function DeterminantProperties() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行列式の基本的な性質</h2>
 
             {/* Theorem 4.5-1 */}
+            <p className="leading-relaxed">行列式を定義どおりに計算すると、手間がかかります。行や列に対する操作で値がどう変わるかを知っていれば、値を追跡しながら行列を簡単な形へ直せます。最初に、行と列が対等であることを保証する定理を述べます。</p>
+
             <ContentBox type="theorem" title="Theorem 4.5-1 （転置行列の行列式）">
                 <p>
                     行列を転置しても、行列式の値は変わらない。
@@ -64,6 +66,8 @@ export default function DeterminantProperties() {
                 </p>
                 <BlockMath math="\begin{vmatrix} a & b \\ a & b \end{vmatrix} = 0" />
             </ContentBox>
+
+            <p className="leading-relaxed">同じ行がある場合に値が <InlineMath math="0" /> になることと、多重線形性を組み合わせると、大切な事実がわかります。ある行に別の行の定数倍を加えても、行列式の値は変わりません。この操作で成分を <InlineMath math="0" /> にしていくのが、計算の基本方針です。</p>
 
             {/* ──────────────────────────────
                  対角行列・三角行列
@@ -137,6 +141,8 @@ export default function DeterminantProperties() {
             </ContentBox>
 
             {/* Example 4.5-1 */}
+            <p className="leading-relaxed">積の行列式の公式は、行列式を面積や体積の拡大率と見ると理解しやすくなります。続けて2つの変換を行えば、拡大率は掛け合わされます。一方、和については同様の公式はなく、<InlineMath math="\det(A+B)" /> は一般に <InlineMath math="\det A + \det B" /> と一致しません。</p>
+
             <ContentBox type="example" title="Example 4.5-1 （性質を利用した計算）">
                 <p>次の行列式を工夫して計算せよ。</p>
                 <BlockMath math="A = \begin{pmatrix} 2024 & 2025 & 2026 \\ 2025 & 2026 & 2027 \\ 1 & 2 & 3 \end{pmatrix}" />

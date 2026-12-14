@@ -9,6 +9,8 @@ export default function PoincareLemma() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">コホモロジーは、図形を連続的に変形しても変わりません。この性質があれば、複雑な空間を、より単純な空間に置き換えて計算できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ホモトピー作用素</h2>
             <p className="leading-relaxed"><InlineMath math="i_t : M \to M \times \mathbb{R}" /> を <InlineMath math="i_t(p) = (p,t)" /> とし、<InlineMath math="\partial_t" /> を <InlineMath math="\mathbb{R}" /> 方向のベクトル場とします。</p>
 
@@ -44,6 +46,8 @@ export default function PoincareLemma() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ホモトピーで結ばれる2つの写像は、コホモロジーに同じ作用を与えます。違いは完全形式なので、類をとると消えてしまうのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレの補題</h2>
             <p className="leading-relaxed">恒等写像が定値写像に滑らかにホモトピックな多様体を、<b>滑らかに可縮</b>であるといいます。</p>
 
@@ -74,6 +78,10 @@ export default function PoincareLemma() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ポアンカレの補題は、ベクトル解析のポテンシャルの存在定理を含みます。穴のない領域では、回転が <InlineMath math="0" /> の場は勾配で書けます。</p>
+            <p className="leading-relaxed">局所的に解けることは常に保証されます。問題は、局所的な解をつなげられるかどうかです。</p>
+            <p className="leading-relaxed">この区別が、次節以降の計算の出発点になります。</p>
+
             <p className="leading-relaxed">この系で、コホモロジーを移せる例を挙げます。</p>
 
             <ContentBox type="example" title="Example 8.2-2 (直積と穴あき空間)">
@@ -84,7 +92,7 @@ export default function PoincareLemma() {
             <ContentBox type="remark" title="連続なホモトピーとの関係">
                 <p>連続なホモトピー同値でもコホモロジーは同型になります。それを示すには、連続写像を滑らかな写像で近似するホイットニーの近似定理が必要です。この定理は微分トポロジーで扱うので、本科目では滑らかなホモトピーに限って述べました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の結果で、可縮な空間の計算は完全に済みました。次節では、空間を分割して、部分の情報から全体を計算します。</p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

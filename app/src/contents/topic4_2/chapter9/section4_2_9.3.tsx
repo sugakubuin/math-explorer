@@ -9,6 +9,8 @@ export default function DifferentialsAndCanonicalDivisor() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">関数の導関数は、座標を取り替えると変化の割合が変わってしまいます。一方、積分するときの形 <InlineMath math="h(z)\,dz" /> は、座標の変換と整合します。この対象を面の上で考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有理型1形式と留数</h2>
 
             <ContentBox type="definition" title="Definition 9.3-1 (有理型1形式)">
@@ -38,6 +40,8 @@ export default function DifferentialsAndCanonicalDivisor() {
             <p className="leading-relaxed">この定理を <InlineMath math="\omega = df/f" /> に適用すると、零点と極の個数が等しいことが再び得られます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">留数定理が成り立つことがわかりました。次に、形式の零点と極の情報を除数として記録し、面の位相との関係を調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">標準除数</h2>
 
@@ -79,6 +83,8 @@ export default function DifferentialsAndCanonicalDivisor() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">標準除数の次数が種数で決まることは、解析と位相を結ぶ最初の関係です。極をもたない形式に限った空間の大きさも、種数で決まります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正則1形式の空間</h2>
             <p className="leading-relaxed">正則1形式の空間は、<InlineMath math="L(K)" /> と同じものです。</p>

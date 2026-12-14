@@ -11,6 +11,8 @@ export default function HolomorphicFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">以後の理論では、1点だけで微分できることよりも、開集合全体で微分できることが重要になります。まず1点での定義を述べ、次に開集合上の正則性を定め、最後に冪級数という豊富な例を手に入れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素微分</h2>
 
             <p>
@@ -67,6 +69,8 @@ export default function HolomorphicFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">方向によらず同じ極限になるという条件が、どれほど強いものかは、後の章で次々に明らかになります。たとえば、一度微分できるだけで何回でも微分できるようになります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正則関数</h2>
 

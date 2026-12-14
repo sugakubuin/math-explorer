@@ -25,6 +25,8 @@ export default function TaylorSeries() {
                 点 <InlineMath math="x = a" /> の近傍で、<InlineMath math="f(a)" /> の値、1次微分 <InlineMath math="f'(a)" />、2次微分 <InlineMath math="f''(a)" />…といった情報をすべて持った多項式を作ります。
             </p>
 
+            <p className="leading-relaxed">接線は、点 <InlineMath math="a" /> の近くで関数を1次式で近似したものでした。値と傾きを合わせた近似です。さらに曲がり方も合わせれば2次式、というように、合わせる導関数の次数を上げていくと、近似はよくなると期待されます。</p>
+
             <ContentBox type="definition" title="Definition 4.4-1 （テイラー多項式）">
                 <p>
                     関数 <InlineMath math="f(x)" /> が <InlineMath math="x = a" /> の周りで <InlineMath math="n" /> 回微分可能であるとき、
@@ -41,6 +43,8 @@ export default function TaylorSeries() {
             <p>
                 関数 <InlineMath math="f(x)" /> とその近似多項式 <InlineMath math="T_n(x)" /> との「誤差」を表す部分を剰余項と呼びます。
             </p>
+
+            <p className="leading-relaxed">近似は、どれくらい正しいかが分からなければ役に立ちません。次の定理は、誤差を、次の次数の導関数を使って表します。<InlineMath math="n = 0" /> の場合が平均値の定理にあたるので、テイラーの定理は、平均値の定理の拡張とみなせます。</p>
 
             <ContentBox type="theorem" title="Theorem 4.4-1 （テイラーの定理 / Taylor's Theorem）">
                 <p>
@@ -92,6 +96,8 @@ export default function TaylorSeries() {
                 </p>
                 <BlockMath math="\begin{aligned} f(x) &= \sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!} x^n \\ &= f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \dots \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">ここで注意が必要なのは、何回でも微分できる関数でも、剰余項が <InlineMath math="0" /> に収束しない場合があることです。そのため、展開できることを主張するには、剰余項の評価が欠かせません。指数関数や三角関数では、分母の階乗が急速に大きくなるので、剰余項は <InlineMath math="0" /> に収束します。</p>
 
             <ContentBox type="theorem" title="Theorem 4.4-2 （主要関数のマクローリン展開）">
                 <p>以下は、あらゆる分野で最も頻繁に現れる重要な展開公式である（カッコ内は級数が収束する <InlineMath math="x" /> の範囲）。</p>
@@ -168,6 +174,8 @@ export default function TaylorSeries() {
                     （これはロピタルの定理を3回適用するのと同じ計算を、式の展開だけで一瞬で済ませています）
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">2次の近似でも、<InlineMath math="x" /> が <InlineMath math="0" /> に近ければ、かなり正確な値が得られます。電卓やコンピュータが指数関数や三角関数の値を計算するときにも、多項式による近似が土台の1つになっています。これで、級数の章は終わりです。次の章からは、変数が2つ以上ある関数を扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

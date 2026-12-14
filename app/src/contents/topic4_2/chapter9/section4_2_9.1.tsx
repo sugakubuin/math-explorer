@@ -7,7 +7,11 @@ export default function MeromorphicFunctionsAndDivisors() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">コンパクトリーマン面の上には、定数でない正則関数がありません。そこで有理型関数を調べます。基本的な問いは「指定した場所に零点と極をもつ関数はあるか」です。本節では、零点と極の情報を記録する除数という道具を導入します。</p>
 
+            <p className="leading-relaxed">言葉の準備が中心の節ですが、球面とトーラスの例で、問いの答えが面によって違うことを早くも確認します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">平面の有理関数は、零点と極を指定すれば定数倍を除いて決まりました。一般のリーマン面でも同じ問いを立てられますが、答えは面の形によって変わります。まず、問いを正確に述べる言葉を整えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">有理型関数体と位数</h2>
             <p className="leading-relaxed">以下、<InlineMath math="X" /> をコンパクトリーマン面とし、<InlineMath math="X" /> 上の有理型関数全体を <InlineMath math="\mathcal{M}(X)" /> と書きます。一致の定理より、恒等的に <InlineMath math="0" /> でない関数の零点は孤立するので、<InlineMath math="\mathcal{M}(X)" /> は体です。</p>
@@ -24,6 +28,8 @@ export default function MeromorphicFunctionsAndDivisors() {
             <p className="leading-relaxed">位数は座標の取り方によりません。座標変換 <InlineMath math="z = h(w)" />、<InlineMath math="h'(0) \ne 0" /> は最初の項の次数を変えないからです。また <InlineMath math="\mathrm{ord}_p(fg) = \mathrm{ord}_pf + \mathrm{ord}_pg" /> と <InlineMath math="\mathrm{ord}_p(f+g) \ge \min(\mathrm{ord}_pf, \mathrm{ord}_pg)" /> が成り立ちます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">各点での位数という局所的な量が定まりました。関数の大域的な性質を調べるには、すべての点の位数をまとめて記録する必要があります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">除数</h2>
 
@@ -86,7 +92,7 @@ export default function MeromorphicFunctionsAndDivisors() {
             <ContentBox type="remark" title="数論との対応">
                 <p>除数の考えは、整数環のイデアルの素因数分解とそっくりです。点が素イデアルに、主除数が単項イデアルに、ピカール群がイデアル類群に対応します。有限体上の代数曲線では、この類似が定理の移植を可能にし、リーマン予想の類似がヴェイユによって証明されました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">零点と極の情報を除数にまとめると、関数の存在の問題を代数的に扱えます。次節では、条件を不等式に緩めて、関数の空間の大きさを調べます。</p>
 
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

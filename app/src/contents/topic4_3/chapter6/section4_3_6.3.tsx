@@ -9,6 +9,8 @@ export default function ModularTransformationOfTheta() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed"><InlineMath math="\tau = it" /> で <InlineMath math="t" /> が小さいと、<InlineMath math="q" /> は <InlineMath math="1" /> に近く、級数の収束は遅くなります。ところが <InlineMath math="-1/\tau = i/t" /> では、対応する <InlineMath math="q" /> は非常に小さくなります。変換公式は、遅い級数を速い級数に取り替える道具です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアソンの和公式</h2>
             <p className="leading-relaxed">証明の道具は、関数の整数点での和を、積分の値を係数とする級数に書き換える公式です。係数に現れる <InlineMath math="\hat{f}" /> はフーリエ変換と呼ばれますが、ここでは定義の積分だけを使います。</p>
 
@@ -36,6 +38,8 @@ export default function ModularTransformationOfTheta() {
             <p className="leading-relaxed">右辺はテータ関数 <InlineMath math="\theta_3(x, it)" /> そのものです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ガウス関数は、フーリエ変換してもガウス関数になるという特別な性質をもちます。この性質があるので、和公式の両辺が同じ形の級数になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">変換公式</h2>
             <p className="leading-relaxed">以下、<InlineMath math="\sqrt{-i\tau}" /> は、<InlineMath math="\tau = it" /> のとき <InlineMath math="\sqrt{t} > 0" /> となる分枝とします。</p>
@@ -66,6 +70,8 @@ export default function ModularTransformationOfTheta() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">4つの関数は、この変換で互いに入れ替わります。どれがどれに移るかは、零点である半周期が、基底の取り替えでどう入れ替わるかに対応しています。係数 <InlineMath math="A" /> はすべてに共通なので、比をとると打ち消し合います。</p>
+
             <p className="leading-relaxed"><InlineMath math="\tau" /> を <InlineMath math="\tau + 1" /> にする変換は、級数からすぐにわかります。</p>
 
             <ContentBox type="proposition" title="Proposition 6.3-1 (平行移動の変換)">
@@ -84,6 +90,8 @@ export default function ModularTransformationOfTheta() {
             <ContentBox type="example" title="Example 6.3-2 (収束の加速)">
                 <p><InlineMath math="v = 0" />、<InlineMath math="\tau = it" /> とすると <InlineMath math="\theta_3(0, i/t) = \sqrt{t}\,\theta_3(0, it)" /> である。<InlineMath math="t = 0.01" /> では右辺の級数は多数の項が必要だが、左辺は <InlineMath math="1 + 2e^{-100\pi} + \cdots" /> で、<InlineMath math="\theta_3(0, 0.01i) \approx 10" /> とわかる。</p>
             </ContentBox>
+            <p className="leading-relaxed">分枝の選び方には注意が必要です。平方根の符号を誤ると、公式全体の符号が変わります。虚軸上で正の値になる分枝を基準にし、そこから解析的に延長すると考えれば、迷うことはありません。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ゼータ関数の関数等式">

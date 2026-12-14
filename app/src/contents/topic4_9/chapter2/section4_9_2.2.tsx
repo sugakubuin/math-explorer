@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_3 } from '../figures/Figures';
 
 export default function ChainComplexesAndBoundaryOperators() {
     return (
@@ -61,6 +63,10 @@ export default function ChainComplexesAndBoundaryOperators() {
             <ContentBox type="example" title="Example 2.2-3 (境界作用素の計算)">
                 <p><InlineMath math="\partial_1[v_0, v_1] = v_1 - v_0" />、<InlineMath math="\partial_2[v_0, v_1, v_2] = [v_1, v_2] - [v_0, v_2] + [v_0, v_1]" /> である。Example 2.2-2 の1チェイン <InlineMath math="z = [v_0, v_1] + [v_1, v_2] - [v_0, v_2]" /> では、<InlineMath math="\partial_1 z = (v_1 - v_0) + (v_2 - v_1) - (v_2 - v_0) = 0" /> となり、<InlineMath math="z" /> は、境界のない閉じた道を表す。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>2 単体の境界とサイクル。</>}>
+                <Fig2_2_3 />
+            </Figure>
 
             <p className="leading-relaxed">境界作用素が、向きの取り方によらず定まること（すなわち、チェイン群の関係式と整合すること）を、確認しておきます。</p>
 

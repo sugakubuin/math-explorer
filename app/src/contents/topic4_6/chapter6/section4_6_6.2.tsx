@@ -9,6 +9,9 @@ export default function WedgeProduct() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2本の辺の作る平行四辺形の面積は、2つの方向の情報を同時に使って決まります。1次の形式を掛け合わせて、このような量を作るのがウェッジ積です。</p>
+            <p className="leading-relaxed">積の順序を入れ替えたときの符号の変化と、ベクトルを代入したときの値の計算が要点になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ウェッジ積の定義</h2>
 
             <ContentBox type="definition" title="Definition 6.2-1 (ウェッジ積)">
@@ -36,6 +39,9 @@ export default function WedgeProduct() {
                 </div>
             </ContentBox>
             <p className="leading-relaxed">とくに奇数次の形式は <InlineMath math="\omega \wedge \omega = 0" /> です。偶数次ではそうとは限りません。</p>
+            <p className="leading-relaxed">奇数次の形式どうしは、順序を入れ替えると符号が変わります。一方、少なくとも片方が偶数次であれば、交換できます。次数の積の偶奇で符号が決まると覚えてください。</p>
+            <p className="leading-relaxed">具体的な計算では、同じ <InlineMath math="dx^i" /> が2回現れる項を消し、残った項を添字の小さい順に並べ替えます。並べ替えのたびに符号が変わることに注意します。</p>
+
             <p className="leading-relaxed">次数が偶数の場合の例を挙げます。</p>
 
             <ContentBox type="example" title="Example 6.2-2 (平方が零でない2次形式)">
@@ -45,6 +51,9 @@ export default function WedgeProduct() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">値の公式は、行列式に似た形をしています。実際、1次形式をいくつか掛けた形式の値は、各形式に各ベクトルを代入した値を並べた行列の行列式になります。</p>
+            <p className="leading-relaxed">代入の公式を使うと、基底の形式の値が <InlineMath math="0" /> か <InlineMath math="\pm 1" /> になることも確かめられます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">交代形式としての値</h2>
             <p className="leading-relaxed">ベクトルを代入した値は、順列にわたる和で書けます。</p>
@@ -71,7 +80,7 @@ export default function WedgeProduct() {
             <ContentBox type="remark" title="ベクトル積との関係">
                 <p><InlineMath math="\mathbb{R}^3" /> で1次形式を成分ベクトルと同一視すると、2つの1次形式のウェッジ積の成分は、ベクトル積の成分に一致します。ベクトル積が3次元でしか定義できないのに対し、ウェッジ積はすべての次元で使えます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ウェッジ積により、微分形式の全体は次数をもつ代数になりました。次節では、次数を1つ上げる微分の操作を導入します。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

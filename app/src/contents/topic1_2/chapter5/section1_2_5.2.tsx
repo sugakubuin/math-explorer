@@ -21,6 +21,8 @@ export default function PartialDerivatives() {
                 幾何学的には、曲面 <InlineMath math="z = f(x, y)" /> を <InlineMath math="y" /> が一定（つまり <InlineMath math="x" /> 軸と平行な平面）で切断した切り口の曲線の「接線の傾き」を求める操作です。
             </p>
 
+            <p className="leading-relaxed">新しい計算の技術は要りません。動かさない変数を、定数だと思って扱えば、1変数の微分の公式がそのまま使えます。記号を <InlineMath math="d" /> ではなく <InlineMath math="\partial" /> にするのは、ほかの変数を固定して微分していることを区別するためです。</p>
+
             <ContentBox type="definition" title="Definition 5.2-1 （偏導関数 / Partial Derivative）">
                 <p>
                     2変数関数 <InlineMath math="z = f(x, y)" /> について、<InlineMath math="y" /> を定数とみなして <InlineMath math="x" /> だけで微分したものを、<InlineMath math="f" /> の <strong><InlineMath math="x" /> に関する偏導関数</strong> といい、以下のように表す：
@@ -51,6 +53,8 @@ export default function PartialDerivatives() {
                     </li>
                 </ul>
             </ContentBox>
+
+            <p className="leading-relaxed">同じ関数でも、どの変数で微分するかによって、結果は違います。合成関数の形をしている項では、固定した変数が、内側の関数の導関数として外に出てくることに注意してください。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -92,6 +96,8 @@ export default function PartialDerivatives() {
                 一見すると <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> は異なる関数になりそうですが、微分の順序は（多くの一般的な関数において）交換可能であることが保証されています。
             </p>
 
+            <p className="leading-relaxed">この保証には、条件が必要です。定理は、2つの混合偏導関数が連続であることを仮定しています。多項式や指数関数、三角関数を組み合わせた関数は、定義される範囲でこの条件を満たすので、通常の計算では順序を気にしなくてかまいません。</p>
+
             <ContentBox type="theorem" title="Theorem 5.2-1 （シュワルツの定理 / Schwarz's Theorem）">
                 <p>
                     関数 <InlineMath math="f(x, y)" /> の混合偏導関数 <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> が連続であるならば、両者は等しい：
@@ -114,6 +120,8 @@ export default function PartialDerivatives() {
                 <BlockMath math="\begin{aligned} f_y &= 2x^3 y \\ f_{yx} &= \frac{\partial}{\partial x}(2x^3 y) = 6x^2 y \end{aligned}" />
                 <p>確かに一致する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">順序を入れ替えられることは、計算の上でも役に立ちます。一方の順序では計算が長くなる場合に、簡単な方を先に微分すればよいからです。また、2通りの順序で計算して一致することを確かめれば、検算にもなります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

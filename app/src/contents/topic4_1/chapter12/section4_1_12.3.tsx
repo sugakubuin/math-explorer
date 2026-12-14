@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig12_3_3 } from '../figures/Figures';
 
 export default function LumerPhillipsTheorem() {
     return (
@@ -60,6 +62,10 @@ export default function LumerPhillipsTheorem() {
             <ContentBox type="example" title="Example 12.3-3 (輸送半群)">
                 <p>Example 12.3-2 の <InlineMath math="A" /> では、<InlineMath math="(1 - A)u = u + u' = f" /> は <InlineMath math="\displaystyle u(x) = \int_0^xe^{-(x-s)}f(s)\,ds" /> で解け、<InlineMath math="u \in D(A)" /> である。よって <InlineMath math="A" /> は縮小半群を生成する。実際、半群は <InlineMath math="x \ge t" /> で <InlineMath math="f(x-t)" />、<InlineMath math="x < t" /> で <InlineMath math="0" /> となる右への平行移動である。</p>
             </ContentBox>
+
+            <Figure label="Figure 12.3-1" caption={<>輸送半群：右への平行移動。</>}>
+                <Fig12_3_3 />
+            </Figure>
             <p className="leading-relaxed">境界条件を忘れると、値域条件ではなく散逸性が崩れます。</p>
 
             <ContentBox type="example" title="Example 12.3-4 (境界条件の役割)">

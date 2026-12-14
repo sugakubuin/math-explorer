@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function BiconjugateAndClosedConvexHull() {
     return (
@@ -8,6 +10,9 @@ export default function BiconjugateAndClosedConvexHull() {
             <p className="leading-relaxed">共役を2回とると、もとの関数に戻るでしょうか。得られるのは、もとの関数の下にある最大の閉凸関数です。分離定理が、この結果を支えています。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">1回の共役で、関数は傾きの世界に移りました。もう一度同じ操作を行うと、点の世界に戻ります。このとき、もとの情報がどれだけ残っているかが問題になります。</p>
+            <p className="leading-relaxed">一般には、もとの関数より小さいか等しい関数が得られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">双共役</h2>
 
@@ -19,9 +24,15 @@ export default function BiconjugateAndClosedConvexHull() {
             <ContentBox type="example" title="Example 5.3-1 (2つの谷をもつ関数)">
                 <p><InlineMath math="f(x) = (x^2 - 1)^2" /> に対し、<InlineMath math="[-1,1]" /> で <InlineMath math="0" />、外で <InlineMath math="f" /> と等しい関数を <InlineMath math="h" /> とする。<InlineMath math="h'" /> は連続な単調非減少関数なので、<InlineMath math="h" /> は凸で <InlineMath math="f" /> 以下である。また <InlineMath math="f" /> 以下の凸関数 <InlineMath math="g" /> は <InlineMath math="g(\pm1) \le 0" /> を満たすので、<InlineMath math="[-1,1]" /> で <InlineMath math="0" /> 以下である。よって <InlineMath math="h" /> は最大の凸下界で、Theorem 5.3-1 より <InlineMath math="f^{**} = h" /> となる。2つの谷の底を結ぶ線分で、くぼみが埋められる。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>2 つの谷をもつ関数とその双共役。</>}>
+                <Fig5_3_1 />
+            </Figure>
             <p className="leading-relaxed">ヤング＝フェンシェルの不等式から <InlineMath math="f^{**} \le f" /> です。また定義より、<InlineMath math="f^{**}" /> は <InlineMath math="f" /> の下にあるアフィン関数全体の上限です。傾き <InlineMath math="y" /> のアフィン下界の中で最大のものが <InlineMath math="\langle \cdot, y\rangle - f^*(y)" /> だからです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">具体例では、2つの谷の間の山が削られて、平らな部分に置き換わりました。下から支える直線では、へこんだ部分の形を再現できないためです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">閉凸関数はアフィン下界の上限</h2>
             <p className="leading-relaxed">鍵となるのは、閉真凸関数がアフィン下界で復元できることです。</p>
@@ -40,6 +51,9 @@ export default function BiconjugateAndClosedConvexHull() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">補題の内容は、エピグラフが閉凸集合なら、それを含む半空間の共通部分になるという事実の関数版です。垂直な超平面を避けるところに、技術的な注意が必要になります。</p>
+            <p className="leading-relaxed">この事実は、非凸な目的関数を解析するときの出発点にもなります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最大の閉凸下界</h2>
             <p className="leading-relaxed">これで、双共役の正体がわかります。</p>
@@ -66,7 +80,7 @@ export default function BiconjugateAndClosedConvexHull() {
             <ContentBox type="remark" title="アフィン下界がない場合">
                 <p><InlineMath math="f(x) = -x^2" /> のようにアフィン下界がない関数では、<InlineMath math="f^* \equiv +\infty" /> となり、<InlineMath math="f^{**} \equiv -\infty" /> です。この場合も、下にある閉凸関数が <InlineMath math="-\infty" /> しかないという意味で、結果は整合しています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">双共役は、非凸な問題を凸な問題で下から近似するときの基準を与えます。次節では、もとの関数が完全に復元される条件と、その帰結をまとめます。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function ExtremePointsAndMinkowskiWeyl() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">集合を小さな情報で表せれば、理論にも計算にも役立ちます。端点は、他の2点の中点としては書けない点です。つまり、それ以上分解できない、集合の角にあたる点です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">端点と面</h2>
 
             <ContentBox type="definition" title="Definition 2.4-1 (端点・面)">
@@ -35,6 +37,8 @@ export default function ExtremePointsAndMinkowskiWeyl() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定理の仮定のうち、コンパクト性は欠かせません。半平面には端点がなく、開いた円板にも端点がありません。有界でない集合では、点のほかに、伸びていく方向の情報が必要になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">多面体の端点</h2>
             <p className="leading-relaxed">多面体では、端点は有限個です。点 <InlineMath math="x" /> で等号が成り立つ制約を、有効な制約といいます。</p>
 
@@ -55,6 +59,8 @@ export default function ExtremePointsAndMinkowskiWeyl() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">単体の端点が単位ベクトルであることは、確率分布の言葉では、1つの事象に確率が集中した分布が最も基本的だという意味です。どの分布も、それらの混合として表されます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ミンコフスキー＝ワイルの定理</h2>
             <p className="leading-relaxed">多面体は不等式で定義しました。点と方向で生成する表示と同値であることを示します。鍵は、変数を1つずつ消去する方法です。</p>

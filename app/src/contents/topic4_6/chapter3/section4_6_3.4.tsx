@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_4_1 } from '../figures/Figures';
 
 export default function RegularValueTheorem() {
     return (
@@ -8,6 +10,9 @@ export default function RegularValueTheorem() {
             <p className="leading-relaxed">球面は <InlineMath math="x^2 + y^2 + z^2 = 1" /> という方程式で定まります。方程式の解の全体がいつ多様体になるかを与えるのが、正則値定理です。多くの多様体はこの方法で構成されます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">未知数が <InlineMath math="m" /> 個で方程式が <InlineMath math="n" /> 本あれば、解の集合の次元は <InlineMath math="m - n" /> と期待されます。この期待が正しくなるための条件が、各解において方程式が独立であることです。</p>
+            <p className="leading-relaxed">この独立性を、微分が全射であるという形で述べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正則値</h2>
 
@@ -19,7 +24,13 @@ export default function RegularValueTheorem() {
                 <p><InlineMath math="f(x,y,z) = x^2 + y^2 + z^2" /> の微分は <InlineMath math="(2x,2y,2z)" /> で、原点以外で全射である。よって <InlineMath math="0" /> 以外の実数は正則値で、<InlineMath math="0" /> は臨界値である。逆像が空である負の数も正則値とする。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.4-1" caption={<>高さ関数の正則値と臨界値。</>}>
+                <Fig3_4_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">正則値の条件は、逆像のすべての点で微分が全射であることを要求します。逆像が空の値は、条件を調べる点がないので、自動的に正則値になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正則値定理</h2>
 
@@ -49,6 +60,8 @@ export default function RegularValueTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">直交群の例では、方程式の本数を数え違えないように、値域を対称行列の空間にとります。値域を全行列にすると、微分が全射にならず、定理が使えません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">仮定が必要な理由</h2>
             <p className="leading-relaxed">臨界値の逆像は、多様体になることもならないこともあります。</p>
 
@@ -60,7 +73,7 @@ export default function RegularValueTheorem() {
             <ContentBox type="remark" title="臨界値は少ない">
                 <p>滑らかな写像の臨界値の集合は、測度が <InlineMath math="0" /> です（サードの定理）。したがって「ほとんどすべての」値の逆像は部分多様体になります。この定理と、その横断性への応用は微分トポロジーで扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">正則値定理は、多様体の例を大量に作り出す方法です。次章では、各点の接ベクトルをまとめたベクトル場を調べます。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

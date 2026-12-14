@@ -9,6 +9,8 @@ export default function ConjugateExamples() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">共役を定義から求めるときは、内積と関数の差を最大化します。<InlineMath math="f" /> が微分可能な凸関数ならば、導関数が傾きに等しい点を探せばよいことになります。解がない傾きでは、値が無限大になることもあります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">2次関数と指数関数</h2>
 
             <ContentBox type="example" title="Example 5.2-1 (正定値2次関数)">
@@ -22,6 +24,8 @@ export default function ConjugateExamples() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">指数関数の例では、共役の定義域が非負の実数に限られ、対数を含む式になりました。この形は、情報理論のエントロピーに現れるものと同じです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">指示関数とノルム</h2>
             <p className="leading-relaxed">Proposition 3.4-3 より <InlineMath math="\delta_C^* = \sigma_C" /> です。とくに錐 <InlineMath math="K" /> では、次の対称な関係になります。</p>
@@ -57,6 +61,8 @@ export default function ConjugateExamples() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ノルムの共役が指示関数になるのは、ノルムが正の斉次性をもつためです。内積がノルムを上回る向きがあれば、何倍にも伸ばすことで差はいくらでも大きくなります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">計算規則</h2>
             <p className="leading-relaxed">平行移動や定数倍の効果は、定義の中で変数を取り替えれば求まります。</p>
 
@@ -77,6 +83,8 @@ export default function ConjugateExamples() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">計算規則を使うときは、操作の順序に注意してください。平行移動は共役の側では1次関数の加算になり、定数倍は傾きの尺度の変更になります。このように、点の側の操作が傾きの側の別の操作に対応することを意識すると、公式を間違えにくくなります。</p>
+
             <p className="leading-relaxed">平行移動の規則を使った例です。</p>
 
             <ContentBox type="example" title="Example 5.2-5 (中心をずらした2次関数)">
@@ -89,7 +97,7 @@ export default function ConjugateExamples() {
             <ContentBox type="remark" title="共役の表は双対問題の辞書">
                 <p>Chapter 6 の双対問題は、目的関数の各部分を共役に置き換えて作ります。したがって、共役の表をもっていれば、双対問題は機械的に書き下せます。共役が計算しにくい関数は、より簡単な関数の合成に分解するのが定石です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">基本の関数の共役と計算規則を組み合わせると、多くの目的関数の共役が得られます。次節では、共役を2回とったときに何が起こるかを調べます。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

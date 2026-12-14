@@ -11,6 +11,8 @@ export default function WaveUniqueness() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">微分方程式の問題が物理現象の模型として意味をもつには、解があるだけでは不十分です。解がただ1つに定まり、測定の誤差程度の違いが結果を大きく変えないことが必要です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一意性定理</h2>
 
             <p className="leading-relaxed">
@@ -27,6 +29,8 @@ export default function WaveUniqueness() {
                 <p>である（<InlineMath math="w(x, 0) = 0" /> から <InlineMath math="w_x(x, 0) = 0" />）。被積分関数は連続で 0 以上なので、<InlineMath math="w_t = w_x = 0" /> がすべての点で成り立つ。よって <InlineMath math="w" /> は定数で、<InlineMath math="w(x, 0) = 0" /> から <InlineMath math="w = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">境界条件の違いは、証明の中の境界の項にだけ現れます。</p>
 
             <p className="leading-relaxed">
                 同じ議論は、境界項が消える他の境界条件にも使えます。
@@ -45,6 +49,8 @@ export default function WaveUniqueness() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">解が1つに定まることがわかったので、次は初期値をわずかに変えた場合を考えます。同じ量を使って、差がどれだけ広がりうるかを見積もります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">連続依存性と適切問題</h2>
 
@@ -67,6 +73,8 @@ export default function WaveUniqueness() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">評価の式は、差が時間の経過とともに急激に大きくなることはないと述べています。</p>
+
             <p className="leading-relaxed">
                 具体的な摂動で、評価がどの程度の精度かを確かめます。
             </p>
@@ -76,6 +84,8 @@ export default function WaveUniqueness() {
                 <BlockMath math="E_w(0) = \frac{c^2}{2}\int_0^L\frac{\varepsilon^2\pi^2}{L^2}\cos^2\frac{\pi x}{L}\,dx = \frac{c^2\varepsilon^2\pi^2}{4L}" />
                 <p>なので、Proposition 6.4-1 の右辺は <InlineMath math="\frac{\sqrt{2L}}{c}\cdot\frac{c\varepsilon\pi}{2\sqrt{L}} = \frac{\pi\varepsilon}{\sqrt{2}} \approx 2.22\varepsilon" /> である。評価は実際の値 <InlineMath math="\varepsilon" /> の約 2.2 倍で、確かに上から抑えている。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">エネルギーという1つの量を追うだけで、解の式を使わずに重要な性質が得られました。この方法は、解を具体的に書けない方程式でも有効です。</p>
 
             <p className="leading-relaxed">
                 以上で、有限な弦の問題について適切性の 3 条件がそろいました。

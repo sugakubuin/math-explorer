@@ -11,6 +11,8 @@ export default function LimitsAndContinuity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">この節で準備する事柄は、以後の章の証明で繰り返し使います。とくに、級数の絶対収束と一様収束は、冪級数を項ごとに微分したり積分したりしてよいことを保証する根拠になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">複素数列と級数</h2>
 
             <p>
@@ -124,6 +126,8 @@ export default function LimitsAndContinuity() {
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">平面上の極限では、近づく方向や経路が無数にあります。どの近づき方でも同じ値になって初めて、極限が存在するといいます。この厳しさが、次節で定義する複素微分の性質を生み出します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一様収束</h2>
 

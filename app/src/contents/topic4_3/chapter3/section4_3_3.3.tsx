@@ -7,7 +7,11 @@ export default function LaurentExpansionAndInvariants() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed"><InlineMath math="\wp" /> を原点のまわりで展開すると、係数に格子全体にわたる和が現れます。この和は格子の形を測る量で、アイゼンシュタイン級数と呼ばれます。</p>
 
+            <p className="leading-relaxed">係数に名前を付け、格子を変えたときの変化と、特別な格子の場合を順に見ます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed"><InlineMath math="\wp" /> は原点に2位の極をもつので、その近くでは <InlineMath math="z^{-2}" /> に小さな補正が加わった形をしています。補正の係数は、格子のすべての点の情報を含んでいます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アイゼンシュタイン級数</h2>
 
@@ -20,6 +24,8 @@ export default function LaurentExpansionAndInvariants() {
                 <p>同じ級数を奇数の指数で作ると、<InlineMath math="\omega" /> と <InlineMath math="-\omega" /> の項が打ち消し合って <InlineMath math="0" /> になる。そのため、偶数の指数だけを考える。収束は Lemma 3.1-1 による。</p>
             </ContentBox>
             <p className="leading-relaxed">これらの級数が、<InlineMath math="\wp" /> のローラン係数です。</p>
+
+            <p className="leading-relaxed">展開に現れるのは偶数次の項だけです。これは <InlineMath math="\wp" /> が偶関数であることと対応しています。係数の級数は指数が3以上なので、どれも絶対収束します。</p>
 
             <ContentBox type="theorem" title="Theorem 3.3-1 (ローラン展開)">
                 <p><InlineMath math="\displaystyle r = \min_{\omega \ne 0}|\omega|" /> とすると、<InlineMath math="0 < |z| < r" /> で次が成り立つ。</p>
@@ -36,6 +42,8 @@ export default function LaurentExpansionAndInvariants() {
             </ContentBox>
             <p className="leading-relaxed">はじめの2つの係数に、慣用の定数をつけて名前を与えます。</p>
 
+            <p className="leading-relaxed">2つの定数は、格子を与えれば級数として決まります。逆に、この2つの定数が格子をどこまで決定するかは、後の章の重要な問題です。</p>
+
             <ContentBox type="definition" title={<span>Definition 3.3-2 (不変量 <InlineMath math="g_2, g_3" />)</span>}>
                 <p>次の2つの数を、格子 <InlineMath math="\Lambda" /> の<b>不変量</b>という。</p>
                 <BlockMath math="g_2 = 60\,G_4, \quad g_3 = 140\,G_6" />
@@ -48,6 +56,8 @@ export default function LaurentExpansionAndInvariants() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">係数は格子の関数とみることができます。格子を回転させたり拡大したりしたときの変化を調べると、特別な格子の性質がわかります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">同次性と対称性</h2>
             <p className="leading-relaxed">格子を拡大・回転すると、不変量は決まった重さで変化します。</p>
@@ -70,6 +80,8 @@ export default function LaurentExpansionAndInvariants() {
             </ContentBox>
             <p className="leading-relaxed">長方形の格子では、値は実数になります。</p>
 
+            <p className="leading-relaxed">係数が実数であれば、実軸上で関数の値も実数になります。このため、長方形の格子では、グラフを描いて様子を調べることができます。</p>
+
             <ContentBox type="proposition" title="Proposition 3.3-2 (実の格子)">
                 <p>格子が複素共役で不変、すなわち <InlineMath math="\overline{\Lambda} = \Lambda" /> なら、<InlineMath math="g_2, g_3" /> は実数である。</p>
             </ContentBox>
@@ -85,7 +97,7 @@ export default function LaurentExpansionAndInvariants() {
             <ContentBox type="remark" title="重さという考え方">
                 <p><InlineMath math="G_{2k}" /> を <InlineMath math="\tau" /> の関数とみると、基底の取り替えに対して決まった因子で変換されます。このような正則関数をモジュラー形式といい、<InlineMath math="2k" /> をその重さといいます。第8章で入口を紹介し、モジュラー形式で本格的に扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ローラン展開の係数は、格子の形を数値として取り出す道具でした。とくに最初の2つが重要であることは、次節の微分方程式で明らかになります。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

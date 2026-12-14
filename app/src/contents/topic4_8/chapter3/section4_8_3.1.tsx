@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_1_2 } from '../figures/Figures';
 
 export default function LinearSystemsReorganized() {
     return (
@@ -49,6 +51,11 @@ export default function LinearSystemsReorganized() {
             <ContentBox type="example" title="Example 3.1-2 (2次元の分類)">
                 <p>2次元で、固有値が <InlineMath math="\lambda_1,\lambda_2" /> の双曲型の行列は、次の3つに分かれる。両方の実部が負なら <InlineMath math="E^s = \mathbb{R}^2" />（沈点・安定結節点または安定渦状点）、両方が正なら <InlineMath math="E^u = \mathbb{R}^2" />（湧点）、実部が異符号なら <InlineMath math="\dim E^s = \dim E^u = 1" />（鞍点）である。たとえば <InlineMath math="A = \mathrm{diag}(-1,1)" /> は鞍点で、<InlineMath math="E^s = \mathrm{span}\{e_1\}" />、<InlineMath math="E^u = \mathrm{span}\{e_2\}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.1-1" caption={<>2 次元の双曲型線形系の相図。</>}>
+                <Fig3_1_2 />
+            </Figure>
+
             <p className="leading-relaxed">固有値が複素数や重複する場合でも、安定な系は、すべて同じ型の流れに共役であることを示すために、軌道に沿って単調に減少するノルムを作ります。</p>
 
             <ContentBox type="lemma" title="Lemma 3.1-1 (適合ノルム)">

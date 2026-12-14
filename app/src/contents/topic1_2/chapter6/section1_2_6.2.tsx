@@ -5,10 +5,7 @@ import 'katex/dist/katex.min.css';
 export default function TripleIntegrals() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p>
-                二重積分は「面積分」とも呼ばれますが、変数をもう1つ増やして空間における「体積積分」を考えます。
-                これが<strong>三重積分 (Triple Integral)</strong> です。空間内の密度分布から全体の質量を計算するような物理的応用に非常に役立ちます。
-            </p>
+            <p className="leading-relaxed">変数をもう1つ増やして、空間の領域の上で関数を足し合わせることを考えます。これが三重積分（Triple Integral）です。空間内の密度の分布から全体の質量を求めるなど、物理的な応用で重要な役割を果たします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -20,6 +17,8 @@ export default function TripleIntegrals() {
             <p>
                 二重積分のときと同様に、領域を細かく分割してリーマン和を構成します。
             </p>
+
+            <p className="leading-relaxed">定義の作り方は、これまでと変わりません。領域を小さな直方体に分け、各部分の代表点での値に体積を掛けて足し合わせ、分割を細かくします。関数の値がつねに <InlineMath math="1" /> であれば、得られる和は領域の体積そのものに近づきます。</p>
 
             <ContentBox type="definition" title="Definition 6.2-1 （三重積分）">
                 <p>
@@ -52,6 +51,8 @@ export default function TripleIntegrals() {
                 </ul>
             </ContentBox>
 
+            <p className="leading-relaxed">定義のとおりに和の極限を計算することは、ほとんどの場合、現実的ではありません。そこで、二重積分の場合と同じように、1変数の積分の繰り返しに直します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -62,6 +63,8 @@ export default function TripleIntegrals() {
             <p>
                 二重積分と同じように、三重積分も1変数の積分を3回繰り返すことで計算します。これもフビニの定理の拡張です。
             </p>
+
+            <p className="leading-relaxed">積分の順序を決めるには、領域をどの方向に貫くかを考えます。<InlineMath math="z" /> の方向に直線を引くと、直線は下の面から入り、上の面から出ていきます。この2つの面が内側の積分の区間になり、残りの2変数は、領域を <InlineMath math="xy" /> 平面に落とした影の上を動きます。</p>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 （三重積分のフビニの定理・累次積分）">
                 <p>
@@ -92,6 +95,8 @@ export default function TripleIntegrals() {
                 <BlockMath math="\int_0^1 \left( x + \frac{1}{2} \right) \, dx = \left[ \frac{1}{2}x^2 + \frac{1}{2}x \right]_0^1 = \frac{1}{2} + \frac{1}{2} = 1" />
                 <p>したがって、この三重積分の値は <InlineMath math="1" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この計算では、内側の積分から順に、外側の変数を定数とみなして実行しました。内側の積分の区間には、外側の変数が含まれてもかまいませんが、外側の区間には、内側の変数が現れてはいけません。最後の結果が定数になることは、立式の確かめになります。同じ考え方は、変数が4つ以上の積分にも、そのまま通用します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

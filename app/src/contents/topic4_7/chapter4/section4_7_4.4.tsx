@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_2 } from '../figures/Figures';
 
 export default function CurvatureLocalGeometry() {
     return (
@@ -65,6 +67,10 @@ export default function CurvatureLocalGeometry() {
             <ContentBox type="example" title="Example 4.4-2 (球面の共役点)">
                 <p><InlineMath math="S^n" /> の単位速さの測地線 <InlineMath math="\gamma" /> に沿って、Example 4.4-1 の <InlineMath math="J = \sin t\,E" /> は、<InlineMath math="t = \pi" /> で <InlineMath math="0" /> になる。よって <InlineMath math="\gamma(\pi)" /> は <InlineMath math="\gamma(0)" /> の共役点で、実際に、出発点の対蹠点にあたる。一方、<InlineMath math="\mathbb{R}^n" /> では、<InlineMath math="J(0) = 0" /> のヤコビ場は <InlineMath math="tE" /> の形で、<InlineMath math="t > 0" /> でゼロにならないので、共役点はない。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<>球面の共役点。</>}>
+                <Fig4_4_2 />
+            </Figure>
             <p className="leading-relaxed">共役点は、指数写像の特異点として特徴づけられます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.4-2 (ヤコビ場と指数写像)">

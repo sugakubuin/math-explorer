@@ -19,6 +19,8 @@ export default function ElementaryRowOperations() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行基本変形</h2>
 
             {/* Definition 3.2-1 */}
+            <p className="leading-relaxed">中学校で学んだ加減法では、式を何倍かしたり、ある式に別の式を加えたりして、文字を消去しました。拡大係数行列の上では、これは行に対する操作になります。許される操作を3種類にしぼって定義します。</p>
+
             <ContentBox type="definition" title="Definition 3.2-1 （行基本変形）">
                 <p>
                     行列の行に対して行う以下の3種類の操作を<strong>行基本変形</strong>（elementary row operations）という。
@@ -84,6 +86,8 @@ export default function ElementaryRowOperations() {
             {/* ──────────────────────────────
                  階段行列
             ────────────────────────────── */}
+            <p className="leading-relaxed">3種類の操作は、どれも逆向きの操作で元に戻せます。入れ替えは同じ入れ替えをもう一度行い、定数倍は逆数を掛け、定数倍を加える操作は同じ量を引きます。元に戻せることが、解の集合が変わらない理由です。掛ける定数を <InlineMath math="0" /> にできないのも、戻せなくなるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">階段行列</h2>
 
             <p>
@@ -91,6 +95,8 @@ export default function ElementaryRowOperations() {
             </p>
 
             {/* Definition 3.2-2 */}
+            <p className="leading-relaxed">次に、どこまで書き換えれば解が読み取れるのかを定めます。目標は、各行で最初に現れる <InlineMath math="0" /> でない成分が、下の行ほど右にずれていく形です。この形なら、下の行から順に未知数を決めていけます。</p>
+
             <ContentBox type="definition" title="Definition 3.2-2 （行階段形・簡約行階段形）">
                 <p>
                     以下の条件を満たす行列を<strong>行階段形</strong>（Row Echelon Form, REF）という：
@@ -119,6 +125,8 @@ export default function ElementaryRowOperations() {
                 <BlockMath math="\begin{pmatrix} \mathbf{1} & 0 & 3 & 0 \\ 0 & \mathbf{1} & -2 & 0 \\ 0 & 0 & 0 & \mathbf{1} \\ 0 & 0 & 0 & 0 \end{pmatrix}" />
                 <p>主成分はすべて1で、その上下は0になっている。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">行階段形は、操作の順序によって異なるものになります。一方、主成分を <InlineMath math="1" /> にそろえ、その列のほかの成分をすべて <InlineMath math="0" /> にした簡約行階段形まで進めると、結果は1通りに定まります。</p>
 
             <ContentBox type="theorem" title="Theorem 3.2-1 （簡約化の一意性）">
                 <p>
@@ -175,6 +183,8 @@ export default function ElementaryRowOperations() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">簡約行階段形が一意であることには、実用上の意味があります。どのような順序で計算しても同じ結果に到達するので、答え合わせができます。また、主成分の個数は行列そのものから決まる量になり、後で階数として活躍します。</p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>行基本変形</strong>: 行の入れ替え、定数倍、定数倍の加算。これらは解を変えない。</li>

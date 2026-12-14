@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_3, Fig1_2_4 } from '../figures/Figures';
 
 export default function OrbitClassification() {
     return (
@@ -66,6 +68,10 @@ export default function OrbitClassification() {
                 <p>トーラス <InlineMath math="T^2 = \mathbb{R}^2/\mathbb{Z}^2" /> 上の流れ <InlineMath math="\varphi^t(x,y) = (x+t,\ y+\omega t)" /> を考える。<InlineMath math="\varphi^T(x,y) = (x,y)" /> は、<InlineMath math="T\in\mathbb{Z}" /> かつ <InlineMath math="\omega T\in\mathbb{Z}" /> と同値である。<InlineMath math="\omega = 2" /> のとき <InlineMath math="T = 1" /> が最小周期で、すべての点が周期点である。<InlineMath math="\omega" /> が無理数のとき、そのような <InlineMath math="T\ne0" /> は存在しないので、すべての点で (3) が成り立ち、軌道は周期的でない。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.2-1" caption={<>トーラス上の線形流れ。</>}>
+                <Fig1_2_3 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">固定点の安定性</h2>
@@ -78,6 +84,11 @@ export default function OrbitClassification() {
             <ContentBox type="example" title="Example 1.2-4 (ロジスティック写像の固定点)">
                 <p><InlineMath math="f(x) = rx(1-x)" /> は、固定点 <InlineMath math="p = 0" /> と <InlineMath math="p = 1-1/r" /> をもつ。<InlineMath math="r = 2" /> では <InlineMath math="p = 1/2" /> で、<InlineMath math="f'(p) = r(1-2p) = 0" /> である。<InlineMath math="x_0 = 0.3" /> から <InlineMath math="f(x_0) = 0.42,\ f^2(x_0) = 0.4872,\ f^3(x_0) \approx 0.4997" /> と、<InlineMath math="1/2" /> に急速に近づく。<InlineMath math="p=0" /> では <InlineMath math="f'(0) = 2 > 1" /> で、<InlineMath math="0" /> の近くの点は離れていく。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-2" caption={<>ロジスティック写像（<InlineMath math="r=2" />）の固定点への収束。</>}>
+                <Fig1_2_4 />
+            </Figure>
+
             <p className="leading-relaxed">1次元では、微分係数の絶対値で、吸引的か反発的かが判定できます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.2-3 (微分係数による判定)">

@@ -9,6 +9,9 @@ export default function FenchelMoreauTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">もとに戻るための条件は、下半連続で凸という性質でした。このクラスの中では、関数とその共役は同じ情報をもっています。どちらの側で考えてもよいので、解きやすい側を選べます。</p>
+            <p className="leading-relaxed">条件は、真で下半連続な凸関数であることです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェル＝モロの定理</h2>
 
             <ContentBox type="theorem" title="Theorem 5.4-1 (フェンシェル＝モロの定理)">
@@ -29,6 +32,8 @@ export default function FenchelMoreauTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">対称性があるので、ある共役の公式は、逆向きに読んでも正しい公式になります。表を作るときには、半分を覚えておけば、残りは共役の往復で得られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">劣微分の反転</h2>
             <p className="leading-relaxed">共役の対称性から、劣微分は互いに逆の対応になります。</p>
@@ -54,6 +59,9 @@ export default function FenchelMoreauTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">劣微分の反転は、傾きと点の役割が入れ替わることを意味します。グラフでは、座標軸を交換して眺めたものになります。尖った点は平らな区間に対応し、平らな区間は尖った点に対応します。</p>
+            <p className="leading-relaxed">この対応は、双対問題の解から主問題の解を復元するときに、そのまま使われます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">強凸性と滑らかさの双対性</h2>
             <p className="leading-relaxed">共役は、「よく曲がる」性質と「勾配がゆっくり変わる」性質を入れ替えます。</p>
 
@@ -74,7 +82,7 @@ export default function FenchelMoreauTheorem() {
             <ContentBox type="remark" title="平滑化の方法">
                 <p>尖った凸関数 <InlineMath math="g" /> を滑らかにするには、共役に <InlineMath math="\mu\|y\|^2/2" /> を足してから、もう一度共役をとります。Theorem 5.4-3 より結果は微分可能です。次節のモロー包絡は、この方法で得られる関数です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これで、関数とその共役を自由に行き来できるようになりました。次節では、2つの関数を組み合わせる操作が、共役の側でどのように見えるかを調べます。</p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

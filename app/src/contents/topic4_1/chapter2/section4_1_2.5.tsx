@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_1 } from '../figures/Figures';
 
 export default function BanachFixedPointTheorem() {
     return (
@@ -23,6 +25,10 @@ export default function BanachFixedPointTheorem() {
             <ContentBox type="example" title="Example 2.5-1 (1次関数)">
                 <p><InlineMath math="F = \mathbb{R}" />、<InlineMath math="T(x) = x/2 + 1" /> とする。<InlineMath math="|T(x) - T(y)| = |x - y|/2" /> なので縮小写像で、不動点は <InlineMath math="x = 2" /> である。<InlineMath math="x_0 = 0" /> から反復すると <InlineMath math="1, 3/2, 7/4, \ldots" /> と <InlineMath math="2" /> に近づく。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<><InlineMath math="T(x)=x/2+1" /> の反復。<InlineMath math="x_0=0" /> から不動点 2 に近づく。</>}>
+                <Fig2_5_1 />
+            </Figure>
             <p className="leading-relaxed">次の定理がこの章の中心です。</p>
 
             <ContentBox type="theorem" title="Theorem 2.5-1 (バナッハの不動点定理)">

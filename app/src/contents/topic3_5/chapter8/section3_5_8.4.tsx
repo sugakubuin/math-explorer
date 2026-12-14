@@ -11,6 +11,8 @@ export default function PoissonEquationAndFundamentalSolution() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱核が点に置いた熱量の広がりを表したように、ポアソン方程式にも、1点に集中した源が作る解があります。それを足し合わせれば、任意の源に対する解が得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">基本解の構成</h2>
 
             <p className="leading-relaxed">
@@ -28,6 +30,8 @@ export default function PoissonEquationAndFundamentalSolution() {
                 <BlockMath math="\int_{|x|=r}\frac{\partial\Phi}{\partial r}\,dS = \frac{1}{4\pi r^2}\cdot 4\pi r^2 = 1" />
                 <p>で、<InlineMath math="r" /> によらない。これは原点に単位の「湧き出し」があることを表す。質量 <InlineMath math="m" /> の質点の重力ポテンシャル <InlineMath math="-Gm/|x|" /> や、点電荷 <InlineMath math="q" /> のクーロンポテンシャル <InlineMath math="q/(4\pi\varepsilon_0|x|)" /> は、<InlineMath math="\Phi" /> の定数倍である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">原点で値が定まらない関数を扱うので、方程式を満たすことの意味を述べ直す必要があります。</p>
 
             <p className="leading-relaxed">
                 <InlineMath math="\Phi" /> は原点で特異ですが、積分可能です。そして、テスト関数に対する作用を通して <InlineMath math="\Delta\Phi = \delta" />（デルタ関数）が成り立つことを示せます。
@@ -60,6 +64,8 @@ export default function PoissonEquationAndFundamentalSolution() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">基本解が点源に対する解であることがわかりました。あとは、分布した源を点源の集まりと見て重ね合わせます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアソン方程式の解の表示</h2>
 
             <p className="leading-relaxed">
@@ -81,6 +87,8 @@ export default function PoissonEquationAndFundamentalSolution() {
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">一般の公式を具体的な形にするため、対称性のある場合を考えます。</p>
 
             <p className="leading-relaxed">
                 球対称な密度では、畳み込みを計算せずに解を求められます。

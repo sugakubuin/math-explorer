@@ -9,6 +9,9 @@ export default function DeRhamTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">コホモロジーの次元が穴の数を表すという直観を、正確にします。図形の中の閉じた鎖で、何かの境界になっていないものが、穴を捉えます。</p>
+            <p className="leading-relaxed">この考えがホモロジーです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">特異立方体とホモロジー</h2>
             <p className="leading-relaxed">図形を、立方体からの写像の形式的な和で表します。</p>
 
@@ -24,6 +27,8 @@ export default function DeRhamTheorem() {
             <p className="leading-relaxed">この定義では <InlineMath math="\partial \circ \partial = 0" /> です。面の面は2通りの順で現れ、<InlineMath math="j \ge i" /> のとき <InlineMath math="(c_{i,\varepsilon})_{j,\delta} = (c_{j+1,\delta})_{i,\varepsilon}" /> で、符号が逆になって打ち消すからです。また、退化立方体の境界は退化立方体の和になるので、<InlineMath math="\partial" /> は <InlineMath math="C_k" /> で定まります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">形式を鎖の上で積分すると、ストークスの定理により、値は類だけで定まります。解析的な対象と幾何的な対象が、積分を通して対になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">積分による対応</h2>
 
@@ -53,6 +58,8 @@ export default function DeRhamTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定理は、2つの異なる方法で定義した空間の次元が一致することを述べています。一方は微分の情報、他方は図形の情報だけを使っています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ド・ラームの定理</h2>
 
             <ContentBox type="theorem" title="Theorem 8.5-1 (ド・ラームの定理)">
@@ -75,7 +82,7 @@ export default function DeRhamTheorem() {
             <ContentBox type="remark" title="代数的トポロジーへ">
                 <p>代数的トポロジーでは、単体からの写像を使って特異ホモロジーを定義し、連続写像の範囲でその性質を調べます。滑らかな立方体を使ったここでの定義と、同じ群が得られます。ド・ラームの定理は、解析と位相を結ぶ定理の出発点で、ホッジ理論や指数定理へと発展します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本章で、微分形式を使って空間の大域的な形を調べる方法を学びました。この考えは、多様体論の先の幾何学で繰り返し現れます。</p>
 
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -55,6 +55,8 @@ export default function PhysicalApplicationsOfDivergence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">定理の条件の一方は領域の各部分についての収支の式で、もう一方は各点で成り立つ微分方程式です。積分の形は物理的な意味がわかりやすく、微分の形は解析の道具を使いやすいという利点があります。</p>
+
             <p>
                 一様に膨張する流れで確かめます。
             </p>
@@ -74,6 +76,8 @@ export default function PhysicalApplicationsOfDivergence() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">同じ形の方程式は、質量のほかに、電荷のように保存される量に広く現れます。量の密度と流れの速度を定めれば、収支の式から微分方程式が得られます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">静電場のガウスの法則</h2>
 

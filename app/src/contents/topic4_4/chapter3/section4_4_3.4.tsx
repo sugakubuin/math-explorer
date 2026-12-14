@@ -9,6 +9,8 @@ export default function HypergeometricTransformations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">変換公式の証明には、積分表示で変数を置換する方法と、微分方程式の解の性質を使う方法があります。後者では、原点で正則で、値が <InlineMath math="1" /> になる解がただ1つであることが鍵になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラー変換とパフ変換</h2>
 
             <ContentBox type="theorem" title="Theorem 3.4-1 (パフとオイラーの変換)">
@@ -33,6 +35,8 @@ export default function HypergeometricTransformations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">たとえばパフの変換は、変数 <InlineMath math="z" /> を <InlineMath math="z/(z-1)" /> に取り替えます。<InlineMath math="z" /> が負の大きな値でも、新しい変数は <InlineMath math="1" /> より小さくなるので、級数で値を計算できる範囲が広がります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">クンマーの24個の解</h2>
             <p className="leading-relaxed">Theorem 3.3-2 の2種類の変換は、まとめて数えることができます。</p>
 
@@ -54,6 +58,8 @@ export default function HypergeometricTransformations() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">24個の表示は、6通りの一次分数変換と、指数の選び方を組み合わせたものです。すべてを覚える必要はありません。調べたい特異点の近くに適した表示を選べれば十分です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">接続公式と二次変換</h2>
             <p className="leading-relaxed">原点で定めた解を、<InlineMath math="z = 1" /> の近くの解の基底で表すのが接続公式です。</p>
@@ -97,12 +103,14 @@ export default function HypergeometricTransformations() {
             <ContentBox type="example" title="Example 3.4-4 (倍角の公式)">
                 <p><InlineMath math="a = b = 1/2" />、<InlineMath math="z = \sin^2\theta" /> とすると、<InlineMath math="4z(1-z) = \sin^22\theta" /> である。左辺は <InlineMath math="F(\tfrac12,\tfrac12;\tfrac32;\sin^22\theta) = 2\theta/\sin2\theta" />、右辺は <InlineMath math="F(1,1;\tfrac32;\sin^2\theta) = \theta/(\sin\theta\cos\theta)" /> で、両者は一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">二次変換は、どんなパラメータでも成り立つわけではありません。指数の差の間に特定の関係がある場合に限られます。その代わり、成り立つ場合には、楕円積分の計算などで強力な道具になります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="算術幾何平均">
                 <p>二次変換は、完全楕円積分の変数を取り替えるランデン変換を含みます。ガウスは、2つの数の相加平均と相乗平均を繰り返しとる算術幾何平均が、完全楕円積分の値を与えることを発見しました。収束が非常に速いため、円周率の高精度計算にも応用されています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の公式は、超幾何関数の値を別の場所の値に翻訳する辞書です。次節では、特異点を合流させて得られる別の関数の族を調べます。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

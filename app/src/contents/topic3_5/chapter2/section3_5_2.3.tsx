@@ -11,6 +11,9 @@ export default function FundamentalMatricesAndGeneralSolutions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed"><InlineMath math="n" /> 個の未知関数をもつ系では、初期値を <InlineMath math="n" /> 個の数で指定します。そのため、独立な解を <InlineMath math="n" /> 個用意すれば、すべての解を表せると期待できます。それらを1つの行列にまとめると、独立性を行列式で判定できます。</p>
+            <p className="leading-relaxed">まず、まとめる行列の定義から始めます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">基本行列の定義</h2>
 
             <p className="leading-relaxed">
@@ -73,6 +76,8 @@ export default function FundamentalMatricesAndGeneralSolutions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">基本行列は1つに定まりませんが、どれを選んでも右から定数の正則行列を掛ける違いしかありません。この事実を使って、解の全体を記述します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一般解と初期値問題の解</h2>
 
             <p className="leading-relaxed">
@@ -99,6 +104,8 @@ export default function FundamentalMatricesAndGeneralSolutions() {
                 <BlockMath math="x(t) = 2e^tv_1 - e^{3t}v_2 = \begin{pmatrix}2e^t - e^{3t}\\-e^{3t}\end{pmatrix}" />
                 <p>である。検算：<InlineMath math="x_1' = 2e^t - 3e^{3t}" /> と <InlineMath math="x_1 + 2x_2 = 2e^t - 3e^{3t}" /> が一致し、<InlineMath math="x_2' = -3e^{3t} = 3x_2" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この節で整理した解の空間の見方は、解の長時間の振る舞いを議論するときの土台になります。第3章では、解を具体的に書けない非線形の系に目を向けます。</p>
 
             <p className="leading-relaxed">
                 基本行列の行列式は、高階の方程式で学んだロンスキアンの一般化になっています。

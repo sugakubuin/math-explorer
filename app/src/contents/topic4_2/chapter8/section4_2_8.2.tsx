@@ -7,7 +7,11 @@ export default function GreatPicardTheorem() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">カゾラティ＝ワイエルシュトラスの定理は、真性特異点の近くで値が稠密になることを述べていました。ピカールの大定理は、それをはるかに強め、ほとんどすべての値を実際に無限回とることを主張します。</p>
 
+            <p className="leading-relaxed">まず族についての定理を示し、それを使って特異点の近くの性質を導きます。族の正規性が、1つの関数の性質に変わる仕組みに注目してください。最後に、整関数への帰結と、方程式の解への応用を述べます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">真性特異点の近くの振る舞いを詳しく調べます。大定理は、小定理を局所的な形に強めたものです。証明の中心は、値を除外する族が正規になるという事実です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本正規性定理</h2>
             <p className="leading-relaxed">前節の道具で、2つの値を除外する族は正規であることがわかります。</p>
@@ -30,6 +34,8 @@ export default function GreatPicardTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">基本正規性定理は、特異点に近づく関数の列を調べるときに使います。特異点の近くを少しずつ拡大して並べると、除外値をもつ族ができるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">大定理</h2>
 
             <ContentBox type="theorem" title="Theorem 8.2-2 (ピカールの大定理)">
@@ -49,6 +55,8 @@ export default function GreatPicardTheorem() {
             <ContentBox type="example" title="Example 8.2-2 (指数関数の特異点)">
                 <p><InlineMath math="e^{1/z}" /> は原点の近傍で <InlineMath math="0" /> をとらない。<InlineMath math="w \ne 0" /> に対しては <InlineMath math="1/z = \mathrm{Log}\,w + 2\pi ik" /> の解 <InlineMath math="z" /> が <InlineMath math="k \to \infty" /> で原点に集積するので、<InlineMath math="w" /> を無限回とる。</p>
             </ContentBox>
+            <p className="leading-relaxed">特異点が無限遠にある場合を考えれば、整関数についての主張になります。多項式でない整関数は、無限遠点を真性特異点にもつからです。</p>
+
             <p className="leading-relaxed">整関数については、次の形になります。</p>
 
             <ContentBox type="corollary" title="Corollary 8.2-1 (超越整関数の値)">
@@ -71,7 +79,7 @@ export default function GreatPicardTheorem() {
             <ContentBox type="remark" title="小定理との関係">
                 <p>大定理から小定理は直ちに従います。多項式は代数学の基本定理ですべての値をとり、超越整関数には Corollary 8.2-1 が使えるからです。証明の順序は逆で、小定理から基本正規性定理を作り、大定理に進みました。次節では、この論理の流れを整理します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">真性特異点のどんなに近くでも、関数はほとんどすべての値を繰り返しとります。特異点の分類で見た激しい振る舞いは、ここで最も精密な形になりました。</p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function OrthogonalExpansions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">有限個の項で打ち切った展開は、重み付きの2乗誤差を最も小さくする多項式です。これは内積空間の正射影の性質です。問題は、項を増やしたときに誤差が本当に <InlineMath math="0" /> に近づくかどうかです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">完全性</h2>
 
             <ContentBox type="definition" title="Definition 4.5-1 (直交多項式展開)">
@@ -54,6 +56,8 @@ export default function OrthogonalExpansions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">区間が無限の場合には、多項式は無限遠で大きくなるので、有界区間の近似定理がそのまま使えません。重みの急速な減衰が、この困難を補ってくれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">各点収束</h2>
             <p className="leading-relaxed"><InlineMath math="L^2" /> 収束は、各点での収束を意味しません。ルジャンドル展開の各点収束を調べるために、<InlineMath math="P_n" /> の大きさを評価します。</p>
 
@@ -93,12 +97,15 @@ export default function OrthogonalExpansions() {
                 <p><InlineMath math="f" /> を <InlineMath math="(0,1)" /> で <InlineMath math="1" />、<InlineMath math="(-1,0)" /> で <InlineMath math="0" /> とする。<InlineMath math="x \ne 0" /> では定理の条件が満たされ、次の級数は <InlineMath math="f(x)" /> に収束する。</p>
                 <BlockMath math="f(x) = \frac12 + \frac34P_1(x) - \frac{7}{16}P_3(x) + \cdots" />
             </ContentBox>
+            <p className="leading-relaxed">各点の収束の条件は、フーリエ級数の場合とよく似ています。その点の近くで関数がある程度滑らかであれば、部分和はその値に近づきます。遠くでの関数のふるまいは、収束の可否に影響しにくいのです。</p>
+            <p className="leading-relaxed">これは局所性と呼ばれる性質です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ギブス現象">
                 <p>階段関数の不連続点の近くでは、部分和は跳びの幅を一定の割合だけ行き過ぎます。この振る舞いはフーリエ級数と同じで、ギブス現象と呼ばれます。滑らかな関数では逆に、係数が速く減少し、少ない項で高い精度が得られます。これは偏微分方程式の数値解法であるスペクトル法の基礎です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">直交多項式の展開は、フーリエ級数の考え方を、重みをもつ区間へ広げたものです。次節では、球面の上で同じような展開を作ります。</p>
 
             <ContentBox type="note" title="§4.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

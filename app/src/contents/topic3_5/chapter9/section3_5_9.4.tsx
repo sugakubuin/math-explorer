@@ -11,6 +11,9 @@ export default function WellPosednessConcept() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解が存在しなければ模型が誤っており、複数あれば予測ができません。さらに、入力のわずかな違いで結果が大きく変わるなら、測定に基づく計算は信用できません。この3点を条件としてまとめます。</p>
+            <p className="leading-relaxed">この基準は、解き方の技術とは別に、問題そのものの良し悪しを判断するものです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">適切問題の定義</h2>
 
             <p className="leading-relaxed">
@@ -34,6 +37,8 @@ export default function WellPosednessConcept() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまでの章で学んだ基本的な問題は、方程式の型に合った条件を課すことで適切になっていました。条件の課し方を誤ると、何が起こるかを調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">不適切な問題の例</h2>
 
             <p className="leading-relaxed">
@@ -54,6 +59,8 @@ export default function WellPosednessConcept() {
                 <p>である（Example 7.1-3）。初期値の大きさ <InlineMath math="1/n" /> に対し、<InlineMath math="t = 1" /> での大きさは <InlineMath math="e^{n^2}/n" /> で、<InlineMath math="n = 3" /> でも <InlineMath math="e^9/3 \approx 2700" /> である。どんなに短い時間 <InlineMath math="t > 0" /> でも <InlineMath math="e^{n^2t}/n \to \infty" /> なので、連続依存性が破れる。現在の温度分布から過去を推定する問題は不適切である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">2つの例では、データの細かい振動が、解では大きく増幅されました。どんなに小さな誤差にも細かい振動は含まれうるので、そのまま計算すると結果は意味を失います。</p>
+
             <p className="leading-relaxed">
                 不適切な問題は、数学的な病理ではなく、応用の現場で日常的に現れます。
             </p>
@@ -61,6 +68,8 @@ export default function WellPosednessConcept() {
             <ContentBox type="remark" title="不適切問題の正則化">
                 <p>CT（コンピュータ断層撮影）、地下構造の探査、画像のぼけの除去など、観測された結果から原因を推定する逆問題の多くは不適切です。こうした問題では、解に滑らかさなどの先験的な条件を課して安定な近似解を求めます。代表的な方法がチホノフ正則化で、観測誤差に応じて正則化の強さを調整します。これらは偏微分方程式で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">適切かどうかは、方程式だけでなく、条件の課し方との組み合わせで決まります。偏微分方程式を扱うときは、解く前にこの点を確かめることが大切です。これで本トピックを締めくくります。</p>
 
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

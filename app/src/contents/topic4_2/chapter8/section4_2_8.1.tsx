@@ -7,7 +7,11 @@ export default function LittlePicardTheorem() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">指数関数 <InlineMath math="e^z" /> は値 <InlineMath math="0" /> をとりません。では、2つの値をとらない整関数はあるでしょうか。ピカールの小定理は、定数以外にはないと答えます。本節では、正規族を球面の距離で扱う方法を整え、この定理を証明します。</p>
 
+            <p className="leading-relaxed">球面の距離を使った収束の扱い方から始めます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ピカールの定理は、値を少ししか除かないことは定数でない整関数には不可能だという、驚くほど強い主張です。証明には、関数の族の収束を、無限大も含めて扱う道具が必要になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">球面微分とマルティの定理</h2>
             <p className="leading-relaxed">有理型関数の列を扱うには、値を <InlineMath math="\hat{\mathbb{C}}" /> にとり、球面の距離で収束を測ります。球面上の長さの要素は <InlineMath math="2|dw|/(1+|w|^2)" /> です。</p>
@@ -52,6 +56,8 @@ export default function LittlePicardTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">正規性の判定法がわかりました。次に、正規でないときに何が起こるかを、拡大して観察する方法を述べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ザルツマンの補題</h2>
             <p className="leading-relaxed">正規でない族は、うまく拡大すると定数でない整った極限をもちます。</p>
 
@@ -81,6 +87,8 @@ export default function LittlePicardTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">道具がそろったので、定理の証明に入ります。2つの値を除く関数から、除外値の非常に多い関数の族を作り、矛盾を導きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">小定理の証明</h2>
             <p className="leading-relaxed">累乗根をとって、除外される値を増やすのがアイデアです。</p>
 
@@ -106,7 +114,7 @@ export default function LittlePicardTheorem() {
             <ContentBox type="remark" title="有理型関数の場合">
                 <p>有理型関数は <InlineMath math="\infty" /> も値に含むので、とらない値は高々2つになります。<InlineMath math="\tan z" /> は <InlineMath math="\pm i" /> をとりません。球面から3点を除いた面が双曲型であることが、この「2」と「3」の境目の幾何学的な理由です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">値を2つ除くという条件が、整関数を定数にしてしまうほど強いことがわかりました。次節では、同じ道具を特異点の近くに適用します。</p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

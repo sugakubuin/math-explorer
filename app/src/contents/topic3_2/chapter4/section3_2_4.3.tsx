@@ -11,6 +11,8 @@ export default function CauchyIntegralTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">出発点には、最も単純な閉曲線である三角形を選びます。三角形は、同じ形の小さな三角形に分割できるという便利な性質をもちます。この性質が証明の鍵になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">グルサの補題</h2>
 
             <p>

@@ -11,6 +11,8 @@ export default function HeatKernelProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">初期状態が一点に集中している場合を解いておけば、一般の初期状態はその重ね合わせとして扱えます。このような基本になる解を見つけ、性質を詳しく調べておくことが、この節の目的です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">熱核の導出</h2>
 
             <p className="leading-relaxed">
@@ -32,6 +34,8 @@ export default function HeatKernelProperties() {
                 <BlockMath math="\int_{-\infty}^\infty K(x, t)\,dx = \frac{\sqrt{4t}}{\sqrt{4\pi t}}\int_{-\infty}^\infty e^{-y^2}\,dy = 1" />
                 <p>であり、全熱量は時間によらず 1 である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">以下の性質は、次節の解の公式の証明でそのまま使います。</p>
 
             <p className="leading-relaxed">
                 熱核の基本的な性質をまとめます。
@@ -66,6 +70,8 @@ export default function HeatKernelProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱核が方程式を満たし、全体の熱量が常に一定であることを確かめました。次に、時間を分割して考えたときの整合性を調べます。これは熱の広がり方が持つ重要な構造です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">熱核の性質</h2>
 
             <p className="leading-relaxed">
@@ -87,6 +93,8 @@ export default function HeatKernelProperties() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">抽象的な公式は、具体的な点で値を比べると理解が深まります。まず一番簡単な点で確かめます。</p>
+
             <p className="leading-relaxed">
                 <InlineMath math="x = 0" /> の場合を、平方完成を使わずに直接確かめます。
             </p>
@@ -104,6 +112,8 @@ export default function HeatKernelProperties() {
             <ContentBox type="remark" title="確率論との接続">
                 <p><InlineMath math="K(\cdot, t)" /> は平均 0、分散 <InlineMath math="2\kappa t" /> の正規分布の確率密度です。独立な確率変数の和の密度は密度の畳み込みなので、半群性は「分散 <InlineMath math="2\kappa t" /> と <InlineMath math="2\kappa s" /> の独立な正規変数の和は、分散 <InlineMath math="2\kappa(t + s)" /> の正規変数である」ことに対応します。熱核は、ブラウン運動する粒子の時刻 <InlineMath math="t" /> での位置の分布でもあります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">熱核は、滑らかで、正の値をとり、積分が <InlineMath math="1" /> になる関数です。この3つの性質が、次節で作る解に滑らかさや正値性をもたらします。</p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

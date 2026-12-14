@@ -16,9 +16,13 @@ export default function TransposeMatrix() {
             {/* ──────────────────────────────
                  転置行列
             ────────────────────────────── */}
+            <p className="leading-relaxed">この節では、転置の定義と計算規則を確かめ、転置で変わらない行列を調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">転置行列</h2>
 
             {/* Definition 2.3-1 */}
+            <p className="leading-relaxed">表の見出しを縦横で入れ替えても、情報そのものは変わりません。行列でこの入れ替えを行う操作が転置です。列ベクトルを転置すると行ベクトルになるので、内積を行列の積 <InlineMath math="{}^t\mathbf{a}\,\mathbf{b}" /> として書くためにも使われます。</p>
+
             <ContentBox type="definition" title="Definition 2.3-1 （転置行列）">
                 <p>
                     <InlineMath math="m \times n" /> 行列 <InlineMath math="A" /> の行と列を入れ替えてできる <InlineMath math="n \times m" /> 行列を、
@@ -43,6 +47,8 @@ export default function TransposeMatrix() {
             <h3 className="text-xl font-bold mt-10 mb-4">転置行列の性質</h3>
 
             {/* Theorem 2.3-1 */}
+            <p className="leading-relaxed">転置が、和・スカラー倍・積とどう組み合わさるかを調べます。和とスカラー倍については、成分の位置を入れ替えるだけなので、順序を気にする必要はありません。積だけは事情が異なり、順序が逆になる点が要点です。</p>
+
             <ContentBox type="theorem" title="Theorem 2.3-1 （転置行列の性質）">
                 <ol className="list-decimal list-inside space-y-2">
                     <li><InlineMath math="{}^t({}^t A) = A" /></li>
@@ -82,6 +88,8 @@ export default function TransposeMatrix() {
             {/* ──────────────────────────────
                  対称行列
             ────────────────────────────── */}
+            <p className="leading-relaxed">積の順序が逆になることは、型を見ると納得できます。<InlineMath math="A" /> が <InlineMath math="l \times m" /> 行列、<InlineMath math="B" /> が <InlineMath math="m \times n" /> 行列のとき、<InlineMath math="{}^tA\,{}^tB" /> は一般には積が定義できません。<InlineMath math="{}^tB\,{}^tA" /> であれば、型がちょうど合います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">対称行列</h2>
 
             <p>
@@ -89,6 +97,8 @@ export default function TransposeMatrix() {
             </p>
 
             {/* Definition 2.3-2 */}
+            <p className="leading-relaxed">転置は、主対角線を軸にして成分を折り返す操作と見ることができます。折り返しても形が変わらない行列には、特別な名前が付いています。まず形が変わらないためには、行と列の個数が等しくなければなりません。</p>
+
             <ContentBox type="definition" title="Definition 2.3-2 （対称行列）">
                 <p>
                     <InlineMath math="{}^t A = A" /> を満たす正方行列 <InlineMath math="A" /> を<strong>対称行列</strong>（symmetric matrix）という。
@@ -118,6 +128,8 @@ export default function TransposeMatrix() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">対称行列は、応用の場面で非常によく現れます。たとえば任意の行列 <InlineMath math="A" /> に対して <InlineMath math="{}^tA A" /> は対称行列です。実際、積の転置の公式を使うと、転置しても元の式に戻ることが確かめられます。対称行列がもつ固有値についての美しい性質は、後の線形代数学で学びます。</p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>転置行列 <InlineMath math="{}^t A" /></strong>: 行と列を入れ替えたもの。</li>

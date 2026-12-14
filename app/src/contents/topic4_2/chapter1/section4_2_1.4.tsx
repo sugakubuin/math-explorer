@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_3 } from '../figures/Figures';
 
 export default function MultivaluedFunctionsAndBranches() {
     return (
@@ -8,6 +10,8 @@ export default function MultivaluedFunctionsAndBranches() {
             <p className="leading-relaxed">対数や平方根は、接続の道筋によって値が変わります。本節では、このような「多価関数」の扱い方を整理し、一価な関数を取り出すための分枝、分枝点、分枝切断を説明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">接続の結果が道筋に依存することは、欠陥ではなく、関数そのものがもつ構造です。その構造を言葉にしておくと、計算の場面で値を取り違えることを防げます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">多価関数と分枝</h2>
             <p className="leading-relaxed">「値がいくつもある関数」は、写像としての関数ではありません。解析接続の言葉を使うと、正確に述べられます。</p>
@@ -41,6 +45,8 @@ export default function MultivaluedFunctionsAndBranches() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">分枝が存在するかどうかは、定義域の中に、特定の点を一周する曲線があるかどうかと関わっています。そこで、周回の中心となる点に注目します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分枝点</h2>
             <p className="leading-relaxed">一周すると別の分枝に移る点には、名前が付いています。</p>
 
@@ -51,6 +57,10 @@ export default function MultivaluedFunctionsAndBranches() {
             <ContentBox type="example" title="Example 1.4-3 (代表的な分枝点)">
                 <p><InlineMath math="\sqrt{z}" /> は2周で元に戻るので、原点は代数分枝点である。<InlineMath math="\log z" /> は <InlineMath math="n" /> 周で <InlineMath math="2\pi in" /> 増えるので、原点は対数分枝点である。<InlineMath math="\sqrt{z(z-1)}" /> は <InlineMath math="0" /> と <InlineMath math="1" /> を分枝点にもつが、両方を囲む大きな円を1周すると符号が2回変わり、元に戻る。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<><InlineMath math="\sqrt{z(z-1)}" /> の分枝点 0、1 のまわりの閉曲線。</>}>
+                <Fig1_4_3 />
+            </Figure>
             <p className="leading-relaxed">代数分枝点の近くは、変数変換で一価にできます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (ピュイズー展開)">
@@ -69,6 +79,8 @@ export default function MultivaluedFunctionsAndBranches() {
             <p className="leading-relaxed">負のべきが有限個なら、<InlineMath math="a" /> での値（有限または無限大）が定まります。第3章では、このような点を曲面に付け加えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">分枝点の性質を理解したら、実際の積分や評価で使える一価の関数を用意します。そのための手段が切断です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">分枝切断</h2>
             <p className="leading-relaxed">実際の計算では、平面に切れ目を入れて分枝を固定します。</p>

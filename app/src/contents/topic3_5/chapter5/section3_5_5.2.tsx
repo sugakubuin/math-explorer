@@ -11,6 +11,8 @@ export default function SturmLiouvilleProblemsSetting() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱方程式の分離では正弦関数が現れましたが、領域や材質が変われば、空間の方程式はもっと複雑になります。個々の方程式ごとに議論するのではなく、共通の形にまとめて性質を証明しておくと、一度の議論ですべての場合に使えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">シュトゥルム＝リウヴィル方程式</h2>
 
             <p className="leading-relaxed">
@@ -47,6 +49,8 @@ export default function SturmLiouvilleProblemsSetting() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">端点の扱いには注意が必要です。</p>
+
             <p className="leading-relaxed">
                 第 1 章の特殊関数の方程式も SL 形に書けますが、端点で <InlineMath math="p" /> が 0 になる「特異」な問題になります。
             </p>
@@ -58,6 +62,8 @@ export default function SturmLiouvilleProblemsSetting() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">方程式の形がそろったので、次はこの形がもつ構造上の利点を調べます。鍵になるのは、部分積分を2回行うと、微分を一方の関数からもう一方へ移せることです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">自己共役性</h2>
 
@@ -79,6 +85,8 @@ export default function SturmLiouvilleProblemsSetting() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">公式の右辺は境界の値だけからできています。そのため、境界条件をうまく課せば右辺が消え、作用素は行列の場合の対称性と同じ性質をもちます。</p>
+
             <p className="leading-relaxed">
                 境界条件の役割を、具体的な関数で確かめます。
             </p>
@@ -88,6 +96,8 @@ export default function SturmLiouvilleProblemsSetting() {
                 <BlockMath math="\begin{aligned} \int_0^1u''v\,dx &= -2\Big(\frac{1}{3} - \frac{1}{4}\Big) = -\frac{1}{6}, \\ \int_0^1uv''\,dx &= \int_0^1(2x - 8x^2 + 6x^3)\,dx = -\frac{1}{6} \end{aligned}" />
                 <p>であり、確かに等しい。一方 <InlineMath math="u = x^2" />、<InlineMath math="v = 1" /> は境界条件を満たさず、<InlineMath math="\int u''v = 2" />、<InlineMath math="\int uv'' = 0" /> で等しくない。差 2 は境界項 <InlineMath math="[u'v - uv']_0^1 = 2" /> に等しい。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この類比は、次節の固有値の性質を予想する手がかりになります。</p>
 
             <p className="leading-relaxed">
                 自己共役性は、対称行列の性質との類比で理解できます。

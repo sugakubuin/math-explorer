@@ -13,6 +13,8 @@ export default function ComplexIntegralDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実関数の積分は区間の上で考えましたが、複素平面では2点を結ぶ道が無数にあります。そのため、複素関数の積分は、どの道に沿って積分するかを指定して定義します。道の選び方が値にどう影響するかが、本章全体の主題です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">曲線と複素積分</h2>
 
             <p>
@@ -59,6 +61,8 @@ export default function ComplexIntegralDefinition() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">例が示すように、始点と終点が同じでも、経路が違えば値が異なることがあります。経路によらなくなる条件は次節以降で調べます。まず、どんな場合にも使える性質をまとめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本的性質</h2>
 

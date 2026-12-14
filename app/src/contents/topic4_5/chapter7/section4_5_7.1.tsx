@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function MonotoneOperators() {
     return (
@@ -8,6 +10,9 @@ export default function MonotoneOperators() {
             <p className="leading-relaxed">1変数の凸関数の導関数は単調非減少でした。多変数や尖った関数でも、勾配や劣微分は同じような単調性をもちます。この性質だけを取り出すと、最適化と方程式をまとめて扱えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最適化の解は、劣微分が <InlineMath math="0" /> を含む点でした。そこで、劣微分を一般化した対応を考え、その零点を探すという形で問題をとらえ直します。この見方には、最適化以外の問題も含まれます。</p>
+            <p className="leading-relaxed">たとえば、法線錐と写像の和の零点を探す変分不等式がその例です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">集合値写像と単調性</h2>
             <p className="leading-relaxed">劣微分のように、値が集合である対応を考えます。<InlineMath math="T : \mathbb{R}^n \rightrightarrows \mathbb{R}^n" /> は、各 <InlineMath math="x" /> に部分集合 <InlineMath math="Tx" /> を対応させるものです。これを<b>集合値写像（set-valued mapping）</b>、または作用素といいます。</p>
@@ -19,6 +24,10 @@ export default function MonotoneOperators() {
             <ContentBox type="example" title="Example 7.1-1 (符号の作用素)">
                 <p><InlineMath math="T = \partial|\cdot|" /> は、<InlineMath math="x < 0" /> で <InlineMath math="\{-1\}" />、<InlineMath math="0" /> で <InlineMath math="[-1,1]" />、<InlineMath math="x > 0" /> で <InlineMath math="\{1\}" /> である。逆 <InlineMath math="T^{-1}" /> は、<InlineMath math="[-1,1]" /> を定義域とし、<InlineMath math="N_{[-1,1]}" /> に一致する。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<>符号の作用素のグラフ。</>}>
+                <Fig7_1_1 />
+            </Figure>
             <p className="leading-relaxed">このような対応で、入力と出力が同じ向きに動くことを表す条件を定めます。</p>
 
             <ContentBox type="definition" title="Definition 7.1-2 (単調作用素)">
@@ -32,6 +41,8 @@ export default function MonotoneOperators() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">単調性の定義は、2点の差と値の差の内積が非負であるという1本の不等式です。1次元ではグラフが右下がりの部分をもたないことを意味します。多次元では、向きがおおむね一致することを表します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">凸関数から生まれる単調作用素</h2>
 
@@ -47,6 +58,8 @@ export default function MonotoneOperators() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">劣微分の単調性は、2つの劣勾配の不等式を加えるだけで証明できます。強凸の場合には、差の2乗の項が残るので、より強い不等式が得られます。この強い形が、収束の速さの評価に使われます。</p>
+
             <p className="leading-relaxed">滑らかな写像の単調性は、ヤコビ行列で判定できます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.1-2 (ヤコビ行列による判定)">
@@ -66,7 +79,7 @@ export default function MonotoneOperators() {
             <ContentBox type="remark" title="経済学とネットワーク">
                 <p>単調性は、価格が上がると供給が増える、電圧を上げると電流が増える、といった「逆らわない応答」を表します。交通流や電気回路の平衡状態は、単調作用素の零点として定式化できます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">単調性は、凸性から生まれる性質を、より広い対象に取り出したものです。次節では、単調な対応のうち、解の存在を保証できるものを特定します。</p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

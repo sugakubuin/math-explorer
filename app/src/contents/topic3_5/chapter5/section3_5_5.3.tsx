@@ -11,6 +11,8 @@ export default function EigenvalueEigenfunctionProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実対称行列の固有値は実数で、異なる固有値の固有ベクトルは直交します。SL 問題でも、内積を重み付きの積分に置き換えると、まったく同じ性質が成り立ちます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値の実数性と直交性</h2>
 
             <p className="leading-relaxed">
@@ -57,6 +59,8 @@ export default function EigenvalueEigenfunctionProperties() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">固有値が実数で固有関数が直交することは、対称性から直接従いました。次の性質には、2階の方程式の初期値問題の解が一意であるという事実も使います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値の定性的性質</h2>
 
             <p className="leading-relaxed">
@@ -84,6 +88,8 @@ export default function EigenvalueEigenfunctionProperties() {
                 <p><InlineMath math="y'' + \lambda y = 0" />、<InlineMath math="y(0) = y(\pi) = 0" /> の固有値 <InlineMath math="n^2" /> は <InlineMath math="q = 0" /> なので正であり（Theorem 5.3-3 (2)）、固有関数は <InlineMath math="\sin nx" /> の定数倍だけである。</p>
                 <p>一方、周期境界条件 <InlineMath math="y(-\pi) = y(\pi)" />、<InlineMath math="y'(-\pi) = y'(\pi)" /> は 2 つの端点の値を結びつけるので分離型ではない。このとき固有値 <InlineMath math="n^2" />（<InlineMath math="n \ge 1" />）には <InlineMath math="\cos nx" /> と <InlineMath math="\sin nx" /> の 2 つの独立な固有関数が対応し、固有空間は 2 次元である。これはフーリエ級数で余弦と正弦の両方が必要なことに対応する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">固有値が1つの固有関数しかもたないので、固有値を小さい順に並べれば、固有関数にも自然に番号が付きます。次節では、この列を使って関数を展開します。</p>
 
             <p className="leading-relaxed">
                 固有値と固有関数には、さらに次のような定性的性質があります。

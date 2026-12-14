@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function EpigraphAndLowerSemicontinuity() {
     return (
@@ -8,6 +10,8 @@ export default function EpigraphAndLowerSemicontinuity() {
             <p className="leading-relaxed">関数の凸性は、グラフより上の部分の集合の凸性に翻訳できます。すると第1章と第2章の集合の理論が、そのまま関数に使えます。ここから、関数は値 <InlineMath math="+\infty" /> もとれることにします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">関数のグラフより上の部分を集合とみると、関数の性質は集合の形として目に見えるようになります。凸性は集合が膨らんでいること、下半連続性は集合が閉じていることに対応します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">エピグラフ</h2>
             <p className="leading-relaxed">「定義されない点」を値 <InlineMath math="+\infty" /> で表すと、すべての関数を <InlineMath math="\mathbb{R}^n" /> 全体で扱えます。</p>
@@ -21,6 +25,10 @@ export default function EpigraphAndLowerSemicontinuity() {
             <ContentBox type="example" title="Example 3.2-1 (定義域をもつ関数)">
                 <p><InlineMath math="x > 0" /> で <InlineMath math="f(x) = 1/x" />、<InlineMath math="x \le 0" /> で <InlineMath math="f(x) = +\infty" /> とする。<InlineMath math="\mathrm{epi}\,f" /> は第1象限の双曲線の上側で、凸な閉集合である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<><InlineMath math="\mathrm{epi}\,f" /> の例。</>}>
+                <Fig3_2_1 />
+            </Figure>
             <p className="leading-relaxed">凸関数の定義を、この集合の言葉で言い換えられることを確かめます。</p>
 
             <ContentBox type="theorem" title="Theorem 3.2-1 (エピグラフによる特徴づけ)">
@@ -36,6 +44,8 @@ export default function EpigraphAndLowerSemicontinuity() {
             <p className="leading-relaxed">そこで以下では、<InlineMath math="f : \mathbb{R}^n \to (-\infty, +\infty]" /> はエピグラフが凸のとき凸関数と呼びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">値に <InlineMath math="+\infty" /> を許すと、定義域の違う関数どうしも同じ空間の関数として扱えます。和をとれば定義域は自動的に共通部分になり、条件の書き分けが減ります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">下半連続性</h2>
             <p className="leading-relaxed">最小値の存在を考えるには、連続性より弱い条件がちょうどよく働きます。値が「下に跳ぶ」ことは許し、「上に跳ぶ」ことだけを許さない条件です。</p>
@@ -80,6 +90,8 @@ export default function EpigraphAndLowerSemicontinuity() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">下半連続性は、最小化の問題に必要な最低限の連続性です。下限に近づく点列の極限で、値がその下限を超えないことを保証します。上限の安定性は、多くの関数が下半連続になる理由を説明します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最小値の存在</h2>
             <p className="leading-relaxed">下半連続性があれば、最大値・最小値の定理の半分が成り立ちます。</p>

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_5_2 } from '../figures/Figures';
 
 export default function WKBAndAiryFunction() {
     return (
@@ -8,6 +10,8 @@ export default function WKBAndAiryFunction() {
             <p className="leading-relaxed">大きなパラメータをもつ微分方程式 <InlineMath math="y'' = \lambda^2q(x)y" /> は、量子力学や波動の問題に現れます。係数が定数なら指数関数が解ですが、ゆっくり変化する場合にも似た形の近似解があります。これが WKB 法です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">係数が定数でない2階の線形微分方程式は、一般には初等関数で解けません。しかし、大きなパラメータがあると、係数が解の振動の尺度に比べてゆっくり変化するとみなせるので、近似解を構成できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">WKB 近似</h2>
             <p className="leading-relaxed">解を <InlineMath math="y = e^{\lambda S}" /> の形において、<InlineMath math="\lambda" /> の高い次数から順に決めると、<InlineMath math="(S')^2 = q" /> と振幅の補正が得られます。その結果の精度は次の定理で保証されます。</p>
@@ -34,6 +38,8 @@ export default function WKBAndAiryFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">近似解の指数の肩には、係数の平方根の積分が現れます。定数係数の場合の指数を、場所ごとに積み重ねたものと考えることができます。振幅の因子は、解の間のロンスキアンが一定であることと対応しています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">転回点とエアリー関数</h2>
             <p className="leading-relaxed"><InlineMath math="q(x) = 0" /> となる点を<b>転回点</b>といいます。そこでは近似の振幅 <InlineMath math="q^{-1/4}" /> が発散し、WKB 近似は使えません。転回点の近くでは <InlineMath math="q" /> を1次式で近似でき、方程式は次の標準形になります。</p>
 
@@ -46,6 +52,10 @@ export default function WKBAndAiryFunction() {
                 <p>道 <InlineMath math="C" /> を虚軸に近づけて <InlineMath math="t = is" /> とおくと、次の振動積分の形になる。</p>
                 <BlockMath math="\mathrm{Ai}(x) = \frac1\pi\int_0^\infty \cos\left(\frac{s^3}{3} + xs\right)ds" />
             </ContentBox>
+
+            <Figure label="Figure 2.5-1" caption={<>エアリー関数 <InlineMath math="\mathrm{Ai}(x)" />。</>}>
+                <Fig2_5_2 />
+            </Figure>
             <p className="leading-relaxed">積分表示から、方程式を満たすことと大きな引数でのふるまいがわかります。</p>
 
             <ContentBox type="theorem" title="Theorem 2.5-2 (エアリー関数の性質)">
@@ -80,12 +90,14 @@ export default function WKBAndAiryFunction() {
             <ContentBox type="example" title="Example 2.5-3 (調和振動子の固有値)">
                 <p><InlineMath math="-y'' + x^2y = Ey" /> には転回点 <InlineMath math="\pm\sqrt{E}" /> がある。両側の接続条件が両立する条件は <InlineMath math="\displaystyle \int_{-\sqrt{E}}^{\sqrt{E}}\sqrt{E - x^2}\,dx = (n + 1/2)\pi" /> である。左辺は <InlineMath math="\pi E/2" /> なので <InlineMath math="E = 2n + 1" /> となり、厳密な固有値と一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">このように、近似解を領域ごとに作り、転回点で正しくつなぐことで、問題全体の解がわかります。境界条件を満たすという要求が、固有値を飛び飛びの値に制限するのです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ボーア＝ゾンマーフェルトの量子化条件">
                 <p>Example 2.5-3 の条件は、前期量子論でボーアとゾンマーフェルトが提案した量子化の規則に、<InlineMath math="1/2" /> の補正を加えたものです。WKB の名は、1926年にこの方法を量子力学に使ったヴェンツェル、クラマース、ブリルアンに由来します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">漸近解析では、厳密な解が書けない問題でも、大きなパラメータがあれば解の主な形がわかります。次章からは、特定の微分方程式から生まれる特殊関数を調べます。</p>
 
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -24,6 +24,8 @@ export default function MultivariableFunctions() {
                 変数の数はいくつでも構いませんが、図示が容易で本質を捉えやすい<strong>2変数関数</strong>を主に扱います。
             </p>
 
+            <p className="leading-relaxed">たとえば、長方形の面積は縦と横の2つの長さで決まり、地表の気温は緯度と経度の2つの数で決まります。定義は1変数の場合とほとんど同じで、違いは、入力が数の組になったことだけです。定義域は、数直線上の区間ではなく、平面上の領域になります。</p>
+
             <ContentBox type="definition" title="Definition 5.1-1 （2変数関数）">
                 <p>
                     実数の組 <InlineMath math="(x, y)" /> の集合 <InlineMath math="D" /> 上の各点に対して、それぞれ1つの実数 <InlineMath math="z" /> を対応させる規則 <InlineMath math="f" /> を
@@ -62,6 +64,8 @@ export default function MultivariableFunctions() {
                     等高線が円になることから、立体的な形（お椀型）を容易に想像できる。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">3次元のグラフは紙の上に描きにくいので、等高線がよく使われます。地図の等高線と同じで、線が混み合っている場所は値の変化が急で、間隔が広い場所は緩やかです。この例では、原点から離れるほど円の間隔が狭くなり、斜面が急になることが読み取れます。</p>
 
             <Figure label="Figure 5.1-1" caption={<>2変数関数 <InlineMath math="f(x, y) = x^2 + y^2" /> のグラフ（曲面）と等高線。高さ <InlineMath math="f = c" /> の切り口を <InlineMath math="xy" /> 平面に射影したものが、等高線である。</>}>
                 <Fig5_1_1 />
@@ -104,6 +108,8 @@ export default function MultivariableFunctions() {
                 <p>近づく経路によって行き先が変わるため、<strong>極限は存在しない</strong>。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">極限が存在しないことを示すには、近づき方を2つ選んで、異なる値が出ることを見れば十分です。反対に、存在することを示すには、いくつかの経路を調べるだけでは足りません。</p>
+
             <ContentBox type="example" title="Example 5.1-3 （極限が存在する例：極座標の利用）">
                 <p>
                     関数 <InlineMath math="\displaystyle f(x,y) = \frac{x^2 y}{x^2 + y^2}" /> の <InlineMath math="(x,y) \to (0,0)" /> における極限を調べよ。
@@ -122,6 +128,8 @@ export default function MultivariableFunctions() {
                 </p>
                 <BlockMath math="\lim_{(x,y) \to (0,0)} \frac{x^2 y}{x^2 + y^2} = 0" />
             </ContentBox>
+
+            <p className="leading-relaxed">この例のように、原点からの距離 <InlineMath math="r" /> だけで関数の大きさを上から抑えられれば、どの方向から近づいても同じ値になることが一度に示せます。極座標を使うと、この評価が見通しよくなります。</p>
 
             <ContentBox type="definition" title="Definition 5.1-4 （2変数関数の連続性）">
                 <p>

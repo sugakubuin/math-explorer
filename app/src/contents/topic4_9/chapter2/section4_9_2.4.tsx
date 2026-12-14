@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_4_3 } from '../figures/Figures';
 
 export default function ComputationsOfSimplicialHomology() {
     return (
@@ -139,6 +141,10 @@ export default function ComputationsOfSimplicialHomology() {
             <ContentBox type="example" title="Example 2.4-3 (トーラスの三角形分割の辺)">
                 <p>辺は、水平辺 <InlineMath math="[(i,j), (i+1,j)]" />、鉛直辺 <InlineMath math="[(i,j), (i,j+1)]" />、対角辺 <InlineMath math="[(i,j), (i+1,j+1)]" /> の3種類が、各9本ずつである。水平辺 <InlineMath math="[(i,j), (i+1,j)]" /> は <InlineMath math="T_{ij}" /> と <InlineMath math="U_{i,j-1}" /> に、鉛直辺 <InlineMath math="[(i,j), (i,j+1)]" /> は <InlineMath math="U_{ij}" /> と <InlineMath math="T_{i-1,j}" /> に、対角辺は <InlineMath math="T_{ij}" /> と <InlineMath math="U_{ij}" /> に、ちょうど1回ずつ含まれる。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.4-1" caption={<>トーラスの三角形分割。</>}>
+                <Fig2_4_3 />
+            </Figure>
 
             <p className="leading-relaxed">この三角形分割を使って、トーラスのホモロジー群を求めます。</p>
 

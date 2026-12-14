@@ -11,6 +11,8 @@ export default function DeMoivreAndRoots() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実数の範囲では、正の数の <InlineMath math="n" /> 乗根はあっても、負の数の偶数乗根はありません。複素数の範囲では事情が一変し、<InlineMath math="0" /> でないどの数にも、ちょうど <InlineMath math="n" /> 個の <InlineMath math="n" /> 乗根が存在します。この事実を、角度の計算から導きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ド・モアブルの定理</h2>
 
             <p>
@@ -61,6 +63,8 @@ export default function DeMoivreAndRoots() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">累乗すると偏角は <InlineMath math="n" /> 倍になります。そのため、解を探すときには、偏角を <InlineMath math="n" /> で割ればよいことになります。ただし偏角には <InlineMath math="2\pi" /> の整数倍の自由度があるので、そこから複数の解が生まれます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="n" /> 乗根と <InlineMath math="1" /> の <InlineMath math="n" /> 乗根</h2>
 
@@ -138,6 +142,8 @@ export default function DeMoivreAndRoots() {
                 <p className="mt-2">を得る。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">解が正多角形の頂点に並ぶという図形的な性質は、後で多値の関数を扱うときの出発点になります。1つの値を選ぶには、偏角の範囲をどう制限するかを決めなければならないからです。</p>
 
             <p>
                 本節の要点をまとめます。

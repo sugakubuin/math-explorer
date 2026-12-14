@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_2 } from '../figures/Figures';
 
 export default function WeakAndStrongConvergence() {
     return (
@@ -58,6 +60,10 @@ export default function WeakAndStrongConvergence() {
                 <BlockMath math="\int_c^d \sin nt\,dt = \frac{\cos nc - \cos nd}{n} \to 0" />
                 <p>であり、このような定義関数の1次結合は稠密なので、<InlineMath math="f_n \rightharpoonup 0" /> である。ノルムが一定なので強収束はしない。激しい振動は、平均をとると打ち消し合う。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<><InlineMath math="f_n(t)=\sin nt" /> の振動と弱収束。</>}>
+                <Fig5_3_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

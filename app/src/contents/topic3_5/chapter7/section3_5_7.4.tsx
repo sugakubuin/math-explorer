@@ -11,6 +11,8 @@ export default function HeatBoundaryValueProblem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実際の棒には長さがあり、端でどのように熱をやりとりするかが温度の変化を左右します。全直線の場合の熱核に代わって、ここでは区間の形と端の条件に合った固有関数が主役になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ディリクレ境界条件での解</h2>
 
             <p className="leading-relaxed">
@@ -63,6 +65,8 @@ export default function HeatBoundaryValueProblem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">端の温度を固定した場合を調べたので、次は端を断熱した場合を扱います。境界条件を変えると、固有関数も長時間後の状態も変わります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ノイマン境界条件での解</h2>
 
             <p className="leading-relaxed">
@@ -99,6 +103,8 @@ export default function HeatBoundaryValueProblem() {
             <ContentBox type="example" title="Example 7.4-3 (非斉次ディリクレ条件)">
                 <p><InlineMath math="u(0, t) = T_0" />、<InlineMath math="u(L, t) = T_1" />、<InlineMath math="u(x, 0) = f(x)" /> とする。定常解 <InlineMath math="U(x) = T_0 + (T_1 - T_0)x/L" /> は <InlineMath math="U'' = 0" /> で境界条件を満たす。<InlineMath math="w = u - U" /> とおくと、<InlineMath math="w" /> は熱方程式と <InlineMath math="w(0, t) = w(L, t) = 0" />、<InlineMath math="w(x, 0) = f - U" /> を満たすので、正弦級数で解ける。Theorem 7.4-1 (2) から <InlineMath math="w \to 0" /> で、<InlineMath math="u" /> は直線的な温度分布 <InlineMath math="U" /> に近づく。たとえば <InlineMath math="T_0 = 0" />、<InlineMath math="T_1 = 100" />、<InlineMath math="f = 0" /> なら、<InlineMath math="w(x, 0) = -100x/L" /> の正弦級数の係数は <InlineMath math="200(-1)^n/(n\pi)" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">2つの場合を比べると、境界条件が解の性格を決めていることがよくわかります。次節では、級数の表示に頼らずに、解の大きさを評価する方法を学びます。</p>
 
             <p className="leading-relaxed">
                 2 つの境界条件では、長時間後の状態が異なります。

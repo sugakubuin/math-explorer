@@ -9,6 +9,9 @@ export default function MoreauDecomposition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">射影は、指示関数の近接作用素でした。部分空間への射影と直交補空間への射影を足すと、もとのベクトルに戻ります。この事実を、一般の凸関数に広げることができるでしょうか。</p>
+            <p className="leading-relaxed">1次元の絶対値で考えると、点は、しきい値処理した値と、区間に射影した値の和になります。このように、片方は大きい部分を、もう片方は小さい部分を受けもちます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分解定理</h2>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (モローの分解定理)">
@@ -33,6 +36,9 @@ export default function MoreauDecomposition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">分解定理によれば、点は、近接点と、共役の側の近接点の和に分かれます。片方が計算できれば、引き算だけでもう片方が求まります。しかも2つの成分は、劣勾配の関係で結ばれています。</p>
+            <p className="leading-relaxed">この定理は、共役の近接作用素を新たに導く必要がないことを意味します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">射影との関係</h2>
             <p className="leading-relaxed">錐の指示関数に適用すると、直交分解の一般化になります。</p>
 
@@ -56,6 +62,9 @@ export default function MoreauDecomposition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">錐の場合には、2つの成分は直交します。線形代数学の直交分解は、錐が部分空間である特別な場合にあたります。凸錐に広げると、非負の部分と非正の部分への分解なども含まれます。</p>
+            <p className="leading-relaxed">分解は点だけのものではありません。モロー包絡の値についても、同じような恒等式が成り立ちます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">包絡の分解</h2>
             <p className="leading-relaxed">分解は、モロー包絡の値についても成り立ちます。</p>
 
@@ -77,7 +86,7 @@ export default function MoreauDecomposition() {
             <ContentBox type="remark" title="計算上の効用">
                 <p>分解定理により、<InlineMath math="f" /> と <InlineMath math="f^*" /> の一方の近接作用素が計算できれば、他方も計算できます。ノルムの近接作用素が、双対ノルムの球への射影から得られるのはその例です。主問題と双対問題のどちらでアルゴリズムを組むかを、自由に選べます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">分解定理は、理論の対称性を示すと同時に、計算の手間を減らす道具です。次節では、具体的な近接作用素の公式をまとめます。</p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

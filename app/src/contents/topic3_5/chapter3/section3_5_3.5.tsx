@@ -11,6 +11,8 @@ export default function GlobalStabilityAndApplications() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">摩擦のある振動子では、速度が <InlineMath math="0" /> になる瞬間にはエネルギーが減りません。しかし、その状態にとどまり続けることはできないので、エネルギーは結局減っていきます。この直感を定理にします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ラサールの不変原理</h2>
 
             <p className="leading-relaxed">
@@ -38,6 +40,8 @@ export default function GlobalStabilityAndApplications() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">まず、身近な例でこの原理の働きを確かめます。</p>
+
             <p className="leading-relaxed">
                 減衰振動子に適用すると、エネルギーだけで大域的な漸近安定性が示せます。
             </p>
@@ -49,6 +53,8 @@ export default function GlobalStabilityAndApplications() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">不変原理は、生物や疫学のモデルのように、自然なリャプノフ関数の微分が一部で <InlineMath math="0" /> になる場面で威力を発揮します。具体的なモデルを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">感染症モデル（SIR モデル）への応用</h2>
 

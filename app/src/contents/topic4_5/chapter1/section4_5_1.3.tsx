@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_1, Fig1_3_2 } from '../figures/Figures';
 
 export default function CaratheodoryRadonHelly() {
     return (
@@ -8,6 +10,8 @@ export default function CaratheodoryRadonHelly() {
             <p className="leading-relaxed">凸包の点は、凸結合で表せました。では、いくつの点があれば足りるでしょうか。この問いから出発して、有限次元の凸集合に特有の3つの定理を導きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">凸結合の定義には、点の個数の上限がありません。しかし <InlineMath math="n" /> 次元の空間では、実質的に必要な点の数は次元によって抑えられます。この有限性が、多くの議論を可能にします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">カラテオドリの定理</h2>
             <p className="leading-relaxed">まず錐の場合を示します。1次従属な生成元があれば、係数を調整して1つ減らせる、というのが証明の考え方です。</p>
@@ -41,6 +45,10 @@ export default function CaratheodoryRadonHelly() {
             <ContentBox type="example" title="Example 1.3-1 (正方形の中の点)">
                 <p>正方形の4頂点 <InlineMath math="(\pm1, \pm1)" /> の凸包の点は、3頂点の凸結合で表せる。たとえば <InlineMath math="(0, 1/2)" /> は、<InlineMath math="(1,1)" />、<InlineMath math="(-1,1)" />、<InlineMath math="(1,-1)" /> に係数 <InlineMath math="1/4" />、<InlineMath math="1/2" />、<InlineMath math="1/4" /> を与えた結合である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>正方形の中の点の凸結合。</>}>
+                <Fig1_3_1 />
+            </Figure>
             <p className="leading-relaxed">この定理の大事な帰結は、コンパクト性が保たれることです。</p>
 
             <ContentBox type="corollary" title="Corollary 1.3-1 (コンパクト集合の凸包)">
@@ -56,6 +64,8 @@ export default function CaratheodoryRadonHelly() {
             <p className="leading-relaxed">閉集合の凸包は閉とは限りません。直線 <InlineMath math="x_2 = 0" /> と点 <InlineMath math="(0,1)" /> の和集合の凸包は、帯 <InlineMath math="0 \le x_2 < 1" /> に点 <InlineMath math="(0,1)" /> を加えた集合です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">点の個数が次元で抑えられると、凸包の点は、有限個の点と有限個の係数というパラメータで表せます。パラメータの動く範囲がコンパクトなので、収束する部分列を取り出す議論が使えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ラドンの定理とヘリーの定理</h2>
             <p className="leading-relaxed">点が多すぎると、凸包が必ず重なります。</p>
@@ -77,6 +87,10 @@ export default function CaratheodoryRadonHelly() {
             <ContentBox type="example" title="Example 1.3-2 (平面の4点)">
                 <p>平面の4点は、1点が他の3点の三角形に含まれるか、4点が凸四角形をなして2本の対角線が交わるかである。同一直線上にある場合も含めて、いずれも2組の凸包が交わる。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-2" caption={<>平面の 4 点の 2 つの場合。</>}>
+                <Fig1_3_2 />
+            </Figure>
             <p className="leading-relaxed">ラドンの定理から、凸集合の族の共通部分に関する定理が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.3-4 (ヘリーの定理)">
@@ -106,7 +120,7 @@ export default function CaratheodoryRadonHelly() {
             <ContentBox type="remark" title="組合せ的な凸幾何">
                 <p>カラテオドリ、ラドン、ヘリーの3定理は、いずれも次元 <InlineMath math="n" /> だけで決まる個数が現れます。これらは離散幾何や計算幾何の出発点で、色つき版やトヴェルベリの定理など、多くの一般化が研究されています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の3つの定理は、いずれも次元の数が本質的に現れるものでした。無限次元の空間では、そのままの形では成り立ちません。次節では、集合の内部についての有限次元特有の性質を調べます。</p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -9,6 +9,8 @@ export default function PainleveEquations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">特殊関数を微分方程式の解として定義するには、解が1つの関数としてきちんと定まる必要があります。解が初期条件によって複雑な分岐をもつようでは、名前を付けて性質を調べることが難しくなります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">パンルヴェ性</h2>
             <p className="leading-relaxed">線形方程式の解の特異点は、係数の特異点だけです。非線形方程式では、特異点の位置が初期条件によって変わります。</p>
 
@@ -64,6 +66,8 @@ export default function PainleveEquations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">分類の結果に残った方程式の多くは、すでに知られた関数で解けるものでした。解けない本質的に新しいものが6個あり、その解はパンルヴェ超越関数と呼ばれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">極の展開と特殊解</h2>
             <p className="leading-relaxed">極のまわりの形は、代入して確かめることができます。</p>
 
@@ -96,12 +100,14 @@ export default function PainleveEquations() {
             <ContentBox type="example" title="Example 6.2-3 (エアリー関数による解)">
                 <p><InlineMath math="y = -\varphi'/\varphi" /> とおくと、(1) のリッカチ方程式は線形方程式 <InlineMath math="\varphi'' + (x/2)\varphi = 0" /> になる。<InlineMath math="\varphi(x) = \mathrm{Ai}(-2^{-1/3}x)" /> はその解なので、<InlineMath math="P_{\mathrm{II}}" /> の解がエアリー関数で書ける。</p>
             </ContentBox>
+            <p className="leading-relaxed">特別なパラメータでは、非線形の方程式の解の一部が、線形の方程式の解から作れます。ただし、それは例外的な解であり、一般の解はこれまでの特殊関数では表せません。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ランダム行列とパンルヴェ超越関数">
                 <p>大きなエルミートランダム行列の最大固有値のゆらぎは、トレーシー＝ウィドム分布に従います。この分布は <InlineMath math="P_{\mathrm{II}}" /> の特定の解を使って表されます。また2次元イジング模型の相関関数には <InlineMath math="P_{\mathrm{III}}" /> が現れます。パンルヴェ超越関数は、現代の特殊関数として扱われています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">パンルヴェ方程式は、非線形の世界の特殊関数を与えます。次節では、特殊関数の背後にある対称性と力学系の構造を紹介します。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

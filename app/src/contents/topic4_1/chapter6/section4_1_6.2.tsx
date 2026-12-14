@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_2 } from '../figures/Figures';
 
 export default function CauchySchwarzAndParallelogram() {
     return (
@@ -70,6 +72,10 @@ export default function CauchySchwarzAndParallelogram() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 6.2-1" caption={<>平行四辺形法則。一般の場合を示した。</>}>
+                <Fig6_2_2 />
+            </Figure>
             <p className="leading-relaxed">平行四辺形法則は、ノルムだけで書かれた条件なので、与えられたノルムが内積から来ないことの判定に使えます。</p>
 
             <ContentBox type="example" title="Example 6.2-2 (内積から来ないノルム)">

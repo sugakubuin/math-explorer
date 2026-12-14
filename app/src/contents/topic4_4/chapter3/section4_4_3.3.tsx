@@ -9,6 +9,8 @@ export default function RegularSingularitiesAndRiemannP() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">特異点では、解がべき関数のようにふるまったり、対数を含んだりします。そのふるまいを表すのが特性指数です。指数は、各特異点の近くだけを調べれば、簡単な2次方程式から求まります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">確定特異点</h2>
             <p className="leading-relaxed">2階線形方程式 <InlineMath math="y'' + p(z)y' + q(z)y = 0" /> を、リーマン球面上で考えます。解法（フロベニウスの方法）は微分方程式の理論でよく知られています。</p>
 
@@ -24,6 +26,8 @@ export default function RegularSingularitiesAndRiemannP() {
             <p className="leading-relaxed">無限遠点が特異点でないための条件を確認しておきます。<InlineMath math="t = 1/z" /> と変換すると、1階の項の係数は <InlineMath math="2/t - p(1/t)/t^2" />、0階の項の係数は <InlineMath math="q(1/t)/t^4" /> になります。したがって <InlineMath math="\infty" /> が正則点であるのは、<InlineMath math="p = 2/z + O(z^{-2})" /> かつ <InlineMath math="q = O(z^{-4})" /> のときです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">特異点が3つの場合が特別なのは、指数のデータだけで方程式が完全に決まる点です。特異点が4つ以上になると、指数だけでは決まらない余分なパラメータが現れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">リーマンの方程式</h2>
 
@@ -68,6 +72,8 @@ export default function RegularSingularitiesAndRiemannP() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">記号による表し方の利点は、変換の規則を表の操作として実行できることです。特異点の位置の移動と指数の平行移動を順に行えば、目的の標準形にたどり着きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">超幾何方程式への帰着</h2>
             <p className="leading-relaxed">2つの変換を組み合わせると、特異点が3つの場合はすべて超幾何方程式に帰着します。</p>
 
@@ -93,7 +99,7 @@ export default function RegularSingularitiesAndRiemannP() {
             <ContentBox type="remark" title="モノドロミーと剛性">
                 <p>特異点のまわりを一周すると、解の基底は一次変換を受けます。この変換の全体がモノドロミー群です。特異点が3つの2階方程式では、各点の局所的なデータから群全体が定まります。この性質を剛性といい、特異点が4つ以上になると失われます。余分に現れるパラメータは、パンルヴェ方程式（6.2節）につながります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">超幾何方程式は、特異点が3つの場合の代表です。次節では、この事実を使って、超幾何関数のさまざまな変換公式を導きます。</p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

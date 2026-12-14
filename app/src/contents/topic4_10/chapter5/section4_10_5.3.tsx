@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_3 } from '../figures/Figures';
 
 export default function IndexOfVectorFields() {
     return (
@@ -91,6 +93,10 @@ export default function IndexOfVectorFields() {
             <ContentBox type="example" title="Example 5.3-3 (球面の回転場)">
                 <p><InlineMath math="S^2" /> 上の、<InlineMath math="z" /> 軸のまわりの回転を生成するベクトル場 <InlineMath math="v(x, y, z) = (-y, x, 0)" /> は、北極と南極で零になる。北極の近くでは、<InlineMath math="(x, y)" /> が座標で、<InlineMath math="v = (-y, x)" /> は <InlineMath math="iz" /> に当たり、微分行列は <InlineMath math="\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" />（行列式 <InlineMath math="1" />）なので、指数は <InlineMath math="+1" /> である。南極の近くでは、座標 <InlineMath math="(x, -y)" /> をとると、<InlineMath math="v" /> は同様に回転場で、指数は <InlineMath math="+1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<>球面の回転場の零点。</>}>
+                <Fig5_3_3 />
+            </Figure>
 
             <p className="leading-relaxed">最後に、領域上の零点の指数の総和が、境界での写像度で決まることを示します。</p>
 

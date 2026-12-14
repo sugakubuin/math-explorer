@@ -13,6 +13,8 @@ export default function LogarithmicFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">指数関数は、<InlineMath math="2\pi i" /> だけ離れた点を同じ値に写します。そのため、値から元の点を復元しようとすると、候補が無数に現れます。この節では、候補をすべて書き出してから、そのうちの1つを一貫して選ぶ方法を考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">対数の多価性と主値</h2>
 
             <p>
@@ -57,6 +59,8 @@ export default function LogarithmicFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">主値は、偏角の範囲を決めることで得られる1つの選び方にすぎません。負の実軸をまたぐと値が <InlineMath math="2\pi i" /> だけ跳ぶため、正則性を論じるにはその半直線を定義域から除く必要があります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">分枝と正則性</h2>
 

@@ -7,7 +7,11 @@ export default function DifferentialEquationOfP() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">楕円関数の理論で最も重要な式は、<InlineMath math="\wp" /> とその導関数の間の代数関係です。証明は、ローラン展開の主要部を比べて、リウヴィルの定理を使うだけです。</p>
 
+            <p className="leading-relaxed">結論の式を先に述べると、左辺は導関数の2乗、右辺は関数の3次式です。この形を導きます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">位数 <InlineMath math="3" /> の <InlineMath math="\wp'" /> を2乗すると、原点に6位の極をもつ偶関数になります。これは <InlineMath math="\wp" /> の3次式でうまく打ち消せそうです。打ち消した残りが極をもたなければ、定数になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分方程式</h2>
 
@@ -26,6 +30,8 @@ export default function DifferentialEquationOfP() {
             </ContentBox>
             <p className="leading-relaxed">右辺の3次式の根は、半周期の値です。</p>
 
+            <p className="leading-relaxed">右辺の3次式の根は、<InlineMath math="\wp'" /> が <InlineMath math="0" /> になる点での <InlineMath math="\wp" /> の値です。前節で調べた半周期がそのまま現れます。</p>
+
             <ContentBox type="corollary" title="Corollary 3.4-1 (因数分解)">
                 <p>次の分解が成り立つ。</p>
                 <BlockMath math="(\wp')^2 = 4(\wp - e_1)(\wp - e_2)(\wp - e_3)" />
@@ -41,11 +47,15 @@ export default function DifferentialEquationOfP() {
             </ContentBox>
             <p className="leading-relaxed">正方格子で、この分解を確かめます。</p>
 
+            <p className="leading-relaxed">対称性の高い格子では一方の定数が消えるので、根の形が簡単になります。具体的な形を書き下して、分解の様子を確かめます。</p>
+
             <ContentBox type="example" title="Example 3.4-1 (正方格子)">
                 <p><InlineMath math="g_3 = 0" /> なので <InlineMath math="(\wp')^2 = \wp(4\wp^2 - g_2)" /> である。根は <InlineMath math="0" /> と <InlineMath math="\pm\sqrt{g_2}/2" /> で、<InlineMath math="e_3 = 0" />、<InlineMath math="e_2 = -e_1" /> という Example 3.2-2 の結果と合う。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">微分方程式と右辺の分解が得られました。この式は、ほかの多くの関係を生み出します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">帰結</h2>
             <p className="leading-relaxed">微分方程式をもう一度微分すると、2階の方程式が得られます。</p>
@@ -70,6 +80,8 @@ export default function DifferentialEquationOfP() {
             </ContentBox>
             <p className="leading-relaxed">微分方程式は、<InlineMath math="\wp" /> が楕円積分の逆関数であることも示しています。</p>
 
+            <p className="leading-relaxed">歴史的には、積分が先にあり、逆関数として楕円関数が見いだされました。ここでは順序を逆にして、関数から積分を導いています。2つの道筋が同じ対象に到達することを確認してください。</p>
+
             <ContentBox type="proposition" title="Proposition 3.4-1 (積分表示)">
                 <p><InlineMath math="w = \wp(z)" /> とすると、<InlineMath math="z" /> は周期と符号の違いを除いて次の積分で与えられる。</p>
                 <BlockMath math="z = \int_w^\infty\frac{dx}{\sqrt{4x^3 - g_2x - g_3}}" />
@@ -86,7 +98,7 @@ export default function DifferentialEquationOfP() {
             <ContentBox type="remark" title="すべては2つの定数から">
                 <p>Corollary 3.4-2 は、ローラン展開のすべての係数が <InlineMath math="g_2, g_3" /> で決まることを示しています。したがって <InlineMath math="\wp" />、ひいては格子 <InlineMath math="\Lambda" /> 自体が、2つの複素数 <InlineMath math="g_2, g_3" /> だけで完全に決定されます。この事実は、次節の格子の分類で使います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed"><InlineMath math="\wp" /> とその導関数は、3次曲線の方程式を満たします。解析的に定義した関数が代数曲線の座標になるという、本トピックの中心的な事実です。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

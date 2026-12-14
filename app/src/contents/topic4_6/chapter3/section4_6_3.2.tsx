@@ -9,6 +9,9 @@ export default function ConstantRankTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">線形写像は、基底をうまく選べば、階数だけで決まる単純な行列になります。滑らかな写像にも、点の近くで同じような標準の形があるかを考えます。</p>
+            <p className="leading-relaxed">これが本節の定ランク定理の内容です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">階数・はめ込み・沈め込み</h2>
 
             <ContentBox type="definition" title="Definition 3.2-1 (階数・はめ込み・沈め込み)">
@@ -20,6 +23,8 @@ export default function ConstantRankTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">はめ込みは接ベクトルをつぶさない写像、沈め込みはすべての方向が像に現れる写像です。どちらも点ごとの条件ですが、近くの点でも保たれます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定ランク定理</h2>
 
@@ -40,6 +45,9 @@ export default function ConstantRankTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定理の意味は、非線形の写像でも、座標を取り替えると線形な形になるということです。そのため、局所的な性質は、線形代数の知識だけで調べられます。</p>
+            <p className="leading-relaxed">証明では逆関数定理を使って、新しい座標を構成します。新しい座標は、写像の成分のうち独立なものをそのまま座標に採用し、残りを補って作ります。こうすると、写像の式が自明な形になります。はめ込みと沈め込みの場合は、この特別な場合です。階数が一定という仮定が本質的であることは、後の例で確かめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">はめ込みと沈め込みの標準形</h2>
             <p className="leading-relaxed">階数が最大である場合には、階数が一定という仮定は自動的に満たされます。</p>
@@ -77,7 +85,7 @@ export default function ConstantRankTheorem() {
             <ContentBox type="remark" title="線形代数との対応">
                 <p>階数 <InlineMath math="r" /> の行列は、両側から正則行列を掛けて、左上が単位行列で残りが <InlineMath math="0" /> の形にできました。定ランク定理は、これを非線形な写像に拡張したものです。正則行列の役割を、局所微分同相写像が果たします。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">標準形を使うと、像や逆像がどんな図形になるかが一目でわかります。次節と次々節では、それぞれ像と逆像の立場から部分多様体を調べます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

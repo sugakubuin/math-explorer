@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1, Fig2_2_2 } from '../figures/Figures';
 
 export default function FundamentalGroupAndCoveringReview() {
     return (
@@ -8,6 +10,8 @@ export default function FundamentalGroupAndCoveringReview() {
             <p className="leading-relaxed">モノドロミー定理は、解析接続の背後に位相的な構造があることを示しました。本節では、位相幾何学の基本群と被覆空間を、複素解析で使う例を中心に復習します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">穴を何周するかを区別するという考えは、位相幾何学で基本群として整理されています。また、多価関数の値の重なりは、被覆空間という図形として表せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">基本群</h2>
             <p className="leading-relaxed">位相空間 <InlineMath math="X" /> の点 <InlineMath math="x_0" /> を始点かつ終点とする道をループといいます。端点を固定したホモトピーを道ホモトピーと呼びます。</p>
@@ -20,6 +24,10 @@ export default function FundamentalGroupAndCoveringReview() {
                 <p><InlineMath math="\mathbb{C}" /> と円板 <InlineMath math="\mathbb{D}" /> は凸なので単連結である。<InlineMath math="\mathbb{C} \setminus \{0\}" /> は単位円周に変形できるので <InlineMath math="\pi_1 \cong \mathbb{Z}" /> で、ループの類は原点のまわりの回転数で決まる。2点を除いた平面は2つの円周を1点で貼り合わせた図形に変形できるので、ファン・カンペンの定理（3-13 位相幾何学 Theorem 4.2-1）より、<InlineMath math="\pi_1" /> は2つの生成元をもつ自由群である。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.2-1" caption={<>2 点を除いた平面の基本群の生成元。</>}>
+                <Fig2_2_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">被覆空間と持ち上げ</h2>
@@ -31,6 +39,10 @@ export default function FundamentalGroupAndCoveringReview() {
             <ContentBox type="example" title="Example 2.2-2 (指数関数とべき関数)">
                 <p><InlineMath math="\exp : \mathbb{C} \to \mathbb{C} \setminus \{0\}" /> は被覆写像である。円板 <InlineMath math="U" /> が <InlineMath math="0" /> を含まなければ、<InlineMath math="\exp^{-1}(U)" /> は <InlineMath math="2\pi i" /> ずつ平行移動した無限個の開集合に分かれる。<InlineMath math="z \mapsto z^n" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> から自身への <InlineMath math="n" /> 重の被覆である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-2" caption={<>指数関数による被覆。</>}>
+                <Fig2_2_2 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="z \mapsto z^n" /> を平面全体で考えると、原点では局所同相でないため被覆になりません。分岐する点を除くことが必要です。被覆写像の最も大切な性質は、道を持ち上げられることです。</p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (道の持ち上げ)">

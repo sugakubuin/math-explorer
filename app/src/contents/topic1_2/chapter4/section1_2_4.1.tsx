@@ -24,6 +24,8 @@ export default function InfiniteSeries() {
                 無限個の和を直接計算することはできないので、まずは「有限個までの和（部分和）」を考え、その極限をとることで無限級数を定義します。
             </p>
 
+            <p className="leading-relaxed">たとえば、長さ <InlineMath math="1" /> の線分の半分を塗り、残りの半分を塗り、という操作を続けると、塗った長さの合計は <InlineMath math="\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots" /> です。項は無限にありますが、合計が <InlineMath math="1" /> を超えることはなく、<InlineMath math="1" /> にいくらでも近づきます。</p>
+
             <ContentBox type="definition" title="Definition 4.1-1 （無限級数と部分和）">
                 <p>
                     数列 <InlineMath math="\{a_n\}" /> に対し、その項を順に無限に足し合わせた式
@@ -65,6 +67,8 @@ export default function InfiniteSeries() {
                 <p>よって、この級数は <InlineMath math="1" /> に収束する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">この例で和が求まったのは、各項が2つの分数の差に分かれ、隣り合う項が次々に打ち消し合ったからです。部分和が簡単な式で書ける級数は、多くありません。書ける場合には、定義どおりに極限をとるだけで和が求まります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -102,6 +106,8 @@ export default function InfiniteSeries() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">注意したいのは、定理の逆が成り立たないことです。項が <InlineMath math="0" /> に近づいても、級数が発散することはあります。代表例は、次の節で扱う調和級数です。定理は、収束を保証する道具ではなく、発散を見抜く道具として使います。</p>
+
             <ContentBox type="remark" title="発散判定法への応用">
                 <p>
                     定理の対偶をとると、「<InlineMath math="\displaystyle \lim_{n \to \infty} a_n \neq 0" /> ならば、級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty a_n" /> は発散する」という強力な<strong>発散判定法</strong>が得られます。<br />
@@ -120,6 +126,8 @@ export default function InfiniteSeries() {
                 等比数列の無限級数（幾何級数）は、高校数学でもおなじみの非常に重要な級数です。
                 収束条件と和の公式が完全に知られている数少ない級数の1つです。
             </p>
+
+            <p className="leading-relaxed">等比級数の部分和は、公比を掛けてずらして引くと、途中の項がすべて消えて、簡単な式になります。そのため、収束するかどうかも、収束するときの和も、完全に分かります。この級数は、次の節の判定法で、比べる相手としても働きます。</p>
 
             <ContentBox type="theorem" title="Theorem 4.1-2 （等比級数の収束・発散と和）">
                 <p>
@@ -175,6 +183,8 @@ export default function InfiniteSeries() {
                 </p>
                 <BlockMath math="\frac{a}{1 - r} = \frac{\frac{3}{10}}{1 - \frac{1}{10}} = \frac{\frac{3}{10}}{\frac{9}{10}} = \frac{3}{9} = \frac{1}{3}" />
             </ContentBox>
+
+            <p className="leading-relaxed">循環小数は、小数点以下に同じ並びが繰り返されるので、公比が <InlineMath math="10" /> のべきの逆数である等比級数になります。同じ方法で、どんな循環小数も分数に直せます。このように、無限に続く表示に、はっきりした値を与えられるのが、級数の考え方です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

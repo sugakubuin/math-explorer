@@ -15,6 +15,8 @@ export default function ParametricSurfaces() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">パラメータ曲面</h2>
 
+            <p className="leading-relaxed">曲面の上の点は、2つの数を指定すれば定まります。地球の表面の地点を緯度と経度で表すのが身近な例です。平面の領域を、空間の中で曲げて置いたものが曲面だと考えてください。</p>
+
             <p>
                 曲線を1つのパラメータで表したように、曲面を2つのパラメータで表します。
             </p>
@@ -51,6 +53,8 @@ export default function ParametricSurfaces() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">どの例でも、法線の向きは2つの接ベクトルの外積で計算します。外積が零ベクトルになる点では、接平面を定められません。球座標で表した球面の両極では、図形としては滑らかでも、表示の仕方のために外積が消えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">接平面と法線ベクトル</h2>
 
@@ -103,6 +107,8 @@ export default function ParametricSurfaces() {
 
             </ContentBox>
 
+            <p className="leading-relaxed">等値面として与えられた曲面では、パラメータ表示をしなくても法線の方向がわかります。接平面の方程式を求めるだけならば、勾配を使うほうが簡単なことが多いです。</p>
+
             <p>
                 法線ベクトルの向きは、パラメータの順序に依存します。
             </p>
@@ -111,6 +117,8 @@ export default function ParametricSurfaces() {
                 <p>外積は反交換的なので、<InlineMath math="\mathbf{r}_v \times \mathbf{r}_u = -\mathbf{r}_u \times \mathbf{r}_v" /> です。したがって、パラメータ <InlineMath math="(u, v)" /> の順序を入れ替えると法線ベクトルの向きが反転します。例えば球面を <InlineMath math="(\theta, \phi)" /> の順で表すと、法線は内向きになります。この向きの選択は §5.4 の流束の符号を決める重要な要素です。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">法線ベクトルの長さは、次節で曲面の面積を測るときに使います。向きは、§5.4 でベクトル場の面積分を定めるときに使います。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

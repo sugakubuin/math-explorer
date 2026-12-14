@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_2 } from '../figures/Figures';
 
 export default function HahnBanachExtension() {
     return (
@@ -67,6 +69,10 @@ export default function HahnBanachExtension() {
             <ContentBox type="example" title="Example 4.1-2 (延長が一意でない例)">
                 <p><InlineMath math="X = \mathbb{R}^2" /> に <InlineMath math="\|\cdot\|_1" /> を与え、<InlineMath math="M = \{(t, 0)\}" />、<InlineMath math="f(t,0) = t" /> とする。<InlineMath math="\|f\| = 1" /> である。<InlineMath math="F(x_1, x_2) = x_1 + c x_2" /> のノルムは <InlineMath math="\max(1, |c|)" /> なので、<InlineMath math="|c| \le 1" /> のすべての <InlineMath math="c" /> がノルムを保つ延長を与える。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<><InlineMath math="\ell^1" /> ノルムでの延長 <InlineMath math="F=x_1+cx_2" />。</>}>
+                <Fig4_1_2 />
+            </Figure>
             <p className="leading-relaxed">次の例は、拡張定理が具体的に書けない汎関数の存在を保証することを示します。</p>
 
             <ContentBox type="example" title="Example 4.1-3 (バナッハ極限)">

@@ -9,6 +9,8 @@ export default function DifferentialsAndOneForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">微積分で <InlineMath math="df = f_x\,dx + f_y\,dy" /> と書いた式は、多様体の上では、接ベクトルに数を対応させる対象の等式になります。記号としての扱いに、明確な意味が与えられます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">関数の微分</h2>
 
             <ContentBox type="definition" title="Definition 5.2-1 (関数の微分と1次形式)">
@@ -36,6 +38,8 @@ export default function DifferentialsAndOneForms() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">関数の微分は特別な1次形式です。一般の1次形式は、どれかの関数の微分になっているとは限りません。その違いを調べることが、次の章以降の重要な主題になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">引き戻しと線積分</h2>
             <p className="leading-relaxed">1次形式の利点は、写像で自然に引き戻せることです。ベクトル場にはこの性質がありません。</p>
 
@@ -59,6 +63,8 @@ export default function DifferentialsAndOneForms() {
                 <BlockMath math="\omega_\theta = \frac{x\,dy - y\,dx}{x^2 + y^2}" />
                 <p>単位円周を1周する曲線 <InlineMath math="\gamma(t) = (\cos t, \sin t)" /> では、<InlineMath math="\gamma^*\omega_\theta = dt" /> なので <InlineMath math="\displaystyle \int_\gamma\omega_\theta = 2\pi" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">線積分の定義では、曲線のパラメータに引き戻して、1変数の積分にします。向きを保つパラメータの取り替えでは、値が変わらないことが変数変換の公式からわかります。</p>
+
             <p className="leading-relaxed">完全な微分の線積分は、端点の値だけで決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (線積分の基本定理)">
@@ -77,7 +83,7 @@ export default function DifferentialsAndOneForms() {
             <ContentBox type="remark" title="仕事とポテンシャル">
                 <p>力の場の仕事は、1次形式の線積分です。力が保存力であるとは、この形式がある関数の微分であることを意味します。ベクトル解析の保存場の理論は、1次形式の言葉で座標によらずに述べられます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">角の形式の例は、局所的には微分の形でも、全体ではそうできないことを示していました。このような現象は、空間の形を反映しています。次節では、より一般のテンソル場を扱います。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

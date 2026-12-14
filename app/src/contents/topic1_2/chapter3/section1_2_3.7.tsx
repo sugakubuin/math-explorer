@@ -12,6 +12,8 @@ export default function SurfaceOfRevolutionAndPappus() {
             <h2 className="text-2xl font-bold mt-8 mb-6">回転面の面積</h2>
             <p className="leading-relaxed">曲線を細かい線分に分け、各線分を回転した帯の面積を足し合わせます。半径 <InlineMath math="r_1, r_2" />、斜辺の長さ <InlineMath math="l" /> の円錐台の側面積は <InlineMath math="\pi (r_1 + r_2) l" /> です。この近似の極限を面積の定義とします。</p>
 
+            <p className="leading-relaxed">体積の場合は、薄い円板の体積を足し合わせました。表面積では、同じように円柱の側面を使うと、正しい値になりません。面の傾きの分だけ、実際の帯は幅が広いからです。そのため、斜めの帯で近似する必要があります。</p>
+
             <ContentBox type="definition" title="Definition 3.7-1 (回転面の面積)">
                 <p><InlineMath math="f" /> を <InlineMath math="[a, b]" /> 上の <InlineMath math="C^1" /> 級関数で <InlineMath math="f(x) \geq 0" /> とする。曲線 <InlineMath math="y = f(x)" /> を <InlineMath math="x" /> 軸の周りに回転してできる曲面の面積 <InlineMath math="S" /> を、次の積分で定める。</p>
                 <BlockMath math="S = 2\pi \int_a^b f(x) \sqrt{1 + f'(x)^2}\, dx" />
@@ -45,6 +47,8 @@ export default function SurfaceOfRevolutionAndPappus() {
                 <p>上半円板（半径 <InlineMath math="r" />）では <InlineMath math="A = \pi r^2 / 2" /> で、<InlineMath math="\displaystyle \int_{-r}^{r} (r^2 - x^2)/2\, dx = 2 r^3 / 3" /> である。よって <InlineMath math="\bar{y}_D = 4r / (3\pi)" /> となる。半円弧では <InlineMath math="L = \pi r" /> で、積分は <InlineMath math="2 r^2" /> なので <InlineMath math="\bar{y}_C = 2r / \pi" /> である。</p>
             </ContentBox>
             <p className="leading-relaxed">重心の定義を使うと、次の定理はほとんど式の書き換えです。それでも、計算の手間を大きく減らします。</p>
+
+            <p className="leading-relaxed">重心は、図形を一様な板や針金とみなしたときに、つり合いがとれる点です。対称な図形では、重心は対称軸の上にあるので、片方の座標は計算せずに分かります。</p>
 
             <ContentBox type="theorem" title="Theorem 3.7-1 (パップス・ギュルダンの定理)">
                 <p>Definition 3.7-2 の状況で、<InlineMath math="x" /> 軸の周りの回転を考える。</p>

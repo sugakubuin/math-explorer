@@ -16,7 +16,11 @@ export default function GaussianElimination() {
             {/* ──────────────────────────────
                  ガウスの消去法のアルゴリズム
             ────────────────────────────── */}
+            <p className="leading-relaxed">加減法を手当たり次第に使っても解けますが、式が増えると、何をどこまで消去したかがわからなくなりがちです。順序を決めておくことで、誰が計算しても同じ結果にたどり着けるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの消去法のアルゴリズム</h2>
+
+            <p className="leading-relaxed">行基本変形と階段形という道具がそろったので、解法を手順としてまとめます。手順は大きく2段階です。まず左の列から順に、主成分の下を <InlineMath math="0" /> にしていきます。次に右の列から順に、主成分の上を <InlineMath math="0" /> にします。</p>
 
             <ContentBox type="proposition" title="Proposition 3.3-1 （ガウスの消去法）">
                 <ol className="list-decimal list-inside space-y-2">
@@ -58,6 +62,8 @@ export default function GaussianElimination() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* Example 3.3-1 */}
+            <p className="leading-relaxed">この手順のよいところは、途中で判断に迷う箇所がほとんどないことです。式の形を見て工夫する必要はなく、同じ作業を繰り返せば必ず終わります。そのため、計算機で大きな方程式を解くときの基礎にもなっています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">計算例</h2>
 
             <ContentBox type="example" title="Example 3.3-1">
@@ -113,9 +119,13 @@ export default function GaussianElimination() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">計算の途中で、ある列の注目する位置が <InlineMath math="0" /> になった場合は、下の行と入れ替えます。下の行もすべて <InlineMath math="0" /> であれば、その列は飛ばして右の列へ進みます。飛ばされた列に対応する未知数は、自由に値を選べるものになります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">ガウスの消去法を使えば、解がある場合には、その全体を書き下すことができます。ただし、解がそもそも存在するかどうかは、計算を進めて初めてわかります。次節では、階数という数を使って、解の有無と個数を判定する方法をまとめます。</p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>前進消去</strong>: 上から下へ、階段を作るイメージで係数を消していく。</li>

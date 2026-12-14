@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_2 } from '../figures/Figures';
 
 export default function ExamplesOfManifolds() {
     return (
@@ -8,6 +10,8 @@ export default function ExamplesOfManifolds() {
             <p className="leading-relaxed">定義を具体的な空間で確かめます。球面、トーラス、射影空間、行列の群は、以後の章で何度も登場する基本例です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">例を確かめるときの手順は共通しています。まず位相の条件を確認し、次に全体を覆うチャートを作り、最後に座標の読み替えが滑らかであることを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">球面とトーラス</h2>
 
@@ -22,7 +26,13 @@ export default function ExamplesOfManifolds() {
                 <p><InlineMath math="T^n = S^1 \times \cdots \times S^1" />（<InlineMath math="n" /> 個）を <InlineMath math="n" /> 次元<b>トーラス（torus）</b>という。角 <InlineMath math="\theta_i" /> を長さ <InlineMath math="2\pi" /> 未満の区間で選んだものが局所座標で、座標変換は各成分に <InlineMath math="2\pi" /> の整数倍を加えるだけである。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.4-1" caption={<>2 次元トーラスの局所座標。</>}>
+                <Fig1_4_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">球面とトーラスは、どちらも2次元の場合には曲面として図に描けます。しかし全体の形は異なります。トーラスには穴があり、球面の上の閉じた曲線は、すべて1点に縮められます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">実射影空間</h2>
             <p className="leading-relaxed">直線の全体のように、点そのものが図形である空間も多様体になります。</p>
@@ -49,6 +59,8 @@ export default function ExamplesOfManifolds() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">射影空間は、ユークリッド空間の部分集合として与えられていない例です。多様体を外の空間に依存せず定義しておくことの利点が、ここに現れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">リー群</h2>
             <p className="leading-relaxed">滑らかな多様体の構造と群の構造が両立する対象は、対称性を記述する基本的な道具です。ここで、多様体の間の写像が滑らかとは、チャートで表した写像が <InlineMath math="C^\infty" /> 級であることをいいます。詳しくは §2.1 で扱います。</p>
 
@@ -64,7 +76,7 @@ export default function ExamplesOfManifolds() {
             <ContentBox type="remark" title="射影幾何と配置空間">
                 <p><InlineMath math="\mathbb{R}P^2" /> は、平行線が無限遠で交わる射影幾何の舞台です。ロボットの腕の姿勢の全体はトーラスに、剛体の向きの全体は回転群になります。力学で現れる「取りうる状態の空間」の多くは多様体です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これらの例は、以後の定理を試すための手持ちの材料になります。次節では、局所的な構成を全体に貼り合わせる道具を用意します。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

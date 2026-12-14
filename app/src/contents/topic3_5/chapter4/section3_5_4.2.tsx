@@ -13,6 +13,8 @@ export default function MethodOfCharacteristics() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">偏微分方程式を直接解くのは難しくても、ある曲線の上だけに注目すれば、変数は1つになります。その曲線をうまく選べば、偏微分の組み合わせが常微分にまとまります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">特性曲線の定義と方程式</h2>
 
             <p className="leading-relaxed">
@@ -28,6 +30,8 @@ export default function MethodOfCharacteristics() {
             <ContentBox type="example" title="Example 4.2-1 (特性曲線の計算)">
                 <p><InlineMath math="a = c" />（定数）のとき、<InlineMath math="dx/dt = c" /> から特性曲線は直線 <InlineMath math="x = x_0 + ct" />、すなわち <InlineMath math="x - ct = x_0" />（一定）である。<InlineMath math="a = x" /> のとき、<InlineMath math="dx/dt = x" /> から <InlineMath math="x = x_0e^t" /> であり、特性曲線は <InlineMath math="xe^{-t} = x_0" />（一定）である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">方針を一言でいえば、偏微分方程式を曲線ごとの常微分方程式の集まりに分解することです。</p>
 
             <p className="leading-relaxed">
                 特性曲線に沿って <InlineMath math="u" /> の値を追うと、PDE は ODE になります。
@@ -45,6 +49,8 @@ export default function MethodOfCharacteristics() {
                 <p>である。2 つの解 <InlineMath math="u, v" /> の差 <InlineMath math="w" /> は <InlineMath math="d = 0" /> の方程式を満たし <InlineMath math="w(x, 0) = 0" /> である。点 <InlineMath math="(x_1, t_1)" /> を通る特性曲線を <InlineMath math="t = 0" /> まで延ばし、その上で <InlineMath math="W(t) = w(X(t), t)" /> とおくと、<InlineMath math="W' = cW" />、<InlineMath math="W(0) = 0" /> である。線形 ODE の解の一意性から <InlineMath math="W \equiv 0" /> であり、<InlineMath math="w(x_1, t_1) = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
+
+            <p className="leading-relaxed">まず係数が定数の場合で手順を確かめます。</p>
 
             <p className="leading-relaxed">
                 定理は解の構成法も与えます。特性曲線をさかのぼって出発点 <InlineMath math="x_0" /> を求め、そこでの初期値から ODE を解けばよいのです。
@@ -70,6 +76,8 @@ export default function MethodOfCharacteristics() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまでは、直線全体で初期値を与える場合を考えました。現実の問題では領域に端があることが多く、端からも情報が入ってきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">境界条件の処理</h2>
 
             <p className="leading-relaxed">
@@ -81,6 +89,8 @@ export default function MethodOfCharacteristics() {
                 <BlockMath math="u(x, t) = \begin{cases} e^{-(x-t)} & (x > t) \\ \cos(t - x) & (x < t) \end{cases}" />
                 <p>である。<InlineMath math="x = t" /> では両方とも 1 で連続だが、<InlineMath math="u_x" /> は <InlineMath math="x > t" /> 側で <InlineMath math="-1" />、<InlineMath math="x < t" /> 側で 0 に近づき不連続である。初期値と境界値の「つなぎ目」の折れ目が、特性曲線 <InlineMath math="x = t" /> に沿って運ばれる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">条件を課す場所を誤ると、解が存在しなくなります。</p>
 
             <p className="leading-relaxed">
                 この例は、境界のどこに条件を課せるかが特性曲線の向きで決まることを示しています。

@@ -11,6 +11,8 @@ export default function LyapunovStabilityDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">工学や物理では、平衡状態が実現できるかどうかは、小さな乱れに耐えられるかで決まります。倒立した振り子は平衡点ではありますが、わずかな揺れで倒れてしまいます。この違いを数学の言葉にします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">リャプノフの意味での安定性</h2>
 
             <p className="leading-relaxed">
@@ -56,6 +58,8 @@ export default function LyapunovStabilityDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定義は解のすべての時刻での振る舞いに関する条件なので、そのままでは確かめにくいものです。線形系では解が具体的に表せるため、行列の性質だけで判定できます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">線形系の安定性判定</h2>
 
             <p className="leading-relaxed">
@@ -77,6 +81,8 @@ export default function LyapunovStabilityDefinition() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">固有値の実部がすべて負でなくても安定な場合があり、その判定には重複度の情報が必要になります。</p>
+
             <p className="leading-relaxed">
                 (3) の条件のうち、ジョルダン細胞についての仮定は外せません。
             </p>
@@ -84,6 +90,8 @@ export default function LyapunovStabilityDefinition() {
             <ContentBox type="example" title="Example 3.2-4 (固有値 0 の 2 つの行列)">
                 <p><InlineMath math="A = \begin{pmatrix}0&1\\0&0\end{pmatrix}" /> の固有値は 0（重根）だけだが、ジョルダン細胞は 2 次である。解は <InlineMath math="(x_{10} + x_{20}t, x_{20})" /> であり、<InlineMath math="x_{20} \neq 0" /> ならいくら小さくても <InlineMath math="|x(t)| \to \infty" /> なので、原点は不安定である。一方 <InlineMath math="A = O" /> も固有値は 0 だけだが、ジョルダン細胞は 1 次で、解は定数なので原点は安定である（漸近安定ではない）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">線形系の結果は、非線形系の平衡点の近くを調べるときの手がかりになります。</p>
 
             <p className="leading-relaxed">
                 非線形系では、線形化に Theorem 3.2-1 を適用できるかどうかが問題になります。

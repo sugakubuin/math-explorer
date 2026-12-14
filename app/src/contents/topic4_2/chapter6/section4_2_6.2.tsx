@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_2 } from '../figures/Figures';
 
 export default function HyperbolicMetric() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">円板の自己同型は、ユークリッドの長さを保ちません。しかし、長さの測り方を取り替えると、すべての自己同型が合同変換になります。この測り方がポアンカレの双曲計量です。</p>
 
+            <p className="leading-relaxed">計量を定義し、それが自己同型で保たれることを確かめたうえで、曲率を計算するという順に進みます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">自己同型は円板の対称性ですから、それで変わらない長さの測り方があれば、幾何学が展開できます。境界に近づくほど長さを大きく測ることが、その鍵になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレ計量</h2>
             <p className="leading-relaxed">領域の各点で長さの倍率 <InlineMath math="\lambda(z) > 0" /> を指定したものを<b>共形計量（conformal metric）</b>といい、<InlineMath math="ds = \lambda(z)|dz|" /> と書きます。曲線の長さは <InlineMath math="\int\lambda(\gamma(t))|\gamma'(t)|\,dt" /> です。</p>
@@ -41,6 +47,8 @@ export default function HyperbolicMetric() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">円板で定義した計量は、ほかのモデルに移すこともできます。計算の目的に応じて、都合のよいモデルを選びます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">上半平面モデル</h2>
             <p className="leading-relaxed">ケーリー変換で上半平面に移すと、計量はさらに簡単な形になります。</p>
 
@@ -64,7 +72,13 @@ export default function HyperbolicMetric() {
                 <p><InlineMath math="\mathbb{H}" /> で高さ <InlineMath math="y" /> の位置にある長さ <InlineMath math="1" /> の水平線分の双曲的な長さは <InlineMath math="1/y" /> である。虚軸上の <InlineMath math="i" /> から <InlineMath math="iy" />（<InlineMath math="y > 1" />）までの長さは <InlineMath math="\log y" /> である。<InlineMath math="z \mapsto 4z" /> は長さを変えない。</p>
             </ContentBox>
 
+            <Figure label="Figure 6.2-1" caption={<>水平線分と垂直線分の双曲的な長さ。</>}>
+                <Fig6_2_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">長さの測り方が定まったので、この空間がどのように曲がっているかを調べます。平面や球面と比べることで、双曲幾何の特徴がはっきりします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">曲率と等長変換群</h2>
             <p className="leading-relaxed">共形計量の曲がり具合は、次の量で測ります。</p>
@@ -95,7 +109,7 @@ export default function HyperbolicMetric() {
             <ContentBox type="remark" title="非ユークリッド幾何のモデル">
                 <p>この計量では、1本の直線外の点を通って交わらない直線が無数に引けます。ユークリッドの平行線公理が成り立たない幾何が矛盾なく存在することを、このモデルは示しています。ボーヤイとロバチェフスキーが発見した幾何に、ベルトラミ、クライン、ポアンカレが具体的なモデルを与えました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">円板や上半平面は、平面とは異なる曲がった空間としての構造をもちます。次節では、正則写像がこの構造とどう関わるかを調べます。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

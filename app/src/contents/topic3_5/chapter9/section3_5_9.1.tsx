@@ -11,6 +11,8 @@ export default function WeakSolutionsIntro() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">衝撃波のような不連続な現象や、角をもつ形の弦の振動は、実際に起こります。これらを解として認めないと、方程式は現実を記述できません。そこで、微分できない関数にも「方程式を満たす」という意味を与えることを考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">古典解の限界</h2>
 
             <p className="leading-relaxed">
@@ -21,6 +23,8 @@ export default function WeakSolutionsIntro() {
                 <p>(1) バーガーズ方程式 <InlineMath math="u_t + uu_x = 0" /> では、滑らかな初期値から出発しても特性曲線が交わり、有限時間で解が不連続になる（§4.3）。その後の衝撃波は微分可能でないので、古典解ではない。</p>
                 <p>(2) 弦をつまんで離すと、初期変位 <InlineMath math="f(x) = 1 - |x|" />（<InlineMath math="|x| \le 1" />）のような角のある形になる。<InlineMath math="|x|" /> は原点で微分できず、<InlineMath math="f''" /> は存在しないので、ダランベールの公式の <InlineMath math="u" /> は古典解にならない。しかし弦の運動としては自然な解である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">部分積分をすると微分の行き先が移るので、解自体は微分できなくてもよくなります。</p>
 
             <p className="leading-relaxed">
                 解決の方法は、導関数を解からテスト関数に部分積分で移すことです。<InlineMath math="\Omega \subset \mathbb{R}^n" /> を開集合とし、多重指数 <InlineMath math="\alpha" /> に対して <InlineMath math="\partial^\alpha = \partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}" /> と書きます。
@@ -47,6 +51,8 @@ export default function WeakSolutionsIntro() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定義を広げるときには、守るべきことが2つあります。もともとの解が引き続き解であることと、十分に滑らかな弱解は元の意味の解になることです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">弱解と古典解の関係</h2>
 
@@ -78,6 +84,8 @@ export default function WeakSolutionsIntro() {
                 <BlockMath math="\int\!\!\int F(\xi)L\varphi\,dx\,dt = -2\int F(\xi)\Big(\int\partial_\eta\varphi_\xi\,d\eta\Big)d\xi = 0" />
                 <p>であり（内側の積分はコンパクトな台を持つ関数の微分の積分）、<InlineMath math="G(\eta)" /> の項も同様である。よって <InlineMath math="u" /> は波動方程式の弱解であり、角は特性直線に沿って速さ 1 で伝わる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">弱解を認めることで、解の存在を示すのはずっと容易になります。その代わり、得られた解がどの程度滑らかかを、あとから調べる必要が生じます。次節ではこの問題を扱います。</p>
 
             <p className="leading-relaxed">
                 弱解の理論を本格的に展開するには、適切な関数空間が必要です。

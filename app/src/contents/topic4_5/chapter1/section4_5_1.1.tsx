@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1, Fig1_1_2 } from '../figures/Figures';
 
 export default function ConvexSetsDefinitionAndExamples() {
     return (
@@ -8,6 +10,8 @@ export default function ConvexSetsDefinitionAndExamples() {
             <p className="leading-relaxed">凸解析は、「くぼみのない集合」と「下に膨らんだ関数」を調べる分野です。最適化では、この性質があると局所的な情報から全体の結論が得られます。以下では、<InlineMath math="\mathbb{R}^n" /> に標準内積 <InlineMath math="\langle x, y\rangle" /> とノルム <InlineMath math="\|x\| = \sqrt{\langle x, x\rangle}" /> を与えて考えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">図で考えると、凸集合はへこみや穴のない図形です。ただし、次元が高くなると図は描けません。そこで、線分を使った条件を定義にします。この条件なら、どんな次元でも式で確かめることができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">線分条件による定義</h2>
             <p className="leading-relaxed">2点を結ぶ線分がはみ出さない、という条件が出発点です。2点 <InlineMath math="x, y" /> を結ぶ線分は、<InlineMath math="(1-t)x + ty" />（<InlineMath math="0 \le t \le 1" />）の全体です。</p>
@@ -21,6 +25,10 @@ export default function ConvexSetsDefinitionAndExamples() {
             <ContentBox type="example" title="Example 1.1-1 (球は凸、円周は凸でない)">
                 <p>閉球 <InlineMath math="B = \{x \mid \|x\| \le r\}" /> は凸である。実際、<InlineMath math="x, y \in B" /> ならば三角不等式より <InlineMath math="\|(1-t)x + ty\| \le (1-t)r + tr = r" /> となる。一方、<InlineMath math="\mathbb{R}^2" /> の単位円周は凸でない。<InlineMath math="(1,0)" /> と <InlineMath math="(-1,0)" /> の中点は原点で、円周上にない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>閉球は凸で、単位円周は凸でない。</>}>
+                <Fig1_1_1 />
+            </Figure>
             <p className="leading-relaxed">定義から、凸性は共通部分と線形な操作で保たれます。複雑な凸集合は、この2つで組み立てられます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.1-1 (凸性を保つ操作)">
@@ -54,6 +62,8 @@ export default function ConvexSetsDefinitionAndExamples() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これらの操作は、与えられた集合が凸であることを示すときの実用的な手段です。定義に戻って確かめるより、凸とわかっている単純な集合の組み合わせとして表すほうが、たいてい簡単です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">半空間と多面体</h2>
             <p className="leading-relaxed">もっとも基本的な凸集合は、1次不等式で定まる集合です。</p>
 
@@ -66,9 +76,15 @@ export default function ConvexSetsDefinitionAndExamples() {
                 <BlockMath math="\Delta_n = \Bigl\{x \in \mathbb{R}^n \Bigm| x_i \ge 0,\ \sum x_i = 1\Bigr\}" />
                 <p>を<b>確率単体（probability simplex）</b>という。等式は2つの不等式で表せるので、これも多面体である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-2" caption={<>三角形と確率単体 <InlineMath math="\Delta_3" />。</>}>
+                <Fig1_1_2 />
+            </Figure>
             <p className="leading-relaxed">多面体は、行列 <InlineMath math="A" /> とベクトル <InlineMath math="b" /> を使って <InlineMath math="\{x \mid Ax \le b\}" /> と書けます。ここでベクトルの不等号は成分ごとの不等号です。半空間は凸なので、Proposition 1.1-1 (1) より多面体は凸です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最適化問題の制約は、多くの場合、有限個の1次不等式で書かれます。そのため多面体は、応用で最もよく現れる凸集合の型です。後の章では、その頂点の構造も調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">錐と凸錐</h2>
             <p className="leading-relaxed">原点から出る半直線でできた集合も、重要な役割を果たします。</p>

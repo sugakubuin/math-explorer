@@ -13,6 +13,8 @@ export default function PathDeformationPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">これまでは、積分が <InlineMath math="0" /> になる場合を調べてきました。次に、特異点を囲むために <InlineMath math="0" /> にならない積分を、どう扱うかを考えます。複雑な積分路を、計算しやすい円周などに取り替えられれば好都合です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">経路変形原理</h2>
 
             <p>
@@ -87,6 +89,8 @@ export default function PathDeformationPrinciple() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">変形の途中で特異点を横切らない限り、積分の値は保たれます。計算の場面では、この自由度を使って最も扱いやすい経路を選びます。次に、経路が特異点を何周しているかを数える量を導入します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">回転数</h2>
 
@@ -173,6 +177,8 @@ export default function PathDeformationPrinciple() {
                 <p>自己交差しない閉曲線をジョルダン曲線といいます。ジョルダンの曲線定理によれば、ジョルダン曲線は平面を有界な「内部」と非有界な「外部」の2つの領域に分け、反時計回りの向きにとれば回転数は内部の点で <InlineMath math="1" />、外部の点で <InlineMath math="0" /> になります。この定理は直観的には明白に見えますが、一般の曲線について証明するのは難しく、本トピックでは用いません。以後、留数定理などの応用では主に円周を用い、それ以外の曲線（半円と線分をつないだ曲線など）については、そのつど回転数を確かめます。なお、Proposition 4.4-1 より回転数は <InlineMath math="\mathbb{C} \setminus \gamma^*" /> の各連結部分で一定であり、十分遠くの点では <InlineMath math="0" /> です（ML 不等式から絶対値が <InlineMath math="1" /> より小さくなるため）。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">経路変形原理と回転数を組み合わせると、特異点のまわりの積分は、何周したかと特異点ごとの寄与とに分けて考えられます。この考え方は、後の留数定理で完成した形になります。</p>
 
             <p>
                 本節の要点をまとめます。

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_1 } from '../figures/Figures';
 
 export default function SmaleHorseshoe() {
     return (
@@ -21,6 +23,11 @@ export default function SmaleHorseshoe() {
             <ContentBox type="example" title="Example 7.3-1 (馬蹄写像の不動点)">
                 <p><InlineMath math="H_0" /> 上では、<InlineMath math="(x,y) = (x/3,3y)" /> を解いて <InlineMath math="(0,0)" /> を得る。<InlineMath math="H_1" /> 上では、<InlineMath math="x = 1-x/3" /> と <InlineMath math="y = 3-3y" /> から、<InlineMath math="x = y = 3/4" /> を得る。<InlineMath math="(0,0)" /> では <InlineMath math="DF = \mathrm{diag}(1/3,3)" /> で、鞍点である。<InlineMath math="(3/4,3/4)" /> では <InlineMath math="DF = \mathrm{diag}(-1/3,-3)" /> で、これも鞍点である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>馬蹄写像。</>}>
+                <Fig7_3_1 />
+            </Figure>
+
             <p className="leading-relaxed"><InlineMath math="F" /> の逆写像 <InlineMath math="F^{-1}:V_0\cup V_1\to H_0\cup H_1" /> も考え、次の集合を、馬蹄の不変集合とします。</p>
 
             <ContentBox type="definition" title="Definition 7.3-2 (馬蹄の不変集合と両側シフト)">

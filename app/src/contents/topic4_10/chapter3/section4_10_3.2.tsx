@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_4 } from '../figures/Figures';
 
 export default function MorseLemma() {
     return (
@@ -90,6 +92,10 @@ export default function MorseLemma() {
             <ContentBox type="example" title="Example 3.2-4 (トーラスの高さ関数)">
                 <p>トーラスを、<InlineMath math="\mathbb{R}^3" /> 内で、<InlineMath math="z" /> 軸を軸として立てて置き、<InlineMath math="f = z" /> とする。最下点では、どの方向に動いても <InlineMath math="f" /> が増えるので指数 <InlineMath math="0" /> である。内側の穴の下側の点は、トーラスの断面の円に沿う方向では <InlineMath math="f" /> が減り、主円に沿う方向では増えるので、指数 <InlineMath math="1" /> である（上側の点も同様）。最上点では、どの方向でも <InlineMath math="f" /> が減り、指数 <InlineMath math="2" /> である。これで、指数 <InlineMath math="0, 1, 1, 2" /> の4つの臨界点を得る。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>トーラスの高さ関数の臨界点。</>}>
+                <Fig3_2_4 />
+            </Figure>
 
             <p className="leading-relaxed">最後に、モースの補題の意味を確認します。</p>
 

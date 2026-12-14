@@ -13,6 +13,8 @@ export default function DAlembertSolution() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">波動方程式は、左向きと右向きに進む2つの波の重ね合わせとして解けます。2つの任意関数を、初期の形と初期の速度という2つの条件で決定するのが、この節の流れです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ダランベールの解の導出</h2>
 
             <p className="leading-relaxed">
@@ -35,6 +37,8 @@ export default function DAlembertSolution() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">公式の2つの項は、それぞれ初期の形と初期の速度の影響を表しています。</p>
+
             <p className="leading-relaxed">
                 初速度が 0 なら、解は初期波形の半分ずつが左右に進むものになります。
             </p>
@@ -53,6 +57,8 @@ export default function DAlembertSolution() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">公式を見ると、ある点の未来の値を知るのに、すべての場所の初期値は必要ないことがわかります。この事実を詳しく調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">依存域・影響域と有限伝播速度</h2>
 
             <p className="leading-relaxed">
@@ -69,6 +75,8 @@ export default function DAlembertSolution() {
                 <p>に含まれる。<InlineMath math="ct > 1/2" /> では 2 つの区間は離れ、初期の山は高さが半分の 2 つの山に分かれて左右に進む。各点 <InlineMath math="x_0 \in [1, 2]" /> の影響域の和集合の外では、常に <InlineMath math="u = 0" /> である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">この性質を命題にまとめます。</p>
+
             <p className="leading-relaxed">
                 一般に、初期値が依存域で 0 なら解も 0 です。
             </p>
@@ -82,6 +90,9 @@ export default function DAlembertSolution() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">境界がある場合の考え方も確かめます。</p>
+            <p className="leading-relaxed">固定された端では、波が向きを反転して戻ってきます。</p>
+
             <p className="leading-relaxed">
                 境界がある半無限の弦も、奇関数延長でダランベールの公式に帰着できます。
             </p>
@@ -93,6 +104,8 @@ export default function DAlembertSolution() {
             <Figure label="Figure 6.2-1" caption={<>固定端での反射。<InlineMath math="c=1" />、山の中心 <InlineMath math="x=3" /> の場合に、<InlineMath math="t=0,3,6" /> の弦の形を示す。</>}>
                 <Fig6_2_1 />
             </Figure>
+
+            <p className="leading-relaxed">離れた場所で起こった変化は、波が到達するまでは影響を及ぼしません。この性質は、情報が有限の速さでしか伝わらないという物理の原理にも対応しています。</p>
 
             <p className="leading-relaxed">
                 有限伝播速度は、波動方程式の重要な特徴です。

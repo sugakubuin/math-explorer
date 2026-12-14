@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_3_2, Fig3_3_3 } from '../figures/Figures';
 
 export default function ExponentialMap() {
     return (
@@ -26,9 +28,19 @@ export default function ExponentialMap() {
                 <BlockMath math="\exp_p(v) = \cos|v|\;p + \sin|v|\;\frac{v}{|v|}" />
             </ContentBox>
 
+            <Figure label="Figure 3.3-1" caption={<>球面の指数写像。</>}>
+                <Fig3_3_2 />
+            </Figure>
+
+            <p className="leading-relaxed">つぎに、測地線が延びない例を見ます。</p>
+
             <ContentBox type="example" title="Example 3.3-3 (穴のある平面)">
                 <p><InlineMath math="M = \mathbb{R}^2\setminus\{0\}" /> で <InlineMath math="p = (1,0)" /> とする。<InlineMath math="v" /> を始点とする線分 <InlineMath math="p + tv" />（<InlineMath math="0 \le t \le 1" />）が原点を通らないとき、<InlineMath math="v \in \mathcal{E}_p" /> である。たとえば <InlineMath math="v = (-1,0)" /> は <InlineMath math="p + tv" /> が <InlineMath math="t = 1" /> で原点に達するので、<InlineMath math="\mathcal{E}_p" /> に含まれない（Example 3.1-4）。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.3-2" caption={<>穴のある平面で <InlineMath math="\mathcal{E}_p" /> に含まれない方向。</>}>
+                <Fig3_3_3 />
+            </Figure>
             <p className="leading-relaxed">指数写像の基本的な性質を、測地線の再パラメータ化（Proposition 3.1-2）と、測地線の滑らかな依存（Theorem 3.1-1）から導きます。</p>
 
             <ContentBox type="proposition" title="Proposition 3.3-1 (指数写像の性質)">

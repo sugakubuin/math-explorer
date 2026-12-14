@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_5_3 } from '../figures/Figures';
 
 export default function ComparisonTheorems() {
     return (
@@ -76,6 +78,10 @@ export default function ComparisonTheorems() {
             <ContentBox type="example" title="Example 5.5-3 (内角の和)">
                 <p><InlineMath math="\kappa = 0" /> のとき、<InlineMath math="K \ge 0" /> の完備な多様体の測地三角形の内角の和は、比較三角形の内角の和 <InlineMath math="\pi" /> 以上である。たとえば、単位球面（<InlineMath math="K = 1" />）の測地三角形の内角の和は <InlineMath math="\pi" /> より大きい。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.5-1" caption={<>測地三角形の内角の和。</>}>
+                <Fig5_5_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

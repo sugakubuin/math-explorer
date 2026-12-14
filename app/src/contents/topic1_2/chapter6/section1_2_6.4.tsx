@@ -19,6 +19,8 @@ export default function PolarAndOtherCoordinates() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">極座標（2次元）</h2>
 
+            <p className="leading-relaxed">平面の点は、原点からの距離と向きでも指定できます。円の内部という領域は、直交座標では根号を含む範囲になりますが、この指定の仕方では、距離と角度がそれぞれ一定の範囲を動く、という単純な形になります。</p>
+
             <ContentBox type="definition" title="Definition 6.4-1 （極座標 / Polar coordinates）">
                 <p>
                     <InlineMath math="xy" /> 平面上の点 <InlineMath math="(x,y)" /> を、原点からの距離 <InlineMath math="r" /> と、<InlineMath math="x" /> 軸の正の向きから測った角度（偏角） <InlineMath math="\theta" /> によって <InlineMath math="(r, \theta)" /> と表す。
@@ -37,6 +39,8 @@ export default function PolarAndOtherCoordinates() {
                 </p>
                 <BlockMath math="\iint_D f(x,y) \, dx dy = \iint_E f(r\cos\theta, r\sin\theta) \cdot r \, dr d\theta" />
             </ContentBox>
+
+            <p className="leading-relaxed">因子 <InlineMath math="r" /> が現れる理由は、図から理解できます。角度の幅が同じでも、原点から遠い場所ほど、弧は長くなります。そのため、小さな扇形の一部の面積は、距離に比例して大きくなります。</p>
 
             <Figure label="Figure 6.4-1" caption={<>極座標 <InlineMath math="(r, \theta)" /> と、微小領域の面積。縦 <InlineMath math="dr" />、横 <InlineMath math="r\,d\theta" /> の長方形とみなせるので、<InlineMath math="dA \approx r\,dr\,d\theta" /> となる。</>}>
                 <Fig6_4_1 />
@@ -70,12 +74,16 @@ export default function PolarAndOtherCoordinates() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">指数関数 <InlineMath math="e^{-x^2}" /> の原始関数は、初等的な関数では表せません。それでも、2つの積を平面上の積分とみなして極座標に移すと、因子 <InlineMath math="r" /> が加わって置換積分ができ、値が求まります。次元を上げることで問題が易しくなる、印象的な例です。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
                  円柱座標
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">円柱座標（3次元）</h2>
+
+            <p className="leading-relaxed">空間では、対称性の形に応じて2種類の座標を使い分けます。軸の周りに回転しても形が変わらない領域には円柱座標、中心の周りのどの回転でも変わらない領域には球座標が適しています。</p>
 
             <ContentBox type="definition" title="Definition 6.4-2 （円柱座標 / Cylindrical coordinates）">
                 <p>
@@ -103,7 +111,7 @@ export default function PolarAndOtherCoordinates() {
 
             <ContentBox type="definition" title="Definition 6.4-3 （球座標 / Spherical coordinates）">
                 <p>
-                    空間内の点を、原点からの距離 <InlineMath math="r" /> と、<InlineMath math="z" /> 軸の正の向きから測った角度 <InlineMath math="\phi" />（緯度に相当）、および <InlineMath math="xy" /> 平面上での角度 <InlineMath math="\theta" />（経度に相当）で表した座標系 <InlineMath math="(r, \theta, \phi)" />。
+                    空間内の点を、原点からの距離 <InlineMath math="r" /> と、<InlineMath math="z" /> 軸の正の向きから測った角度 <InlineMath math="\phi" />（余緯度。北極からの角度にあたる）、および <InlineMath math="xy" /> 平面上での角度 <InlineMath math="\theta" />（経度に相当）で表した座標系 <InlineMath math="(r, \theta, \phi)" />。
                 </p>
                 <BlockMath math="x = r \sin \phi \cos \theta, \quad y = r \sin \phi \sin \theta, \quad z = r \cos \phi" />
                 <p className="mt-2 text-center text-sm">（範囲：<InlineMath math="r \ge 0, \,\, 0 \le \theta \le 2\pi, \,\, 0 \le \phi \le \pi" />）</p>
@@ -153,6 +161,8 @@ export default function PolarAndOtherCoordinates() {
                 <BlockMath math="v = 2\pi \times 2 \times \frac{1}{3}R^3 = \frac{4}{3} \pi R^3" />
                 <p>となり、おなじみの「球の体積の公式（身の上に心配ある参上）」が導かれた。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">結果は、第3.6節で回転体として求めた球の体積と一致します。同じ量を違う方法で計算して一致することは、よい検算になります。これで本トピックは終わりです。1変数で学んだ、細かく分けて足し合わせて極限をとるという考え方が、多変数でもそのまま通用することを確かめました。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

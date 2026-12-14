@@ -23,9 +23,13 @@ export default function EigenIntro() {
             {/* ──────────────────────────────
                  定義
             ────────────────────────────── */}
+            <p className="leading-relaxed">この節では、言葉の定義と幾何学的な意味をおさえます。計算の方法は、次の2つの節で順に扱います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有値・固有ベクトルの定義</h2>
 
             {/* Definition 6.1-1 */}
+            <p className="leading-relaxed">たいていのベクトルは、行列を掛けると別の方向を向きます。その中で方向が保たれるベクトルを見つけられれば、その方向に限っては、行列の働きはただの数の掛け算になります。これを正式に定義します。零ベクトルを除くことが大切な条件です。</p>
+
             <ContentBox type="definition" title="Definition 6.1-1 （固有値・固有ベクトル）">
                 <p>
                     <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> に対して、
@@ -62,6 +66,8 @@ export default function EigenIntro() {
                 <Fig6_1_1 />
             </Figure>
 
+            <p className="leading-relaxed">例では、行列を掛けても向きが変わらないベクトルと、そのときの倍率を確かめました。固有ベクトルを定数倍したものも、同じ固有値の固有ベクトルになります。つまり意味があるのは個々のベクトルではなく方向です。</p>
+
             <p className="leading-relaxed">この性質が、固有ベクトルの考え方の出発点になります。</p>
 
             <ContentBox type="note" title="Note">
@@ -75,6 +81,9 @@ export default function EigenIntro() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">固有値と固有ベクトルがわかると、行列の働きを方向ごとの伸び縮みに分解して理解できます。ただし定義の式には未知のものが2つ含まれているので、そのままでは解けません。次節では、まず固有値だけを決める方程式を導きます。</p>
+            <p className="leading-relaxed">固有値という考え方は、振動の解析や微分方程式など、同じ変換を何度も繰り返す場面や時間変化を扱う場面で特に力を発揮します。</p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>固有値・固有ベクトル</strong>: 行列の作用によって「向きが変わらず、大きさだけが <InlineMath math="\lambda" /> 倍になる」ベクトルとその倍率。</li>

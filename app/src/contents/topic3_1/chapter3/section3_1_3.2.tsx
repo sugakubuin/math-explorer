@@ -13,6 +13,8 @@ export default function ScalarLineIntegrals() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義とパラメータ不変性</h2>
 
+            <p className="leading-relaxed">区間の上の積分では、区間を細かく分け、各部分の値に長さを掛けて足し合わせました。曲線の上でも考え方は同じです。曲線を短い弧に分け、各点の値に弧の長さを掛けて足し、分割を細かくした極限をとります。弧の長さは、速さと時間の増分の積で近似できます。</p>
+
             <p>
                 弧長の定義の被積分関数 <InlineMath math="|\mathbf{r}'(t)|" /> に、スカラー場の値を重みとして掛けます。
             </p>
@@ -60,6 +62,8 @@ export default function ScalarLineIntegrals() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">スカラー場の線積分は、向きを逆にしても値が変わりません。線素 <InlineMath math="ds" /> が表すのは長さで、つねに正だからです。区間の積分で上端と下端を入れ替えると符号が変わるのとは対照的です。次節で扱うベクトル場の線積分では、向きによって符号が変わります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">質量と重心</h2>
 
             <p>
@@ -87,6 +91,8 @@ export default function ScalarLineIntegrals() {
 
             </ContentBox>
 
+            <p className="leading-relaxed">重心の公式は、位置を密度で重みづけして平均したものです。密度が一様ならば、重心は曲線の形だけで決まります。また、半円の例のように、重心は曲線の上にあるとは限りません。</p>
+
             <p>
                 物理量の多くは、同じ形の線積分で表されます。
             </p>
@@ -95,6 +101,8 @@ export default function ScalarLineIntegrals() {
                 <p>正方形の枠のような区分的に滑らかな曲線では、各辺の線積分を足し合わせます。Proposition 3.2-1 より、各辺をどの向きにパラメータ表示しても構いません。また、軸からの距離を <InlineMath math="d(\mathbf{r})" /> とすると、針金のその軸のまわりの慣性モーメントは <InlineMath math="\displaystyle \int_C \rho\,d(\mathbf{r})^2\,ds" /> という線積分で表されます。§5.3 では、同じ考え方を曲面に広げます。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">定数 <InlineMath math="1" /> を積分すると弧長が得られます。したがって、線積分を弧長で割れば、曲線の上の値の平均になります。このように、線積分は曲線の上に分布した量を扱う基本の道具です。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

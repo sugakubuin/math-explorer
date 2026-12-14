@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_3_2 } from '../figures/Figures';
 
 export default function MayerVietorisSequence() {
     return (
@@ -8,6 +10,9 @@ export default function MayerVietorisSequence() {
             <p className="leading-relaxed">多様体を2つの開集合に分けると、全体のコホモロジーを部分から計算できます。その道具がマイヤー＝ビートリス完全系列です。まず代数の準備をします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">球面は、2つの可縮な開集合で覆えます。それぞれの情報は単純なので、重なりの情報と合わせれば全体がわかるはずです。これを正確にするのが完全系列の言葉です。</p>
+            <p className="leading-relaxed">球面や円周は、この方法で計算できる代表例です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">完全系列</h2>
 
@@ -37,6 +42,8 @@ export default function MayerVietorisSequence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">完全系列では、ある写像の像が次の写像の核に一致します。わかっている項の次元から、わからない項の次元を線形代数で決定できるのが利点です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">マイヤー＝ビートリス完全系列</h2>
             <p className="leading-relaxed"><InlineMath math="M = U \cup V" /> を開被覆とし、形式の制限から次の2つの写像を作ります。<InlineMath math="\alpha\omega = (\omega|_U, \omega|_V)" />、<InlineMath math="\beta(a,b) = b|_{U\cap V} - a|_{U \cap V}" /> です。</p>
 
@@ -53,6 +60,9 @@ export default function MayerVietorisSequence() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">連結準同型は、次数を1つ上げる写像です。重なりの上の閉形式を、切断関数を使って2つの部分に分け、その微分を貼り合わせて作ります。</p>
+            <p className="leading-relaxed">系列を使うときは、まず覆いを選び、各部分と重なりのコホモロジーを書き出します。次に、系列の中の写像が単射か全射かを調べます。完全性から、残りの項の次元が決まります。この手順は、多くの空間に繰り返し適用できます。覆いは、各部分がなるべく単純になるように選びます。</p>
+
             <p className="leading-relaxed">連結準同型 <InlineMath math="\delta" /> は具体的に書けます。閉形式 <InlineMath math="\tau" /> に対し、<InlineMath math="\delta[\tau]" /> は、<InlineMath math="U" /> 上で <InlineMath math="-d(\rho_V\tau)" />、<InlineMath math="V" /> 上で <InlineMath math="d(\rho_U\tau)" /> となる <InlineMath math="M" /> の閉形式の類です。</p>
 
             <ContentBox type="example" title="Example 8.3-2 (円周)">
@@ -60,12 +70,16 @@ export default function MayerVietorisSequence() {
                 <BlockMath math="\begin{aligned} 0 \to H^0(S^1) \to \mathbb{R}^2 &\xrightarrow{\beta} \mathbb{R}^2 \\ &\xrightarrow{\delta} H^1(S^1) \to 0 \end{aligned}" />
                 <p>で、<InlineMath math="\beta(a,b) = (b-a, b-a)" /> の階数は <InlineMath math="1" /> である。よって <InlineMath math="H^1(S^1) \cong \mathbb{R}" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.3-1" caption={<>円周の開被覆。</>}>
+                <Fig8_3_2 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="部分から全体へ">
                 <p>同じ形の完全系列は、ホモロジーや層のコホモロジーでも現れます。局所的にはわかっている情報を貼り合わせて全体を計算するという、現代の幾何学の基本的な方法です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">マイヤー＝ビートリス完全系列は、コホモロジーを計算する最も基本的な道具です。次節では、これを具体的な空間に適用します。</p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

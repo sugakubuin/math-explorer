@@ -16,6 +16,8 @@ export default function EigenvectorCalculation() {
             {/* ──────────────────────────────
                  固有ベクトルの計算手順
             ────────────────────────────── */}
+            <p className="leading-relaxed">固有値の計算に続いて、対応する固有ベクトルを決定します。ここでは、解が無数にあることがむしろ自然であり、その自由度の大きさに注目します。手順そのものは、これまでに学んだ解法の繰り返しです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">固有ベクトルの計算手順</h2>
 
             <p>
@@ -28,6 +30,8 @@ export default function EigenvectorCalculation() {
             </p>
 
             {/* Example 6.3-1 */}
+            <p className="leading-relaxed">固有値を1つ決めると、行列 <InlineMath math="A - \lambda I" /> の成分はすべて具体的な数になります。あとは第3章の方法で解くだけです。行基本変形の結果、必ず少なくとも1行が零行になります。そうならない場合は、固有値の計算に誤りがあります。</p>
+
             <ContentBox type="example" title="Example 6.3-1">
                 <p>
                     Example 6.2-1 で求めた固有値 <InlineMath math="\lambda = 2, 5" /> について、
@@ -74,6 +78,8 @@ export default function EigenvectorCalculation() {
             </ContentBox>
 
             {/* Example 6.3-2 */}
+            <p className="leading-relaxed">固有値が異なれば、対応する固有ベクトルは別々の方向を向きます。一方、固有値が重解の場合は、独立な固有ベクトルが何本取れるかが行列によって違います。次の2つの例を比べてください。</p>
+
             <ContentBox type="example" title="Example 6.3-2 （重解を持つ場合）">
                 <p>
                     Example 6.2-2 の行列 <InlineMath math="B = \begin{pmatrix} 3 & -1 \\ 1 & 1 \end{pmatrix}" /> の固有ベクトルを求めよ。
@@ -138,6 +144,8 @@ export default function EigenvectorCalculation() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">3つの例から、固有ベクトルの求め方は固有値が単純か重解かによらず同じであることがわかります。違いが出るのは、得られる独立な解の本数だけです。</p>
+
             <ContentBox type="note" title="Note">
                 <p>
                     固有ベクトルを求める際、もし方程式の解がまた「<InlineMath math="\mathbf{x} = \mathbf{0}" /> のみ」になってしまったら計算ミスです。
@@ -148,6 +156,8 @@ export default function EigenvectorCalculation() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">1つの固有値に対する固有ベクトルに零ベクトルを加えた全体は、原点を通る直線や平面のような集まりになります。その次元が重解の重複度に足りないかどうかが、次節の対角化の可否を左右します。</p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>各固有値 <InlineMath math="\lambda" /> について <InlineMath math="(A-\lambda I)\mathbf{x}=\mathbf{0}" /> を解く。</li>

@@ -9,6 +9,8 @@ export default function SubharmonicFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">一般の領域でディリクレ問題を解くには、いきなり解を作るのではなく、解より小さい関数をたくさん集めて、その上限をとる方法が有効です。その材料となる関数の仲間を定義します。条件を不等式に緩めることで、自由に作り替えられるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定義と最大値原理</h2>
             <p className="leading-relaxed">ここでは、値が <InlineMath math="[-\infty, \infty)" /> の連続関数を考えます。<InlineMath math="-\infty" /> への連続性は、その点の近くで値がいくらでも小さくなることです。積分は <InlineMath math="\max(u, -N)" /> の積分の <InlineMath math="N \to \infty" /> での極限と定めます。</p>
 
@@ -52,6 +54,8 @@ export default function SubharmonicFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">劣調和性は不等式で定められているので、等式で定める調和性よりも多くの操作と相性がよくなります。その操作を確認しておきます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">劣調和関数を作る操作</h2>
 
             <ContentBox type="proposition" title="Proposition 5.2-1 (演算で閉じていること)">
@@ -91,6 +95,8 @@ export default function SubharmonicFunctions() {
             <ContentBox type="example" title="Example 5.2-2 (基本的な劣調和関数)">
                 <p><InlineMath math="|z|^2" /> は <InlineMath math="\Delta = 4" /> なので劣調和である。<InlineMath math="f" /> が正則で <InlineMath math="p > 0" /> のとき、<InlineMath math="f" /> が零点をもたなければ <InlineMath math="|f|^p = e^{p\log|f|}" /> は Proposition 5.2-1 (3) より劣調和である。零点では値が <InlineMath math="0" /> で平均は非負だから、一般にも劣調和である。</p>
             </ContentBox>
+            <p className="leading-relaxed">この節で準備した性質は、次節の構成の各段階で使います。とくに、最大値をとる操作で閉じていることと、最大値原理の2つが要になります。</p>
+
             <p className="leading-relaxed">劣調和性の最大値原理は、正則関数の評価に直接使えます。</p>
 
             <ContentBox type="example" title="Example 5.2-3 (複数の関数の和の最大値)">
@@ -101,7 +107,7 @@ export default function SubharmonicFunctions() {
             <ContentBox type="remark" title="ポテンシャル論の視点">
                 <p>劣調和関数は、一般には滑らかでなくてもラプラシアンが超関数の意味で非負の測度になります。<InlineMath math="\log|f|" /> の場合、その測度は零点に集中した点質量の和で、零点の分布を表します。第7章のイェンセンの公式は、この事実を円周上の平均として表したものです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">劣調和関数は、調和関数を作るための柔軟な材料です。次節では、その上限をとって解を構成します。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

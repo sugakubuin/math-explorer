@@ -9,6 +9,8 @@ export default function ProximalOperator() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">勾配法は、微分できない関数にはそのまま使えません。代わりに、関数を下げることと、現在の点から離れないことの釣り合いをとる点を次の点にします。定数 <InlineMath math="\gamma" /> がこの釣り合いを調節します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">近接作用素</h2>
             <p className="leading-relaxed">Definition 5.5-2 のモロー包絡の下限は、Proposition 5.5-2 より、ただ1つの点で達成されます。</p>
 
@@ -51,6 +53,9 @@ export default function ProximalOperator() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">非拡大性は、入力のわずかな違いが出力で拡大されないという性質です。反復して使っても誤差が積み重なって暴れることがないので、アルゴリズムの部品として安心して使えます。</p>
+            <p className="leading-relaxed">ノルムの意味で非拡大であることに加えて、より強い堅非拡大という性質も成り立ちます。この強い性質が、反復法の収束の証明で決定的な役割を果たします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">モロー包絡の滑らかさ</h2>
             <p className="leading-relaxed">近接点は、モロー包絡の勾配を与えます。</p>
 
@@ -75,10 +80,12 @@ export default function ProximalOperator() {
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
+            <p className="leading-relaxed">包絡が滑らかになることで、尖った関数の最小化を、滑らかな関数の最小化に置き換えられます。しかも最小点は変わりません。近似でありながら、解を正確に保つのです。</p>
+
             <ContentBox type="remark" title="後退オイラー法との関係">
                 <p><InlineMath math="p = \mathrm{prox}_{\gamma f}x" /> は <InlineMath math="(p - x)/\gamma \in -\partial f(p)" /> と書けます。これは勾配流 <InlineMath math="x'(t) \in -\partial f(x(t))" /> の後退オイラー法の1ステップです。移動先の勾配を使うので、刻み幅 <InlineMath math="\gamma" /> を大きくしても不安定になりません。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">近接作用素は、射影と勾配のステップの両方を一般化したものです。次節では、関数と共役の近接作用素の間の関係を調べます。</p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

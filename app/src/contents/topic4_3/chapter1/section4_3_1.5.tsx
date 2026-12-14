@@ -9,6 +9,8 @@ export default function AbelAdditionTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">加法定理は、三角関数の理論の中心にある公式でした。楕円関数でも同じような公式があるかどうかは、これが本当に「新しい三角関数」といえるかを左右します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの加法定理</h2>
 
             <ContentBox type="theorem" title="Theorem 1.5-1 (sn の加法定理)">
@@ -28,6 +30,8 @@ export default function AbelAdditionTheorem() {
             </ContentBox>
             <p className="leading-relaxed"><InlineMath math="k = 0" /> なら、これは正弦の加法定理です。積分の形に書き直すと、歴史的な公式が得られます。</p>
 
+            <p className="leading-relaxed">右辺には <InlineMath math="u" /> と <InlineMath math="v" /> のそれぞれの値だけが現れます。2点での関数の値がわかれば、和の点での値が代数的な計算で求まるということです。</p>
+
             <ContentBox type="example" title="Example 1.5-1 (レムニスケートの倍角公式)">
                 <p><InlineMath math="\displaystyle \int_0^x dt/\sqrt{1 - t^4}" /> では、同じ議論が <InlineMath math="k^2 = -1" /> で成り立つ。<InlineMath math="x" /> までの弧長の2倍となる点 <InlineMath math="z" /> は次で与えられる。</p>
                 <BlockMath math="z = \frac{2x\sqrt{1 - x^4}}{1 + x^4}" />
@@ -35,6 +39,8 @@ export default function AbelAdditionTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">オイラーの公式は式の変形で証明しましたが、なぜそのような公式が存在するのかは見えにくいままです。図形の言葉で述べ直すと、理由がはっきりします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">アーベルの加法定理</h2>
             <p className="leading-relaxed">加法定理の本質は、代数曲線と直線の交点にあります。曲線を <InlineMath math="y^2 = 4x^3 - g_2x - g_3" />（右辺は重根をもたない）とし、無限遠の点を <InlineMath math="O" /> とします。</p>
@@ -56,6 +62,8 @@ export default function AbelAdditionTheorem() {
             </ContentBox>
             <p className="leading-relaxed">つまり、積分の値を <InlineMath math="u(P)" /> と書けば、共線な3点は <InlineMath math="u(P_1) + u(P_2) + u(P_3) \equiv 0" /> を満たします。</p>
 
+            <p className="leading-relaxed">直線の方程式を曲線の式に代入すると3次方程式になるので、交点はちょうど3個です。この代数的な事実が、積分の間の関係を生み出しています。最も簡単な直線で確かめます。</p>
+
             <ContentBox type="example" title="Example 1.5-2 (垂直な直線)">
                 <p>直線 <InlineMath math="x = c" /> は、曲線と <InlineMath math="(c, y)" />、<InlineMath math="(c, -y)" />、<InlineMath math="O" /> で交わる。<InlineMath math="u(O) = 0" /> なので、<InlineMath math="u(c, -y) \equiv -u(c, y)" /> となる。これは <InlineMath math="y" /> の符号を変えると <InlineMath math="dx/y" /> の符号が変わることに対応する。</p>
             </ContentBox>
@@ -64,7 +72,7 @@ export default function AbelAdditionTheorem() {
             <ContentBox type="remark" title="群法則の予告">
                 <p>Theorem 1.5-2 は、曲線の点に「共線な3点の和は <InlineMath math="0" />」という演算を入れると、積分 <InlineMath math="u" /> が群の準同型になることを述べています。これが楕円曲線の群法則です。第5章では、<InlineMath math="\wp" /> 関数を使ってこの対応を完全な形で確立します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">加法定理は、代数曲線の上の点の間の代数的な関係として理解できました。この見方は、第6章で曲線の群構造として完成します。</p>
 
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1, Fig2_1_2 } from '../figures/Figures';
 
 export default function ProjectionOntoConvexSets() {
     return (
@@ -8,6 +10,8 @@ export default function ProjectionOntoConvexSets() {
             <p className="leading-relaxed">点から集合への「いちばん近い点」は、いつ存在して、いつ1つに定まるでしょうか。閉凸集合ではつねにただ1つ存在します。この射影は、分離定理から最適化アルゴリズムまで、繰り返し使う道具になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一般の閉集合では、最も近い点が複数あることがあります。円周と中心がその例です。凸性を仮定すると、2つの最近点の中点がさらに近くなるため、このような事態が起こらなくなります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最近傍点の存在と一意性</h2>
             <p className="leading-relaxed">線形代数学では、部分空間への直交射影が基本的な道具です。これを閉凸集合に広げます。</p>
@@ -34,7 +38,13 @@ export default function ProjectionOntoConvexSets() {
                 <p>閉球 <InlineMath math="\{y \mid \|y\| \le r\}" /> では、<InlineMath math="\|x\| \le r" /> のとき <InlineMath math="P_C(x) = x" />、それ以外では <InlineMath math="P_C(x) = rx/\|x\|" /> である。箱 <InlineMath math="[0,1]^n" /> では、各成分を <InlineMath math="[0,1]" /> に切り詰めた点 <InlineMath math="\min(\max(x_i, 0), 1)" /> になる。後者は、<InlineMath math="\displaystyle \|x - y\|^2 = \sum(x_i - y_i)^2" /> を成分ごとに最小化すればわかる。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.1-1" caption={<>閉球と箱への射影。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">存在には閉であることが、一意性には凸であることが効いています。どちらの仮定も省けません。開いた円板の外の点には最も近い点がなく、2点からなる集合では一意性が崩れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">変分不等式による特徴づけ</h2>
             <p className="leading-relaxed">射影かどうかは、角度の条件で判定できます。<InlineMath math="x - p" /> と、<InlineMath math="p" /> から <InlineMath math="C" /> の点へ向かうベクトルが、鈍角か直角をなすという条件です。</p>
@@ -62,7 +72,13 @@ export default function ProjectionOntoConvexSets() {
                 <p>である。右辺を <InlineMath math="p" /> とすると <InlineMath math="\langle a, p\rangle = \beta" /> で、<InlineMath math="y \in H" /> に対し <InlineMath math="x - p" /> は <InlineMath math="a" /> の正の定数倍なので <InlineMath math="\langle x - p, y - p\rangle \le 0" /> となる。</p>
             </ContentBox>
 
+            <Figure label="Figure 2.1-2" caption={<>半空間への射影。</>}>
+                <Fig2_1_2 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">角度の条件は、最小化の必要十分条件を不等式で表したものです。後で学ぶ最適性条件の、最も基本的な例になっています。微分が <InlineMath math="0" /> という条件は、制約があるとこの不等式に置き換わります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">射影の非拡大性</h2>
             <p className="leading-relaxed">2点を射影しても、距離は広がりません。さらに強い不等式が成り立ちます。</p>

@@ -15,6 +15,8 @@ export default function AreaFormulas() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">線積分による面積公式</h2>
 
+            <p className="leading-relaxed">面積は二重積分で定義される量ですが、グリーンの定理を使うと、境界の情報だけで計算できます。被積分関数が定数 <InlineMath math="1" /> になる <InlineMath math="P, Q" /> の選び方は1通りではないので、公式も複数あります。問題に合わせて、計算が簡単になるものを選びます。</p>
+
             <p>
                 面積を境界上の線積分で表す公式です。
             </p>
@@ -57,6 +59,8 @@ export default function AreaFormulas() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">境界がパラメータ表示されている場合には、面積公式を使うと、領域を不等式で表し直す必要がありません。楕円やアステロイドのように、<InlineMath math="y" /> を <InlineMath math="x" /> の式で解くと根号が現れる図形では、特に有効です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">多角形の面積</h2>
 
             <p>
@@ -89,6 +93,8 @@ export default function AreaFormulas() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">多角形の公式は、頂点の座標を順に代入するだけで使えるので、測量や計算機による面積の計算に向いています。頂点を時計回りに並べると符号が逆になるので、順序に注意してください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極座標による面積</h2>
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1, Fig1_2_4 } from '../figures/Figures';
 
 export default function NormInducedMetric() {
     return (
@@ -21,6 +23,10 @@ export default function NormInducedMetric() {
             <ContentBox type="example" title="Example 1.2-1 (単位球の形)">
                 <p><InlineMath math="\mathbb{R}^2" /> の閉単位球は、<InlineMath math="\|\cdot\|_2" /> では円板、<InlineMath math="\|\cdot\|_\infty" /> では正方形 <InlineMath math="[-1,1]^2" />、<InlineMath math="\|\cdot\|_1" /> では4点 <InlineMath math="(\pm 1, 0)" />、<InlineMath math="(0, \pm 1)" /> を頂点とする正方形である。<InlineMath math="C[0,1]" /> の閉単位球は、グラフが帯 <InlineMath math="-1 \le y \le 1" /> に収まる連続関数全体（実数値の場合）である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-1" caption={<><InlineMath math="\mathbb{R}^2" /> の閉単位球。3 つのノルムで形が変わる。</>}>
+                <Fig1_2_1 />
+            </Figure>
             <p className="leading-relaxed"><InlineMath math="d" /> が実際に距離の公理を満たすことと、ベクトル空間の構造に由来する2つの追加の性質をもつことを確かめます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.2-1 (距離の公理と不変性)">
@@ -93,6 +99,10 @@ export default function NormInducedMetric() {
             <ContentBox type="example" title="Example 1.2-4 (指数が1より小さい場合)">
                 <p><InlineMath math="\mathbb{R}^2" /> 上で <InlineMath math="q(x) = (|x_1|^{1/2} + |x_2|^{1/2})^2" /> とおく。<InlineMath math="x = (1, 0)" />、<InlineMath math="y = (0, 1)" /> に対して <InlineMath math="q(x) = q(y) = 1" /> だが <InlineMath math="q(x + y) = 4 > q(x) + q(y)" /> となる。したがって <InlineMath math="q" /> はノルムではない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-2" caption={<><InlineMath math="q(x)=1" /> の曲線。線分の中点が集合の外に出る。</>}>
+                <Fig1_2_4 />
+            </Figure>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="距離空間の一般論との関係">

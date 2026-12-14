@@ -11,6 +11,9 @@ export default function EllipticRegularity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">弱解の形で解を見つけたとき、それが本当は滑らかであれば、古典的な意味の解が得られたことになります。どの方程式でこれが起こるのかは、方程式の型と深く関わっています。</p>
+            <p className="leading-relaxed">まず領域の内部で成り立つ結果を述べ、次に境界の近くの様子を例で調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">内部正則性</h2>
 
             <p className="leading-relaxed">
@@ -45,6 +48,8 @@ export default function EllipticRegularity() {
                 <p>である。<InlineMath math="\varphi = x_1\chi(x)" />（<InlineMath math="\chi \ge 0" /> は原点の近くで 1 のテスト関数）とすると右辺は <InlineMath math="-\int\chi(0, x_2)\,dx_2 < 0" /> なので、<InlineMath math="u" /> は弱い意味で調和でない。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">仮定がすべてのテスト関数に対するものであることに、注意してください。</p>
+
             <p className="leading-relaxed">
                 ワイルの補題は、より一般の楕円型方程式の正則性理論の出発点です。
             </p>
@@ -54,6 +59,8 @@ export default function EllipticRegularity() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">領域の内部では、楕円型の方程式は解を自動的に滑らかにします。しかし、この効果は境界のすぐ近くでは保証されません。境界の形が解にどう影響するかを見ます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">境界正則性</h2>
 
@@ -72,6 +79,8 @@ export default function EllipticRegularity() {
                 <BlockMath math="u = r^3\cos 3\theta = \mathrm{Re}\,z^3 = x^3 - 3xy^2" />
                 <p>である。これは多項式なので、閉円板 <InlineMath math="r \le 1" /> 全体で（境界まで含めて）無限回微分可能である。境界が滑らかで境界値も滑らかなら、解は境界まで滑らかになる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">角のある領域では、境界の値が滑らかでも、解の微分が角の近くで大きくなることがあります。構造物の切り欠きに力が集中するのは、この現象の実例です。</p>
 
             <p className="leading-relaxed">
                 2 つの例の違いは、境界の形にあります。

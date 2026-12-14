@@ -11,6 +11,9 @@ export default function ClassificationOfSecondOrderPDEs() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2階の方程式は、熱の拡散、波の伝播、定常状態という異なる現象を記述します。解き方や課すべき条件もそれぞれ違うので、与えられた方程式がどの仲間かを最初に見分けることが大切です。</p>
+            <p className="leading-relaxed">この節はその見分け方を扱います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">2 変数 2 階線形 PDE の分類</h2>
 
             <p className="leading-relaxed">
@@ -27,6 +30,8 @@ export default function ClassificationOfSecondOrderPDEs() {
                 <p>ラプラス方程式 <InlineMath math="u_{xx} + u_{yy} = 0" /> は <InlineMath math="B^2 - AC = -1 < 0" /> で楕円型である。熱方程式 <InlineMath math="u_t = u_{xx}" />（<InlineMath math="y = t" />）は <InlineMath math="A = 1" />、<InlineMath math="B = C = 0" /> で放物型である。波動方程式 <InlineMath math="u_{tt} - u_{xx} = 0" /> は <InlineMath math="B^2 - AC = 1 > 0" /> で双曲型である。</p>
                 <p>トリコミ方程式 <InlineMath math="yu_{xx} + u_{yy} = 0" /> は <InlineMath math="B^2 - AC = -y" /> なので、<InlineMath math="y > 0" /> で楕円型、<InlineMath math="y < 0" /> で双曲型、<InlineMath math="y = 0" /> で放物型であり、領域によって型が変わる。この方程式は音速を超える流れ（遷音速流）のモデルに現れる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">分類は座標の取り方を変えても変わらないので、都合のよい座標を選んで考えることができます。</p>
 
             <p className="leading-relaxed">
                 係数が定数のときは、線形な座標変換で主部を簡単な形に直せます。
@@ -60,7 +65,11 @@ export default function ClassificationOfSecondOrderPDEs() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">型の判定と標準形への変換がわかったので、代表的な方程式に適用します。標準形にすると、一般解がすぐに読み取れる場合があります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分類の物理的意味</h2>
+
+            <p className="leading-relaxed">座標変換の行列を選ぶ手がかりは、主部の因数分解や平方完成にあります。</p>
 
             <p className="leading-relaxed">
                 波動方程式と放物型の例で、標準形への変換と一般解を求めます。
@@ -79,6 +88,8 @@ export default function ClassificationOfSecondOrderPDEs() {
                 <BlockMath math="u = F(x - y) + yG(x - y)" />
                 <p>である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">ここからの章では、この3つの型を代表する方程式を順に詳しく調べます。</p>
 
             <p className="leading-relaxed">
                 3 つの型は、それぞれ異なる物理現象に対応しています。

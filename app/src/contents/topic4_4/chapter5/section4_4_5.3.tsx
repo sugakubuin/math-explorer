@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function BesselZerosAndOrthogonality() {
     return (
@@ -8,6 +10,8 @@ export default function BesselZerosAndOrthogonality() {
             <p className="leading-relaxed">円形の膜の固有振動数は、ベッセル関数の零点で決まります。本節では零点の分布を調べ、零点を使って作る直交関数系による展開を扱います。次数 <InlineMath math="\nu" /> は実数とします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">弦の固有振動数は、正弦関数の零点から決まり、等間隔に並びました。円形の膜では、ベッセル関数の零点が同じ役割を果たします。零点は等間隔ではないので、太鼓の倍音は整数比になりません。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">零点の存在と配置</h2>
             <p className="leading-relaxed">零点が現れることは、次の比較の原理で確かめます。</p>
@@ -47,6 +51,10 @@ export default function BesselZerosAndOrthogonality() {
             <ContentBox type="example" title="Example 5.3-1 (数値)">
                 <p><InlineMath math="J_{1/2}" /> の零点は <InlineMath math="j_{1/2,k} = k\pi" /> である。また <InlineMath math="j_{0,1} \approx 2.4048" />、<InlineMath math="j_{0,2} \approx 5.5201" />、<InlineMath math="j_{1,1} \approx 3.8317" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.3-1" caption={<><InlineMath math="J_0" /> と <InlineMath math="J_1" /> の零点。</>}>
+                <Fig5_3_1 />
+            </Figure>
             <p className="leading-relaxed">次数が1つ違う関数の零点は、交互に並びます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.3-2 (零点の交錯)">
@@ -61,6 +69,8 @@ export default function BesselZerosAndOrthogonality() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">比較定理は、解の振動の速さを係数の大きさで比べる方法です。変数が大きいところでは、変形した方程式の係数は <InlineMath math="1" /> に近づきます。そのため、解は正弦関数と同じくらいの間隔で零点をもちます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">直交性</h2>
             <p className="leading-relaxed">区間 <InlineMath math="(0,1)" /> で、零点を使って伸縮した関数を考えます。</p>
@@ -93,6 +103,8 @@ export default function BesselZerosAndOrthogonality() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">直交性は、同じ次数で異なる零点を使った関数の間に成り立ちます。次数そのものは固定されていることに注意してください。重みの <InlineMath math="x" /> は、極座標の面積要素に由来します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">フーリエ＝ベッセル展開</h2>
 
             <ContentBox type="theorem" title="Theorem 5.3-4 (完全性)">
@@ -114,12 +126,14 @@ export default function BesselZerosAndOrthogonality() {
                 <p><InlineMath math="\nu = 0" /> では、<InlineMath math="(xJ_1)' = xJ_0" /> より <InlineMath math="\displaystyle \int_0^1J_0(j_kx)\,x\,dx = J_1(j_k)/j_k" /> である。したがって <InlineMath math="L^2" /> の意味で次が成り立つ。</p>
                 <BlockMath math="1 = \sum_{k=1}^\infty\frac{2}{j_k\,J_1(j_k)}\,J_0(j_kx)" />
             </ContentBox>
+            <p className="leading-relaxed">展開の係数は、直交性を使って積分で求まります。展開は区間の端で <InlineMath math="0" /> になる関数の和なので、端で値が <InlineMath math="0" /> でない関数では、端の近くの収束が遅くなります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="零点の漸近的な間隔">
                 <p>大きな零点では、<InlineMath math="J_\nu" /> は余弦関数に近づくため、隣り合う零点の間隔は <InlineMath math="\pi" /> に近づきます。固有振動数が整数比にならないことが、太鼓の音が弦楽器のように明確な音程をもちにくい理由です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本節の結果により、円形の領域でのフーリエ級数にあたる道具がそろいました。次節では、第2の解と、指数的にふるまう変形ベッセル関数を導入します。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

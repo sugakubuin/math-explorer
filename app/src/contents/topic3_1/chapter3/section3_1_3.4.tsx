@@ -175,6 +175,8 @@ export default function ConservativeFields() {
 
             </ContentBox>
 
+            <p className="leading-relaxed">保存場かどうかを調べるときは、まず回転を計算し、次に定義域の形を確認してください。</p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>保存場とはポテンシャル <InlineMath math="\phi" /> によって <InlineMath math="\mathbf{F} = \nabla\phi" /> と書ける場であり、その線積分は <InlineMath math="\phi(\mathbf{b}) - \phi(\mathbf{a})" /> に等しい。</li>

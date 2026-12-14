@@ -9,6 +9,8 @@ export default function DifferentialOfSmoothMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">写像の微分は、各点で接空間の間の線形写像になります。点ごとに違う線形写像が対応し、その写像が元の写像の局所的な振る舞いを近似します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">微分の定義</h2>
 
             <ContentBox type="definition" title="Definition 2.3-1 (写像の微分)">
@@ -37,6 +39,8 @@ export default function DifferentialOfSmoothMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">曲線の速度ベクトルを使った表し方は、計算に便利です。行きたい方向をもつ曲線を1本選び、写像で移してから微分すれば、値がわかります。曲線の選び方にはよりません。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">座標表示</h2>
             <p className="leading-relaxed">計算には行列表示を使います。</p>
 
@@ -52,12 +56,18 @@ export default function DifferentialOfSmoothMaps() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">連鎖律は、合成写像の微分が微分の合成になるという簡潔な形をしています。微積分の連鎖律では行列の積として書いていたものが、座標に依存しない主張になりました。</p>
+
             <p className="leading-relaxed">行列の関数で、微分を計算してみます。</p>
 
             <ContentBox type="example" title="Example 2.3-2 (行列式の微分)">
                 <p><InlineMath math="\det : GL(n,\mathbb{R}) \to \mathbb{R}" /> を考える。単位行列 <InlineMath math="I" /> で、曲線 <InlineMath math="I + tH" /> に沿って <InlineMath math="\det(I + tH) = 1 + t\,\mathrm{tr}\,H + (t \text{の2次以上})" /> である。よって <InlineMath math="d(\det)_I(H) = \mathrm{tr}\,H" /> となる。一般の <InlineMath math="A" /> では <InlineMath math="\det(A + tH) = \det A\,\det(I + tA^{-1}H)" /> より、次を得る。</p>
                 <BlockMath math="d(\det)_A(H) = \det A \cdot \mathrm{tr}(A^{-1}H)" />
             </ContentBox>
+            <p className="leading-relaxed">行列のつくる多様体では、微分を曲線で直接計算できます。単位行列の近くの曲線を考えれば、行列式の微分にトレースが現れます。</p>
+            <p className="leading-relaxed">定値写像の特徴づけには、連結性が欠かせません。</p>
+            <p className="leading-relaxed">連結でない場合は、成分ごとに別の定数になりえます。</p>
+
             <p className="leading-relaxed">微分がいつも <InlineMath math="0" /> なら、写像は動きません。</p>
 
             <ContentBox type="proposition" title="Proposition 2.3-3 (微分が零の写像)">
@@ -75,7 +85,7 @@ export default function DifferentialOfSmoothMaps() {
             <ContentBox type="remark" title="関手としての接写像">
                 <p>多様体に接空間を、写像に接写像を対応させる操作は、合成と恒等写像を保ちます。このような対応を関手といいます。接空間が線形代数の対象なので、非線形な写像の問題を線形代数に移して調べられます。第3章はその実例です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">微分の階数や全射性を調べることで、写像の局所的な形がわかります。次章では、逆関数定理を出発点にして、この考えを展開します。</p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

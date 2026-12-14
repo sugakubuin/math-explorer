@@ -13,6 +13,9 @@ export default function RepresentativeConformalMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">問題を解きやすい領域に移し替えるには、写像の部品を手元にそろえておくと便利です。ここで扱う関数は、それぞれ得意な形の領域をもっています。</p>
+            <p className="leading-relaxed">いずれも、写像の前後で境界の形がどう変わるかに注目して読んでください。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">冪関数と指数関数</h2>
 
             <p>
@@ -58,6 +61,8 @@ export default function RepresentativeConformalMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">冪関数は扇形の角度を調整し、指数関数は帯を扇形に変えます。これらとメビウス変換をつなげば、多くの基本的な領域が単位円板に写ります。次に扱う写像は、線分の切れ込みがある領域に対応します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ジューコフスキー変換</h2>
 
             <p>
@@ -81,6 +86,8 @@ export default function RepresentativeConformalMaps() {
             <Figure label="Figure 8.3-1" caption={<>ジューコフスキー変換。円周 <InlineMath math="|z|=r" /> は、焦点 <InlineMath math="\pm2" /> の楕円に、半直線 <InlineMath math="\arg z=\theta" /> は、同じ焦点の双曲線に写る。</>}>
                 <Fig8_3_1 />
             </Figure>
+
+            <p className="leading-relaxed">次の命題で、この対応が1対1であることを確かめます。</p>
 
             <p>
                 例で見たように、単位円周は線分 <InlineMath math="[-2, 2]" /> に潰れます。円の外部は、この線分を除いた平面全体に写ります。
@@ -106,6 +113,8 @@ export default function RepresentativeConformalMaps() {
                 <p>単位円の外側の流れ（一様な流れの中に円柱を置いたときの流れ）は、具体的な正則関数で表されます。ジューコフスキー変換は、円の外部を線分の外部に写すので、この流れを線分のまわりの流れに変換します。さらに、中心を少しずらして点 <InlineMath math="1" /> を通る円を考えると、その像は丸い前縁ととがった後縁をもつ翼の断面のような形になります。これを<b>ジューコフスキー翼</b>といい、円柱のまわりの流れを翼のまわりの流れに変換することで、翼に働く揚力を計算できます。とがった後縁は、臨界点 <InlineMath math="z = 1" /> で角が2倍に開かれること（Proposition 8.1-1）に由来します。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">等角写像を構成するときは、一度で目的の形にしようとせず、角を開く、帯にする、円板に写すといった段階に分けて考えます。各段階で境界がどこへ写るかを確かめることが大切です。</p>
 
             <p>
                 本節の要点をまとめます。

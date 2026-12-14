@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_4 } from '../figures/Figures';
 
 export default function VariationalCharacterization() {
     return (
@@ -121,6 +123,10 @@ export default function VariationalCharacterization() {
             <ContentBox type="example" title="Example 3.2-4 (最短でない測地線)">
                 <p><InlineMath math="S^2" /> の2点 <InlineMath math="p = (1,0,0)" />、<InlineMath math="q = (0,1,0)" /> を、赤道の2つの弧が結ぶ。短い弧の長さは <InlineMath math="\pi/2" />、長い弧の長さは <InlineMath math="3\pi/2" /> である。どちらも大円の弧なので、Example 3.1-5 より測地線であるが、長い弧は最短ではない。Theorem 3.2-2 の逆は成り立たない。測地線が最短であるのは局所的であることが、§3.3 の主題である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.2-1" caption={<>赤道上の 2 点を結ぶ 2 つの測地線。</>}>
+                <Fig3_2_4 />
+            </Figure>
             <p className="leading-relaxed">次に、測地線方程式を、力学のオイラー＝ラグランジュ方程式として読み直します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

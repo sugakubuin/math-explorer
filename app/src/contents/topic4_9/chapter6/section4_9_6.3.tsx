@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_3_1 } from '../figures/Figures';
 
 export default function DefinitionOfCupProduct() {
     return (
@@ -23,6 +25,10 @@ export default function DefinitionOfCupProduct() {
                 <p>(1) <InlineMath math="p = q = 0" /> のとき、0次コチェイン <InlineMath math="f, g" />（関数）のカップ積は、点ごとの積 <InlineMath math="(f \cup g)(x) = f(x) g(x)" /> である。</p>
                 <p>(2) 1次コチェイン <InlineMath math="\varphi, \psi" /> と、2次元単体 <InlineMath math="\tau" /> に対し、<InlineMath math="(\varphi \cup \psi)(\tau) = \varphi(\tau_{01}) \psi(\tau_{12})" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 6.3-1" caption={<>1 次コチェインのカップ積。</>}>
+                <Fig6_3_1 />
+            </Figure>
 
             <p className="leading-relaxed">カップ積が、コホモロジー群に積を定めるための鍵は、次のライプニッツ則です。</p>
 

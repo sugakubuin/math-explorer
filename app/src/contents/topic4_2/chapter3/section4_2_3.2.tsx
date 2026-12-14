@@ -9,6 +9,8 @@ export default function BasicRiemannSurfaces() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">前節の定義は一般的ですが、実際のリーマン面がどのような姿をしているかは、定義からは見えません。多価関数ごとに対応する面を、手を動かして作ってみます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">対数のリーマン面</h2>
             <p className="leading-relaxed">方程式 <InlineMath math="z = e^w" /> を満たす組の全体を考えると、貼り合わせの図が式で表せます。</p>
 
@@ -31,6 +33,8 @@ export default function BasicRiemannSurfaces() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">対数の場合は、一周するたびに新しいシートに移り、どこまでも続きました。平方根では様子が変わり、2周すると元に戻ります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平方根のリーマン面</h2>
             <p className="leading-relaxed">平方根では、2枚のシートを互い違いに貼ります。</p>
 
@@ -52,6 +56,8 @@ export default function BasicRiemannSurfaces() {
             <p className="leading-relaxed">原点では <InlineMath math="z" /> は座標になりませんが、<InlineMath math="w" /> は座標になります。分枝点を付け加えることができるのは、このためです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">2つの例はどちらも、2変数の方程式の解の集合として表せました。この見方を一般の多項式に広げます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">平面代数曲線</h2>
             <p className="leading-relaxed">多項式 <InlineMath math="P(z,w)" /> の零点集合も、特異点がなければリーマン面になります。必要なのは正則な陰関数定理です。</p>
@@ -94,7 +100,7 @@ export default function BasicRiemannSurfaces() {
             <ContentBox type="remark" title="特異点がある場合">
                 <p><InlineMath math="w^2 = z^2(z+1)" /> の原点では2つの偏微分がともに <InlineMath math="0" /> で、曲線は自分自身と交わります。このままではリーマン面ではありません。交点を2つの点に分離する操作（正規化）を行えば、リーマン面が得られます。代数幾何学では、この操作を特異点解消と呼びます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">抽象的な定義が、多価関数や代数方程式という具体的な対象を含んでいることを確かめました。次節では、無限遠点を加えて面を閉じます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

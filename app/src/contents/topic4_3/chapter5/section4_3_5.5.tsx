@@ -9,6 +9,8 @@ export default function TorsionPoints() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">円周の場合、<InlineMath math="n" /> 倍して単位元になる点は、<InlineMath math="1" /> の <InlineMath math="n" /> 乗根でした。これを調べることは円分体の理論につながります。楕円曲線の等分点は、その2次元版にあたります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">等分点</h2>
 
             <ContentBox type="definition" title="Definition 5.5-1 (等分点)">
@@ -43,6 +45,8 @@ export default function TorsionPoints() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">点の個数と群の形がわかったので、次に、座標がどのような数になるかを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">等分体</h2>
             <p className="leading-relaxed">以下、<InlineMath math="g_2, g_3" /> が <InlineMath math="\mathbb{C}" /> の部分体 <InlineMath math="F" /> に属するとします。</p>
@@ -102,6 +106,8 @@ export default function TorsionPoints() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">このように、解析的な表示は点の個数や群の形を与え、代数的な公式は座標がどの体に入るかを与えます。2つの見方を往復することが重要です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="整数論への入口">

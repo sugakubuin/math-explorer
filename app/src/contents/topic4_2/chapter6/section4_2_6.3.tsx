@@ -7,7 +7,11 @@ export default function SchwarzPickLemma() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">シュワルツの補題は、原点を固定する写像について述べていました。自己同型で座標を取り替えると、この仮定は不要になります。得られる結論は、正則写像は双曲距離を増やさない、という幾何学的な主張です。</p>
 
+            <p className="leading-relaxed">まず不等式の形で主張を述べ、次にそれを距離の言葉に翻訳します。最後に、曲率を使った一般化を紹介します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">原点は円板の中で特別な点ではありません。自己同型でどの点も原点に移せるので、シュワルツの補題は任意の2点についての主張に書き直せます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツ＝ピック補題</h2>
 
@@ -34,6 +38,8 @@ export default function SchwarzPickLemma() {
                 <BlockMath math="\frac{|f'(z)|(1-|z|^2)}{1-|f(z)|^2} = \frac{2|z|}{1+|z|^2}" />
                 <p>である。これは <InlineMath math="|z| < 1" /> で <InlineMath math="1" /> より小さく、円周に近づくと <InlineMath math="1" /> に近づく。</p>
             </ContentBox>
+            <p className="leading-relaxed">不等式は、写像の前後で2点の間の隔たりを比べた形をしています。双曲計量を使うと、この意味が直接読み取れます。</p>
+
             <p className="leading-relaxed">幾何学の言葉で言い直します。</p>
 
             <ContentBox type="corollary" title="Corollary 6.3-1 (双曲的な縮小性)">
@@ -68,6 +74,8 @@ export default function SchwarzPickLemma() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ここまでの議論は、円板の自己同型を使う代数的なものでした。同じ結論は、曲率という微分幾何の量を比較することでも得られ、より広い状況に通用します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">曲率による一般化</h2>
             <p className="leading-relaxed">アールフォルスは、シュワルツ＝ピックの補題が曲率の比較から従うことを見いだしました。</p>
 
@@ -94,7 +102,7 @@ export default function SchwarzPickLemma() {
             <ContentBox type="remark" title="ピカールの定理への道">
                 <p>最後の例は、強い結論を含んでいます。<InlineMath math="\mathbb{C} \setminus \{0, 1\}" /> には曲率が <InlineMath math="-1" /> 以下の完備な計量が構成できます。整関数が <InlineMath math="0, 1" /> をとらなければ、その計量を引き戻すと <InlineMath math="\mathbb{C}" /> に負曲率の計量が現れ、矛盾します。これがピカールの小定理の微分幾何学的な証明です。第8章では、正規族による別の証明を与えます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">正則写像は双曲的な距離を増やさないという形で、シュワルツの補題は幾何学の主張になりました。この見方は、値を除外する関数の性質を調べるときにも役立ちます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_5_1 } from '../figures/Figures';
 
 export default function StokesTheorem() {
     return (
@@ -8,6 +10,8 @@ export default function StokesTheorem() {
             <p className="leading-relaxed">微分積分学の基本定理、グリーン、ガウス、ストークスの定理は、どれも「内部の微分の積分は、境界の値の積分に等しい」という形でした。微分形式はこれを1つの式にまとめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">これまで準備した外微分、積分、境界の向きは、すべてこの定理のためのものでした。3つの概念が、1本の簡潔な等式で結ばれます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般ストークスの定理</h2>
 
@@ -29,6 +33,9 @@ export default function StokesTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">証明は、1の分割で局所的な問題に帰着し、上半空間の上で累次積分を行います。深いところでは、1変数の微積分の基本定理だけを使っています。</p>
+            <p className="leading-relaxed">証明の各段階で、台がコンパクトであることが使われます。端の寄与が消えることを保証するためです。</p>
+
             <p className="leading-relaxed">境界がない場合の帰結を述べておきます。</p>
 
             <ContentBox type="corollary" title="Corollary 7.5-1 (閉多様体)">
@@ -44,6 +51,8 @@ export default function StokesTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">境界のないコンパクト多様体で完全形式の積分が消えることは、次章でコホモロジーが <InlineMath math="0" /> でないことを示すときの主な手段になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">古典的な積分定理</h2>
             <p className="leading-relaxed">ベクトル解析の古典的な定理は、次元と形式を選ぶと現れます。</p>
 
@@ -52,6 +61,15 @@ export default function StokesTheorem() {
                 <BlockMath math="\int_M(Q_x - P_y)\,dx\,dy = \int_{\partial M}P\,dx + Q\,dy" />
                 <p>で、境界は領域を左に見る向きにたどる。これがグリーンの定理である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.5-1" caption={<>基本定理とグリーンの定理。</>}>
+                <Fig7_5_1 />
+            </Figure>
+
+            <p className="leading-relaxed">古典的な定理では、定理ごとに別々の演算と別々の証明がありました。形式の言葉では、次数が違うだけの同じ主張です。</p>
+            <p className="leading-relaxed">3次元の回転の定理は、曲面とその縁の曲線に適用した場合にあたります。ガウスの定理は、立体とその表面に適用した場合です。どちらも、次元と次数を指定するだけで得られます。覚える公式は1つで足ります。</p>
+
+            <p className="leading-relaxed">つぎに、ガウスの定理と回転の定理を見ます。</p>
 
             <ContentBox type="example" title="Example 7.5-2 (ガウスの定理と回転の定理)">
                 <p><InlineMath math="\omega = F_1\,dy \wedge dz + F_2\,dz \wedge dx + F_3\,dx \wedge dy" /> では <InlineMath math="d\omega = (\mathrm{div}\,F)\,dx \wedge dy \wedge dz" /> である。曲面を <InlineMath math="r(u,v)" /> で表すと、<InlineMath math="r^*\omega = F \cdot (r_u \times r_v)\,du \wedge dv" /> となり、右辺は流束である。よって発散定理を得る。曲面 <InlineMath math="M" /> 上で <InlineMath math="\omega = F \cdot dr" /> とすると、Example 6.3-1 より <InlineMath math="d\omega" /> は回転の流束の形式で、3次元のストークスの定理を得る。</p>
@@ -67,7 +85,7 @@ export default function StokesTheorem() {
             <ContentBox type="remark" title="境界作用素との双対性">
                 <p>定理は、形式と図形の「内積」<InlineMath math="\displaystyle \langle\omega, M\rangle = \int_M\omega" /> を考えると、<InlineMath math="\langle d\omega, M\rangle = \langle\omega, \partial M\rangle" /> と書けます。外微分と境界をとる操作が、互いに双対になっています。この見方は §8.5 のド・ラームの定理につながります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ストークスの定理は、局所的な微分の情報と、大域的な積分の量を結びます。次章では、この結びつきを使って、空間の形を調べます。</p>
 
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

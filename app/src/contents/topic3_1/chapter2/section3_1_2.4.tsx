@@ -48,6 +48,8 @@ export default function OrthogonalCurvilinearFormulas() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">勾配の公式は、各座標の偏微分をラメ係数で割る形です。座標の増分あたりではなく、実際に進んだ距離あたりの変化率を測るためです。直交座標ではラメ係数がすべて <InlineMath math="1" /> なので、Chapter 1 の定義に戻ります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">発散・回転・ラプラシアンの一般公式</h2>
 
             <p>
@@ -105,6 +107,8 @@ export default function OrthogonalCurvilinearFormulas() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">一般公式の形は、直交座標の公式に重みを付けたものと見ることができます。発散では、各成分に残り2つの方向のラメ係数の積を掛けてから微分します。この積は、その成分が貫く面の面積の換算率です。最後に体積要素の因子で割ることで、単位体積あたりの流出量になります。</p>
+
             <p>
                 一般公式から、既に知っている公式が再現できることを確かめます。
             </p>
@@ -131,6 +135,8 @@ export default function OrthogonalCurvilinearFormulas() {
                 <p>新しい直交座標系に出会ったら、まず自然基底を計算して直交性を確かめ、ラメ係数 <InlineMath math="h_1, h_2, h_3" /> を求めます。あとは Theorem 2.4-1 に代入するだけで、勾配・発散・回転・ラプラシアンの公式が得られます。楕円体座標や回転放物面座標など、物理で使われる多くの座標系はこの方法で扱えます。直交しない座標系では、ラメ係数の代わりに §2.1 で述べた計量テンソルを用いる必要があります。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">これで、座標系を選んで微分の計算をする準備が整いました。次章からは場の積分に移ります。最初に扱うのは、曲線に沿った積分です。</p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

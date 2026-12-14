@@ -20,6 +20,8 @@ export default function PowerSeries() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">べき級数の定義</h2>
 
+            <p className="leading-relaxed">多項式は、足し算と掛け算だけで値が計算でき、微分も積分も簡単です。そこで、項の数を無限に増やした「次数に上限のない多項式」を考えれば、扱える関数の範囲が大きく広がると期待されます。ただし、無限個の和なので、収束するかどうかが問題になります。</p>
+
             <ContentBox type="definition" title="Definition 4.3-1 （べき級数）">
                 <p>
                     定数の数列 <InlineMath math="c_0, c_1, c_2, \dots" /> （係数）と定数 <InlineMath math="a" /> （中心）に対し、変数 <InlineMath math="x" /> の関数として
@@ -89,6 +91,8 @@ export default function PowerSeries() {
                 <Fig4_3_1 />
             </Figure>
 
+            <p className="leading-relaxed">収束半径の内側では絶対収束し、外側では発散します。ちょうど境界にあたる2点では、どちらの場合もあり得るので、個別に調べる必要があります。証明の要点は、比判定法を使うと、収束の条件が <InlineMath math="|x - a|" /> の大きさの条件になることです。</p>
+
             <p className="leading-relaxed">収束する範囲を、端点での収束も含めて、次のように定めます。</p>
 
             <ContentBox type="definition" title="Definition 4.3-2 （収束域）">
@@ -117,6 +121,8 @@ export default function PowerSeries() {
                 <p>したがって、このべき級数の収束域は半開区間 <InlineMath math="[-1, 1)" /> である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">この例では、両端の一方では交代級数になって収束し、もう一方では調和級数になって発散します。収束域を答えるときは、収束半径を求めただけで終わりにせず、2つの端点を代入して確かめることを忘れないでください。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -128,6 +134,8 @@ export default function PowerSeries() {
                 「有限個の多項式」は項ごとに微分・積分ができますが、「無限級数」の場合は、和の順序と極限（微分・積分）の順序が交換できるとは限りません。
                 しかし、べき級数は「収束半径の内側」という条件下であれば、まるで有限次数の多項式のように自由に見通しよく扱うことができます。
             </p>
+
+            <p className="leading-relaxed">項別に微分したり積分したりしても、収束半径は変わりません。ただし、端点での収束の様子は変わることがあります。この性質を使うと、等比級数という1つの出発点から、対数関数や逆正接関数の級数表示が得られます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.3-1 （項別微分・項別積分）">
                 <p>

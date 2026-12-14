@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_1 } from '../figures/Figures';
 
 export default function CenterManifoldTheorem() {
     return (
@@ -23,6 +25,11 @@ export default function CenterManifoldTheorem() {
                 <BlockMath math="h(x) = \begin{cases} Ce^{1/x} & (x<0), \\ 0 & (x\ge0) \end{cases}" />
                 <p>は <InlineMath math="C^\infty" /> 級の中心多様体である。定数 <InlineMath math="C" /> は任意なので、中心多様体は無数にあり、一意的でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>中心多様体の非一意性。</>}>
+                <Fig4_1_1 />
+            </Figure>
+
             <p className="leading-relaxed">中心多様体は、次の不変性方程式で特徴づけられます。この方程式から、<InlineMath math="h" /> のテイラー係数を計算します。</p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (不変性方程式)">

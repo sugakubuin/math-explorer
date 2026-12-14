@@ -18,9 +18,8 @@ export default function ChainRuleMultivariable() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">合成関数の微分（連鎖律）</h2>
 
-            <p>
-                いくつかケースがありますが、最も代表的なパターンを theorems として紹介します。
-            </p>
+            <p className="leading-relaxed">変数の依存関係にはいくつかの型があります。ここでは、代表的な2つの型を、1つの定理にまとめて述べます。中間の変数が1つのパラメータで動く場合と、2つの変数で動く場合です。</p>
+            <p className="leading-relaxed">式を覚えるには、依存関係をたどる図を考えると便利です。<InlineMath math="z" /> から目的の変数に至る道が複数あるので、それぞれの道に沿って導関数を掛け、すべての道について足し合わせます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.4-1 （多変数関数の連鎖律）">
                 <p>
@@ -78,6 +77,8 @@ export default function ChainRuleMultivariable() {
                     ※ 最初に <InlineMath math="z = (\cos t)^2 (\sin t)" /> と代入してから <InlineMath math="t" /> で微分しても同じ結果が得られますが、複雑な関数の場合は連鎖律を用いると計算が整理されます。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この例は、先に <InlineMath math="x" /> と <InlineMath math="y" /> を代入して <InlineMath math="t" /> だけの関数にしてから微分しても、同じ結果になります。連鎖律の利点は、代入した式が複雑になる場合や、<InlineMath math="z" /> の具体的な形が分からない場合にも使えることです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -155,6 +156,8 @@ export default function ChainRuleMultivariable() {
                 <BlockMath math="\frac{dy}{dx} = -\frac{2x}{2y} = -\frac{x}{y}" />
                 <p>となり、1変数関数のときに合成関数の微分を使った計算結果と一致する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">この結果は、第2.3節で、方程式の両辺を <InlineMath math="x" /> で微分して求めたものと一致します。公式の形にしておくと、左辺の式の2つの偏導関数を計算するだけで、傾きが分かります。分母が <InlineMath math="0" /> になる点では、接線が縦になるため、公式は使えません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

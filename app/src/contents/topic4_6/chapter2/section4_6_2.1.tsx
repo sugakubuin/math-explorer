@@ -9,6 +9,9 @@ export default function SmoothMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">写像が滑らかかどうかは、定義域と値域の両方でチャートを選び、座標どうしの関数にして調べます。これは、曲がった空間の問題を、ユークリッド空間の問題に移して判定する方法です。</p>
+            <p className="leading-relaxed">定義では、各点でそのようなチャートの組が1つとれれば十分です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">滑らかな写像</h2>
 
             <ContentBox type="definition" title="Definition 2.1-1 (滑らかな写像)">
@@ -38,6 +41,8 @@ export default function SmoothMaps() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">滑らかな写像の合成は滑らかで、恒等写像も滑らかです。これらの性質があるので、多様体と滑らかな写像は、1つのまとまった理論の対象になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">微分同相</h2>
             <p className="leading-relaxed">多様体として「同じ」とは、滑らかさを保って行き来できることです。</p>
 
@@ -54,12 +59,14 @@ export default function SmoothMaps() {
             <ContentBox type="example" title="Example 2.1-3 (2つの構造をもつ直線)">
                 <p><InlineMath math="\mathbb{R}_\psi" /> をチャート <InlineMath math="\psi(x) = x^3" /> で構造を入れた直線とする。<InlineMath math="F : \mathbb{R} \to \mathbb{R}_\psi" />、<InlineMath math="F(x) = x^{1/3}" /> の座標表示は <InlineMath math="\psi(F(x)) = x" /> である。逆写像の表示も恒等写像なので、<InlineMath math="F" /> は微分同相写像である。構造は異なるが、多様体としては同じである。</p>
             </ContentBox>
+            <p className="leading-relaxed">2つの例を比べると、同じ図形でも見かけの座標は異なることがわかります。微分同相であれば本質的には同じ多様体とみなせます。写像とその逆の両方を、座標で確かめることが大切です。</p>
+
             <p className="leading-relaxed">微分同相写像は次元を保ちます。座標表示が互いに逆な滑らかな写像になり、Proposition 1.3-1 の議論がそのまま使えるからです。また、リー群 <InlineMath math="G" /> では、左からの積 <InlineMath math="L_g(x) = gx" /> が <InlineMath math="L_{g^{-1}}" /> を逆にもつ微分同相写像です。</p>
 
             <ContentBox type="remark" title="分類という問題">
                 <p>連結な1次元の滑らかな多様体は、微分同相を除いて直線と円周の2つしかありません。2次元の閉じた曲面は、向き付け可能性と種数で分類されます。次元が上がると分類は急激に難しくなり、不変量の構成が重要になります。第8章のコホモロジーはその代表です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">微分同相で移り合う多様体は、微分に関する性質がすべて一致します。幾何学の目的の1つは、そのような違いを除いて多様体を分類することです。次節では、接ベクトルを定義します。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

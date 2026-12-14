@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_5_1 } from '../figures/Figures';
 
 export default function PartitionsOfUnity() {
     return (
@@ -8,6 +10,8 @@ export default function PartitionsOfUnity() {
             <p className="leading-relaxed">局所的に作った関数や形式を、全体で定義されたものに貼り合わせたいことがあります。そのための道具が、滑らかな1の分割です。実解析的な関数では不可能な、「一部で <InlineMath math="1" />、遠くで <InlineMath math="0" />」という関数が <InlineMath math="C^\infty" /> 級では作れることが鍵になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">チャートの上では自由に関数を作れますが、チャートの外ではどう定めるかが問題です。端でなめらかに <InlineMath math="0" /> に落ちる関数を掛ければ、外側は <InlineMath math="0" /> として全体に延長できます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">隆起関数</h2>
 
@@ -37,6 +41,8 @@ export default function PartitionsOfUnity() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">連結な領域の上の解析関数は、ある開集合で <InlineMath math="0" /> なら全体で <InlineMath math="0" /> になってしまいます。滑らかな関数にはそのような制約がありません。この柔軟さが、微分幾何の多くの構成を可能にしています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">パラコンパクト性と1の分割</h2>
             <p className="leading-relaxed">位相空間論の基本事項として、局所コンパクトで第二可算なハウスドルフ空間はパラコンパクトで、連続な1の分割をもちます。多様体では、これを滑らかな関数で実現します。そのために、座標球からなる細分を作ります。以下、<InlineMath math="B(r)" /> は <InlineMath math="\mathbb{R}^n" /> の原点中心、半径 <InlineMath math="r" /> の開球です。</p>
@@ -71,6 +77,10 @@ export default function PartitionsOfUnity() {
                 <BlockMath math="\psi(x) = \frac{h(1/2 - x)}{h(1/2 - x) + h(x + 1/2)}" />
                 <p>とすると、<InlineMath math="\psi" /> と <InlineMath math="1 - \psi" /> は、この被覆に従属する1の分割である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.5-1" caption={<>直線の 2 枚の被覆と 1 の分割。</>}>
+                <Fig1_5_1 />
+            </Figure>
             <p className="leading-relaxed">一般の開被覆についても、同じことができます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.5-1 (1の分割の存在定理)">
@@ -85,6 +95,8 @@ export default function PartitionsOfUnity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">1の分割は、足して <InlineMath math="1" /> になる重みの族です。各チャートの上で定義した対象を、この重みで平均すれば、全体で定義された対象が得られます。重みが非負で和が <InlineMath math="1" /> なので、正の値をとるという性質などは、平均しても保たれます。</p>
+
             <p className="leading-relaxed">典型的な使い方は、局所的に定義された対象を全体に広げることです。</p>
 
             <ContentBox type="corollary" title="Corollary 1.5-1 (切断関数)">
@@ -102,7 +114,7 @@ export default function PartitionsOfUnity() {
             <ContentBox type="remark" title="大域的な構成の道具">
                 <p>1の分割は、局所的な構成を足し合わせて全体の構成を得る方法です。第7章の微分形式の積分や体積形式の存在がその例です。複素解析的な多様体には1の分割がないため、貼り合わせの障害を測るコホモロジーの理論が必要になります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">本章で、多様体の定義と基本的な道具がそろいました。次章では、多様体の間の写像と、各点での1次近似を与える接空間を定義します。</p>
 
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

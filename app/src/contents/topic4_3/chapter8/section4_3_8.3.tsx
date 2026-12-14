@@ -9,6 +9,8 @@ export default function EllipticCurvesAndNumberTheory() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">まず、有理点の全体が、直線を使った加法で閉じていることが出発点です。係数が有理数なら、有理点2つを通る直線との3つ目の交点も有理点になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有理点の群</h2>
 
             <ContentBox type="definition" title="Definition 8.3-1 (有理点の群)">
@@ -77,6 +79,8 @@ export default function EllipticCurvesAndNumberTheory() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">有限の場合の点は、上の定理で具体的に絞り込めます。一方で、階数を求める手順で、必ず停止することが証明されたものは知られていません。無限位数の部分の理解は、現在も中心的な問題です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">有限体への還元と L 関数</h2>
             <p className="leading-relaxed">方程式を素数 <InlineMath math="p" /> で割った余りで考えると、点の個数が数えられます。</p>
 
@@ -114,6 +118,8 @@ export default function EllipticCurvesAndNumberTheory() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">局所的な点の数という情報を素数全体で集めると、曲線の大域的な性質が見えてくると考えられています。解析的な関数の性質と有理点の個数を結ぶ予想は、その代表です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="BSD 予想">

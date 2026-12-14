@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfJacobiFunctions() {
     return (
@@ -9,10 +11,14 @@ export default function DefinitionOfJacobiFunctions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">実軸上の逆関数としての定義では、複素数の引数を扱うのに解析接続が必要でした。テータ関数の比として定義すれば、最初から平面全体の関数になり、極や周期もテータ関数の性質から読み取れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">テータ関数による定義</h2>
             <p className="leading-relaxed"><InlineMath math="\tau \in \mathbb{H}" /> を固定し、テータ定数から2つの数を作ります。</p>
             <BlockMath math="k = \frac{\theta_2^2}{\theta_3^2}, \quad k' = \frac{\theta_4^2}{\theta_3^2}" />
             <p className="leading-relaxed">ヤコビの恒等式より <InlineMath math="k^2 + k'^2 = 1" /> です。</p>
+
+            <p className="leading-relaxed">母数 <InlineMath math="k" /> と補母数 <InlineMath math="k'" /> がテータ定数の比で表されるので、<InlineMath math="\tau" /> を決めれば両方が定まります。次の定義の変数 <InlineMath math="v" /> は、引数 <InlineMath math="u" /> を定数倍したものです。この定数倍は、原点での <InlineMath math="\mathrm{sn}" /> の微分が <InlineMath math="1" /> になるように選ばれています。</p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (ヤコビの楕円関数)">
                 <p><InlineMath math="v = u/(\pi\theta_3^2)" /> とする。次の3つを母数 <InlineMath math="k" /> の<b>ヤコビの楕円関数</b>という。</p>
@@ -22,6 +28,10 @@ export default function DefinitionOfJacobiFunctions() {
             <ContentBox type="example" title="Example 7.1-1 (原点での値)">
                 <p><InlineMath math="\theta_1(0) = 0" /> より <InlineMath math="\mathrm{sn}\,0 = 0" /> で、定義から <InlineMath math="\mathrm{cn}\,0 = \mathrm{dn}\,0 = 1" /> である。<InlineMath math="\mathrm{sn}" /> は奇関数、<InlineMath math="\mathrm{cn}, \mathrm{dn}" /> は偶関数である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.1-1" caption={<><InlineMath math="k=0.8" /> でのヤコビの楕円関数 <InlineMath math="\mathrm{sn},\mathrm{cn},\mathrm{dn}" /> のグラフ。</>}>
+                <Fig7_1_1 />
+            </Figure>
             <p className="leading-relaxed">テータ関数の恒等式が、そのまま相互関係式になります。</p>
 
             <ContentBox type="theorem" title="Theorem 7.1-1 (関係式と微分)">
@@ -38,6 +48,8 @@ export default function DefinitionOfJacobiFunctions() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">相互関係式と微分の公式は、三角関数の場合の拡張になっています。これらを組み合わせると、<InlineMath math="\mathrm{sn}" /> が第1章の微分方程式を満たすことがわかり、2つの定義を比べる準備が整います。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">逆関数との一致</h2>
 
@@ -59,6 +71,10 @@ export default function DefinitionOfJacobiFunctions() {
             <ContentBox type="example" title="Example 7.1-2 (自己補的な場合)">
                 <p><InlineMath math="\tau = i" /> では <InlineMath math="k = k' = 1/\sqrt2" />、<InlineMath math="K = K'" /> である。このとき <InlineMath math="\theta_3^2 = 2K/\pi \approx 1.1803" /> となり、<InlineMath math="q = e^{-\pi}" /> の級数 <InlineMath math="\theta_3 \approx 1.086435" /> の2乗と一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">残る問題は、与えられた母数に対応する <InlineMath math="\tau" /> が本当に存在するかでした。定理は、虚軸上の <InlineMath math="\tau" /> がすべての <InlineMath math="0 < k < 1" /> を実現することを保証します。これによって、第1章の関数は有理型関数に延長されます。</p>
+            <p className="leading-relaxed">以後の節では、この2つの見方を自由に行き来して使います。</p>
+            <p className="leading-relaxed">母数が <InlineMath math="1" /> に近いほど、対応する虚軸上の点 <InlineMath math="\tau" /> は原点に近づきます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ノーム">

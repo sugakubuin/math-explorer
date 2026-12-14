@@ -9,6 +9,8 @@ export default function MintyTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">グラフの包含による定義は、具体的な作用素について確かめるのが困難です。特定の方程式がいつでも解けるかという形に直せれば、解析の道具が使えるようになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">フィッツパトリック関数</h2>
             <p className="leading-relaxed">作用素を凸関数に翻訳すると、前章までの道具が使えます。</p>
 
@@ -37,6 +39,8 @@ export default function MintyTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">関数への翻訳の利点は、下半連続な凸関数という扱いやすい対象になることです。内積との大小関係が、もとのグラフに点が属するかどうかを判定する手がかりになります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ミンティの定理</h2>
 
@@ -75,6 +79,9 @@ export default function MintyTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">レゾルベントは、各点に対して値がただ1つに定まる写像です。集合値の対応を扱っていても、恒等写像を加えて逆をとると、性質の良い1価の写像になります。これがアルゴリズムの部品になります。</p>
+            <p className="leading-relaxed">射影がその代表例で、距離を広げない性質も同じように受け継がれます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">解の存在定理</h2>
             <p className="leading-relaxed">ミンティの定理から、<InlineMath math="0 \in Tx" /> や <InlineMath math="w \in Tx" /> の解の存在が導けます。</p>
 
@@ -100,7 +107,7 @@ export default function MintyTheorem() {
             <ContentBox type="remark" title="無限次元と偏微分方程式">
                 <p>ミンティの定理は、本来ヒルベルト空間で成り立ちます。非線形の楕円型方程式や発展方程式の解の存在は、この定理を使って示されます。非線形半群の理論では、極大単調作用素が生成作用素の役割を果たします。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ミンティの定理は、極大単調性、可解性、アルゴリズムの3つを結びます。次節では、多くの問題をこの枠組みの零点問題として書き表します。</p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

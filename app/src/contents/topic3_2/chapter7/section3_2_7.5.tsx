@@ -11,6 +11,8 @@ export default function OpenMappingTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">この性質は、実関数の直感とは大きく異なります。まず、1点の近くで関数がどのように値を取るのかを詳しく調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">局所的な写像の様子</h2>
             <p className="leading-relaxed">点の近くで正則関数が何対1で写すかは、零点の位数で決まります。</p>
 
@@ -36,6 +38,8 @@ export default function OpenMappingTheorem() {
             </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">局所写像定理によれば、点の近くの正則関数は、座標を取り直せば <InlineMath math="z^m" /> とよく似た振る舞いをします。その値は、<InlineMath math="b" /> の近くの点をすべて覆います。この事実を大域的な言葉に直します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">開写像定理とその帰結</h2>
             <p className="leading-relaxed">局所写像定理から、直ちに次が得られます。</p>
@@ -85,6 +89,8 @@ export default function OpenMappingTheorem() {
             <ContentBox type="example" title="Example 7.5-2 (逆は局所的にしか成り立たない)">
                 <p><InlineMath math="f(z) = e^z" /> はすべての点で <InlineMath math="f' \neq 0" /> だが、<InlineMath math="f(z + 2\pi i) = f(z)" /> なので全体では単射でない。帯状領域 <InlineMath math="-\pi < \mathrm{Im}\, z < \pi" /> に制限すると単射になり、逆関数は対数の主値である。</p>
             </ContentBox>
+            <p className="leading-relaxed">開写像定理は、正則関数の値の集まりが必ず広がりをもつことを主張します。実部や絶対値が一定といった制限を課すと定数になるのは、そのためです。次の章では、写像としての性質をさらに詳しく調べます。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="代数学の基本定理との関係">

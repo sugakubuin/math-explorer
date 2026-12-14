@@ -11,6 +11,8 @@ export default function CauchyRiemann() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定義に従って差分商の極限を調べるのは、関数が複雑になると手間がかかります。実部と虚部の偏微分を計算するだけで判定できる方法があれば便利です。この節でその方法を導きます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">コーシー＝リーマンの方程式</h2>
 
             <p>
@@ -95,6 +97,8 @@ export default function CauchyRiemann() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">コーシー＝リーマンの方程式は、<InlineMath math="u" /> と <InlineMath math="v" /> を勝手に選んで <InlineMath math="f = u + iv" /> を作っても、ほとんどの場合は正則にならないことを意味します。2つの関数の間には、強い結び付きがあるのです。その結び付きを、さらに詳しく見ます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">調和関数との関係</h2>
 

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_1_2 } from '../figures/Figures';
 
 export default function MayerVietorisSequence() {
     return (
@@ -59,6 +61,10 @@ export default function MayerVietorisSequence() {
             <ContentBox type="example" title="Example 4.1-2 (懸垂の例)">
                 <p><InlineMath math="\Sigma S^{n-1} \cong S^n" />（赤道 <InlineMath math="S^{n-1}" /> に、上半球と下半球の錐をつけたもの）、<InlineMath math="\Sigma [0,1]" /> は菱形（<InlineMath math="D^2" /> と同相）、<InlineMath math="\Sigma (\text{2点}) \cong S^1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.1-1" caption={<>懸垂の例。</>}>
+                <Fig4_1_2 />
+            </Figure>
 
             <p className="leading-relaxed">次に、懸垂で、ホモロジー群の次数がずれることを示します。</p>
 

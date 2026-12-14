@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_3_2 } from '../figures/Figures';
 
 export default function OrthonormalSystems() {
     return (
@@ -40,6 +42,10 @@ export default function OrthonormalSystems() {
             <ContentBox type="example" title="Example 7.3-2 (ルジャンドル多項式)">
                 <p><InlineMath math="L^2(-1,1)" /> で <InlineMath math="1, t, t^2" /> を直交化すると <InlineMath math="1/\sqrt{2}" />、<InlineMath math="\sqrt{3/2}\,t" />、<InlineMath math="\sqrt{45/8}\,(t^2 - 1/3)" /> を得る。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.3-1" caption={<>直交化で得られる 3 つの関数。</>}>
+                <Fig7_3_2 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -7,7 +7,11 @@ export default function LinearSystems() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">極の位置と位数の上限を指定すると、そのような有理型関数の全体は有限次元の線形空間になります。この次元を計算することが、この章の中心問題です。</p>
 
+            <p className="leading-relaxed">定義、基本的な性質、次元の増え方、射影空間との関係の順に調べます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">零点と極を完全に指定するのではなく、極の位数の上限だけを決めると、条件を満たす関数は足しても条件を満たします。そのため、線形代数の道具が使えるようになります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">空間 L(D)</h2>
             <p className="leading-relaxed">除数 <InlineMath math="\displaystyle D = \sum n_pp" /> のすべての係数が非負のとき <InlineMath math="D \ge 0" /> と書き、<b>有効除数（effective divisor）</b>といいます。</p>
@@ -42,6 +46,8 @@ export default function LinearSystems() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">定義と基本的な性質がわかりました。次元を直接求めるのは難しいので、除数を1点ずつ大きくして、次元がどう増えるかを追います。</p>
+
             <p className="leading-relaxed">次に、除数を1点増やしたときの次元の変化を調べます。</p>
 
             <ContentBox type="theorem" title="Theorem 9.2-1 (次元の増え方)">
@@ -76,6 +82,8 @@ export default function LinearSystems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">関数の空間を、除数の言葉で言い直しておきます。幾何学的には、この形の方が扱いやすい場面があります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">完備線形系</h2>
             <p className="leading-relaxed">関数 <InlineMath math="f \in L(D)" /> は、<InlineMath math="D" /> に線形同値な有効除数 <InlineMath math="(f) + D" /> を定めます。</p>
 
@@ -98,7 +106,7 @@ export default function LinearSystems() {
             <ContentBox type="remark" title="線形条件の数え上げ">
                 <p><InlineMath math="L(D)" /> の次元を見積もる素朴な考え方はこうです。次数 <InlineMath math="d" /> の有効除数なら、極の主要部は全部で <InlineMath math="d" /> 個の係数をもつので、定数と合わせて <InlineMath math="d + 1" /> 次元まで考えられます。しかし主要部を勝手に指定しても、それをもつ大域的な関数があるとは限りません。何個の条件が課されるかを数えるのが、リーマン＝ロッホの定理です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">除数が定める関数の空間は有限次元であり、その次元が面の幾何を反映します。次元を正確に求めるには、微分形式が必要になります。</p>
 
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

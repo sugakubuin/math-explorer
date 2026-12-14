@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function AsymptoticExpansions() {
     return (
@@ -8,6 +10,8 @@ export default function AsymptoticExpansions() {
             <p className="leading-relaxed">特殊関数の値は、変数が大きいところでは級数や積分の定義から直接には計算しにくくなります。そこで使うのが漸近展開です。漸近展開は、収束しなくても役に立つ近似を与えます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">収束する級数は、項を増やせばいくらでも正確な値に近づきます。一方、本節で扱う展開は、項を増やすほど良くなるとは限りません。それでも、変数が大きければ、最初の数項が非常に良い近似を与えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定義</h2>
             <p className="leading-relaxed">関数のふるまいを比べるために、記号を2つ確認します。<InlineMath math="f = O(g)" /> は <InlineMath math="|f| \le C|g|" /> が十分大きい <InlineMath math="x" /> で成り立つこと、<InlineMath math="f \sim g" /> は <InlineMath math="f/g \to 1" /> を意味します。</p>
@@ -25,6 +29,10 @@ export default function AsymptoticExpansions() {
                 <BlockMath math="\frac{1}{1+u} = \sum_{n=0}^N(-u)^n + \frac{(-u)^{N+1}}{1+u}" />
                 <p>に <InlineMath math="u = t/x" /> を代入して積分すると、剰余の絶対値は <InlineMath math="(N+1)!/x^{N+1}" /> 以下である。よって <InlineMath math="\displaystyle f(x) \sim \sum(-1)^nn!\,x^{-n}" /> となる。この級数はどの <InlineMath math="x" /> でも発散する。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>漸近級数の部分和の誤差。</>}>
+                <Fig2_1_1 />
+            </Figure>
             <p className="leading-relaxed">収束級数では <InlineMath math="x" /> を固定して <InlineMath math="N \to \infty" /> としますが、漸近展開では <InlineMath math="N" /> を固定して <InlineMath math="x \to \infty" /> とします。この順序の違いが本質です。</p>
 
             <ContentBox type="theorem" title="Theorem 2.1-1 (係数の一意性)">
@@ -46,6 +54,8 @@ export default function AsymptoticExpansions() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">係数が一意に定まることは、どんな方法で展開を求めても同じ結果になることを意味します。部分積分で導いても、級数を形式的に積分して導いても、証明が正しければ係数は一致します。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">演算</h2>
 
             <ContentBox type="theorem" title="Theorem 2.1-2 (漸近展開の演算)">
@@ -66,12 +76,15 @@ export default function AsymptoticExpansions() {
             <ContentBox type="example" title="Example 2.1-3 (微分できない例)">
                 <p><InlineMath math="f(x) = e^{-x}\sin(e^x)" /> の漸近展開はすべて <InlineMath math="0" /> である。しかし <InlineMath math="f'(x) = -e^{-x}\sin(e^x) + \cos(e^x)" /> は <InlineMath math="x \to \infty" /> で振動し、漸近展開をもたない。<InlineMath math="f'" /> の展開の存在がわかっていれば、項別微分は正しい。</p>
             </ContentBox>
+            <p className="leading-relaxed">和と積は自由に扱えますが、微分には注意が必要です。小さな誤差が激しく振動していると、導関数は小さいとは限りません。積分の方向は誤差をならすので安全ですが、微分の方向は誤差を拡大することがあるのです。</p>
+            <p className="leading-relaxed">応用では、これらの性質を組み合わせて使います。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="最適な打ち切り">
                 <p>Example 2.1-1 の級数で <InlineMath math="x = 10" /> とすると、項の大きさ <InlineMath math="n!/10^n" /> は <InlineMath math="n = 10" /> の付近で最小の約 <InlineMath math="4\times10^{-4}" /> になり、その後は増えます。最小の項の手前で打ち切ると、最もよい精度が得られます。<InlineMath math="x" /> が大きいほど到達できる精度は上がります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">漸近展開は、収束の代わりに、誤差の大きさの順序を保証する展開です。次節では、実際に積分から漸近展開を作り出す、代表的な方法を学びます。</p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -22,6 +22,8 @@ export default function SubstitutionIntegration() {
                 被積分関数の中に「ある関数 <InlineMath math="g(x)" />」とその「導関数 <InlineMath math="g'(x)" />」がペアで見つかるときに特に有効です。
             </p>
 
+            <p className="leading-relaxed">合成関数を微分すると、外側の導関数に内側の導関数が掛かった形になりました。したがって、被積分関数がこの形をしていれば、逆にたどって原始関数が分かります。置換積分は、この読み替えを、変数の置き換えという操作として整理したものです。</p>
+
             <ContentBox type="theorem" title="Theorem 3.4-1 （置換積分の公式）">
                 <p>
                     関数 <InlineMath math="x = g(t)" /> が微分可能であるとき、次が成り立つ：
@@ -77,6 +79,8 @@ export default function SubstitutionIntegration() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">この例では、内側の関数 <InlineMath math="x^2 + 1" /> の導関数 <InlineMath math="2x" /> が、被積分関数にちょうど掛かっていました。定数倍の違いであれば、外に出して調整できます。一方、<InlineMath math="x" /> を含む因子が足りない場合は、定数のように補うことはできません。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -88,6 +92,8 @@ export default function SubstitutionIntegration() {
                 定積分で置換を行う場合は、<strong>積分区間（端点）も置き換える</strong>必要があります。<br />
                 区間さえ変えれば、不定積分のように最後に <InlineMath math="x" /> の式に戻す必要はありません。
             </p>
+
+            <p className="leading-relaxed">定積分では、置き換えた変数の範囲で積分し直すことで、元の変数に戻す手間を省けます。<InlineMath math="x" /> が <InlineMath math="a" /> から <InlineMath math="b" /> まで動くとき、新しい変数 <InlineMath math="t" /> がどこからどこまで動くのかを、置換の式から読み取ります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.4-1 （定積分の置換積分）">
                 <p>
@@ -140,6 +146,8 @@ export default function SubstitutionIntegration() {
             <p>
                 被積分関数に <InlineMath math="\sqrt{a^2 - x^2}" /> などが含まれる場合、変数 <InlineMath math="x" /> を三角関数で置換することで平方根を外せるケースがあります。
             </p>
+
+            <p className="leading-relaxed">置換には、被積分関数の一部を新しい文字と置く向きと、元の変数を別の関数で表す向きの2つがあります。次に扱う三角置換は後者の例で、恒等式 <InlineMath math="\sin^2 \theta + \cos^2 \theta = 1" /> などを使って、根号を外すことが目的です。</p>
 
             <ContentBox type="remark" title="Remark （三角置換のパターンと使い分け）">
                 <p>

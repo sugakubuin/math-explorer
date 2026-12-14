@@ -11,7 +11,11 @@ export default function DirichletAndNeumannProblems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定常状態の問題では、過去の状態は関係せず、境界で何を指定するかだけで解が決まります。指定するのが温度そのものか熱の流れかによって、問題の性質は大きく変わります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ディリクレ問題の設定</h2>
+
+            <p className="leading-relaxed">温度を指定する条件は、実験で最も実現しやすいものの1つです。境界を氷水や熱源に接触させる状況を思い浮かべてください。解の一意性は、前節の最大値原理から保証されます。</p>
 
             <p className="leading-relaxed">
                 境界の温度を指定したときの定常温度を求める問題が、ディリクレ問題です。
@@ -38,6 +42,8 @@ export default function DirichletAndNeumannProblems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ディリクレ問題では、境界の値を自由に与えることができました。同じ方程式でも、境界での流れを指定する場合には、事情が異なります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ノイマン問題の設定と必要条件</h2>
 
             <p className="leading-relaxed">
@@ -53,6 +59,8 @@ export default function DirichletAndNeumannProblems() {
             <ContentBox type="example" title="Example 8.3-3 (円板のノイマン問題)">
                 <p>単位円板で <InlineMath math="\Delta u = 0" />、<InlineMath math="\partial u/\partial r = \cos\theta" /> とする。<InlineMath math="u = x = r\cos\theta" /> は <InlineMath math="\partial u/\partial r = \cos\theta" /> を満たすので解である。しかし定数 <InlineMath math="C" /> を加えた <InlineMath math="x + C" /> も解であり、解は一意に決まらない。法線微分しか指定しないので、定数の不定性が残る。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">定常状態であるためには、内部で発生する熱と境界から出ていく熱の量がつり合っていなければなりません。つり合いが破れていれば、温度は変化し続けるはずです。この直感を数式で確かめます。</p>
 
             <p className="leading-relaxed">
                 ノイマン問題では、データが勝手に選べないこともわかります。
@@ -76,6 +84,8 @@ export default function DirichletAndNeumannProblems() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">定理の条件は、解を求める前に確かめるべきものです。</p>
+
             <p className="leading-relaxed">
                 適合条件が破れると解が存在しないことを、1 次元の例で見ます。
             </p>
@@ -85,6 +95,8 @@ export default function DirichletAndNeumannProblems() {
                 <p>(1) <InlineMath math="u'(1) = 1" /> なら、<InlineMath math="u = x^2/2 + C" /> が解である。</p>
                 <p>(2) <InlineMath math="u'(1) = 2" /> とすると、<InlineMath math="u'' = 1" />、<InlineMath math="u'(0) = 0" /> から <InlineMath math="u' = x" /> で <InlineMath math="u'(1) = 1 \ne 2" /> となり、解は存在しない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">2つの問題の違いは、定数を足す自由度と適合条件に現れます。次節では、ディリクレ問題の解を具体的に表すための基本の関数を作ります。</p>
 
             <p className="leading-relaxed">
                 適合条件には、はっきりした物理的意味があります。

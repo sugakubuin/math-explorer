@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function BesselDefinitionAndGeneratingFunction() {
     return (
@@ -8,6 +10,8 @@ export default function BesselDefinitionAndGeneratingFunction() {
             <p className="leading-relaxed">円や円柱の形をした領域で波動方程式や熱方程式を解くと、半径方向にベッセル関数が現れます。本節では、ベッセル関数を級数で定義し、基本的な性質と母関数を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">極座標でラプラシアンを書き、変数を分離すると、半径の方向には係数が定数でない方程式が残ります。三角関数では解けないこの方程式のために、新しい関数の族を用意します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ベッセルの方程式</h2>
 
@@ -22,6 +26,10 @@ export default function BesselDefinitionAndGeneratingFunction() {
                 <p>最初の数項は次のようになる。<InlineMath math="J_0" /> は偶関数、<InlineMath math="J_1" /> は奇関数である。</p>
                 <BlockMath math="\begin{aligned} J_0(z) &= 1 - \frac{z^2}{4} + \frac{z^4}{64} - \cdots \\ J_1(z) &= \frac z2 - \frac{z^3}{16} + \frac{z^5}{384} - \cdots \end{aligned}" />
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>ベッセル関数 <InlineMath math="J_0" />、<InlineMath math="J_1" />。</>}>
+                <Fig5_1_1 />
+            </Figure>
             <p className="leading-relaxed">この級数は、べき関数 <InlineMath math="z^\nu" /> を除けば全平面で収束します。</p>
 
             <ContentBox type="theorem" title="Theorem 5.1-1 (方程式を満たすこと)">
@@ -51,6 +59,8 @@ export default function BesselDefinitionAndGeneratingFunction() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">原点の近くでは、<InlineMath math="J_\nu" /> はべき関数 <InlineMath math="z^\nu" /> の定数倍のようにふるまい、<InlineMath math="J_{-\nu}" /> は <InlineMath math="z^{-\nu}" /> の定数倍のようにふるまいます。次数が整数のときはこの2つが比例してしまうので、別の解が必要になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">母関数</h2>
             <p className="leading-relaxed">整数次のベッセル関数は、1つの指数関数の展開にまとめて現れます。</p>
@@ -85,12 +95,15 @@ export default function BesselDefinitionAndGeneratingFunction() {
                 <p><InlineMath math="J_{-n} = (-1)^nJ_n" /> を使って実部と虚部に分けると、次を得る。第1式で <InlineMath math="\theta = 0" /> とすると <InlineMath math="\displaystyle 1 = J_0 + 2\sum_{k\ge1}J_{2k}" /> となる。</p>
                 <BlockMath math="\begin{aligned} \cos(z\sin\theta) &= J_0 + 2\sum_{k=1}^\infty J_{2k}\cos 2k\theta \\ \sin(z\sin\theta) &= 2\sum_{k=0}^\infty J_{2k+1}\sin(2k+1)\theta \end{aligned}" />
             </ContentBox>
+            <p className="leading-relaxed">母関数は、整数次の関数をまとめて扱う道具です。両辺を <InlineMath math="z" /> や <InlineMath math="t" /> で微分すれば漸化式が得られ、指数法則を使えば加法定理が得られます。個々の級数を操作するより、ずっと簡潔に計算できます。</p>
+            <p className="leading-relaxed">応用の場面では、信号の変調や波の回折の計算に、この展開がそのまま使われます。どの次数の成分がどれだけ含まれるかが、ベッセル関数の値で決まるのです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="周波数変調">
                 <p>信号 <InlineMath math="\cos(\omega t + z\sin\mu t)" /> は、FM 放送などで使う周波数変調の波です。ヤコビ＝アンガー展開により、この波は周波数 <InlineMath math="\omega + n\mu" /> の成分の和に分解でき、各成分の振幅は <InlineMath math="J_n(z)" /> になります。変調の深さ <InlineMath math="z" /> によって、搬送波の成分が消えることもあります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">ベッセル関数は、初等関数ではありませんが、三角関数とよく似た役割を果たします。次節では、漸化式と積分表示を使って、その性質をさらに詳しく調べます。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

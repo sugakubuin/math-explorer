@@ -1,6 +1,8 @@
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig7_4_2 } from '../figures/Figures';
 
 export default function ManifoldsWithBoundary() {
     return (
@@ -8,6 +10,8 @@ export default function ManifoldsWithBoundary() {
             <p className="leading-relaxed">閉区間や円板のように、端をもつ図形を扱うには、モデルを半空間に広げます。端の部分が境界で、そこには内側の向きから定まる自然な向きがあります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">微積分の基本定理では、区間の端の値が現れました。高次元でも同じような定理を述べるには、図形の端にあたる部分を、正確に定義する必要があります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">上半空間をモデルにする</h2>
             <p className="leading-relaxed"><InlineMath math="\mathbb{H}^n = \{x \in \mathbb{R}^n \mid x^n \ge 0\}" /> を上半空間といいます。<InlineMath math="\mathbb{H}^n" /> の開集合上の関数が滑らかとは、各点の近くで <InlineMath math="\mathbb{R}^n" /> の開集合上の滑らかな関数に拡張できることをいいます。</p>
@@ -35,6 +39,9 @@ export default function ManifoldsWithBoundary() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">境界はそれ自身が1次元低い多様体で、端をもちません。球体の境界が球面になるのが典型例です。内部の点と境界点は、どのチャートで見ても区別が変わりません。</p>
+            <p className="leading-relaxed">具体例で符号を確かめると、約束の意味がよくわかります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">境界の向き</h2>
             <p className="leading-relaxed">境界点 <InlineMath math="p" /> の接ベクトルのうち、座標で <InlineMath math="v^n < 0" /> のものを<b>外向き</b>といいます。この性質はチャートによりません。</p>
 
@@ -45,6 +52,10 @@ export default function ManifoldsWithBoundary() {
             <ContentBox type="example" title="Example 7.4-2 (区間と上半空間)">
                 <p><InlineMath math="[a,b]" /> では、<InlineMath math="b" /> の外向きは正の方向なので符号は <InlineMath math="+1" />、<InlineMath math="a" /> の符号は <InlineMath math="-1" /> である。<InlineMath math="\mathbb{H}^n" /> では <InlineMath math="N = -\partial_n" /> である。<InlineMath math="(-\partial_n, \partial_1, \ldots, \partial_{n-1})" /> の向きの符号は <InlineMath math="(-1)^n" /> なので、<InlineMath math="\partial\mathbb{H}^n" /> の向きは <InlineMath math="\mathbb{R}^{n-1}" /> の標準の向きの <InlineMath math="(-1)^n" /> 倍である。</p>
             </ContentBox>
+
+            <Figure label="Figure 7.4-1" caption={<>区間と上半空間の境界の向き。</>}>
+                <Fig7_4_2 />
+            </Figure>
             <p className="leading-relaxed">境界付き多様体は、不等式で切り取ることで多く得られます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.4-2 (不等式で定まる領域)">
@@ -62,7 +73,7 @@ export default function ManifoldsWithBoundary() {
             <ContentBox type="remark" title="境界の境界">
                 <p>境界 <InlineMath math="\partial M" /> はそれ自身は境界をもちません。「境界の境界は空」という幾何の事実は、外微分の <InlineMath math="d \circ d = 0" /> と対応しています。立方体のように角をもつ図形は、境界付き多様体の枠には入りませんが、ストークスの定理は同様に成り立ちます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">外向きを基準にする向きの約束は、ストークスの定理に余分な符号が現れないように選ばれています。次節では、その定理を証明します。</p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

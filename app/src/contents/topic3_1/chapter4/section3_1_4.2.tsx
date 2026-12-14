@@ -15,6 +15,8 @@ export default function GreensTheoremProof() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">縦線型・横線型領域での証明</h2>
 
+            <p className="leading-relaxed">定理の式は、<InlineMath math="P" /> に関する部分と <InlineMath math="Q" /> に関する部分の和です。それぞれを別々に示せば十分です。<InlineMath math="P" /> の項には <InlineMath math="y" /> に関する偏微分が現れるので、先に <InlineMath math="y" /> で積分できる形に領域を表すと都合がよくなります。<InlineMath math="Q" /> の項では、変数の役割が入れ替わります。</p>
+
             <p>
                 まず、Theorem 4.1-1 で用いた領域の型に名前をつけます。
             </p>
@@ -84,6 +86,8 @@ export default function GreensTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">2つの補題の符号の違いは、境界を反時計回りにたどるという同じ約束から生じます。下側の境界は <InlineMath math="x" /> が増える向きに、右側の境界は <InlineMath math="y" /> が増える向きにたどります。下側が <InlineMath math="y" /> の小さい側、右側が <InlineMath math="x" /> の大きい側であることが、符号の違いになります。</p>
+
             <p>
                 Lemma 4.2-1 を具体的な領域で確かめます。
             </p>
@@ -117,6 +121,8 @@ export default function GreensTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">分割の議論で重要なのは、隣り合う部分の共通の境界が、互いに逆向きに2回たどられることです。その線積分は打ち消し合い、もとの領域の境界の分だけが残ります。二重積分のほうは、各部分の値を足せば全体の値になります。</p>
+
             <p>
                 円環で確かめます。
             </p>
@@ -134,6 +140,8 @@ export default function GreensTheoremProof() {
                 <p>「平面上の単純閉曲線は、平面を内側と外側の2つに分ける」という事実は直感的には明らかに見えますが、一般の連続な単純閉曲線に対する証明は難しく、ジョルダン曲線定理と呼ばれます。さらに、内側の領域が有限個の単純領域に分割できるとは限りません。本トピックでは、扱う領域を単純領域やそれに分割できる領域に限ることで、この問題を避けています。ジョルダン曲線定理は位相幾何学で扱います。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">全体を小片に分けて、内部の境界を打ち消し合わせるという考え方は、空間の積分定理を理解するときにも役立ちます。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

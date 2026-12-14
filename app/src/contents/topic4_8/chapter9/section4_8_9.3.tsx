@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_3_2 } from '../figures/Figures';
 
 export default function JuliaSetsOfPolynomials() {
     return (
@@ -118,6 +120,11 @@ export default function JuliaSetsOfPolynomials() {
             <ContentBox type="example" title="Example 9.3-2 (パラメータによる形の違い)">
                 <p><InlineMath math="c = 0" /> では軌道 <InlineMath math="0,0,\ldots" /> が有界で、<InlineMath math="J" /> は単位円周（連結）である。<InlineMath math="c = -1" /> では、<InlineMath math="0\to-1\to0" /> が周期2の超吸引的サイクルで、<InlineMath math="J" /> は連結である。<InlineMath math="c = i" /> では、<InlineMath math="0\to i\to-1+i\to-i\to-1+i" /> となり、軌道は有界で、<InlineMath math="J" /> は連結である。一方、<InlineMath math="c = 1" /> では、<InlineMath math="0,1,2,5,26,\ldots" /> と発散するので、<InlineMath math="|c| = 1<2" /> でも、<InlineMath math="J" /> はカントール集合である。<InlineMath math="|c|>2" /> では、Proposition 9.3-4 により、常にカントール集合である。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.3-1" caption={<>パラメータによるジュリア集合の違い。</>}>
+                <Fig9_3_2 />
+            </Figure>
+
             <p className="leading-relaxed">この二分法が、次節のマンデルブロ集合の定義の基礎になります。</p>
 
             <ContentBox type="remark" title="ジュリア集合の2つの姿">

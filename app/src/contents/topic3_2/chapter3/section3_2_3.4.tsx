@@ -11,6 +11,8 @@ export default function PowerFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">平方根には2つの値があり、立方根には3つの値がありました。指数が一般の複素数になると、値の現れ方はさらに多様になります。対数を経由して定義すれば、これらをまとめて扱えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一般のべき関数</h2>
 
             <p>
@@ -64,6 +66,8 @@ export default function PowerFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">値の個数は、指数の性質だけで決まります。整数ならば迷いはなく、有理数ならば有限個から選び、それ以外では無限個の候補があります。次は、その中の1つを連続に選び続ける方法です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分枝と正則性</h2>
 
             <p>
@@ -101,6 +105,8 @@ export default function PowerFunction() {
                 <p>正の実数 <InlineMath math="x" /> については <InlineMath math="(x^a)^b = x^{ab}" /> が成り立ちますが、複素数のべき関数の主値ではこれが成り立たないことがあります。たとえば <InlineMath math="(-1)^2 = 1" /> の <InlineMath math="1/2" /> 乗の主値は <InlineMath math="1" /> ですが、<InlineMath math="(-1)^{2 \cdot (1/2)} = (-1)^1 = -1" /> です。また <InlineMath math="z^a z^b = z^{a + b}" /> は同じ分枝を使えば成り立ちますが、<InlineMath math="(zw)^a = z^a w^a" /> は主値については一般に成り立ちません（<InlineMath math="z = w = -1" />、<InlineMath math="a = 1/2" /> で左辺は <InlineMath math="1" />、右辺は <InlineMath math="i \cdot i = -1" />）。これらはいずれも、<InlineMath math="\mathrm{Log}" /> の和の公式が成り立たないこと（Example 3.3-2）に由来します。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">べき関数の計算では、まずどの分枝を使うのかを明示することが大切です。分枝を固定しないまま実数の指数法則を当てはめると、誤った等式が導かれることがあります。以上で初等関数がそろったので、次の章では積分に進みます。</p>
 
             <p>
                 本節の要点をまとめます。

@@ -9,6 +9,8 @@ export default function TensorFields() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">長さや角度を測るには、2本の接ベクトルから数を返すものが必要です。このように、いくつかのベクトルを受け取る量を、各点に滑らかに配ったものを考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">テンソル束</h2>
             <p className="leading-relaxed">多重線形代数学で、ベクトル空間 <InlineMath math="V" /> の <InlineMath math="(r,s)" /> 型テンソルを学びました。ここでは、<InlineMath math="(V^*)^r \times V^s" /> 上の実多重線形形式とみなします。</p>
 
@@ -23,6 +25,8 @@ export default function TensorFields() {
             <p className="leading-relaxed">成分の変換は、<InlineMath math="\partial_i" /> と <InlineMath math="dx^j" /> の変換則を掛け合わせたもので滑らかです。よって Theorem 4.1-1 より <InlineMath math="T^r_sM" /> はベクトル束になります。<InlineMath math="(1,0)" /> 型はベクトル場、<InlineMath math="(0,1)" /> 型は1次形式、<InlineMath math="(0,0)" /> 型は関数です。写像 <InlineMath math="F" /> に対し、<InlineMath math="(0,s)" /> 型のテンソル場は <InlineMath math="(F^*T)(v_1,\ldots,v_s) = T(dF\,v_1, \ldots, dF\,v_s)" /> で引き戻せます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">テンソル場の型は、受け取る余ベクトルと接ベクトルの個数を表します。<InlineMath math="(0,2)" /> 型の代表例が計量で、<InlineMath math="(1,1)" /> 型は各点の接空間の線形変換とみなせます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">テンソルの判定法</h2>
             <p className="leading-relaxed">ベクトル場の組に関数を対応させる操作が、テンソル場から来ているかを判定できると便利です。</p>
@@ -39,6 +43,8 @@ export default function TensorFields() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">判定定理の条件は、関数倍が外にそのまま出ることです。このとき、ある点での値は、ベクトル場のその点での値だけで決まります。ベクトル場を微分する操作は、一般にこの性質をもちません。</p>
+
             <p className="leading-relaxed">線形でない操作の例も見ておきます。</p>
 
             <ContentBox type="example" title="Example 5.3-2 (テンソルでない操作)">
@@ -49,7 +55,7 @@ export default function TensorFields() {
             <ContentBox type="remark" title="リーマン計量">
                 <p>各点で正定値な対称 <InlineMath math="(0,2)" /> 型テンソル場をリーマン計量といいます。1の分割で局所的な内積を足し合わせると、どの多様体にも存在することがわかります。長さ、角度、体積、曲率はこの計量から定まり、微分幾何の対象になります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">テンソル場という言葉で、さまざまな量を統一的に扱えるようになりました。次節では、テンソル場をベクトル場の方向に微分する方法を定めます。</p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

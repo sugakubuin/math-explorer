@@ -9,6 +9,8 @@ export default function PicardAndMontel() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">1つの関数の大域的な性質と、関数の族の局所的な性質が、同じ条件で成り立つのは偶然ではありません。拡大の手法がこの2つをつないでいます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ブロッホの原理</h2>
             <p className="leading-relaxed">小定理は「<InlineMath math="\mathbb{C}" /> 全体で2値を除外する関数は定数」、基本正規性定理は「領域で2値を除外する族は正規」です。一般に、ある性質をもつ整関数が定数に限るなら、その性質をもつ族は正規になる傾向があります。これは<b>ブロッホの原理</b>と呼ばれる経験則です。</p>
 
@@ -34,6 +36,8 @@ export default function PicardAndMontel() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">正規であるという性質は、部分列の存在を保証するだけでなく、族全体に共通の上界があることも意味します。これを具体的な不等式にします。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ショットキーの定理</h2>
             <p className="leading-relaxed">正規性は、存在だけでなく一様な評価を与えます。</p>
@@ -69,6 +73,8 @@ export default function PicardAndMontel() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">一様な評価は、真性特異点の近くの振る舞いを調べるときにも役立ちます。大定理では除外値の個数を述べましたが、どの方向で値が現れるかも問題にできます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ジュリア方向</h2>
             <p className="leading-relaxed">大定理も、正規性の破れる方向として精密化できます。</p>

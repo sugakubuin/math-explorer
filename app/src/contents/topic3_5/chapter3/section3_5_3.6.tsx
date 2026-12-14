@@ -13,6 +13,8 @@ export default function BifurcationAndChaosIntro() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">現実の系には、温度や流量、感染率のような、外から調節できる値が含まれます。その値を動かしたとき、解の様子がどこで質的に変わるかを知ることは、応用上とても重要です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">分岐理論の基礎</h2>
 
             <p className="leading-relaxed">
@@ -57,6 +59,8 @@ export default function BifurcationAndChaosIntro() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">平衡点の分岐に続いて、周期的な振る舞いを扱う方法を見ます。軌道全体を追う代わりに、決まった場所を通るたびの位置だけを記録するのが着眼点です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ポアンカレ写像とカオス入門</h2>
 
             <p className="leading-relaxed">
@@ -83,6 +87,8 @@ export default function BifurcationAndChaosIntro() {
             <Figure label="Figure 3.6-3" caption={<>ロジスティック写像（<InlineMath math="a=3.8" />）の反復。初期値 <InlineMath math="0.4" /> と <InlineMath math="0.4001" /> の差は、10 回で約 <InlineMath math="0.02" />、25 回で約 <InlineMath math="0.28" /> になる。</>}>
                 <Fig3_6_3 />
             </Figure>
+
+            <p className="leading-relaxed">これで常微分方程式の定性的な理論を一通り見ました。次の章からは、複数の変数についての偏微分を含む方程式に進みます。</p>
 
             <p className="leading-relaxed">
                 ロジスティック写像の例は、規則が完全に決まっていても、長期の予測が事実上不可能になることを示しています。

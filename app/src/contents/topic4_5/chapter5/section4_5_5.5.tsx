@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_5_2 } from '../figures/Figures';
 
 export default function InfimalConvolution() {
     return (
@@ -8,6 +10,9 @@ export default function InfimalConvolution() {
             <p className="leading-relaxed">2つの関数を「費用を分担させて」合成する操作を考えます。積分の畳み込みで和と積を、下限と和に置き換えた形をしています。共役をとると、単なる足し算になります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ある量を2つの方法に分けて実現するとき、総費用が最も小さい分け方を選ぶという状況を考えます。このような最適な分担が、新しい関数を定めます。</p>
+            <p className="leading-relaxed">本節では、その共役と滑らかさを調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">下限畳み込み</h2>
 
@@ -41,6 +46,8 @@ export default function InfimalConvolution() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">距離関数は、尖った指示関数とノルムを組み合わせて作った例でした。一般に、下限畳み込みは、定義域を広げ、急な部分をなだらかにする効果をもちます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">モロー包絡</h2>
             <p className="leading-relaxed"><InlineMath math="g" /> として2次関数をとった場合がとくに重要です。</p>
 
@@ -53,6 +60,13 @@ export default function InfimalConvolution() {
             <ContentBox type="example" title="Example 5.5-2 (フーバー関数)">
                 <p><InlineMath math="f(x) = |x|" /> では、Example 4.5-2 より最小点は <InlineMath math="x" /> を <InlineMath math="\gamma" /> だけ <InlineMath math="0" /> に近づけた点である。代入すると、<InlineMath math="|x| \le \gamma" /> で <InlineMath math="e_\gamma f(x) = x^2/(2\gamma)" />、<InlineMath math="|x| > \gamma" /> で <InlineMath math="|x| - \gamma/2" /> となる。尖った点が放物線で丸められる。これは統計でフーバー損失と呼ばれる。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.5-1" caption={<>絶対値のモロー包絡（フーバー関数）。</>}>
+                <Fig5_5_2 />
+            </Figure>
+            <p className="leading-relaxed">フーバー関数は、原点の近くでは2次関数、遠くでは1次関数です。外れ値の影響を抑えた推定に使われます。包絡をとることで、尖った点が丸められていることを確認してください。</p>
+            <p className="leading-relaxed">このような滑らかな近似は、第8章のアルゴリズムの解析でも中心的な役割を果たします。</p>
+
             <p className="leading-relaxed">包絡は、いつでも有限な滑らかな近似になります。ここでは有限性と下限の達成を確かめます。</p>
 
             <ContentBox type="proposition" title="Proposition 5.5-2 (包絡の有限性)">
@@ -72,7 +86,7 @@ export default function InfimalConvolution() {
             <ContentBox type="remark" title="畳み込みとの類似">
                 <p>通常の畳み込みは、フーリエ変換で積になります。下限畳み込みは、共役で和になります。この類似は偶然ではなく、<InlineMath math="\int" /> と積の代数を、<InlineMath math="\inf" /> と和の代数に置き換えた「熱帯代数」の対応として理解できます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">下限畳み込みは、和と共役で対をなす演算です。次章では、ここまでの共役の道具を使って、最適化問題の双対問題を組み立てます。</p>
 
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

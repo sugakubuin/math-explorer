@@ -55,6 +55,8 @@ export default function RotationAndCurl() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">回転は、ベクトル場から別のベクトル場を作る操作です。値の向きは渦の軸の向きを、大きさは渦の強さを表すと読みます。軸のどちら側を向くかは、右ねじの約束に従います。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">剛体回転と線形なベクトル場</h2>
 
             <p>
@@ -101,6 +103,8 @@ export default function RotationAndCurl() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">係数行列が対称ならば、回転は零ベクトルになります。このとき場は、ある2次式の勾配として表せます。勾配の回転が消えるという次節の Theorem 1.4-1 の内容とも合っています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">循環密度としての回転</h2>
 

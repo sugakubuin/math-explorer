@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_2_1, Fig1_2_3 } from '../figures/Figures';
 
 export default function CellDecompositionsOfSpheresAndSurfaces() {
     return (
@@ -53,6 +55,10 @@ export default function CellDecompositionsOfSpheresAndSurfaces() {
                 <p><InlineMath math="\mathbb{R}P^1" /> は、0次元胞体1個と1次元胞体1個からなり、円周と同相である。<InlineMath math="\mathbb{R}P^2" /> は、<InlineMath math="\mathbb{R}P^1 = S^1" /> に、2次元胞体を、接着写像 <InlineMath math="S^1 \to S^1" />、<InlineMath math="z \mapsto z^2" /> で貼り合わせた空間である。胞体の個数は、<InlineMath math="1, 1, 1" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 1.2-1" caption={<>実射影平面の胞体構造。</>}>
+                <Fig1_2_1 />
+            </Figure>
+
             <p className="leading-relaxed">複素数の場合も、同様の分割が得られます。まず、複素射影空間を定義します。</p>
 
             <ContentBox type="definition" title="Definition 1.2-1 (複素射影空間)">
@@ -96,6 +102,10 @@ export default function CellDecompositionsOfSpheresAndSurfaces() {
                 <p>(2) 語 <InlineMath math="w = aa" /> から得られる <InlineMath math="X_w" /> は、実射影平面 <InlineMath math="\mathbb{R}P^2" /> である（Example 1.2-1 と同じく、<InlineMath math="S^1" /> に <InlineMath math="z \mapsto z^2" /> で2次元胞体を貼り合わせる）。</p>
                 <p>(3) 語 <InlineMath math="w = abab^{-1}" /> から得られる <InlineMath math="X_w" /> は、クラインの壺である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.2-2" caption={<>語から作る複体の例。</>}>
+                <Fig1_2_3 />
+            </Figure>
 
             <p className="leading-relaxed">標準的な閉曲面に対応する語では、頂点が1つにまとまります。これを使うと、胞体の個数が簡単に数えられます。</p>
 

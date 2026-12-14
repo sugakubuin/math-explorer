@@ -7,7 +7,11 @@ export default function HadamardFactorization() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">ワイエルシュトラスの分解には、任意の整関数 <InlineMath math="g" /> という大きな自由度がありました。関数の位数が有限なら、<InlineMath math="g" /> は多項式になり、基本因子の次数も一定にできます。これがハダマールの因数分解定理です。</p>
 
+            <p className="leading-relaxed">標準積の定義、対数微分の性質、因数分解定理の順に進みます。証明では、高階の導関数をとると未知の部分が消えることを利用します。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">分解定理では、指数の肩の関数と因子の次数を自由に選べました。増大の速さに制限があれば、この自由度は大きく減ります。まず、零点の分布に合った標準的な積を定めます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">標準積と種数</h2>
 
@@ -23,6 +27,8 @@ export default function HadamardFactorization() {
             <p className="leading-relaxed">Theorem 7.2-1 より標準積は整関数です。位数 <InlineMath math="\rho" /> の関数の零点については、Theorem 7.5-2 より <InlineMath math="p \le \rho" /> となります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">標準積は、零点の情報だけで決まる整関数です。残る問題は、元の関数との比である零点をもたない関数の形を決めることです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ハダマールの定理</h2>
             <p className="leading-relaxed">証明の鍵は、対数微分を何度も微分すると、零点だけで決まることです。</p>
@@ -64,6 +70,8 @@ export default function HadamardFactorization() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">因数分解の形が決まると、位数と零点の個数の間に強い関係があることがわかります。ここから、値のとり方についての結論も得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">位数と零点の関係</h2>
             <p className="leading-relaxed">定理は、零点の少ない関数の形を強く制限します。</p>
 
@@ -89,7 +97,7 @@ export default function HadamardFactorization() {
             <ContentBox type="remark" title="素数定理への道">
                 <p>ハダマールはこの定理を、ゼータ関数から作る整関数 <InlineMath math="\xi(s)" /> に適用しました。<InlineMath math="\xi" /> は位数 <InlineMath math="1" /> で、零点にわたる積で表されます。この表示が素数の分布と零点を結びつけ、1896年の素数定理の証明につながりました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">増大の速さに制限のある整関数は、零点の情報からほぼ完全に復元できます。三角関数の無限積表示は、その典型的な例です。</p>
 
             <ContentBox type="note" title="§7.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

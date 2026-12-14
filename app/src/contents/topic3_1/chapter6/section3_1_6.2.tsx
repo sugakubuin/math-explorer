@@ -13,6 +13,8 @@ export default function DivergenceTheoremProof() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">標準領域での証明</h2>
 
+            <p className="leading-relaxed">定理の両辺は、ベクトル場の3つの成分について足し合わせた形をしています。そこで、<InlineMath math="F_1, F_2, F_3" /> の項を別々に示します。<InlineMath math="F_3" /> の項には <InlineMath math="z" /> に関する偏微分が現れるので、先に <InlineMath math="z" /> で積分できる形に立体を表すと都合がよくなります。ほかの2つの成分は、座標の役割を入れ替えれば同じ議論になります。</p>
+
             <p>
                 §6.1 で導入した立体の型に名前をつけます。
             </p>
@@ -55,6 +57,8 @@ export default function DivergenceTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">証明では、立体の境界を下の面、上の面、側面に分けます。側面では法線が水平なので <InlineMath math="n_3 = 0" /> となり、寄与しません。上の面と下の面の寄与の差が、<InlineMath math="z" /> に関する積分の両端の値の差に対応します。</p>
+
             <p>
                 単位球で確かめます。
             </p>
@@ -86,6 +90,8 @@ export default function DivergenceTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">分割で現れる内部の面では、隣り合う2つの立体の外向き法線が互いに逆向きになります。そのため、内部の面の面積分は打ち消し合い、もとの境界の分だけが残ります。体積積分のほうは、各部分の値を足せば全体の値になります。</p>
+
             <p>
                 内側にも境界をもつ立体で確かめます。
             </p>
@@ -103,6 +109,8 @@ export default function DivergenceTheoremProof() {
                 <p>グリーンの定理、発散定理、Chapter 7 のストークスの定理は、いずれも「領域上の微分の積分 = 境界上の積分」という形をしています。微分形式 <InlineMath math="\omega" /> と多様体 <InlineMath math="M" /> を用いると、これらはすべて <InlineMath math="\displaystyle \int_M d\omega = \int_{\partial M} \omega" /> という1つの式（一般のストークスの定理）の特別な場合になります。この統一的な理論は多様体論で扱います。本章の証明が座標ごとの計算に頼っているのは、この一般論を使わずに済ませるためです。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">球殻の内側の球面では、立体から見た外向きの法線は、球の中心の側を指します。向きを取り違えないように注意してください。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

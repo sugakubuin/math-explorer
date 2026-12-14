@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_3_3 } from '../figures/Figures';
 
 export default function DefinitionOfTransversality() {
     return (
@@ -91,6 +93,10 @@ export default function DefinitionOfTransversality() {
             <ContentBox type="example" title="Example 1.3-3 (球面と平面の交わり)">
                 <p>単位球面 <InlineMath math="S^2 \subset \mathbb{R}^3" /> と、平面 <InlineMath math="P_c = \{z = c\}" /> を考える。<InlineMath math="p = (x, y, c) \in S^2 \cap P_c" /> での接空間は、<InlineMath math="T_pS^2 = p^\perp" />、<InlineMath math="T_pP_c = e_3^\perp" /> である。<InlineMath math="T_pS^2 = T_pP_c" /> となるのは、<InlineMath math="p^\perp = e_3^\perp" />、すなわち <InlineMath math="p = \pm e_3" /> のとき、<InlineMath math="c = \pm 1" /> である。したがって、<InlineMath math="|c| < 1" /> のとき、<InlineMath math="T_pS^2 + T_pP_c = \mathbb{R}^3" /> で横断的に交わり、<InlineMath math="S^2 \cap P_c" /> は、余次元 <InlineMath math="1 + 1 = 2" /> の部分多様体、すなわち円周である。<InlineMath math="|c| > 1" /> のときは空集合で、空虚に横断的である。<InlineMath math="c = \pm 1" /> のときは、交わりが1点で、横断的でない。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.3-1" caption={<>球面と平面の交わり。</>}>
+                <Fig1_3_3 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

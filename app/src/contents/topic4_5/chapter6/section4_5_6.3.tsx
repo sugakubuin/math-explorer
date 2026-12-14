@@ -9,6 +9,8 @@ export default function LagrangianDuality() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ラグランジュの方法では、制約の違反に価格を付けて目的関数に加えます。価格を適切に定めれば、制約を外して最小化しても同じ答えになる、というのが基本の考え方です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ラグランジュ双対</h2>
             <p className="leading-relaxed">Definition 6.2-1 の凸計画問題を考えます。</p>
 
@@ -21,6 +23,8 @@ export default function LagrangianDuality() {
             <ContentBox type="example" title="Example 6.3-1 (線形計画)">
                 <p><InlineMath math="\langle c, x\rangle" /> を <InlineMath math="Ax \le b" /> のもとで最小化する。<InlineMath math="L = \langle c + A^\top\lambda, x\rangle - \langle b, \lambda\rangle" /> なので、<InlineMath math="q(\lambda)" /> は <InlineMath math="c + A^\top\lambda = 0" /> のとき <InlineMath math="-\langle b, \lambda\rangle" />、それ以外で <InlineMath math="-\infty" /> である。双対問題は、<InlineMath math="A^\top\lambda = -c" />、<InlineMath math="\lambda \ge 0" /> のもとで <InlineMath math="-\langle b, \lambda\rangle" /> を最大にする問題となる。</p>
             </ContentBox>
+            <p className="leading-relaxed">線形計画の例では、双対関数が有限になる条件から、双対の制約が自然に現れました。下限が <InlineMath math="-\infty" /> になる価格は、初めから候補にならないのです。</p>
+
             <p className="leading-relaxed"><InlineMath math="q" /> は <InlineMath math="(\lambda, \nu)" /> のアフィン関数の下限なので、つねに凹関数です。また実行可能な <InlineMath math="x" /> では <InlineMath math="L(x,\lambda,\nu) \le f_0(x)" /> なので、<InlineMath math="q(\lambda,\nu) \le p" /> が成り立ちます。</p>
 
             <ContentBox type="corollary" title="Corollary 6.3-1 (ラグランジュの強双対性)">
@@ -36,6 +40,9 @@ export default function LagrangianDuality() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">不等式制約の乗数は非負に限られます。制約を破る向きに正の費用を課す必要があるからです。等式制約の乗数には、符号の制限がありません。</p>
+            <p className="leading-relaxed">この区別は、最適性条件を書くときにも重要になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェル双対との統一</h2>
             <p className="leading-relaxed">制約を指示関数で書くと、凸計画はフェンシェルの形になります。</p>
@@ -65,7 +72,7 @@ export default function LagrangianDuality() {
             <ContentBox type="remark" title="最適化理論との役割分担">
                 <p>最適化理論では、非凸の問題も含めて、数値解法や最適性条件を実践的に扱います。本章は、凸の場合に双対性がなぜ成り立つかを、分離定理と共役の理論から説明することに重点を置いています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">2つの定式化は、制約の表し方の違いにすぎません。問題の形に応じて使いやすい方を選びます。次節では、主と双対の解が満たす条件をまとめます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

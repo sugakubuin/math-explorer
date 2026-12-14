@@ -9,6 +9,8 @@ export default function ParametrizationTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">円は、三角関数を使えば1つの変数で表せます。それによって、円の上の問題は直線の上の問題になりました。楕円曲線でも同じことをするのが目標です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">トーラスから曲線へ</h2>
             <p className="leading-relaxed">格子 <InlineMath math="\Lambda" /> の不変量が定める楕円曲線を <InlineMath math="E_\Lambda" /> と書きます。Proposition 3.5-1 より <InlineMath math="\Delta \ne 0" /> なので、これは実際に楕円曲線です。</p>
 
@@ -34,6 +36,8 @@ export default function ParametrizationTheorem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">曲線から格子へ</h2>
+            <p className="leading-relaxed">トーラスから曲線が作れることがわかりました。残るのは、すべての楕円曲線がこの方法で得られるかという問いです。これは自明ではありません。</p>
+
             <p className="leading-relaxed">逆に、勝手に与えた楕円曲線も、ある格子から得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 5.2-2 (一意化定理)">
@@ -55,6 +59,8 @@ export default function ParametrizationTheorem() {
                 <p><InlineMath math="y^2 = 4x^3 - 4x" /> の周期格子は、<InlineMath math="g_3 = 0" /> なので正方格子の相似である。実周期は次の値になる。</p>
                 <BlockMath math="\omega_1 = 2\int_1^\infty\frac{dx}{\sqrt{4x^3 - 4x}} \approx 2.6221" />
             </ContentBox>
+            <p className="leading-relaxed">対応する格子が存在するとわかっても、周期の具体的な値を知るには積分を計算します。そのために、微分形式の対応を確かめます。</p>
+
             <p className="leading-relaxed">周期の値は、第1章の方法で計算できます。</p>
 
             <ContentBox type="proposition" title="Proposition 5.2-1 (微分形式の対応)">
@@ -67,12 +73,14 @@ export default function ParametrizationTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">微分形式が対応するので、曲線の上の積分は、複素平面の上の単純な積分になります。第1章の楕円積分は、この対応を逆にたどったものでした。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="一意化という言葉">
                 <p>曲線の多価性を、単連結な面 <InlineMath math="\mathbb{C}" /> の上の1価関数で解消することを一意化といいます。複素解析の一意化定理は、これがすべてのリーマン面でできることを述べています。種数 <InlineMath math="1" /> の場合には、普遍被覆が <InlineMath math="\mathbb{C}" /> で、被覆写像が <InlineMath math="\wp" /> と <InlineMath math="\wp'" /> で具体的に書けるのです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">解析的な対象であるトーラスと、代数的な対象である3次曲線が一致しました。一方で容易な問題を、他方に移して解くことができます。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -40,6 +40,8 @@ export default function ComplexMultiplication() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">整数倍以外の自己準同型があると、格子は回転や拡大に対して特別な対称性をもちます。そのような格子は例外的で、<InlineMath math="\tau" /> が2次方程式を満たす場合に限られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6"><InlineMath math="j" /> の値</h2>
             <p className="leading-relaxed"><InlineMath math="j" /> の値を調べる準備として、自己準同型環を指定した格子が、相似を除いて有限個しかないことを示します。</p>
 
@@ -111,6 +113,9 @@ export default function ComplexMultiplication() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">解析的な級数で定義された値が、代数的整数になるという現象は、初めて見ると不思議です。格子の対称性が、値の代数的な性質を強く制限しているのです。</p>
+            <p className="leading-relaxed">虚数乗法は、解析と代数と整数論が出会う場所です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="クロネッカーの青春の夢">

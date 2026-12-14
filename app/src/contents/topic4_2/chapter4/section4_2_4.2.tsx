@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_2_3 } from '../figures/Figures';
 
 export default function MobiusTransformations() {
     return (
@@ -8,6 +10,8 @@ export default function MobiusTransformations() {
             <p className="leading-relaxed">前章で、リーマン球面の双正則写像はメビウス変換に限ることを示しました。本節では メビウス変換の基本事項を復習しながら、行列群としての構造と、円や直線を保つ性質を整理します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">分子と分母が1次式の分数は、単純に見えますが、球面の対称性を余すところなく表しています。行列を使うと、その合成や逆の計算が機械的にできます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">変換群の構造</h2>
 
@@ -41,6 +45,8 @@ export default function MobiusTransformations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">合成の計算が行列の積になることがわかりました。次に、具体的な点の行き先を指定して変換を作る方法を考えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">3点の像と複比</h2>
             <p className="leading-relaxed">メビウス変換の自由度は複素3次元です。したがって3点の行き先で決まります。</p>
 
@@ -69,6 +75,8 @@ export default function MobiusTransformations() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">3点で変換が決まるという事実は、図形の性質にも反映されます。3点を通る円は1つに定まるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">円と直線の保存</h2>
             <p className="leading-relaxed"><InlineMath math="\hat{\mathbb{C}}" /> では、直線は <InlineMath math="\infty" /> を通る円とみなします。</p>
 
@@ -86,6 +94,10 @@ export default function MobiusTransformations() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <Figure label="Figure 4.2-1" caption={<>メビウス変換 <InlineMath math="w=1/z" /> による円円対応の例。</>}>
+                <Fig4_2_3 />
+            </Figure>
             <p className="leading-relaxed">3点を通る円は1つなので、像の円は3点の像から決まります。</p>
 
             <ContentBox type="corollary" title="Corollary 4.2-1 (共円条件)">
@@ -100,6 +112,8 @@ export default function MobiusTransformations() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">最後に、特定の領域をそれ自身に写す変換を求めます。これは、次節以降の写像定理で一意性を述べるときに使います。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">円板と上半平面の自己同型</h2>
             <p className="leading-relaxed">特定の領域を保つ変換は、応用で頻繁に使います。</p>
@@ -126,7 +140,7 @@ export default function MobiusTransformations() {
             <ContentBox type="remark" title="数学の各所に現れる群">
                 <p>整数係数の <InlineMath math="\mathrm{PSL}_2(\mathbb{Z})" /> はモジュラー群と呼ばれ、格子の形 <InlineMath math="\tau" /> の取り替えを表します。保型形式や数論の中心的な対象です。また <InlineMath math="\mathrm{PSL}_2(\mathbb{C})" /> は、相対性理論のローレンツ群の単位成分と同型で、天球の見え方の変化を記述します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">この変換の群は、球面の対称性のすべてを与えます。3点の行き先で決まるという性質は、今後の写像の構成で繰り返し使います。</p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_3 } from '../figures/Figures';
 
 export default function DynamicalSystemFormulation() {
     return (
@@ -79,6 +81,11 @@ export default function DynamicalSystemFormulation() {
                 <p>円周上の回転 <InlineMath math="R_\alpha(x) = x+\alpha \bmod 1" /> で、<InlineMath math="\alpha = 1/3" /> なら軌道は <InlineMath math="\{x,\ x+1/3,\ x+2/3\}" /> の3点である。<InlineMath math="\alpha" /> が無理数なら、軌道は無限集合である。</p>
                 <p>流れ <InlineMath math="\dot x = -x,\ \dot y = y" /> では、<InlineMath math="O((x_0,y_0))" /> は曲線 <InlineMath math="xy = x_0y_0" /> の一部で、双曲線の枝をなす。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>回転の軌道（<InlineMath math="\alpha=1/3" />）と、流れ <InlineMath math="\dot x=-x,\ \dot y=y" /> の軌道。</>}>
+                <Fig1_1_3 />
+            </Figure>
+
             <p className="leading-relaxed">連続力学系 <InlineMath math="\varphi" /> から、時刻を固定した写像 <InlineMath math="\varphi^\tau" /> を取り出すと離散力学系ができます。逆に、離散力学系を連続力学系の断面として実現することも、第6章で扱います。</p>
 
             <ContentBox type="definition" title="Definition 1.1-3 (時間写像と位相共役)">

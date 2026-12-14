@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_4_1 } from '../figures/Figures';
 
 export default function TopologicalTransitivity() {
     return (
@@ -21,6 +23,11 @@ export default function TopologicalTransitivity() {
             <ContentBox type="example" title="Example 1.4-1 (無理数回転)">
                 <p>無理数 <InlineMath math="\alpha" /> による回転 <InlineMath math="R_\alpha(x) = x+\alpha \bmod 1" /> を考える。点 <InlineMath math="n\alpha \bmod 1" />（<InlineMath math="n = 0,1,2,\ldots" />）は、すべて異なる（<InlineMath math="n\alpha - m\alpha\in\mathbb{Z}" /> は <InlineMath math="n = m" /> を導く）。<InlineMath math="\varepsilon>0" /> に対し、<InlineMath math="S^1" /> は長さ <InlineMath math="\varepsilon" /> 未満の有限個の区間で被われる。鳩の巣原理により、<InlineMath math="N > 1/\varepsilon" /> 個の点 <InlineMath math="0,\alpha,\ldots,(N-1)\alpha" /> のうち、2点 <InlineMath math="m\alpha,\ n\alpha" />（<InlineMath math="m<n" />）の距離が <InlineMath math="\varepsilon" /> 未満となる。<InlineMath math="k = n-m" /> とおくと、<InlineMath math="R_\alpha^k" /> は長さ <InlineMath math="0<\delta<\varepsilon" /> の回転で、点 <InlineMath math="x" /> の軌道 <InlineMath math="\{x+jk\alpha\}" /> は、刻み <InlineMath math="\delta" /> で円周を一周する。よって軌道は <InlineMath math="\varepsilon" /> 稠密であり、<InlineMath math="\varepsilon" /> は任意なので、すべての軌道が稠密である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.4-1" caption={<>無理数回転の軌道。</>}>
+                <Fig1_4_1 />
+            </Figure>
+
             <p className="leading-relaxed">稠密軌道の存在と推移性の関係は、次の定理で整理されます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (バーコフの推移性定理)">

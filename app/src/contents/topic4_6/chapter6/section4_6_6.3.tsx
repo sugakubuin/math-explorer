@@ -9,6 +9,9 @@ export default function ExteriorDerivative() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトル解析には、勾配、回転、発散という3種類の微分がありました。それぞれ別の式で定義されますが、背後には共通の構造があります。</p>
+            <p className="leading-relaxed">微分形式を使うと、それが1つになります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">外微分の特徴づけ</h2>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 (外微分の存在と一意性)">
@@ -39,6 +42,8 @@ export default function ExteriorDerivative() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed"><InlineMath math="d" /> を2回続けると <InlineMath math="0" /> になるという性質は、偏微分の順序交換から来ています。3次元では、勾配の回転が <InlineMath math="0" />、回転の発散が <InlineMath math="0" /> という2つの公式にあたります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">座標によらない公式</h2>
             <p className="leading-relaxed">低い次数では、ベクトル場を使った式が便利です。</p>
 
@@ -53,6 +58,9 @@ export default function ExteriorDerivative() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">座標を使わない公式は、外微分が座標の選び方によらないことを直接示します。括弧積の項は、ベクトル場自体が場所によって変わる効果を打ち消しています。</p>
+            <p className="leading-relaxed">実際の計算では、係数の関数を微分して、対応する <InlineMath math="dx^i" /> を左から掛けます。交代性によって多くの項が消え、残る項が結果になります。順序と符号に注意してください。</p>
+
             <p className="leading-relaxed">角の形式の外微分を計算します。</p>
 
             <ContentBox type="example" title="Example 6.3-2 (角の形式は閉)">
@@ -65,7 +73,7 @@ export default function ExteriorDerivative() {
             <ContentBox type="remark" title="マクスウェル方程式">
                 <p>時空の上の電磁場は2-形式 <InlineMath math="F" /> で表され、マクスウェル方程式の半分は <InlineMath math="dF = 0" /> という1つの式になります。局所的に <InlineMath math="F = dA" /> と書ける <InlineMath math="A" /> が電磁ポテンシャルです。<InlineMath math="A" /> に <InlineMath math="df" /> を加えても <InlineMath math="F" /> が変わらないことが、ゲージ自由度です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">閉形式と完全形式の違いは、空間の形を調べる手がかりになります。次節では、外微分が写像による引き戻しと両立することを確かめます。</p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

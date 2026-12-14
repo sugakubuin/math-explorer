@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_4 } from '../figures/Figures';
 
 export default function LinkingNumbers() {
     return (
@@ -90,6 +92,10 @@ export default function LinkingNumbers() {
             <ContentBox type="example" title="Example 4.3-4 (ホップ絡み目)">
                 <p><InlineMath math="\mathbb{R}^3" /> 内で、<InlineMath math="X = \{x^2 + y^2 = 1,\ z = 0\}" />（<InlineMath math="xy" /> 平面の単位円）と、<InlineMath math="Z = \{(x-1)^2 + z^2 = 1,\ y = 0\}" />（<InlineMath math="xz" /> 平面の、中心 <InlineMath math="(1, 0, 0)" />、半径 <InlineMath math="1" /> の円）を考える。<InlineMath math="X" /> は、単位円板 <InlineMath math="W = \{x^2 + y^2 \le 1,\ z = 0\}" /> の境界である。<InlineMath math="Z" /> と平面 <InlineMath math="z = 0" /> の交点は、<InlineMath math="(0, 0, 0)" /> と <InlineMath math="(2, 0, 0)" /> の2点で、このうち円板 <InlineMath math="W" /> に含まれるのは <InlineMath math="(0, 0, 0)" /> だけである。この点で <InlineMath math="Z" /> の接線は <InlineMath math="z" /> 軸方向で、<InlineMath math="W" /> の接平面と横断的である。したがって、<InlineMath math="I(W, Z) = \pm 1" /> で、Theorem 4.3-1 から <InlineMath math="L(X, Z) = \pm 1" /> である。2つの円は絡んでおり、符号は向きの選び方で決まる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.3-1" caption={<>ホップ絡み目。</>}>
+                <Fig4_3_4 />
+            </Figure>
 
             <p className="leading-relaxed">逆に、<InlineMath math="X" /> が、<InlineMath math="Z" /> を避ける多様体で張られる場合は、絡み数が <InlineMath math="0" /> になります。</p>
 

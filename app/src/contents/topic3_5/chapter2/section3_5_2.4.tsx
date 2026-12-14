@@ -11,6 +11,8 @@ export default function NonHomogeneousLinearSystems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">外からの入力がある系では、解は初期状態の影響と入力の影響の両方を受けます。線形性のおかげで、この2つは分けて足し合わせることができます。まず、入力の影響を表す公式を作ります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定数変化法と一般解の公式</h2>
 
             <p className="leading-relaxed">
@@ -42,6 +44,8 @@ export default function NonHomogeneousLinearSystems() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">公式が得られたので、具体的な入力に対する応答を調べます。応答が時間とともにいくらでも大きくなるのか、一定の範囲にとどまるのかは、実際の系を設計するうえで重要な違いです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">共鳴現象と有界性</h2>
 
@@ -91,6 +95,8 @@ export default function NonHomogeneousLinearSystems() {
                 <BlockMath math="y_p = \frac{\cos t + 2\sin t}{5}" />
                 <p>に近づく。Proposition 2.4-1 の通り、解は有界である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">同じ方程式の形でも、外力の振動数や減衰の有無によって、解の性質はこれほど変わります。</p>
 
             <p className="leading-relaxed">
                 共鳴と有界性は、工学的な設計で重要な役割を果たします。

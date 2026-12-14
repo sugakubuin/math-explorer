@@ -13,6 +13,8 @@ export default function SurfaceAreaElement() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">面積要素と曲面積</h2>
 
+            <p className="leading-relaxed">曲線の長さは、短い弧を線分で近似して足し合わせたものでした。曲面の面積でも、小さな部分を平らな図形で近似して足し合わせます。このとき使うのは、接平面の上の平行四辺形です。</p>
+
             <p>
                 パラメータ領域の微小な長方形 <InlineMath math="[u, u + du] \times [v, v + dv]" /> は、曲面上ではほぼ <InlineMath math="\mathbf{r}_u\,du" /> と <InlineMath math="\mathbf{r}_v\,dv" /> が張る平行四辺形に写ります。その面積は <InlineMath math="|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv" /> です。
             </p>
@@ -32,6 +34,8 @@ export default function SurfaceAreaElement() {
                 <p className="mt-2">である。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">面積要素を一度求めれば、あとは二重積分の計算だけです。球面の面積要素に現れる <InlineMath math="\sin\phi" /> は、極に近いほど緯線の円が小さくなることを表しています。</p>
 
             <p>
                 曲面積は、パラメータの取り方によらないことが示せます。
@@ -79,6 +83,8 @@ export default function SurfaceAreaElement() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">曲面積は、接ベクトルが張る平行四辺形の面積を積分したものです。2つの接ベクトルが直交する表示では、長さの積がそのまま面積要素の係数になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">グラフ型曲面と回転面</h2>
 
@@ -143,6 +149,8 @@ export default function SurfaceAreaElement() {
                 <p className="mt-2">である。これは、長さ <InlineMath math="2\pi a" /> の円がその中心の描く長さ <InlineMath math="2\pi R" /> の円周に沿って動いた面積に等しい。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">面積要素を求めておけば、次節の面積分でもそのまま使えます。</p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

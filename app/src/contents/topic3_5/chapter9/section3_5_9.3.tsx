@@ -11,6 +11,9 @@ export default function CauchyKovalevskayaTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">解を具体的に求められない方程式についても、解が存在するかどうかは問う価値があります。べき級数の係数を方程式から順に決めるという考えは、常微分方程式のときと同じです。</p>
+            <p className="leading-relaxed">まず、定理が対象とする方程式の形をはっきりさせます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の主張</h2>
 
             <p className="leading-relaxed">
@@ -44,6 +47,8 @@ export default function CauchyKovalevskayaTheorem() {
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
+            <p className="leading-relaxed">係数が次々に決まっていく様子を追ってください。</p>
+
             <p className="leading-relaxed">
                 証明の前半の手順を、具体的な非線形方程式で実行します。
             </p>
@@ -59,6 +64,8 @@ export default function CauchyKovalevskayaTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">定理の仮定が満たされれば、解析的なデータから解析的な解が局所的に作れます。次に、仮定を外すと何が起こるかを調べます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">定理の限界</h2>
 
             <p className="leading-relaxed">
@@ -70,6 +77,8 @@ export default function CauchyKovalevskayaTheorem() {
                 <BlockMath math="a_k(0) = \frac{(-1)^k(2k)!}{k!}" />
                 <p>である。比 <InlineMath math="|a_{k+1}(0)/a_k(0)| = (2k + 2)(2k + 1)/(k + 1) = 2(2k + 1)" /> は <InlineMath math="k \to \infty" /> で発散するので、級数はどの <InlineMath math="t \ne 0" /> でも収束しない。熱核による解（§7.3）は存在するが、<InlineMath math="t" /> について実解析的ではない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">存在を保証する定理があっても、解がデータの変化に対して安定かどうかは別の問題です。次節では、問題の立て方そのものを評価する基準を述べます。</p>
 
             <p className="leading-relaxed">
                 コーシー＝コワレフスカヤの定理は一般的ですが、それだけでは偏微分方程式の問題設定として十分ではありません。

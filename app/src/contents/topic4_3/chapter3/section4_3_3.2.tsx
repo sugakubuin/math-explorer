@@ -1,13 +1,19 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_2_1 } from '../figures/Figures';
 
 export default function BasicPropertiesOfWeierstrassP() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed"><InlineMath math="\wp" /> の定義の級数は、補正項のために周期性が見えにくい形をしています。本節では、導関数を経由して周期性を示し、<InlineMath math="\wp" /> と <InlineMath math="\wp'" /> の零点や値の取り方を調べます。</p>
 
+            <p className="leading-relaxed">周期性、値のとり方、半周期での様子という順に調べます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">導関数の級数には補正項がなく、格子の平行移動で項が入れ替わるだけです。そのため、周期性は導関数の方がずっと見やすくなります。そこから元の関数の周期性を引き出します。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">偶奇性と周期性</h2>
 
@@ -23,6 +29,8 @@ export default function BasicPropertiesOfWeierstrassP() {
             </ContentBox>
             <p className="leading-relaxed">位数がわかると、第3定理から値の取り方が決まります。</p>
 
+            <p className="leading-relaxed">位数が <InlineMath math="2" /> ということは、各値をちょうど2回とるということです。偶関数なので、その2点は符号を変えた組になります。</p>
+
             <ContentBox type="corollary" title="Corollary 3.2-1 (同じ値をとる点)">
                 <p><InlineMath math="u, v \notin \Lambda" /> に対し、<InlineMath math="\wp(u) = \wp(v)" /> であることは <InlineMath math="u \equiv \pm v \pmod{\Lambda}" /> と同値である。</p>
             </ContentBox>
@@ -35,11 +43,19 @@ export default function BasicPropertiesOfWeierstrassP() {
             </ContentBox>
             <p className="leading-relaxed">この系を、値の側から読み直してみます。</p>
 
+            <p className="leading-relaxed">図に描くと、平行四辺形の中心について対称な2点が、同じ値をもつ組になります。この対称性を念頭に置いて、特別な点を調べます。</p>
+
             <ContentBox type="example" title="Example 3.2-1 (値の分布)">
                 <p>基本周期平行四辺形で、<InlineMath math="\wp" /> は各値 <InlineMath math="c \in \mathbb{C}" /> を重複度を込めて2回とる。多くの <InlineMath math="c" /> では相異なる2点 <InlineMath math="\pm v" /> である。2点が重なる値は有限個しかない。</p>
             </ContentBox>
 
+            <Figure label="Figure 3.2-1" caption={<>正方格子での <InlineMath math="\wp" /> の値の分布。</>}>
+                <Fig3_2_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">同じ値をとる点の組がわかりました。組の2点が一致する特別な点があります。そこでは関数の様子が変わります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">半周期</h2>
             <p className="leading-relaxed">2点 <InlineMath math="v" /> と <InlineMath math="-v" /> が重なるのは、<InlineMath math="2v \in \Lambda" /> のときです。<InlineMath math="\omega_3 = \omega_1 + \omega_2" /> とおくと、そのような <InlineMath math="0" /> でない類は <InlineMath math="\omega_1/2, \omega_2/2, \omega_3/2" /> の3つです。</p>
@@ -52,6 +68,8 @@ export default function BasicPropertiesOfWeierstrassP() {
             <ContentBox type="example" title="Example 3.2-2 (正方格子)">
                 <p><InlineMath math="\Lambda = \mathbb{Z} + i\mathbb{Z}" /> では <InlineMath math="i\Lambda = \Lambda" /> なので <InlineMath math="\wp(iz) = -\wp(z)" /> である。したがって <InlineMath math="e_2 = \wp(i/2) = -e_1" /> となる。また <InlineMath math="(1+i)/2" /> を <InlineMath math="i" /> 倍すると法 <InlineMath math="\Lambda" /> で自分自身に戻るので、<InlineMath math="e_3 = -e_3 = 0" /> である。</p>
             </ContentBox>
+            <p className="leading-relaxed">半周期の値は、格子の情報を3つの数にまとめたものです。これらが後で3次式の根として現れます。</p>
+
             <p className="leading-relaxed">この3つの値は、以降の理論の要になります。</p>
 
             <ContentBox type="theorem" title={<span>Theorem 3.2-2 (<InlineMath math="\wp'" /> の零点)</span>}>
@@ -65,6 +83,8 @@ export default function BasicPropertiesOfWeierstrassP() {
                 </div>
             </ContentBox>
             <p className="leading-relaxed">これより、<InlineMath math="\wp" /> が定める球面への写像の分岐の様子がわかります。</p>
+
+            <p className="leading-relaxed">位数と零点の情報がそろったので、写像としての全体像が描けます。</p>
 
             <ContentBox type="proposition" title="Proposition 3.2-1 (2重被覆)">
                 <p><InlineMath math="\wp : \mathbb{C}/\Lambda \to \hat{\mathbb{C}}" /> は次数 <InlineMath math="2" /> の分岐被覆で、分岐値は <InlineMath math="e_1, e_2, e_3, \infty" /> の4点である。</p>
@@ -81,7 +101,7 @@ export default function BasicPropertiesOfWeierstrassP() {
             <ContentBox type="remark" title="楕円曲線との関係">
                 <p>種数 <InlineMath math="1" /> の面が、4点で分岐する球面の2重被覆として現れました。これは <InlineMath math="y^2 = (x - e_1)(x - e_2)(x - e_3)" /> のリーマン面の構造そのものです。実際に <InlineMath math="x = \wp" />、<InlineMath math="y = \wp'/2" /> がこの式を満たすことを、3.4節で示します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed"><InlineMath math="\wp" /> は各値をちょうど2回とる関数で、3つの半周期の値が特別な役割をもつことがわかりました。次節では、原点の近くの展開を調べます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

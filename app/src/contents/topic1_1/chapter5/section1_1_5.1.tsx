@@ -18,9 +18,13 @@ export default function InverseMatrixDefinition() {
             {/* ──────────────────────────────
                  逆行列の定義
             ────────────────────────────── */}
+            <p className="leading-relaxed">この節では、逆行列の定義を述べ、存在するための条件を調べます。存在すればただ1つであることも確かめるので、計算方法は後でゆっくり考えることができます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">逆行列の定義</h2>
 
             {/* Definition 5.1-1 */}
+            <p className="leading-relaxed">数の方程式 <InlineMath math="ax = b" /> は、<InlineMath math="a" /> が <InlineMath math="0" /> でなければ、両辺に逆数を掛けて解けます。行列の方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> でも同じことができれば便利です。行列の積は順序を入れ替えられないので、左右どちらから掛けても単位行列になることを要求します。</p>
+
             <ContentBox type="definition" title="Definition 5.1-1 （正則行列と逆行列）">
                 <p>
                     <InlineMath math="n \times n" /> 正方行列 <InlineMath math="A" /> に対して、
@@ -65,6 +69,8 @@ export default function InverseMatrixDefinition() {
             {/* ──────────────────────────────
                  正則性条件
             ────────────────────────────── */}
+            <p className="leading-relaxed">一意性の証明では、結合法則だけが使われています。逆行列がただ1つに定まるからこそ、<InlineMath math="A^{-1}" /> という記号を使うことができます。零行列でなくても逆行列をもたない行列がある点は、数の世界との大きな違いです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">逆行列の存在条件</h2>
 
             <p>
@@ -97,6 +103,8 @@ export default function InverseMatrixDefinition() {
             </ContentBox>
 
             {/* Example 5.1-1 */}
+            <p className="leading-relaxed">定理により、逆行列があるかどうかは行列式という1つの数で判定できます。行列式が <InlineMath math="0" /> の行列は、平面や空間をより低い次元へつぶしてしまうため、元に戻す操作が存在しません。具体的な行列で確かめます。</p>
+
             <ContentBox type="example" title="Example 5.1-1">
                 <p>次の行列は正則か判定せよ。</p>
                 <p>
@@ -120,6 +128,8 @@ export default function InverseMatrixDefinition() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
+            <p className="leading-relaxed">正則性は、ここまで学んだ多くの条件と結び付いています。行列式が <InlineMath math="0" /> でないこと、階数が次数に等しいこと、方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解が零ベクトルだけであることは、どれも同じ性質の言い換えです。次節では、逆行列を実際に計算します。</p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>正則行列</strong>: <InlineMath math="AX=I" /> となる逆行列 <InlineMath math="X" /> を持つ行列。</li>

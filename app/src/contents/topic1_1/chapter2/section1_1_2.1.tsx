@@ -20,6 +20,8 @@ export default function MatrixDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行列とは何か</h2>
 
             {/* Definition 2.1-1 */}
+            <p className="leading-relaxed">たとえば、3人の生徒の2科目の点数は、縦に3行、横に2列の表にまとめられます。このような表を1つの対象として扱い、足したり掛けたりできるようにしたものが行列です。まず、言葉と記号を定めます。</p>
+
             <ContentBox type="definition" title="Definition 2.1-1 （行列）">
                 <p>
                     <InlineMath math="mn" /> 個の実数を縦に <InlineMath math="m" /> 行、横に <InlineMath math="n" /> 列の長方形に並べ、括弧でくくったもの
@@ -84,6 +86,8 @@ export default function MatrixDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">行列の相等</h2>
 
             {/* Definition 2.1-2 */}
+            <p className="leading-relaxed">行列は1つの対象として扱うので、2つの行列がいつ同じといえるかを決めておく必要があります。成分の値だけでなく、行と列の個数も一致していなければなりません。たとえば同じ数が同じ順に並んでいても、横一列と縦一列は別の行列です。</p>
+
             <ContentBox type="definition" title="Definition 2.1-2 （行列の相等）">
                 <p>
                     2つの行列 <InlineMath math="A, B" /> が<strong>等しい</strong>（<InlineMath math="A = B" />）とは、以下が成り立つことをいう：
@@ -125,6 +129,8 @@ export default function MatrixDefinition() {
             <h2 className="text-2xl font-bold mt-8 mb-6">特別な行列</h2>
 
             <h3 className="text-xl font-bold mt-6 mb-4">正方行列</h3>
+            <p className="leading-relaxed">行列の中でも、行と列の個数が等しいものは特別です。自分自身との積が定義でき、対角線上に並ぶ成分という考え方が使えるからです。後の章で扱う逆行列や行列式は、この形の行列に対して定義されます。</p>
+
             <ContentBox type="definition" title="Definition 2.1-3 （正方行列）">
                 <p>
                     行の数と列の数が等しい行列、すなわち <InlineMath math="n \times n" /> 行列を <strong><InlineMath math="n" /> 次の正方行列</strong>（square matrix of order <InlineMath math="n" />）という。
@@ -136,6 +142,8 @@ export default function MatrixDefinition() {
             </ContentBox>
 
             {/* まとめ */}
+            <p className="leading-relaxed">ここまでで、行列という対象と、その相等の意味が定まりました。型を表す2つの数の順序は、行が先で列が後です。成分の添字も同じ順に読みます。次節で積を定義するとき、この順序の約束が重要になります。</p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>行列</strong>: 数を長方形に並べたもの。<InlineMath math="m" /> 行 <InlineMath math="n" /> 列の行列を <InlineMath math="m \times n" /> 行列という。</li>

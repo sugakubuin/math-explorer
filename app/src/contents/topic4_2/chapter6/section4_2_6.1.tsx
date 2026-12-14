@@ -7,7 +7,11 @@ export default function SchwarzLemmaAndConsequences() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">単位円板から単位円板への正則写像は、驚くほど強い制約を受けます。その出発点がシュワルツの補題です。本節では補題を改めて述べ、そこから導かれる評価を紹介します。この章全体で、この補題を幾何学の言葉に翻訳していきます。</p>
 
+            <p className="leading-relaxed">補題そのものは短い主張ですが、そこから導かれる事柄は多岐にわたります。自己同型の決定と、実部からの評価の2つを取り上げます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">単位円板の中では、正則関数は自由に振る舞えません。値が円板に収まるという条件だけで、原点の近くでの拡大の割合が決まってしまいます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツの補題</h2>
 
@@ -38,6 +42,8 @@ export default function SchwarzLemmaAndConsequences() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">不等式の等号が成り立つ場合が完全にわかることは、写像を分類するときに非常に強力です。これを使うと、円板の対称性がすべて書き出せます。</p>
+
             <p className="leading-relaxed">円板の自己同型は、この補題で完全に決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.1-2 (円板の自己同型)">
@@ -61,6 +67,8 @@ export default function SchwarzLemmaAndConsequences() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">ここまでは、値が円板に収まる関数を扱いました。値の範囲を半平面にした場合も、1次分数変換を介して同じ補題が使えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">実部による評価</h2>
             <p className="leading-relaxed">円板への写像を実部の評価に読み替えると、整関数の増大を調べる道具が得られます。</p>
@@ -93,7 +101,7 @@ export default function SchwarzLemmaAndConsequences() {
             <ContentBox type="remark" title="剛性と極値問題">
                 <p>シュワルツの補題の等号条件は、「最も拡大する写像は一意に決まる」という剛性を表します。リーマンの写像定理の証明で、微分係数を最大にする関数が全射になったのも同じ原理です。複素解析の多くの極値問題は、この補題を適切な座標で適用することで解かれます。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">1つの不等式から、自己同型の決定や値の分布の評価が次々に得られました。次節では、この不等式に幾何学的な意味を与えます。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

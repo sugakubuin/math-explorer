@@ -11,6 +11,8 @@ export default function TaylorExpansionAndIdentity() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">テイラー展開は、実関数でもなじみのある道具です。違いは、実関数では展開できるかどうかを個別に確かめる必要があるのに対し、正則関数では無条件に展開できることにあります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">テイラー展開</h2>
 
             <p>
@@ -59,6 +61,8 @@ export default function TaylorExpansionAndIdentity() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">展開の可能な範囲は、特異点までの距離で決まります。実数だけを見ていては現れない点が、収束半径を制限することがあります。次に、展開を使って零点を調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">零点と一致の定理</h2>
 
@@ -132,6 +136,8 @@ export default function TaylorExpansionAndIdentity() {
                 <p>領域 <InlineMath math="U \subset V" /> と <InlineMath math="U" /> 上の正則関数 <InlineMath math="f" /> について、<InlineMath math="V" /> 上の正則関数 <InlineMath math="F" /> で <InlineMath math="U" /> 上 <InlineMath math="F = f" /> となるものを、<InlineMath math="f" /> の <InlineMath math="V" /> への<b>解析接続（analytic continuation）</b>といいます。<InlineMath math="V" /> が領域なら、一致の定理により解析接続は存在すれば一意です。たとえば Example 5.2-1 のゼータ関数 <InlineMath math="\zeta(z)" /> は <InlineMath math="\mathrm{Re}\, z > 1" /> で定義されましたが、<InlineMath math="\mathbb{C} \setminus \{1\}" /> 全体に解析接続できることが知られており、その接続は一意に定まります。リーマン予想は、この接続された関数の零点についての予想です。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">以上で、正則関数の局所的な姿が冪級数としてはっきりしました。次の章では、展開の中心で正則でない場合にも通用する形へと、この道具を広げます。</p>
 
             <p>
                 本節の要点をまとめます。

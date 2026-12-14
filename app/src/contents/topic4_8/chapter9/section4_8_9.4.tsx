@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig9_4_1 } from '../figures/Figures';
 
 export default function MandelbrotSet() {
     return (
@@ -19,6 +21,11 @@ export default function MandelbrotSet() {
             <ContentBox type="example" title="Example 9.4-1 (マンデルブロ集合に属する点)">
                 <p><InlineMath math="c = 0" /> では軌道が <InlineMath math="0" /> に固定されるので <InlineMath math="c\in M" /> である。<InlineMath math="c = -1" /> では <InlineMath math="0\to-1\to0" /> が周期的なので <InlineMath math="c\in M" /> である。<InlineMath math="c = -2" /> では <InlineMath math="0\to-2\to2\to2\to\cdots" /> で有界なので <InlineMath math="c\in M" /> である。<InlineMath math="c = i" /> では、Example 9.3-2 のとおり、軌道が有界で <InlineMath math="c\in M" /> である。一方、<InlineMath math="c = 1" /> では <InlineMath math="0,1,2,5,26,\ldots" /> と発散するので <InlineMath math="c\notin M" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 9.4-1" caption={<>マンデルブロ集合と、その上の点。</>}>
+                <Fig9_4_1 />
+            </Figure>
+
             <p className="leading-relaxed">前節の二分法により、<InlineMath math="c\in M" /> であることと、<InlineMath math="J(P_c)" /> が連結であることは、同値です（Theorem 9.3-2）。まず、<InlineMath math="M" /> の位相的な性質を調べます。</p>
 
             <ContentBox type="proposition" title="Proposition 9.4-1 (マンデルブロ集合のコンパクト性)">

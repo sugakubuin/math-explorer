@@ -46,6 +46,8 @@ export default function VectorFieldAndDivergence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">流線は、各点での場の向きを順にたどって得られる曲線です。矢印を並べた図だけでは見えにくい全体の流れも、流線を描くと捉えやすくなります。放射状の場の流線は原点から伸びる半直線になり、軸のまわりを回る場の流線は円になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">発散の定義と計算</h2>
 
             <p>
@@ -76,6 +78,8 @@ export default function VectorFieldAndDivergence() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">計算そのものは、各成分を対応する変数で偏微分して足すだけです。第1成分を <InlineMath math="y" /> や <InlineMath math="z" /> で微分した値は、発散に現れません。逆二乗則の場は矢印が外へ向かって広がっていますが、原点以外では発散が <InlineMath math="0" /> です。遠くほど矢印が短くなることが、広がりをちょうど打ち消しています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">流束密度としての発散</h2>
 
@@ -124,6 +128,8 @@ export default function VectorFieldAndDivergence() {
                 <p><InlineMath math="\mathrm{div}\,\mathbf{F}(\mathbf{p}) > 0" /> ならば、点 <InlineMath math="\mathbf{p}" /> のまわりの小さな箱から正味で流れが出ていきます。これを湧き出しといいます。<InlineMath math="\mathrm{div}\,\mathbf{F}(\mathbf{p}) < 0" /> ならば流れが入ってくる吸い込みです。水のように体積の変わらない流体（非圧縮流体）では、どの箱からも正味の流出がないので速度場の発散は <InlineMath math="0" /> になります。この関係は §6.3 で連続の方程式として正確に述べます。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">発散は、ベクトル場から作るスカラー場です。値が正なら湧き出し、負なら吸い込み、<InlineMath math="0" /> ならその点では単位体積あたりの正味の流出がないと読みます。次節では、同じ場の変化を、流れの渦という別の観点から測ります。</p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

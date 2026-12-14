@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function OrthogonalProjectionOperators() {
     return (
@@ -23,6 +25,10 @@ export default function OrthogonalProjectionOperators() {
             <ContentBox type="example" title="Example 8.4-1 (斜めの射影と直交射影)">
                 <p><InlineMath math="\mathbb{R}^2" /> で <InlineMath math="P(x,y) = (x + y, 0)" /> はべき等だが対称でなく、<InlineMath math="\|P\| = \sqrt{2}" /> である。<InlineMath math="Q(x,y) = (x,0)" /> は直交射影で <InlineMath math="\|Q\| = 1" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>斜めの射影 <InlineMath math="P" /> と直交射影 <InlineMath math="Q" />。</>}>
+                <Fig8_4_1 />
+            </Figure>
             <p className="leading-relaxed">直交射影作用素は、閉部分空間への直交射影にほかなりません。</p>
 
             <ContentBox type="theorem" title="Theorem 8.4-1 (直交射影の特徴づけ)">

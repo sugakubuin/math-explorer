@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_1_1 } from '../figures/Figures';
 
 export default function DegreeAndHomotopyInvariance() {
     return (
@@ -22,6 +24,10 @@ export default function DegreeAndHomotopyInvariance() {
             <ContentBox type="example" title="Example 5.1-1 (円周の冪写像)">
                 <p><InlineMath math="f : S^1 \to S^1" />、<InlineMath math="f(z) = z^k" />（<InlineMath math="k \ne 0" />）は、すべての点が正則値で、各 <InlineMath math="y" /> の逆像は <InlineMath math="|k|" /> 個の点である。<InlineMath math="z = e^{i\theta}" /> のとき、<InlineMath math="f" /> は <InlineMath math="\theta \mapsto k\theta" /> なので、<InlineMath math="k > 0" /> なら向きを保ち、<InlineMath math="k < 0" /> なら反転する。したがって、<InlineMath math="\deg f = k" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 5.1-1" caption={<>円周の冪写像の写像度。</>}>
+                <Fig5_1_1 />
+            </Figure>
 
             <p className="leading-relaxed">定義は、前章の交差数で書き直せます。これにより、正則値のとり方によらないことと、ホモトピー不変性が得られます。</p>
 

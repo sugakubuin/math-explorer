@@ -11,6 +11,8 @@ export default function MaximumModulusPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">正則関数の値は、まわりの値と無関係に定めることができません。この性質を、まず平均という形で表し、次に大きさの評価へと言い換えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">平均値の性質と最大値原理</h2>
 
             <p>
@@ -90,6 +92,8 @@ export default function MaximumModulusPrinciple() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">最大値原理は「内部で最大にならない」という定性的な主張でした。関数の値の範囲と原点での値がわかっている場合には、定量的な評価まで得られます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">シュワルツの補題</h2>
 
             <p>
@@ -129,6 +133,8 @@ export default function MaximumModulusPrinciple() {
                 <p>Theorem 5.3-1 では、<InlineMath math="|f|" /> が領域 <InlineMath math="U" /> 全体での最大値をとる点を考えました。実は、<InlineMath math="|f|" /> がある点 <InlineMath math="a" /> の近傍で最大になる（局所最大値をとる）だけで、<InlineMath math="f" /> は <InlineMath math="U" /> 全体で定数になります。実際、<InlineMath math="a" /> のまわりの小さな円板に Theorem 5.3-1 を適用すると、<InlineMath math="f" /> はその円板上で定数になります。すると、次節の一致の定理（Theorem 5.4-2）により、<InlineMath math="f" /> は <InlineMath math="U" /> 全体でその定数に等しくなります。正則関数の絶対値のグラフには「山頂」がないのです。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">最大値原理は、境界での情報から内部の大きさを抑える道具です。微分方程式や関数の評価など、直接計算できない量を上から押さえたい場面で繰り返し現れます。</p>
 
             <p>
                 本節の要点をまとめます。

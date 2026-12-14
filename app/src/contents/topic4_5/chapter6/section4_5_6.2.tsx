@@ -9,6 +9,9 @@ export default function StrongDualityAndSlater() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">2つの最適値の差を双対ギャップといいます。差がなければ、双対問題を解くことで、もとの問題の値がわかります。凸性と、定義域が適切に交わるという条件が、これを保証します。</p>
+            <p className="leading-relaxed">弱双対定理の次の問題は、この差が消える条件を見つけることです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">フェンシェルの強双対定理</h2>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 (フェンシェル＝ロッカフェラーの双対定理)">
@@ -38,6 +41,8 @@ export default function StrongDualityAndSlater() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ラッソの双対では、制約が最大値ノルムの形で現れました。解では、残差と各列の内積の絶対値が正則化の係数を超えません。この条件から、解の成分が <InlineMath math="0" /> になる仕組みが読み取れます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">和の共役</h2>
             <p className="leading-relaxed">双対定理を <InlineMath math="A = I" /> の場合に使うと、和の共役の公式が得られます。</p>
 
@@ -56,6 +61,8 @@ export default function StrongDualityAndSlater() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">和の共役の公式は、下限畳み込みと和が双対の関係にあることの、もう一方の向きです。条件がないと閉包が必要になりますが、交わりの条件の下では下限が達成されます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">スレーターの条件</h2>
             <p className="leading-relaxed">不等式制約をもつ通常の凸計画にも、同じ方法が使えます。</p>
@@ -87,7 +94,7 @@ export default function StrongDualityAndSlater() {
             <ContentBox type="remark" title="感度の解釈">
                 <p><InlineMath math="(-\lambda, -\nu)" /> は、最適値関数 <InlineMath math="v" /> の劣勾配です。つまり乗数 <InlineMath math="\lambda_i" /> は、第 <InlineMath math="i" /> 制約をゆるめたときに最適値が下がる速さを表します。線形計画で述べた影の価格が、凸計画全体に広がりました。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">強双対性は、解の存在と特徴づけの両方に使える道具です。次節では、制約の関数を直接扱うラグランジュの定式化と比べます。</p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

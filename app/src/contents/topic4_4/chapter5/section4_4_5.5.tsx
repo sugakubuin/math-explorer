@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_5_1 } from '../figures/Figures';
 
 export default function BesselBoundaryValueProblems() {
     return (
@@ -8,6 +10,8 @@ export default function BesselBoundaryValueProblems() {
             <p className="leading-relaxed">これまでに調べた性質を使って、円板、円柱、球の上の熱方程式と波動方程式を解きます。変数分離すると、半径方向にベッセル関数が現れます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">手順は共通しています。まず領域の形に合った座標を選び、固有関数を求めます。次に、初期条件を固有関数の和に展開し、各成分の時間発展を解きます。最後に、それらを足し合わせます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">円板の固有関数</h2>
             <p className="leading-relaxed">熱方程式も波動方程式も、ラプラシアンの固有値問題 <InlineMath math="-\Delta u = \lambda u" /> に帰着します。</p>
@@ -32,7 +36,13 @@ export default function BesselBoundaryValueProblems() {
                 <p>波動方程式 <InlineMath math="u_{tt} = c^2\Delta u" /> の固有角振動数は <InlineMath math="cj_{m,k}/a" /> である。<InlineMath math="j_{0,1} \approx 2.4048" />、<InlineMath math="j_{1,1} \approx 3.8317" />、<InlineMath math="j_{2,1} \approx 5.1356" />、<InlineMath math="j_{0,2} \approx 5.5201" /> より、基本振動に対する比は <InlineMath math="1" />、<InlineMath math="1.59" />、<InlineMath math="2.14" />、<InlineMath math="2.30" /> となる。整数比にはならない。</p>
             </ContentBox>
 
+            <Figure label="Figure 5.5-1" caption={<>円形の膜の固有モード。</>}>
+                <Fig5_5_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">角度の方向の周期性から、角度の依存は三角関数に限られ、その番号がベッセル関数の次数になります。半径の方向の境界条件が零点を選び出し、固有値が2つの番号で指定されます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">円柱の熱伝導</h2>
             <p className="leading-relaxed">長い円柱で、温度が中心軸からの距離 <InlineMath math="r" /> と時刻 <InlineMath math="t" /> だけによる場合を考えます。</p>
@@ -59,6 +69,8 @@ export default function BesselBoundaryValueProblems() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">熱方程式の解では、大きい固有値の成分ほど速く減衰します。そのため、十分に時間がたつと、最小の固有値の成分だけが目立つようになります。初期の細かい凹凸はすぐに消えるのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">球の固有関数</h2>
 
             <ContentBox type="theorem" title="Theorem 5.5-3 (球のディリクレ固有関数)">
@@ -81,6 +93,8 @@ export default function BesselBoundaryValueProblems() {
                 <p><InlineMath math="n = 0" /> では <InlineMath math="j_0(x) = \sin x/x" /> なので <InlineMath math="\beta_{0,k} = k\pi" /> である。球対称な熱伝導の解は次の形になる。</p>
                 <BlockMath math="u = \sum_{k=1}^\infty c_k\, \frac{\sin(k\pi r/a)}{r}\, e^{-\kappa(k\pi/a)^2t}" />
             </ContentBox>
+            <p className="leading-relaxed">このように、領域の形が変わると、現れる特殊関数も変わります。円板と円柱ではベッセル関数、球ではその半整数次のものと球面調和関数が、固有関数の部品になります。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="太鼓の形は聞こえるか">

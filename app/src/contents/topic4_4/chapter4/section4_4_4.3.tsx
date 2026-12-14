@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_3_1 } from '../figures/Figures';
 
 export default function RodriguesAndDifferentialEquations() {
     return (
@@ -8,6 +10,8 @@ export default function RodriguesAndDifferentialEquations() {
             <p className="leading-relaxed">古典直交多項式は、2階の線形微分方程式の解であり、重み関数を何回も微分する公式でも表せます。この2つの性質は、重み関数が簡単な1階の方程式を満たすことから、統一的に導けます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">前節の多項式は、それぞれ別の母関数で定めました。しかし、満たす性質はよく似ています。その共通の原因が、重み関数の対数微分が簡単な有理式になることです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">古典的な重み</h2>
 
@@ -21,7 +25,13 @@ export default function RodriguesAndDifferentialEquations() {
                 <p>次の組は条件を満たす。ルジャンドル型は <InlineMath math="w = 1" />、<InlineMath math="\sigma = 1-x^2" />、<InlineMath math="\tau = -2x" /> である。エルミート型は <InlineMath math="w = e^{-x^2}" />、<InlineMath math="\sigma = 1" />、<InlineMath math="\tau = -2x" /> である。ラゲール型は <InlineMath math="w = x^{\alpha}e^{-x}" />、<InlineMath math="\sigma = x" />、<InlineMath math="\tau = \alpha+1-x" /> である。</p>
             </ContentBox>
 
+            <Figure label="Figure 4.3-1" caption={<>3 つの古典的な重み。</>}>
+                <Fig4_3_1 />
+            </Figure>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">条件では、区間の端で <InlineMath math="x^k\sigma w" /> が <InlineMath math="0" /> に近づくことも要求します。これにより、部分積分をしたときに境界の項が消え、作用素の対称性が保たれます。重みそのものの形だけでなく、区間の両端での振る舞いまで含めて条件になっていることに注意してください。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">微分方程式</h2>
 
@@ -47,6 +57,8 @@ export default function RodriguesAndDifferentialEquations() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">微分方程式の固有値は次数 <InlineMath math="n" /> だけで決まります。直交多項式は、ある対称な微分作用素の固有関数になっているのです。固有値が異なる固有関数は直交するという、線形代数と同じ構造が現れています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ロドリゲスの公式</h2>
 
@@ -94,12 +106,15 @@ export default function RodriguesAndDifferentialEquations() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">ロドリゲスの公式は、重みと <InlineMath math="\sigma" /> のべきの積を何回も微分する形なので、部分積分と非常に相性が良い表示です。直交性やノルムの計算では、この形を使うと見通しがよくなります。</p>
+            <p className="leading-relaxed">定数倍の決め方は、慣習によるものです。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ボホナーの定理">
                 <p><InlineMath math="\sigma y'' + \tau y' + \lambda y = 0" /> の形の方程式が、すべての次数の多項式解をもつ直交系を与える場合は、変数の一次変換を除いて分類できます。正の重みをもつものは、ヤコビ、ラゲール、エルミートの3系統に限られます。ルジャンドルとチェビシェフはヤコビ多項式の特別な場合です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">直交性、微分方程式、微分による表示という3つの性質がそろうことが、古典直交多項式の特徴です。次節では、零点の性質と数値積分への応用を扱います。</p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

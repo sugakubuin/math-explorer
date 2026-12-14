@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig3_5_1 } from '../figures/Figures';
 
 export default function HolomorphicMapsAndRiemannHurwitz() {
     return (
@@ -8,6 +10,8 @@ export default function HolomorphicMapsAndRiemannHurwitz() {
             <p className="leading-relaxed">リーマン面の間の正則写像は、局所的には <InlineMath math="z \mapsto z^m" /> という単純な形をしています。本節ではこの事実から、写像の次数と、種数と分岐を結びつけるリーマン＝フルヴィッツの公式を導きます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">写像の様子を調べるには、まず1点の近くでの形を知る必要があります。座標をうまく選ぶと、どの正則写像も非常に簡単な形になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">局所標準形と分岐</h2>
 
@@ -34,9 +38,15 @@ export default function HolomorphicMapsAndRiemannHurwitz() {
             <ContentBox type="example" title="Example 3.5-1 (べき写像)">
                 <p><InlineMath math="f(z) = z^n" /> を <InlineMath math="\hat{\mathbb{C}}" /> から自身への写像とする。分岐点は <InlineMath math="0" /> と <InlineMath math="\infty" /> で <InlineMath math="e_0 = e_\infty = n" />、<InlineMath math="R_f = 2(n-1)" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 3.5-1" caption={<><InlineMath math="z^3" /> の分岐。</>}>
+                <Fig3_5_1 />
+            </Figure>
             <p className="leading-relaxed">局所標準形から、位相的な性質がすぐに従います。定数でない正則写像は開写像です。また、始域がコンパクトなら像は開かつ閉なので、<InlineMath math="f" /> は全射で終域もコンパクトです。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">局所的には、何対1の写像かが点ごとに決まりました。面全体で数えると、この数が行き先の点によらないという著しい性質が現れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">写像の次数</h2>
 
@@ -67,6 +77,8 @@ export default function HolomorphicMapsAndRiemannHurwitz() {
             <p className="leading-relaxed">とくに、次数 <InlineMath math="1" /> の有理型関数があれば <InlineMath math="X" /> は <InlineMath math="\hat{\mathbb{C}}" /> と双正則です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">次数は写像の大きさを測る整数でした。これと種数、そして分岐の量は自由には選べず、1本の等式で結ばれます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">リーマン＝フルヴィッツの公式</h2>
             <p className="leading-relaxed">種数と次数と分岐の間には、次の関係があります。</p>
@@ -117,7 +129,7 @@ export default function HolomorphicMapsAndRiemannHurwitz() {
             <ContentBox type="remark" title="パリティの条件">
                 <p>公式の左辺と <InlineMath math="n(2g_Y - 2)" /> は偶数なので、総分岐数 <InlineMath math="R_f" /> は必ず偶数です。たとえば球面上の2重被覆の分岐値は偶数個でなければなりません。Example 3.3-4 で3次式の場合に無限遠点が分岐点になったのは、この帳尻を合わせるためです。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">正則写像は、局所的にはべき関数であり、大域的には次数という整数をもちます。この2つの見方をつなぐのが、分岐の情報です。</p>
 
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

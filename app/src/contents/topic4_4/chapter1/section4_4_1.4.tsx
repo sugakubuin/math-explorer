@@ -9,6 +9,8 @@ export default function ReflectionAndDuplication() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">関数等式は、引数を <InlineMath math="1" /> だけずらした値の関係でした。ここで扱うのは、引数を折り返したり、2倍や定数倍したりしたときの関係です。どれも、ガンマ関数の特別な性質を表しています。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">相反公式</h2>
 
             <ContentBox type="theorem" title="Theorem 1.4-1 (相反公式)">
@@ -43,6 +45,8 @@ export default function ReflectionAndDuplication() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">相反公式の右辺は初等関数なので、超越的なガンマ関数の2つの値の積が、三角関数で表されることになります。一方の値がわかれば、もう一方もわかります。半分の範囲の値を調べれば十分だという意味でもあります。</p>
+
             <p className="leading-relaxed">虚軸方向の大きさも、相反公式からわかります。</p>
 
             <ContentBox type="example" title="Example 1.4-1 (直線上の絶対値)">
@@ -51,6 +55,8 @@ export default function ReflectionAndDuplication() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">虚軸に平行な方向では、ガンマ関数の絶対値は指数的に小さくなります。この速い減衰は、ガンマ関数を含む複素積分を扱うときに、積分路の遠方の寄与を無視できる根拠になります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">倍数公式</h2>
 
@@ -97,12 +103,14 @@ export default function ReflectionAndDuplication() {
             <ContentBox type="example" title={<span>Example 1.4-3 (<InlineMath math="m = 3" /> の定数)</span>}>
                 <p><InlineMath math="s = 1/3" /> とすると、左辺は <InlineMath math="\Gamma(1/3)\Gamma(2/3)\Gamma(1)" /> である。右辺は <InlineMath math="2\pi\cdot3^{-1/2}\,\Gamma(1)" /> で、相反公式の値 <InlineMath math="\pi/\sin(\pi/3) = 2\pi/\sqrt3" /> と一致する。</p>
             </ContentBox>
+            <p className="leading-relaxed">倍数公式は、偶数番目と奇数番目の因子に積を分けるという操作に対応しています。階乗で考えると、<InlineMath math="(2n)!" /> を偶数の積と奇数の積に分けるのと同じです。その連続版がこの公式です。</p>
+
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="ゼータ関数との関係">
                 <p>相反公式と倍数公式は、リーマンのゼータ関数の関数等式を整った形に書くために欠かせません。<InlineMath math="\pi^{-s/2}\Gamma(s/2)\zeta(s)" /> という組み合わせが、<InlineMath math="s" /> と <InlineMath math="1-s" /> で同じ値をとります。この話題は解析的数論で扱います。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">3つの公式の証明では、留数定理、ベータ関数の置換、ボーア＝モレルップの定理という、それぞれ異なる道具を使いました。ここまで、正確な等式を扱いました。次章では、引数が大きいときの近似に移ります。</p>
 
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

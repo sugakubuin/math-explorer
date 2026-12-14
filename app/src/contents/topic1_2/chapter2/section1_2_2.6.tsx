@@ -43,6 +43,8 @@ export default function LHopitalsRule() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">たとえば、<InlineMath math="\frac{2x}{x}" />、<InlineMath math="\frac{x^2}{x}" />、<InlineMath math="\frac{x}{x^2}" /> は、どれも <InlineMath math="x \to 0+" /> で <InlineMath math="0/0" /> の形になりますが、極限はそれぞれ <InlineMath math="2" />、<InlineMath math="0" />、正の無限大です。見かけの形が同じでも結果は様々なので、個別に調べる必要があります。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -53,6 +55,8 @@ export default function LHopitalsRule() {
             <p>
                 不定形の極限は、分子と分母をそれぞれ独立して微分したものの極限に等しくなる、という定理です。
             </p>
+
+            <p className="leading-relaxed">定理の考え方は、次のように理解できます。<InlineMath math="a" /> の近くでは、微分可能な関数は接線でよく近似されます。分子と分母がどちらも <InlineMath math="a" /> で <InlineMath math="0" /> になるなら、それぞれは「傾き掛ける <InlineMath math="x - a" />」に近く、比をとると <InlineMath math="x - a" /> が約分されて、傾きの比が残ります。定理は、この見方を、導関数の比の極限が存在するという仮定のもとで正当化するものです。</p>
 
             <ContentBox type="theorem" title="Theorem 2.6-1 （ロピタルの定理 / L'Hôpital's Rule）">
                 <p>
@@ -126,6 +130,8 @@ export default function LHopitalsRule() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">2つ目の例では、定理を1回使っても不定形のままだったので、もう一度使いました。使うたびに、まだ不定形であることを確かめる必要があります。また、この結果は、指数関数がどんな多項式よりも速く大きくなる、という事実の最も簡単な場合です。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* ──────────────────────────────
@@ -152,6 +158,8 @@ export default function LHopitalsRule() {
                 </p>
                 <BlockMath math="\begin{aligned} \stackrel{\mathrm{L'H}}{=} \lim_{x \to 0+} \frac{\frac{1}{x}}{-\frac{1}{x^2}} &= \lim_{x \to 0+} (-\frac{x^2}{x}) \\ &= \lim_{x \to 0+} (-x) = 0 \end{aligned}" />
             </ContentBox>
+
+            <p className="leading-relaxed">積の形の不定形は、一方の因子の逆数を分母に回すと、商の形になります。どちらを分母に回すかで、計算の難しさが大きく変わります。微分すると簡単になる対数関数は、分子に残すのがよい選び方です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

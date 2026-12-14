@@ -11,6 +11,8 @@ export default function FrobeniusMethodProcedures() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">指標方程式の2つの根が、そのまま2つの独立な解を与えるとは限りません。根どうしの位置関係によって、漸化式が正しく働く場合と行き詰まる場合があるからです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">指標の差によるケース分類</h2>
 
             <p className="leading-relaxed">
@@ -51,6 +53,8 @@ export default function FrobeniusMethodProcedures() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">指標の差が整数でなければ、2つの級数解は先頭の冪が異なるので、自然に独立になります。問題が起こるのは残りの場合です。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">対数項が現れるケース</h2>
 
@@ -97,6 +101,8 @@ export default function FrobeniusMethodProcedures() {
                 <BlockMath math="y_2 = y_1\ln x - \frac{1}{x} + O(x)" />
                 <p>を得る。第 2 の解は対数項と負べき <InlineMath math="1/x" /> を含む。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">どの場合になるかは、指標方程式を解いた段階で見当がつきます。</p>
 
             <p className="leading-relaxed">
                 以上をまとめると、指標の差が整数でなければ 2 つのフロベニウス級数解があり、重根なら必ず対数項が現れ、差が正の整数なら対数項が現れる場合と現れない場合があります。

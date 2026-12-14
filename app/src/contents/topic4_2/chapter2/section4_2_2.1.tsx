@@ -9,6 +9,8 @@ export default function MonodromyTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">端点が同じ2本の曲線が、特異点の同じ側を通るのか、反対側を通るのかで、結果は違う可能性があります。変形の途中で障害にぶつからなければ結果は変わらない、というのが直感です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">モノドロミー定理</h2>
             <p className="leading-relaxed">曲線 <InlineMath math="\gamma_0, \gamma_1" /> が領域 <InlineMath math="D" /> 内で<b>端点を固定してホモトピック</b>であるとは、<InlineMath math="\gamma_0" /> から <InlineMath math="\gamma_1" /> へ、端点を動かさずに <InlineMath math="D" /> 内で連続的に変形できることでした。証明の鍵は、近い曲線に沿う接続は同じ結果になる、という点です。</p>
 
@@ -32,6 +34,8 @@ export default function MonodromyTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">定理の適用では、接続できない点を避けて変形できるかを確かめます。領域に穴がなければ、この確認は自動的に満たされます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">単連結領域での一価性</h2>
             <p className="leading-relaxed">単連結領域では、端点が同じ曲線はすべてホモトピックです。ここから最も使いやすい形が得られます。</p>
@@ -67,6 +71,8 @@ export default function MonodromyTheorem() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">穴のある領域では、道筋による違いが本当に現れます。その違いを捨てるのではなく、整理して記録することを考えます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">モノドロミー作用</h2>
             <p className="leading-relaxed">単連結でない場合は、閉曲線を一周するたびに分枝が入れ替わります。この入れ替わりは群の作用として記述できます。</p>

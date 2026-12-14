@@ -9,6 +9,8 @@ export default function AnalyticContinuationDefinition() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">この現象は、定義式の収束範囲が、関数そのものの本来の定義域とは限らないことを示しています。式の形に縛られずに関数を扱うために、接続という考え方を整えます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">関数要素と直接接続</h2>
             <p className="leading-relaxed">接続を議論するには、関数を定義域とセットで考える必要があります。</p>
 
@@ -47,6 +49,8 @@ export default function AnalyticContinuationDefinition() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">1回の接続で広がる範囲は、隣り合う定義域の重なり方で決まります。遠くまで広げるには、少しずつ接続を重ねる必要があります。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">接続の鎖</h2>
             <p className="leading-relaxed">直接接続を繰り返すと、最初の定義域から遠く離れた場所へ到達できます。</p>

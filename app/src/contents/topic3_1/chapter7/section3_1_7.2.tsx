@@ -13,6 +13,8 @@ export default function StokesTheoremProof() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">成分ごとの証明</h2>
 
+            <p className="leading-relaxed">定理の両辺は、ベクトル場の成分について足し合わせた形をしています。したがって、1つの成分だけをもつ場について示せば、残りの成分も同じ計算になります。空間の曲面の上の積分はそのままでは扱いにくいので、パラメータ表示を使って平面の領域の積分に直します。</p>
+
             <p>
                 <InlineMath math="\mathbf{F}" /> が <InlineMath math="x" /> 成分だけをもつ場合を示します。<InlineMath math="\mathbf{F} = (P, 0, 0)" /> の回転は <InlineMath math="(0, \partial P/\partial z, -\partial P/\partial y)" /> です。
             </p>
@@ -37,6 +39,8 @@ export default function StokesTheoremProof() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">証明の要点は2つあります。まず、境界の線積分を、合成関数の微分を使って <InlineMath math="uv" /> 平面の線積分に書き直します。次に、そこへグリーンの定理を適用して偏微分を整理すると、回転と法線ベクトルの内積が現れます。</p>
+
             <p>
                 平らな円板で確かめます。
             </p>
@@ -47,6 +51,8 @@ export default function StokesTheoremProof() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">平らな円板の場合には、定理はグリーンの定理そのものです。一般の曲面は、平面の領域をパラメータ表示によって曲げて置いたものと考えることができます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">区分的に滑らかな曲面への拡張</h2>
 
@@ -77,6 +83,9 @@ export default function StokesTheoremProof() {
                 <p className="mt-2">境界 <InlineMath math="\partial S" /> は上の縁の正方形 <InlineMath math="z = 1" /> である。箱に上面（外向き法線 <InlineMath math="\mathbf{e}_3" />）を加えると境界のない閉曲面になるので、上面の境界（上から見て反時計回り）と <InlineMath math="\partial S" /> は逆向きである。よって <InlineMath math="\partial S" /> は上から見て時計回りにたどられる。反時計回りの循環はグリーンの定理より <InlineMath math="2 \times 1 = 2" /> なので、時計回りの循環は <InlineMath math="-2" /> であり、右辺と一致する。</p>
 
             </ContentBox>
+
+            <p className="leading-relaxed">つないだ曲面では、内部の辺は隣り合う面から逆向きに2回たどられ、打ち消し合います。上面のない箱では、残るのは上の口の縁だけです。</p>
+            <p className="leading-relaxed">面の数がいくつであっても、最後の計算に必要なのは、共有されない辺だけです。</p>
 
             <p>
                 最後に、証明で用いた仮定について補足します。

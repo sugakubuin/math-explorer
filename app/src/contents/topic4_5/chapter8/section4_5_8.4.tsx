@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig8_4_1 } from '../figures/Figures';
 
 export default function SubgradientMethod() {
     return (
@@ -8,6 +10,10 @@ export default function SubgradientMethod() {
             <p className="leading-relaxed">微分できない凸関数にも、勾配法の考え方は使えます。勾配の代わりに劣勾配をとるのです。ただし関数値は単調に下がらないので、別の指標で収束を測ります。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">劣勾配は定義からすぐ求まることが多く、1回の反復の計算は軽くて済みます。その代わり、劣勾配の逆向きが、関数を下げる向きになるとは限りません。ここが勾配法との大きな違いです。</p>
+            <p className="leading-relaxed">それでも、刻み幅を適切に選べば収束が保証されます。</p>
+            <p className="leading-relaxed">目的関数が尖っていても、実行可能な集合への射影と組み合わせれば、同じ形の反復を作れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">射影劣勾配法</h2>
 
@@ -20,6 +26,10 @@ export default function SubgradientMethod() {
             <ContentBox type="example" title="Example 8.4-1 (関数値は増えることがある)">
                 <p><InlineMath math="f(x) = |x|" />、<InlineMath math="C = \mathbb{R}" />、<InlineMath math="x_0 = 0.5" />、<InlineMath math="t_k = 1" /> とすると、<InlineMath math="x_1 = -0.5" />、<InlineMath math="x_2 = 0.5" /> と振動し、最小点に収束しない。刻み幅を小さくしていく必要がある。</p>
             </ContentBox>
+
+            <Figure label="Figure 8.4-1" caption={<>劣勾配法の振動。</>}>
+                <Fig8_4_1 />
+            </Figure>
             <p className="leading-relaxed">収束の解析は、最適解までの距離を追跡します。以下、最小値 <InlineMath math="f^*_C" /> が点 <InlineMath math="\bar{x} \in C" /> で達成されるとします。</p>
 
             <ContentBox type="lemma" title="Lemma 8.4-1 (基本不等式)">
@@ -35,6 +45,8 @@ export default function SubgradientMethod() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">解析の鍵は、関数値ではなく解までの距離を見ることです。劣勾配の不等式から、刻み幅が適切なら、解に近づくことが保証されます。射影が非拡大であることも使います。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">刻み幅と収束の速さ</h2>
 
@@ -66,6 +78,9 @@ export default function SubgradientMethod() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">刻み幅を固定すると、速く進みますが、解の近くで一定の誤差が残ります。だんだん小さくすると、収束しますが遅くなります。この二律背反が、劣勾配法の特徴です。</p>
+            <p className="leading-relaxed">実際の計算では、これまでで最も良い値をもつ点を記録しておきます。値が単調でないため、最後の点が最良とは限らないからです。</p>
+
             <p className="leading-relaxed">最小値が既知の場合には、さらに簡単な選び方があります。</p>
 
             <ContentBox type="example" title="Example 8.4-2 (ポリャックの刻み幅)">
@@ -78,7 +93,7 @@ export default function SubgradientMethod() {
             <ContentBox type="remark" title="速さの限界">
                 <p>上の評価で誤差を <InlineMath math="\varepsilon" /> 以下と保証するには、<InlineMath math="1/\varepsilon^2" /> に比例する回数の反復が必要になります。精度を1桁上げると、回数は100倍です。次節の分割法は、関数が滑らかな部分をもつといった構造を利用します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">劣勾配法は適用範囲が広い反面、収束は速くありません。次節では、問題の構造を利用して、より速く収束する分割法を調べます。</p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

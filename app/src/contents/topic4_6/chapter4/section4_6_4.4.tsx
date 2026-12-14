@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig4_4_1 } from '../figures/Figures';
 
 export default function LieBracket() {
     return (
@@ -8,6 +10,9 @@ export default function LieBracket() {
             <p className="leading-relaxed">2つの流れを順に行うとき、順序を入れ替えると行き着く先は一般に変わります。この食い違いを無限小で測るのがリー括弧積です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">座標の方向に沿う流れは、順序を入れ替えても同じ点に着きます。一般のベクトル場ではそうなりません。この違いは、多様体の上の幾何を考える基本的な量になります。</p>
+            <p className="leading-relaxed">本節では、定義と計算式、流れとの関係を順に調べます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">交換子としての定義</h2>
             <p className="leading-relaxed"><InlineMath math="X(Yf)" /> は2階の微分を含むので、ベクトル場ではありません。しかし順序を入れ替えて引くと、2階の項が打ち消し合います。</p>
@@ -20,6 +25,12 @@ export default function LieBracket() {
             <ContentBox type="example" title="Example 4.4-1 (可換でない場)">
                 <p><InlineMath math="X = \partial/\partial x" />、<InlineMath math="Y = x\,\partial/\partial y" /> とすると、<InlineMath math="[X,Y]f = \partial_x(x\,\partial_yf) - x\,\partial_y\partial_xf = \partial_yf" /> である。よって <InlineMath math="[X,Y] = \partial/\partial y" /> となる。</p>
             </ContentBox>
+
+            <Figure label="Figure 4.4-1" caption={<>可換でない 2 つのベクトル場。</>}>
+                <Fig4_4_1 />
+            </Figure>
+            <p className="leading-relaxed">定義には関数への作用を2回使っていますが、結果は1階の作用素になります。偏微分の順序が交換できるので、2階の項が相殺するからです。</p>
+
             <p className="leading-relaxed">定義した作用素が、実際にベクトル場であることを確かめます。</p>
 
             <ContentBox type="proposition" title="Proposition 4.4-1 (括弧積はベクトル場)">
@@ -50,6 +61,8 @@ export default function LieBracket() {
             <p className="leading-relaxed">このように、ベクトル場の全体は<b>リー代数（Lie algebra）</b>をなします。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">括弧積は、反対称でヤコビの恒等式を満たすという、特徴的な代数構造をもちます。行列の交換子と同じ性質で、対称性を記述する理論に現れます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">フローとの関係</h2>
             <p className="leading-relaxed">括弧積は、<InlineMath math="Y" /> を <InlineMath math="X" /> のフローに沿って引き戻したときの変化率です。</p>
@@ -99,7 +112,7 @@ export default function LieBracket() {
             <ContentBox type="remark" title="縦列駐車">
                 <p>車の操作は「ハンドルを切る」と「前後に進む」の2種類のベクトル場で表せます。この2つを細かく交互に繰り返すと、括弧積の方向、すなわち直接は進めない方向にも移動できます。縦列駐車はその実例で、制御理論の基本的な考え方です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">括弧積が <InlineMath math="0" /> であることは、流れが可換であることと結びつきます。次節では、複数の方向を同時に扱い、それに接する図形の存在を調べます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

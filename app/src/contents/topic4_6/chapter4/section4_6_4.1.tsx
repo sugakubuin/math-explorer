@@ -9,6 +9,8 @@ export default function VectorBundles() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">接空間は点ごとに別々の空間なので、異なる点の接ベクトルを直接比べることはできません。それでも、近くの点の接ベクトルは連続的に変わると言いたい場面があります。ベクトル束はこれを可能にします。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル束の定義</h2>
 
             <ContentBox type="definition" title="Definition 4.1-1 (ベクトル束)">
@@ -60,6 +62,8 @@ export default function VectorBundles() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ベクトル束は、局所的には直積ですが、全体としてはねじれていることがあります。ねじれの情報は、重なりの上の変換関数にすべて含まれています。貼り合わせ方が、束の形を決めるのです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">切断</h2>
 
             <ContentBox type="definition" title="Definition 4.1-3 (切断と標構)">
@@ -81,6 +85,9 @@ export default function VectorBundles() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+            <p className="leading-relaxed">標構があれば、各ファイバーを同じ数ベクトル空間と同一視できます。2次元球面の接束のように、大域的な標構が存在しない束は、数多くあります。</p>
+            <p className="leading-relaxed">束が自明かどうかは、見かけの作り方からは判断しにくいことがあります。切断の性質を調べることが、有効な判定の手段になります。</p>
+
             <p className="leading-relaxed">この判定を使うと、メビウス束のねじれが確かめられます。</p>
 
             <ContentBox type="example" title="Example 4.1-4 (メビウス束は自明でない)">
@@ -91,7 +98,7 @@ export default function VectorBundles() {
             <ContentBox type="remark" title="ゲージ理論の舞台">
                 <p>物理学のゲージ理論では、電磁場や素粒子の場はベクトル束の切断で、ポテンシャルは束の上の接続で表されます。束の「ねじれ」は特性類という不変量で測られます。これらは微分幾何以降の話題です。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">これで、各点の線形代数を全体に広げる枠組みができました。次節では、最も基本的な例である接束と、その切断であるベクトル場を調べます。</p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig1_1_1 } from '../figures/Figures';
 
 export default function DefinitionOfCWComplexes() {
     return (
@@ -24,6 +26,10 @@ export default function DefinitionOfCWComplexes() {
                 <p>(2) <InlineMath math="X = S^1" />、<InlineMath math="f = \mathrm{id}" /> とすると、<InlineMath math="D^2" /> の境界を <InlineMath math="S^1" /> と同一視した空間になり、<InlineMath math="D^2" /> と同相である。</p>
                 <p>(3) <InlineMath math="X" /> を2点 <InlineMath math="\{p, q\}" /> とし、<InlineMath math="f : S^0 = \{-1, 1\} \to X" /> を <InlineMath math="f(-1) = p" />、<InlineMath math="f(1) = q" /> とすると、<InlineMath math="X \cup_f D^1" /> は、<InlineMath math="p" /> と <InlineMath math="q" /> を線分で結んだ空間である。</p>
             </ContentBox>
+
+            <Figure label="Figure 1.1-1" caption={<>胞体の接着の例。</>}>
+                <Fig1_1_1 />
+            </Figure>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

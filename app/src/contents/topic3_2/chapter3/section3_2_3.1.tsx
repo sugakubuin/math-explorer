@@ -13,6 +13,8 @@ export default function ExponentialFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">指数関数を複素数へ拡張するとき、守りたい性質は2つあります。実数の上では元の <InlineMath math="e^x" /> と一致すること、そして指数法則が成り立つことです。指数法則を認めれば <InlineMath math="e^{x+iy}" /> は <InlineMath math="e^x" /> と <InlineMath math="e^{iy}" /> の積になるはずなので、残るのは純虚数の場合をどう定めるかです。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">指数関数の定義と性質</h2>
 
             <p>
@@ -71,6 +73,8 @@ export default function ExponentialFunction() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ここまでで、微分しても形が変わらないことと指数法則という、実数のときと同じ性質が確かめられました。次に調べるのは、実数のときにはなかった性質です。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">周期性と写像</h2>
 
             <p>
@@ -119,6 +123,9 @@ export default function ExponentialFunction() {
             <Figure label="Figure 3.1-1" caption={<>指数関数による長方形の像。長方形 <InlineMath math="0\le x\le1,\ 0\le y\le\pi/2" /> は、第1象限にある円環 <InlineMath math="1\le|w|\le e" /> の4分の1に写る。</>}>
                 <Fig3_1_1 />
             </Figure>
+
+            <p className="leading-relaxed">複素指数関数は、横方向の移動を拡大や縮小に、縦方向の移動を回転に変えます。この対応を頭に入れておくと、対数や累乗の多価性がなぜ生じるのかも理解しやすくなります。</p>
+            <p className="leading-relaxed">ここで一度、定義と性質の関係を振り返っておきます。</p>
 
             <p>
                 本節の要点をまとめます。

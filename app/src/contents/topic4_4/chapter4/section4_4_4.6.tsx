@@ -9,6 +9,8 @@ export default function SphericalHarmonics() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">球面上の点は2つの角で指定されます。変数分離を行うと、経度の方向は三角関数になり、緯度の方向の方程式が、ルジャンドルの方程式を一般化した形になります。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">陪ルジャンドル関数</h2>
 
             <ContentBox type="definition" title="Definition 4.6-1 (陪ルジャンドル関数)">
@@ -40,6 +42,8 @@ export default function SphericalHarmonics() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">指数 <InlineMath math="m" /> は、経度の方向にどれだけ振動するかを表します。次数 <InlineMath math="n" /> に対して <InlineMath math="m" /> の絶対値は <InlineMath math="n" /> を超えられません。次数を固定すると、独立な関数は有限個だけです。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">球面調和関数</h2>
             <p className="leading-relaxed">球面の点を極座標 <InlineMath math="(\theta, \varphi)" /> で表し、経度方向の <InlineMath math="e^{im\varphi}" /> と組み合わせます。</p>
@@ -100,6 +104,8 @@ export default function SphericalHarmonics() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">完全性により、球面上の2乗可積分な関数は、次数ごとの成分に分解できます。各成分は回転しても同じ次数の中にとどまるので、回転対称な問題を次数ごとに解くことができます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">加法定理</h2>
 
             <ContentBox type="theorem" title="Theorem 4.6-3 (加法定理)">
@@ -124,7 +130,7 @@ export default function SphericalHarmonics() {
             <ContentBox type="remark" title="多重極展開">
                 <p>母関数と加法定理を組み合わせると、点電荷のポテンシャル <InlineMath math="1/|x-y|" /> を、観測点の座標と電荷の座標に分離した級数で表せます。分布した電荷のポテンシャルは、全電荷、双極子、四重極と順に並ぶ項の和になります。地球の重力場や宇宙背景放射の解析でも、球面調和関数の展開が使われています。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">加法定理は、2点の間の角度だけで決まる量を、各点の関数の積に分解します。この分解は、ポテンシャルの計算などで欠かせない道具です。</p>
 
             <ContentBox type="note" title="§4.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

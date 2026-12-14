@@ -72,6 +72,8 @@ export default function CylindricalCoordinates() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">円柱座標は、直線状の導線のまわりの場や、円形の管の中の流れのように、1つの軸のまわりで同じ形をもつ問題に向いています。このような問題では未知の関数が <InlineMath math="r" /> だけに依存することが多く、偏微分の式が常微分の式に簡単化されます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">勾配と発散</h2>
 
             <p>
@@ -139,6 +141,8 @@ export default function CylindricalCoordinates() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">発散の公式の半径方向の項には、<InlineMath math="rF_r" /> という組が現れます。半径が大きいほど側面の面積が広がることを、この因子 <InlineMath math="r" /> が反映しています。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">回転とラプラシアン</h2>
 

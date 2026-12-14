@@ -7,7 +7,11 @@ export default function MittagLefflerTheorem() {
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">ワイエルシュトラスの定理は零点を指定しました。今度は極と、その近くでの発散の仕方（主要部）を指定します。ミッタク＝レフラーの定理は、そのような有理型関数がいつでも作れることを述べます。有理関数の部分分数分解の無限版です。</p>
 
+            <p className="leading-relaxed">存在定理を示したあと、具体例として三角関数の展開を導き、一般の領域の場合も扱います。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">有理関数は、部分分数に分解すれば、各極での主要部の和として書けました。極が無限個ある関数でも、同じ書き方をしたいのですが、単純に足すと収束しないことがあります。そこで補正項を引きます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">定理と証明</h2>
 
@@ -30,6 +34,8 @@ export default function MittagLefflerTheorem() {
             <ContentBox type="example" title="Example 7.4-1 (整数点の2位の極)">
                 <p><InlineMath math="b_n = n" />、主要部 <InlineMath math="1/(z-n)^2" /> の場合は補正なしで収束し、<InlineMath math="\displaystyle \sum_{n \in \mathbb{Z}} (z-n)^{-2}" /> が解である。</p>
             </ContentBox>
+            <p className="leading-relaxed">一般の定理が得られたので、最も重要な具体例に適用します。整数点に等しい形の極をもつ関数です。</p>
+
             <p className="leading-relaxed">この級数は、三角関数で表せます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.4-1 (部分分数展開)">
@@ -68,6 +74,8 @@ export default function MittagLefflerTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+            <p className="leading-relaxed">ここまでは平面全体で考えました。極の列が領域の境界にたまる場合にも、同じ問題を解くことができます。</p>
+
             <h2 className="text-2xl font-bold mt-8 mb-6">一般の領域</h2>
             <p className="leading-relaxed">ルンゲの定理を使うと、任意の領域で同じことができます。</p>
 
@@ -91,7 +99,7 @@ export default function MittagLefflerTheorem() {
             <ContentBox type="remark" title="コホモロジーの言葉">
                 <p>局所的に与えた主要部を、1つの大域的な関数にまとめる問題は、クザンの第1問題と呼ばれます。多変数では、領域の形によって解けないことがあります。この障害を測るために発展したのが層のコホモロジーです。第9章のリーマン＝ロッホの定理でも、コンパクト面の上で同じ障害が主役になります。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+            <p className="leading-relaxed">零点の指定に続いて、極と主要部の指定もできるようになりました。局所的な情報から大域的な関数を組み立てるという問題は、多変数の関数論やリーマン面でも中心的な主題です。</p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
