@@ -13,7 +13,7 @@ const topicsWithContent = new Set<string>();
 
 for (const path of Object.keys(contentModules)) {
     // パス例: ../contents/topic1_1/chapter1/section1_1_1.1.tsx
-    const match = path.match(/\/contents\/topic(\d+_\d+)\//);
+    const match = path.match(/\/contents\/topic((?:\d+|A)_\d+)\//);
     if (match) {
         // "1_1" → "1-1" に変換
         const topicId = match[1].replace('_', '-');

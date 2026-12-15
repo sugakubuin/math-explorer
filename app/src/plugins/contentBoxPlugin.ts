@@ -27,7 +27,7 @@ interface ExtractedMeta {
  */
 function parseFilePath(filePath: string): { topicId: string; chapterId: string; sectionId: string } | null {
     const normalized = filePath.replace(/\\/g, '/');
-    const match = normalized.match(/\/contents\/topic(\d+_\d+)\/chapter(\d+)\/section\d+_\d+_(\d+\.\d+)\.tsx$/);
+    const match = normalized.match(/\/contents\/topic((?:\d+|A)_\d+)\/chapter(\d+)\/section(?:\d+|A)_\d+_(\d+\.\d+)\.tsx$/);
     if (!match) return null;
     return {
         topicId: match[1].replace('_', '-'),

@@ -42,7 +42,7 @@ function headingToMathText(header: HTMLElement): string {
 const LABEL_KINDS = 'Definition|Theorem|Proposition|Lemma|Corollary|Example|Axiom';
 const LABEL_PATTERN = `(${LABEL_KINDS})\\s+(\\d+\\.\\d+-\\d+)`;
 /** ラベル直前の「2-1」「2-1 の」「2-1 線形代数学II」「2-1 線形代数学IIの」。名前は空白を含まない一塊。直前の「.」は「1.1-1」の一部なのでトピック番号にしない。 */
-const TOPIC_CITE_BEFORE_LABEL = /(?:^|[^\d.])(\d+-\d+)(?:\s+[^\sの]+)?\s*の?\s*$/;
+const TOPIC_CITE_BEFORE_LABEL = /(?:^|[^\d.A])((?:\d+|A)-\d+)(?:\s+[^\sの]+)?\s*の?\s*$/;
 const SCROLL_OFFSET = 160;
 const TERM_SKIP = '.katex, script, style, [data-search-ignore]';
 

@@ -6029,7 +6029,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["高校数学"]
+                prerequisites: ["2-1"]
             },
             {
                 id: "A-2",
