@@ -62,7 +62,7 @@ export default function RoadmapNode({ data }: RoadmapNodeProps) {
     }
 
     return (
-        <div className={`px-4 py-3 rounded-xl border-2 shadow-sm min-w-[150px] min-h-[64px] flex flex-col items-center justify-center transition-all hover:shadow-md hover:-translate-y-1 ${bgColor} ${borderColor}`}>
+        <div className={`w-fit min-w-[150px] px-4 py-3 rounded-xl border-2 shadow-sm min-h-[64px] flex flex-col items-center justify-center transition-shadow hover:shadow-md ${bgColor} ${borderColor}`}>
             {data.stage !== 'root' && (
                 <>
                     <Handle type="target" position={Position.Top} id="t-top" className="opacity-0" />
@@ -74,7 +74,7 @@ export default function RoadmapNode({ data }: RoadmapNodeProps) {
             <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full mb-1 ${badgeColor}`}>
                 {data.stage === 'root' ? '大前提' : data.id}
             </span>
-            <div className={`font-medium text-sm text-center ${textColor}`}>
+            <div className={`font-medium text-sm text-center whitespace-nowrap ${textColor}`}>
                 <MathText text={data.label} />
             </div>
 
