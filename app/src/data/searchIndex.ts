@@ -1290,6 +1290,7 @@ export const searchIndex: Record<string, string[]> = {
     ],
     "1-2|6|6.1": [
         "リーマン和",
+        "直径",
         "積分可能",
         "二重積分",
         "立体の体積",
@@ -2634,7 +2635,7 @@ export const searchIndex: Record<string, string[]> = {
         "Example 14.1-4 （階数1の行列）",
         "Proposition 14.1-1 （階数と特異値）",
         "Example 14.1-5 （階数の確認）",
-        "特異値と固有値の違い",
+        "対称でない行列での特異値と固有値",
         "§14.1 のまとめ",
         "特異値・特異ベクトル",
         "特異値と階数"
