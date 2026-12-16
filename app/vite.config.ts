@@ -42,4 +42,9 @@ const config = {
   },
 }
 
-export default defineConfig(config as UserConfig)
+export default defineConfig(({ command }) => ({
+  ...config,
+  // 本番の出力はソースマップを含まない。それでも esbuild は変換のたびにマップを作り、
+  // ビルド中ずっと保持されるので、ビルド時は作らせない（開発サーバーでは作る）。
+  esbuild: command === 'build' ? { sourcemap: false } : {},
+}) as UserConfig)
