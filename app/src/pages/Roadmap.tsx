@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/seo/SEO';
 import AdSense from '../components/ads/AdSense';
 import MathText from '../components/math/MathText';
+import { topicSlug } from '../site';
 
 const getStageTheme = (stageId: string) => {
     switch (stageId) {
@@ -144,7 +145,7 @@ export default function Roadmap() {
                             '@type': 'ListItem',
                             position: index + 1,
                             name: topic.title,
-                            url: `https://mathematics-explorer.netlify.app/roadmap/${topic.id}`,
+                            url: `https://mathematics-explorer.netlify.app/roadmap/${topicSlug(topic.id)}`,
                         })),
                 }}
             />
@@ -207,7 +208,7 @@ export default function Roadmap() {
                                         >
                                             {hasContent ? (
                                             <Link
-                                                to={`/roadmap/${topic.id}`}
+                                                to={`/roadmap/${topicSlug(topic.id)}`}
                                                 className={`group block relative overflow-hidden rounded-xl border transition-all hover:shadow-lg h-full flex flex-col ${theme.card}`}
                                             >
                                                 <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -249,7 +250,7 @@ export default function Roadmap() {
                                             </Link>
                                             ) : (
                                             <Link
-                                                to={`/roadmap/${topic.id}`}
+                                                to={`/roadmap/${topicSlug(topic.id)}`}
                                                 className={`group block relative overflow-hidden rounded-xl border transition-all hover:shadow-lg h-full flex flex-col ${theme.card}`}
                                             >
                                                 <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">

@@ -7,9 +7,11 @@ import { hasTopicContent } from '../data/contentAvailability';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 export default function ChapterPage() {
-    const { topicId, chapterId } = useParams();
+    const { topicId: slug, chapterId } = useParams();
+    const topicId = topicIdFromSlug(slug);
 
     // Find the topic and chapter
 
@@ -45,7 +47,7 @@ export default function ChapterPage() {
                 <SEO title="Chapter not found | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Chapter not found</h1>
-                    <Link to={`/roadmap/${topicId}`} className="text-primary hover:underline mt-4 inline-block">
+                    <Link to={`/roadmap/${topicSlug(topicId)}`} className="text-primary hover:underline mt-4 inline-block">
                         Return to {topic?.title || "Topic"}
                     </Link>
                 </div>
@@ -65,7 +67,7 @@ export default function ChapterPage() {
             <SEO 
                 title={`${chapter.title} | ${topic.title} | Math Explorer`} 
                 description={chapter.description || `${topic.title}の${chapter.title}について学びます。`} 
-                url={`/roadmap/${topic.id}/${chapter.id}`}
+                url={`/roadmap/${topicSlug(topic.id)}/${chapter.id}`}
                 jsonLd={{
                     '@type': 'Course',
                     name: `${topic.title} - Chapter ${chapter.id}. ${chapter.title}`,
@@ -88,7 +90,7 @@ export default function ChapterPage() {
                     <div className="flex flex-wrap items-center gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                         <Link to="/roadmap" className="hover:text-primary transition-colors whitespace-nowrap">ロードマップ</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
                         <span className="font-semibold text-slate-800 dark:text-slate-200">{chapter.id}. <MathText text={chapter.title} /></span>
                     </div>
@@ -121,7 +123,7 @@ export default function ChapterPage() {
                         <div className="flex flex-row gap-2 sm:gap-4 justify-between mb-8">
                             {prev ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${prev.id}`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${prev.id}`}
                                     className="flex-1 flex items-center p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group min-w-0"
                                 >
                                     <div className="h-8 w-8 flex-shrink-0 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mr-3 sm:mr-4">
@@ -143,7 +145,7 @@ export default function ChapterPage() {
 
                             {next ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${next.id}`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${next.id}`}
                                     className="flex-1 flex items-center justify-end p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group text-right min-w-0"
                                 >
                                     <div className="min-w-0">
@@ -170,7 +172,7 @@ export default function ChapterPage() {
                                 chapter.sections.map((section) => (
                                     <Link
                                         key={section.id}
-                                        to={`/roadmap/${topicId}/${chapterId}/${section.id}`}
+                                        to={`/roadmap/${topicSlug(topicId)}/${chapterId}/${section.id}`}
                                         className="block group"
                                     >
                                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 hover:shadow-md transition-all hover:border-blue-200 dark:hover:border-blue-800">
@@ -200,7 +202,7 @@ export default function ChapterPage() {
                         {/* Exercise Card */}
                         <div className="mt-8">
                             <Link
-                                to={`/roadmap/${topicId}/${chapterId}/exercises`}
+                                to={`/roadmap/${topicSlug(topicId)}/${chapterId}/exercises`}
                                 className="block group"
                             >
                                 <div className="bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 rounded-xl p-6 hover:shadow-md transition-all hover:border-sky-300 dark:hover:border-sky-700">

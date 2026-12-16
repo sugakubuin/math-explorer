@@ -5,6 +5,7 @@ import { roadmapData } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
+import { topicSlug } from '../site';
 
 const getTopicBadgeColor = (stageId: string) => {
     switch (stageId) {
@@ -102,7 +103,7 @@ export default function Home() {
                                                     return (
                                                     <div key={topic.id}>
                                                         <Link
-                                                            to={`/roadmap/${topic.id}`}
+                                                            to={`/roadmap/${topicSlug(topic.id)}`}
                                                             className={`group flex flex-col p-2 rounded-lg border border-white/40 bg-white/60 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-blue-300 hover:bg-white dark:bg-slate-900/60 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-600 transition-all text-left ${hasContent ? '' : 'opacity-80'}`}
                                                         >
                                                             <div className="flex items-start gap-1.5">

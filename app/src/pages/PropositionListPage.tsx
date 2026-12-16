@@ -10,6 +10,7 @@ import AdSense from '../components/ads/AdSense';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 function SectionBoxExtractor({ topicId, chapterId, sectionId, filterBorderClasses }: {
     topicId: string;
@@ -56,12 +57,12 @@ function SectionBoxExtractor({ topicId, chapterId, sectionId, filterBorderClasse
                     const linkWrapper = document.createElement('div');
                     linkWrapper.className = 'flex justify-end mt-2 mr-2';
                     const link = document.createElement('a');
-                    link.href = `/roadmap/${topicId}/${chapterId}/${sectionId}#content-box-${index}`;
+                    link.href = `/roadmap/${topicSlug(topicId)}/${chapterId}/${sectionId}#content-box-${index}`;
                     link.className = 'text-sm font-medium text-slate-500 hover:text-purple-600 dark:text-slate-400 dark:hover:text-purple-400 transition-colors flex items-center gap-1 cursor-pointer';
                     link.innerHTML = `<span>§${sectionId} で確認する</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
                     link.onclick = (e) => {
                         e.preventDefault();
-                        navigate(`/roadmap/${topicId}/${chapterId}/${sectionId}#content-box-${index}`);
+                        navigate(`/roadmap/${topicSlug(topicId)}/${chapterId}/${sectionId}#content-box-${index}`);
                     };
                     linkWrapper.appendChild(link);
                     container.appendChild(linkWrapper);
@@ -119,7 +120,8 @@ function SectionBoxExtractor({ topicId, chapterId, sectionId, filterBorderClasse
 }
 
 export default function PropositionListPage() {
-    const { topicId } = useParams();
+    const { topicId: slug } = useParams();
+    const topicId = topicIdFromSlug(slug);
 
     const topic = roadmapData
         .flatMap(stage => stage.topics)
@@ -177,7 +179,7 @@ export default function PropositionListPage() {
             <SEO
                 title={`命題一覧 | ${topic.title} | Math Explorer`}
                 description={`${topic.title}の命題一覧。全${propositions.length}件の定理・命題・補題をチャプター別に確認できます。`}
-                url={`/roadmap/${topic.id}/propositions`}
+                url={`/roadmap/${topicSlug(topic.id)}/propositions`}
             />
 
             {/* Breadcrumb */}
@@ -186,7 +188,7 @@ export default function PropositionListPage() {
                     <div className="flex flex-wrap items-center gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                         <Link to="/roadmap" className="hover:text-primary transition-colors whitespace-nowrap">ロードマップ</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
                         <span className="font-semibold text-slate-800 dark:text-slate-200">命題一覧</span>
                     </div>
@@ -284,7 +286,7 @@ export default function PropositionListPage() {
 
             {/* Floating Quiz Button */}
             <Link
-                to={`/roadmap/${topicId}/propositions/quiz`}
+                to={`/roadmap/${topicSlug(topicId)}/propositions/quiz`}
                 className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 inline-flex items-center px-6 py-3 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
                 クイズで確認

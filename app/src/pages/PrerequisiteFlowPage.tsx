@@ -20,6 +20,7 @@ import { roadmapData, getTopicById, type Topic } from '../data/roadmapData';
 import RoadmapNode from '../components/roadmap/RoadmapNode';
 import MathText from '../components/math/MathText';
 import SEO from '../components/seo/SEO';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 const nodeTypes = {
     custom: RoadmapNode,
@@ -464,7 +465,7 @@ function FlowCanvas({ targetTopic }: { targetTopic: Topic }) {
 
     const onNodeClick = (_: React.MouseEvent, node: Node) => {
         if (rootLabels.has(node.id)) return;
-        navigate(`/roadmap/${node.id}`);
+        navigate(`/roadmap/${topicSlug(node.id)}`);
     };
 
     const ready = readyTopicId === targetTopic.id;
@@ -491,7 +492,8 @@ function FlowCanvas({ targetTopic }: { targetTopic: Topic }) {
 }
 
 export default function PrerequisiteFlowPage() {
-    const { topicId } = useParams();
+    const { topicId: slug } = useParams();
+    const topicId = topicIdFromSlug(slug);
     const targetTopic = getTopicById(topicId || '');
 
     if (!targetTopic) {
@@ -513,12 +515,12 @@ export default function PrerequisiteFlowPage() {
             <SEO
                 title={`前提フロー | ${targetTopic.title} | Math Explorer`}
                 description={`${targetTopic.title}の前提科目の関係を図で示します。`}
-                url={`/roadmap/${targetTopic.id}/flow`}
+                url={`/roadmap/${topicSlug(targetTopic.id)}/flow`}
             />
             <div className="bg-white border-b border-blue-100 shadow-sm z-30 dark:bg-slate-900 dark:border-slate-800 shrink-0 relative">
                 <div className="container mx-auto px-6 md:px-8 py-4">
                     <div className="flex items-center text-sm text-slate-500 dark:text-slate-400 mb-2">
-                        <Link to={`/roadmap/${targetTopic.id}`} className="hover:text-primary transition-colors flex items-center shrink-0">
+                        <Link to={`/roadmap/${topicSlug(targetTopic.id)}`} className="hover:text-primary transition-colors flex items-center shrink-0">
                             <ChevronLeft className="h-4 w-4 mr-1" />
                             {targetTopic.id} <MathText text={targetTopic.title} />
                         </Link>

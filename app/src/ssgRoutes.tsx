@@ -18,6 +18,7 @@ import MathematicianTimelinePage from './pages/MathematicianTimelinePage';
 import NotFoundPage from './pages/NotFoundPage';
 import { roadmapData } from './data/roadmapData';
 import { hasTopicContent } from './data/contentAvailability';
+import { topicSlug } from './site';
 
 /**
  * roadmapData と contentAvailability から、静的生成するパスを作る。
@@ -28,7 +29,7 @@ function getTopicPaths(): string[] {
     return roadmapData
         .flatMap(stage => stage.topics)
         .filter(topic => hasTopicContent(topic.id))
-        .map(topic => `roadmap/${topic.id}`);
+        .map(topic => `roadmap/${topicSlug(topic.id)}`);
 }
 
 function getChapterPaths(): string[] {
@@ -36,7 +37,7 @@ function getChapterPaths(): string[] {
         .flatMap(stage => stage.topics)
         .filter(topic => hasTopicContent(topic.id))
         .flatMap(topic =>
-            topic.chapters.map(chapter => `roadmap/${topic.id}/${chapter.id}`)
+            topic.chapters.map(chapter => `roadmap/${topicSlug(topic.id)}/${chapter.id}`)
         );
 }
 
@@ -45,7 +46,7 @@ function getExercisePaths(): string[] {
         .flatMap(stage => stage.topics)
         .filter(topic => hasTopicContent(topic.id))
         .flatMap(topic =>
-            topic.chapters.map(chapter => `roadmap/${topic.id}/${chapter.id}/exercises`)
+            topic.chapters.map(chapter => `roadmap/${topicSlug(topic.id)}/${chapter.id}/exercises`)
         );
 }
 
@@ -56,7 +57,7 @@ function getSectionPaths(): string[] {
         .flatMap(topic =>
             topic.chapters.flatMap(chapter =>
                 chapter.sections.map(section =>
-                    `roadmap/${topic.id}/${chapter.id}/${section.id}`
+                    `roadmap/${topicSlug(topic.id)}/${chapter.id}/${section.id}`
                 )
             )
         );

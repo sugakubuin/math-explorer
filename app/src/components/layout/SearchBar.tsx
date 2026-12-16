@@ -6,6 +6,7 @@ import { roadmapData, getStageByTopicId } from '../../data/roadmapData';
 import { searchIndex } from '../../data/searchIndex';
 import MathText from '../math/MathText';
 import { stashFindTarget } from './searchTarget';
+import { topicSlug, topicIdFromSlug } from '../../site';
 
 const getTopicBadgeColor = (topicId: string): string => {
     const stageId = getStageByTopicId(topicId)?.id;
@@ -113,7 +114,7 @@ export default function SearchBar({
 
     const currentTopicId = useMemo(() => {
         const match = location.pathname.match(/\/roadmap\/([^/]+)/);
-        return match ? match[1] : null;
+        return match ? topicIdFromSlug(match[1]) ?? null : null;
     }, [location.pathname]);
 
     const topics = useMemo(() => {
@@ -156,7 +157,7 @@ export default function SearchBar({
     const handleSelect = useCallback(
         (r: SearchResult) => {
             const term = query.trim();
-            const path = `/roadmap/${r.topicId}/${r.chapterId}/${r.sectionId}`;
+            const path = `/roadmap/${topicSlug(r.topicId)}/${r.chapterId}/${r.sectionId}`;
             const findAt = term ? stashFindTarget(path, term) : 0;
             if (document.activeElement instanceof HTMLElement) {
                 document.activeElement.blur();

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { roadmapData } from '../src/data/roadmapData';
-import { STATIC_PUBLIC_PATHS, toCanonicalUrl } from '../src/site';
+import { STATIC_PUBLIC_PATHS, toCanonicalUrl, topicSlug } from '../src/site';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,12 +34,12 @@ function collectPaths(): string[] {
     for (const stage of roadmapData) {
         for (const topic of stage.topics) {
             if (!hasTopicContent(topic.id)) continue;
-            paths.push(`/roadmap/${topic.id}`);
+            paths.push(`/roadmap/${topicSlug(topic.id)}`);
             for (const chapter of topic.chapters) {
-                paths.push(`/roadmap/${topic.id}/${chapter.id}`);
-                paths.push(`/roadmap/${topic.id}/${chapter.id}/exercises`);
+                paths.push(`/roadmap/${topicSlug(topic.id)}/${chapter.id}`);
+                paths.push(`/roadmap/${topicSlug(topic.id)}/${chapter.id}/exercises`);
                 for (const section of chapter.sections) {
-                    paths.push(`/roadmap/${topic.id}/${chapter.id}/${section.id}`);
+                    paths.push(`/roadmap/${topicSlug(topic.id)}/${chapter.id}/${section.id}`);
                 }
             }
         }

@@ -10,6 +10,7 @@ import ContentBoxViewer from '../components/content/ContentBoxViewer';
 import SEO from '../components/seo/SEO';
 import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 const TYPE_LABELS: Record<string, { label: string; color: string }> = {
     definition: { label: 'Definition', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400' },
@@ -33,7 +34,8 @@ interface ContentQuizPageProps {
 }
 
 export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
-    const { topicId } = useParams();
+    const { topicId: slug } = useParams();
+    const topicId = topicIdFromSlug(slug);
     const [selectedChapters, setSelectedChapters] = useState<Set<string>>(new Set());
     const [isRandom, setIsRandom] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -131,7 +133,7 @@ export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
         );
     }
 
-    const listPath = `/roadmap/${topicId}/${isDefinitionMode ? 'definitions' : 'propositions'}`;
+    const listPath = `/roadmap/${topicSlug(topicId)}/${isDefinitionMode ? 'definitions' : 'propositions'}`;
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -150,7 +152,7 @@ export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
             <SEO
                 title={`${isDefinitionMode ? '定義' : '命題'}クイズ | ${topic.title} | Math Explorer`}
                 description={`${topic.title}の${isDefinitionMode ? '定義' : '命題'}クイズ。タイトルから内容を思い出しましょう。`}
-                url={`/roadmap/${topic.id}/${isDefinitionMode ? 'definitions' : 'propositions'}/quiz`}
+                url={`/roadmap/${topicSlug(topic.id)}/${isDefinitionMode ? 'definitions' : 'propositions'}/quiz`}
             />
 
             {/* Breadcrumb */}
@@ -159,7 +161,7 @@ export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
                     <div className="flex flex-wrap items-center gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                         <Link to="/roadmap" className="hover:text-primary transition-colors whitespace-nowrap">ロードマップ</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
                         <Link to={listPath} className="hover:text-primary transition-colors whitespace-nowrap">{isDefinitionMode ? '定義一覧' : '命題一覧'}</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
@@ -346,7 +348,7 @@ export default function ContentQuizPage({ mode }: ContentQuizPageProps) {
                                                     />
                                                     <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
                                                         <Link
-                                                            to={`/roadmap/${topicId}/${currentItem.chapterId}/${currentItem.sectionId}`}
+                                                            to={`/roadmap/${topicSlug(topicId)}/${currentItem.chapterId}/${currentItem.sectionId}`}
                                                             className={`inline-flex items-center gap-2 text-sm font-semibold ${isDefinitionMode ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'} hover:underline`}
                                                         >
                                                             <ExternalLink className="h-4 w-4" />

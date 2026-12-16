@@ -7,9 +7,11 @@ import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
 import SEO from '../components/seo/SEO';
 import AdSense from '../components/ads/AdSense';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 export default function TopicPage() {
-    const { topicId } = useParams();
+    const { topicId: slug } = useParams();
+    const topicId = topicIdFromSlug(slug);
 
     // Find the topic across all stages
     const topic = roadmapData
@@ -37,7 +39,7 @@ export default function TopicPage() {
             <SEO
                 title={`${topic.title} | Math Explorer`}
                 description={`${topic.title}について学ぶ。収録チャプター数: ${topic.chapters.length}`}
-                url={`/roadmap/${topic.id}`}
+                url={`/roadmap/${topicSlug(topic.id)}`}
                 jsonLd={{
                     '@type': 'Course',
                     name: topic.title,
@@ -91,7 +93,7 @@ export default function TopicPage() {
                                                 return preTopic ? (
                                                     <Link
                                                         key={preId}
-                                                        to={`/roadmap/${preId}`}
+                                                        to={`/roadmap/${topicSlug(preId)}`}
                                                         className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-600 hover:bg-blue-50 hover:text-primary hover:border-blue-200 transition-colors shadow-sm"
                                                     >
                                                         <span className="opacity-50 mr-2 border-r border-slate-200 pr-2">{preTopic.id}</span>
@@ -105,7 +107,7 @@ export default function TopicPage() {
                                             })}
                                         </div>
                                         <Link
-                                            to={`/roadmap/${topic.id}/flow`}
+                                            to={`/roadmap/${topicSlug(topic.id)}/flow`}
                                             className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline transition-colors"
                                         >
                                             <GitBranch className="w-4 h-4 mr-1.5" />
@@ -200,7 +202,7 @@ export default function TopicPage() {
                                 )}
                                 {hasContent ? (
                                     <Link
-                                        to={`/roadmap/${topic.id}/${chapter.id}`}
+                                        to={`/roadmap/${topicSlug(topic.id)}/${chapter.id}`}
                                         className="group block bg-white rounded-xl border border-blue-100 p-6 shadow-sm hover:shadow-md hover:border-blue-300 transition-all dark:bg-slate-900 dark:border-slate-800"
                                     >
                                         <div className="flex items-center gap-4">
@@ -264,7 +266,7 @@ export default function TopicPage() {
                     {hasContent && (
                         <div id="topic-list-nav" className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <Link
-                                to={`/roadmap/${topic.id}/definitions`}
+                                to={`/roadmap/${topicSlug(topic.id)}/definitions`}
                                 className="group block"
                             >
                                 <div className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/50 rounded-xl p-6 hover:shadow-md transition-all hover:border-blue-300 dark:hover:border-blue-700">
@@ -285,7 +287,7 @@ export default function TopicPage() {
                                 </div>
                             </Link>
                             <Link
-                                to={`/roadmap/${topic.id}/propositions`}
+                                to={`/roadmap/${topicSlug(topic.id)}/propositions`}
                                 className="group block"
                             >
                                 <div className="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800/50 rounded-xl p-6 hover:shadow-md transition-all hover:border-purple-300 dark:hover:border-purple-700">

@@ -11,6 +11,7 @@ import MathText from '../components/math/MathText';
 import TopicIdCard from '../components/topic/TopicIdCard';
 import { clearFindTarget, peekFindTarget } from '../components/layout/searchTarget';
 import allContentBoxData from 'virtual:content-box-data';
+import { topicSlug, topicIdFromSlug } from '../site';
 // Dynamic Import Loading Strategy will handle routing components based on IDs.
 
 /** h2 の表示内容を、$...$ 付きの文字列に戻す。KaTeX の HTML を目次へコピーすると MathML 側の TeX がそのまま出ることがある。 */
@@ -277,7 +278,7 @@ export function linkContentLabels(
                     scrollToElement(onPage.element);
                 });
             } else if (elsewhere) {
-                const href = `/roadmap/${targetTopic}/${elsewhere.chapterId}/${elsewhere.sectionId}#${elsewhere.anchorId}`;
+                const href = `/roadmap/${topicSlug(targetTopic)}/${elsewhere.chapterId}/${elsewhere.sectionId}#${elsewhere.anchorId}`;
                 link.href = href;
                 link.addEventListener('click', (event) => {
                     event.preventDefault();
@@ -323,7 +324,8 @@ export function useContentLabelLinks(
 }
 
 export default function SectionPage() {
-    const { topicId, chapterId, sectionId } = useParams();
+    const { topicId: slug, chapterId, sectionId } = useParams();
+    const topicId = topicIdFromSlug(slug);
     const navigate = useNavigate();
     const location = useLocation();
     const findRequest = location.state as { findTerm?: string; findAt?: number } | null;
@@ -549,7 +551,7 @@ export default function SectionPage() {
                 <SEO title="セクションが見つかりません | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Section not found</h1>
-                    <Link to={`/roadmap/${topicId}/${chapterId}`} className="text-primary hover:underline mt-4 inline-block">
+                    <Link to={`/roadmap/${topicSlug(topicId)}/${chapterId}`} className="text-primary hover:underline mt-4 inline-block">
                         Return to <MathText text={chapter?.title || "Chapter"} />
                     </Link>
                 </div>
@@ -588,7 +590,7 @@ export default function SectionPage() {
             <SEO 
                 title={`${section.title} | ${topic.title} | Math Explorer`} 
                 description={section.description || `${topic.title}の「${section.title}」に関する内容です。`} 
-                url={`/roadmap/${topic.id}/${chapter.id}/${section.id}`} 
+                url={`/roadmap/${topicSlug(topic.id)}/${chapter.id}/${section.id}`} 
                 type="article"
                 jsonLd={{
                     '@type': 'LearningResource',
@@ -598,7 +600,7 @@ export default function SectionPage() {
                     isPartOf: {
                         '@type': 'Course',
                         name: topic.title,
-                        url: `https://mathematics-explorer.netlify.app/roadmap/${topic.id}`,
+                        url: `https://mathematics-explorer.netlify.app/roadmap/${topicSlug(topic.id)}`,
                     },
                     provider: {
                         '@type': 'Organization',
@@ -613,9 +615,9 @@ export default function SectionPage() {
                     <div className="flex flex-wrap items-center gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                         <Link to="/roadmap" className="hover:text-primary transition-colors whitespace-nowrap">ロードマップ</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}/${chapterId}`} className="hover:text-primary transition-colors whitespace-nowrap">{chapter.id}. <MathText text={chapter.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}/${chapterId}`} className="hover:text-primary transition-colors whitespace-nowrap">{chapter.id}. <MathText text={chapter.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
                         <span className="font-semibold text-slate-800 dark:text-slate-200">§{section.id} <MathText text={section.title} /></span>
                     </div>
@@ -656,7 +658,7 @@ export default function SectionPage() {
                             <div className="flex flex-row gap-2 sm:gap-4 justify-between mb-8">
                                 {prev ? (
                                     <Link
-                                        to={`/roadmap/${topicId}/${prev.chapterId}/${prev.section.id}`}
+                                        to={`/roadmap/${topicSlug(topicId)}/${prev.chapterId}/${prev.section.id}`}
                                         className="flex-1 flex items-center p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group min-w-0"
                                     >
                                         <div className="h-8 w-8 flex-shrink-0 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mr-3 sm:mr-4">
@@ -675,7 +677,7 @@ export default function SectionPage() {
 
                                 {next ? (
                                     <Link
-                                        to={`/roadmap/${topicId}/${next.chapterId}/${next.section.id}`}
+                                        to={`/roadmap/${topicSlug(topicId)}/${next.chapterId}/${next.section.id}`}
                                         className="flex-1 flex items-center justify-end p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group text-right min-w-0"
                                     >
                                         <div className="min-w-0">
@@ -761,7 +763,7 @@ export default function SectionPage() {
                         <div className="flex flex-row gap-2 sm:gap-4 justify-between mt-12">
                             {prev ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${prev.chapterId}/${prev.section.id}`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${prev.chapterId}/${prev.section.id}`}
                                     className="flex-1 flex items-center p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group min-w-0"
                                 >
                                     <div className="h-8 w-8 flex-shrink-0 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mr-3 sm:mr-4">
@@ -780,7 +782,7 @@ export default function SectionPage() {
 
                             {next ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${next.chapterId}/${next.section.id}`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${next.chapterId}/${next.section.id}`}
                                     className="flex-1 flex items-center justify-end p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group text-right min-w-0"
                                 >
                                     <div className="min-w-0">

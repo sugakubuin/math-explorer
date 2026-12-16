@@ -8,9 +8,11 @@ import { getTopicById } from '../data/roadmapData';
 import { hasTopicContent } from '../data/contentAvailability';
 import TopicIdCard from '../components/topic/TopicIdCard';
 import { useContentLabelLinks } from './SectionPage';
+import { topicSlug, topicIdFromSlug } from '../site';
 
 export default function ExercisePage() {
-    const { topicId, chapterId } = useParams();
+    const { topicId: slug, chapterId } = useParams();
+    const topicId = topicIdFromSlug(slug);
 
     const topic = getTopicById(topicId || '');
     const chapter = topic?.chapters.find(c => c.id === chapterId);
@@ -32,7 +34,7 @@ export default function ExercisePage() {
                 <SEO title="演習問題が見つかりません | Math Explorer" noindex />
                 <div className="text-center">
                     <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Chapter not found</h1>
-                    <Link to={`/roadmap/${topicId}`} className="text-primary hover:underline mt-4 inline-block">
+                    <Link to={`/roadmap/${topicSlug(topicId)}`} className="text-primary hover:underline mt-4 inline-block">
                         Return to Topic
                     </Link>
                 </div>
@@ -70,7 +72,7 @@ export default function ExercisePage() {
             <SEO
                 title={`演習問題 | ${chapter.title} | Math Explorer`}
                 description={`${topic.title}「${chapter.title}」の演習問題。確認問題・基本問題・発展問題の3段階で理解度を確認します。`}
-                url={`/roadmap/${topic.id}/${chapter.id}/exercises`}
+                url={`/roadmap/${topicSlug(topic.id)}/${chapter.id}/exercises`}
                 jsonLd={{
                     '@type': 'LearningResource',
                     name: `演習問題 - ${chapter.title}`,
@@ -79,7 +81,7 @@ export default function ExercisePage() {
                     isPartOf: {
                         '@type': 'Course',
                         name: topic.title,
-                        url: `https://mathematics-explorer.netlify.app/roadmap/${topic.id}`,
+                        url: `https://mathematics-explorer.netlify.app/roadmap/${topicSlug(topic.id)}`,
                     },
                     provider: {
                         '@type': 'Organization',
@@ -94,9 +96,9 @@ export default function ExercisePage() {
                     <div className="flex flex-wrap items-center gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                         <Link to="/roadmap" className="hover:text-primary transition-colors whitespace-nowrap">ロードマップ</Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}`} className="hover:text-primary transition-colors whitespace-nowrap">{topic.id} <MathText text={topic.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
-                        <Link to={`/roadmap/${topicId}/${chapterId}`} className="hover:text-primary transition-colors whitespace-nowrap">{chapter.id}. <MathText text={chapter.title} /></Link>
+                        <Link to={`/roadmap/${topicSlug(topicId)}/${chapterId}`} className="hover:text-primary transition-colors whitespace-nowrap">{chapter.id}. <MathText text={chapter.title} /></Link>
                         <ChevronRight className="h-4 w-4 mx-1 md:mx-2 shrink-0" />
                         <span className="font-semibold text-slate-800 dark:text-slate-200">演習問題</span>
                     </div>
@@ -137,7 +139,7 @@ export default function ExercisePage() {
                         <div className="flex flex-row gap-2 sm:gap-4 justify-between mb-10">
                             {prevChapter ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${prevChapter.id}/exercises`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${prevChapter.id}/exercises`}
                                     className="flex-1 flex items-center p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group min-w-0"
                                 >
                                     <div className="h-8 w-8 flex-shrink-0 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mr-3 sm:mr-4">
@@ -156,7 +158,7 @@ export default function ExercisePage() {
 
                             {nextChapter ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${nextChapter.id}/exercises`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${nextChapter.id}/exercises`}
                                     className="flex-1 flex items-center justify-end p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group text-right min-w-0"
                                 >
                                     <div className="min-w-0">
@@ -206,7 +208,7 @@ export default function ExercisePage() {
                         <div className="flex flex-row gap-2 sm:gap-4 justify-between mt-12">
                             {prevChapter ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${prevChapter.id}/exercises`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${prevChapter.id}/exercises`}
                                     className="flex-1 flex items-center p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group min-w-0"
                                 >
                                     <div className="h-8 w-8 flex-shrink-0 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mr-3 sm:mr-4">
@@ -225,7 +227,7 @@ export default function ExercisePage() {
 
                             {nextChapter ? (
                                 <Link
-                                    to={`/roadmap/${topicId}/${nextChapter.id}/exercises`}
+                                    to={`/roadmap/${topicSlug(topicId)}/${nextChapter.id}/exercises`}
                                     className="flex-1 flex items-center justify-end p-3 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-800 shadow-sm hover:shadow-md transition-all group text-right min-w-0"
                                 >
                                     <div className="min-w-0">
