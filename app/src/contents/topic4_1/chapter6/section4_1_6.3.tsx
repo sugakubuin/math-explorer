@@ -10,7 +10,7 @@ export default function HilbertSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ヒルベルト空間の定義</h2>
-            <p className="leading-relaxed">極限操作を自由に行うために、完備性を要求します。</p>
+            <p className="leading-relaxed">極限操作を自由に行うために、完備性を要求します。完備とは、コーシー列が必ず空間の中に極限をもつことでした。近似の列を作って極限をとる議論（次章の射影定理の証明や、無限級数の和）は、この性質がないと、空間の外に出てしまうことがあります。</p>
 
             <ContentBox type="definition" title="Definition 6.3-1 (ヒルベルト空間)">
                 <p>内積が定めるノルムに関して完備な内積空間を<b>ヒルベルト空間（Hilbert space）</b>という。</p>
@@ -36,7 +36,7 @@ export default function HilbertSpaces() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">具体的な完備化を思い出しておきます。</p>
+            <p className="leading-relaxed">具体的な完備化を思い出しておきます。完備化そのものは抽象的に構成されますが、関数空間では、それが具体的な空間として実現できる場合が多くあります。</p>
 
             <ContentBox type="example" title="Example 6.3-3 (連続関数の完備化)">
                 <p><InlineMath math="C[a,b]" /> に内積 <InlineMath math="\displaystyle \int_a^b f\overline{g}\,dt" /> を与えた空間は完備でなく、その完備化は <InlineMath math="L^2(a,b)" /> である（Example 2.3-2）。</p>
@@ -56,14 +56,14 @@ export default function HilbertSpaces() {
             <ContentBox type="example" title="Example 6.3-4 (折れ線は属し、段差は属さない)">
                 <p><InlineMath math="u(t) = |t|" /> は <InlineMath math="(-1,1)" /> で絶対連続で <InlineMath math="u' = \mathrm{sgn}\,t \in L^2" /> なので <InlineMath math="H^1(-1,1)" /> に属する。符号関数は不連続なので属さない。</p>
             </ContentBox>
-            <p className="leading-relaxed">この空間が完備であることを確かめます。</p>
+            <p className="leading-relaxed">この空間が完備であることを確かめます。<InlineMath math="H^1" /> のコーシー列では、関数の列 <InlineMath math="u_n" /> と導関数の列 <InlineMath math="u_n'" /> が、ともに <InlineMath math="L^2" /> のコーシー列になります。証明では、<InlineMath math="L^2" /> の完備性からそれぞれの極限をとり、2 つの極限が関数と導関数の関係を保つことを示します。</p>
 
             <ContentBox type="theorem" title="Theorem 6.3-2 (ソボレフ空間の完備性)">
                 <p><InlineMath math="(a,b)" /> を有界区間とする。<InlineMath math="H^1(a,b)" /> はヒルベルト空間である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="(u_n)" /> を <InlineMath math="H^1" /> のコーシー列とする。<InlineMath math="(u_n)" /> と <InlineMath math="(u_n')" /> は <InlineMath math="L^2" /> のコーシー列なので、<InlineMath math="u_n \to u" />、<InlineMath math="u_n' \to w" /> となる <InlineMath math="u, w \in L^2" /> がある。部分列をとれば <InlineMath math="u_{n}(c) \to u(c)" /> となる点 <InlineMath math="c" /> がある。ルベーグ版の基本定理（3-3 測度論 Theorem 6.4-2）より</p>
+                <p><InlineMath math="(u_n)" /> を <InlineMath math="H^1" /> のコーシー列とする。<InlineMath math="(u_n)" /> と <InlineMath math="(u_n')" /> は <InlineMath math="L^2" /> のコーシー列なので、<InlineMath math="u_n \to u" />、<InlineMath math="u_n' \to w" /> となる <InlineMath math="u, w \in L^2" /> がある。部分列をとれば <InlineMath math="u_{n}(c) \to u(c)" /> となる点 <InlineMath math="c" /> がある。ルベーグ版の基本定理（3-3 測度論 の Theorem 6.4-2）より</p>
                 <BlockMath math="u_n(t) = u_n(c) + \int_c^t u_n'(s)\,ds" />
                 <p>である。コーシー＝シュワルツの不等式より、積分は <InlineMath math="\displaystyle \int_c^t w" /> に <InlineMath math="t" /> について一様に収束する。よって <InlineMath math="\displaystyle u(t) = u(c) + \int_c^t w" />（a.e.）となり、右辺は絶対連続で導関数は <InlineMath math="w" /> である。したがって <InlineMath math="u \in H^1" /> で <InlineMath math="\|u_n - u\|_{H^1} \to 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

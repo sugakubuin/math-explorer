@@ -164,6 +164,11 @@ export default function DiscreteRandomVariables() {
                 <p>1 時間を <InlineMath math="n" /> 個の短い区間に分け、各区間で問い合わせが 1 件来る確率を <InlineMath math="\lambda/n" />、2 件以上来る確率は無視できるとすれば、1 時間の件数は <InlineMath math="B(n, \lambda/n)" /> に従い、<InlineMath math="n \to \infty" /> でポアソン分布になります。放射性崩壊の数、交通事故の件数、ボルトキェヴィッチが調べた馬に蹴られて死んだ兵士の数などがその例です。二項分布の極限としては、<InlineMath math="np" /> が一定のときのポアソン分布のほかに、<InlineMath math="p" /> を固定して <InlineMath math="n \to \infty" /> とするときの正規分布（Chapter 9 の中心極限定理）があります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「離散型確率変数と確率質量関数」の内容を、次にまとめます。続く §2.4 では「連続型確率変数と確率密度関数」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>離散型確率変数の分布は確率質量関数 <InlineMath math="p_X(x) = P(X = x)" /> で決まり、確率は和 <InlineMath math="\displaystyle \sum_{x \in B} p_X(x)" /> で計算される。</li>

@@ -137,9 +137,14 @@ export default function AdjointOperatorDefinition() {
 
 
             <ContentBox type="remark" title="随伴と物理量">
-                <p>量子力学における物理量は自己随伴作用素として扱われる。随伴は「転置の一般化」であり、内積を通して作用素の性質を調べる基本的な道具となる。</p>
+                <p>量子力学では、物理量（観測できる量）を自己随伴作用素で表します。随伴は「転置の一般化」であり、内積を通して作用素の性質を調べるための基本的な道具です。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節では「随伴作用素の定義」を学びました。大切な点を次に整理します。続く §10.2 では「自己随伴・歪自己随伴・ユニタリ作用素」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§10.1 のまとめ">

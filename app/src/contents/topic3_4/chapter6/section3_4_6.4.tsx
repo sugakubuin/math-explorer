@@ -134,6 +134,11 @@ export default function LaplaceODESection() {
                 <p>特性方程式を解いて一般解を作り、初期条件から定数を決めるという従来の手順と比べると、ラプラス変換では初期条件が最初から式に組み込まれ、定数を後で決める必要がありません。また、ステップ関数のような不連続な入力、遅延のある入力、§4.2 のデルタ関数（インパルス、変換は 1）による入力も、すべて同じ手順で扱えます。一方、変数係数の方程式には一般には適用できません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ODE・連立ODEへの応用」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「制御システムへの応用」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>定数係数線形 ODE の解は指数位数であり、変換は <InlineMath math="Y = (G + q)/p" />（<InlineMath math="q" /> は初期値で決まる多項式）で与えられる。</li>

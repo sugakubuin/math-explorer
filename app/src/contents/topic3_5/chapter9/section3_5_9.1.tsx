@@ -95,6 +95,11 @@ export default function WeakSolutionsIntro() {
                 <p>弱解の考え方を導関数そのものに使うと「弱導関数」が定義でき、<InlineMath math="k" /> 階までの弱導関数が 2 乗可積分な関数の空間をソボレフ空間 <InlineMath math="H^k = W^{k,2}" /> といいます。<InlineMath math="H^k" /> はヒルベルト空間で、楕円型方程式の弱解の存在はラックス＝ミルグラムの定理から保証されます。これらは関数解析で扱います。保存則の弱解（Definition 4.3-2）も同じ考え方に基づいています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「弱解の概念と動機」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「楕円型方程式の正則性」を扱います。
+            </p>
+
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>衝撃波や角のある波など、物理的に自然な解が古典解にならない場合がある。</li>

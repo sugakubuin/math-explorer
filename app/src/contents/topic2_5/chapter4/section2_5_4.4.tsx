@@ -97,6 +97,11 @@ export default function EmbeddingAndApplications() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「埋め込みと位相的不変量の応用」について見てきました。最後に、要点をまとめておきます。次の第5章では「空間の構成（部分・積・商）」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

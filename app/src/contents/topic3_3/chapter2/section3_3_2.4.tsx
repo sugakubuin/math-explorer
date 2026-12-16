@@ -148,6 +148,11 @@ export default function ConvergenceConcepts() {
                 <p>一様収束は各点収束を、各点収束は概収束を導きます。有限測度空間では、概収束は測度収束を導きます（Theorem 2.4-1）。測度収束からは、部分列の概収束が従います（Theorem 2.4-2）。第4章で導入する <InlineMath math="L^p" /> 収束は、チェビシェフの不等式により測度収束を導きます。逆向きの矢印は一般には成り立たず、Example 2.4-4（有限性の欠如）や Example 2.4-5（測度収束だが概収束しない）がその反例です。さらに §2.5 のエゴロフの定理は、有限測度空間で概収束を「ほとんど一様収束」に格上げします。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「概収束と測度収束」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §2.5 では「エゴロフの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>零集合を除いて各点収束することを概収束という。極限は a.e. の意味で一意に決まる。</li>

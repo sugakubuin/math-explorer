@@ -105,6 +105,11 @@ export default function ContinuityEquivalences() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「連続性の同値条件」の内容を、次にまとめます。続く §3.3 では「連続写像の合成と制限」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

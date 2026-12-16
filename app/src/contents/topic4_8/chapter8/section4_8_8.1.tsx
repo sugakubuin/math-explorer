@@ -48,7 +48,7 @@ export default function InvariantMeasuresAndLiouville() {
                 <p>点 <InlineMath math="x\in X" /> をとり、次の確率測度を考える。</p>
                 <BlockMath math="\mu_n = \frac1n\sum_{k=0}^{n-1}\delta_{f^k(x)}" />
                 <p><InlineMath math="C(X)" /> は可分なので、リース＝マルコフの定理とバナッハ＝アラオグルの定理により、確率測度の空間は弱*位相でコンパクトで、部分列 <InlineMath math="\mu_{n_j}\to\mu" /> がとれる。連続関数 <InlineMath math="\varphi" /> に対し、次が成り立つ。</p>
-                <BlockMath math="\Bigl|\int\varphi\circ f\,d\mu_n-\int\varphi\,d\mu_n\Bigr| = \frac1n\bigl|\varphi(f^n(x))-\varphi(x)\bigr|\le\frac{2\|\varphi\|_\infty}{n}" />
+                <BlockMath math="\begin{aligned} &\Bigl|\int\varphi\circ f\,d\mu_n-\int\varphi\,d\mu_n\Bigr| \\ &\quad = \frac1n\bigl|\varphi(f^n(x))-\varphi(x)\bigr| \\ &\quad \le \frac{2\|\varphi\|_\infty}{n} \end{aligned}" />
                 <p><InlineMath math="n = n_j\to\infty" /> とすると、<InlineMath math="\varphi\circ f" /> も連続なので、<InlineMath math="\int\varphi\circ f\,d\mu = \int\varphi\,d\mu" /> を得る。連続関数の積分が一致する2つのボレル確率測度は等しいので（リースの表現定理の一意性）、<InlineMath math="\mu\circ f^{-1} = \mu" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -120,6 +120,11 @@ export default function GramSchmidtExample() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「グラム＝シュミット法の計算例」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「QR分解」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

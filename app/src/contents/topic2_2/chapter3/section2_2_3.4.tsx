@@ -16,15 +16,19 @@ export default function TaylorExpansionApplications() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">不定形の評価</h2>
 
+            <p className="leading-relaxed">
+                ここでは、記号 <InlineMath math="o\bigl((x - a)^k\bigr)" />（スモールオー）を先取りして使います。これは、<InlineMath math="(x - a)^k" /> で割ると <InlineMath math="x \to a" /> で <InlineMath math="0" /> に収束する量を表す記号です。たとえば <InlineMath math="f(x) = c(x - a)^k + o\bigl((x - a)^k\bigr)" /> は、<InlineMath math="\dfrac{f(x) - c(x - a)^k}{(x - a)^k} \to 0" /> という意味です。この記号（ランダウの記号）は、次の §3.5 で改めて定義し、詳しく扱います。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 3.4-1 (テイラー展開を用いた不定形の極限計算)">
                 <p><InlineMath math="f" />、<InlineMath math="g" /> が <InlineMath math="a" /> の近くで <InlineMath math="f(x) = c(x - a)^k + o\bigl((x - a)^k\bigr)" />、<InlineMath math="g(x) = d(x - a)^l + o\bigl((x - a)^l\bigr)" />（<InlineMath math="c, d \neq 0" />、<InlineMath math="k, l" /> は非負整数）と書けるとき、<InlineMath math="x \to a" /> で <InlineMath math="\dfrac{f(x)}{g(x)}" /> の挙動は最低次の項の比で決まる。すなわち、<InlineMath math="k = l" /> ならば <InlineMath math="\dfrac{f}{g} \to \dfrac{c}{d}" />、<InlineMath math="k > l" /> ならば <InlineMath math="\dfrac{f}{g} \to 0" /> である（<InlineMath math="k < l" /> のときは <InlineMath math="\left|\dfrac{f}{g}\right| \to \infty" />）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="x \neq a" /> のとき</p>
-                <BlockMath math="\dfrac{f(x)}{g(x)} = (x - a)^{k-l}\dfrac{c + o(1)}{d + o(1)}" />
-                <p className="mt-2">と書ける。ここで <InlineMath math="\dfrac{c + o(1)}{d + o(1)} \to \dfrac{c}{d} \neq 0" /> である。<InlineMath math="k = l" /> なら <InlineMath math="(x - a)^{k-l} = 1" /> で極限は <InlineMath math="\dfrac{c}{d}" />、<InlineMath math="k > l" /> なら <InlineMath math="(x - a)^{k-l} \to 0" /> で極限は <InlineMath math="0" />、<InlineMath math="k < l" /> なら <InlineMath math="|x - a|^{k-l} \to \infty" /> である。</p>
-                <p className="mt-2">なお、<InlineMath math="f" /> が <InlineMath math="a" /> の近くで <InlineMath math="n + 1" /> 回連続微分可能なら、Theorem 3.1-1 より <InlineMath math="R_n(x) = \dfrac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}" /> は <InlineMath math="(x - a)^n" /> より高位の無限小（<InlineMath math="o((x - a)^n)" />）であるから、<InlineMath math="f = P_n + o((x - a)^n)" /> の形の表示が得られる。</p>
+                <p>仮定より、<InlineMath math="x \to a" /> のとき <InlineMath math="\dfrac{f(x)}{(x - a)^k} \to c" />、<InlineMath math="\dfrac{g(x)}{(x - a)^l} \to d \neq 0" /> である。したがって、<InlineMath math="a" /> の近くの <InlineMath math="x \neq a" /> では <InlineMath math="g(x) \neq 0" /> であり、</p>
+                <BlockMath math="\dfrac{f(x)}{g(x)} = (x - a)^{k-l} \cdot \dfrac{f(x)/(x - a)^k}{g(x)/(x - a)^l}" />
+                <p className="mt-2">と書ける。右辺の分数は <InlineMath math="\dfrac{c}{d} \neq 0" /> に収束する。<InlineMath math="k = l" /> なら <InlineMath math="(x - a)^{k-l} = 1" /> で極限は <InlineMath math="\dfrac{c}{d}" />、<InlineMath math="k > l" /> なら <InlineMath math="(x - a)^{k-l} \to 0" /> で極限は <InlineMath math="0" />、<InlineMath math="k < l" /> なら <InlineMath math="|x - a|^{k-l} \to \infty" /> である。</p>
+                <p className="mt-2">なお、<InlineMath math="f" /> が <InlineMath math="a" /> の近くで <InlineMath math="n + 1" /> 回連続微分可能なら、Theorem 3.1-1 より <InlineMath math="R_n(x) = \dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}" />（<InlineMath math="\xi" /> は <InlineMath math="a" /> と <InlineMath math="x" /> の間の点）は <InlineMath math="(x - a)^n" /> より高位の無限小（<InlineMath math="o((x - a)^n)" />）であるから、<InlineMath math="f = P_n + o((x - a)^n)" /> の形の表示が得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -161,6 +165,11 @@ export default function TaylorExpansionApplications() {
                 <p><InlineMath math="f(x) = e^{-1/x^2}" />（<InlineMath math="x \neq 0" />）、<InlineMath math="f(0) = 0" /> は <InlineMath math="x = 0" /> で最小値をとりますが、<InlineMath math="x = 0" /> での微分係数はすべての階数で <InlineMath math="0" /> になることが知られています。このような関数ではテイラー多項式が恒等的に <InlineMath math="0" /> になり、高階導関数による判定法はまったく役に立ちません。関数が、そのテイラー級数に一致するとは限らないという事実は、複素解析の解析関数の理論で整理されます。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節では「テイラー展開の応用」を学びました。大切な点を次に整理します。続く §3.5 では「漸近展開」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.4 のまとめ">

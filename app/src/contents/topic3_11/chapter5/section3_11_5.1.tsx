@@ -137,6 +137,11 @@ export default function SectionVectorSpaceOrientation() {
                 <p><InlineMath math="\mathbb{R}^3" /> の「右手系」「左手系」の区別は、<InlineMath math="2" /> つの向きのどちらを選ぶかということにほかなりません。数学的にはどちらを正としても対等で、どちらが右手系かを決めているのは人間の手の形という物理的な約束です。鏡に映すこと（鏡映）は向きを反転する写像なので、右手系を左手系に移します。化学では、互いに鏡像の関係にあって回転では重ね合わせられない分子を鏡像異性体（キラルな分子）といいます。これは、向きを反転する変換では移り合うが、向きを保つ変換（回転）では移り合わないことと言い換えられます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ベクトル空間の向き」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「体積形式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="2" /> つの基底は、変換行列の行列式が正のとき同じ向きであり、基底全体はちょうど <InlineMath math="2" /> つの向きの類に分かれる。</li>

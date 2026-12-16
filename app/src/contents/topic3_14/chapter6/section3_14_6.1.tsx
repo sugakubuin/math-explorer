@@ -161,6 +161,11 @@ export default function GeodesicDefinitionAndEquation() {
                 <p>Theorem 6.1-3 の逆は、一般には成り立ちません。測地線は、短い区間では、最短ですが、長くなると最短でなくなることがあります。たとえば、球面上の大円の弧は、長さが <InlineMath math="\pi r" /> を超えると、最短でなくなります（逆回りのほうが短い）。また、円柱上では、2 点を結ぶ測地線（螺旋）が、無数にあります（何周かして結ぶ）。逆に、最短曲線が存在するかどうかも、曲面に依存します。たとえば、原点を除いた平面では、原点をはさんだ 2 点を結ぶ最短曲線がありません。この問題は、§6.3 のホップ＝リノウの定理で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「測地線の定義と方程式」を学びました。大切な点を次に整理します。続く §6.2 では「測地線の例」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>測地線は <InlineMath math="D\gamma'/dt = 0" /> を満たす曲線で、等速である（Definition 6.1-1、Proposition 6.1-1）。</li>

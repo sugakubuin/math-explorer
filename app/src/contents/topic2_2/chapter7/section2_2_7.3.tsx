@@ -64,7 +64,7 @@ export default function Section2_2_7_3() {
             </ContentBox>
 
             <p>
-                複数の制約がある場合の具体例を2つ見ます。後者は、線形代数で学んだ対称行列の固有値問題が、制約付き最適化として現れる例です。
+                複数の制約がある場合の具体例を2つ見ます。後者は、線形代数学で学んだ対称行列の固有値問題が、制約付き最適化として現れる例です。
             </p>
 
             <ContentBox type="example" title="Example 7.3-1 (2つの制約をもつ問題)">
@@ -114,6 +114,11 @@ export default function Section2_2_7_3() {
             <ContentBox type="example" title="Example 7.3-3 (正則性が破れる例)">
                 <p><InlineMath math="g_1 = x^2 + y^2 - z^2" />、<InlineMath math="g_2 = z" /> とすると、<InlineMath math="S = \{g_1 = g_2 = 0\}" /> は <InlineMath math="x^2 + y^2 = 0" />、<InlineMath math="z = 0" /> より原点のみである。<InlineMath math="f = x" /> は <InlineMath math="S" /> 上で（自明に）極値をとるが、原点では <InlineMath math="\nabla g_1 = \boldsymbol{0}" />、<InlineMath math="\nabla g_2 = (0, 0, 1)" /> であるから、<InlineMath math="\nabla f = (1, 0, 0)" /> は <InlineMath math="\nabla g_1" /> と <InlineMath math="\nabla g_2" /> の線形結合では書けない。勾配が線形独立でない点では、ラグランジュ条件は必要条件にならない。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「複数制約への拡張」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「縁付きヘッセ行列と2階の条件」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.3 のまとめ">

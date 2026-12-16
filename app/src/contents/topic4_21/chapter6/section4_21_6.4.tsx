@@ -47,7 +47,7 @@ export default function GentzenConsistency() {
 
             <p className="leading-relaxed">この定理と第二不完全性定理を合わせると、順序数の限界が出ます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.4-1 (PAの証明論的順序数)">
+            <ContentBox type="corollary" title="Corollary 6.4-1 (PAの証明論的順序数)">
                 <p>PA の証明論的順序数は <InlineMath math="\varepsilon_0" /> である。</p>
             </ContentBox>
 

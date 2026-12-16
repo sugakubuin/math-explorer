@@ -125,6 +125,11 @@ export default function SectionContraction() {
                 <p>を作ります。これは座標系によらない一つの関数で、曲面の場合にはガウス曲率の <InlineMath math="2" /> 倍になります（微分幾何）。また電磁気学では、電磁場テンソル <InlineMath math="F_{\mu\nu}" /> から添字を上げた <InlineMath math="F^{\mu\nu}" /> と縮約した <InlineMath math="\displaystyle \sum_{\mu, \nu} F_{\mu\nu} F^{\mu\nu}" /> が、ローレンツ変換で不変な量になります。物理の文献では、アインシュタインの縮約記法（§2.4）により和の記号を省いて <InlineMath math="R = g^{ij} R_{ij}" /> のように書くのが普通です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「縮約（コントラクション）」の内容を、次にまとめます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>縮約 <InlineMath math="C^a_b : T^p_q(V) \to T^{p - 1}_{q - 1}(V)" /> は第 <InlineMath math="a" /> 反変因子と第 <InlineMath math="b" /> 共変因子をペアリングする線形写像で、普遍性により基底によらずに定まる。</li>

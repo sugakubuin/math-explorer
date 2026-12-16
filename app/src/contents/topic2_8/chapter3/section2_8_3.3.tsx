@@ -180,6 +180,11 @@ export default function ApplicationsOfLagrangeTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ラグランジュの定理の応用」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「指数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>位数が素数 <InlineMath math="p" /> の群は巡回群で、単位元以外の元はすべて生成元であり、部分群は自明なものだけである。</li>

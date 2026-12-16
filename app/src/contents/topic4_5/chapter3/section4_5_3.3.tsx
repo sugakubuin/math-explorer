@@ -75,7 +75,7 @@ export default function ProperConvexFunctions() {
             <ContentBox type="proposition" title="Proposition 3.3-2 (上限・和・周辺関数)">
                 <p>(1) 凸関数の族の上限は凸である。</p>
                 <p>(2) <InlineMath math="-\infty" /> をとらない凸関数の和は凸である。</p>
-                <p>(3) <InlineMath math="F(x, y)" /> が <InlineMath math="(x,y)" /> の凸関数ならば、<InlineMath math="h(x) = \inf_y F(x, y)" /> は凸である。</p>
+                <p>(3) <InlineMath math="F(x, y)" /> が <InlineMath math="(x,y)" /> の凸関数ならば、<InlineMath math="\displaystyle h(x) = \inf_y F(x, y)" /> は凸である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -89,7 +89,7 @@ export default function ProperConvexFunctions() {
             <p className="leading-relaxed">(3) の <InlineMath math="h" /> を<b>周辺関数（marginal function）</b>といいます。</p>
 
             <ContentBox type="example" title="Example 3.3-3 (距離関数)">
-                <p>凸集合 <InlineMath math="C \ne \emptyset" /> に対し、<InlineMath math="F(x, u)" /> を <InlineMath math="u \in C" /> のとき <InlineMath math="\|x - u\|" />、それ以外で <InlineMath math="+\infty" /> とする。<InlineMath math="F" /> は凸なので、距離関数 <InlineMath math="d_C(x) = \inf_u F(x,u)" /> は凸である。</p>
+                <p>凸集合 <InlineMath math="C \ne \emptyset" /> に対し、<InlineMath math="F(x, u)" /> を <InlineMath math="u \in C" /> のとき <InlineMath math="\|x - u\|" />、それ以外で <InlineMath math="+\infty" /> とする。<InlineMath math="F" /> は凸なので、距離関数 <InlineMath math="\displaystyle d_C(x) = \inf_u F(x,u)" /> は凸である。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

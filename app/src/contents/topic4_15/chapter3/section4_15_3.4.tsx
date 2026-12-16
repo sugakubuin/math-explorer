@@ -90,7 +90,7 @@ export default function Content4_15_3_4() {
 
             <p className="leading-relaxed">判定法の条件 (2) は、二重剰余類の代表ごとに確かめる必要があります。部分群が正規であれば、条件はずっと簡単になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.4-1 (正規部分群の場合)">
+            <ContentBox type="corollary" title="Corollary 3.4-1 (正規部分群の場合)">
                 <p><InlineMath math="H" /> が正規部分群ならば、<InlineMath math="\mathrm{Ind}\, W" /> が既約であることは、<InlineMath math="W" /> が既約で、すべての <InlineMath math="x \notin H" /> に対して <InlineMath math="W^x \not\cong W" /> であることと同値である。</p>
             </ContentBox>
 

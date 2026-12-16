@@ -106,6 +106,11 @@ export default function FundamentalTheoremOfCoveringSpaces() {
                 <p>Theorem 7.3-1 と Corollary 7.3-1 は、体論のガロア理論の基本定理とよく似ています。底空間 <InlineMath math="X" /> が基礎体、普遍被覆空間が体の分離閉包、被覆変換群 <InlineMath math="\pi_1(X)" /> が絶対ガロア群、被覆空間が中間体、被覆の葉の数が拡大次数、正規被覆がガロア拡大に対応します。この類似は、代数幾何学の étale 基本群で、厳密な形になります。また、基本群が非可換でも、この対応は成り立ち、被覆空間の理論は、群論の部分群の構造を、位相的に実現する道具となります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「被覆空間の基本定理」の説明を終えます。最後に、この節の要点を振り返っておきます。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="G = \pi_1(X, x_0)" /> は、普遍被覆空間に、単純推移的に作用する（Lemma 7.3-1）。</li>

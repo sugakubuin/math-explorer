@@ -85,8 +85,13 @@ export default function VanKampenTheorem() {
             </p>
 
             <ContentBox type="remark" title="定理の適用範囲に関する注意">
-                <p>定理の仮定のうち、<InlineMath math="U \cap V" /> が弧状連結であることは、本質的です。たとえば円周 <InlineMath math="S^1" /> を 2 つの開弧 <InlineMath math="U, V" /> の和として表すと、<InlineMath math="U \cap V" /> は 2 つの成分をもち、この定理は使えません（実際、<InlineMath math="U, V" /> はともに単連結ですが、<InlineMath math="\pi_1(S^1) = \mathbb{Z}" /> は自明ではありません）。共通部分が非連結な場合は、複数の基点を用いる基本亜群（fundamental groupoid）の言葉を使う、一般化されたファン・カンペンの定理が必要になります。また、共通部分が単連結ならば、基本群は自由積になるので、計算が特に簡単になります（Corollary 4.2-1）。</p>
+                <p>定理の仮定のうち、<InlineMath math="U \cap V" /> が弧状連結であることは、本質的です。たとえば円周 <InlineMath math="S^1" /> を 2 つの開弧 <InlineMath math="U, V" /> の和として表すと、<InlineMath math="U \cap V" /> は 2 つの成分をもち、この定理は使えません（実際、<InlineMath math="U, V" /> はともに単連結ですが、<InlineMath math="\pi_1(S^1) = \mathbb{Z}" /> は自明ではありません）。共通部分が非連結な場合は、複数の基点を用いる基本亜群（きほんあぐん、fundamental groupoid）の言葉を使う、一般化されたファン・カンペンの定理が必要になります。また、共通部分が単連結ならば、基本群は自由積になるので、計算が特に簡単になります（Corollary 4.2-1）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「ファン・カンペンの定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「胞体の接着」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

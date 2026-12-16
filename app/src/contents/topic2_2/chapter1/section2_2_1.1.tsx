@@ -56,7 +56,7 @@ export default function EpsilonDeltaLimitDefinition() {
                 </p>
             </ContentBox>
 
-            <Figure label="Figure 1.1-1" caption={<><InlineMath math="\lim_{x\to 3}(2x+1)=7" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" />。<InlineMath math="\varepsilon=1" /> のとき <InlineMath math="\delta=1/2" /> とすると、グラフは <InlineMath math="7" /> の <InlineMath math="\varepsilon" /> 近傍の帯に入る。</>}>
+            <Figure label="Figure 1.1-1" caption={<><InlineMath math="\displaystyle \lim_{x\to 3}(2x+1)=7" /> の <InlineMath math="\varepsilon" />-<InlineMath math="\delta" />。<InlineMath math="\varepsilon=1" /> のとき <InlineMath math="\delta=1/2" /> とすると、グラフは <InlineMath math="7" /> の <InlineMath math="\varepsilon" /> 近傍の帯に入る。</>}>
                 <Fig1_1_1 />
             </Figure>
 
@@ -219,6 +219,11 @@ export default function EpsilonDeltaLimitDefinition() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                以上で「<InlineMath math="\varepsilon" />-<InlineMath math="\delta" />による極限の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「極限の一意性と極限の計算規則」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§1.1 のまとめ">

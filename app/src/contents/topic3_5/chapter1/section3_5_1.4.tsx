@@ -168,6 +168,11 @@ export default function BesselEquationsAndFunctions() {
                 <p>半径 1 の円形の膜（太鼓）の縁を固定した振動では、円対称なモードの形は <InlineMath math="J_0(j_{0,k}r)" />、固有振動数は零点 <InlineMath math="j_{0,k}" /> に比例します。零点の比 <InlineMath math="5.520/2.405 \approx 2.30" /> は整数ではないので、太鼓の倍音は弦の倍音（整数比、§6.3）と違って調和しません。円柱の熱伝導や電磁波の導波管でも、同じ関数が固有関数として現れます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ベッセル方程式とベッセル関数」の内容を、次にまとめます。続く §1.5 では「ルジャンドル方程式とルジャンドル多項式」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ベッセル方程式 <InlineMath math="x^2y'' + xy' + (x^2 - \nu^2)y = 0" /> の指標は <InlineMath math="\pm\nu" /> である。</li>

@@ -31,7 +31,7 @@ export default function EgorovsTheorem() {
                 <p>となる <InlineMath math="n_k" /> を選び、<InlineMath math="\displaystyle E = \bigcup_k E_{n_k, k}" /> とおく。劣加法性より <InlineMath math="\displaystyle \mu(E) < \sum_k \delta / 2^k = \delta" /> である。</p>
                 <p><InlineMath math="x \in X \setminus E" /> ならば、すべての <InlineMath math="k" /> について <InlineMath math="x \notin E_{n_k, k}" /> なので、</p>
                 <BlockMath math="m \ge n_k \implies |f_m(x) - f(x)| < \frac{1}{k}" />
-                <p>である。<InlineMath math="n_k" /> は <InlineMath math="x" /> によらないので、<InlineMath math="\sup_{x \in X \setminus E} |f_m(x) - f(x)| \le 1/k" />（<InlineMath math="m \ge n_k" />）であり、<InlineMath math="X \setminus E" /> 上で一様収束する。</p>
+                <p>である。<InlineMath math="n_k" /> は <InlineMath math="x" /> によらないので、<InlineMath math="\displaystyle \sup_{x \in X \setminus E} |f_m(x) - f(x)| \le 1/k" />（<InlineMath math="m \ge n_k" />）であり、<InlineMath math="X \setminus E" /> 上で一様収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -112,6 +112,11 @@ export default function EgorovsTheorem() {
                 <p>(3) 収束する可測関数列は、ほぼ一様収束する（エゴロフの定理）。</p>
                 <p>「ほぼ」はいずれも「測度の小さい集合を除けば」という意味です。この3原理を意識すると、測度論の多くの証明は「まず区間・連続関数・一様収束で示し、誤差が小さいことを確かめる」という流れで理解できます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「エゴロフの定理」を学びました。大切な点を次に整理します。続く §2.6 では「ルジンの定理」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

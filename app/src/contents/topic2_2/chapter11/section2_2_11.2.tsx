@@ -26,7 +26,7 @@ export default function Section2_2_11_2() {
                 </p>
                 <BlockMath math="L(\Delta) = \sum_{i=1}^N \|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\|" />
                 <p className="mt-2">
-                    を考える。分割の最大幅 <InlineMath math="|\Delta| = \max_i (t_i - t_{i-1})" /> を <InlineMath math="0" /> に近づけたときの極限が存在するとき、その極限値 <InlineMath math="L" /> を曲線の<b>弧長</b>（Arc length）という。
+                    を考える。分割の最大幅 <InlineMath math="\displaystyle |\Delta| = \max_i (t_i - t_{i-1})" /> を <InlineMath math="0" /> に近づけたときの極限が存在するとき、その極限値 <InlineMath math="L" /> を曲線の<b>弧長</b>（Arc length）という。
                 </p>
             </ContentBox>
 
@@ -126,6 +126,11 @@ export default function Section2_2_11_2() {
                     となり、これは<strong>第2種完全楕円積分</strong>と呼ばれる特殊関数になり、サインやコサインなどの初等関数で表すことはできません（楕円積分の名前の由来です）。多くの弧長計算は数値積分に頼ることになります。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「曲線の弧長の計算」の内容を、次にまとめます。続く §11.3 では「パラメータ曲面と面積要素」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.2 のまとめ">

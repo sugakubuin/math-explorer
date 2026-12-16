@@ -55,7 +55,7 @@ export default function RayleighQuotientMinimax() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">固有ベクトルを知らなくても比較ができる点が、この原理の強みです。</p>
+            <p className="leading-relaxed">固有ベクトルを知らなくても比較ができる点が、この原理の強みです。その応用として、行列に小さな変化を加えたとき、固有値がどれだけ動くかを評価できます。もとの行列に加える小さな変化を<strong>摂動</strong>（せつどう）といいます。</p>
 
             <ContentBox type="corollary" title="Corollary 11.5-1 (ワイルの摂動不等式)">
                 <p><InlineMath math="B" /> もエルミート行列とし、<InlineMath math="E = B - A" /> の固有値がすべて <InlineMath math="[-\delta, \delta]" /> にあるとする。<InlineMath math="B" /> の <InlineMath math="k" /> 番目に大きい固有値を <InlineMath math="\mu_k" /> とすると、次が成り立つ。</p>

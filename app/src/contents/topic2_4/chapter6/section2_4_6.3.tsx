@@ -70,6 +70,11 @@ export default function WellOrderingTheorem() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                この節で扱った「整列定理」の内容を、次にまとめます。続く §6.4 では「3命題の同値性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -21,7 +21,7 @@ export default function SpectrumProperties() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="|\lambda| > \|T\|" /> ならば <InlineMath math="T - \lambda = -\lambda(I - T/\lambda)" /> はノイマン級数で可逆である。また <InlineMath math="\rho(T)" /> は開なので、<InlineMath math="\sigma(T)" /> は有界閉集合である。空でないことを示す。<InlineMath math="\sigma(T) = \varnothing" /> とすると、任意の <InlineMath math="\varphi \in B(X)^\ast" /> に対し <InlineMath math="h(\lambda) = \varphi(R(\lambda))" /> は整関数である（Theorem 10.1-2）。<InlineMath math="|\lambda| > \|T\|" /> では</p>
                 <BlockMath math="\|R(\lambda)\| \le \frac{1}{|\lambda| - \|T\|}" />
-                <p>なので <InlineMath math="h" /> は有界で、無限遠で <InlineMath math="0" /> に収束する。リウヴィルの定理（3-2 複素解析I Theorem 5.2-2）より <InlineMath math="h = 0" /> である。<InlineMath math="\varphi" /> は任意なので <InlineMath math="R(\lambda) = 0" /> となり、可逆性に反する。</p>
+                <p>なので <InlineMath math="h" /> は有界で、無限遠で <InlineMath math="0" /> に収束する。リウヴィルの定理（3-2 複素解析I の Theorem 5.2-2）より <InlineMath math="h = 0" /> である。<InlineMath math="\varphi" /> は任意なので <InlineMath math="R(\lambda) = 0" /> となり、可逆性に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -68,7 +68,7 @@ export default function SpectrumProperties() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\lambda \in \sigma(T)" /> ならば Lemma 10.2-1 より <InlineMath math="\lambda^n \in \sigma(T^n)" /> なので <InlineMath math="|\lambda|^n \le \|T^n\|" /> である。よって <InlineMath math="\displaystyle r(T) \le \liminf\|T^n\|^{1/n}" /> となる。</p>
-                <p>次に <InlineMath math="\varphi \in B(X)^\ast" /> をとる。<InlineMath math="|\lambda| > \|T\|" /> では <InlineMath math="\displaystyle \varphi(R(\lambda)) = -\sum_n \varphi(T^n)/\lambda^{n+1}" /> である。左辺は <InlineMath math="|\lambda| > r(T)" /> で正則なので、ローラン展開の一意性（3-2 複素解析I Theorem 6.1-1）により、この級数は <InlineMath math="|\lambda| > r(T)" /> で収束する。とくに <InlineMath math="\varphi(T^n/\lambda^{n+1}) \to 0" /> である。一様有界性原理（Corollary 4.3-2）より <InlineMath math="\|T^n\| \le C|\lambda|^{n+1}" /> となる定数 <InlineMath math="C" /> があるので、<InlineMath math="\displaystyle \limsup\|T^n\|^{1/n} \le |\lambda|" /> である。<InlineMath math="|\lambda| > r(T)" /> は任意なので、主張を得る。</p>
+                <p>次に <InlineMath math="\varphi \in B(X)^\ast" /> をとる。<InlineMath math="|\lambda| > \|T\|" /> では <InlineMath math="\displaystyle \varphi(R(\lambda)) = -\sum_n \varphi(T^n)/\lambda^{n+1}" /> である。左辺は <InlineMath math="|\lambda| > r(T)" /> で正則なので、ローラン展開の一意性（3-2 複素解析I の Theorem 6.1-1）により、この級数は <InlineMath math="|\lambda| > r(T)" /> で収束する。とくに <InlineMath math="\varphi(T^n/\lambda^{n+1}) \to 0" /> である。一様有界性原理（Corollary 4.3-2）より <InlineMath math="\|T^n\| \le C|\lambda|^{n+1}" /> となる定数 <InlineMath math="C" /> があるので、<InlineMath math="\displaystyle \limsup\|T^n\|^{1/n} \le |\lambda|" /> である。<InlineMath math="|\lambda| > r(T)" /> は任意なので、主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -115,7 +115,7 @@ export default function SpectrumProperties() {
             <p className="leading-relaxed">自己共役作用素では、スペクトルの両端が2次形式の下限と上限になります。</p>
 
             <ContentBox type="theorem" title="Theorem 10.2-4 (自己共役作用素のスペクトルの位置)">
-                <p><InlineMath math="A" /> を自己共役作用素とし、<InlineMath math="m = \inf_{\|x\|=1}\langle Ax,x\rangle" />、<InlineMath math="\displaystyle M = \sup_{\|x\|=1}\langle Ax,x\rangle" /> とする。このとき</p>
+                <p><InlineMath math="A" /> を自己共役作用素とし、<InlineMath math="\displaystyle m = \inf_{\|x\|=1}\langle Ax,x\rangle" />、<InlineMath math="\displaystyle M = \sup_{\|x\|=1}\langle Ax,x\rangle" /> とする。このとき</p>
                 <BlockMath math="\sigma(A) \subset [m, M]" />
                 <p>であり、<InlineMath math="m, M \in \sigma(A)" /> である。</p>
             </ContentBox>

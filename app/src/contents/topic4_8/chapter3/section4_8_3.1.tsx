@@ -49,7 +49,7 @@ export default function LinearSystemsReorganized() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-2 (2次元の分類)">
-                <p>2次元で、固有値が <InlineMath math="\lambda_1,\lambda_2" /> の双曲型の行列は、次の3つに分かれる。両方の実部が負なら <InlineMath math="E^s = \mathbb{R}^2" />（沈点・安定結節点または安定渦状点）、両方が正なら <InlineMath math="E^u = \mathbb{R}^2" />（湧点）、実部が異符号なら <InlineMath math="\dim E^s = \dim E^u = 1" />（鞍点）である。たとえば <InlineMath math="A = \mathrm{diag}(-1,1)" /> は鞍点で、<InlineMath math="E^s = \mathrm{span}\{e_1\}" />、<InlineMath math="E^u = \mathrm{span}\{e_2\}" /> である。</p>
+                <p>2次元で、固有値が <InlineMath math="\lambda_1,\lambda_2" /> の双曲型の行列は、次の3つに分かれる。両方の実部が負なら <InlineMath math="E^s = \mathbb{R}^2" />（沈点（ちんてん）・安定結節点または安定渦状点）、両方が正なら <InlineMath math="E^u = \mathbb{R}^2" />（湧点、ゆうてん）、実部が異符号なら <InlineMath math="\dim E^s = \dim E^u = 1" />（鞍点）である。たとえば <InlineMath math="A = \mathrm{diag}(-1,1)" /> は鞍点で、<InlineMath math="E^s = \mathrm{span}\{e_1\}" />、<InlineMath math="E^u = \mathrm{span}\{e_2\}" /> である。</p>
             </ContentBox>
 
             <Figure label="Figure 3.1-1" caption={<>2 次元の双曲型線形系の相図。</>}>

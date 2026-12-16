@@ -30,7 +30,7 @@ export default function RieszRepresentation() {
             </ContentBox>
             <p className="leading-relaxed">対応 <InlineMath math="y \mapsto \varphi_y = \langle \cdot, y\rangle" /> は <InlineMath math="H" /> から <InlineMath math="H^\ast" /> への全単射な等長写像ですが、<InlineMath math="\varphi_{\alpha y} = \overline{\alpha}\varphi_y" /> なので共役線形です。実の場合は線形な同型になります。</p>
 
-            <ContentBox type="example" title="Example 7.5-1 (L²上の汎関数)">
+            <ContentBox type="example" title={<span>Example 7.5-1 (<InlineMath math="L^2" /> 上の汎関数)</span>}>
                 <p><InlineMath math="L^2(0,1)" /> 上の <InlineMath math="\displaystyle \varphi(f) = \int_0^{1/2} f\,dt" /> は、<InlineMath math="g = 1_{(0,1/2)}" /> との内積であり、<InlineMath math="\|\varphi\| = \|g\| = 1/\sqrt{2}" /> である。</p>
             </ContentBox>
             <p className="leading-relaxed">表現できるのは有界な汎関数に限ります。次の例は、定義域の取り方で有界性が変わることを示します。</p>

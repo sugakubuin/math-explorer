@@ -23,7 +23,7 @@ export default function Exercises1_2_Chapter2() {
                     <p>微分可能性と連続性の関係について成り立つ定理を述べよ。また、その逆が成り立たない例を挙げよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f" /> が <InlineMath math="x = a" /> で微分可能ならば、<InlineMath math="f" /> は <InlineMath math="x = a" /> で連続である（Theorem 2.1-1）。</p>
-                        <p className="mt-2">逆は成り立たない。<InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で連続だが、差分商 <InlineMath math="\frac{|h|}{h}" /> は <InlineMath math="h \to 0+" /> で <InlineMath math="1" />、<InlineMath math="h \to 0-" /> で <InlineMath math="-1" /> に近づくので極限をもたず、<InlineMath math="x = 0" /> で微分可能でない（Example 2.1-2）。</p>
+                        <p className="mt-2">逆は成り立たない。<InlineMath math="f(x) = |x|" /> は <InlineMath math="x = 0" /> で連続だが、差分商 <InlineMath math="\frac{|h|}{h}" /> は <InlineMath math="h \to 0+" /> で <InlineMath math="1" />、<InlineMath math="h \to 0-" /> で <InlineMath math="-1" /> に近づくので極限をもたず、<InlineMath math="x = 0" /> で微分可能でない（Example 2.1-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -87,7 +87,7 @@ export default function Exercises1_2_Chapter2() {
                         <p className="mt-4">(2) <InlineMath math="\infty/\infty" /> 型なので、ロピタルの定理より <InlineMath math="\displaystyle \lim_{x \to \infty} \frac{1/x}{1} = 0" /> である。</p>
                         <p className="mt-4">(3) <InlineMath math="x^x = e^{x\log x}" /> である。<InlineMath math="x\log x" /> は <InlineMath math="0 \cdot \infty" /> 型で、<InlineMath math="x\log x = \frac{\log x}{1/x}" /> と変形してロピタルの定理を使うと</p>
                         <BlockMath math="\lim_{x \to 0+} \frac{1/x}{-1/x^2} = \lim_{x \to 0+} (-x) = 0" />
-                        <p className="mt-2">である（Example 2.6-3）。指数関数は連続なので（Proposition 1.4-1）、<InlineMath math="x^x \to e^0 = 1" /> である。</p>
+                        <p className="mt-2">である（Example 2.6-4）。指数関数は連続なので（Proposition 1.4-1）、<InlineMath math="x^x \to e^0 = 1" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

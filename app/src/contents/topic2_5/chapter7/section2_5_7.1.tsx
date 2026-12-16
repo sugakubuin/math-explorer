@@ -39,14 +39,14 @@ export default function CompactnessDefinition() {
 
             <ContentBox type="example" title="Example 7.1-1 (開被覆の例)">
                 <p>
-                    実数直線 <InlineMath math="\mathbb{R}" /> において、集合 <InlineMath math="K = (0, 1)" /> を考えます。
+                    実数直線 <InlineMath math="\mathbb{R}" /> において、集合 <InlineMath math="K = (0, 1)" /> を考える。
                 </p>
                 <ul className="list-disc list-inside mt-2 ml-4">
                     <li>
-                        開集合族 <InlineMath math="\mathcal{U} = \{ (1/n, 1) \mid n = 2, 3, \dots \}" /> は <InlineMath math="K" /> の開被覆です。
+                        開集合族 <InlineMath math="\mathcal{U} = \{ (1/n, 1) \mid n = 2, 3, \dots \}" /> は <InlineMath math="K" /> の開被覆である。
                     </li>
                     <li>
-                        このとき、例えば有限個の開集合を集めた <InlineMath math="\mathcal{U}' = \{ (1/2, 1), (1/3, 1), (1/100, 1) \}" /> は <InlineMath math="K" /> の点 <InlineMath math="1/100" /> より小さい部分を覆えないため、部分被覆（有限部分被覆）にはなりません。
+                        このとき、例えば有限個の開集合を集めた <InlineMath math="\mathcal{U}' = \{ (1/2, 1), (1/3, 1), (1/100, 1) \}" /> は <InlineMath math="K" /> の点 <InlineMath math="1/100" /> より小さい部分を覆えないため、部分被覆（有限部分被覆）にはならない。
                     </li>
                 </ul>
             </ContentBox>
@@ -123,15 +123,15 @@ export default function CompactnessDefinition() {
             </p>
             <ContentBox type="example" title="Example 7.1-3 (コンパクトでない集合の例)">
                 <p>
-                    実数直線 <InlineMath math="\mathbb{R}" />（通常の位相）において、開区間 <InlineMath math="I = (0, 1)" /> はコンパクトではありません。
+                    実数直線 <InlineMath math="\mathbb{R}" />（通常の位相）において、開区間 <InlineMath math="I = (0, 1)" /> はコンパクトではない。
                 </p>
                 <p className="mt-2">
                     実際、<InlineMath math="U_n = (1/n, 1)" /> (<InlineMath math="n = 2, 3, \dots" />) という開集合族を考えると、
                     <BlockMath math="\bigcup_{n=2}^\infty U_n = (0, 1) = I" />
-                    であり、これは <InlineMath math="I" /> の開被覆です。
+                    であり、これは <InlineMath math="I" /> の開被覆である。
                     しかし、どのような有限個の <InlineMath math="U_n" /> を選んでも、それらの和集合はある <InlineMath math="N" /> に対する <InlineMath math="U_N = (1/N, 1)" /> と一致し、
-                    <InlineMath math="(0, 1/N]" /> の部分を覆うことができません。
-                    したがって、有限部分被覆が存在しない開被覆が一つ見つかったため、<InlineMath math="I" /> はコンパクトではありません。
+                    <InlineMath math="(0, 1/N]" /> の部分を覆うことができない。
+                    したがって、有限部分被覆が存在しない開被覆が一つ見つかったため、<InlineMath math="I" /> はコンパクトではない。
                 </p>
             </ContentBox>
 
@@ -185,6 +185,11 @@ export default function CompactnessDefinition() {
             <ContentBox type="example" title="Example 7.1-5 (有限交叉性によるコンパクトでないことの確認)">
                 <p><InlineMath math="X = (0, 1]" />（<InlineMath math="\mathbb{R}" /> の部分空間）において、<InlineMath math="F_n = (0, 1/n]" /> は <InlineMath math="X" /> の閉集合（<InlineMath math="X \cap [0, 1/n]" />）であり、有限交叉性をもつ（<InlineMath math="F_{n_1} \cap \dots \cap F_{n_k} = F_{\max n_i} \neq \emptyset" />）。しかし <InlineMath math="\displaystyle \bigcap_n F_n = \emptyset" /> であるから、Proposition 7.1-3 より <InlineMath math="X" /> はコンパクトでない。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「コンパクト性の定義」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「コンパクト集合の基本性質」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.1 のまとめ">

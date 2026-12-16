@@ -31,7 +31,7 @@ export default function RegularSpaces() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-1 (距離空間は正則)">
-                <p>距離空間 <InlineMath math="(X, d)" /> は正則である。<InlineMath math="F" /> を閉集合、<InlineMath math="x \notin F" /> とすると、<InlineMath math="F" /> が閉集合であるから <InlineMath math="r = d(x, F) = \inf_{y \in F} d(x, y) > 0" /> である。<InlineMath math="U = \{ z \mid d(x, z) < r/2 \}" /> と <InlineMath math="V = \{ z \mid d(z, F) < r/2 \}" /> は開集合であり、<InlineMath math="x \in U" />、<InlineMath math="F \subset V" /> である。<InlineMath math="z \in U \cap V" /> ならば、<InlineMath math="r = d(x, F) \leq d(x, z) + d(z, F) < r/2 + r/2 = r" /> となり矛盾するから、<InlineMath math="U \cap V = \emptyset" /> である。</p>
+                <p>距離空間 <InlineMath math="(X, d)" /> は正則である。<InlineMath math="F" /> を閉集合、<InlineMath math="x \notin F" /> とすると、<InlineMath math="F" /> が閉集合であるから <InlineMath math="\displaystyle r = d(x, F) = \inf_{y \in F} d(x, y) > 0" /> である。<InlineMath math="U = \{ z \mid d(x, z) < r/2 \}" /> と <InlineMath math="V = \{ z \mid d(z, F) < r/2 \}" /> は開集合であり、<InlineMath math="x \in U" />、<InlineMath math="F \subset V" /> である。<InlineMath math="z \in U \cap V" /> ならば、<InlineMath math="r = d(x, F) \leq d(x, z) + d(z, F) < r/2 + r/2 = r" /> となり矛盾するから、<InlineMath math="U \cap V = \emptyset" /> である。</p>
             </ContentBox>
 
             <p>
@@ -118,6 +118,11 @@ export default function RegularSpaces() {
             <ContentBox type="remark" title="分離公理の階層">
                 <p>分離公理は、空間の中の「点」や「閉集合」をどれだけ細かく開集合で区別できるかを測る階層をなします。T0、T1 は点の区別、T2 は点どうしの分離、T3 は点と閉集合の分離、T3.5 は連続関数による分離です。この階層は上へ行くほど強い条件になり、本節の例が示すように、逆向きの含意は一般には成り立ちません。次節では、閉集合どうしの分離（正規性）を扱い、T4 ⟹ T3.5 であることを示します。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「正則空間（<InlineMath math="T_3" />）と完全正則空間」の内容を、次にまとめます。続く §6.4 では「正規空間（<InlineMath math="T_4" />）とウリゾーンの補題」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

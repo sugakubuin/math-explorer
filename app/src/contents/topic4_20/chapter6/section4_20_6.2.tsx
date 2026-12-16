@@ -43,7 +43,7 @@ export default function NeymanPearson() {
 
             <p className="leading-relaxed">証明の不等式は、等号が成り立つ場合も教えてくれます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (最強力検定の一意性と不偏性)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (最強力検定の一意性と不偏性)">
                 <p>水準 <InlineMath math="\alpha" /> の最強力検定は、集合 <InlineMath math="\{ p_1 \neq k p_0 \}" /> の上で <InlineMath math="\varphi^*" /> と一致する（<InlineMath math="k > 0" /> のとき、ほとんど至るところ）。また <InlineMath math="E_1 \varphi^* \geq \alpha" /> である。</p>
             </ContentBox>
 

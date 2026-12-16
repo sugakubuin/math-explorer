@@ -75,7 +75,7 @@ export default function Exercises2_2_Chapter5() {
                         <BlockMath math="\begin{aligned} z_r &= \cos\theta\,z_x + \sin\theta\,z_y, \\ z_\theta &= -r\sin\theta\,z_x + r\cos\theta\,z_y \end{aligned}" />
                         <p className="mt-2">である。これを <InlineMath math="z_x" />、<InlineMath math="z_y" /> についての連立一次方程式とみると、係数行列の行列式は <InlineMath math="r \neq 0" /> である。第 1 式に <InlineMath math="r\cos\theta" />、第 2 式に <InlineMath math="\sin\theta" /> を掛けて引くと <InlineMath math="rz_x" /> が得られ、同様にして</p>
                         <BlockMath math="\begin{aligned} z_x &= \cos\theta\,z_r - \frac{\sin\theta}{r}z_\theta, \\ z_y &= \sin\theta\,z_r + \frac{\cos\theta}{r}z_\theta \end{aligned}" />
-                        <p className="mt-2">である（Proposition 5.4-1）。</p>
+                        <p className="mt-2">である（Example 5.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

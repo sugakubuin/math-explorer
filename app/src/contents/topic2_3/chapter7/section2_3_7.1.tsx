@@ -111,6 +111,10 @@ export default function PointwiseConvergence() {
                 <p><InlineMath math="g_{m,n}(x) = (\cos(m!\,\pi x))^{2n}" /> は連続関数である。<InlineMath math="\displaystyle f_m(x) = \lim_{n \to \infty}g_{m,n}(x)" /> とすると、<InlineMath math="m!\,x" /> が整数のとき <InlineMath math="|\cos(m!\,\pi x)| = 1" /> であるから <InlineMath math="f_m(x) = 1" />、そうでないとき <InlineMath math="|\cos(m!\,\pi x)| < 1" /> であるから <InlineMath math="f_m(x) = 0" /> である。ここで <InlineMath math="\displaystyle \lim_{m \to \infty}f_m(x)" /> を調べる。<InlineMath math="x = p/q" /> が有理数ならば、<InlineMath math="m \ge q" /> のとき <InlineMath math="m!\,x" /> は整数であるから <InlineMath math="f_m(x) = 1" /> となり、極限は <InlineMath math="1" /> である。<InlineMath math="x" /> が無理数ならば、どの <InlineMath math="m" /> についても <InlineMath math="m!\,x" /> は整数でないので <InlineMath math="f_m(x) = 0" /> であり、極限は <InlineMath math="0" /> である。したがって、連続関数 <InlineMath math="g_{m,n}" /> の極限を2回繰り返すことで、有理数で <InlineMath math="1" />、無理数で <InlineMath math="0" /> となるディリクレ関数が得られる。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「各点収束と極限の交換」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="各点収束と極限の交換">
                 <p>各点収束だけでは、連続性は極限に保存されません。ここで見た例から、積分や微分も同様に、極限との交換が一般には成り立たないことが予想されます。これらの交換が成り立つ条件を調べるために、次節で一様収束を導入します。</p>
             </ContentBox>

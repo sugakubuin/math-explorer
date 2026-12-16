@@ -10,7 +10,7 @@ export default function FisherInformation() {
 
             <p className="leading-relaxed">データがパラメータについてどれだけ多くのことを教えてくれるかは、分布がパラメータにどれだけ敏感かで決まります。パラメータを少し動かしても分布がほとんど変わらなければ、データから値を絞り込むのは困難です。大きく変われば、少ないデータでも区別できます。</p>
 
-            <p className="leading-relaxed">この敏感さを数で表すのがフィッシャー情報量です。対数尤度の傾きのばらつきとして定義されます。次の節では、この量が推定の精度の限界を与えることを示します。</p>
+            <p className="leading-relaxed">この敏感さを数で表すのがフィッシャー情報量です。対数尤度（ゆうど）の傾きのばらつきとして定義されます。次の節では、この量が推定の精度の限界を与えることを示します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -31,7 +31,7 @@ export default function FisherInformation() {
                 <p>区間 <InlineMath math="(0, \theta)" /> の一様分布は、密度が正となる集合が <InlineMath math="\theta" /> とともに変わるので正則でない。一方、指数分布や正規分布のモデルは正則である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">微分が積分の中に入ることは、ルベーグ積分の微分の定理（3-3 ルベーグ積分 の Theorem 3.6-2）で、密度の微分を可積分な関数でおさえて確かめます。</p>
+            <p className="leading-relaxed">微分が積分の中に入ることは、ルベーグ積分の微分の定理（3-3 測度論 の Theorem 3.6-2）で、密度の微分を可積分な関数でおさえて確かめます。</p>
 
             <ContentBox type="definition" title="Definition 2.2-2 (スコア関数とフィッシャー情報量)">
                 <p>正則なモデルで、次の勾配を<b>スコア関数</b>という。</p>

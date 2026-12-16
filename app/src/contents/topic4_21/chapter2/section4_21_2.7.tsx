@@ -82,7 +82,7 @@ export default function HilbertTenthProblem() {
 
             <p className="leading-relaxed">道具がそろったので、第10問題への答えを述べます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.7-1 (第10問題の否定的解決)">
+            <ContentBox type="corollary" title="Corollary 2.7-1 (第10問題の否定的解決)">
                 <p>整数係数の多項式方程式が整数解をもつかどうかを判定するアルゴリズムは存在しない。</p>
             </ContentBox>
 

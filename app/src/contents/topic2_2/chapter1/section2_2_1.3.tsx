@@ -193,6 +193,11 @@ export default function EpsilonDeltaContinuity() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「<InlineMath math="\varepsilon" />-<InlineMath math="\delta" />による連続性」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「<InlineMath math="\varepsilon" />-<InlineMath math="\delta" />による微分可能性」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

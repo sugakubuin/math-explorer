@@ -67,11 +67,11 @@ export default function L2HilbertSpace() {
             <ContentBox type="theorem" title="Theorem 4.6-2 (射影定理)">
                 <p><InlineMath math="H" /> をヒルベルト空間、<InlineMath math="M" /> を <InlineMath math="H" /> の閉部分空間とする。各 <InlineMath math="f \in H" /> は</p>
                 <BlockMath math="f = g + h, \qquad g \in M, \quad h \perp M" />
-                <p>と一意に分解される。さらに <InlineMath math="g" /> は <InlineMath math="M" /> の中で <InlineMath math="f" /> に最も近い元であり、<InlineMath math="\|f - g\| = \inf_{m \in M} \|f - m\|" /> を満たす。<InlineMath math="g" /> を <InlineMath math="f" /> の <InlineMath math="M" /> への<b>直交射影</b>という。</p>
+                <p>と一意に分解される。さらに <InlineMath math="g" /> は <InlineMath math="M" /> の中で <InlineMath math="f" /> に最も近い元であり、<InlineMath math="\displaystyle \|f - g\| = \inf_{m \in M} \|f - m\|" /> を満たす。<InlineMath math="g" /> を <InlineMath math="f" /> の <InlineMath math="M" /> への<b>直交射影</b>という。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>最近点の存在</b>：<InlineMath math="d = \inf_{m \in M} \|f - m\|" /> とし、<InlineMath math="g_n \in M" /> を <InlineMath math="\|f - g_n\|^2 < d^2 + 1/n" /> となるようにとる。<InlineMath math="f - g_n" /> と <InlineMath math="f - g_m" /> に中線定理を使うと、<InlineMath math="(g_n + g_m)/2 \in M" /> より <InlineMath math="\|f - (g_n + g_m)/2\| \ge d" /> なので</p>
+                <p><b>最近点の存在</b>：<InlineMath math="\displaystyle d = \inf_{m \in M} \|f - m\|" /> とし、<InlineMath math="g_n \in M" /> を <InlineMath math="\|f - g_n\|^2 < d^2 + 1/n" /> となるようにとる。<InlineMath math="f - g_n" /> と <InlineMath math="f - g_m" /> に中線定理を使うと、<InlineMath math="(g_n + g_m)/2 \in M" /> より <InlineMath math="\|f - (g_n + g_m)/2\| \ge d" /> なので</p>
                 <BlockMath math="\begin{aligned} \|g_n - g_m\|^2 &= 2\|f - g_n\|^2 + 2\|f - g_m\|^2 \\ &\quad - 4\Bigl\|f - \frac{g_n + g_m}{2}\Bigr\|^2 \\ &< \frac{2}{n} + \frac{2}{m} \end{aligned}" />
                 <p>である。よって <InlineMath math="(g_n)" /> はコーシー列であり、<InlineMath math="H" /> の完備性と <InlineMath math="M" /> が閉であることから、極限 <InlineMath math="g \in M" /> をもつ。ノルムの連続性より <InlineMath math="\|f - g\| = d" /> である。</p>
                 <p><b>直交性</b>：<InlineMath math="h = f - g" /> とし、<InlineMath math="m \in M" />、<InlineMath math="c = \langle h, m \rangle" /> とする。実数 <InlineMath math="s > 0" /> について <InlineMath math="g + scm \in M" /> なので <InlineMath math="\|h - scm\|^2 \ge d^2 = \|h\|^2" /> であり、展開すると</p>
@@ -130,6 +130,11 @@ export default function L2HilbertSpace() {
             <ContentBox type="remark" title="フーリエ解析への繋がり">
                 <p>Example 4.6-1 の正規直交系 <InlineMath math="\{e^{2\pi i n x}\}" /> は、実は <InlineMath math="L^2([0, 1])" /> の<b>完全正規直交系</b>であり、任意の <InlineMath math="f \in L^2([0, 1])" /> はフーリエ級数 <InlineMath math="\sum \langle f, e_n \rangle e_n" /> に <InlineMath math="L^2" /> の意味で展開されます。このとき<b>パーセヴァルの等式</b> <InlineMath math="\|f\|_2^2 = \sum |\langle f, e_n \rangle|^2" /> が成り立ちます。射影定理は、有限個の <InlineMath math="e_n" /> が張る空間への射影がフーリエ級数の部分和であることを意味し、部分和が <InlineMath math="L^2" /> で最良の近似であることを保証します（フーリエ解析）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「ヒルベルト空間としての<InlineMath math="L^2" />」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第5章では「直積測度とフビニの定理」を学びます。
+            </p>
 
             <ContentBox type="note" title="§4.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

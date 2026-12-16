@@ -109,6 +109,11 @@ export default function RepresentativeFourierTransforms() {
                 <p>一方、<InlineMath math="e^{-a|x|}" /> は指数的に減衰するので、その変換 <InlineMath math="2a/(a^2 + \xi^2)" /> は実軸の近くの帯領域で正則（実解析的）になります。関数の滑らかさが変換の減衰に、関数の減衰が変換の滑らかさに対応するという双対性が、すべての例で見られます。この双対性が最も良い形で両立する関数の空間が、次章のシュワルツ空間です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「代表的な関数のフーリエ変換」について見てきました。最後に、要点をまとめておきます。次の第4章では「フーリエ変換の発展」を学びます。
+            </p>
+
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ガウス関数の変換はガウス関数であり、<InlineMath math="\mathcal{F}[e^{-ax^2}] = \sqrt{\pi/a}\,e^{-\xi^2/(4a)}" /> である。熱核 <InlineMath math="G_t" /> の変換は <InlineMath math="e^{-t\xi^2}" /> で、<InlineMath math="G_t * G_s = G_{t+s}" /> が成り立つ。</li>

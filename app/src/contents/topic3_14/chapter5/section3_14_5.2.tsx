@@ -122,6 +122,11 @@ export default function GaussAndCodazziEquations() {
                 <p>ガウス方程式とコダッチ方程式は、第一基本形式 <InlineMath math="g" /> と第二基本形式 <InlineMath math="h" /> が、空間内の曲面から来るための、必要条件です。逆に、この 2 つの方程式を満たす <InlineMath math="g, h" />（<InlineMath math="g" /> は正定値）が与えられれば、それを第一・第二基本形式にもつ曲面が、剛体運動を除いて、ただ 1 つ存在します（ボネの定理）。これは、曲線の基本定理（Theorem 1.5-1）の、曲面版です。証明は、フロベニウスの定理を用いるため、ここでは述べません。ガウス方程式の左辺 <InlineMath math="R_{1212}" /> は、<InlineMath math="g" /> だけで決まる量ですから、右辺の <InlineMath math="\ell n - m^2" /> も、<InlineMath math="g" /> だけで決まります。これが、次の節の驚異の定理です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ガウス方程式とコダッチ方程式」を学びました。大切な点を次に整理します。続く §5.3 では「驚異の定理の証明」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ガウスの公式・ワインガルテンの公式が、基底 <InlineMath math="\{\sigma_1, \sigma_2, N\}" /> の微分を与える（Proposition 5.2-1）。</li>

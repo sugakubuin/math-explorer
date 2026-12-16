@@ -55,7 +55,7 @@ export default function Exercises4_9_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>四面体の表面 <InlineMath math="K = \partial \Delta^3" />（頂点4個、辺6個、三角形4個）について、Proposition 2.3-3 を用いて、ベッチ数 <InlineMath math="b_0, b_1, b_2" /> を計算せよ。ただし、<InlineMath math="K" /> は連結で、<InlineMath math="H_1(K) = 0" /> であるとしてよい。</p>
+                    <p>四面体の表面 <InlineMath math="K = \partial \Delta^3" />（頂点4個、辺6個、三角形4個）について、ベッチ数 <InlineMath math="b_0, b_1, b_2" /> を、公式 <InlineMath math="b_n = \mathrm{rank}\, C_n - r_n - r_{n+1}" />（<InlineMath math="r_n" /> は境界作用素 <InlineMath math="\partial_n" /> の像の階数。Proposition 2.3-3）を用いて計算せよ。ただし、<InlineMath math="K" /> は連結で、<InlineMath math="H_1(K) = 0" /> であるとしてよい。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\mathrm{rank}\, C_0 = 4" />、<InlineMath math="\mathrm{rank}\, C_1 = 6" />、<InlineMath math="\mathrm{rank}\, C_2 = 4" /> である。<InlineMath math="r_n = \mathrm{rank}\, B_{n-1}" /> とおく。<InlineMath math="r_0 = 0" />、<InlineMath math="r_3 = 0" /> である。<InlineMath math="b_0 = 1" /> と Proposition 2.3-3 より、<InlineMath math="1 = 4 - r_0 - r_1" /> なので <InlineMath math="r_1 = 3" /> である。<InlineMath math="b_1 = 0" /> より、<InlineMath math="0 = 6 - r_1 - r_2" /> なので <InlineMath math="r_2 = 3" /> である。したがって、<InlineMath math="b_2 = 4 - r_2 - r_3 = 1" /> である。</p>
                         <p>確認として、<InlineMath math="b_0 - b_1 + b_2 = 2" /> は <InlineMath math="4 - 6 + 4 = 2" /> と一致する。これは、Proposition 2.4-2 の結果 <InlineMath math="H_*(S^2)" /> とも整合する。</p>

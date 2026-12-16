@@ -35,7 +35,7 @@ export default function LargeDeviationPrinciple() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>和は <InlineMath math="\max_i a_n^{(i)}" /> 以上で、その <InlineMath math="k" /> 倍以下である。<InlineMath math="(\log k)/n \to 0" /> であり、有限個の最大値と上極限は交換できる。</p>
+                <p>和は <InlineMath math="\displaystyle \max_i a_n^{(i)}" /> 以上で、その <InlineMath math="k" /> 倍以下である。<InlineMath math="(\log k)/n \to 0" /> であり、有限個の最大値と上極限は交換できる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -56,7 +56,7 @@ export default function LargeDeviationPrinciple() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="x \in S" />、<InlineMath math="r > 0" /> とする。開球 <InlineMath math="B_r" /> に <InlineMath math="I" /> の下界を、閉球 <InlineMath math="\bar{B}_r" /> に <InlineMath math="J" /> の上界を使うと</p>
                 <BlockMath math="- I(x) \leq - \inf_{B_r} I \leq - \inf_{\bar{B}_r} J" />
-                <p className="mt-2">となる。よって <InlineMath math="\inf_{\bar{B}_r} J \leq I(x)" /> である。<InlineMath math="J" /> は下半連続だから、<InlineMath math="r \to 0" /> で <InlineMath math="J(x) \leq I(x)" /> を得る。<InlineMath math="I" /> と <InlineMath math="J" /> を入れ替えれば逆の不等式も成り立つ。</p>
+                <p className="mt-2">となる。よって <InlineMath math="\displaystyle \inf_{\bar{B}_r} J \leq I(x)" /> である。<InlineMath math="J" /> は下半連続だから、<InlineMath math="r \to 0" /> で <InlineMath math="J(x) \leq I(x)" /> を得る。<InlineMath math="I" /> と <InlineMath math="J" /> を入れ替えれば逆の不等式も成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -81,7 +81,7 @@ export default function LargeDeviationPrinciple() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\{ I \leq a \}" /> はコンパクトだから、<InlineMath math="J(y) < \infty" /> のとき下限は達成される。よって <InlineMath math="\{ J \leq a \} = f(\{ I \leq a \})" /> はコンパクトで、<InlineMath math="J" /> は良いレート関数である。閉集合 <InlineMath math="F \subset S'" /> の逆像は閉集合で、<InlineMath math="\inf_{f^{-1}F} I = \inf_F J" /> である。<InlineMath math="\{ f(Z_n) \in F \} = \{ Z_n \in f^{-1}F \}" /> より上界を得る。開集合についても同じである。</p>
+                <p><InlineMath math="\{ I \leq a \}" /> はコンパクトだから、<InlineMath math="J(y) < \infty" /> のとき下限は達成される。よって <InlineMath math="\{ J \leq a \} = f(\{ I \leq a \})" /> はコンパクトで、<InlineMath math="J" /> は良いレート関数である。閉集合 <InlineMath math="F \subset S'" /> の逆像は閉集合で、<InlineMath math="\displaystyle \inf_{f^{-1}F} I = \inf_F J" /> である。<InlineMath math="\{ f(Z_n) \in F \} = \{ Z_n \in f^{-1}F \}" /> より上界を得る。開集合についても同じである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

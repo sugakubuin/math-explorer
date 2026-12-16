@@ -38,7 +38,7 @@ export default function LocalRingsOfVarieties() {
 
             <p className="leading-relaxed">これにより、局所環の性質は環論の性質として調べられます。名前のとおり、極大イデアルはただ 1 つで、それは点で <InlineMath math="0" /> になる関数の全体です。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.1-1 (局所環の構造)">
+            <ContentBox type="corollary" title="Corollary 4.1-1 (局所環の構造)">
                 <p><InlineMath math="\mathcal{O}_{X,a}" /> は、<InlineMath math="a" /> で <InlineMath math="0" /> になる芽の全体を極大イデアル <InlineMath math="\mathfrak{m}" /> とするネーター局所環で、<InlineMath math="\mathcal{O}_{X,a}/\mathfrak{m} \cong k" /> である。</p>
             </ContentBox>
 

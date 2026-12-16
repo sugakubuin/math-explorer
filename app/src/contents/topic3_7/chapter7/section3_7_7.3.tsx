@@ -14,7 +14,7 @@ export default function DistributionDetermination() {
             <h2 className="text-2xl font-bold mt-8 mb-6">反転公式</h2>
 
             <p className="leading-relaxed">
-                反転公式の証明には、ディリクレ積分 <InlineMath math="\displaystyle \int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}" />（2-3 Example 10.4-6）を使います。この積分は絶対収束しないので、有限区間での積分の振る舞いを補題としてまとめておきます。
+                反転公式の証明には、ディリクレ積分 <InlineMath math="\displaystyle \int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}" />（2-3 実解析 の Example 10.4-6）を使います。この積分は絶対収束しないので、有限区間での積分の振る舞いを補題としてまとめておきます。
             </p>
 
             <ContentBox type="lemma" title="Lemma 7.3-1 (ディリクレ積分)">
@@ -26,7 +26,7 @@ export default function DistributionDetermination() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 収束は 2-3 Example 10.4-6 である。<InlineMath math="S" /> は連続で（被積分関数は <InlineMath math="x = 0" /> で 1 として連続に延長される）、<InlineMath math="T \to \infty" /> で有限の極限をもつので、<InlineMath math="[0, \infty)" /> 上で有界である。</p>
+                <p>(1) 収束は 2-3 実解析 の Example 10.4-6 である。<InlineMath math="S" /> は連続で（被積分関数は <InlineMath math="x = 0" /> で 1 として連続に延長される）、<InlineMath math="T \to \infty" /> で有限の極限をもつので、<InlineMath math="[0, \infty)" /> 上で有界である。</p>
                 <p>(2) <InlineMath math="\theta = 0" /> なら両辺 0 である。<InlineMath math="\theta > 0" /> なら <InlineMath math="y = \theta x" /> と置換すると <InlineMath math="\displaystyle \int_0^{\theta T}\frac{\sin y}{y}\,dy = S(\theta T)" /> である。<InlineMath math="\theta < 0" /> なら <InlineMath math="\sin\theta x = -\sin|\theta|x" /> を使えばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -161,6 +161,11 @@ export default function DistributionDetermination() {
             <ContentBox type="remark" title="特性関数の積への分解は独立性を意味しない">
                 <p><InlineMath math="X" /> を標準コーシー分布に従う確率変数とし、<InlineMath math="Y = X" /> とします。<InlineMath math="X + Y = 2X" /> の特性関数は <InlineMath math="e^{-2|t|} = e^{-|t|} \cdot e^{-|t|} = \varphi_X(t)\varphi_Y(t)" /> ですが、<InlineMath math="X" /> と <InlineMath math="Y" /> はもちろん独立ではありません。独立性を特性関数で判定するには、2 変数の特性関数 <InlineMath math="E[e^{i(sX + tY)}]" /> が <InlineMath math="\varphi_X(s)\varphi_Y(t)" /> に分解することを調べる必要があります（多次元の一意性定理、発展的な確率論）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「特性関数による分布の決定」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「連続性定理（レヴィの定理）」を扱います。
+            </p>
 
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

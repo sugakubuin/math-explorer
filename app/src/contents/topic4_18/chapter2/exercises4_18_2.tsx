@@ -82,7 +82,7 @@ export default function Exercises4_18_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="2" number={10}>
-                    <p>分布関数 <InlineMath math="F_n" /> の特性関数 <InlineMath math="\varphi_n" /> が、すべての <InlineMath math="T > 0" /> で次を満たすとする。このとき <InlineMath math="\sup_x |F_n(x) - \Phi(x)| \to 0" /> を示せ。</p>
+                    <p>分布関数 <InlineMath math="F_n" /> の特性関数 <InlineMath math="\varphi_n" /> が、すべての <InlineMath math="T > 0" /> で次を満たすとする。このとき <InlineMath math="\displaystyle \sup_x |F_n(x) - \Phi(x)| \to 0" /> を示せ。</p>
                     <BlockMath math="\int_{-T}^{T} \left| \frac{\varphi_n(t) - e^{-t^2/2}}{t} \right| dt \to 0" />
                     <ExerciseSolution>
                         <p><InlineMath math="\Phi" /> の導関数は <InlineMath math="m = 1/\sqrt{2\pi}" /> 以下で、可積分である。エセーンの平滑化不等式より（Theorem 2.2-1）</p>

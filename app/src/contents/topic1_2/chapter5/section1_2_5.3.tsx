@@ -33,19 +33,52 @@ export default function TotalDifferential() {
                 <p className="mt-2">
                     この <InlineMath math="\Delta z" /> が、定数 <InlineMath math="A, B" /> を用いて次のように表せるとする：
                 </p>
-                <BlockMath math="\Delta z = A\Delta x + B\Delta y + \varepsilon \sqrt{(\Delta x)^2 + (\Delta y)^2}" />
+                <BlockMath math="\begin{aligned} \Delta z &= A\Delta x + B\Delta y + \varepsilon \rho, \\ \rho &= \sqrt{(\Delta x)^2 + (\Delta y)^2} \end{aligned}" />
                 <p>
-                    このとき、<InlineMath math="(\Delta x, \Delta y) \to (0, 0)" /> （原点への接近）に対して、<InlineMath math="\varepsilon \to 0" /> となるならば、
-                    関数 <InlineMath math="f" /> は点 <InlineMath math="(x, y)" /> において<strong>全微分可能 (Differentiable)</strong> であるという。
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ このとき、<InlineMath math="A = f_x(x,y), B = f_y(x,y)" /> でなければならないことが知られています。
+                    ここで <InlineMath math="\varepsilon" /> は <InlineMath math="\Delta x, \Delta y" /> によって決まる量（<InlineMath math="\rho = 0" /> のときは <InlineMath math="\varepsilon = 0" /> とする）である。
+                    <InlineMath math="(\Delta x, \Delta y) \to (0, 0)" /> のとき <InlineMath math="\varepsilon \to 0" /> となるならば、
+                    関数 <InlineMath math="f" /> は点 <InlineMath math="(x, y)" /> において<strong>全微分可能</strong>（ぜんびぶんかのう、Differentiable）であるという。
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.3-1 （全微分可能性の確認）">
+                <p>
+                    <InlineMath math="f(x, y) = xy" /> とすると
+                </p>
+                <BlockMath math="\begin{aligned} \Delta z &= (x + \Delta x)(y + \Delta y) - xy \\ &= y\Delta x + x\Delta y + \Delta x \Delta y \end{aligned}" />
+                <p>
+                    である。<InlineMath math="A = y" />、<InlineMath math="B = x" />、<InlineMath math="\varepsilon = \Delta x \Delta y / \rho" /> とおくと、<InlineMath math="|\Delta x \Delta y| \leq \rho^2 / 2" /> より <InlineMath math="|\varepsilon| \leq \rho / 2 \to 0" /> となる。よって <InlineMath math="f" /> はすべての点で全微分可能である。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この例では <InlineMath math="A = y = f_x" />、<InlineMath math="B = x = f_y" /> となっていました。これは偶然ではありません。</p>
+
+            <ContentBox type="proposition" title="Proposition 5.3-1 （全微分可能な関数の性質）">
+                <p>
+                    <InlineMath math="f(x, y)" /> が点 <InlineMath math="(x, y)" /> で全微分可能ならば、<InlineMath math="f" /> はその点で連続であり、偏微分可能で、次が成り立つ。
+                </p>
+                <BlockMath math="A = f_x(x, y), \quad B = f_y(x, y)" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="(\Delta x, \Delta y) \to (0, 0)" /> のとき、<InlineMath math="A\Delta x + B\Delta y + \varepsilon\rho \to 0" /> なので <InlineMath math="\Delta z \to 0" /> であり、<InlineMath math="f" /> は連続である。
+                    次に <InlineMath math="\Delta y = 0" /> とすると <InlineMath math="\rho = |\Delta x|" /> なので
+                </p>
+                <BlockMath math="\frac{f(x + \Delta x, y) - f(x, y)}{\Delta x} = A + \varepsilon \frac{|\Delta x|}{\Delta x}" />
+                <p>
+                    となる。<InlineMath math="|\Delta x|/\Delta x = \pm 1" /> で <InlineMath math="\varepsilon \to 0" /> なので、右辺は <InlineMath math="A" /> に近づき、<InlineMath math="f_x(x, y) = A" /> である。<InlineMath math="\Delta x = 0" /> として同様に <InlineMath math="f_y(x, y) = B" /> を得る。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">§5.2 の Remark で見た関数 <InlineMath math="g" /> は偏微分可能ですが、原点で連続でないので、この命題より全微分可能ではありません。全微分可能のとき、増分のうち1次式の部分に名前を付けます。</p>
+
             <ContentBox type="definition" title="Definition 5.3-2 （全微分）">
                 <p>
-                    関数 <InlineMath math="z = f(x, y)" /> が全微分可能であるとき、その主要な（線形な）増分部分
+                    関数 <InlineMath math="z = f(x, y)" /> が全微分可能であるとき、増分 <InlineMath math="\Delta x, \Delta y" /> を <InlineMath math="dx, dy" /> と書いて、1次式の部分
                 </p>
                 <BlockMath math="dz = f_x(x,y)\,dx + f_y(x,y)\,dy" />
                 <p>
@@ -53,7 +86,25 @@ export default function TotalDifferential() {
                 </p>
             </ContentBox>
 
-            <p className="leading-relaxed">全微分の式は、<InlineMath math="x" /> の変化による寄与と、<InlineMath math="y" /> の変化による寄与を足した形をしています。2つの変化が小さければ、互いの影響は無視できる、という意味に読めます。測定値の誤差が、計算結果にどれくらい影響するかを見積もるときにも使われます。</p>
+            <ContentBox type="example" title="Example 5.3-2 （全微分の計算）">
+                <p>
+                    <InlineMath math="z = xy" /> の全微分は <InlineMath math="dz = y\,dx + x\,dy" /> である。<InlineMath math="z = x^2 + y^3" /> の全微分は <InlineMath math="dz = 2x\,dx + 3y^2\,dy" /> である。
+                    例えば <InlineMath math="z = xy" /> で <InlineMath math="(x, y) = (2, 3)" />、<InlineMath math="dx = 0.1" />、<InlineMath math="dy = -0.1" /> なら <InlineMath math="dz = 0.3 - 0.2 = 0.1" /> であり、実際の増分 <InlineMath math="\Delta z = 2.1 \cdot 2.9 - 6 = 0.09" /> に近い。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">全微分の式は、<InlineMath math="x" /> の変化による寄与と、<InlineMath math="y" /> の変化による寄与を足した形をしています。2つの変化が小さければ、互いの影響（例では <InlineMath math="\Delta x \Delta y = -0.01" />）は無視できる、という意味に読めます。</p>
+
+            <ContentBox type="remark" title="全微分による誤差の見積もり">
+                <p>
+                    全微分は、測定値の誤差が計算結果にどれくらい影響するかを見積もるのに使えます。
+                    例えば長方形の縦 <InlineMath math="x = 10" />、横 <InlineMath math="y = 20" /> を測ったとき、それぞれ最大 <InlineMath math="0.1" />、<InlineMath math="0.2" /> の誤差があるとします。面積 <InlineMath math="S = xy" /> の誤差は、およそ
+                </p>
+                <BlockMath math="\begin{aligned} |dS| &\leq |y|\,|dx| + |x|\,|dy| \\ &= 20 \cdot 0.1 + 10 \cdot 0.2 = 4 \end{aligned}" />
+                <p>
+                    以内と見積もれます。
+                </p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -69,22 +120,28 @@ export default function TotalDifferential() {
 
             <ContentBox type="theorem" title="Theorem 5.3-1 （偏微分が連続ならば全微分可能）">
                 <p>
-                    関数 <InlineMath math="f(x, y)" /> の偏導関数 <InlineMath math="f_x, f_y" /> が存在して、点 <InlineMath math="(a, b)" /> の近傍で<strong>連続（<InlineMath math="C^1" />級）</strong>であるならば、
+                    関数 <InlineMath math="f(x, y)" /> の偏導関数 <InlineMath math="f_x, f_y" /> が点 <InlineMath math="(a, b)" /> の近くで存在し、<InlineMath math="(a, b)" /> で連続であるならば、
                     <InlineMath math="f(x, y)" /> は点 <InlineMath math="(a, b)" /> において全微分可能である。
-                </p>
-                <p className="mt-2 text-sm text-red-600 dark:text-red-400 font-bold">
-                    【注意】偏微分が存在するだけでは全微分可能とは限りません。偏微分の連続性が保証（十分条件）を与えます。多変数において単なる「偏微分可能（各方向に微分可能）」は、「全体として滑らか（全微分可能）」であることを意味しないのです。
+                    特に、<InlineMath math="f_x, f_y" /> が存在して連続な関数（<strong><InlineMath math="C^1" /> 級</strong>の関数）は、すべての点で全微分可能である。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （Theorem 5.3-1 の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    増分 <InlineMath math="\Delta z" /> を、<InlineMath math="x" /> だけ動かした部分と <InlineMath math="y" /> だけ動かした部分に分け、平均値の定理をそれぞれに適用します。
+                    増分 <InlineMath math="\Delta z" /> を、<InlineMath math="x" /> だけ動かした部分と <InlineMath math="y" /> だけ動かした部分に分ける。
                 </p>
-                <BlockMath math="\begin{aligned} \Delta f = &\  \{ f(x+\Delta x, y+\Delta y) - f(x, y+\Delta y) \} \\ &+ \{ f(x, y+\Delta y) - f(x, y) \} \\ \approx &\ f_x(c_1, y+\Delta y) \Delta x + f_y(x, c_2) \Delta y \end{aligned}" />
+                <BlockMath math="\begin{aligned} \Delta z &= \{ f(a+\Delta x, b+\Delta y) - f(a, b+\Delta y) \} \\ &\quad + \{ f(a, b+\Delta y) - f(a, b) \} \end{aligned}" />
                 <p>
-                    偏導関数 <InlineMath math="f_x, f_y" /> が連続であるという仮定から、<InlineMath math="\Delta x \to 0, \Delta y \to 0" /> のときに
-                    <InlineMath math="f_x(c_1, y+\Delta y) \to f_x(x,y)" />、<InlineMath math="f_y(x, c_2) \to f_y(x,y)" /> となり、全微分の定義式に一致します。
+                    それぞれの中かっこに1変数の平均値の定理（Theorem 2.7-2）を使うと、<InlineMath math="a" /> と <InlineMath math="a + \Delta x" /> の間の <InlineMath math="s" />、<InlineMath math="b" /> と <InlineMath math="b + \Delta y" /> の間の <InlineMath math="t" /> があって
+                </p>
+                <BlockMath math="\Delta z = f_x(s, b+\Delta y) \Delta x + f_y(a, t) \Delta y" />
+                <p>
+                    となる。<InlineMath math="\eta_1 = f_x(s, b+\Delta y) - f_x(a, b)" />、<InlineMath math="\eta_2 = f_y(a, t) - f_y(a, b)" /> とおくと
+                </p>
+                <BlockMath math="\Delta z = f_x(a,b)\Delta x + f_y(a,b)\Delta y + \eta_1 \Delta x + \eta_2 \Delta y" />
+                <p>
+                    であり、<InlineMath math="|\Delta x|, |\Delta y| \leq \rho" /> より <InlineMath math="|\eta_1 \Delta x + \eta_2 \Delta y| \leq (|\eta_1| + |\eta_2|)\rho" /> である。
+                    <InlineMath math="(\Delta x, \Delta y) \to (0, 0)" /> のとき <InlineMath math="(s, b+\Delta y)" /> と <InlineMath math="(a, t)" /> は <InlineMath math="(a, b)" /> に近づくので、<InlineMath math="f_x, f_y" /> の連続性より <InlineMath math="\eta_1, \eta_2 \to 0" /> である。よって <InlineMath math="\varepsilon = (\eta_1 \Delta x + \eta_2 \Delta y)/\rho \to 0" /> となり、全微分可能である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -99,25 +156,35 @@ export default function TotalDifferential() {
             <h2 className="text-2xl font-bold mt-8 mb-6">接平面と線形近似</h2>
 
             <p>
-                全微分が定義できるということは、ある点のまわりの曲面のごく一部を「平らな平面（接平面）」とみなせるということです。
+                全微分可能であるということは、ある点のまわりの曲面のごく一部を「平らな平面（接平面）」とみなせるということです。
             </p>
 
-            <ContentBox type="proposition" title="Proposition 5.3-1 （接平面の方程式と線形近似）">
+            <ContentBox type="proposition" title="Proposition 5.3-2 （接平面の方程式と線形近似）">
                 <p>
-                    曲面 <InlineMath math="z = f(x, y)" /> 上の点 <InlineMath math="P(a, b, f(a,b))" /> における<strong>接平面</strong>の方程式は、
+                    <InlineMath math="f(x, y)" /> が点 <InlineMath math="(a, b)" /> で全微分可能であるとき、平面
                 </p>
                 <BlockMath math="z - f(a,b) = f_x(a,b)(x-a) + f_y(a,b)(y-b)" />
-                <p>である。</p>
-                <p className="mt-2">
-                    また、点 <InlineMath math="(x,y)" /> が <InlineMath math="(a,b)" /> に十分近いとき、関数 <InlineMath math="f(x,y)" /> はこの接平面（多項式の1次式）で<strong>線形近似 (Linear approximation)</strong> される。
+                <p>
+                    を、曲面 <InlineMath math="z = f(x, y)" /> の点 <InlineMath math="(a, b, f(a,b))" /> における<strong>接平面</strong>という。このとき、<InlineMath math="\rho = \sqrt{(x-a)^2 + (y-b)^2}" /> として
                 </p>
-                <BlockMath math="\begin{aligned} f(x,y) &\approx f(a,b) + f_x(a,b)(x-a) \\ &\quad + f_y(a,b)(y-b) \end{aligned}" />
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ 1変数関数の <InlineMath math="f(x) \approx f(a) + f'(a)(x-a)" /> と全く同じ形をしています。<InlineMath math="z - f = \dots" /> の形は全微分の式 <InlineMath math="dz = f_x dx + f_y dy" /> にそのまま対応します。
+                <BlockMath math="\begin{aligned} f(x,y) &= f(a,b) + f_x(a,b)(x-a) \\ &\quad + f_y(a,b)(y-b) + \varepsilon \rho \end{aligned}" />
+                <p>
+                    と書け、<InlineMath math="(x, y) \to (a, b)" /> のとき <InlineMath math="\varepsilon \to 0" /> となる。つまり、<InlineMath math="(a, b)" /> の近くで、<InlineMath math="f(x, y)" /> は接平面の1次式で近似される（<strong>線形近似</strong>）。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.3-1 （近似計算）">
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    Definition 5.3-1 で <InlineMath math="\Delta x = x - a" />、<InlineMath math="\Delta y = y - b" /> とおき、前に示した命題（全微分可能な関数の性質）により <InlineMath math="A = f_x(a, b)" />、<InlineMath math="B = f_y(a, b)" /> とすればよい。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">1変数関数の接線による近似 <InlineMath math="f(x) \approx f(a) + f'(a)(x-a)" /> と同じ形をしています。接平面の式で <InlineMath math="x - a, y - b, z - f(a,b)" /> を <InlineMath math="dx, dy, dz" /> と書けば、全微分の式 <InlineMath math="dz = f_x dx + f_y dy" /> になります。具体的な数値で、近似の精度を確かめます。</p>
+
+            <ContentBox type="example" title="Example 5.3-3 （近似計算）">
                 <p>
                     <InlineMath math="\sqrt{(3.02)^2 + (3.97)^2}" /> の近似値を、接平面を用いた線形近似により求めよ。
                 </p>
@@ -134,7 +201,7 @@ export default function TotalDifferential() {
                 <p>線形近似の式に代入する：</p>
                 <BlockMath math="\begin{aligned} f(3.02, 3.97) &\approx f(3,4) + f_x(3,4)(3.02-3) \\ &\qquad + f_y(3,4)(3.97-4) \\ &= 5 + \frac{3}{5}(0.02) + \frac{4}{5}(-0.03) \\ &= 5 + 0.6(0.02) + 0.8(-0.03) \\ &= 5 + 0.012 - 0.024 = 4.988 \end{aligned}" />
                 <p>
-                    電卓で極めて正確に計算した値（<InlineMath math="\approx 4.98801" />）に非常に近いことがわかる。
+                    電卓で計算した値 <InlineMath math="4.98811\cdots" /> に近いことがわかる。
                 </p>
             </ContentBox>
 
@@ -144,14 +211,16 @@ export default function TotalDifferential() {
                 <Fig5_3_1 />
             </Figure>
 
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>2変数を同時に動かしたときの微小な変化量 <InlineMath math="f_x dx + f_y dy" /> を<strong>全微分</strong>という（Definition 5.3-2）。</li>
-                    <li>全微分可能であるためには、偏導関数が連続であることが十分条件とされている（Theorem 5.3-1）。</li>
-                    <li>全微分は曲面を「接平面」で<strong>1次近似</strong>することに対応する（Proposition 5.3-1）。</li>
+                    <li>全微分可能なら連続で偏微分可能である。逆に、偏導関数が連続なら全微分可能である（Theorem 5.3-1）。</li>
+                    <li>全微分は曲面を「接平面」で<strong>1次近似</strong>することに対応する（Proposition 5.3-2）。</li>
                 </ul>
             </ContentBox>
         </section>

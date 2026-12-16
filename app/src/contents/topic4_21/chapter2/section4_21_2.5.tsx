@@ -85,7 +85,7 @@ export default function TuringDegrees() {
 
             <p className="leading-relaxed">比較できない2つの集合があれば、直ちに次の結論が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.5-1 (中間の次数)">
+            <ContentBox type="corollary" title="Corollary 2.5-1 (中間の次数)">
                 <p><InlineMath math="\mathbf{0}" /> と <InlineMath math="\mathbf{0}'" /> の間に、どちらとも異なる再帰的可算次数がある。</p>
             </ContentBox>
 

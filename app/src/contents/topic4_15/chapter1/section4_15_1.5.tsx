@@ -12,7 +12,7 @@ export default function Content4_15_1_5() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">群環と加群</h2>
 
-            <p className="leading-relaxed">群環 <InlineMath math="\mathbb{C}[G]" /> は、<InlineMath math="G" /> の元を基底とし、群の積を線形に延長して積を定めた代数です（3-9 環論の Definition 12.5-1）。表現と <InlineMath math="\mathbb{C}[G]" />-加群は同じものであり、部分表現は部分加群に対応します（3-9 環論の Proposition 12.5-1）。この対応は、写像についても成り立ちます。</p>
+            <p className="leading-relaxed">群環 <InlineMath math="\mathbb{C}[G]" /> は、<InlineMath math="G" /> の元を基底とし、群の積を線形に延長して積を定めた代数です（3-9 環論 の Definition 12.5-1）。表現と <InlineMath math="\mathbb{C}[G]" />-加群は同じものであり、部分表現は部分加群に対応します（3-9 環論 の Proposition 12.5-1）。この対応は、写像についても成り立ちます。</p>
 
             <ContentBox type="proposition" title="Proposition 1.5-1 (絡作用素と加群の準同型)">
                 <p><InlineMath math="V, W" /> を <InlineMath math="G" /> の表現とする。線形写像 <InlineMath math="T : V \to W" /> が絡作用素であることと、<InlineMath math="\mathbb{C}[G]" />-加群の準同型であることは同値である。特に、2つの表現が同値であることは、加群として同型であることと同じである。</p>
@@ -41,7 +41,7 @@ export default function Content4_15_1_5() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正則表現の分解</h2>
 
-            <p className="leading-relaxed">群環は、行列環の直積と同型になります（3-9 環論の Corollary 12.5-1）。この事実から、既約表現の全体像が読み取れます。</p>
+            <p className="leading-relaxed">群環は、行列環の直積と同型になります（3-9 環論 の Corollary 12.5-1）。この事実から、既約表現の全体像が読み取れます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.5-1 (群環の分解)">
                 <p><InlineMath math="G" /> の既約表現の同値類は有限個である。その代表を <InlineMath math="V_1, \ldots, V_s" />、次数を <InlineMath math="d_i = \dim V_i" /> とする。このとき、<InlineMath math="a \in \mathbb{C}[G]" /> を各 <InlineMath math="V_i" /> への作用に移す写像は、代数の同型</p>
@@ -52,7 +52,7 @@ export default function Content4_15_1_5() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>3-9 環論の Corollary 12.5-1 により <InlineMath math="\mathbb{C}[G] \cong M_{n_1}(\mathbb{C}) \times \cdots \times M_{n_t}(\mathbb{C})" /> である。第 <InlineMath math="i" /> 成分が列ベクトルに働く加群 <InlineMath math="U_i = \mathbb{C}^{n_i}" /> は単純で、互いに同型でない（第 <InlineMath math="i" /> 成分の単位元が恒等写像になるのは <InlineMath math="U_i" /> だけである）。右辺の左正則加群は、各 <InlineMath math="U_i" /> の <InlineMath math="n_i" /> 個の直和である。</p>
+                <p>3-9 環論 の Corollary 12.5-1 により <InlineMath math="\mathbb{C}[G] \cong M_{n_1}(\mathbb{C}) \times \cdots \times M_{n_t}(\mathbb{C})" /> である。第 <InlineMath math="i" /> 成分が列ベクトルに働く加群 <InlineMath math="U_i = \mathbb{C}^{n_i}" /> は単純で、互いに同型でない（第 <InlineMath math="i" /> 成分の単位元が恒等写像になるのは <InlineMath math="U_i" /> だけである）。右辺の左正則加群は、各 <InlineMath math="U_i" /> の <InlineMath math="n_i" /> 個の直和である。</p>
                 <p className="mt-2">任意の単純加群 <InlineMath math="U" /> は、<InlineMath math="u \neq 0" /> をとった全射 <InlineMath math="a \mapsto au" /> により、左正則加群の商になる。直和成分のどれかへの制限が <InlineMath math="0" /> でないので、シューアの補題から <InlineMath math="U \cong U_i" /> である。</p>
                 <p className="mt-2">よって <InlineMath math="t = s" /> であり、番号を付け直せば <InlineMath math="V_i \cong U_i" />、<InlineMath math="n_i = d_i" /> となる。同型の形、次数の式、正則表現の分解がすべて従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

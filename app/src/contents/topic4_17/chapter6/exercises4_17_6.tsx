@@ -65,7 +65,7 @@ export default function Exercises4_17_Chapter6() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="6" number={8}>
-                    <p><InlineMath math="E_1, \ldots, E_m" /> を独立で、<InlineMath math="E_i" /> が強度 <InlineMath math="a_i" /> の指数分布に従う確率変数とする。<InlineMath math="a = a_1 + \cdots + a_m" />、<InlineMath math="T = \min_i E_i" /> とおく。最小値をとる番号が <InlineMath math="i" /> で <InlineMath math="T > t" /> となる確率が <InlineMath math="(a_i/a) e^{-at}" /> であることを証明し、<InlineMath math="T" /> の分布と、<InlineMath math="T" /> と番号の独立性を示せ。</p>
+                    <p><InlineMath math="E_1, \ldots, E_m" /> を独立で、<InlineMath math="E_i" /> が強度 <InlineMath math="a_i" /> の指数分布に従う確率変数とする。<InlineMath math="a = a_1 + \cdots + a_m" />、<InlineMath math="\displaystyle T = \min_i E_i" /> とおく。最小値をとる番号が <InlineMath math="i" /> で <InlineMath math="T > t" /> となる確率が <InlineMath math="(a_i/a) e^{-at}" /> であることを証明し、<InlineMath math="T" /> の分布と、<InlineMath math="T" /> と番号の独立性を示せ。</p>
                     <ExerciseSolution>
                         <p>指数分布は密度をもち独立だから、最小値が2つの番号で同時にとられる確率は <InlineMath math="0" /> である。番号が <InlineMath math="i" /> で <InlineMath math="T > t" /> となる事象は、<InlineMath math="E_i > t" /> かつ他のすべての <InlineMath math="j" /> で <InlineMath math="E_j > E_i" /> となることである。<InlineMath math="E_i = s" /> で条件付けると</p>
                         <BlockMath math="\int_t^{\infty} a_i e^{-a_i s} \prod_{j \neq i} e^{-a_j s} \, ds" />

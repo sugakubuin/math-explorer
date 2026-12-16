@@ -117,7 +117,7 @@ export default function HolonomyGroups() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">平坦接続と平行テンソル場</h2>
-            <p className="leading-relaxed">曲率が <InlineMath math="0" /> である接続を、<b>平坦</b>といいます。このとき、水平分布は、フロベニウスの定理（4-6 多様体論の Theorem 4.5-1）で積分でき、ホロノミーは、底空間の基本群だけで決まります。</p>
+            <p className="leading-relaxed">曲率が <InlineMath math="0" /> である接続を、<b>平坦</b>といいます。このとき、水平分布は、フロベニウスの定理（4-6 多様体論 の Theorem 4.5-1）で積分でき、ホロノミーは、底空間の基本群だけで決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 7.4-2 (平坦接続と大域切断)">
                 <p>(1) 接続が平坦であることと、水平分布 <InlineMath math="H" /> が可積分であることは、同値である。</p>

@@ -34,7 +34,7 @@ export default function HomogeneousCoordinatesAndProjectiveSpace() {
             <ContentBox type="proposition" title="Proposition 4.2-1 (アフィン被覆)">
                 <p><InlineMath math="U_i = \{[x] \in \mathbb{P}^n : x_i \neq 0\}" /> とおく。</p>
                 <p>(1) <InlineMath math="\mathbb{P}^n = U_0 \cup \cdots \cup U_n" /> で、<InlineMath math="U_i" /> は <InlineMath math="K^n" /> と全単射で対応する。</p>
-                <p>(2) <InlineMath math="\mathbb{P}^n = U_0 \sqcup H" />（<InlineMath math="H = \{x_0 = 0\}" />）で、<InlineMath math="H" /> は <InlineMath math="\mathbb{P}^{n - 1}" /> と全単射で対応する。</p>
+                <p>(2) <InlineMath math="\mathbb{P}^n = U_0 \sqcup H" />（<InlineMath math="H = \{x_0 = 0\}" />。記号 <InlineMath math="\sqcup" /> は、共通部分をもたない2つの集合の和集合を表す）で、<InlineMath math="H" /> は <InlineMath math="\mathbb{P}^{n - 1}" /> と全単射で対応する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -83,7 +83,7 @@ export default function HomogeneousCoordinatesAndProjectiveSpace() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>2-1 Theorem 1.5-1（和空間の次元定理）</p>
+                <p>2-1 線形代数学II の Theorem 1.5-1（和空間の次元定理）</p>
                 <BlockMath math="\dim(U + W) + \dim(U \cap W) = \dim U + \dim W" />
                 <p>が成り立つ。この両辺から <InlineMath math="2" /> を引く。Definition 4.2-2 より <InlineMath math="\dim\mathbb{P}(U + W) = \dim(U + W) - 1" />、<InlineMath math="\dim\mathbb{P}(U \cap W) = \dim(U \cap W) - 1" />、<InlineMath math="\dim\mathbb{P}(U) = \dim U - 1" />、<InlineMath math="\dim\mathbb{P}(W) = \dim W - 1" /> であるから、求める式を得る（<InlineMath math="U \cap W = 0" /> のとき交わりは空集合で次元 <InlineMath math="-1" />）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

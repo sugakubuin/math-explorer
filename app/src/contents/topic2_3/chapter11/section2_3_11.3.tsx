@@ -58,6 +58,10 @@ export default function IntegrationByParts() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 11.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 11.3-1 (部分積分の計算)">
                 <p><InlineMath math="\displaystyle \int_0^1xe^x\,dx" /> は、<InlineMath math="f = x" />、<InlineMath math="g' = e^x" /> として</p>
                 <BlockMath math="[xe^x]_0^1 - \int_0^1e^x\,dx = e - (e - 1) = 1" />
@@ -89,6 +93,10 @@ export default function IntegrationByParts() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 11.3-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 11.3-2 (ウォリス積分の値)">
                 <p><InlineMath math="W_0 = \dfrac{\pi}{2}" />、<InlineMath math="W_1 = 1" /> から、漸化式により <InlineMath math="W_2 = \dfrac{\pi}{4}" />、<InlineMath math="W_3 = \dfrac{2}{3}" />、</p>
                 <BlockMath math="W_4 = \dfrac{3}{4}\cdot\dfrac{\pi}{4} = \dfrac{3\pi}{16}" />
@@ -119,6 +127,10 @@ export default function IntegrationByParts() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 11.3-2 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 11.3-3 (積分型剰余項の適用)">
                 <p><InlineMath math="f(x) = \ln(1 + x)" /> は <InlineMath math="f^{(n)}(t) = (-1)^{n-1}(n - 1)!\,(1 + t)^{-n}" /> であるから、</p>
@@ -156,6 +168,10 @@ export default function IntegrationByParts() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 11.3-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 11.3-4 (ガンマ関数の値)">
                 <BlockMath math="\Gamma\left(\dfrac{1}{2}\right) = \int_0^{\infty}x^{-1/2}e^{-x}\,dx" />
                 <p>に <InlineMath math="x = u^2" /> を適用すると</p>
@@ -164,10 +180,18 @@ export default function IntegrationByParts() {
                 <BlockMath math="\Gamma\left(\dfrac{5}{2}\right) = \dfrac{3}{2}\cdot\dfrac{1}{2}\Gamma\left(\dfrac{1}{2}\right) = \dfrac{3\sqrt{\pi}}{4}" />
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「ガンマ関数とベータ関数」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="ガンマ関数とベータ関数">
                 <p>ガンマ関数とベータ関数の関係や、<InlineMath math="n!" /> の近似を与えるスターリングの公式は、特殊関数論で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「部分積分の厳密な証明と応用」の説明を終えます。最後に、この節の要点を振り返っておきます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§11.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

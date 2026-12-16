@@ -79,7 +79,7 @@ export default function ShapeOperatorAndPrincipalCurvatures() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.2-2 (主曲率と主方向)">
-                <p>形状作用素 <InlineMath math="S_p" /> の 2 つの固有値 <InlineMath math="\kappa_1 \ge \kappa_2" /> を、<InlineMath math="p" /> における<b>主曲率（principal curvatures）</b>という。固有値に対応する固有ベクトルの方向を、<b>主方向（principal directions）</b>という。<InlineMath math="\kappa_1 = \kappa_2" /> である点を、<b>臍点（umbilic point）</b>という。</p>
+                <p>形状作用素 <InlineMath math="S_p" /> の 2 つの固有値 <InlineMath math="\kappa_1 \ge \kappa_2" /> を、<InlineMath math="p" /> における<b>主曲率（principal curvatures）</b>という。固有値に対応する固有ベクトルの方向を、<b>主方向（principal directions）</b>という。<InlineMath math="\kappa_1 = \kappa_2" /> である点を、<b>臍点（さいてん、umbilic point）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.2-3 (球面・円柱・鞍点の主曲率)">
@@ -140,6 +140,11 @@ export default function ShapeOperatorAndPrincipalCurvatures() {
             <ContentBox type="remark" title="主曲率の符号と法ベクトルの向き">
                 <p>形状作用素 <InlineMath math="S_p = -dN_p" /> は、<InlineMath math="N" /> の向きを逆にすると、符号が変わります。したがって、主曲率も、符号を除いて決まる量です。たとえば、外向きの法ベクトルを選んだ球面では、主曲率は <InlineMath math="-1/r" /> です。内向きを選べば <InlineMath math="+1/r" /> です。この符号の約束は、本によって異なるため、注意が必要です。次の節で定義するガウス曲率は、2 つの主曲率の積ですから、符号の選び方によらない量になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「形状作用素と主曲率」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「ガウス曲率と平均曲率」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -211,6 +211,11 @@ export default function Isomorphisms() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「同型写像」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「自己同型群」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>全単射な準同型を同型写像といい、同型写像があるとき <InlineMath math="G \cong G'" /> と書く。同型は同値関係である。</li>

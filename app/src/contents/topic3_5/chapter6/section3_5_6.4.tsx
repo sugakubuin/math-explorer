@@ -68,7 +68,7 @@ export default function WaveUniqueness() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="w = u_1 - u_2" /> のエネルギーは保存されるので <InlineMath math="E_w(t) = E_w(0)" /> であり、特に <InlineMath math="\displaystyle \int_0^Lw_x^2\,dx \le 2E_w(0)/c^2" /> である。<InlineMath math="w(0, t) = 0" /> とシュワルツの不等式から</p>
-                <BlockMath math="\begin{aligned} |w(x, t)| &= \Big|\int_0^xw_x(s, t)\,ds\Big| \le \sqrt{x}\Big(\int_0^Lw_x^2\,ds\Big)^{1/2} \\ &\le \sqrt{L}\cdot\frac{\sqrt{2E_w(0)}}{c} \end{aligned}" />
+                <BlockMath math="\begin{aligned} |w(x, t)| &= \Big|\int_0^xw_x(s, t)\,ds\Big| \\ &\le \sqrt{x}\Big(\int_0^Lw_x^2\,ds\Big)^{1/2} \\ &\le \sqrt{L}\cdot\frac{\sqrt{2E_w(0)}}{c} \end{aligned}" />
                 <p>である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -76,7 +76,7 @@ export default function WaveUniqueness() {
             <p className="leading-relaxed">評価の式は、差が時間の経過とともに急激に大きくなることはないと述べています。</p>
 
             <p className="leading-relaxed">
-                具体的な摂動で、評価がどの程度の精度かを確かめます。
+                具体的な摂動（せつどう）で、評価がどの程度の精度かを確かめます。
             </p>
 
             <ContentBox type="example" title="Example 6.4-2 (評価の精度)">
@@ -94,6 +94,11 @@ export default function WaveUniqueness() {
             <ContentBox type="remark" title="適切問題の 3 条件">
                 <p>両端を固定した弦の初期境界値問題について、解の存在（Theorem 6.3-1）、一意性（Theorem 6.4-1）、データへの連続依存性（Proposition 6.4-1）が示されました。ただし連続依存性は、初期値の導関数を含むエネルギーで測ったものです。初期変位を最大値ノルムで少し変えても、導関数が大きく変わると解の差は大きくなりえます。どのノルムで連続依存性を測るかは、適切性を議論するときの重要な選択です（§9.4）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「エネルギー保存則と一意性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「高次元への拡張」を扱います。
+            </p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

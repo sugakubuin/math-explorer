@@ -107,6 +107,11 @@ export default function FundamentalTheoremOfCalculus() {
                 <p>Theorem 6.4-2 は、「導関数を積分すると元の関数に戻る」ための必要十分条件が絶対連続性であることを示しています。単調関数や有界変動関数は a.e. で微分可能ですが、導関数の積分で復元できるとは限りません（Example 6.3-6、§6.5）。絶対連続関数 <InlineMath math="F" /> とその導関数 <InlineMath math="F'" /> の関係は、部分積分 <InlineMath math="\int F \varphi' = -\int F' \varphi" />（<InlineMath math="\varphi" /> は端点で <InlineMath math="0" /> となる滑らかな関数）によって特徴づけられます。この関係を導関数の定義とみなしたものが<b>弱微分</b>であり、弱微分が <InlineMath math="L^p" /> に属する関数の空間が<b>ソボレフ空間</b>です。1次元では、弱微分が <InlineMath math="L^1" /> に属する関数はちょうど（a.e. で等しい関数を同一視して）絶対連続関数です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「微分積分学の基本定理（ルベーグ版）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「カントール関数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>可積分関数の不定積分は絶対連続で、a.e. でその導関数は元の関数に等しい（第1基本定理）。</li>

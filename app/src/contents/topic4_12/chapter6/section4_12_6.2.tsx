@@ -66,7 +66,7 @@ export default function TensorProperties() {
 
             <p className="leading-relaxed">右完全性を使うと、イデアルで割る操作と局所化が、テンソル積で表せます。これで、よく知った操作がテンソル積の特別な場合になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (剰余と局所化)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (剰余と局所化)">
                 <p>(1) <InlineMath math="A/I \otimes_A M \cong M/I M" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="S^{-1}A \otimes_A M \cong S^{-1}M" /> である。</p>
             </ContentBox>

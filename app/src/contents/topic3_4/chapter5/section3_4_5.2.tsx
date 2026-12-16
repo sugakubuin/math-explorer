@@ -128,6 +128,11 @@ export default function DFTPropertiesSection() {
                 <p><InlineMath math="|X_k|^2" /> を <InlineMath math="k" /> の関数とみたものを<b>パワースペクトル</b>といい、信号のエネルギーが周波数ごとにどう分配されているかを表します。実数列では <InlineMath math="X_{N-k} = \overline{X_k}" />（Proposition 5.2-1 (3)）なので <InlineMath math="|X_{N-k}| = |X_k|" /> であり、<InlineMath math="k" /> と <InlineMath math="N - k" />（すなわち <InlineMath math="-k" />）の成分は対になります。したがって実数列の情報は <InlineMath math="0 \le k \le N/2" /> の成分だけで決まり、実用上は半分の計算と記憶で済みます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「DFTの性質」を学びました。大切な点を次に整理します。続く §5.3 では「高速フーリエ変換（FFT）のアルゴリズム」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>循環シフトは DFT に位相因子 <InlineMath math="\omega_N^{mk}" /> を掛け、変調は添字をずらす。実数列では <InlineMath math="X_{N-k} = \overline{X_k}" /> である。</li>

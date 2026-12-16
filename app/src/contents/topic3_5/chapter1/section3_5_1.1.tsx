@@ -115,6 +115,11 @@ export default function PowerSeriesSolutionsAtOrdinaryPoints() {
                 <p>エルミート方程式の漸化式は <InlineMath math="k = n" /> で分子が 0 になるので、<InlineMath math="n" /> が 0 以上の整数のとき、偶奇の一方の級数が <InlineMath math="n" /> 次の多項式で終わります。これがエルミート多項式です。同様にルジャンドル方程式からはルジャンドル多項式が生まれます（§1.5）。量子力学では、無限級数のままでは解が遠方で急増して物理的に許されないため、級数が途切れる条件がエネルギーの量子化を与えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「通常点まわりのべき級数解」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「確定特異点と指標方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>係数 <InlineMath math="p, q" /> が解析的な点を通常点といい、そのまわりでべき級数解を求められる。</li>

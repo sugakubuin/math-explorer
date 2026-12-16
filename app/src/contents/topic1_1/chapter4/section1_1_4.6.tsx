@@ -36,11 +36,19 @@ export default function CramersRule() {
                 <BlockMath math="A_j = [\mathbf{a}_1, \dots, \mathbf{a}_{j-1}, \mathbf{b}, \mathbf{a}_{j+1}, \dots, \mathbf{a}_n]" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    解 <InlineMath math="\mathbf{x}" /> が存在するとき、<InlineMath math="\mathbf{b} = x_1\mathbf{a}_1 + \dots + x_n\mathbf{a}_n" /> と書ける。
-                    行列式 <InlineMath math="|A_j| = |\mathbf{a}_1, \dots, \mathbf{b}, \dots, \mathbf{a}_n|" /> の <InlineMath math="\mathbf{b}" /> にこの式を代入し、行列式の多重線形性を使って展開する。
-                    <InlineMath math="\mathbf{a}_k (k \neq j)" /> を含む項は同じ列が2つあるため0になり、<InlineMath math="x_j\mathbf{a}_j" /> の項だけが残る。
+                    <strong>解の存在と一意性.</strong> <InlineMath math="A" /> を行基本変形で簡約行階段形 <InlineMath math="R" /> にする。
+                    1回の行基本変形で行列式は、行の入れ替えなら <InlineMath math="-1" /> 倍、行の <InlineMath math="c" /> 倍（<InlineMath math="c \neq 0" />）なら <InlineMath math="c" /> 倍になり、第3種なら変わらない（Theorem 4.5-2、Proposition 4.5-1 (2)）。
+                    どの場合も <InlineMath math="0" /> でない数が掛かるだけなので、<InlineMath math="|A| \neq 0" /> から <InlineMath math="|R| \neq 0" /> である。
+                    Proposition 4.5-1 (3) より <InlineMath math="R" /> は零行をもたず、<InlineMath math="\mathrm{rank}(A) = n" /> である。
+                    拡大係数行列 <InlineMath math="[A \mid \mathbf{b}]" /> は <InlineMath math="A" /> に1列を加えたものなので、その階数は <InlineMath math="\mathrm{rank}(A)" /> か <InlineMath math="\mathrm{rank}(A)+1" /> である（列を1本加えても、階数は高々1しか増えない）。一方で、<InlineMath math="n" /> 行なので階数は <InlineMath math="n" /> 以下である。
+                    よって両者の階数はともに <InlineMath math="n" /> で、Theorem 3.4-1 より解はただ一つ存在する。
+                </p>
+                <p>
+                    <strong>公式.</strong> 解を <InlineMath math="\mathbf{x}" /> とすると、<InlineMath math="A" /> の列を <InlineMath math="\mathbf{a}_1, \ldots, \mathbf{a}_n" /> として <InlineMath math="\mathbf{b} = x_1\mathbf{a}_1 + \dots + x_n\mathbf{a}_n" /> と書ける。
+                    行列式 <InlineMath math="|A_j| = |\mathbf{a}_1, \dots, \mathbf{b}, \dots, \mathbf{a}_n|" /> の <InlineMath math="\mathbf{b}" /> にこの式を代入し、列に関する多重線形性（Theorem 4.5-2）を使って展開する。
+                    <InlineMath math="x_k\mathbf{a}_k" />（<InlineMath math="k \neq j" />）の項は第 <InlineMath math="j" /> 列と第 <InlineMath math="k" /> 列が等しいので、Proposition 4.5-1 (1) より <InlineMath math="0" /> になり、<InlineMath math="x_j\mathbf{a}_j" /> の項だけが残る。
                     よって <InlineMath math="|A_j| = x_j |A|" /> となり、<InlineMath math="|A| \neq 0" /> より <InlineMath math="x_j = \frac{|A_j|}{|A|}" /> が得られる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -80,11 +88,12 @@ export default function CramersRule() {
 
             <p className="leading-relaxed">クラメルの公式が使えるのは、式の本数と未知数の個数が等しく、係数行列の行列式が <InlineMath math="0" /> でない場合に限られます。それ以外の場合は、解がないか無数にあるので、前章の階数による判定に戻って調べます。</p>
 
-            <ContentBox type="note" title="Note （計算量の問題）">
+            <ContentBox type="remark" title="計算量の比較">
                 <p>
-                    <InlineMath math="n" /> 変数の連立方程式を解くとき、ガウスの消去法の計算量は <InlineMath math="O(n^3)" /> ですが、
-                    クラメルの公式を定義通り計算すると <InlineMath math="(n+1)" /> 個の行列式計算が必要となり、計算量が非常に大きくなります（<InlineMath math="n!" /> のオーダー）。
-                    そのため、数値計算ではガウスの消去法（LU分解）が使われます。
+                    <InlineMath math="n" /> 変数の連立方程式を解くとき、ガウスの消去法で必要な掛け算・割り算の回数は、およそ <InlineMath math="n^3" /> に比例する程度です。
+                    このように「<InlineMath math="n" /> を大きくしたとき、定数倍を除いて <InlineMath math="n^3" /> 程度で抑えられる」ことを <InlineMath math="O(n^3)" /> と書き、オーダー <InlineMath math="n^3" /> と読みます（<InlineMath math="O" /> はランダウの記号と呼ばれます）。
+                    一方、クラメルの公式では <InlineMath math="(n+1)" /> 個の行列式が必要で、それぞれを置換の和（Theorem 4.4-1）のとおりに計算すると <InlineMath math="n!" /> 個の積が現れるので、計算量は <InlineMath math="n" /> とともに爆発的に増えます。
+                    そのため、数値計算ではガウスの消去法（やそれを整理した LU 分解）が使われます。
                 </p>
             </ContentBox>
 

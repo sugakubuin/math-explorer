@@ -110,6 +110,11 @@ export default function SolvableGroupProperties() {
                 <p>ファイトとトンプソンは 1963 年に、奇数位数の有限群はすべて可解であることを、250 ページを超える論文で証明しました。したがって非可換な有限単純群の位数は偶数です。また、可解群という名前は方程式論に由来します。多項式の根が四則演算と冪根だけで表せることと、その多項式のガロア群が可解であることが同値であり、5 次の一般の方程式に解の公式がないことは、Example 6.3-2 の <InlineMath math="S_5" /> が可解でないことに対応します。これは体論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「可解群の性質」の内容を、次にまとめます。続く §6.4 では「冪零群」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>有限群が可解であることと、組成因子がすべて素数位数の巡回群であることは同値である。<InlineMath math="n \geq 5" /> の <InlineMath math="S_n" /> は可解でない。</li>

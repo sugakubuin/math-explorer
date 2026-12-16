@@ -147,6 +147,11 @@ export default function GeneralizedEigenspaces() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「広義固有空間」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「ジョルダン細胞と標準形の定義」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

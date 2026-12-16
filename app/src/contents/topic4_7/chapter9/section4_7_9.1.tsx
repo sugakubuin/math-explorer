@@ -54,7 +54,7 @@ export default function EllipticOperators() {
             <p className="leading-relaxed">リーマン多様体 <InlineMath math="(M,g)" /> 上の微分形式には、<InlineMath math="L^2" /> 内積があり、外微分 <InlineMath math="d" /> の形式的随伴 <InlineMath math="d^*" /> が定まります。</p>
 
             <ContentBox type="definition" title="Definition 9.1-3 (ホッジ・ラプラシアンとド・ラーム作用素)">
-                <p><InlineMath math="d^*" /> を <InlineMath math="d" /> の形式的随伴とする。<InlineMath math="\Omega^*(M) = \bigoplus_k\Omega^k(M)" /> 上の2階の作用素 <InlineMath math="\Delta = dd^* + d^*d" /> を、<b>ホッジ・ラプラシアン</b>という。<InlineMath math="\Omega^* = \Omega^{\mathrm{ev}}\oplus\Omega^{\mathrm{odd}}" /> への分解に関して、1階の作用素を、次で定め、<b>ド・ラーム作用素</b>という。</p>
+                <p><InlineMath math="d^*" /> を <InlineMath math="d" /> の形式的随伴とする。<InlineMath math="\displaystyle \Omega^*(M) = \bigoplus_k\Omega^k(M)" /> 上の2階の作用素 <InlineMath math="\Delta = dd^* + d^*d" /> を、<b>ホッジ・ラプラシアン</b>という。<InlineMath math="\Omega^* = \Omega^{\mathrm{ev}}\oplus\Omega^{\mathrm{odd}}" /> への分解に関して、1階の作用素を、次で定め、<b>ド・ラーム作用素</b>という。</p>
                 <BlockMath math="D = d + d^* : \Omega^{\mathrm{ev}}(M) \to \Omega^{\mathrm{odd}}(M)" />
             </ContentBox>
 

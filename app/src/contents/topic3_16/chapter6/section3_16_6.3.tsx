@@ -10,7 +10,7 @@ export default function PropertiesOfAdjoints() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一意性と合成</h2>
-            <p className="leading-relaxed">自由群が同型を除いて一意に定まるように、随伴も一意です。</p>
+            <p className="leading-relaxed">自由群が同型を除いて一意に定まるように、随伴も一意です。左随伴の値 <InlineMath math="FA" /> は、単位 <InlineMath math="\eta_A" /> と組にすると、<InlineMath math="A" /> から <InlineMath math="G" /> への普遍射になります。普遍射は同型を除いて一意なので、左随伴も同型を除いて一意に決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 (随伴の一意性)">
                 <p><InlineMath math="F" /> と <InlineMath math="F'" /> がともに <InlineMath math="G" /> の左随伴ならば <InlineMath math="F \cong F'" /> である。<InlineMath math="G" /> と <InlineMath math="G'" /> がともに <InlineMath math="F" /> の右随伴ならば <InlineMath math="G \cong G'" /> である。</p>
@@ -46,7 +46,7 @@ export default function PropertiesOfAdjoints() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">極限の保存</h2>
-            <p className="leading-relaxed">随伴の最も重要な性質を示します。</p>
+            <p className="leading-relaxed">随伴の最も重要な性質を示します。たとえば、忘却関手 <InlineMath math="\mathbf{Grp} \to \mathbf{Set}" /> は自由群関手の右随伴なので、極限の一種である直積を保ちます。実際、群の直積の台集合は、台集合の直積です。身近な構成の多くが、この性質から説明できます。</p>
 
             <ContentBox type="theorem" title="Theorem 6.3-3 (右随伴は極限を保存する)">
                 <p>関手 <InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> が左随伴 <InlineMath math="F" /> をもつならば、<InlineMath math="G" /> は <InlineMath math="\mathcal{D}" /> に存在するすべての極限を保存する。</p>

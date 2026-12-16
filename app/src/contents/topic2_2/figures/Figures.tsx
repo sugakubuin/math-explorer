@@ -594,3 +594,28 @@ export function Fig12_4_1() {
         </svg>
     );
 }
+
+export function Fig5_3_1() {
+    return (
+        <svg viewBox="0 0 420 260" className="w-full max-w-[420px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="シュワルツの定理の証明：長方形の4頂点での値の符号付きの和">
+            <rect x="90" y="50" width="240" height="150" strokeWidth="1.6" fill="none" className="stroke-slate-500 dark:stroke-slate-400" />
+            <circle cx="90" cy="200" r="5" className="fill-blue-600 dark:fill-blue-400" />
+            <text x="90" y="222" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">(a, b)</text>
+            <text x="74" y="205" fontSize="18" textAnchor="middle" fontFamily="serif" className="fill-blue-600 dark:fill-blue-400">+</text>
+            <circle cx="330" cy="200" r="5" className="fill-red-600 dark:fill-red-400" />
+            <text x="330" y="222" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">(a+h, b)</text>
+            <text x="346" y="205" fontSize="18" textAnchor="middle" fontFamily="serif" className="fill-red-600 dark:fill-red-400">−</text>
+            <circle cx="90" cy="50" r="5" className="fill-red-600 dark:fill-red-400" />
+            <text x="90" y="38" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">(a, b+k)</text>
+            <text x="74" y="55" fontSize="18" textAnchor="middle" fontFamily="serif" className="fill-red-600 dark:fill-red-400">−</text>
+            <circle cx="330" cy="50" r="5" className="fill-blue-600 dark:fill-blue-400" />
+            <text x="330" y="38" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">(a+h, b+k)</text>
+            <text x="346" y="55" fontSize="18" textAnchor="middle" fontFamily="serif" className="fill-blue-600 dark:fill-blue-400">+</text>
+            <circle cx="181.2" cy="107.0" r="4" className="fill-emerald-600" />
+            <text x="189.2" y="99.0" fontSize="14" textAnchor="start" fontFamily="serif" className="fill-emerald-600">P</text>
+            <circle cx="248.4" cy="147.5" r="4" className="fill-amber-600" />
+            <text x="256.4" y="139.5" fontSize="14" textAnchor="start" fontFamily="serif" className="fill-amber-600">Q</text>
+            <text x="210.0" y="246" fontSize="13" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">Δ(h, k) = (+ の頂点の値の和) − (− の頂点の値の和)</text>
+        </svg>
+    );
+}

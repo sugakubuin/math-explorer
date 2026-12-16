@@ -58,23 +58,36 @@ export default function ElementaryRowOperations() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="note" title="Important （解の保存）">
+            <p className="leading-relaxed">
+                行基本変形は、方程式の上では「式の順番を変える」「式を何倍かする」「式に別の式の何倍かを足す」という操作です。これらの操作で解が変わらないことを、きちんと確かめておきます。
+            </p>
+
+            <ContentBox type="proposition" title="Proposition 3.2-1 （行基本変形と解の保存）">
                 <p>
-                    拡大係数行列に行基本変形を行っても、対応する連立方程式の<strong>解は変わらない</strong>（同値変形である）。
+                    連立1次方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> の拡大係数行列に行基本変形を1回行って得られる拡大係数行列を <InlineMath math="[A' \mid \mathbf{b}']" /> とする。このとき、2つの方程式の解集合は一致する。
                 </p>
+                <BlockMath math="\{\mathbf{x} \mid A\mathbf{x} = \mathbf{b}\} = \{\mathbf{x} \mid A'\mathbf{x} = \mathbf{b}'\}" />
+                <p>行基本変形を何回行っても同様である。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline （同値性の確認）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    1. <strong>行の入れ替え</strong>: 式の順番を変えるだけなので解は不変。
+                    第 <InlineMath math="i" /> 行が表す式を <InlineMath math="L_i(\mathbf{x}) = b_i" /> と書く。ここで <InlineMath math="L_i(\mathbf{x}) = a_{i1}x_1 + \cdots + a_{in}x_n" /> である。
+                    まず「<InlineMath math="\mathbf{x}" /> がもとの方程式の解ならば、変形後の方程式の解でもある」ことを示す。
                 </p>
                 <p>
-                    2. <strong>定数倍</strong>: 両辺を <InlineMath math="c \neq 0" /> 倍しても、<InlineMath math="1/c" /> 倍すれば元に戻るため同値。
+                    1. <strong>行の入れ替え</strong>: 式の集まりは同じで、並び順が変わるだけなので明らかである。
                 </p>
                 <p>
-                    3. <strong>定数倍を加える</strong>: <InlineMath math="L_i" /> を <InlineMath math="i" /> 行目の式とすると、
-                    新方程式系は <InlineMath math="L_i' = L_i + cL_j" /> となる。<InlineMath math="L_i=0, L_j=0" /> ならば当然 <InlineMath math="L_i'=0" /> も成り立つ。
-                    逆の操作（<InlineMath math="-c" /> 倍を加える）で元に戻せるため、解集合は完全に一致する。
+                    2. <strong>定数倍</strong>: 第 <InlineMath math="i" /> 式が <InlineMath math="cL_i(\mathbf{x}) = cb_i" /> に変わる。<InlineMath math="L_i(\mathbf{x}) = b_i" /> の両辺を <InlineMath math="c" /> 倍すれば成り立つ。
+                </p>
+                <p>
+                    3. <strong>定数倍を加える</strong>: 第 <InlineMath math="i" /> 式が <InlineMath math="L_i(\mathbf{x}) + cL_j(\mathbf{x}) = b_i + cb_j" /> に変わる。<InlineMath math="L_i(\mathbf{x}) = b_i" /> と <InlineMath math="L_j(\mathbf{x}) = b_j" /> を代入すれば成り立つ。
+                </p>
+                <p>
+                    次に、各操作は同じ種類の行基本変形で元に戻せる。1 は同じ入れ替えをもう一度行えばよく、2 は <InlineMath math="1/c" /> 倍（<InlineMath math="c \neq 0" /> なので可能）、3 は第 <InlineMath math="i" /> 行に第 <InlineMath math="j" /> 行の <InlineMath math="-c" /> 倍を加えればよい（第 <InlineMath math="j" /> 行は変わっていないことに注意する）。
+                    この逆の操作に前半の議論を当てはめると、変形後の方程式の解はもとの方程式の解でもある。
+                    よって解集合は一致する。何回行う場合は、1回ごとに解集合が変わらないことから従う。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -130,50 +143,53 @@ export default function ElementaryRowOperations() {
 
             <ContentBox type="theorem" title="Theorem 3.2-1 （簡約化の一意性）">
                 <p>
-                    任意の行列は、行基本変形によってただ一つの簡約行階段形に変形できる。
+                    任意の行列は、行基本変形を有限回行って簡約行階段形に変形できる。しかも、得られる簡約行階段形は、変形の手順によらずただ一つに定まる。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （簡約化の一意性の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    行列 <InlineMath math="A" /> の簡約行階段形（RREF）が一意であることを、列数 <InlineMath math="n" /> に関する数学的帰納法で証明する。
+                    <strong>存在.</strong> 行列 <InlineMath math="A" /> の行数 <InlineMath math="m" /> に関する帰納法で、まず行階段形に変形できることを示す。
+                    <InlineMath math="A = O" /> ならすでに簡約行階段形である。そうでないとき、<InlineMath math="0" /> でない成分を含む最も左の列を第 <InlineMath math="p" /> 列とする。
+                    行の入れ替えで第 <InlineMath math="p" /> 列の <InlineMath math="0" /> でない成分を第1行に移し、第1行をその成分の逆数倍して、<InlineMath math="(1, p)" /> 成分を <InlineMath math="1" /> にする。
+                    次に、各 <InlineMath math="i \geq 2" /> について第 <InlineMath math="i" /> 行に第1行の <InlineMath math="-a_{ip}" /> 倍を加え、第 <InlineMath math="p" /> 列の第2行以下を <InlineMath math="0" /> にする。
+                    第1行を除いた <InlineMath math="(m-1)" /> 行の部分は、第 <InlineMath math="p" /> 列までがすべて <InlineMath math="0" /> なので、帰納法の仮定によりその部分だけを行基本変形して行階段形にできる（この操作は第1行を変えない）。
+                    こうして全体が行階段形になり、主成分はすべて <InlineMath math="1" /> である。
+                    最後に、下の行の主成分から順に、その主成分の列で上にある成分を、第3種の変形（ある行に主成分の行の定数倍を加える）で <InlineMath math="0" /> にする。
+                    主成分の行は、主成分より左の成分がすべて <InlineMath math="0" /> なので、この操作はすでに作った主成分の列を崩さない。こうして簡約行階段形が得られる。
                 </p>
                 <p className="mt-2">
-                    <strong>1. <InlineMath math="n=1" /> の場合</strong>
-                    <br />
-                    <InlineMath math="A" /> が零ベクトルなら RREF も零ベクトル（一意）。
-                    非零成分を持つなら、行基本変形により第1成分を1、他を0にできる（<InlineMath math="\mathbf{e}_1" />）。これも一意である。
+                    <strong>一意性.</strong> 準備として、行基本変形はどの列についても「その列の成分だけから、その列の新しい成分を決める」操作であることに注意する。
+                    したがって、<InlineMath math="A" /> を変形して <InlineMath math="R" /> を得たなら、同じ変形で <InlineMath math="A" /> の最初の <InlineMath math="k" /> 列からなる行列は <InlineMath math="R" /> の最初の <InlineMath math="k" /> 列からなる行列に変わる。
+                    また、簡約行階段形の最初の <InlineMath math="k" /> 列だけを取り出したものも、簡約行階段形である。
                 </p>
                 <p className="mt-2">
-                    <strong>2. <InlineMath math="n-1" /> 列まで成り立つと仮定する</strong>
-                    <br />
-                    行列 <InlineMath math="A" /> （<InlineMath math="n" /> 列）から2つの RREF、<InlineMath math="R" /> と <InlineMath math="S" /> が得られたとする。
-                    <InlineMath math="R, S" /> の「最初の <InlineMath math="n-1" /> 列」からなる行列を <InlineMath math="R', S'" /> とすると、
-                    これらもまた（<InlineMath math="n-1" /> 列の行列としての）RREF の条件を満たす。
-                    <InlineMath math="A" /> の最初の <InlineMath math="n-1" /> 列からなる行列 <InlineMath math="A'" /> を考えると、
-                    <InlineMath math="R', S'" /> はともに <InlineMath math="A'" /> の RREF であるから、帰納法の仮定より <InlineMath math="R' = S'" />。
+                    列数 <InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="A" /> から行基本変形で2つの簡約行階段形 <InlineMath math="R, S" /> が得られたとする。
                 </p>
                 <p className="mt-2">
-                    あとは最後の <InlineMath math="n" /> 列目が一致することを示せばよい。
-                    連立方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解集合は行基本変形で不変なので、
-                    <InlineMath math="R\mathbf{x} = \mathbf{0}" /> と <InlineMath math="S\mathbf{x} = \mathbf{0}" /> の解集合は一致する。
-                    <InlineMath math="R' = S'" /> より、<InlineMath math="R" /> と <InlineMath math="S" /> の違いは <InlineMath math="n" /> 列目だけである。
+                    <InlineMath math="n = 1" /> のとき、<InlineMath math="A" /> は1列である。<InlineMath math="A" /> が零ベクトルなら、どの行基本変形でも零ベクトルのままなので <InlineMath math="R = S = \mathbf{0}" /> である。
+                    <InlineMath math="A" /> が零ベクトルでなければ、行基本変形は逆の操作で戻せるので、<InlineMath math="R, S" /> も零ベクトルではない。
+                    1列の簡約行階段形で零ベクトルでないものは、第1成分が <InlineMath math="1" /> で他が <InlineMath math="0" /> のものだけなので、<InlineMath math="R = S" /> である。
                 </p>
-                <ul className="list-disc list-inside ml-4 mt-1">
-                    <li>
-                        もし <InlineMath math="n" /> 列目が主成分を含む列（ピボット列）なら、
-                        RREFの定義よりその主成分は1で、他の成分は0でなければならない。
-                        ピボットの位置は <InlineMath math="R'=S'" /> の階数構造によって一意に決まるため、<InlineMath math="R" /> と <InlineMath math="S" /> の <InlineMath math="n" /> 列目は一致する。
-                    </li>
-                    <li>
-                        もし <InlineMath math="n" /> 列目が自由変数の列（主成分を含まない）なら、
-                        その列の成分は、<InlineMath math="x_n = 1, x_{k>n}=0" /> としたときの解 <InlineMath math="\mathbf{x}" /> によって一意に定まる
-                        （<InlineMath math="x_n" /> を移項してピボット変数で表した係数そのものになるため）。
-                        解集合が同じである以上、この係数も一致しなければならない。
-                    </li>
-                </ul>
                 <p className="mt-2">
-                    よって <InlineMath math="n" /> 列目も一致し、<InlineMath math="R = S" /> となる。
+                    <InlineMath math="n \geq 2" /> とし、<InlineMath math="n - 1" /> 列の行列では主張が正しいとする。
+                    準備で述べたことから、<InlineMath math="R, S" /> の最初の <InlineMath math="n-1" /> 列からなる行列 <InlineMath math="R', S'" /> は、どちらも <InlineMath math="A" /> の最初の <InlineMath math="n-1" /> 列から行基本変形で得られる簡約行階段形である。
+                    帰納法の仮定より <InlineMath math="R' = S'" /> であり、<InlineMath math="R" /> と <InlineMath math="S" /> は第 <InlineMath math="n" /> 列しか違わない。
+                </p>
+                <p className="mt-2">
+                    <InlineMath math="R \neq S" /> と仮定して矛盾を導く。ある行 <InlineMath math="j" /> で <InlineMath math="r_{jn} \neq s_{jn}" /> である。
+                    Proposition 3.2-1 より、<InlineMath math="A\mathbf{x} = \mathbf{0}" />、<InlineMath math="R\mathbf{x} = \mathbf{0}" />、<InlineMath math="S\mathbf{x} = \mathbf{0}" /> の解集合は一致する（定数項が <InlineMath math="\mathbf{0}" /> の列は、行基本変形で <InlineMath math="\mathbf{0}" /> のままである）。
+                    この共通の解 <InlineMath math="\mathbf{x}" /> について <InlineMath math="(R - S)\mathbf{x} = \mathbf{0}" /> であり、<InlineMath math="R - S" /> は第 <InlineMath math="n" /> 列以外が <InlineMath math="0" /> なので、その第 <InlineMath math="j" /> 成分から <InlineMath math="(r_{jn} - s_{jn})x_n = 0" />、すなわち <InlineMath math="x_n = 0" /> を得る。
+                </p>
+                <p className="mt-2">
+                    一方、もし <InlineMath math="R" /> の第 <InlineMath math="n" /> 列が主成分を含まなければ、<InlineMath math="x_n = 1" /> となる解が作れる。
+                    実際、主成分を含まない列に対応する未知数を <InlineMath math="x_n = 1" />、それ以外を <InlineMath math="0" /> とおき、主成分が第 <InlineMath math="q_i" /> 列にある第 <InlineMath math="i" /> 行について <InlineMath math="x_{q_i} = -r_{in}" /> とおけば、簡約行階段形の第 <InlineMath math="i" /> 行の式は <InlineMath math="x_{q_i} + r_{in}x_n = 0" /> となって満たされる。
+                    これは <InlineMath math="x_n = 0" /> に反するので、<InlineMath math="R" /> の第 <InlineMath math="n" /> 列は主成分を含む。同じ理由で <InlineMath math="S" /> の第 <InlineMath math="n" /> 列も主成分を含む。
+                </p>
+                <p className="mt-2">
+                    <InlineMath math="R' = S'" /> の <InlineMath math="0" /> でない行の個数を <InlineMath math="r" /> とすると、第 <InlineMath math="n" /> 列の主成分は、<InlineMath math="R" /> でも <InlineMath math="S" /> でも第 <InlineMath math="r+1" /> 行にある。
+                    簡約行階段形の条件より、その列は第 <InlineMath math="r+1" /> 成分が <InlineMath math="1" />、他の成分が <InlineMath math="0" /> である。
+                    よって <InlineMath math="R" /> と <InlineMath math="S" /> の第 <InlineMath math="n" /> 列は等しく、<InlineMath math="R \neq S" /> に矛盾する。したがって <InlineMath math="R = S" /> である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -184,6 +200,16 @@ export default function ElementaryRowOperations() {
 
             {/* まとめ */}
             <p className="leading-relaxed">簡約行階段形が一意であることには、実用上の意味があります。どのような順序で計算しても同じ結果に到達するので、答え合わせができます。また、主成分の個数は行列そのものから決まる量になり、後で階数として活躍します。</p>
+
+            <ContentBox type="remark" title="行階段形は一意ではない">
+                <p>
+                    一意なのは<em>簡約</em>行階段形だけで、途中の行階段形は手順によって変わります。
+                    たとえば <InlineMath math="\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}" /> は、Example 3.2-1 の (3) のように <InlineMath math="\begin{pmatrix} 1 & 2 \\ 0 & -2 \end{pmatrix}" /> にも、さらに第1行を2倍して <InlineMath math="\begin{pmatrix} 2 & 4 \\ 0 & -2 \end{pmatrix}" /> にもでき、どちらも行階段形です。
+                    簡約行階段形まで進めると、どちらからも同じ単位行列 <InlineMath math="\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}" /> に到達します。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">次節では、この簡約化の手順を、連立1次方程式を解くための具体的なアルゴリズムとしてまとめます。</p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

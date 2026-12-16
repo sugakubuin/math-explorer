@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function FrechetSpaces() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">セミノルムが可算個ならば、位相は距離で表せます。さらに完備であれば、ベールの範疇定理が使えるので、バナッハ空間の基本定理の多くが成り立ちます。このような空間がフレシェ空間です。</p>
+            <p className="leading-relaxed">セミノルムが可算個ならば、位相は距離で表せます。さらに完備であれば、ベールの範疇定理（はんちゅうていり）が使えるので、バナッハ空間の基本定理の多くが成り立ちます。このような空間がフレシェ空間です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -62,7 +62,7 @@ export default function FrechetSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">フレシェ空間の基本定理</h2>
-            <p className="leading-relaxed">距離が完備なので、ベールの範疇定理（2-5 位相空間論 Theorem 10.6-1）が使えます。</p>
+            <p className="leading-relaxed">距離が完備なので、ベールの範疇定理（2-5 位相空間論 の Theorem 10.6-1）が使えます。</p>
 
             <ContentBox type="theorem" title="Theorem 11.2-3 (一様有界性原理)">
                 <p><InlineMath math="X" /> をフレシェ空間、<InlineMath math="Y" /> をノルム空間、<InlineMath math="(T_\alpha)" /> を <InlineMath math="X" /> から <InlineMath math="Y" /> への連続線形写像の族とする。各 <InlineMath math="x" /> で <InlineMath math="\displaystyle \sup_\alpha\|T_\alpha x\| < \infty" /> ならば、<InlineMath math="C" /> と <InlineMath math="k_1, \ldots, k_n" /> があって、すべての <InlineMath math="\alpha" /> と <InlineMath math="x" /> で次が成り立つ。</p>

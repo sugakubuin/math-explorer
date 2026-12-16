@@ -76,7 +76,7 @@ export default function VariationOfParameters() {
             </p>
 
             <ContentBox type="remark" title="定数変化法の由来">
-                <p>定数変化法（variation of parameters）はラグランジュが天体力学の摂動計算のために整理した方法です。1階線形方程式 <InlineMath math="y' + Py = Q" /> に適用すると、<InlineMath math="y = v(x)e^{-\int P\,dx}" /> から <InlineMath math="v' = Qe^{\int P\,dx}" /> が得られ、§1.2 の Theorem 1.2-1 と同じ公式になります。積分因子法と定数変化法は、同じ計算を別の見方で行っていることになります。</p>
+                <p>定数変化法（variation of parameters）はラグランジュが天体力学の摂動（せつどう）計算のために整理した方法です。1階線形方程式 <InlineMath math="y' + Py = Q" /> に適用すると、<InlineMath math="y = v(x)e^{-\int P\,dx}" /> から <InlineMath math="v' = Qe^{\int P\,dx}" /> が得られ、Theorem 1.2-1 と同じ公式になります。積分因子法と定数変化法は、同じ計算を別の見方で行っていることになります。</p>
 
             </ContentBox>
 
@@ -140,6 +140,11 @@ export default function VariationOfParameters() {
                 <p className="mt-2">となり、方程式をみたす。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「非斉次方程式と定数変化法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「解の最大延長と大域的存在」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

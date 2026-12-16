@@ -119,6 +119,11 @@ export default function InnerProductAxioms() {
                 <p><InlineMath math="\mathbb{C}^2" /> の標準内積 <InlineMath math="\langle\boldsymbol{x},\boldsymbol{y}\rangle=\sum x_i\overline{y_i}" /> で <InlineMath math="\boldsymbol{x}=(1,i)" /> とすると、<InlineMath math="\langle\boldsymbol{x},\boldsymbol{x}\rangle=1\cdot 1+i\cdot\overline{i}=1+i(-i)=2>0" /> である。また <InlineMath math="i\boldsymbol{x}=(i,-1)" /> であるから <InlineMath math="\langle\boldsymbol{x},i\boldsymbol{x}\rangle=1\cdot\overline{i}+i\cdot\overline{(-1)}=-i-i=-2i" /> となり、これは <InlineMath math="\overline{i}\langle\boldsymbol{x},\boldsymbol{x}\rangle=-2i" /> に一致する。第2変数についてスカラーが共役になって出ることが確認できる。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「内積の公理と例」の内容を、次にまとめます。続く §8.2 では「ノルムと三角不等式」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

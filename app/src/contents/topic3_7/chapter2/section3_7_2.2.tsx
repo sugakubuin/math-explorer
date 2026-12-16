@@ -94,7 +94,7 @@ export default function DistributionFunctions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>半直線の族 <InlineMath math="\mathcal{P} = \{(-\infty, x] : x \in \mathbb{R}\}" /> は共通部分で閉じている。実際 <InlineMath math="(-\infty, x] \cap (-\infty, y] = (-\infty, \min(x, y)]" /> である。仮定より、2 つの確率測度 <InlineMath math="P_X" /> と <InlineMath math="P_Y" />（Proposition 2.1-4）は <InlineMath math="\mathcal{P}" /> の上で一致する。測度の一意性定理（3-3 測度論 Theorem 1.2-2）により、両者は <InlineMath math="\sigma(\mathcal{P})" /> の上で一致する。Theorem 1.2-1 より <InlineMath math="\sigma(\mathcal{P}) = \mathcal{B}(\mathbb{R})" /> なので、<InlineMath math="P_X = P_Y" /> である。</p>
+                <p>半直線の族 <InlineMath math="\mathcal{P} = \{(-\infty, x] : x \in \mathbb{R}\}" /> は共通部分で閉じている。実際 <InlineMath math="(-\infty, x] \cap (-\infty, y] = (-\infty, \min(x, y)]" /> である。仮定より、2 つの確率測度 <InlineMath math="P_X" /> と <InlineMath math="P_Y" />（Proposition 2.1-4）は <InlineMath math="\mathcal{P}" /> の上で一致する。測度の一意性定理（3-3 測度論 の Theorem 1.2-2）により、両者は <InlineMath math="\sigma(\mathcal{P})" /> の上で一致する。Theorem 1.2-1 より <InlineMath math="\sigma(\mathcal{P}) = \mathcal{B}(\mathbb{R})" /> なので、<InlineMath math="P_X = P_Y" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -182,6 +182,11 @@ export default function DistributionFunctions() {
             <ContentBox type="remark" title="逆関数法とその応用">
                 <p>計算機は <InlineMath math="(0,1)" /> 上の一様乱数を高速に作れるので、分位点関数が計算できる分布なら、<InlineMath math="F^{-1}(U)" /> によって乱数が作れます。これを<b>逆関数法（inverse transform sampling）</b>といい、§8.5 のモンテカルロ法の基礎になります。理論面では、同じ一様乱数 <InlineMath math="U" /> に異なる分布関数の分位点関数を代入すると、異なる分布の確率変数を一つの確率空間上に「そろえて」作れます。§6.4 では、この考え方を使って、分布収束を概収束に置き換えるスコロホッドの表現定理を証明します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「分布関数の定義と性質」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「離散型確率変数と確率質量関数」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

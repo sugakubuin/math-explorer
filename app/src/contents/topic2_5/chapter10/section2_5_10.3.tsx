@@ -113,6 +113,11 @@ export default function CompletionOfMetricSpaces() {
                 <p>有理数 <InlineMath math="\mathbb{Q}" /> の完備化は実数 <InlineMath math="\mathbb{R}" /> です。また、連続関数の空間 <InlineMath math="C[a, b]" /> に <InlineMath math="L^p" /> 距離 <InlineMath math="\left( \int |f - g|^p \right)^{1/p}" /> を与えると完備でなくなりますが、その完備化として <InlineMath math="L^p" /> 空間が得られます（ルベーグ積分論で扱います）。このように、完備化は「足りない極限をすべて補った空間」を作る一般的な手続きです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「完備化の構成」の内容を、次にまとめます。続く §10.4 では「バナッハの不動点定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

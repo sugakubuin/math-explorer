@@ -53,19 +53,40 @@ export default function VariableTransformation() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般の変数変換と2階微分</h2>
 
-            <ContentBox type="proposition" title="Proposition 5.4-1 (変数変換後の2階偏微分の計算手順)">
+            <ContentBox type="proposition" title="Proposition 5.4-1 (2階偏導関数の変数変換公式)">
                 <p className="leading-relaxed">
-                    変数変換により得られた1階微分作用素
+                    <InlineMath math="f(x, y)" /> を <InlineMath math="C^2" /> 級関数、<InlineMath math="x = x(u, v)" />、<InlineMath math="y = y(u, v)" /> を <InlineMath math="C^2" /> 級関数とし、<InlineMath math="Z(u, v) = f(x(u, v), y(u, v))" /> とおく。このとき、次が成り立つ。
                 </p>
-                <BlockMath math="\frac{\partial}{\partial u} = \frac{\partial x}{\partial u}\frac{\partial}{\partial x} + \frac{\partial y}{\partial u}\frac{\partial}{\partial y}" />
+                <BlockMath math="\begin{aligned} Z_{uu} &= f_{xx}x_u^2 + 2f_{xy}x_uy_u + f_{yy}y_u^2 \\ &\quad + f_x x_{uu} + f_y y_{uu} \end{aligned}" />
+                <BlockMath math="\begin{aligned} Z_{uv} &= f_{xx}x_ux_v + f_{xy}(x_uy_v + x_vy_u) + f_{yy}y_uy_v \\ &\quad + f_x x_{uv} + f_y y_{uv} \end{aligned}" />
                 <p className="leading-relaxed">
-                    を自乗（または別の微分作用素と合成）して2階微分を計算する。
-                    この際、係数 <InlineMath math="\frac{\partial x}{\partial u}" /> なども <InlineMath math="u" /> や <InlineMath math="v" /> の関数として微分されることに注意する（積の微分法則）。
+                    ここで、<InlineMath math="f" /> の偏導関数は点 <InlineMath math="(x(u, v), y(u, v))" /> での値とする。<InlineMath math="Z_{vv}" /> は、<InlineMath math="Z_{uu}" /> の式で <InlineMath math="u" /> を <InlineMath math="v" /> に替えたものである。
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    連鎖律（Theorem 5.1-1）より <InlineMath math="Z_u = f_x x_u + f_y y_u" /> である。ここで <InlineMath math="f_x" />、<InlineMath math="f_y" /> は <InlineMath math="C^1" /> 級なので（<InlineMath math="C^1" /> 級関数は全微分可能）、<InlineMath math="v" /> を固定して <InlineMath math="u" /> の関数とみれば、<InlineMath math="f_x(x(u, v), y(u, v))" /> にも Theorem 5.1-1 が使え、
+                </p>
+                <BlockMath math="(f_x)_u = f_{xx}x_u + f_{xy}y_u, \qquad (f_y)_u = f_{yx}x_u + f_{yy}y_u" />
+                <p>
+                    となる。<InlineMath math="Z_u" /> を積の微分法則で <InlineMath math="u" /> について微分すると、
+                </p>
+                <BlockMath math="\begin{aligned} Z_{uu} &= (f_x)_u x_u + f_x x_{uu} + (f_y)_u y_u + f_y y_{uu} \\ &= f_{xx}x_u^2 + (f_{xy} + f_{yx})x_uy_u + f_{yy}y_u^2 \\ &\quad + f_x x_{uu} + f_y y_{uu} \end{aligned}" />
+                <p>
+                    である。<InlineMath math="f" /> は <InlineMath math="C^2" /> 級なので、シュワルツの定理（Theorem 5.3-1）より <InlineMath math="f_{xy} = f_{yx}" /> であり、1つ目の式を得る。<InlineMath math="Z_u" /> を <InlineMath math="v" /> で微分する場合も同様に、<InlineMath math="(f_x)_v = f_{xx}x_v + f_{xy}y_v" />、<InlineMath math="(f_y)_v = f_{yx}x_v + f_{yy}y_v" /> を代入して整理すれば、2つ目の式を得る。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p>
-                実際に、極座標のラプラシアンをこの手順で導出してみましょう。
+                実際の計算では、公式を覚えるよりも、1階の微分作用素
+            </p>
+            <BlockMath math="\frac{\partial}{\partial u} = \frac{\partial x}{\partial u}\frac{\partial}{\partial x} + \frac{\partial y}{\partial u}\frac{\partial}{\partial y}" />
+            <p>
+                を2回続けて作用させるほうが見通しがよいことがあります。このとき、係数 <InlineMath math="\frac{\partial x}{\partial u}" /> なども <InlineMath math="u" /> や <InlineMath math="v" /> の関数として微分されること（積の微分法則）に注意します。逆向きに、<InlineMath math="\frac{\partial}{\partial x}" /> を <InlineMath math="\frac{\partial}{\partial r}" />、<InlineMath math="\frac{\partial}{\partial \theta}" /> で表して2回作用させる方法もあります。実際に、極座標のラプラシアンをこの逆向きの方法で導出してみましょう。
             </p>
 
             <ContentBox type="example" title="Example 5.4-2 (極座標のラプラシアンの導出)">
@@ -111,6 +132,11 @@ export default function VariableTransformation() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節で扱った「変数変換への応用」の内容を、次にまとめます。次の第6章では「ヘッセ行列」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">

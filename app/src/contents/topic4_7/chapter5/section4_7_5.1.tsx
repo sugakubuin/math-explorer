@@ -19,9 +19,9 @@ export default function SecondVariation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Theorem 3.2-1 の証明より、すべての <InlineMath math="s" /> で <InlineMath math="\displaystyle E'(s) = \int_0^bg(D_t\partial_sH,\partial_tH)\,dt" /> である。これをもう一度 <InlineMath math="s" /> で微分すると</p>
-                <BlockMath math="E''(s) = \int_0^b\Bigl(g(D_sD_t\partial_sH,\partial_tH) + g(D_t\partial_sH,D_s\partial_tH)\Bigr)dt" />
+                <BlockMath math="\begin{aligned} E''(s) = \int_0^b\Bigl(&g(D_sD_t\partial_sH,\partial_tH) \\ &+ g(D_t\partial_sH,D_s\partial_tH)\Bigr)dt \end{aligned}" />
                 <p>である。Lemma 4.4-1 より <InlineMath math="D_sD_t\partial_sH = D_tD_s\partial_sH + R(\partial_sH,\partial_tH)\partial_sH" /> である。<InlineMath math="s = 0" /> で、Lemma 3.2-1 より第2項は <InlineMath math="|V'|^2" /> である。第1項のうち <InlineMath math="A = D_s\partial_sH(0,t)" /> を使う部分は</p>
-                <BlockMath math="\int_0^bg(D_tA,\gamma')\,dt = \sum_i\Bigl[g(A,\gamma')\Bigr]_{t_{i-1}}^{t_i} - \int_0^bg(A,D_t\gamma')\,dt = 0" />
+                <BlockMath math="\begin{aligned} &\int_0^bg(D_tA,\gamma')\,dt \\ &\quad = \sum_i\Bigl[g(A,\gamma')\Bigr]_{t_{i-1}}^{t_i} \\ &\quad \quad - \int_0^bg(A,D_t\gamma')\,dt \\ &\quad = 0 \end{aligned}" />
                 <p>である。実際、<InlineMath math="A" /> は <InlineMath math="s \mapsto H(s,t_i)" /> の加速度なので、分点で左右から同じ値をとり、<InlineMath math="\gamma'" /> は連続なので、分点の寄与は打ち消し合う。端点では、<InlineMath math="H(s,0)" /> が定数なので <InlineMath math="A = 0" /> である。また、<InlineMath math="D_t\gamma' = 0" /> である。残りは <InlineMath math="g(R(V,\gamma')V,\gamma') = -g(R(V,\gamma')\gamma',V)" /> （Proposition 4.1-2 (2)）で、公式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

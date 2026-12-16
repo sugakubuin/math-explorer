@@ -68,7 +68,7 @@ export default function IsometriesInMetricSpaces() {
                 <p className="mt-4">
                     (3) <InlineMath math="f" /> が全単射な等長写像であるとする。(2) より <InlineMath math="f" /> は連続である。
                     また、逆写像 <InlineMath math="f^{-1}: Y \to X" /> についても、任意の <InlineMath math="y, y' \in Y" /> に対し、
-                    <BlockMath math="\begin{aligned} d_X(f^{-1}(y), f^{-1}(y')) &= d_Y(f(f^{-1}(y)), f(f^{-1}(y')))\\ &= d_Y(y, y') \end{aligned}" />
+                    <BlockMath math="\begin{aligned} &d_X(f^{-1}(y), f^{-1}(y')) \\ &\quad = d_Y(f(f^{-1}(y)), f(f^{-1}(y'))) \\ &\quad = d_Y(y, y') \end{aligned}" />
                     が成り立つため、 <InlineMath math="f^{-1}" /> も等長写像である。
                     したがって <InlineMath math="f^{-1}" /> も連続であり、 <InlineMath math="f" /> は同相写像となる。
                     <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -108,6 +108,11 @@ export default function IsometriesInMetricSpaces() {
                     例えば、大きな円と小さな円は数学的（位相的）には同相ですが、等長同型ではありません。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「距離空間の等長写像」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「距離空間の可算性」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§9.3 のまとめ">

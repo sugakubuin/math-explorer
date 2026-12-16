@@ -137,6 +137,11 @@ export default function NormalSpacesAndUrysohn() {
             <ContentBox type="remark" title="正則だが正規でない空間">
                 <p>分離公理 T3 から T4 への強化は、一般には成り立ちません。たとえば、上半平面 <InlineMath math="\{ (x, y) \mid y \geq 0 \}" /> に、<InlineMath math="y > 0" /> の点では通常の近傍、<InlineMath math="y = 0" /> の点では「その点で境界に接する開円板と点自身の和集合」を近傍とする位相を入れた空間（ニーミツキー平面）は、正則（実は完全正則）ですが正規ではありません。<InlineMath math="y = 0" /> 上の有理数点の集合と無理数点の集合が、開集合で分離できないことが示されます（証明は割愛します）。正規性は、部分空間に遺伝しない点でも、他の分離公理と異なる扱いにくさをもっています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「正規空間（<InlineMath math="T_4" />）とウリゾーンの補題」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「部分空間・積空間と分離公理」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

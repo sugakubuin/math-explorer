@@ -131,6 +131,11 @@ export default function GramSchmidtTheorem() {
                 <p><InlineMath math="\boldsymbol{v}_1=(1,0)" />、<InlineMath math="\boldsymbol{v}_2=(0,1)" />、<InlineMath math="\boldsymbol{v}_3=(1,1)" /> に適用すると、<InlineMath math="\boldsymbol{u}_1=(1,0)" />、<InlineMath math="\boldsymbol{u}_2=(0,1)" /> であり、<InlineMath math="\boldsymbol{w}_3=(1,1)-(1,0)-(0,1)=\boldsymbol{0}" /> となる。線形従属な入力では、従属になった段階で <InlineMath math="\boldsymbol{w}_m=\boldsymbol{0}" /> となり、正規化できないことで検出される。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「グラム＝シュミット直交化のアルゴリズム」を学びました。大切な点を次に整理します。続く §9.3 では「グラム＝シュミット法の計算例」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -127,6 +127,11 @@ export default function FFTAlgorithmSection() {
                 <p>FFT は 1965 年の Cooley と Tukey の論文によって広く知られるようになり、デジタル信号処理、画像処理、偏微分方程式の数値解法など、科学技術計算の基盤になりました（同様の考え方はガウスの未発表の研究にも見られます）。ここで扱った基数 2 の分解のほかに、4 つに分ける基数 4 の FFT、<InlineMath math="N" /> の任意の因数分解 <InlineMath math="N = N_1N_2" /> を使う混合基数の FFT、素数長の DFT を畳み込みに帰着させる方法などがあり、任意の長さで <InlineMath math="O(N\log N)" /> の計算が可能です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「高速フーリエ変換（FFT）のアルゴリズム」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「FFTの応用」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="N" /> 点 DFT は、偶数番目と奇数番目の <InlineMath math="N/2" /> 点 DFT から <InlineMath math="X_k = E_k + \omega_N^kO_k" />、<InlineMath math="X_{k+N/2} = E_k - \omega_N^kO_k" /> で求まる。</li>

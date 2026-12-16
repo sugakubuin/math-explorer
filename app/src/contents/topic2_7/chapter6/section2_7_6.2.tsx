@@ -131,6 +131,11 @@ export default function EulerPhiMultiplicativity() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「<InlineMath math="\phi" />の乗法性」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「オイラーの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\gcd(m, n) = 1" /> のとき <InlineMath math="f(mn) = f(m)f(n)" /> をみたす関数を乗法的関数という。</li>

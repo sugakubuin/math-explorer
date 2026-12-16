@@ -49,13 +49,32 @@ export default function GaussianElimination() {
                         <strong>解の読み取り</strong>: 変形後の行列から、対応する方程式を書き下して解を得る。
                     </li>
                 </ol>
+                <p className="mt-2">
+                    この手順は有限回の行基本変形で終わり、拡大係数行列を簡約行階段形に変える。さらに、手順 4 で書き下した方程式の解集合は、もとの連立方程式の解集合と一致する。
+                </p>
             </ContentBox>
 
-            <ContentBox type="note" title="解法の正当性">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    Theorem 3.2-1 より、行基本変形を行っても連立方程式の解集合は変わりません。
-                    最終的に得られる簡約行階段形は、それぞれの変数が「定数」または「他の自由変数」で表される形になっており、
-                    そこから直接解を読み取ることができます。
+                    手順 2 では、各列について主成分の下の成分を <InlineMath math="0" /> にする操作を高々 <InlineMath math="m" /> 回行い、列は高々 <InlineMath math="n + 1" /> 本なので、有限回で終わる。手順 3 も同様である。
+                    手順 2・3 が行階段形を経て簡約行階段形を与えることは、Theorem 3.2-1 の存在の証明で述べた操作と同じである。
+                    また、使った操作はすべて行基本変形なので、Proposition 3.2-1 より、各段階の拡大係数行列が表す連立方程式の解集合はもとのものと変わらない。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                正しさが保証されたので、あとは最後の形から解をどう読むかです。簡約行階段形は、未知数を「主成分の列の未知数」と「それ以外の未知数」に分けて見ると、読み取り方がはっきりします。
+            </p>
+
+            <ContentBox type="remark" title="簡約行階段形からの解の読み取り">
+                <p>
+                    簡約行階段形では、主成分を含む列に対応する未知数は、自分の行にだけ、係数 <InlineMath math="1" /> で現れます。
+                    そのため、各行の式を「主成分の未知数 = 定数 − （主成分を含まない列の未知数の1次式）」と書き直せます。
+                    主成分を含まない列の未知数は好きな値に選べるので<strong>自由変数</strong>と呼ばれ、それを決めると残りの未知数がただ一つに決まります。
+                    ただし、係数部分がすべて <InlineMath math="0" /> で右端だけが <InlineMath math="0" /> でない行が現れたら、その行は <InlineMath math="0 = (\text{0 でない数})" /> を表すので、解はありません。
                 </p>
             </ContentBox>
 

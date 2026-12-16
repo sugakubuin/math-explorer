@@ -160,7 +160,7 @@ export default function TotalDifferentiabilityDefinition() {
                 <p className="leading-relaxed mt-2">
                     <strong>全微分不可能性：</strong> もし全微分可能であれば、<InlineMath math="A = B = 0" /> なので、
                 </p>
-                <BlockMath math="\lim_{(h,k) \to (0,0)} \frac{f(h,k)}{\sqrt{h^2+k^2}} = \lim_{(h,k) \to (0,0)} \frac{hk}{h^2+k^2} = 0" />
+                <BlockMath math="\begin{aligned} &\lim_{(h,k) \to (0,0)} \frac{f(h,k)}{\sqrt{h^2+k^2}} \\ &= \lim_{(h,k) \to (0,0)} \frac{hk}{h^2+k^2} = 0 \end{aligned}" />
                 <p className="leading-relaxed">
                     でなければならない。しかし、<InlineMath math="h = k" /> の経路では <InlineMath math="\frac{h^2}{2h^2} = \frac{1}{2} \neq 0" /> となり矛盾。
                     したがって <InlineMath math="f" /> は原点で全微分可能ではない。
@@ -183,6 +183,11 @@ export default function TotalDifferentiabilityDefinition() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節では「全微分可能性の定義」を学びました。大切な点を次に整理します。続く §4.4 では「全微分可能性の判定条件」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.3 のまとめ">

@@ -84,6 +84,11 @@ export default function SubgroupsOfFreeGroups() {
                 <p><InlineMath math="n" /> 次元ベクトル空間の部分空間の次元は <InlineMath math="n" /> 以下ですが、階数 2 の自由群は階数 3、4、… の自由群や、有限生成でない自由群を部分群として含みます。また Example 5.4-1 の <InlineMath math="H" /> は指数 2 の真部分群でありながら、自由基底の個数は <InlineMath math="F_2" /> より多いのです。このように、群を図形（グラフや被覆空間）の対称性として捉え、幾何学的な手法で調べる分野を幾何学的群論といいます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「自由群の部分群」の内容を、次にまとめます。次の第6章では「組成列・可解群・冪零群」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>自由群の部分群は自由群である（ニールセン＝シュライヤーの定理）。</li>

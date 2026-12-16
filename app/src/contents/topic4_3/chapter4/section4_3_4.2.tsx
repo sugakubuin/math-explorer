@@ -19,7 +19,7 @@ export default function LegendreRelation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>原点を内部に含む平行四辺形 <InlineMath math="P_a" /> をとる。向きの条件より、頂点 <InlineMath math="a, a + \omega_1, a + \omega_1 + \omega_2, a + \omega_2" /> の順は正の向きである。内部の極は <InlineMath math="0" /> だけなので <InlineMath math="\oint_{\partial P}\zeta\,dz = 2\pi i" /> である。向かい合う辺をまとめると、下と上の辺の寄与は</p>
+                <p>原点を内部に含む平行四辺形 <InlineMath math="P_a" /> をとる。向きの条件より、頂点 <InlineMath math="a, a + \omega_1, a + \omega_1 + \omega_2, a + \omega_2" /> の順は正の向きである。内部の極は <InlineMath math="0" /> だけなので <InlineMath math="\displaystyle \oint_{\partial P}\zeta\,dz = 2\pi i" /> である。向かい合う辺をまとめると、下と上の辺の寄与は</p>
                 <BlockMath math="\int_a^{a+\omega_1}\bigl(\zeta(z) - \zeta(z + \omega_2)\bigr)dz = -\eta_2\omega_1" />
                 <p>である。右と左の辺の寄与は同様に <InlineMath math="\eta_1\omega_2" /> となる。和をとれば結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

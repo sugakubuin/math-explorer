@@ -111,7 +111,7 @@ export default function DifferenceBetweenUncorrelationAndIndependence() {
                 <BlockMath math="z_1 = u, \qquad z_2 = \frac{v - \rho u}{\sqrt{1 - \rho^2}}" />
                 <p>である。線形部分の行列式は <InlineMath math="\sigma_1 \cdot \sigma_2\sqrt{1 - \rho^2}" /> である。また</p>
                 <BlockMath math="\begin{aligned} z_1^2 + z_2^2 &= \frac{(1 - \rho^2)u^2 + (v - \rho u)^2}{1 - \rho^2} \\ &= \frac{u^2 - 2\rho uv + v^2}{1 - \rho^2} \end{aligned}" />
-                <p>となる。変数変換公式（3-3 Theorem 5.5-2）より、<InlineMath math="(X, Y)" /> の密度は <InlineMath math="(Z_1, Z_2)" /> の密度に <InlineMath math="T^{-1}(x, y)" /> を代入して行列式の絶対値で割ったものであり、これは Definition 4.4-2 の <InlineMath math="f" /> に一致する。</p>
+                <p>となる。変数変換公式（3-3 測度論 の Theorem 5.5-2）より、<InlineMath math="(X, Y)" /> の密度は <InlineMath math="(Z_1, Z_2)" /> の密度に <InlineMath math="T^{-1}(x, y)" /> を代入して行列式の絶対値で割ったものであり、これは Definition 4.4-2 の <InlineMath math="f" /> に一致する。</p>
                 <p>周辺分布について、<InlineMath math="X" /> は <InlineMath math="Z_1" /> の 1 次式なので <InlineMath math="\mathcal{N}(\mu_1, \sigma_1^2)" /> に従う（Proposition 2.4-2）。<InlineMath math="\rho = 0" /> なら <InlineMath math="Y" /> についても同様である。<InlineMath math="\rho \ne 0" /> なら <InlineMath math="\rho Z_1 \sim \mathcal{N}(0, \rho^2)" /> と <InlineMath math="\sqrt{1 - \rho^2}\,Z_2 \sim \mathcal{N}(0, 1 - \rho^2)" /> は独立なので（Proposition 4.2-2）、Example 4.3-6 より和は <InlineMath math="\mathcal{N}(0, 1)" /> に従い、<InlineMath math="Y \sim \mathcal{N}(\mu_2, \sigma_2^2)" /> となる。最後に、<InlineMath math="E[Z_1^2] = 1" />、<InlineMath math="E[Z_1Z_2] = 0" /> より</p>
                 <BlockMath math="\begin{aligned} \mathrm{Cov}(X, Y) &= \sigma_1\sigma_2\big(\rho E[Z_1^2] + \sqrt{1 - \rho^2}\,E[Z_1Z_2]\big) \\ &= \rho\sigma_1\sigma_2 \end{aligned}" />
                 <p>である。<InlineMath math="\mathrm{Var}(X) = \sigma_1^2" />、<InlineMath math="\mathrm{Var}(Y) = \sigma_2^2" /> なので、相関係数は <InlineMath math="\rho" /> である。</p>
@@ -153,6 +153,11 @@ export default function DifferenceBetweenUncorrelationAndIndependence() {
             <ContentBox type="remark" title="主成分分析と独立成分分析">
                 <p>統計学や機械学習でよく使われる主成分分析（PCA）は、データを線形変換して各成分を無相関にする手法です。データが多次元正規分布に従うなら、Theorem 4.4-1 の多次元版により、無相関化した成分は独立にもなります。しかし正規分布でないデータでは、無相関化しても成分間に非線形な依存が残ります。成分を独立にすることを目指す手法は独立成分分析（ICA）とよばれ、混ざった音声信号を分離するなどの問題で使われます。そこでは共分散だけでなく、高次のモーメントなどの情報が必要になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「無相関と独立の違い」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「ガンマ分布とベータ分布」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

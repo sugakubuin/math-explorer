@@ -69,7 +69,7 @@ export default function ExamplesOfBanachSpaces() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="p < \infty" /> の場合はリース＝フィッシャーの定理である（3-3 測度論 Theorem 4.4-1）。<InlineMath math="p = \infty" /> とし、<InlineMath math="(f_n)" /> をコーシー列とする。各 <InlineMath math="m, n" /> に対し、<InlineMath math="|f_m - f_n| > \|f_m - f_n\|_\infty" /> となる点の集合は零集合である。これら可算個の和集合 <InlineMath math="N" /> も零集合である。<InlineMath math="\Omega \setminus N" /> 上では <InlineMath math="(f_n)" /> は一様ノルムのコーシー列なので、Theorem 2.2-1 より有界な関数 <InlineMath math="f" /> に一様収束する。<InlineMath math="N" /> 上で <InlineMath math="f = 0" /> とおくと <InlineMath math="f" /> は可測で、<InlineMath math="\displaystyle \|f - f_n\|_\infty \le \sup_{\Omega \setminus N}|f - f_n| \to 0" /> となる。</p>
+                <p><InlineMath math="p < \infty" /> の場合はリース＝フィッシャーの定理である（3-3 測度論 の Theorem 4.4-1）。<InlineMath math="p = \infty" /> とし、<InlineMath math="(f_n)" /> をコーシー列とする。各 <InlineMath math="m, n" /> に対し、<InlineMath math="|f_m - f_n| > \|f_m - f_n\|_\infty" /> となる点の集合は零集合である。これら可算個の和集合 <InlineMath math="N" /> も零集合である。<InlineMath math="\Omega \setminus N" /> 上では <InlineMath math="(f_n)" /> は一様ノルムのコーシー列なので、Theorem 2.2-1 より有界な関数 <InlineMath math="f" /> に一様収束する。<InlineMath math="N" /> 上で <InlineMath math="f = 0" /> とおくと <InlineMath math="f" /> は可測で、<InlineMath math="\displaystyle \|f - f_n\|_\infty \le \sup_{\Omega \setminus N}|f - f_n| \to 0" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

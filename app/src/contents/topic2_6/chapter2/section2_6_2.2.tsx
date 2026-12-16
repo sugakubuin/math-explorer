@@ -79,7 +79,7 @@ export default function LipschitzCondition() {
             </p>
 
             <ContentBox type="corollary" title={<span>Corollary 2.2-1 (<InlineMath math="C^1" /> 級関数のリプシッツ性)</span>}>
-                <p><InlineMath math="D" /> を平面の開集合とし、<InlineMath math="f" /> と <InlineMath math="\partial f/\partial y" /> が <InlineMath math="D" /> 上で連続であるとする。<InlineMath math="D" /> に含まれる任意の閉長方形 <InlineMath math="R" /> の上で、<InlineMath math="f" /> は <InlineMath math="L = \max_R |\partial f/\partial y|" /> を定数とする <InlineMath math="y" /> に関するリプシッツ条件をみたす。</p>
+                <p><InlineMath math="D" /> を平面の開集合とし、<InlineMath math="f" /> と <InlineMath math="\partial f/\partial y" /> が <InlineMath math="D" /> 上で連続であるとする。<InlineMath math="D" /> に含まれる任意の閉長方形 <InlineMath math="R" /> の上で、<InlineMath math="f" /> は <InlineMath math="\displaystyle L = \max_R |\partial f/\partial y|" /> を定数とする <InlineMath math="y" /> に関するリプシッツ条件をみたす。</p>
 
             </ContentBox>
 
@@ -127,6 +127,11 @@ export default function LipschitzCondition() {
                 <p>方程式 <InlineMath math="y' = f(x, y)" /> は、平面の各点に傾き <InlineMath math="f(x, y)" /> の小さな線分を描いた「傾きの場」と考えられます。リプシッツ条件は、同じ <InlineMath math="x" /> で <InlineMath math="y" /> を少しずらしたとき傾きも少ししか変わらない、という条件です。このとき二つの解の差は、たかだか指数関数的にしか広がらず、最初に一致していれば離れることができません。§2.3 では、グロンウォールの不等式を使ってこの直観を一意性定理として証明します。<InlineMath math="y^{1/3}" /> は <InlineMath math="y = 0" /> で傾きの変化が無限に急になるので、この議論が成り立ちません。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「リプシッツ条件」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「ピカール＝リンデレーフの定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

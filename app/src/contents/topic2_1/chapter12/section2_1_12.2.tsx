@@ -28,7 +28,7 @@ export default function QuadraticFormsDefiniteness() {
                 <ul className="list-disc pl-5 mt-2 space-y-3">
                     <li>
                         <b>正定値（Positive Definite）：</b><br />
-                        常に <InlineMath math="q(\boldsymbol{x}) &gt; 0" /> となる。<br />
+                        常に <InlineMath math="q(\boldsymbol{x}) > 0" /> となる。<br />
                         （関数としては原点で唯一の最小値をとる「お椀型」。）
                     </li>
                     <li>
@@ -47,7 +47,7 @@ export default function QuadraticFormsDefiniteness() {
                     </li>
                     <li>
                         <b>不定（Indefinite）：</b><br />
-                        <InlineMath math="q(\boldsymbol{x}) &gt; 0" /> となる <InlineMath math="\boldsymbol{x}" /> と、<InlineMath math="q(\boldsymbol{x}) &lt; 0" /> となる <InlineMath math="\boldsymbol{x}" /> の両方が存在する。<br />
+                        <InlineMath math="q(\boldsymbol{x}) > 0" /> となる <InlineMath math="\boldsymbol{x}" /> と、<InlineMath math="q(\boldsymbol{x}) < 0" /> となる <InlineMath math="\boldsymbol{x}" /> の両方が存在する。<br />
                         （関数としては、ある方向から見ると谷、別の方向から見ると峠になる「サドル（馬の鞍）型」。）
                     </li>
                 </ul>
@@ -80,9 +80,9 @@ export default function QuadraticFormsDefiniteness() {
                     実対称行列 <InlineMath math="A" /> の固有値を <InlineMath math="\lambda_1, \lambda_2, \dots, \lambda_n" /> とするとき、
                 </p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li><InlineMath math="A" /> が正定値 <InlineMath math="\iff" /> <strong>すべての固有値が正</strong>（<InlineMath math="\lambda_i &gt; 0" />）</li>
+                    <li><InlineMath math="A" /> が正定値 <InlineMath math="\iff" /> <strong>すべての固有値が正</strong>（<InlineMath math="\lambda_i > 0" />）</li>
                     <li><InlineMath math="A" /> が半正定値 <InlineMath math="\iff" /> すべての固有値が非負（<InlineMath math="\lambda_i \geq 0" />）</li>
-                    <li><InlineMath math="A" /> が負定値 <InlineMath math="\iff" /> すべての固有値が負（<InlineMath math="\lambda_i &lt; 0" />）</li>
+                    <li><InlineMath math="A" /> が負定値 <InlineMath math="\iff" /> すべての固有値が負（<InlineMath math="\lambda_i < 0" />）</li>
                     <li><InlineMath math="A" /> が不定 <InlineMath math="\iff" /> 正の固有値と負の固有値が混在している</li>
                 </ul>
             </ContentBox>
@@ -120,7 +120,7 @@ export default function QuadraticFormsDefiniteness() {
             <h2 className="text-2xl font-bold mt-8 mb-6">シルベスターの判定法</h2>
 
             <p>
-                固有値を計算するのは面倒な場合があります。そこで、行列の一部を取り出した小行列式（これを<strong>首座小行列式</strong>と呼びます）を計算するだけで正定値判定ができる、極めて実用的で有名な定理があります。
+                固有値を計算するのは面倒な場合があります。そこで、行列の一部を取り出した小行列式（これを<strong>首座小行列式</strong>（しゅざしょうぎょうれつしき）と呼びます）を計算するだけで正定値判定ができる、極めて実用的で有名な定理があります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 12.2-2 （シルベスターの判定法：Sylvester's criterion）">
@@ -128,7 +128,7 @@ export default function QuadraticFormsDefiniteness() {
                     <InlineMath math="n \times n" /> の実対称行列 <InlineMath math="A" /> に対して、左上から順に取り出していった <InlineMath math="k \times k" /> の部分行列（第 <InlineMath math="k" /> 次首座小行列）の行列式を <InlineMath math="D_k" /> とする。<br />
                     （つまり <InlineMath math="D_1 = a_{11}" />、<InlineMath math="D_2 = \det \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}" />、……、<InlineMath math="D_n = \det A" />）
                 </p>
-                <BlockMath math="\begin{aligned} &A が正定値である \\ &\iff D_1 &gt; 0 \text{ かつ } D_2 &gt; 0 \text{ かつ } \cdots \text{ かつ } D_n &gt; 0 \end{aligned}" />
+                <BlockMath math="\begin{aligned} &A が正定値である \\ &\iff D_1 > 0 \text{ かつ } D_2 > 0 \text{ かつ } \cdots \text{ かつ } D_n > 0 \end{aligned}" />
                 <p>
                     すなわち、<strong>「すべての首座小行列式が正」</strong>であれば、その行列（二次形式）は正定値である。
                 </p>
@@ -171,9 +171,14 @@ export default function QuadraticFormsDefiniteness() {
 
 
             <ContentBox type="remark" title="半正定値の判定について">
-                <p>半正定値の判定には、首座小行列式が非負であるだけでは不十分である。例えば <InlineMath math="A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}" /> は <InlineMath math="D_1=0" />、<InlineMath math="D_2=0" /> とすべて非負であるが、<InlineMath math="q(0,1)=-1<0" /> であるから半正定値ではない。半正定値であることには、すべての主小行列式（行と同じ番号の列を選んだ小行列式）が非負であることが必要十分である。</p>
+                <p>半正定値かどうかは、首座小行列式が非負であることだけでは判定できません。例えば <InlineMath math="A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}" /> は <InlineMath math="D_1=0" />、<InlineMath math="D_2=0" /> とすべて非負ですが、<InlineMath math="q(0,1)=-1<0" /> なので半正定値ではありません。半正定値であるための必要十分条件は、すべての主小行列式（行と同じ番号の列を選んだ小行列式）が非負であることです。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                以上で「定値性の分類」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §12.3 では「標準形への変換」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§12.2 のまとめ">

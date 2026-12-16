@@ -36,7 +36,7 @@ export default function DistanceAndVolumeForm() {
 
             <ContentBox type="proof" title="Proof">
                 <p>連鎖律より <InlineMath math="(c\circ\tau)'(s) = \tau'(s)\,c'(\tau(s))" /> なので、速さは <InlineMath math="|\tau'(s)|\,|c'(\tau(s))|" /> である。置換積分により</p>
-                <BlockMath math="L(c\circ\tau) = \int_{\tilde a}^{\tilde b}|c'(\tau(s))|\,|\tau'(s)|\,ds = \int_a^b|c'(t)|\,dt" />
+                <BlockMath math="\begin{aligned} L(c\circ\tau) &= \int_{\tilde a}^{\tilde b}|c'(\tau(s))|\,|\tau'(s)|\,ds \\ &= \int_a^b|c'(t)|\,dt \end{aligned}" />
                 <p>を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

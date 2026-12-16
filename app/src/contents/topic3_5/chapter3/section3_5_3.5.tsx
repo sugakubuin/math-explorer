@@ -90,6 +90,11 @@ export default function GlobalStabilityAndApplications() {
                 <p>人口の割合 <InlineMath math="p" /> にワクチンを接種すると、実効的な再生産数は <InlineMath math="(1 - p)R_0" /> になります。これを 1 以下にする条件 <InlineMath math="p \ge 1 - 1/R_0" /> が、集団免疫に必要な接種率の目安です。上の例では <InlineMath math="1 - 0.24 = 0.76" />、すなわち 76% です。<InlineMath math="R_0 > 1" /> のとき、<InlineMath math="(S^*, I^*)" /> が大域的に漸近安定であることも、<InlineMath math="V = S - S^*\ln S + I - I^*\ln I" /> を使って同様に示せます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「大域的安定性と応用」について見てきました。最後に、要点をまとめておきます。次の §3.6 では「分岐理論・ポアンカレ写像・カオス入門」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>正に不変なコンパクト集合で <InlineMath math="\dot{V} \le 0" /> なら、解は <InlineMath math="\{\dot{V} = 0\}" /> に含まれる最大の不変集合に近づく（ラサールの不変原理）。</li>

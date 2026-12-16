@@ -275,6 +275,11 @@ export default function SetOperations() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「集合演算」を学びました。大切な点を次に整理します。続く §1.3 では「べき集合と直積」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

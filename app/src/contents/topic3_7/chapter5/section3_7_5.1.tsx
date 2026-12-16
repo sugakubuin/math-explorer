@@ -125,8 +125,8 @@ export default function ElementaryConditionalExpectation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>トネリの定理（3-3 Theorem 5.3-1）より <InlineMath math="\int\!\!\int |x| f(x, y)\,dx\,dy = E|X| < \infty" /> なので、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = \int x f(x, y)\,dx" /> は絶対収束する。<InlineMath math="f_Y(y) = 0" /> なら、ほとんどすべての <InlineMath math="x" /> で <InlineMath math="f(x, y) = 0" /> なので <InlineMath math="g(y) = 0" /> である。よって、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = h(y)f_Y(y)" /> となる。</p>
-                <p>フビニの定理（3-3 Theorem 5.4-1）で <InlineMath math="x" /> から積分すると</p>
+                <p>トネリの定理（3-3 測度論 の Theorem 5.3-1）より <InlineMath math="\int\!\!\int |x| f(x, y)\,dx\,dy = E|X| < \infty" /> なので、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = \int x f(x, y)\,dx" /> は絶対収束する。<InlineMath math="f_Y(y) = 0" /> なら、ほとんどすべての <InlineMath math="x" /> で <InlineMath math="f(x, y) = 0" /> なので <InlineMath math="g(y) = 0" /> である。よって、ほとんどすべての <InlineMath math="y" /> で <InlineMath math="g(y) = h(y)f_Y(y)" /> となる。</p>
+                <p>フビニの定理（3-3 測度論 の Theorem 5.4-1）で <InlineMath math="x" /> から積分すると</p>
                 <BlockMath math="\begin{aligned} E[X 1_{\{Y \in B\}}] &= \int_B \Big(\int_{-\infty}^{\infty} x f(x, y)\,dx\Big) dy \\ &= \int_B h(y) f_Y(y)\,dy = E[h(Y) 1_{\{Y \in B\}}] \end{aligned}" />
                 <p>となる（最後の等号は Corollary 3.1-1）。可積分性も、<InlineMath math="|h(y)|f_Y(y) \le \int |x| f(x, y)\,dx" /> を積分すれば <InlineMath math="E|h(Y)| \le E|X|" /> として得られる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -156,6 +156,11 @@ export default function ElementaryConditionalExpectation() {
                 <p>球面上の一様な点を考え、緯度を <InlineMath math="\Theta" />、経度を <InlineMath math="\Phi" /> とします。赤道（<InlineMath math="\Theta = 0" />）で条件付けると、経度の条件付き分布は一様です。一方、子午線（<InlineMath math="\Phi = 0" /> または <InlineMath math="\Phi = \pi" /> となる大円）で条件付けると、緯度の条件付き密度は <InlineMath math="\cos\theta" /> に比例し、一様になりません。どちらも同じ「大円」の上での条件付けなのに、答えが異なります。</p>
                 <p>原因は、確率 0 の事象そのものに条件付き分布を割り当てることができず、どの確率変数の値として近似するかによって結果が変わることにあります。意味をもつのは、個々の値 <InlineMath math="y" /> での値ではなく、関数 <InlineMath math="h" /> を確率変数 <InlineMath math="h(Y)" /> とみたときの全体としての振る舞い、つまり Proposition 5.1-1 の積分の等式です。§5.2 では、この等式そのものを条件付き期待値の定義に採用します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「初等的な条件付き期待値」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「<InlineMath math="\sigma" />-加法族による一般的定義」を扱います。
+            </p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

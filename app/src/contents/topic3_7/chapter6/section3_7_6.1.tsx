@@ -120,11 +120,16 @@ export default function AlmostSureConvergence() {
                 <p>Theorem 6.1-2 の証明の本質は「<InlineMath math="\displaystyle \sum_n P(A_n) < \infty" /> なら、<InlineMath math="A_n" /> が無限回起こる確率は 0」という主張で、これは §8.1 のボレル＝カンテリの補題そのものです。また Theorem 6.1-1 は、概収束する列は、確率が小さい集合を除けば一様に収束するという、エゴロフの定理（3-3 測度論 §2.5）と深く関係しています。実際、<InlineMath math="P(A_n(\varepsilon)) \to 0" /> は、<InlineMath math="A_n(\varepsilon)" /> の外では <InlineMath math="k \ge n" /> について一様に <InlineMath math="|X_k - X| \le \varepsilon" /> であることを意味します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「概収束（a.s. 収束）」を学びました。大切な点を次に整理します。続く §6.2 では「確率収束」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>概収束は、確率 1 の事象の上で各標本点ごとに収束することであり、収束する点の集合は可算個の集合演算で表される事象である。</li>
                     <li>概収束の極限はほとんど確実に一意である。概収束しても期待値が収束するとは限らない（<InlineMath math="n 1_{[0,1/n]}" />）。</li>
-                    <li>概収束は、各 <InlineMath math="\varepsilon > 0" /> について <InlineMath math="P(\sup_{k \ge n}|X_k - X| > \varepsilon) \to 0" /> となることと同値である。</li>
+                    <li>概収束は、各 <InlineMath math="\varepsilon > 0" /> について <InlineMath math="\displaystyle P(\sup_{k \ge n}|X_k - X| > \varepsilon) \to 0" /> となることと同値である。</li>
                     <li><InlineMath math="\displaystyle \sum_n P(|X_n - X| > \varepsilon) < \infty" /> が各 <InlineMath math="\varepsilon" /> で成り立てば、独立性なしに概収束する。</li>
                 </ul>
             </ContentBox>

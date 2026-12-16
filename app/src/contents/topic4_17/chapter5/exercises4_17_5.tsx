@@ -37,7 +37,7 @@ export default function Exercises4_17_Chapter5() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>状態 <InlineMath math="0, 1" /> で <InlineMath math="p(0,0) = p(0,1) = 0.5" />、<InlineMath math="p(1,0) = 0.2" />、<InlineMath math="p(1,1) = 0.8" /> の連鎖について、<InlineMath math="d(n) = \max_x d(p^{(n)}(x, \cdot), \pi)" /> を求め、<InlineMath math="t_{\mathrm{mix}}(0.01)" /> を定めよ。</p>
+                    <p>状態 <InlineMath math="0, 1" /> で <InlineMath math="p(0,0) = p(0,1) = 0.5" />、<InlineMath math="p(1,0) = 0.2" />、<InlineMath math="p(1,1) = 0.8" /> の連鎖について、<InlineMath math="\displaystyle d(n) = \max_x d(p^{(n)}(x, \cdot), \pi)" /> を求め、<InlineMath math="t_{\mathrm{mix}}(0.01)" /> を定めよ。</p>
                     <ExerciseSolution>
                         <p>定常分布は <InlineMath math="\pi = (2/7, 5/7)" />、第2の固有値は <InlineMath math="0.3" /> である。状態 <InlineMath math="x" /> からの距離は <InlineMath math="(1 - \pi(x)) \, 0.3^n" /> だから、最大は <InlineMath math="x = 0" /> で</p>
                         <BlockMath math="d(n) = \frac57 \, 0.3^n" />

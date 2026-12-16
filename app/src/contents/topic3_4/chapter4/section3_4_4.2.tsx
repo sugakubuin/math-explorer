@@ -76,7 +76,7 @@ export default function DistributionsSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\phi \in \mathcal{S}" />、<InlineMath math="R > 0" /> とする。有限区間での部分積分により</p>
-                <BlockMath math="\int_{-R}^{R}f'\phi\,dx = f(R)\phi(R) - f(-R)\phi(-R) - \int_{-R}^{R}f\phi'\,dx" />
+                <BlockMath math="\begin{aligned} \int_{-R}^{R}f'\phi\,dx &= f(R)\phi(R) - f(-R)\phi(-R) \\ &\quad - \int_{-R}^{R}f\phi'\,dx \end{aligned}" />
                 <p>である。<InlineMath math="|f(\pm R)\phi(\pm R)| \le C(1 + R)^N|\phi(\pm R)| \to 0" />（<InlineMath math="\phi" /> は急減少）であり、<InlineMath math="f'\phi" /> と <InlineMath math="f\phi'" /> は Example 4.2-1 と同様に可積分である。<InlineMath math="R \to \infty" /> とすると <InlineMath math="\int f'\phi = -\int f\phi'" />、すなわち <InlineMath math="T_{f'}(\phi) = (T_f)'(\phi)" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -149,6 +149,11 @@ export default function DistributionsSection() {
             <ContentBox type="remark" title="超関数の意義">
                 <p>超関数を使うと、定数関数、多項式、三角関数のように可積分でない関数にもフーリエ変換が定まり、変換は <InlineMath math="\mathcal{S}'" /> 上の全単射になります。工学で使われるインパルス（<InlineMath math="\delta" />）、インパルス応答、周期信号の線スペクトルは、すべてこの枠組みで厳密に扱えます。たとえば線形フィルタ <InlineMath math="u = h * f" /> に <InlineMath math="f = \delta" /> を入力すると出力は <InlineMath math="h" /> 自身になり、これがインパルス応答と呼ばれる理由です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「緩増加超関数とデルタ関数」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「多次元フーリエ変換」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

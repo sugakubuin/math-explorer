@@ -110,6 +110,11 @@ export default function SeparationInSubspacesAndProducts() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「部分空間・積空間と分離公理」を学びました。大切な点を次に整理します。次の第7章では「コンパクト性」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

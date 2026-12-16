@@ -136,6 +136,19 @@ export default function ImproperIntegralsInfiniteIntervals() {
                 </ul>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 10.1-4 (絶対収束と条件収束の例)">
+                <p>(1) <InlineMath math="\displaystyle \int_1^\infty \frac{dx}{x^2}" /> は、被積分関数が正なので <InlineMath math="|f(x)| = f(x)" /> であり、積分は収束する（値は <InlineMath math="1" />）。よって絶対収束する。</p>
+                <p className="mt-2">(2) 自然数 <InlineMath math="n" /> に対し、<InlineMath math="n \le x < n + 1" /> のとき <InlineMath math="f(x) = \dfrac{(-1)^{n+1}}{n}" /> と定める（高さが交互に正負になる階段関数）。<InlineMath math="N \le R < N + 1" /> のとき</p>
+                <BlockMath math="\begin{aligned} \int_1^R f(x)\,dx &= \sum_{n=1}^{N-1}\frac{(-1)^{n+1}}{n} \\ &\quad + (R - N)\frac{(-1)^{N+1}}{N} \end{aligned}" />
+                <p>である。右辺の和は交代調和級数の部分和で、<InlineMath math="N \to \infty" /> で収束する（Theorem 3.5-4）。最後の項の絶対値は <InlineMath math="1/N" /> 以下なので <InlineMath math="0" /> に収束する。よって <InlineMath math="\displaystyle \int_1^\infty f(x)\,dx" /> は収束する。一方、</p>
+                <BlockMath math="\int_1^R |f(x)|\,dx \ge \sum_{n=1}^{N-1}\frac{1}{n}" />
+                <p>であり、右辺の調和級数の部分和は <InlineMath math="+\infty" /> に発散する（Example 3.5-2）。よって絶対値の積分は発散し、この積分は条件収束する。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                (2) の例では、打ち消し合いのおかげで積分が収束していました。逆に、絶対値の積分が収束すれば、打ち消し合いに頼らなくても積分は収束します。この事実を、次の命題として述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 10.1-1 (絶対収束ならば収束する)">
                 <p>
                     広義積分が絶対収束するならば、その積分は必ず収束する。
@@ -151,18 +164,28 @@ export default function ImproperIntegralsInfiniteIntervals() {
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 10.1-4 (絶対収束の確認)">
+            <p className="leading-relaxed">
+                Proposition 10.1-1 の使い方を、例で見ておきます。
+            </p>
+
+            <ContentBox type="example" title="Example 10.1-5 (絶対収束の確認)">
                 <p><InlineMath math="\displaystyle \int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は、</p>
                 <BlockMath math="\left|\dfrac{\sin x}{x^2}\right| \le \dfrac{1}{x^2}" />
                 <p className="mt-2">であり、<InlineMath math="\displaystyle \int_1^{\infty}\frac{dx}{x^2} = 1" /> は収束するので、比較判定法（Theorem 10.3-1）により絶対収束する。Proposition 10.1-1 により、<InlineMath math="\displaystyle \int_1^{\infty}\frac{\sin x}{x^2}\,dx" /> は収束する。</p>
             </ContentBox>
 
-
-
+            <p className="leading-relaxed">
+                例に関連して、「広義積分と無限級数」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="広義積分と無限級数">
                 <p>広義積分の収束・絶対収束・条件収束は、無限級数の場合と同じ構造をもっています。積分判定法（§10.3）により、両者は定量的にも結びつきます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「広義積分の定義（無限区間）」を学びました。大切な点を次に整理します。続く §10.2 では「広義積分の定義（無界関数）」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -212,6 +212,11 @@ export default function LebesgueMeasureConstruction() {
                 <p>ルベーグ以前にも、ジョルダン（1892年）が「ジョルダン測度（ジョルダン容量）」を考えていました。これは集合を有限個の区間で内側と外側から挟み、内外の値が一致するときに測れるとするもので、有限加法的にしかふるまいません。たとえば <InlineMath math="\mathbb{Q} \cap [0, 1]" /> は、内側からは長さ <InlineMath math="0" />、外側からは長さ <InlineMath math="1" /> でしか挟めないので、ジョルダン可測ではありません。ルベーグ（1902年の学位論文）は、有限個を可算個の区間に置き換えることで、この集合に長さ <InlineMath math="0" /> を与えました。この「有限から可算へ」の一歩が、収束定理をもつ強力な積分論への扉を開きました。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ルベーグ測度の構成」の内容を、次にまとめます。続く §1.5 では「ボレル集合族とルベーグ可測集合」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ルベーグ外測度は、開区間による可算被覆の長さの総和の下限であり、区間の外測度は長さに等しい。</li>

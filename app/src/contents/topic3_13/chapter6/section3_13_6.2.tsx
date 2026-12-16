@@ -145,6 +145,11 @@ export default function SectionLiftingProperties() {
                 <p>持ち上げの存在と一意性は、被覆空間論のすべての議論の基礎です。例えば、§3.1 の円周の基本群の計算は、<InlineMath math="p : \mathbb{R} \to S^1" /> の場合に、本節の議論を直接行ったものです。また Theorem 6.2-3 は、被覆空間の基本群が、底空間の基本群の部分群とみなせること、さらに、被覆空間の葉の数が、その部分群の指数で決まることを意味します。この対応が、次の §6.3、および Chapter 7 の被覆空間の分類の出発点になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「持ち上げ性質」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「一般の持ち上げ判定条件」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連結な空間からの持ち上げは、1 点での値で決まる（Lemma 6.2-1）。</li>

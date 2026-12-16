@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function SubharmonicFunctions() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">1次元で2階微分が <InlineMath math="0" /> の関数は1次関数で、それより下にたわむ関数が凸関数でした。平面で調和関数の役割を1次関数に、凸関数の役割を担うのが劣調和関数です。本節ではその定義と性質を調べます。</p>
+            <p className="leading-relaxed">1次元で2階微分が <InlineMath math="0" /> の関数は1次関数で、それより下にたわむ関数が凸関数でした。平面で調和関数の役割を1次関数に、凸関数の役割を担うのが劣調和（れつちょうわ）関数です。本節ではその定義と性質を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -68,7 +68,7 @@ export default function SubharmonicFunctions() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) 不等式を <InlineMath math="c" /> 倍して加える。</p>
                 <p>(2) <InlineMath math="a" /> で <InlineMath math="\max(u,v) = u(a)" /> とすると、<InlineMath math="u(a)" /> は <InlineMath math="u" /> の平均以下、したがって <InlineMath math="\max(u,v)" /> の平均以下である。</p>
-                <p>(3) 凸関数のイェンセンの不等式（2-3 実解析 Proposition 4.5-1）をリーマン和に適用して極限をとると、積分の形の不等式が得られる。これと <InlineMath math="\varphi" /> の単調性より</p>
+                <p>(3) 凸関数のイェンセンの不等式（2-3 実解析 の Proposition 4.5-1）をリーマン和に適用して極限をとると、積分の形の不等式が得られる。これと <InlineMath math="\varphi" /> の単調性より</p>
                 <BlockMath math="\begin{aligned} \varphi(u(a)) &\le \varphi\left(\frac{1}{2\pi}\int u\,dt\right) \\ &\le \frac{1}{2\pi}\int \varphi(u)\,dt \end{aligned}" />
                 <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

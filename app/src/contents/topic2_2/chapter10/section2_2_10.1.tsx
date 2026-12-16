@@ -66,7 +66,7 @@ export default function Section2_2_10_1() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="[a,b]" /> を <InlineMath math="a = x_0 < \cdots < x_m = b" />、<InlineMath math="[c,d]" /> を <InlineMath math="c = y_0 < \cdots < y_n = d" /> と分割して、小長方形 <InlineMath math="D_{ij}" /> を作る。<InlineMath math="f" /> は有界閉集合 <InlineMath math="D_{ij}" /> 上で連続であるから、最大値定理により最大値 <InlineMath math="M_{ij}" /> と最小値 <InlineMath math="m_{ij}" /> が存在する。下ダルブー和 <InlineMath math="L(\Delta) = \sum m_{ij}\Delta A_{ij}" /> と上ダルブー和 <InlineMath math="U(\Delta) = \sum M_{ij}\Delta A_{ij}" /> を定めると、代表点を任意に選んだリーマン和 <InlineMath math="S" /> について <InlineMath math="L(\Delta) \le S \le U(\Delta)" /> が成り立つ。</p>
-                <p className="mt-2">分割を細分すると、各 <InlineMath math="m_{ij}" /> は減らず各 <InlineMath math="M_{ij}" /> は増えないので、<InlineMath math="L" /> は増加し <InlineMath math="U" /> は減少する。2つの分割 <InlineMath math="\Delta, \Delta'" /> の共通細分 <InlineMath math="\Delta''" /> を考えると <InlineMath math="L(\Delta) \le L(\Delta'') \le U(\Delta'') \le U(\Delta')" /> であるから、任意の下ダルブー和は任意の上ダルブー和以下である。そこで <InlineMath math="I = \sup_\Delta L(\Delta)" /> とおくと、すべての分割 <InlineMath math="\Delta" /> について <InlineMath math="L(\Delta) \le I \le U(\Delta)" /> が成り立つ。</p>
+                <p className="mt-2">分割を細分すると、各 <InlineMath math="m_{ij}" /> は減らず各 <InlineMath math="M_{ij}" /> は増えないので、<InlineMath math="L" /> は増加し <InlineMath math="U" /> は減少する。2つの分割 <InlineMath math="\Delta, \Delta'" /> の共通細分 <InlineMath math="\Delta''" /> を考えると <InlineMath math="L(\Delta) \le L(\Delta'') \le U(\Delta'') \le U(\Delta')" /> であるから、任意の下ダルブー和は任意の上ダルブー和以下である。そこで <InlineMath math="\displaystyle I = \sup_\Delta L(\Delta)" /> とおくと、すべての分割 <InlineMath math="\Delta" /> について <InlineMath math="L(\Delta) \le I \le U(\Delta)" /> が成り立つ。</p>
                 <p className="mt-2"><InlineMath math="f" /> は有界閉集合 <InlineMath math="D" /> 上で一様連続であるから、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> が存在し、距離が <InlineMath math="\delta" /> 未満の2点 <InlineMath math="P, P'" /> について <InlineMath math="|f(P) - f(P')| < \dfrac{\varepsilon}{\mathrm{Area}(D)}" /> が成り立つ。分割の最大幅（小長方形の対角線の最大値）<InlineMath math="|\Delta|" /> が <InlineMath math="\delta" /> 未満ならば、<InlineMath math="M_{ij} - m_{ij} < \dfrac{\varepsilon}{\mathrm{Area}(D)}" /> であるから <InlineMath math="U(\Delta) - L(\Delta) < \varepsilon" /> である。このとき、任意のリーマン和 <InlineMath math="S" /> は <InlineMath math="L(\Delta) \le S \le U(\Delta)" /> と <InlineMath math="L(\Delta) \le I \le U(\Delta)" /> より <InlineMath math="|S - I| \le U(\Delta) - L(\Delta) < \varepsilon" /> をみたす。よって、<InlineMath math="|\Delta| \to 0" /> のとき、リーマン和は代表点の取り方によらず <InlineMath math="I" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -123,6 +123,11 @@ export default function Section2_2_10_1() {
             <ContentBox type="remark" title="面積確定でない領域">
                 <p>境界が面積をもつような領域（面積確定でない領域）では、<InlineMath math="\tilde{f}" /> が可積分にならず、積分が定義できないことがあります。たとえば、<InlineMath math="[0,1]^2" /> の中の有理点全体の集合上では、Example 10.1-2 の関数のように積分が定義できません。この困難は、測度論のルベーグ積分によって解消されます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「二重積分の定義」を学びました。大切な点を次に整理します。続く §10.2 では「累次積分とフビニの定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

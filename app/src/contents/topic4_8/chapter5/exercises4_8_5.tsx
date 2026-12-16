@@ -33,14 +33,14 @@ export default function Exercises4_8_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p><InlineMath math="\dot x = \mu+x^2+x^3" /> について、Theorem 5.2-1 の条件を確かめ、平衡点が存在する <InlineMath math="\mu" /> の符号と、各平衡点の安定性を答えよ。</p>
+                    <p><InlineMath math="\dot x = \mu+x^2+x^3" /> について、サドル・ノード分岐の条件 <InlineMath math="f(0,0) = 0" />、<InlineMath math="f_x(0,0) = 0" />、<InlineMath math="a = f_{xx}(0,0) \ne 0" />、<InlineMath math="b = f_\mu(0,0) \ne 0" /> を確かめよ（Theorem 5.2-1）。さらに、原点の近くで平衡点が存在する <InlineMath math="\mu" /> の符号と、各平衡点の安定性を答えよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f(0,0) = 0,\ f_x(0,0) = 0,\ a = f_{xx}(0,0) = 2\ne0,\ b = f_\mu = 1\ne0" /> で条件を満たす。<InlineMath math="ab\mu<0" /> すなわち <InlineMath math="\mu<0" /> のとき平衡点が2つあり、<InlineMath math="x\approx\pm\sqrt{-\mu}" /> である。<InlineMath math="f_x = 2x+3x^2" /> は、<InlineMath math="x\approx+\sqrt{-\mu}" /> で正（不安定）、<InlineMath math="x\approx-\sqrt{-\mu}" /> で負（安定）である。<InlineMath math="\mu>0" /> では平衡点がない。</p>
+                        <p><InlineMath math="f(0,0) = 0,\ f_x(0,0) = 0,\ a = f_{xx}(0,0) = 2\ne0,\ b = f_\mu = 1\ne0" /> で条件を満たす。<InlineMath math="ab\mu<0" /> すなわち <InlineMath math="\mu<0" /> のとき平衡点が2つあり、<InlineMath math="x\approx\pm\sqrt{-\mu}" /> である。<InlineMath math="f_x = 2x+3x^2" /> は、<InlineMath math="x\approx+\sqrt{-\mu}" /> で正（不安定）、<InlineMath math="x\approx-\sqrt{-\mu}" /> で負（安定）である。<InlineMath math="\mu>0" /> では、原点の近くに平衡点がない（<InlineMath math="x\approx-1" /> の付近には、<InlineMath math="\mu" /> によらず実根がある）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p><InlineMath math="\dot x = \mu x-x^2" /> について、Theorem 5.2-2 の公式を用いて <InlineMath math="x^*(\mu)" /> を求め、それが正確な平衡点であることを確かめ、<InlineMath math="x = 0" /> と <InlineMath math="x^*" /> の安定性を調べよ。</p>
+                    <p><InlineMath math="\dot x = \mu x-x^2" /> について、横断分岐の近似式 <InlineMath math="x^*(\mu) = -\dfrac{2c}{a}\mu + o(\mu)" />（すべての <InlineMath math="\mu" /> で <InlineMath math="f(0,\mu) = 0" /> であり、<InlineMath math="f_x(0,0) = 0" />、<InlineMath math="a = f_{xx}(0,0)\ne0" />、<InlineMath math="c = f_{x\mu}(0,0)\ne0" /> のとき成り立つ。Theorem 5.2-2）を用いて <InlineMath math="x^*(\mu)" /> を求め、それが正確な平衡点であることを確かめ、<InlineMath math="x = 0" /> と <InlineMath math="x^*" /> の安定性を調べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="a = f_{xx}(0,0) = -2,\ c = f_{x\mu}(0,0) = 1" /> より <InlineMath math="x^*(\mu) = -(2c/a)\mu = \mu" /> である。実際 <InlineMath math="\mu x-x^2 = x(\mu-x)" /> の零点は <InlineMath math="0" /> と <InlineMath math="\mu" /> である。<InlineMath math="f_x = \mu-2x" /> で、<InlineMath math="f_x(0) = \mu" />、<InlineMath math="f_x(\mu) = -\mu" /> である。<InlineMath math="\mu<0" /> では <InlineMath math="x = 0" /> が安定、<InlineMath math="x = \mu" /> が不安定で、<InlineMath math="\mu>0" /> では逆になり、安定性が入れ替わる。</p>
                     </ExerciseSolution>

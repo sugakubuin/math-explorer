@@ -109,6 +109,11 @@ export default function SignedMeasureAndHahnDecomposition() {
                 <p>符号付き測度 <InlineMath math="\nu" /> を、空間に分布した電荷とみなすと、<InlineMath math="\nu(E)" /> は領域 <InlineMath math="E" /> に含まれる電荷の総量です。ハーン分解は、空間を「正の電荷だけがある領域 <InlineMath math="P" />」と「負の電荷だけがある領域 <InlineMath math="N" />」に分けられることを意味します。正負の電荷が打ち消し合って <InlineMath math="\nu(E) = 0" /> となる領域もありますが（Example 7.1-2 の <InlineMath math="[-1, 1]" />）、ハーン分解はそうした打ち消し合いを解きほぐします。境界にあたる部分は <InlineMath math="\nu" />-零集合なので、どちらに入れても構いません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「符号付き測度」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「ジョルダン分解」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>値 <InlineMath math="\infty" /> と <InlineMath math="-\infty" /> の一方だけを許し、可算加法的な集合関数を符号付き測度という。可積分関数の積分 <InlineMath math="\displaystyle \int_E f \, d\mu" /> は有限な符号付き測度である。</li>

@@ -158,7 +158,7 @@ export default function RationalContinuedFractions() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="k = -1" /> のとき <InlineMath math="p_{-1}q_{-2} - p_{-2}q_{-1} = 1 \cdot 1 - 0 \cdot 0 = 1 = (-1)^{-2}" /> である。<InlineMath math="k \geq 0" /> では漸化式を代入して</p>
-                <BlockMath math="\begin{aligned} p_k q_{k-1} - p_{k-1} q_k &= (a_k p_{k-1} + p_{k-2}) q_{k-1} - p_{k-1}(a_k q_{k-1} + q_{k-2}) \\ &= p_{k-2} q_{k-1} - p_{k-1} q_{k-2} \\ &= -(p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &p_k q_{k-1} - p_{k-1} q_k \\ &\quad = (a_k p_{k-1} + p_{k-2}) q_{k-1} \\ &\qquad - p_{k-1}(a_k q_{k-1} + q_{k-2}) \\ &\quad = p_{k-2} q_{k-1} - p_{k-1} q_{k-2} \\ &\quad = -(p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) \end{aligned}" />
                 <p className="mt-2">なので、<InlineMath math="k - 1" /> の場合の値の <InlineMath math="-1" /> 倍になる。帰納法により <InlineMath math="(-1)^{k-1}" /> である。この等式は <InlineMath math="p_k \cdot q_{k-1} + q_k \cdot (-p_{k-1}) = \pm 1" /> の形なので、Theorem 2.4-1 より <InlineMath math="p_k" /> と <InlineMath math="q_k" /> は互いに素である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -213,6 +213,11 @@ export default function RationalContinuedFractions() {
                 <p>連分数の考え方は互除法と同じくらい古く、ユークリッドの互除法の商の列がそのまま部分商になります（Theorem 8.1-1）。17世紀のオランダの科学者ホイヘンスは、太陽系の惑星の運行を再現する惑星儀を作る際、公転周期の比を歯数の小さな歯車の比で近似する必要に迫られ、その近似に連分数の近似分数を使いました。近似分数が「分母の小さい分数の中で最も良い近似」を与えるという性質は、§8.3 で証明します。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「有理数の連分数展開」の内容を、次にまとめます。続く §8.2 では「無理数の無限連分数展開」に進みます。
+            </p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

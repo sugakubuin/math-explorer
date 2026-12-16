@@ -32,7 +32,7 @@ export default function Exercises1_2_Chapter4() {
                 <ExerciseProblem chapterId="4" number={3}>
                     <p>級数 <InlineMath math="\sum a_n" /> が絶対収束すること、条件収束することの定義を述べよ。また、交代調和級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}" /> はどちらであるかを答えよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\sum |a_n|" /> が収束するとき、<InlineMath math="\sum a_n" /> は絶対収束するという。<InlineMath math="\sum a_n" /> は収束するが <InlineMath math="\sum |a_n|" /> は発散するとき、条件収束するという（Definition 4.2-1）。絶対収束する級数は収束する（Proposition 4.2-1）。</p>
+                        <p><InlineMath math="\sum |a_n|" /> が収束するとき、<InlineMath math="\sum a_n" /> は絶対収束するという。<InlineMath math="\sum a_n" /> は収束するが <InlineMath math="\sum |a_n|" /> は発散するとき、条件収束するという（Definition 4.2-2）。絶対収束する級数は収束する（Proposition 4.2-2）。</p>
                         <p className="mt-2">交代調和級数では <InlineMath math="a_n = \frac{1}{n}" /> が正で単調減少し、<InlineMath math="0" /> に収束するので、ライプニッツの定理（Theorem 4.2-4）より収束する。一方、絶対値をとった級数は調和級数で発散する（§4.2 備考）。よって条件収束する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -63,7 +63,7 @@ export default function Exercises1_2_Chapter4() {
                         <BlockMath math="\frac{a_{n+1}}{a_n} = \frac{(n + 1)^2}{3^{n+1}} \cdot \frac{3^n}{n^2} = \frac{1}{3}\left(1 + \frac{1}{n}\right)^2 \to \frac{1}{3}" />
                         <p className="mt-2">である。<InlineMath math="\frac{1}{3} < 1" /> なので、比判定法（Theorem 4.2-2）より収束する。</p>
                         <p className="mt-4">(2) 隣接項の比は</p>
-                        <BlockMath math="\frac{a_{n+1}}{a_n} = \frac{(n + 1)!}{(n + 1)^{n+1}} \cdot \frac{n^n}{n!} = \left(\frac{n}{n + 1}\right)^n = \frac{1}{(1 + 1/n)^n}" />
+                        <BlockMath math="\begin{aligned} \frac{a_{n+1}}{a_n} &= \frac{(n + 1)!}{(n + 1)^{n+1}} \cdot \frac{n^n}{n!} \\ &= \left(\frac{n}{n + 1}\right)^n = \frac{1}{(1 + 1/n)^n} \end{aligned}" />
                         <p className="mt-2">である。Definition 1.2-2 より分母は <InlineMath math="e" /> に収束するので、比は <InlineMath math="\frac{1}{e} < 1" /> に収束する。比判定法（Theorem 4.2-2）より収束する。</p>
                         <p className="mt-4">(3) <InlineMath math="\sqrt[n]{a_n} = \frac{n}{2n + 1} \to \frac{1}{2} < 1" /> なので、根判定法（Theorem 4.2-3）より収束する。</p>
                     </ExerciseSolution>

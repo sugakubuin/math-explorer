@@ -30,7 +30,7 @@ export default function PolynomialRings() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                この定義で、<InlineMath math="R[x]" /> が環になることを確かめます。
+                この定義で、<InlineMath math="R[x]" /> が環になることを確かめます。加法は成分ごとの和なので、確かめることはほとんどありません。手間がかかるのは、畳み込みで定めた積の結合法則と分配法則です。これらは、係数の添字の和をどのように分けるかを数え直すことで示せます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.1-1 (多項式環は可換環)">
@@ -45,7 +45,7 @@ export default function PolynomialRings() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                多項式の大きさを測るのが次数です。
+                多項式の大きさを測るのが次数です。整数の割り算で余りが割る数より小さくなるように、多項式の割り算では余りの次数が割る式の次数より小さくなります。その意味で、次数は整数の絶対値と同じ役割を果たします。
             </p>
 
             <ContentBox type="definition" title="Definition 4.1-2 (次数・最高次係数・モニック)">

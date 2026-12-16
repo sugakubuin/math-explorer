@@ -177,6 +177,11 @@ export default function LinearIndependenceTests() {
             <ContentBox type="remark" title="判定の手順と使い分け">
                 <p>実際に線形独立性を調べるときは、行列を作って行基本変形を行うのが基本の手順です。ベクトルの本数が次元より多いとき（Proposition 2.2-2）は計算をするまでもなく線形従属と分かるため、まず本数と次元を比べる習慣をつけると効率的です。ベクトルの本数が次元と等しい場合には、行列式が <InlineMath math="0" /> でないかどうかで判定することもできます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「線形独立の判定法」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「基底の定義と性質」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -65,6 +65,10 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 10.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 10.3-1 (比較による判定)">
                 <p><InlineMath math="\displaystyle \int_0^{\infty}e^{-x^2}\,dx" /> は、<InlineMath math="[0, 1]" /> では連続関数の通常の積分であり、<InlineMath math="x \ge 1" /> では <InlineMath math="0 < e^{-x^2} \le e^{-x}" /> かつ <InlineMath math="\displaystyle \int_1^{\infty}e^{-x}\,dx" /> が収束するので、比較判定法により収束する。</p>
             </ContentBox>
@@ -98,6 +102,10 @@ export default function ConvergenceTests() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 10.3-2 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 10.3-3 (積分判定法の適用)">
                 <p><InlineMath math="n \ge 2" /> について <InlineMath math="\sum\frac{1}{n\ln n}" /> は、</p>
@@ -182,6 +190,10 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                続いて、次の定理を示します。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 10.3-4 (アーベルの判定法)">
                 <p>
                     区間 <InlineMath math="[a, \infty)" /> 上の2つの関数 <InlineMath math="f(x), g(x)" /> に対して以下が成り立つとする。
@@ -206,6 +218,10 @@ export default function ConvergenceTests() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 10.3-4 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 10.3-4 (ディリクレ積分の条件収束)">
                 <p><InlineMath math="\displaystyle \int_0^{\infty}\frac{\sin x}{x}\,dx" /> について、<InlineMath math="[0, 1]" /> では <InlineMath math="\dfrac{\sin x}{x}" /> は連続関数（<InlineMath math="x = 0" /> で <InlineMath math="1" />）である。<InlineMath math="[1, \infty)" /> では、<InlineMath math="f(x) = \sin x" /> の <InlineMath math="\displaystyle \int_1^x\sin t\,dt = \cos 1 - \cos x" /> が有界であり、<InlineMath math="g(x) = 1/x" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。一方、<InlineMath math="\displaystyle \int_0^{\infty}\frac{|\sin x|}{x}\,dx" /> は発散する。実際、</p>
                 <BlockMath math="\begin{aligned} \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\,dx &\ge \frac{1}{(k + 1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx \\ &= \frac{2}{(k + 1)\pi} \end{aligned}" />
@@ -218,10 +234,18 @@ export default function ConvergenceTests() {
                 <p className="mt-2"><InlineMath math="[0, 1]" /> では被積分関数は有界（<InlineMath math="\left|\dfrac{\sin t}{2\sqrt{t}}\right| \le \dfrac{\sqrt{t}}{2}" />）であり、<InlineMath math="[1, \infty)" /> では <InlineMath math="f(t) = \sin t" /> の積分が有界、<InlineMath math="g(t) = \dfrac{1}{2\sqrt{t}}" /> は <InlineMath math="C^1" /> 級で単調減少、<InlineMath math="g \to 0" /> であるから、ディリクレの判定法により収束する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「判定法の使い分け」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="判定法の使い分け">
                 <p>被積分関数が非負のときは、比較判定法や積分判定法が基本となります。符号が振動する関数、たとえば <InlineMath math="\sin x / x" /> のように絶対収束しないが条件収束する広義積分には、ディリクレの判定法やアーベルの判定法を用います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「収束判定法」の内容を、次にまとめます。続く §10.4 では「パラメータ依存積分の微分」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

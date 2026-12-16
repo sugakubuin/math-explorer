@@ -37,7 +37,7 @@ export default function HahnBanachExtension() {
                 <p>なので</p>
                 <BlockMath math="\begin{aligned} &\sup_{m \in M} \bigl(f(m) - p(m - x_0)\bigr) \\ &\quad \le \inf_{m' \in M} \bigl(p(m' + x_0) - f(m')\bigr) \end{aligned}" />
                 <p>が成り立つ。この間に <InlineMath math="c" /> をとる。<InlineMath math="t > 0" /> のとき、右側の不等式を <InlineMath math="m' = m/t" /> に使って <InlineMath math="t" /> 倍すると <InlineMath math="f(m) + tc \le p(m + tx_0)" /> を得る。<InlineMath math="t < 0" /> のときは左側の不等式を <InlineMath math="m/|t|" /> に使って <InlineMath math="|t|" /> 倍すればよい。</p>
-                <p><b>ツォルンの補題。</b> <InlineMath math="f" /> の延長 <InlineMath math="g" /> で定義域 <InlineMath math="D(g)" /> 上 <InlineMath math="g \le p" /> を満たすもの全体に、延長の関係で順序を入れる。全順序部分集合は、定義域の和集合上に自然に定まる汎関数を上界にもつ。ツォルンの補題（2-4 集合論 Theorem 6.2-1）より極大元 <InlineMath math="F" /> がある。もし <InlineMath math="D(F) \ne X" /> なら、1次元の延長によって真に大きい元が作れて極大性に反する。よって <InlineMath math="D(F) = X" /> である。</p>
+                <p><b>ツォルンの補題。</b> <InlineMath math="f" /> の延長 <InlineMath math="g" /> で定義域 <InlineMath math="D(g)" /> 上 <InlineMath math="g \le p" /> を満たすもの全体に、延長の関係で順序を入れる。全順序部分集合は、定義域の和集合上に自然に定まる汎関数を上界にもつ。ツォルンの補題（2-4 素朴集合論 の Theorem 6.2-1）より極大元 <InlineMath math="F" /> がある。もし <InlineMath math="D(F) \ne X" /> なら、1次元の延長によって真に大きい元が作れて極大性に反する。よって <InlineMath math="D(F) = X" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

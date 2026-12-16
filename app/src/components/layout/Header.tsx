@@ -41,12 +41,18 @@ export default function Header() {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center space-x-8 text-sm font-bold">
+                <nav className="hidden md:flex items-center space-x-3 lg:space-x-8 text-sm font-bold whitespace-nowrap">
                     <Link
                         to="/roadmap"
                         className={`transition-colors hover:text-primary ${location.pathname === '/roadmap' ? 'text-primary' : 'text-slate-500 dark:text-slate-400'}`}
                     >
                         ロードマップ
+                    </Link>
+                    <Link
+                        to="/basics"
+                        className={`transition-colors hover:text-primary ${location.pathname === '/basics' ? 'text-primary' : 'text-slate-500 dark:text-slate-400'}`}
+                    >
+                        数学基本事項集
                     </Link>
                     <Link
                         to="/mathematician-timeline"
@@ -95,6 +101,13 @@ export default function Header() {
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 ロードマップ
+                            </Link>
+                            <Link
+                                to="/basics"
+                                className="text-lg font-bold text-slate-700 hover:text-primary py-2 px-4 rounded-lg hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                数学基本事項集
                             </Link>
                             <Link
                                 to="/mathematician-timeline"

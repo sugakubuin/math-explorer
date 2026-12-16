@@ -125,6 +125,11 @@ export default function FourierSineAndCosineExpansions() {
                 <p>正弦展開の各項 <InlineMath math="\sin(n\pi x/L)" /> は <InlineMath math="x = 0, L" /> で 0 になるので、両端の値を 0 に固定する<b>ディリクレ境界条件</b>（両端を固定した弦、両端を温度 0 に保った棒）の問題に向いています。余弦展開の各項 <InlineMath math="\cos(n\pi x/L)" /> は <InlineMath math="x = 0, L" /> で導関数が 0 になるので、両端で導関数を 0 とする<b>ノイマン境界条件</b>（両端が断熱された棒）の問題に向いています。ただし、展開される関数自身が境界条件を満たす必要はありません。たとえば <InlineMath math="f = 1" /> の正弦展開（Example 2.2-2）は端点で 0 に収束し、内点では 1 に収束します。熱方程式への応用は §8.4 で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「フーリエ正弦展開とフーリエ余弦展開」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「フーリエ級数の微分と積分」を扱います。
+            </p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>偶関数の展開は余弦項だけ、奇関数の展開は正弦項だけからなり、係数は半区間の積分の2倍で求まる。</li>

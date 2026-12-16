@@ -48,7 +48,7 @@ export default function ConstructionOfTensorProduct() {
             <h2 className="text-2xl font-bold mt-8 mb-6">商空間としての構成</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="F(V \times W)" /> では <InlineMath math="\delta_{(v, w)}" /> どうしの間に何の関係もありません。双線形性に対応する元を <InlineMath math="0" /> とみなすように商空間をとります。商空間（商加群）は 3-9 環論 Proposition 10.2-2 で扱ったもので、ベクトル空間は体上の加群なので同じ構成が使えます。
+                <InlineMath math="F(V \times W)" /> では <InlineMath math="\delta_{(v, w)}" /> どうしの間に何の関係もありません。双線形性に対応する元を <InlineMath math="0" /> とみなすように商空間をとります。商空間（商加群）は 3-9 環論 の Proposition 10.2-2 で扱ったもので、ベクトル空間は体上の加群なので同じ構成が使えます。
             </p>
 
             <ContentBox type="definition" title="Definition 2.3-2 (テンソル積の構成)">
@@ -202,6 +202,11 @@ export default function ConstructionOfTensorProduct() {
             <ContentBox type="remark" title="量子力学との関係">
                 <p>量子力学では、<InlineMath math="2" /> つの系を合わせた複合系の状態空間は、それぞれの状態空間のテンソル積 <InlineMath math="V \otimes W" /> で表されます。純粋テンソル <InlineMath math="v \otimes w" /> は「各系がそれぞれ状態 <InlineMath math="v" />、<InlineMath math="w" /> にある」状態で、Example 2.3-4 のような純粋でないテンソルは、個々の系の状態に分解できない<b>もつれた状態（エンタングルメント）</b>にあたります。直積 <InlineMath math="V \times W" />（次元 <InlineMath math="m + n" />）ではなくテンソル積（次元 <InlineMath math="mn" />）が現れることが、量子計算で扱える状態の数が粒子数について指数的に増える理由です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「テンソル積の構成」の内容を、次にまとめます。続く §2.4 では「内積と縮約（導入）」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

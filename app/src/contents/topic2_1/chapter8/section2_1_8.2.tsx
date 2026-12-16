@@ -15,7 +15,7 @@ export default function NormAndTriangleInequality() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルムの定義と性質</h2>
 
             <p>
-                私たちは幾何学の授業で、平面ベクトルの長さが <InlineMath math="| \boldsymbol{x} | = \sqrt{x_1^2 + x_2^2}" /> となることを学びました。<br />
+                高校数学では、平面ベクトルの長さが <InlineMath math="| \boldsymbol{x} | = \sqrt{x_1^2 + x_2^2}" /> となることを学びました。<br />
                 これはまさに「自分自身との内積の平方根」です。これを一般化します。
             </p>
 
@@ -170,6 +170,11 @@ export default function NormAndTriangleInequality() {
                 <p><InlineMath math="\boldsymbol{x}=(3,4)" />、<InlineMath math="\boldsymbol{y}=(1,0)" /> では <InlineMath math="\|\boldsymbol{x}+\boldsymbol{y}\|=\|(4,4)\|=4\sqrt{2}\approx 5.66" /> であり、<InlineMath math="\|\boldsymbol{x}\|+\|\boldsymbol{y}\|=5+1=6" /> であるから不等式が成り立つ。平行なベクトル <InlineMath math="(3,4)" /> と <InlineMath math="(6,8)" /> では <InlineMath math="\|(9,12)\|=15=5+10" /> となり、等号が成立する。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                以上で「ノルムと三角不等式」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「コーシー＝シュワルツの不等式」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">

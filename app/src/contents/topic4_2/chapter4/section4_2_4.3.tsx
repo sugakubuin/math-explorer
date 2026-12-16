@@ -29,7 +29,7 @@ export default function NormalFamiliesAndMontel() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>正則性は 3-2 複素解析I Corollary 5.2-1 である。閉円板 <InlineMath math="\overline{D(a, 2r)} \subset D" /> をとると、<InlineMath math="|z - a| \le r" /> で中心 <InlineMath math="z" />、半径 <InlineMath math="r" /> の円周に対するコーシーの評価より</p>
+                <p>正則性は 3-2 複素解析I の Corollary 5.2-1 である。閉円板 <InlineMath math="\overline{D(a, 2r)} \subset D" /> をとると、<InlineMath math="|z - a| \le r" /> で中心 <InlineMath math="z" />、半径 <InlineMath math="r" /> の円周に対するコーシーの評価より</p>
                 <BlockMath math="|f_n'(z) - f'(z)| \le \frac1r \max_{\overline{D(a,2r)}}|f_n - f|" />
                 <p>となる。コンパクト集合は有限個のこのような円板で覆える。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

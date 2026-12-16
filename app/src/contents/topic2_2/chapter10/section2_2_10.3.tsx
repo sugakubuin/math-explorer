@@ -94,6 +94,11 @@ export default function Section2_2_10_3() {
                 <p>ガウス積分は、フーリエ変換（フーリエ解析）や確率論で基本的な役割を果たします。<InlineMath math="e^{-x^2}" /> の不定積分は初等関数で表せませんが、定積分の値は、2次元に次元を上げて極座標変換を用いることで求められます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「極座標への変換」の内容を、次にまとめます。続く §10.4 では「三重積分と一般的な変数変換」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

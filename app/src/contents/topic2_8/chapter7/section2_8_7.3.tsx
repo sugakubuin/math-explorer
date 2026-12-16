@@ -155,6 +155,11 @@ export default function DihedralGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「二面体群<InlineMath math="D_n" />」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「小さな群の例（<InlineMath math="Q_8" />・<InlineMath math="V_4" />）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>二面体群 <InlineMath math="D_n" /> は <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> の変換 <InlineMath math="x \mapsto \pm x + k" /> 全体で、位数 <InlineMath math="2n" /> の群である。元は <InlineMath math="r^k" />、<InlineMath math="r^k s" /> と一意に書け、<InlineMath math="r^n = s^2 = e" />、<InlineMath math="sr^k = r^{-k}s" /> が成り立つ。</li>

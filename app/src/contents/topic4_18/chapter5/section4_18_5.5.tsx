@@ -91,7 +91,7 @@ export default function SanovTheorem() {
 
             <p className="leading-relaxed">サノフの定理と縮約原理を組み合わせると、経験分布の連続な関数の大偏差原理がすべて得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.5-1 (有限の値をとる標本平均)">
+            <ContentBox type="corollary" title="Corollary 5.5-1 (有限の値をとる標本平均)">
                 <p>関数 <InlineMath math="f : \Sigma \to \mathbb{R}" /> について、<InlineMath math="\displaystyle \frac1n \sum f(X_j)" /> は次のレート関数の大偏差原理を満たす。</p>
                 <BlockMath math="J(x) = \inf \Big\{ H(\nu \mid \mu) : \sum_i \nu(i) f(i) = x \Big\}" />
             </ContentBox>

@@ -57,7 +57,7 @@ export default function FreeProductsAndAmalgamatedProducts() {
             <ContentBox type="proof" title="Proof">
                 <p>存在：<InlineMath math="G * H" /> は <InlineMath math="G \cup H" /> で生成されるから、任意の元は文字の積である。隣り合う同じ群の文字は 1 つにまとめ、単位元になった文字は削除すると、有限回で既約語になる。</p>
                 <p className="mt-4">一意性：既約語全体の集合を <InlineMath math="W" /> とする。<InlineMath math="W_H'" /> を、空語か、<InlineMath math="H" /> の文字で始まる既約語全体の集合とすると、写像 <InlineMath math="G \times W_H' \to W" /> が、<InlineMath math="g = e_G" /> のとき <InlineMath math="(g, w) \mapsto w" />、<InlineMath math="g \neq e_G" /> のとき <InlineMath math="(g, w) \mapsto (g)\,w" />（<InlineMath math="w" /> の先頭に文字 <InlineMath math="g" /> を付ける）で定まり、全単射である。<InlineMath math="G" /> を、第 1 成分への左乗法で <InlineMath math="G \times W_H'" /> に作用させ、全単射で <InlineMath math="W" /> に移すと、<InlineMath math="G" /> の <InlineMath math="W" /> への作用が得られる。この作用は、<InlineMath math="g \cdot (x_1, \ldots, x_k)" /> を、積 <InlineMath math="g x_1 \cdots x_k" /> を既約語に直したものとして与える。同様に、<InlineMath math="H" /> も <InlineMath math="W" /> に作用する。</p>
-                <p className="mt-4">この 2 つの作用は、準同型 <InlineMath math="G \to \mathrm{Sym}(W)" />、<InlineMath math="H \to \mathrm{Sym}(W)" /> であるから、Proposition 4.1-1 により準同型 <InlineMath math="\Theta : G * H \to \mathrm{Sym}(W)" /> が定まる。既約語 <InlineMath math="(x_1, \ldots, x_k)" /> が表す元を、空語に作用させると、右端の文字から順に先頭に付けられるので、<InlineMath math="\Theta(x_1 \cdots x_k)(\varnothing) = (x_1, \ldots, x_k)" /> である。したがって、異なる既約語は <InlineMath math="G * H" /> の異なる元を表す。</p>
+                <p className="mt-4">集合 <InlineMath math="W" /> から自分自身への全単射全体は、写像の合成を積として群をなす。これを <InlineMath math="W" /> の<b>対称群</b>といい、<InlineMath math="\mathrm{Sym}(W)" /> と書く（<InlineMath math="W = \{1, \ldots, n\}" /> のときが <InlineMath math="n" /> 次対称群 <InlineMath math="S_n" /> である）。群 <InlineMath math="G" /> の <InlineMath math="W" /> への作用は、各 <InlineMath math="g" /> に全単射 <InlineMath math="w \mapsto g \cdot w" /> を対応させる準同型 <InlineMath math="G \to \mathrm{Sym}(W)" /> と同じものである。この 2 つの作用は、準同型 <InlineMath math="G \to \mathrm{Sym}(W)" />、<InlineMath math="H \to \mathrm{Sym}(W)" /> であるから、Proposition 4.1-1 により準同型 <InlineMath math="\Theta : G * H \to \mathrm{Sym}(W)" /> が定まる。既約語 <InlineMath math="(x_1, \ldots, x_k)" /> が表す元を、空語に作用させると、右端の文字から順に先頭に付けられるので、<InlineMath math="\Theta(x_1 \cdots x_k)(\varnothing) = (x_1, \ldots, x_k)" /> である。したがって、異なる既約語は <InlineMath math="G * H" /> の異なる元を表す。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -122,6 +122,11 @@ export default function FreeProductsAndAmalgamatedProducts() {
             <ContentBox type="remark" title="普遍性と圏論的な意味">
                 <p>Proposition 4.1-1 は、自由積が、群の圏における余積（coproduct）であることを意味します。また、Proposition 4.1-2 は、融合積が、群の圏における押し出し（pushout、貼り合わせ）であることを意味します。これらの概念は、圏論で、一般的な枠組みの中で扱います。空間の側では、空間の「和集合」を貼り合わせる操作が押し出しに対応し、基本群が、この押し出しを保つというのが、次節のファン・カンペンの定理の内容です。なお、自由積の部分群は、ある自由群と、各因子の部分群の共役の自由積に分解することが知られています（クロッシュの定理）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「群の自由積」の内容を、次にまとめます。続く §4.2 では「ファン・カンペンの定理」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

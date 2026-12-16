@@ -141,12 +141,17 @@ export default function HomotopyOfMaps() {
                 <p>同相な空間はホモトピー同値ですが、Example 1.1-3 と Example 1.1-4 のように、逆は成り立ちません。ホモトピー同値な空間を「同じ形」とみなすと、空間の分類はずっと粗くなります。そのかわり、ホモトピー同値で変わらない量（ホモトピー不変量）は、計算しやすくなります。本トピックで扱う基本群（Chapter 2）や被覆空間（Chapter 6）は、いずれもホモトピー不変な概念です。後のトピックのホモロジー群（代数的トポロジー）も同様です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ホモトピーの定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「可縮空間」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連続写像 <InlineMath math="f, g : X \to Y" /> がホモトピックであるとは、<InlineMath math="H : X \times I \to Y" /> で <InlineMath math="H_0 = f" />、<InlineMath math="H_1 = g" /> となるものが存在することである（Definition 1.1-1）。</li>
                     <li>ホモトピー関係は同値関係で（Proposition 1.1-1）、合成と両立する（Proposition 1.1-2）。</li>
                     <li>ホモトピー同値は、同相の条件をホモトピーでゆるめたもので、同値関係である（Definition 1.1-2、Proposition 1.1-3）。</li>
-                    <li><InlineMath math="\mathbb{R}^n \simeq \{\mathrm{pt}\}" /> や <InlineMath math="A \simeq S^1" /> のように、同相でなくてもホモトピー同値な空間がある。</li>
+                    <li><InlineMath math="\mathbb{R}^n \simeq \{\mathrm{pt}\}" />（<InlineMath math="\{\mathrm{pt}\}" /> は1点だけからなる空間）や <InlineMath math="A \simeq S^1" /> のように、同相でなくてもホモトピー同値な空間がある。</li>
                 </ul>
             </ContentBox>
         </section>

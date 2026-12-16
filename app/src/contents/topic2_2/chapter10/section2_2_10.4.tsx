@@ -26,7 +26,7 @@ export default function Section2_2_10_4() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="J = J_{\boldsymbol{f}}" /> とおく。<InlineMath math="K = \{\boldsymbol{x} : \mathrm{dist}(\boldsymbol{x}, E) \le \rho\} \subset U" /> となる <InlineMath math="\rho > 0" /> を取ると、<InlineMath math="K" /> はコンパクトであり、<InlineMath math="K" /> 上で <InlineMath math="\|J\| \le M" />、<InlineMath math="\|J^{-1}\| \le C" />（<InlineMath math="\det J \neq 0" /> と連続性による）であり、<InlineMath math="J" /> は一様連続である。</p>
                 <p className="mt-2">立方体の像の体積。<InlineMath math="\omega(\varepsilon) = \sup\{\|J(\boldsymbol{u} + \boldsymbol{z}) - J(\boldsymbol{u})\| : \boldsymbol{u} \in K,\ \|\boldsymbol{z}\| \le \sqrt{n}\varepsilon\}" /> とおくと、<InlineMath math="J" /> の一様連続性より <InlineMath math="\omega(\varepsilon) \to 0" /> である。<InlineMath math="\gamma(\varepsilon) = \sqrt{n}\,C\,\omega(\varepsilon)" /> とおくと、Proposition 9.4-1 の証明の議論（<InlineMath math="\omega" /> と <InlineMath math="\|J^{-1}\|" /> を <InlineMath math="K" /> 全体での上限に取り替える）により、<InlineMath math="K" /> に含まれる任意の立方体 <InlineMath math="Q = \boldsymbol{u} + [0, \varepsilon]^n" /> に対して</p>
-                <BlockMath math="(1 - 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \le \mathrm{vol}\big(\boldsymbol{f}(Q)\big) \le (1 + 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \tag{1}" />
+                <BlockMath math="\begin{aligned} (1 - 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n &\le \mathrm{vol}\big(\boldsymbol{f}(Q)\big) \\ &\le (1 + 2\gamma)^n|\det J(\boldsymbol{u})|\,\varepsilon^n \end{aligned} \tag{1}" />
                 <p className="mt-2">が成り立つ（<InlineMath math="\varepsilon" /> は十分小さいとする）。この評価が <InlineMath math="\boldsymbol{u}" /> によらず一様であることが重要である。</p>
                 <p className="mt-2">格子による近似。<InlineMath math="\mathbb{R}^n" /> を1辺 <InlineMath math="\varepsilon" /> の格子の立方体に分け、<InlineMath math="E" /> に含まれるものを <InlineMath math="Q_1, \dots, Q_N" />（頂点を <InlineMath math="\boldsymbol{u}_k" />）、<InlineMath math="E" /> と交わるが <InlineMath math="E" /> に含まれないものを <InlineMath math="Q'_1, \dots, Q'_{N'}" /> とする。<InlineMath math="\partial E" /> の体積は <InlineMath math="0" /> であるから、<InlineMath math="\varepsilon \to 0" /> のとき <InlineMath math="N'\varepsilon^n \to 0" /> である。<InlineMath math="\boldsymbol{f}" /> は単射で連続であり、<InlineMath math="C^1" /> 級写像は零集合を零集合に写すので、<InlineMath math="\boldsymbol{f}(Q_k)" /> は境界を除いて互いに交わらない。<InlineMath math="\displaystyle D_\varepsilon = \bigcup_k\boldsymbol{f}(Q_k)" /> とおく。</p>
                 <p className="mt-2">積分の評価。<InlineMath math="g \circ \boldsymbol{f}" /> は <InlineMath math="E" /> 上で一様連続であるから、<InlineMath math="\mathrm{osc}(\varepsilon) = \sup\{|g(\boldsymbol{f}(\boldsymbol{u})) - g(\boldsymbol{f}(\boldsymbol{u}'))| : \boldsymbol{u}, \boldsymbol{u}' \in Q_k\} \to 0" /> である。各 <InlineMath math="k" /> について、<InlineMath math="\left|\displaystyle\int_{\boldsymbol{f}(Q_k)}g\,d\boldsymbol{x} - g(\boldsymbol{f}(\boldsymbol{u}_k))\,\mathrm{vol}(\boldsymbol{f}(Q_k))\right| \le \mathrm{osc}(\varepsilon)\,\mathrm{vol}(\boldsymbol{f}(Q_k))" /> であり、式 (1) より <InlineMath math="\eta(\varepsilon) = (1 + 2\gamma)^n - 1 \to 0" /> に対して <InlineMath math="\big|\mathrm{vol}(\boldsymbol{f}(Q_k)) - |\det J(\boldsymbol{u}_k)|\varepsilon^n\big| \le \eta(\varepsilon)\,|\det J(\boldsymbol{u}_k)|\varepsilon^n" /> である。これを <InlineMath math="k" /> について足し、<InlineMath math="\displaystyle \sum_k\mathrm{vol}(\boldsymbol{f}(Q_k)) \le \mathrm{vol}(D)" /> および <InlineMath math="\displaystyle \sum_k|\det J(\boldsymbol{u}_k)|\varepsilon^n \le M^n\mathrm{vol}(K)" /> を用いると、</p>
@@ -183,7 +183,7 @@ export default function Section2_2_10_4() {
 
             <ContentBox type="example" title="Example 10.4-4 (円柱座標を用いる積分)">
                 <p>放物面 <InlineMath math="z = x^2 + y^2" /> と平面 <InlineMath math="z = 4" /> で囲まれた領域は、円柱座標で <InlineMath math="0 \le r \le 2" />、<InlineMath math="r^2 \le z \le 4" /> と表される。その体積は</p>
-                <BlockMath math="\begin{aligned} \int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta &= \int_0^{2\pi}\!\!\int_0^2(4 - r^2)\,r\,dr\,d\theta \\ &= 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\int_0^{2\pi}\!\!\int_0^2\!\!\int_{r^2}^4r\,dz\,dr\,d\theta \\ &= \int_0^{2\pi}\!\!\int_0^2(4 - r^2)\,r\,dr\,d\theta \\ &= 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi \end{aligned}" />
                 <p className="mt-2">である。</p>
             </ContentBox>
 
@@ -192,6 +192,11 @@ export default function Section2_2_10_4() {
                 <BlockMath math="\begin{aligned} \iiint\frac{dV}{x^2 + y^2 + z^2} &= \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_1^2\frac{1}{r^2}\,r^2\sin\phi\,dr\,d\phi\,d\theta \\ &= 2\pi\cdot2\cdot1 = 4\pi \end{aligned}" />
                 <p className="mt-2">である。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「三重積分と一般的な変数変換」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §10.5 では「広義重積分と収束条件」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§10.4 のまとめ">

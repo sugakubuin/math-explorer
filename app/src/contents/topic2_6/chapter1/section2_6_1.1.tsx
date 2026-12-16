@@ -185,6 +185,11 @@ export default function SeparableEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「変数分離形」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「1階線形方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>常微分方程式の解は区間上の関数であり、<InlineMath math="n" /> 階の方程式の一般解は <InlineMath math="n" /> 個の任意定数を含む。</li>

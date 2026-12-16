@@ -21,10 +21,11 @@ export default function ConstructionOfProjectivePlane() {
 
             <ContentBox type="definition" title="Definition 4.1-1 (射影平面（無限遠点の付加）)">
                 <p>ユークリッド平面 <InlineMath math="\mathbb{R}^2" /> の直線の、平行類（互いに平行な直線の全体）ごとに 1 つの点を付け加え、これを<b>無限遠点（point at infinity）</b>という。すべての無限遠点からなる集合を<b>無限遠直線（line at infinity）</b>とし、<InlineMath math="\ell_\infty" /> と書く。<InlineMath math="\mathbb{R}^2" /> の点と無限遠点を合わせたものを点、<InlineMath math="\mathbb{R}^2" /> の各直線に、その平行類の無限遠点を加えたものと <InlineMath math="\ell_\infty" /> を直線とする幾何を<b>射影平面（projective plane）</b>といい、<InlineMath math="\mathbb{P}^2" />、<InlineMath math="\mathbb{R}P^2" />、<InlineMath math="\mathbb{P}^2(\mathbb{R})" /> と書く。</p>
+                <p className="mt-2">方向ベクトルが <InlineMath math="(a, b) \neq (0, 0)" /> である直線の平行類に対応する無限遠点を、<InlineMath math="[(a, b)]" /> と書く。<InlineMath math="c \neq 0" /> に対して <InlineMath math="(ca, cb)" /> も同じ平行類の方向ベクトルなので、<InlineMath math="[(ca, cb)] = [(a, b)]" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-1 (平行線の交点)">
-                <p>直線 <InlineMath math="y = 2x + 1" /> と <InlineMath math="y = 2x - 3" /> は平行で、どちらも方向ベクトル <InlineMath math="(1, 2)" /> をもつので、同じ平行類に属する。したがって、この 2 直線は、方向 <InlineMath math="(1, 2)" /> に対応する無限遠点で交わる。<InlineMath math="x" /> 軸に平行な直線はすべて、<InlineMath math="x" /> 軸方向の無限遠点を通る。</p>
+                <p>直線 <InlineMath math="y = 2x + 1" /> と <InlineMath math="y = 2x - 3" /> は平行で、どちらも方向ベクトル <InlineMath math="(1, 2)" /> をもつので、同じ平行類に属する。したがって、この 2 直線は、方向 <InlineMath math="(1, 2)" /> に対応する無限遠点 <InlineMath math="[(1, 2)]" /> で交わる。<InlineMath math="x" /> 軸に平行な直線はすべて、<InlineMath math="x" /> 軸方向の無限遠点を通る。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -55,6 +56,7 @@ export default function ConstructionOfProjectivePlane() {
 
             <ContentBox type="definition" title="Definition 4.1-2 (射影平面の線形代数的構成)">
                 <p><InlineMath math="\mathbb{R}^3" /> の原点を通る直線（1 次元部分空間）の全体を<b>点</b>、原点を通る平面（2 次元部分空間）の全体を<b>直線</b>とし、点が直線上にあるとは、直線が平面に含まれることとする。この幾何も<b>射影平面</b>という。</p>
+                <p className="mt-2">零でないベクトル <InlineMath math="v \in \mathbb{R}^3" /> が張る原点を通る直線 <InlineMath math="\{tv \mid t \in \mathbb{R}\}" /> を、<InlineMath math="\mathbb{R}v" /> と書く。たとえば <InlineMath math="\mathbb{R}(x, y, 1) = \{(tx, ty, t) \mid t \in \mathbb{R}\}" /> である。<InlineMath math="c \neq 0" /> ならば <InlineMath math="\mathbb{R}(cv) = \mathbb{R}v" /> である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-2 (平面 z = 1 との対応)">
@@ -91,7 +93,7 @@ export default function ConstructionOfProjectivePlane() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 (ファノ平面)">
-                <p>2 元体 <InlineMath math="\mathbb{F}_2" /> 上の 3 次元空間 <InlineMath math="\mathbb{F}_2^3" /> で、零でないベクトルの 7 つを点とし、2 次元部分空間から零を除いた 7 つを直線とする。各直線は <InlineMath math="\{v, w, v + w\}" /> の形で 3 点を含み、各点は 3 本の直線上にある。</p>
+                <p>0 と 1 の 2 つの数だけを使い、加法と乗法を 2 で割った余りで行う（<InlineMath math="1 + 1 = 0" /> となる）数の体系を、<b>2 元体</b>といい、<InlineMath math="\mathbb{F}_2" /> と書く。<InlineMath math="\mathbb{F}_2" /> では 0 以外の数 1 で割り算ができ、加法と乗法は実数と同じ計算法則（結合法則・交換法則・分配法則）を満たす。そのため、<InlineMath math="\mathbb{F}_2" /> の元を成分とするベクトルについても、ベクトル空間・部分空間・次元・一次独立を実数の場合と同じように定義でき、次元公式も成り立つ。<InlineMath math="\mathbb{F}_2" /> 上の 3 次元空間 <InlineMath math="\mathbb{F}_2^3" /> で、零でないベクトルの 7 つを点とし、2 次元部分空間から零を除いた 7 つを直線とする。各直線は <InlineMath math="\{v, w, v + w\}" /> の形で 3 点を含み、各点は 3 本の直線上にある。</p>
                 <p>(P1) 相異なる 2 点 <InlineMath math="v, w" /> は 2 次元部分空間 <InlineMath math="\{0, v, w, v + w\}" /> を張り、これが唯一の直線である。(P2) 相異なる 2 つの 2 次元部分空間の交わりの次元は、次元公式から <InlineMath math="2 + 2 - 3 = 1" /> で、零でない元をちょうど 1 つ含む。(P3) <InlineMath math="e_1, e_2, e_3, e_1 + e_2 + e_3" /> はどの 3 つも一次独立で、同一直線上にない。この 7 点 7 直線の射影平面を<b>ファノ平面（Fano plane）</b>という。</p>
             </ContentBox>
 

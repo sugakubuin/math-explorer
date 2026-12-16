@@ -25,7 +25,7 @@ export default function CellularAndSingularHomology() {
                 <p>(ii) <InlineMath math="\ker d_n = \ker \partial_n = \mathrm{im}\, j_n" /> である。<InlineMath math="d_n = j_{n-1} \circ \partial_n" /> で、<InlineMath math="j_{n-1}" /> が単射なので、<InlineMath math="\ker d_n = \ker \partial_n" /> で、これは、長完全系列から、<InlineMath math="\mathrm{im}\, j_n" /> である。</p>
                 <p>(iii) <InlineMath math="\mathrm{im}\, d_{n+1} = j_n(\mathrm{im}\, \partial_{n+1})" /> である。<InlineMath math="d_{n+1} = j_n \circ \partial_{n+1}" /> による。</p>
                 <p>(i)〜(iii) より、次の同型が成り立つ。</p>
-                <BlockMath math="H_n^{CW}(X) = \frac{\ker d_n}{\mathrm{im}\, d_{n+1}} = \frac{j_n(H_n(X^n))}{j_n(\mathrm{im}\, \partial_{n+1})} \cong \frac{H_n(X^n)}{\mathrm{im}\, \partial_{n+1}}" />
+                <BlockMath math="\begin{aligned} H_n^{CW}(X) &= \frac{\ker d_n}{\mathrm{im}\, d_{n+1}} \\ &= \frac{j_n(H_n(X^n))}{j_n(\mathrm{im}\, \partial_{n+1})} \\ &\cong \frac{H_n(X^n)}{\mathrm{im}\, \partial_{n+1}} \end{aligned}" />
                 <p>一方、対 <InlineMath math="(X^{n+1}, X^n)" /> の長完全系列から、<InlineMath math="H_n(X^{n+1}) \cong H_n(X^n)/\mathrm{im}\, \partial_{n+1}" /> である。<InlineMath math="H_n(X^{n+1}) \cong H_n(X)" />（Lemma 5.1-1 (3)）より、結論を得る。自然性は、すべての写像が、対の写像に関して自然であること（Proposition 3.4-1）による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -85,7 +85,7 @@ export default function CellularAndSingularHomology() {
 
             <ContentBox type="example" title="Example 5.3-3 (評価の応用)">
                 <p>(1) <InlineMath math="n" /> 次元の有限 CW 複体では、<InlineMath math="H_n" /> は自由で、捩れをもたない。実射影平面 <InlineMath math="\mathbb{R}P^2" /> では、<InlineMath math="H_2 = 0" />、<InlineMath math="H_1 = \mathbb{Z}/2" /> で、捩れは1次に現れる。</p>
-                <p>(2) 円周の楔和 <InlineMath math="\bigvee_m S^1" /> は、胞体が1個の頂点と <InlineMath math="m" /> 本の辺で、<InlineMath math="H_1 = \mathbb{Z}^m" /> である。<InlineMath math="H_n = 0" />（<InlineMath math="n \ge 2" />）であることが、すぐにわかる。</p>
+                <p>(2) 円周の楔和 <InlineMath math="\displaystyle \bigvee_m S^1" /> は、胞体が1個の頂点と <InlineMath math="m" /> 本の辺で、<InlineMath math="H_1 = \mathbb{Z}^m" /> である。<InlineMath math="H_n = 0" />（<InlineMath math="n \ge 2" />）であることが、すぐにわかる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">証明の仕組みと、適用範囲を整理します。</p>

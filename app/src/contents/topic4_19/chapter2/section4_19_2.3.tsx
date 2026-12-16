@@ -44,7 +44,7 @@ export default function OptionalSampling() {
             <p className="leading-relaxed">劣マルチンゲールでは、途中の最大値が最後の値だけで抑えられます。チェビシェフの不等式を道全体に広げた形です。</p>
 
             <ContentBox type="theorem" title="Theorem 2.3-2 (ドゥーブの最大不等式)">
-                <p><InlineMath math="X" /> を非負の劣マルチンゲールとし、<InlineMath math="X_n^* = \max_{k \leq n} X_k" /> とする。<InlineMath math="\lambda > 0" /> と <InlineMath math="p > 1" /> について次が成り立つ。</p>
+                <p><InlineMath math="X" /> を非負の劣マルチンゲールとし、<InlineMath math="\displaystyle X_n^* = \max_{k \leq n} X_k" /> とする。<InlineMath math="\lambda > 0" /> と <InlineMath math="p > 1" /> について次が成り立つ。</p>
                 <BlockMath math="\lambda P(X_n^* \geq \lambda) \leq E[X_n 1_{\{ X_n^* \geq \lambda \}}]" />
                 <BlockMath math="E[(X_n^*)^p] \leq \Big( \frac{p}{p-1} \Big)^p E[X_n^p]" />
             </ContentBox>
@@ -60,7 +60,7 @@ export default function OptionalSampling() {
             <p className="leading-relaxed">最もよく使うのは、指数が2の場合です。</p>
 
             <ContentBox type="example" title="Example 2.3-2 (2次の場合)">
-                <p><InlineMath math="M" /> がマルチンゲールならば <InlineMath math="|M|" /> は劣マルチンゲールで、<InlineMath math="p = 2" /> として <InlineMath math="E[\max_{k \leq n} M_k^2] \leq 4 E[M_n^2]" /> を得る。ランダムウォークでは、右辺は <InlineMath math="4n" /> である。</p>
+                <p><InlineMath math="M" /> がマルチンゲールならば <InlineMath math="|M|" /> は劣マルチンゲールで、<InlineMath math="p = 2" /> として <InlineMath math="\displaystyle E[\max_{k \leq n} M_k^2] \leq 4 E[M_n^2]" /> を得る。ランダムウォークでは、右辺は <InlineMath math="4n" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">道が右連続な連続時間の場合も、有限個の時刻の集合を細かくしていけば、同じ不等式が <InlineMath math="[0,T]" /> 上の上限について成り立ちます。第4章で確率積分の連続性を示すときに使います。</p>

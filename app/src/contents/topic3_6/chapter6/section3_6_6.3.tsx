@@ -73,6 +73,11 @@ export default function BasicConservationLaws() {
                 <p>時間の一様性はエネルギー、空間の一様性は運動量、空間の等方性は角運動量の保存に対応します。相対性理論では、これらにローレンツ変換を加えた対称性が考えられます。場の理論では、場の位相を変える変換（ゲージ対称性）から電荷の保存が導かれます。逆に、ある保存則が破れていれば、対応する対称性が破れていると考えられます（Example 6.3-2）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「例：エネルギー・運動量・角運動量保存」の内容を、次にまとめます。次の第7章では「等周問題と制約付き変分問題」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="L" /> が時刻を含まなければ、エネルギー <InlineMath math="E = \sum\dot{q}_kL_{\dot{q}_k} - L" /> が保存され、<InlineMath math="L = T - V" /> なら <InlineMath math="E = T + V" /> である。</li>

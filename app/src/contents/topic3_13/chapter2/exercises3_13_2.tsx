@@ -12,7 +12,7 @@ export default function Exercises3_13_Chapter2() {
                     <ExerciseSolution>
                         <p><InlineMath math="\gamma(1) = \delta(0)" /> を満たす道に対し、<InlineMath math="(\gamma * \delta)(t) = \gamma(2t)" />（<InlineMath math="0 \leqq t \leqq 1/2" />）、<InlineMath math="\delta(2t - 1)" />（<InlineMath math="1/2 \leqq t \leqq 1" />）と定める（Definition 2.1-2）。</p>
                         <p className="mt-4"><InlineMath math="\gamma(1) = (1, 0) = \delta(0)" /> であり、</p>
-                        <BlockMath math="\begin{aligned} (\gamma * \delta)(1/4) &= \gamma(1/2) = (1/2, 0), \ (\gamma * \delta)(1/2) &= \gamma(1) = (1, 0), \ (\gamma * \delta)(3/4) &= \delta(1/2) = (1, 1/2) \end{aligned}" />
+                        <BlockMath math="\begin{aligned} (\gamma * \delta)(1/4) &= \gamma(1/2) = (1/2, 0), \\ (\gamma * \delta)(1/2) &= \gamma(1) = (1, 0), \\ (\gamma * \delta)(3/4) &= \delta(1/2) = (1, 1/2) \end{aligned}" />
                         <p>である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -96,7 +96,7 @@ export default function Exercises3_13_Chapter2() {
                     <ExerciseSolution>
                         <p><InlineMath math="a = [\gamma * \bar{\delta}] \in \pi_1(X, x_0)" /> とおく。道の類の計算（Proposition 2.2-2）により、<InlineMath math="[\gamma] = [\gamma * \bar{\delta} * \delta] = a[\delta]" /> で、<InlineMath math="[\bar{\gamma}] = [\bar{\delta}]a^{-1}" /> である。</p>
                         <p className="mt-4">したがって <InlineMath math="[f] \in \pi_1(X, x_0)" /> に対し、</p>
-                        <BlockMath math="\begin{aligned} \varphi_\gamma[f] &= [\bar{\delta}]\,a^{-1}[f]\,a\,[\delta], \ \varphi_\delta[f] &= [\bar{\delta}]\,[f]\,[\delta] \end{aligned}" />
+                        <BlockMath math="\begin{aligned} \varphi_\gamma[f] &= [\bar{\delta}]\,a^{-1}[f]\,a\,[\delta], \\ \varphi_\delta[f] &= [\bar{\delta}]\,[f]\,[\delta] \end{aligned}" />
                         <p>である。<InlineMath math="[\bar{\delta}]" /> と <InlineMath math="[\delta]" /> は、道の類として互いに逆で、両側から打ち消せるから、<InlineMath math="\varphi_\gamma[f] = \varphi_\delta[f]" /> は <InlineMath math="a^{-1}[f]a = [f]" />、すなわち <InlineMath math="a[f] = [f]a" /> と同値である。これがすべての <InlineMath math="[f]" /> について成り立つことは、<InlineMath math="a" /> が <InlineMath math="\pi_1(X, x_0)" /> の中心の元であることと同値である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

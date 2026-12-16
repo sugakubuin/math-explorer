@@ -67,7 +67,7 @@ export default function RandomVariables() {
             <h2 className="text-2xl font-bold mt-8 mb-6">確率変数の演算</h2>
 
             <p className="leading-relaxed">
-                確率変数から作った量（和、積、2 乗、最大値など）も確率変数であってほしいはずです。まず、ボレル可測関数との合成を考えます。関数 <InlineMath math="g : \mathbb{R}^n \to \mathbb{R}" /> は、すべてのボレル集合の逆像がボレル集合であるとき<b>ボレル可測</b>であるといいます。連続関数は開集合の逆像が開集合なので、ボレル可測です（3-3 測度論 Proposition 2.2-2 の議論）。
+                確率変数から作った量（和、積、2 乗、最大値など）も確率変数であってほしいはずです。まず、ボレル可測関数との合成を考えます。関数 <InlineMath math="g : \mathbb{R}^n \to \mathbb{R}" /> は、すべてのボレル集合の逆像がボレル集合であるとき<b>ボレル可測</b>であるといいます。連続関数は開集合の逆像が開集合なので、ボレル可測です（3-3 測度論 の Proposition 2.2-2 の議論）。
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-2 (合成・和・積)">
@@ -93,13 +93,13 @@ export default function RandomVariables() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 2.1-3 (極限操作)">
-                <p><InlineMath math="X_1, X_2, \ldots" /> を確率変数とする。各 <InlineMath math="\omega" /> で <InlineMath math="\sup_n X_n(\omega)" /> が有限なら <InlineMath math="\sup_n X_n" /> は確率変数であり、<InlineMath math="\inf_n X_n" /> についても同様である。各 <InlineMath math="\omega" /> で上極限・下極限が有限なら <InlineMath math="\displaystyle \limsup_n X_n" />、<InlineMath math="\displaystyle \liminf_n X_n" /> も確率変数であり、とくに各点で極限 <InlineMath math="\displaystyle \lim_n X_n" /> が存在すれば、それも確率変数である。</p>
+                <p><InlineMath math="X_1, X_2, \ldots" /> を確率変数とする。各 <InlineMath math="\omega" /> で <InlineMath math="\displaystyle \sup_n X_n(\omega)" /> が有限なら <InlineMath math="\displaystyle \sup_n X_n" /> は確率変数であり、<InlineMath math="\displaystyle \inf_n X_n" /> についても同様である。各 <InlineMath math="\omega" /> で上極限・下極限が有限なら <InlineMath math="\displaystyle \limsup_n X_n" />、<InlineMath math="\displaystyle \liminf_n X_n" /> も確率変数であり、とくに各点で極限 <InlineMath math="\displaystyle \lim_n X_n" /> が存在すれば、それも確率変数である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\sup_n X_n(\omega) \le x" /> はすべての <InlineMath math="n" /> で <InlineMath math="X_n(\omega) \le x" /> となることと同値なので</p>
+                <p><InlineMath math="\displaystyle \sup_n X_n(\omega) \le x" /> はすべての <InlineMath math="n" /> で <InlineMath math="X_n(\omega) \le x" /> となることと同値なので</p>
                 <BlockMath math="\Big\{\sup_n X_n \le x\Big\} = \bigcap_{n=1}^\infty \{X_n \le x\} \in \mathcal{F}" />
-                <p>であり、Proposition 2.1-1 より <InlineMath math="\sup_n X_n" /> は確率変数である。<InlineMath math="\inf_n X_n = -\sup_n(-X_n)" /> も確率変数である。上極限は <InlineMath math="\displaystyle \limsup_n X_n = \inf_n \sup_{k \ge n} X_k" /> と書ける。<InlineMath math="Y_n = \sup_{k \ge n} X_k" /> は <InlineMath math="n" /> について非増加で、その極限が有限な上極限なので、ある <InlineMath math="N" /> で <InlineMath math="Y_N" /> は有限である。<InlineMath math="n < N" /> では <InlineMath math="Y_n = \max(X_n, \ldots, X_{N-1}, Y_N)" /> も有限である。よって各 <InlineMath math="Y_n" /> は確率変数であり、その下限も確率変数である。下極限も同様である。極限が存在するときは、それが上極限に等しい。</p>
+                <p>であり、Proposition 2.1-1 より <InlineMath math="\displaystyle \sup_n X_n" /> は確率変数である。<InlineMath math="\displaystyle \inf_n X_n = -\sup_n(-X_n)" /> も確率変数である。上極限は <InlineMath math="\displaystyle \limsup_n X_n = \inf_n \sup_{k \ge n} X_k" /> と書ける。<InlineMath math="\displaystyle Y_n = \sup_{k \ge n} X_k" /> は <InlineMath math="n" /> について非増加で、その極限が有限な上極限なので、ある <InlineMath math="N" /> で <InlineMath math="Y_N" /> は有限である。<InlineMath math="n < N" /> では <InlineMath math="Y_n = \max(X_n, \ldots, X_{N-1}, Y_N)" /> も有限である。よって各 <InlineMath math="Y_n" /> は確率変数であり、その下限も確率変数である。下極限も同様である。極限が存在するときは、それが上極限に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -173,6 +173,11 @@ export default function RandomVariables() {
             <ContentBox type="remark" title={<span>情報としての <InlineMath math="\sigma" />-加法族</span>}>
                 <p><InlineMath math="\sigma(X)" /> の事象は、<InlineMath math="X" /> の値さえ観測すれば起こったかどうかが判定できる事象です。サイコロの偶奇 <InlineMath math="Y" /> だけを観測しても「1 の目が出た」かどうかはわからないので、<InlineMath math="\{1\} \notin \sigma(Y)" /> です。この「情報としての <InlineMath math="\sigma" />-加法族」という見方は、Chapter 4 の独立性（情報が互いに無関係であること）と Chapter 5 の条件付き期待値（与えられた情報のもとでの平均）の中心にあります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「確率変数の定義」を学びました。大切な点を次に整理します。続く §2.2 では「分布関数の定義と性質」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

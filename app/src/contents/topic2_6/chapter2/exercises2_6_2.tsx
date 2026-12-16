@@ -106,7 +106,7 @@ export default function Exercises2_6_Chapter2() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="2" number={9}>
-                    <p>閉長方形 <InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> 上で <InlineMath math="f" /> は連続で、定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたすとし、<InlineMath math="M = \max_R|f| > 0" />、<InlineMath math="h = \min(a, b/M)" />、<InlineMath math="I = [x_0 - h, x_0 + h]" /> とする。ピカール反復列 <InlineMath math="\phi_k" /> について、次を示せ。</p>
+                    <p>閉長方形 <InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> 上で <InlineMath math="f" /> は連続で、定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたすとし、<InlineMath math="\displaystyle M = \max_R|f| > 0" />、<InlineMath math="h = \min(a, b/M)" />、<InlineMath math="I = [x_0 - h, x_0 + h]" /> とする。ピカール反復列 <InlineMath math="\phi_k" /> について、次を示せ。</p>
                     <p className="mt-2">(1) すべての <InlineMath math="k" /> と <InlineMath math="x \in I" /> について <InlineMath math="|\phi_k(x) - y_0| \leq b" /> である。</p>
                     <p className="mt-2">(2) すべての <InlineMath math="k \geq 0" /> と <InlineMath math="x \in I" /> について</p>
                     <BlockMath math="|\phi_{k+1}(x) - \phi_k(x)| \leq \frac{ML^k|x - x_0|^{k+1}}{(k + 1)!}" />
@@ -116,7 +116,7 @@ export default function Exercises2_6_Chapter2() {
                         <BlockMath math="\begin{aligned} |\phi_{k+1}(x) - y_0| &= \left|\int_{x_0}^{x}f(t, \phi_k(t))\,dt\right| \\ &\leq M|x - x_0| \leq Mh \leq b \end{aligned}" />
                         <p className="mt-2">となる。</p>
                         <p className="mt-4">(2) <InlineMath math="k" /> に関する帰納法で示す。<InlineMath math="k = 0" /> では、(1) と同じ計算で <InlineMath math="|\phi_1(x) - \phi_0(x)| \leq M|x - x_0|" /> である。<InlineMath math="k" /> で成り立つとすると、(1) より <InlineMath math="(t, \phi_{k+1}(t))" />、<InlineMath math="(t, \phi_k(t))" /> はともに <InlineMath math="R" /> に属するので、リプシッツ条件より</p>
-                        <BlockMath math="\begin{aligned} |\phi_{k+2}(x) - \phi_{k+1}(x)| &\leq \left|\int_{x_0}^{x}L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k + 1)!}\,dt\right| = \frac{ML^{k+1}|x - x_0|^{k+2}}{(k + 2)!} \end{aligned}" />
+                        <BlockMath math="\begin{aligned} &|\phi_{k+2}(x) - \phi_{k+1}(x)| \\ &\quad \leq \left|\int_{x_0}^{x}L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\quad \leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k + 1)!}\,dt\right| \\ &\quad = \frac{ML^{k+1}|x - x_0|^{k+2}}{(k + 2)!} \end{aligned}" />
                         <p className="mt-2">となり、<InlineMath math="k + 1" /> でも成り立つ。</p>
                         <p className="mt-2">この評価より、<InlineMath math="\displaystyle \sum_k \|\phi_{k+1} - \phi_k\|_\infty \leq \sum_k ML^kh^{k+1}/(k + 1)!" /> は収束し、反復列が解に一様収束することの根拠になる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

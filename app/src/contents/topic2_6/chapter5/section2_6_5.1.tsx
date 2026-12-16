@@ -136,6 +136,11 @@ export default function UndeterminedCoefficients() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「未定係数法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「微分演算子法」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="p(\mu) \neq 0" /> ならば <InlineMath math="e^{\mu x}/p(\mu)" /> が <InlineMath math="p(D)y = e^{\mu x}" /> の特殊解である（Proposition 5.1-1）。</li>

@@ -438,3 +438,35 @@ export function Fig5_3_1() {
         </svg>
     );
 }
+
+export function Fig6_2_1() {
+    return (
+        <svg viewBox="0 0 420 250" className="w-full max-w-[420px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="{1,2,3} を除いた冪集合の包含関係と3つの極大元">
+            <line x1="210" y1="192" x2="110" y2="143" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="210" y1="192" x2="210" y2="143" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="210" y1="192" x2="310" y2="143" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="110" y1="117" x2="110" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="110" y1="117" x2="210" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="210" y1="117" x2="110" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="210" y1="117" x2="310" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="310" y1="117" x2="210" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <line x1="310" y1="117" x2="310" y2="68" strokeWidth="1.4" className="stroke-slate-400 dark:stroke-slate-500" />
+            <rect x="178" y="192" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-blue-600 dark:stroke-blue-400 fill-white dark:fill-slate-800" />
+            <text x="210" y="210" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"∅"}</text>
+            <rect x="78" y="117" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-blue-600 dark:stroke-blue-400 fill-white dark:fill-slate-800" />
+            <text x="110" y="135" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{1}"}</text>
+            <rect x="178" y="117" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-blue-600 dark:stroke-blue-400 fill-white dark:fill-slate-800" />
+            <text x="210" y="135" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{2}"}</text>
+            <rect x="278" y="117" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-blue-600 dark:stroke-blue-400 fill-white dark:fill-slate-800" />
+            <text x="310" y="135" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{3}"}</text>
+            <rect x="78" y="42" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-red-600 dark:stroke-red-400 fill-white dark:fill-slate-800" />
+            <text x="110" y="60" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{1, 2}"}</text>
+            <rect x="178" y="42" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-red-600 dark:stroke-red-400 fill-white dark:fill-slate-800" />
+            <text x="210" y="60" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{1, 3}"}</text>
+            <rect x="278" y="42" width="64" height="26" rx="13" strokeWidth="1.8" className="stroke-red-600 dark:stroke-red-400 fill-white dark:fill-slate-800" />
+            <text x="310" y="60" fontSize="14" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">{"{2, 3}"}</text>
+            <text x="210" y="24" fontSize="13" textAnchor="middle" fontFamily="serif" className="fill-red-600 dark:fill-red-400">極大元（3つ）</text>
+            <text x="210" y="240" fontSize="12" textAnchor="middle" fontFamily="serif" className="fill-slate-500 dark:fill-slate-400">線は下から上への包含を表す。{"{1, 2, 3}"} は除いてあるので最大元はない</text>
+        </svg>
+    );
+}

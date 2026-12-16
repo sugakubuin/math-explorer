@@ -93,7 +93,7 @@ export default function Content4_15_3_1() {
 
             <p className="leading-relaxed">普遍性を2回使うと、誘導を段階的に行っても、一度に行っても同じであることが分かります。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.1-1 (誘導の推移律)">
+            <ContentBox type="corollary" title="Corollary 3.1-1 (誘導の推移律)">
                 <p><InlineMath math="K \subset H \subset G" /> を部分群、<InlineMath math="U" /> を <InlineMath math="K" /> の表現とすると、次が成り立つ。</p>
                 <BlockMath math="\mathrm{Ind}^G_H \, \mathrm{Ind}^H_K U \cong \mathrm{Ind}^G_K U" />
             </ContentBox>

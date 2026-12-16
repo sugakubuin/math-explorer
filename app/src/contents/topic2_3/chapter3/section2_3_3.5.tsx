@@ -86,6 +86,10 @@ export default function Section2_3_3_5() {
                 <p><InlineMath math="\sum (-1)^k/k^2" /> は、<InlineMath math="\sum 1/k^2" /> が収束する（Example 3.3-2）ので絶対収束する。<InlineMath math="\sum (-1)^{k-1}/k" /> は、次の Theorem 3.5-4（ライプニッツの定理）により収束するが、<InlineMath math="\sum 1/k" /> は発散するので条件収束である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「絶対収束ならば収束する」についての定理を述べます。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 3.5-1 (絶対収束ならば収束する)">
                 <p>
                     無限級数が絶対収束するならば、元の無限級数も必ず収束する。
@@ -165,6 +169,10 @@ export default function Section2_3_3_5() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 3.5-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 3.5-4 (判定法の適用)">
                 <p><InlineMath math="\sum n/2^n" /> については、<InlineMath math="a_n = n/2^n" /> とすると</p>
                 <BlockMath math="\dfrac{a_{n+1}}{a_n} = \dfrac{n+1}{2n} \to \dfrac{1}{2} < 1" />
@@ -191,6 +199,10 @@ export default function Section2_3_3_5() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 3.5-3 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title={<span>Example 3.5-5 (<InlineMath math="p" /> 級数)</span>}>
                 <p><InlineMath math="a_n = 1/n^p" /> (<InlineMath math="p > 0" />) は単調減少であり、<InlineMath math="2^k a_{2^k} = 2^{k(1-p)} = (2^{1-p})^k" /> は公比 <InlineMath math="2^{1-p}" /> の等比級数の項である。公比が <InlineMath math="1" /> 未満となるのは <InlineMath math="p > 1" /> のときに限るので、<InlineMath math="\sum 1/n^p" /> は <InlineMath math="p > 1" /> で収束し、<InlineMath math="0 < p \le 1" /> で発散する。<InlineMath math="p \le 0" /> のときは <InlineMath math="a_n \not\to 0" /> なので発散する。</p>
@@ -232,6 +244,10 @@ export default function Section2_3_3_5() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 3.5-4 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 3.5-6 (交代調和級数)">
                 <p><InlineMath math="\sum (-1)^{n-1}/n" /> について、<InlineMath math="b_n = 1/n" /> は単調減少で <InlineMath math="0" /> に収束するから、Theorem 3.5-4 により収束する。部分和 <InlineMath math="S_{2n}" /> は単調増加で <InlineMath math="S_2 = 1/2" />、<InlineMath math="S_{2n+1}" /> は単調減少で <InlineMath math="S_1 = 1" /> であり、極限 <InlineMath math="S" /> は <InlineMath math="S_2 \le S \le S_1" />、すなわち <InlineMath math="[1/2, 1]" /> の中にある。</p>
@@ -307,6 +323,10 @@ export default function Section2_3_3_5() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 3.5-5 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 3.5-7 (交代調和級数の再配列)">
                 <p>交代調和級数</p>
                 <BlockMath math="1 - \dfrac{1}{2} + \dfrac{1}{3} - \dfrac{1}{4} + \cdots = \ln 2" />
@@ -326,6 +346,11 @@ export default function Section2_3_3_5() {
                 <p>級数の和が項の順序に依存しうるという事実は、無限和が有限和の自然な拡張とは限らないことを示しています。絶対収束が本質的な条件であることは、ルベーグ積分 (測度論) において、積分が絶対可積分性を要求する理由につながります。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「無限級数の収束と絶対収束」について見てきました。最後に、要点をまとめておきます。次の §3.6 では「二重級数」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.5 のまとめ">

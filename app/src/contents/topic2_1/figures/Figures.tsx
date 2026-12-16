@@ -375,6 +375,31 @@ export function Fig9_2_1() {
     );
 }
 
+export function Fig11_3_1() {
+    return (
+        <svg viewBox="0 0 340 300" className="w-full max-w-[340px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="対称行列による単位円の像：固有ベクトルの方向に伸び縮みした楕円">
+            <defs>
+                <marker id="F1131-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626" /></marker>
+                <marker id="F1131-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a" /></marker>
+            </defs>
+            <line x1="20" y1="150" x2="320" y2="150" strokeWidth="1" className="stroke-slate-300 dark:stroke-slate-600" />
+            <line x1="170" y1="285" x2="170" y2="15" strokeWidth="1" className="stroke-slate-300 dark:stroke-slate-600" />
+            <line x1="73.3" y1="246.7" x2="266.7" y2="53.3" strokeWidth="1" strokeDasharray="3 3" className="stroke-red-400" />
+            <line x1="110.9" y1="90.9" x2="229.1" y2="209.1" strokeWidth="1" strokeDasharray="3 3" className="stroke-green-500" />
+            <path d="M 208.0 150.0 L 207.9 147.5 L 207.7 145.0 L 207.3 142.6 L 206.7 140.2 L 206.0 137.8 L 205.1 135.5 L 204.1 133.2 L 202.9 131.0 L 201.6 128.9 L 200.1 126.9 L 198.6 124.9 L 196.9 123.1 L 195.1 121.4 L 193.1 119.9 L 191.1 118.4 L 189.0 117.1 L 186.8 115.9 L 184.5 114.9 L 182.2 114.0 L 179.8 113.3 L 177.4 112.7 L 175.0 112.3 L 172.5 112.1 L 170.0 112.0 L 167.5 112.1 L 165.0 112.3 L 162.6 112.7 L 160.2 113.3 L 157.8 114.0 L 155.5 114.9 L 153.2 115.9 L 151.0 117.1 L 148.9 118.4 L 146.9 119.9 L 144.9 121.4 L 143.1 123.1 L 141.4 124.9 L 139.9 126.9 L 138.4 128.9 L 137.1 131.0 L 135.9 133.2 L 134.9 135.5 L 134.0 137.8 L 133.3 140.2 L 132.7 142.6 L 132.3 145.0 L 132.1 147.5 L 132.0 150.0 L 132.1 152.5 L 132.3 155.0 L 132.7 157.4 L 133.3 159.8 L 134.0 162.2 L 134.9 164.5 L 135.9 166.8 L 137.1 169.0 L 138.4 171.1 L 139.9 173.1 L 141.4 175.1 L 143.1 176.9 L 144.9 178.6 L 146.9 180.1 L 148.9 181.6 L 151.0 182.9 L 153.2 184.1 L 155.5 185.1 L 157.8 186.0 L 160.2 186.7 L 162.6 187.3 L 165.0 187.7 L 167.5 187.9 L 170.0 188.0 L 172.5 187.9 L 175.0 187.7 L 177.4 187.3 L 179.8 186.7 L 182.2 186.0 L 184.5 185.1 L 186.8 184.1 L 189.0 182.9 L 191.1 181.6 L 193.1 180.1 L 195.1 178.6 L 196.9 176.9 L 198.6 175.1 L 200.1 173.1 L 201.6 171.1 L 202.9 169.0 L 204.1 166.8 L 205.1 164.5 L 206.0 162.2 L 206.7 159.8 L 207.3 157.4 L 207.7 155.0 L 207.9 152.5 L 208.0 150.0" strokeWidth="1.4" strokeDasharray="5 4" fill="none" className="stroke-slate-500 dark:stroke-slate-400" />
+            <path d="M 246.0 112.0 L 248.3 107.1 L 250.3 102.4 L 252.0 97.9 L 253.2 93.6 L 254.2 89.6 L 254.8 85.8 L 255.0 82.3 L 254.8 79.1 L 254.3 76.2 L 253.4 73.6 L 252.2 71.3 L 250.6 69.4 L 248.7 67.8 L 246.4 66.6 L 243.8 65.7 L 240.9 65.2 L 237.7 65.0 L 234.2 65.2 L 230.4 65.8 L 226.4 66.8 L 222.1 68.0 L 217.6 69.7 L 212.9 71.7 L 208.0 74.0 L 202.9 76.6 L 197.8 79.6 L 192.4 82.9 L 187.0 86.4 L 181.6 90.2 L 176.0 94.3 L 170.5 98.6 L 164.9 103.2 L 159.4 107.9 L 153.9 112.8 L 148.5 117.9 L 143.1 123.1 L 137.9 128.5 L 132.8 133.9 L 127.9 139.4 L 123.2 144.9 L 118.6 150.5 L 114.3 156.0 L 110.2 161.6 L 106.4 167.0 L 102.9 172.4 L 99.6 177.8 L 96.6 182.9 L 94.0 188.0 L 91.7 192.9 L 89.7 197.6 L 88.0 202.1 L 86.8 206.4 L 85.8 210.4 L 85.2 214.2 L 85.0 217.7 L 85.2 220.9 L 85.7 223.8 L 86.6 226.4 L 87.8 228.7 L 89.4 230.6 L 91.3 232.2 L 93.6 233.4 L 96.2 234.3 L 99.1 234.8 L 102.3 235.0 L 105.8 234.8 L 109.6 234.2 L 113.6 233.2 L 117.9 232.0 L 122.4 230.3 L 127.1 228.3 L 132.0 226.0 L 137.1 223.4 L 142.2 220.4 L 147.6 217.1 L 153.0 213.6 L 158.4 209.8 L 164.0 205.7 L 169.5 201.4 L 175.1 196.8 L 180.6 192.1 L 186.1 187.2 L 191.5 182.1 L 196.9 176.9 L 202.1 171.5 L 207.2 166.1 L 212.1 160.6 L 216.8 155.1 L 221.4 149.5 L 225.7 144.0 L 229.8 138.4 L 233.6 133.0 L 237.1 127.6 L 240.4 122.2 L 243.4 117.1 L 246.0 112.0" strokeWidth="1.8" fill="none" className="stroke-blue-600 dark:stroke-blue-400" />
+            <line x1="170" y1="150" x2="250.6" y2="69.4" strokeWidth="2.2" className="stroke-red-600" markerEnd="url(#F1131-r)" />
+            <line x1="170" y1="150" x2="196.9" y2="176.9" strokeWidth="2.2" className="stroke-green-600" markerEnd="url(#F1131-g)" />
+            <text x="263.1" y="74.0" fontSize="13" textAnchor="start" fontFamily="serif" className="fill-red-600">Av₁ = 3v₁</text>
+            <text x="202.6" y="184.5" fontSize="13" textAnchor="start" fontFamily="serif" className="fill-green-600">Av₂ = v₂</text>
+            <text x="147.2" y="201.3" fontSize="13" textAnchor="end" fontFamily="serif" className="fill-slate-500">単位円</text>
+            <text x="82.6" y="210.8" fontSize="13" textAnchor="end" fontFamily="serif" className="fill-blue-600">単位円の像</text>
+            <text x="318.2" y="145.4" fontSize="13" textAnchor="start" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">x</text>
+            <text x="173.8" y="18.9" fontSize="13" textAnchor="start" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">y</text>
+        </svg>
+    );
+}
+
 export function Fig12_2_1() {
     return (
         <svg viewBox="0 0 600 190" className="w-full max-w-[600px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="二次形式の定値性：等高線 q = c の形">

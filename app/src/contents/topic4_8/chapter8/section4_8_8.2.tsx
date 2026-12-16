@@ -11,6 +11,8 @@ export default function ErgodicConcepts() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">エルゴード性</h2>
 
+            <p className="leading-relaxed">写像で動かしても変わらない集合を、不変集合といいます。測度が <InlineMath math="0" /> でも <InlineMath math="1" /> でもない不変集合があると、系はその集合と補集合の 2 つに分かれ、それぞれの中だけで点が動くことになります。エルゴード性は、このような分かれ方がないことを要求します。</p>
+
             <ContentBox type="definition" title="Definition 8.2-1 (エルゴード性)">
                 <p>確率空間 <InlineMath math="(X,\mathcal{B},\mu)" /> 上の、<InlineMath math="\mu" /> を保存する写像 <InlineMath math="f" /> が<b>エルゴード的（ergodic）</b>であるとは、<InlineMath math="f^{-1}(A) = A" /> を満たす任意の可測集合 <InlineMath math="A" /> が、測度 <InlineMath math="0" /> か <InlineMath math="1" /> であることをいう。</p>
                 <BlockMath math="\mu(A)\in\{0,1\}" />
@@ -68,6 +70,8 @@ export default function ErgodicConcepts() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">エルゴード定理と混合性</h2>
+
+            <p className="leading-relaxed">関数 <InlineMath math="\varphi" /> の値を軌道に沿って平均したものを時間平均、空間全体で積分したものを空間平均といいます。次の定理は、時間平均がほとんどすべての点で存在することを述べます。エルゴード的な場合には、その値は空間平均に等しくなります。</p>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (バーコフのエルゴード定理)">
                 <p><InlineMath math="f" /> を確率空間 <InlineMath math="(X,\mathcal{B},\mu)" /> 上の、<InlineMath math="\mu" /> を保存する写像とし、<InlineMath math="\varphi\in L^1(\mu)" /> とする。このとき、ほとんどすべての点 <InlineMath math="x" /> で、次の極限が存在する。</p>

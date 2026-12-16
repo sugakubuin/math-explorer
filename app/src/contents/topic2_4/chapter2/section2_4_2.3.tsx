@@ -31,6 +31,16 @@ export default function MappingCompositionAndInverse() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 2.3-1 (合成の順序で結果が変わる例)">
+                <p>
+                    <InlineMath math="f, g \colon \mathbb{R} \to \mathbb{R}" /> を <InlineMath math="f(x) = x + 1" />、<InlineMath math="g(x) = x^2" /> とする。このとき、すべての実数 <InlineMath math="x" /> に対して
+                </p>
+                <BlockMath math="\begin{aligned} (g \circ f)(x) &= g(x + 1) = (x + 1)^2, \\ (f \circ g)(x) &= f(x^2) = x^2 + 1 \end{aligned}" />
+                <p>
+                    である。<InlineMath math="x = 1" /> を代入すると <InlineMath math="(g \circ f)(1) = 4" />、<InlineMath math="(f \circ g)(1) = 2" /> となるので、<InlineMath math="g \circ f \neq f \circ g" /> である。合成写像は、合成する順序によって一般に異なる。
+                </p>
+            </ContentBox>
+
             <p className="mt-4">
                 合成を考える際、<InlineMath math="f" /> の値域（終域）と <InlineMath math="g" /> の定義域が一致（あるいは包含関係に）している必要があることに注意してください。
                 写像の合成は、数の掛け算のように「結合法則」を満たします。
@@ -75,7 +85,7 @@ export default function MappingCompositionAndInverse() {
                 結合律の意味を、具体的な写像の合成で確かめてみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 2.3-1 (合成写像の計算)">
+            <ContentBox type="example" title="Example 2.3-2 (合成写像の計算)">
                 <p><InlineMath math="f, g, h \colon \mathbb{R} \to \mathbb{R}" /> を <InlineMath math="f(x) = x + 1" />、<InlineMath math="g(x) = 2x" />、<InlineMath math="h(x) = x^2" /> とする。</p>
                 <BlockMath math="((h \circ g) \circ f)(1) = (h \circ g)(2) = h(4) = 16" />
                 <p className="mt-2">であり、<InlineMath math="(h \circ (g \circ f))(1) = h(g(2)) = h(4) = 16" /> で一致する。</p>
@@ -132,7 +142,7 @@ export default function MappingCompositionAndInverse() {
                 合成が全射や単射になることの逆は、一般には成り立ちません。反例を見ておきましょう。
             </p>
 
-            <ContentBox type="example" title="Example 2.3-2 (逆向きが成り立たない例)">
+            <ContentBox type="example" title="Example 2.3-3 (逆向きが成り立たない例)">
                 <p><InlineMath math="A = \{1\}" />、<InlineMath math="B = \{1, 2\}" />、<InlineMath math="C = \{1\}" /> とし、<InlineMath math="f \colon A \to B" /> を <InlineMath math="f(1) = 1" />、<InlineMath math="g \colon B \to C" /> を <InlineMath math="g(1) = g(2) = 1" /> で定める。<InlineMath math="g \circ f" /> は <InlineMath math="A" /> から <InlineMath math="C" /> への写像として単射（かつ全射）であるが、<InlineMath math="g(1) = g(2)" /> であるから <InlineMath math="g" /> は単射ではない。また <InlineMath math="f" /> は全射ではない。したがって、<InlineMath math="g \circ f" /> が単射（全射）であっても、<InlineMath math="g" /> が単射（<InlineMath math="f" /> が全射）とは限らない。</p>
             </ContentBox>
 
@@ -156,7 +166,7 @@ export default function MappingCompositionAndInverse() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 2.3-3 (逆写像の計算)">
+            <ContentBox type="example" title="Example 2.3-4 (逆写像の計算)">
                 <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = 2x + 1" /> に対して <InlineMath math="g(y) = (y - 1)/2" /> とおくと、<InlineMath math="(g \circ f)(x) = (2x + 1 - 1)/2 = x" />、<InlineMath math="(f \circ g)(y) = 2 \cdot (y - 1)/2 + 1 = y" /> である。したがって <InlineMath math="f^{-1}(y) = (y - 1)/2" /> である。</p>
             </ContentBox>
 
@@ -213,7 +223,7 @@ export default function MappingCompositionAndInverse() {
                 全単射でなければ逆写像は作れません。逆写像をもたない写像の例と、定義域を制限して逆写像を作る工夫を見てみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 2.3-4 (逆写像をもたない写像と制限)">
+            <ContentBox type="example" title="Example 2.3-5 (逆写像をもたない写像と制限)">
                 <p><InlineMath math="f \colon \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = x^2" /> は、<InlineMath math="f(1) = f(-1)" /> より単射でなく、また負の数が像に含まれず全射でもないから、逆写像をもたない。定義域と終域を <InlineMath math="[0, \infty)" /> に制限した <InlineMath math="\tilde f \colon [0, \infty) \to [0, \infty)" />、<InlineMath math="\tilde f(x) = x^2" /> は全単射であり、逆写像は <InlineMath math="\tilde f^{-1}(y) = \sqrt{y}" /> である。</p>
             </ContentBox>
 
@@ -227,6 +237,11 @@ export default function MappingCompositionAndInverse() {
                     これまであいまいに使っていた「元の操作の逆を行う」という行為が、集合論的には「全単射という一対一の完璧なペアが存在すること」で保証されていることがわかります。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「合成写像と逆写像」の内容を、次にまとめます。続く §2.4 では「像と逆像の性質」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">

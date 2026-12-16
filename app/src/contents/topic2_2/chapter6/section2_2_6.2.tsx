@@ -157,6 +157,11 @@ export default function CriticalPointsClassification() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「臨界点の分類（極値判定）」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「2変数の場合の具体的判定」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

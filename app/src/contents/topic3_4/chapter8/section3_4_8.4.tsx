@@ -43,7 +43,7 @@ export default function LaplacePDESection() {
                 <p>(1) <InlineMath math="f" /> の奇関数延長（Definition 2.2-1）を <InlineMath math="F" /> とし、<InlineMath math="g(\theta) = F(\theta/\pi)" /> とおく。<InlineMath math="f(0) = f(1) = 0" /> なので <InlineMath math="g" /> は周期 <InlineMath math="2\pi" /> の連続関数で、区分的 <InlineMath math="C^1" /> 級である。<InlineMath math="g" /> は奇関数なので、<InlineMath math="n \ge 1" /> で <InlineMath math="c_{\pm n}(g) = \mp\frac{i}{2}b_n" /> であり</p>
                 <BlockMath math="b_n = \frac{2}{\pi}\int_0^{\pi}g(\theta)\sin n\theta\,d\theta" />
                 <p>は置換 <InlineMath math="\theta = \pi x" /> で上の <InlineMath math="b_n" /> に一致する。Theorem 2.3-2 より <InlineMath math="\sum|c_n(g)| < \infty" />、すなわち <InlineMath math="\sum|b_n| < \infty" /> であり、<InlineMath math="g(\theta) = \sum b_n\sin n\theta" /> が一様収束の意味で成り立つ。<InlineMath math="|b_ne^{-n^2\pi^2t}\sin n\pi x| \le |b_n|" /> なので、ワイエルシュトラスの M 判定法により級数は一様収束し、和は連続である。<InlineMath math="t = 0" /> での和は <InlineMath math="g(\pi x) = f(x)" /> である。</p>
-                <p>(2) <InlineMath math="t \ge t_1 > 0" /> では、項を <InlineMath math="t" /> で <InlineMath math="j" /> 回、<InlineMath math="x" /> で <InlineMath math="k" /> 回微分したものは <InlineMath math="(\sup_n|b_n|)(n\pi)^{2j+k}e^{-n^2\pi^2t_1}" /> で抑えられ、これは <InlineMath math="n" /> について総和可能である。よって項別に何回でも微分でき、<InlineMath math="u" /> は <InlineMath math="C^\infty" /> 級である。各項は <InlineMath math="u_t = u_{xx}" /> を満たすので和も満たし、<InlineMath math="\sin 0 = \sin n\pi = 0" /> から境界条件も成り立つ。</p>
+                <p>(2) <InlineMath math="t \ge t_1 > 0" /> では、項を <InlineMath math="t" /> で <InlineMath math="j" /> 回、<InlineMath math="x" /> で <InlineMath math="k" /> 回微分したものは <InlineMath math="\displaystyle (\sup_n|b_n|)(n\pi)^{2j+k}e^{-n^2\pi^2t_1}" /> で抑えられ、これは <InlineMath math="n" /> について総和可能である。よって項別に何回でも微分でき、<InlineMath math="u" /> は <InlineMath math="C^\infty" /> 級である。各項は <InlineMath math="u_t = u_{xx}" /> を満たすので和も満たし、<InlineMath math="\sin 0 = \sin n\pi = 0" /> から境界条件も成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -115,6 +115,11 @@ export default function LaplacePDESection() {
             <ContentBox type="remark" title="ラプラス変換が向く問題">
                 <p>空間方向のフーリエ変換は、空間が全直線に広がっていて、境界条件がない問題に向いています。時間方向のラプラス変換は、初期値を微分法則で自然に取り込み、空間方向の常微分方程式の境界値問題を残します。そのため、半無限区間や有界区間の問題、時間に依存する境界条件 <InlineMath math="u(0, t) = h(t)" /> を持つ問題に向いています。境界値の時間変化は、Example 8.4-3 のように変換後には単なる係数 <InlineMath math="H(s)" /> として扱えます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ラプラス変換による初期値問題」について見てきました。最後に、要点をまとめておきます。
+            </p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

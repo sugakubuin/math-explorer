@@ -120,6 +120,11 @@ export default function ComplexEigenvalues() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「複素固有値の場合」の内容を、次にまとめます。次の第7章では「安定性の初歩」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>実行列の連立系では、複素数値の解の実部と虚部はそれぞれ実数値の解である（Proposition 6.3-1）。</li>

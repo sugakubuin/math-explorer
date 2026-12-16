@@ -26,12 +26,14 @@ export default function SolutionExistence() {
 
             <ContentBox type="definition" title="Definition 3.4-1 （階数）">
                 <p>
-                    行列 <InlineMath math="A" /> を行基本変形によって階段行列に変形したとき、
+                    行列 <InlineMath math="A" /> を行基本変形によって行階段形に変形したとき、
                     その<strong>主成分（0でない成分）を持つ行の数（非零行の数）</strong>を行列 <InlineMath math="A" /> の<strong>階数</strong>（rank）といい、
                     <InlineMath math="\mathrm{rank}(A)" /> または <InlineMath math="\mathrm{rk}(A)" /> と表す。
                 </p>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    ※ 階段行列の形は一意ではありませんが、非零行の数は一意に定まることが証明されています。
+                    ※ 行階段形そのものは変形の手順によって異なりうるが、非零行の数は手順によらない。
+                    実際、行階段形の各行を主成分で割り、主成分の上の成分を第3種の変形で消すと、非零行の数を変えずに簡約行階段形になる。
+                    Theorem 3.2-1 より、この簡約行階段形は <InlineMath math="A" /> だけで決まるので、非零行の数も <InlineMath math="A" /> だけで決まる。
                 </p>
             </ContentBox>
 
@@ -65,7 +67,7 @@ export default function SolutionExistence() {
             {/* Theorem 3.4-1 */}
             <ContentBox type="theorem" title="Theorem 3.4-1 （ルシェ＝カペリの定理）">
                 <p>
-                    未知数 <InlineMath math="n" /> 個の連立1次方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> について：
+                    未知数 <InlineMath math="n" /> 個の連立1次方程式 <InlineMath math="A\mathbf{x} = \mathbf{b}" /> について、次の3つが成り立つ。各項目の解の様子は、それぞれの右の階数の条件と同値である。
                 </p>
                 <ol className="list-decimal list-inside mt-2 space-y-2">
                     <li>
@@ -84,25 +86,29 @@ export default function SolutionExistence() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    拡大係数行列 <InlineMath math="[A|b]" /> を行階段形に変形した場面を想像する。
+                    拡大係数行列 <InlineMath math="[A \mid \mathbf{b}]" /> を簡約行階段形 <InlineMath math="[R \mid \mathbf{c}]" /> に変形する。
+                    Theorem 3.2-1 の証明の準備で述べたとおり、同じ変形で <InlineMath math="A" /> は <InlineMath math="R" /> に変わり、<InlineMath math="R" /> も簡約行階段形である。
+                    <InlineMath math="r = \mathrm{rank}(A)" /> を <InlineMath math="R" /> の非零行の数とする。Proposition 3.2-1 より、<InlineMath math="A\mathbf{x} = \mathbf{b}" /> と <InlineMath math="R\mathbf{x} = \mathbf{c}" /> の解集合は等しい。
                 </p>
                 <p className="mt-2">
-                    <strong>1. 不能の場合:</strong>
-                    <br />
-                    <InlineMath math="\mathrm{rank}(A) < \mathrm{rank}([A \mid \mathbf{b}])" /> ということは、
-                    階段行列において「左側（係数部分）はすべて0だが、一番右（定数項）だけ非ゼロ」という行が存在することを意味する。
-                    つまり <InlineMath math="0x_1 + \dots + 0x_n = c \quad (c \neq 0)" /> という矛盾した式が現れるので、解なし。
+                    <InlineMath math="[R \mid \mathbf{c}]" /> の非零行は、<InlineMath math="R" /> の非零行 <InlineMath math="r" /> 本と、<InlineMath math="R" /> の部分が零で <InlineMath math="c_i \neq 0" /> となる行からなる。
+                    後者は、簡約行階段形では主成分が最後の列にある行なので、あっても1本だけである（第 <InlineMath math="r+1" /> 行で、その主成分は <InlineMath math="1" />）。
+                    よって <InlineMath math="\mathrm{rank}([A \mid \mathbf{b}])" /> は <InlineMath math="r" /> か <InlineMath math="r + 1" /> であり、<InlineMath math="r + 1" /> になるのは、式 <InlineMath math="0x_1 + \cdots + 0x_n = 1" /> を表す行があるときに限る。
                 </p>
                 <p className="mt-2">
-                    <strong>2, 3. 解が存在する場合:</strong>
-                    <br />
-                    矛盾する行がなければ解は存在する。
-                    <InlineMath math="\mathrm{rank}(A) = r" /> とすると、<InlineMath math="r" /> 個の変数は主成分（ピボット）に対応し、
-                    残りの <InlineMath math="n-r" /> 個の変数はピボットを持たない。
-                    ピボットを持たない変数は自由に値を決められる（自由変数）ため、<InlineMath math="n-r > 0" /> なら解は無数にあり、
-                    <InlineMath math="n-r = 0" /> ならすべての変数が一意に定まる。
+                    <strong>(a) <InlineMath math="\mathrm{rank}(A) < \mathrm{rank}([A \mid \mathbf{b}])" /> のとき.</strong> 上の行が表す式はどんな <InlineMath math="\mathbf{x}" /> でも成り立たないので、解は存在しない。
+                </p>
+                <p className="mt-2">
+                    <strong>(b) <InlineMath math="\mathrm{rank}(A) = \mathrm{rank}([A \mid \mathbf{b}]) = r" /> のとき.</strong> <InlineMath math="R\mathbf{x} = \mathbf{c}" /> の式は、主成分をもつ <InlineMath math="r" /> 本と、<InlineMath math="0 = 0" /> の式だけである。
+                    主成分が第 <InlineMath math="q_1, \ldots, q_r" /> 列にあるとし、残りの <InlineMath math="n - r" /> 個の未知数（自由変数）に任意の値を与える。
+                    第 <InlineMath math="i" /> 行の式は、<InlineMath math="x_{q_i}" /> を係数 <InlineMath math="1" /> で含み、他の主成分の未知数を含まない（簡約行階段形の条件）ので、<InlineMath math="x_{q_i} = c_i - (\text{自由変数の1次式})" /> の形にただ一通りに解ける。
+                    よって、自由変数の値の選び方ごとに解がちょうど1つ定まり、解はすべてこうして得られる。
+                    <InlineMath math="r = n" /> なら自由変数がないので解はただ一つであり、<InlineMath math="r < n" /> なら自由変数 <InlineMath math="x_k" /> の値を変えると第 <InlineMath math="k" /> 成分の違う解が得られるので、解は無数にあり、任意に選べる値は <InlineMath math="n - r" /> 個である。
+                </p>
+                <p className="mt-2">
+                    (a)、(b) の条件はすべての場合を尽くし、互いに重ならない。解の様子も「なし」「ただ一つ」「無数」で互いに重ならないので、各項目の解の様子と階数の条件は同値である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -178,15 +184,29 @@ export default function SolutionExistence() {
                     変形後の第2式より <InlineMath math="y = 1" />。
                     第1式は <InlineMath math="x + 1 + z = 3 \Rightarrow x = 2 - z" />。
                     <br />
-                    任意定数 <InlineMath math="t" /> を用いて <InlineMath math="z = t" /> とおくと、
-                    <BlockMath math="\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 2-t \\ 1 \\ t \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}" />
+                    任意定数 <InlineMath math="t" /> を用いて <InlineMath math="z = t" /> とおくと、次のようになる。
                 </p>
+                <BlockMath math="\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 2-t \\ 1 \\ t \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
-            <p className="leading-relaxed">連立1次方程式の解は、存在しないか、ただ1つか、無数にあるかのいずれかです。ちょうど2個や3個になることはありません。この章の結果は、ベクトルの一次独立の判定にもそのまま使えます。</p>
+            <p className="leading-relaxed">連立1次方程式の解は、存在しないか、ただ1つか、無数にあるかのいずれかです。ちょうど2個や3個になることはありません。この章の結果は、ベクトルの一次独立の判定にもそのまま使えます。その橋渡しになるのが、定数項がすべて <InlineMath math="0" /> の方程式です。</p>
+
+            <ContentBox type="remark" title="同次方程式と一次独立">
+                <p>
+                    定数項がすべて <InlineMath math="0" /> の方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> を<strong>同次方程式</strong>（斉次（せいじ）方程式）といいます。
+                    これは <InlineMath math="\mathbf{x} = \mathbf{0}" /> という解を必ずもつので、Theorem 3.4-1 の (1) は起こらず、解がただ一つ（<InlineMath math="\mathbf{x} = \mathbf{0}" /> だけ）か無数にあるかのどちらかです。
+                    前者は <InlineMath math="\mathrm{rank}(A) = n" /> のときに限ります。
+                </p>
+                <p>
+                    <InlineMath math="A" /> の列を <InlineMath math="\mathbf{a}_1, \ldots, \mathbf{a}_n" /> とすると、<InlineMath math="A\mathbf{x} = x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n" /> です。
+                    したがって、<InlineMath math="\mathbf{a}_1, \ldots, \mathbf{a}_n" /> が一次独立であること（Definition 1.4-1）は、<InlineMath math="\mathrm{rank}(A) = n" /> と同値です。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">次章では、正方行列に対して1つの数を対応させる行列式を学び、解がただ一つに決まるかどうかを、別の角度から判定できるようにします。</p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

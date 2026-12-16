@@ -147,6 +147,11 @@ export default function PathConnectedness() {
                 <p><InlineMath math="\mathbb{R}^n" /> の開集合のような「素直な」空間では、連結性と弧状連結性は一致します（Proposition 8.3-2）。しかし、位相幾何学者の正弦曲線のように、「限りなく近いが道では繋がらない」という極限的な状況を含む集合では、両者の違いが顕著になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「弧状連結と連結の関係」を学びました。大切な点を次に整理します。続く §8.4 では「連結成分と局所連結性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

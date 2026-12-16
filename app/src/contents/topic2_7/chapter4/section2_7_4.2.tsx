@@ -164,6 +164,11 @@ export default function ResidueClassesAndRingStructure() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「剰余類と環構造」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「逆元の存在条件」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="m" /> を法として <InlineMath math="a" /> と合同な整数全体を剰余類 <InlineMath math="\overline{a}" /> という。<InlineMath math="\overline{a} = \overline{b}" /> は <InlineMath math="a \equiv b \pmod{m}" /> と同値で、整数全体はちょうど <InlineMath math="m" /> 個の剰余類に分かれる（Proposition 4.2-1）。</li>

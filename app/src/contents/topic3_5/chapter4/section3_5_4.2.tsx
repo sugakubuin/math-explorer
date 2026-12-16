@@ -100,6 +100,11 @@ export default function MethodOfCharacteristics() {
                 <p>1 階の方程式では、データは特性曲線に沿って領域内に運ばれます。特性曲線が領域に入ってくる側の境界（上の例では <InlineMath math="x = 0" />）には条件を課す必要があり、出ていく側の境界には条件を課せません。出ていく側に条件を課すと、内部から運ばれてきた値と矛盾して、一般に解が存在しなくなります。また、データの不連続や折れ目は消えずに特性曲線に沿って伝わり、拡散によってなめらかになることはありません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「1階線形PDEと特性曲線法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「1階準線形PDEと衝撃波」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>1 階線形 PDE の特性曲線は <InlineMath math="dx/dt = a(x, t)" /> の解曲線である。</li>

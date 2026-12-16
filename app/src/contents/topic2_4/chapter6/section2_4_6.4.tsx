@@ -34,8 +34,7 @@ export default function EquivalencesOfAC() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="\Rightarrow" /> (3)：選択公理を認めると、Theorem 6.3-1 の証明により、任意の集合は整列できる（整列定理）。</p>
                 <p className="mt-2">(3) <InlineMath math="\Rightarrow" /> (2)：整列定理を認めると、Theorem 6.2-1 の証明により、帰納的順序集合は極大元をもつ（ツォルンの補題）。</p>
-                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /></p>
-                <p className="mt-2">(1)：ツォルンの補題を認めると、Proposition 6.2-2 により、選択関数が存在する（選択公理）。</p>
+                <p className="mt-2">(2) <InlineMath math="\Rightarrow" /> (1)：ツォルンの補題を認めると、Proposition 6.2-2 により、選択関数が存在する（選択公理）。</p>
                 <p className="mt-2">以上の循環により、3つの主張は互いに同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -67,6 +66,11 @@ export default function EquivalencesOfAC() {
                 <p>選択公理を認めることで、数学は飛躍的に豊かになりました。「任意のベクトル空間は基底を持つ」「任意の可換環は極大イデアルを持つ」「コンパクト空間の直積はコンパクトである（チコノフの定理）」など、現代数学の「当たり前」が支えられています。</p>
                 <p className="mt-2">一方で、直感を激しく揺さぶる結果も導かれます。選択公理を認めると、「一つの球体を有限個に分割し、それらを回転・平行移動して並べ替えるだけで、元の球体と同じ大きさの球体を2つ作ることができる」というバナッハ＝タルスキーのパラドックスが証明できます。これは、選択公理によって「体積が定義できないほど複雑な図形」が構成できてしまうことを意味しています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「3命題の同値性」の説明を終えます。最後に、この節の要点を振り返っておきます。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>選択公理</strong>、<strong>ツォルンの補題</strong>、<strong>整列定理</strong>の3つは、ZF公理系の下で論理的に同値である。</li>

@@ -76,7 +76,7 @@ export default function Exercises2_2_Chapter12() {
                     <p>曲面 <InlineMath math="S" />：<InlineMath math="z = x^2 + y^2" />（<InlineMath math="x^2 + y^2 \leq 1" />）に、<InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v" /> の向き（上向き）をつける。ベクトル場 <InlineMath math="\boldsymbol{F} = (x, y, z)" /> の <InlineMath math="S" /> を通る流束を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{r}(u, v) = (u, v, u^2 + v^2)" /> とすると <InlineMath math="\boldsymbol{r}_u \times \boldsymbol{r}_v = (-2u, -2v, 1)" /> で、第 3 成分が正なので上向きである。Proposition 12.3-1 より、流束は</p>
-                        <BlockMath math="\begin{aligned} \iint_D \boldsymbol{F} \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv &= \iint_D (-2u^2 - 2v^2 + u^2 + v^2)\,du\,dv \\ &= -\iint_D (u^2 + v^2)\,du\,dv \end{aligned}" />
+                        <BlockMath math="\begin{aligned} &\iint_D \boldsymbol{F} \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv \\ &= \iint_D (-2u^2 - 2v^2 + u^2 + v^2)\,du\,dv \\ &= -\iint_D (u^2 + v^2)\,du\,dv \end{aligned}" />
                         <p className="mt-2">である。極座標で <InlineMath math="\displaystyle -\int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = -\frac{\pi}{2}" /> である（Example 12.3-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

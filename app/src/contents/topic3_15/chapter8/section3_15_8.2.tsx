@@ -12,7 +12,7 @@ export default function TransfiniteInductionAndRecursion() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">超限帰納法</h2>
-            <p className="leading-relaxed">帰納法の根拠は、空でない順序数の集まりに最小元があることです。</p>
+            <p className="leading-relaxed">帰納法の根拠は、空でない順序数の集まりに最小元があることです。ふつうの帰納法では、<InlineMath math="n" /> で成り立てば <InlineMath math="n + 1" /> でも成り立つことを示しました。順序数には、<InlineMath math="\omega" /> のように直前の数をもたないものがあります。そこで超限帰納法では、「<InlineMath math="\alpha" /> より小さいすべての順序数で成り立てば、<InlineMath math="\alpha" /> でも成り立つ」ことを示します。</p>
 
             <ContentBox type="theorem" title="Theorem 8.2-1 (超限帰納法)">
                 <p>順序数についての性質 <InlineMath math="P" /> が、すべての順序数 <InlineMath math="\alpha" /> について「すべての <InlineMath math="\beta < \alpha" /> で <InlineMath math="P(\beta)" /> ならば <InlineMath math="P(\alpha)" />」を満たすならば、すべての順序数が <InlineMath math="P" /> をもつ。</p>
@@ -24,7 +24,7 @@ export default function TransfiniteInductionAndRecursion() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">実際に使うときは、順序数を3種類に分けるのが便利です。</p>
+            <p className="leading-relaxed">実際に使うときは、順序数を3種類に分けるのが便利です。すなわち、<InlineMath math="0" />、ある順序数の次の数、そのどちらでもない数です。3 つ目の種類では、それより小さい順序数の全体を見て値を決めることになります。</p>
 
             <ContentBox type="definition" title="Definition 8.2-1 (後続順序数と極限順序数)">
                 <p><InlineMath math="\alpha + 1 = \alpha \cup \{\alpha\}" /> の形の順序数を<b>後続順序数（successor ordinal）</b>という。<InlineMath math="0" /> でも後続順序数でもない順序数を<b>極限順序数（limit ordinal）</b>という。</p>
@@ -64,7 +64,7 @@ export default function TransfiniteInductionAndRecursion() {
             <Figure label="Figure 8.2-1" caption={<>累積階層の最初の段階 <InlineMath math="V_0,\dots,V_4" /> と元の個数。</>}>
                 <Fig8_2_1 />
             </Figure>
-            <p className="leading-relaxed">順序数の算術も、再帰の式で表せます。</p>
+            <p className="leading-relaxed">順序数の算術も、再帰の式で表せます。Definition 8.1-2 では、和を、整列集合を並べたものの順序型として定めました。次の命題は、同じ和が、自然数の足し算と同じ形の漸化式で計算できることを述べます。極限順序数での値は、上限で与えられます。</p>
 
             <ContentBox type="proposition" title="Proposition 8.2-1 (和の再帰的な性質)">
                 <p>順序数 <InlineMath math="\alpha, \beta" /> と極限順序数 <InlineMath math="\lambda" /> について次が成り立つ。</p>

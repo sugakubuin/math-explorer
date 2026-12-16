@@ -30,7 +30,7 @@ export default function ConvergenceInProbability() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                概収束の判定条件（Theorem 6.1-1）と比べると、確率収束は <InlineMath math="\sup_{k \ge n}" /> を取り除いた条件です。したがって概収束の方が強い条件です。
+                概収束の判定条件（Theorem 6.1-1）と比べると、確率収束は <InlineMath math="\displaystyle \sup_{k \ge n}" /> を取り除いた条件です。したがって概収束の方が強い条件です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.2-1 (概収束ならば確率収束)">
@@ -38,7 +38,7 @@ export default function ConvergenceInProbability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\{|X_n - X| > \varepsilon\} \subset \{\sup_{k \ge n}|X_k - X| > \varepsilon\}" /> なので、右辺の確率が 0 に収束すれば左辺の確率も 0 に収束する。Theorem 6.1-1 より、概収束なら右辺の確率は 0 に収束する。</p>
+                <p><InlineMath math="\displaystyle \{|X_n - X| > \varepsilon\} \subset \{\sup_{k \ge n}|X_k - X| > \varepsilon\}" /> なので、右辺の確率が 0 に収束すれば左辺の確率も 0 に収束する。Theorem 6.1-1 より、概収束なら右辺の確率は 0 に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -134,6 +134,11 @@ export default function ConvergenceInProbability() {
             <ContentBox type="remark" title="確率収束は距離で表せるが、概収束は表せない">
                 <p><InlineMath math="d(X, Y) = E[\min(|X - Y|, 1)]" /> とおくと、<InlineMath math="X_n \xrightarrow{P} X" /> は <InlineMath math="d(X_n, X) \to 0" /> と同値です。実際、<InlineMath math="0 < \varepsilon < 1" /> について <InlineMath math="\varepsilon P(|X_n - X| > \varepsilon) \le d(X_n, X) \le \varepsilon + P(|X_n - X| > \varepsilon)" /> が成り立ちます。一方、概収束はどんな距離（さらには位相）の収束としても表せません。距離空間では「任意の部分列がさらに <InlineMath math="x" /> に収束する部分列をもつなら、列自身が <InlineMath math="x" /> に収束する」が成り立ちますが、タイプライター列は Corollary 6.2-1 により概収束についてこの仮定を満たすのに、概収束しないからです。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「確率収束」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「<InlineMath math="L^p" />収束」を扱います。
+            </p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

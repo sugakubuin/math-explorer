@@ -32,7 +32,7 @@ export default function SpectralMeasureFunctionalCalculus() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>ワイエルシュトラスの近似定理（2-3 実解析 Theorem 8.4-1）より、<InlineMath math="\sigma(A)" /> を含む区間上で、したがって <InlineMath math="\sigma(A)" /> 上で、多項式は連続関数を一様近似できる（<InlineMath math="\sigma(A)" /> 上の連続関数は区間の連続関数に拡張でき、複素の場合は実部と虚部に分ける）。Lemma 10.3-1 より <InlineMath math="p \mapsto p(A)" /> は等長なので、Theorem 2.3-2 により一意に連続拡張される。積と随伴の等式は多項式で成り立ち、極限で保たれる。</p>
+                <p>ワイエルシュトラスの近似定理（2-3 実解析 の Theorem 8.4-1）より、<InlineMath math="\sigma(A)" /> を含む区間上で、したがって <InlineMath math="\sigma(A)" /> 上で、多項式は連続関数を一様近似できる（<InlineMath math="\sigma(A)" /> 上の連続関数は区間の連続関数に拡張でき、複素の場合は実部と虚部に分ける）。Lemma 10.3-1 より <InlineMath math="p \mapsto p(A)" /> は等長なので、Theorem 2.3-2 により一意に連続拡張される。積と随伴の等式は多項式で成り立ち、極限で保たれる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -78,7 +78,7 @@ export default function SpectralMeasureFunctionalCalculus() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="1_B \in \mathcal{F}" /> となるボレル集合 <InlineMath math="B" /> の全体は <InlineMath math="\lambda" /> 系である。開集合 <InlineMath math="U \ne K" /> の指示関数は連続関数 <InlineMath math="\min(1, m\,d(t, K \setminus U))" /> の各点極限なので、この全体は開集合をすべて含む。開集合の全体は <InlineMath math="\pi" /> 系だから、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）によりすべてのボレル集合を含む。有界ボレル関数は単関数の一様極限なので、<InlineMath math="\mathcal{F}" /> に属する。</p>
+                <p>(1) <InlineMath math="1_B \in \mathcal{F}" /> となるボレル集合 <InlineMath math="B" /> の全体は <InlineMath math="\lambda" /> 系である。開集合 <InlineMath math="U \ne K" /> の指示関数は連続関数 <InlineMath math="\min(1, m\,d(t, K \setminus U))" /> の各点極限なので、この全体は開集合をすべて含む。開集合の全体は <InlineMath math="\pi" /> 系だから、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 の Theorem 1.1-1）によりすべてのボレル集合を含む。有界ボレル関数は単関数の一様極限なので、<InlineMath math="\mathcal{F}" /> に属する。</p>
                 <p>(2) 2つの測度による積分が一致する有界ボレル関数の全体は、有界収束定理により (1) の条件を満たす。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

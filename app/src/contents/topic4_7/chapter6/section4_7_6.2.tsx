@@ -42,7 +42,7 @@ export default function GaussCodazzi() {
 
             <ContentBox type="example" title="Example 6.2-1 (球面とクリフォードトーラス)">
                 <p><InlineMath math="S^n \subset \mathbb{R}^{n+1}" /> では、<InlineMath math="\bar K = 0" />、<InlineMath math="\mathrm{II}(X,Y) = -g(X,Y)p" /> なので、正規直交な <InlineMath math="X,Y" /> に対し <InlineMath math="K = 0 + 1 - 0 = 1" /> である。</p>
-                <p>円柱面 <InlineMath math="x^2+y^2 = 1" /> では、主曲率が <InlineMath math="-1,0" /> で（Example 6.1-3）、<InlineMath math="K = (-1)\cdot0 = 0" /> である。クリフォードトーラス <InlineMath math="\{|z_1| = |z_2| = 1/\sqrt2\} \subset S^3" /> は、§6.3 の Example 6.3-3 で計算するように、正規直交な <InlineMath math="X,Y" /> に対し <InlineMath math="\mathrm{II}(X,X) = -\nu" />、<InlineMath math="\mathrm{II}(Y,Y) = \nu" />、<InlineMath math="\mathrm{II}(X,Y) = 0" />（<InlineMath math="\nu" /> は <InlineMath math="S^3" /> の中での単位法ベクトル）で、<InlineMath math="K = 1 + (-1)(1) - 0 = 0" /> で平坦である。</p>
+                <p>円柱面 <InlineMath math="x^2+y^2 = 1" /> では、主曲率が <InlineMath math="-1,0" /> で（Example 6.1-3）、<InlineMath math="K = (-1)\cdot0 = 0" /> である。クリフォードトーラス <InlineMath math="\{|z_1| = |z_2| = 1/\sqrt2\} \subset S^3" /> は、Example 6.3-3 で計算するように、正規直交な <InlineMath math="X,Y" /> に対し <InlineMath math="\mathrm{II}(X,X) = -\nu" />、<InlineMath math="\mathrm{II}(Y,Y) = \nu" />、<InlineMath math="\mathrm{II}(X,Y) = 0" />（<InlineMath math="\nu" /> は <InlineMath math="S^3" /> の中での単位法ベクトル）で、<InlineMath math="K = 1 + (-1)(1) - 0 = 0" /> で平坦である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -52,7 +52,7 @@ export default function GaussCodazzi() {
 
             <ContentBox type="definition" title="Definition 6.2-1 (第二基本形式の共変微分)">
                 <p>第二基本形式の共変微分を、次で定める。ここで <InlineMath math="\nabla" /> は <InlineMath math="TM" /> のレビ＝チビタ接続、<InlineMath math="\nabla^\perp" /> は法接続である。</p>
-                <BlockMath math="(\nabla_X\mathrm{II})(Y,Z) = \nabla^\perp_X\bigl(\mathrm{II}(Y,Z)\bigr) - \mathrm{II}(\nabla_XY,Z) - \mathrm{II}(Y,\nabla_XZ)" />
+                <BlockMath math="\begin{aligned} (\nabla_X\mathrm{II})(Y,Z) &= \nabla^\perp_X\bigl(\mathrm{II}(Y,Z)\bigr) - \mathrm{II}(\nabla_XY,Z) \\ &\quad - \mathrm{II}(Y,\nabla_XZ) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-2 (球面では第二基本形式が平行)">

@@ -105,6 +105,11 @@ export default function AdmissibleFunctionsAndBoundaryConditions() {
                 <p>で調べました。変分法でも同じように、変分方向 <InlineMath math="\eta" /> に沿って <InlineMath math="J[u + \varepsilon\eta]" /> を <InlineMath math="\varepsilon" /> で展開します。<InlineMath math="\varepsilon" /> の 1 次の係数が第一変分（§1.3）、2 次の係数が第二変分（Chapter 4）です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「許容関数のクラスと境界条件」を学びました。大切な点を次に整理します。続く §1.3 では「変分と第一変分」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>許容関数のクラスは、固定端条件を満たす <InlineMath math="C^2" /> 級関数の集合である。</li>

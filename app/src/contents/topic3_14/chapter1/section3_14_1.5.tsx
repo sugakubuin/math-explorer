@@ -102,6 +102,11 @@ export default function FundamentalTheoremOfCurves() {
                 <p>基本定理は、曲線の形が、2 つの関数 <InlineMath math="\kappa(s), \tau(s)" /> という「内的な」データに完全に集約されることを述べています。曲率と捩率の組は、曲線の合同類の完全な不変量です。注意すべき点は、<InlineMath math="\kappa > 0" /> の仮定が、フルネ標構を定めるために必要であることです（<InlineMath math="\kappa = 0" /> となる点では主法線ベクトルが定まりません）。第 2 章以降の曲面論でも、似た問題を考えます。すなわち、第一基本形式と第二基本形式を与えれば、曲面が（剛体運動を除いて）定まるか、という問いです。その答え（ボネの定理）には、第 5 章のガウス方程式とコダッチ方程式が、両立条件として現れます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「曲線の基本定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.6 では「平面閉曲線の大域的性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>剛体運動 <InlineMath math="x \mapsto Ax + v" />（<InlineMath math="A \in SO(3)" />）は、曲率と捩率を変えない（Proposition 1.5-1）。</li>

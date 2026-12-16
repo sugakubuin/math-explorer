@@ -7,7 +7,7 @@ import { Fig12_3_3 } from '../figures/Figures';
 export default function LumerPhillipsTheorem() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">ヒレ＝吉田の定理は、すべての <InlineMath math="\lambda > 0" /> でレゾルベントを評価する必要があります。ルーマー＝フィリップスの定理は、これを「散逸性」というエネルギー不等式と、1つの <InlineMath math="\lambda" /> での可解性に置き換えます。偏微分方程式への応用で最もよく使われる形です。</p>
+            <p className="leading-relaxed">ヒレ＝吉田の定理は、すべての <InlineMath math="\lambda > 0" /> でレゾルベントを評価する必要があります。ルーマー＝フィリップスの定理は、これを「散逸性（さんいつせい）」というエネルギー不等式と、1つの <InlineMath math="\lambda" /> での可解性に置き換えます。偏微分方程式への応用で最もよく使われる形です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -45,7 +45,7 @@ export default function LumerPhillipsTheorem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ルーマー＝フィリップスの定理</h2>
-            <p className="leading-relaxed">散逸性に、値域の条件を加えます。</p>
+            <p className="leading-relaxed">散逸性に、値域の条件を加えます。散逸性からは、方程式 <InlineMath math="(\lambda - A)u = f" /> の解の一意性と、解のノルムの評価が得られます。しかし、解が存在することまでは保証されません。そこで、1 つの <InlineMath math="\lambda" /> で値域が空間全体になることを要求します。</p>
 
             <ContentBox type="theorem" title="Theorem 12.3-1 (ルーマー＝フィリップスの定理)">
                 <p><InlineMath math="A" /> をバナッハ空間 <InlineMath math="X" /> の稠密に定義された散逸作用素とする。<InlineMath math="A" /> が縮小 <InlineMath math="C_0" />半群を生成することは、ある <InlineMath math="\lambda_0 > 0" /> で <InlineMath math="\mathrm{Ran}(\lambda_0 - A) = X" /> となることと同値である。</p>

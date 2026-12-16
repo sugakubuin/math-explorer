@@ -141,7 +141,7 @@ export default function NonNegativeIntegral() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="[a, b]" /> を <InlineMath math="2^n" /> 等分する分割 <InlineMath math="P_n" /> をとる。<InlineMath math="P_{n+1}" /> は <InlineMath math="P_n" /> の細分である。<InlineMath math="P_n" /> の小区間を <InlineMath math="I_{n,i} = [x_{i-1}, x_i]" /> とし、<InlineMath math="m_{n,i} = \inf_{I_{n,i}} f" />、<InlineMath math="M_{n,i} = \sup_{I_{n,i}} f" /> とおく。</p>
+                <p><InlineMath math="[a, b]" /> を <InlineMath math="2^n" /> 等分する分割 <InlineMath math="P_n" /> をとる。<InlineMath math="P_{n+1}" /> は <InlineMath math="P_n" /> の細分である。<InlineMath math="P_n" /> の小区間を <InlineMath math="I_{n,i} = [x_{i-1}, x_i]" /> とし、<InlineMath math="\displaystyle m_{n,i} = \inf_{I_{n,i}} f" />、<InlineMath math="\displaystyle M_{n,i} = \sup_{I_{n,i}} f" /> とおく。</p>
                 <p>関数 <InlineMath math="\varphi_n" />、<InlineMath math="\psi_n" /> を、各開区間 <InlineMath math="(x_{i-1}, x_i)" /> 上でそれぞれ <InlineMath math="m_{n,i}" />、<InlineMath math="M_{n,i}" /> とし、分点 <InlineMath math="x_i" /> では <InlineMath math="f(x_i)" /> とする（<InlineMath math="[a, b]" /> の外では <InlineMath math="0" />）。これらは単関数で、<InlineMath math="\varphi_n \le f \le \psi_n" /> である。細分では下限が増え上限が減るので、<InlineMath math="\varphi_n" /> は増加し <InlineMath math="\psi_n" /> は減少する。分点は有限個で測度 <InlineMath math="0" /> なので、積分は下和 <InlineMath math="L_n" /> と上和 <InlineMath math="U_n" /> に等しい。</p>
                 <BlockMath math="\begin{aligned} \int \varphi_n \, d\lambda &= \sum_i m_{n,i} (x_i - x_{i-1}) = L_n, \\ \int \psi_n \, d\lambda &= \sum_i M_{n,i} (x_i - x_{i-1}) = U_n \end{aligned}" />
                 <p><InlineMath math="f" /> はリーマン積分可能なので、分割の幅が <InlineMath math="0" /> に近づくとき <InlineMath math="L_n" /> と <InlineMath math="U_n" /> はリーマン積分 <InlineMath math="R" /> に収束する（ダルブーの定理）。</p>
@@ -171,6 +171,11 @@ export default function NonNegativeIntegral() {
             <ContentBox type="remark" title="リーマン積分との定義の違い">
                 <p>リーマン積分は「分割を細かくしたときの上和と下和の極限」として定義され、上からの近似と下からの近似が一致することを要求します。ルベーグ積分は「下から近似する単関数の積分の上限」だけで定義され、上からの近似は使いません。このため、ディリクレ関数のように上和と下和が一致しない関数でも積分が定まります。可測性の仮定が、下からの近似だけで十分な理由を保証しています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「非負値可測関数の積分」の内容を、次にまとめます。続く §3.3 では「単調収束定理（MCT）」に進みます。
+            </p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

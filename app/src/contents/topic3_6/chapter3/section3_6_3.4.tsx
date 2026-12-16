@@ -121,6 +121,11 @@ export default function BrokenExtremals() {
                 <p>Example 3.4-1 と同じ種類の非凸なラグランジアン <InlineMath math="F = (u'^2 - 1)^2 + u^2" />（ボルツァの例）に <InlineMath math="u(0) = u(1) = 0" /> を課すと、傾き <InlineMath math="\pm 1" /> を細かく切り替えて <InlineMath math="u" /> を 0 に近づけるほど値が小さくなり、最小点が存在しなくなります。最小化列は激しく振動する「微細構造」を作ります。形状記憶合金の結晶に見られる双晶（2 種類の結晶の向きが細かく交互に並ぶ構造）は、このような非凸なエネルギーの最小化として説明されます。凸でない問題を扱う理論（緩和や凸包の方法）は、凸解析につながります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「折れ角をもつ極値曲線」を学びました。大切な点を次に整理します。次の第4章では「第二変分と極値条件」を学びます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>区分的 <InlineMath math="C^1" /> 級関数を許すと、<InlineMath math="C^1" /> 級では存在しない最小点が現れることがある。</li>

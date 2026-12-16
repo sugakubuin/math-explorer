@@ -33,7 +33,7 @@ export default function IdealCorrespondence() {
 
             <p className="leading-relaxed">素イデアルについては、引き戻しと拡大が互いに逆の対応になりました（Lemma 2.3-1）。特に素イデアル <InlineMath math="\mathfrak{p}" /> の外の元を分母に許すと、<InlineMath math="\mathfrak{p}" /> に含まれる素イデアルだけが残り、局所環になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.2-1 (素イデアルでの局所化)">
+            <ContentBox type="corollary" title="Corollary 4.2-1 (素イデアルでの局所化)">
                 <p><InlineMath math="\mathfrak{p}" /> を <InlineMath math="A" /> の素イデアルとする。<InlineMath math="A_{\mathfrak{p}}" /> の素イデアルは、<InlineMath math="\mathfrak{p}" /> に含まれる <InlineMath math="A" /> の素イデアルに対応する。<InlineMath math="A_{\mathfrak{p}}" /> は局所環で、剰余体は <InlineMath math="A/\mathfrak{p}" /> の商体である。</p>
             </ContentBox>
 

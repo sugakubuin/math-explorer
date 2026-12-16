@@ -32,7 +32,7 @@ export default function PreservationUnderUniformConvergence() {
                 <p className="mt-4">
                     目的の差 <InlineMath math="|f(x) - f(a)|" /> を、三角不等式を用いて次のように3つの部分（「現在の<InlineMath math="x" />での一様収束の誤差」「関数 <InlineMath math="f_n" /> の連続性の誤差」「点 <InlineMath math="a" /> での一様収束の誤差」）に分割して評価する。
                 </p>
-                <BlockMath math="\begin{aligned}|f(x) - f(a)| \leq &\underbrace{|f(x) - f_N(x)|}_{\text{1}} + \underbrace{|f_N(x) - f_N(a)|}_{\text{2}} \\ &+ \underbrace{|f_N(a) - f(a)|}_{\text{3}}\\ \end{aligned}" />
+                <BlockMath math="\begin{aligned} |f(x) - f(a)| &\leq \underbrace{|f(x) - f_N(x)|}_{\text{1}} \\ &\quad + \underbrace{|f_N(x) - f_N(a)|}_{\text{2}} \\ &\quad + \underbrace{|f_N(a) - f(a)|}_{\text{3}} \end{aligned}" />
                 <ol className="list-decimal list-inside space-y-2 mt-4 ml-4">
                     <li>
                         <strong>一様収束性からの <InlineMath math="N" /> の決定（①,③の評価）：</strong><br />
@@ -55,6 +55,10 @@ export default function PreservationUnderUniformConvergence() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 7.3-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 7.3-1 (一様収束しないと成り立たない例)">
                 <p><InlineMath math="f_n(x) = x^n" /> は <InlineMath math="[0, 1]" /> 上で連続であるが、各点極限は <InlineMath math="x = 1" /> で不連続である（Example 7.1-1）。Theorem 7.3-1 の対偶により、この収束は一様ではない（Example 7.2-2）。一方、<InlineMath math="[0, a]" /> (<InlineMath math="a < 1" />) 上では <InlineMath math="x^n" /> は <InlineMath math="0" /> に一様収束し（Example 7.2-3）、極限関数 <InlineMath math="0" /> は確かに連続である。</p>
@@ -153,11 +157,19 @@ export default function PreservationUnderUniformConvergence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 7.3-3 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 7.3-3 (ディニの定理の適用)">
                 <p><InlineMath math="f_n(x) = \sqrt{x^2 + 1/n}" /> は <InlineMath math="[-1, 1]" /> 上の連続関数で、<InlineMath math="n" /> について単調減少であり、各点で <InlineMath math="|x|" /> に収束する。極限関数 <InlineMath math="|x|" /> は連続であるから、ディニの定理により、この収束は一様である。実際、</p>
                 <BlockMath math="0 \le f_n(x) - |x| = \dfrac{1/n}{\sqrt{x^2 + 1/n} + |x|} \le \dfrac{1}{\sqrt{n}}" />
                 <p className="mt-2">からも確かめられる。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「ディニの定理の仮定」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="ディニの定理の仮定">
                 <p>ディニの定理の仮定は、どれも欠かせません。極限関数の連続性を欠く例は <InlineMath math="x^n" />（<InlineMath math="[0, 1]" /> 上で単調減少だが、極限は不連続で一様収束しない）、閉区間でない例は <InlineMath math="[0, 1)" /> 上の <InlineMath math="x^n" />（極限 <InlineMath math="0" /> は連続で単調減少だが一様収束しない）、単調性を欠く例は山が移動する関数列（極限 <InlineMath math="0" /> は連続だが一様収束しない）です。なお、ルベーグ積分では、優収束定理により一様収束を仮定せずに積分と極限の交換ができます（測度論）。</p>

@@ -139,16 +139,16 @@ export default function ContinuousMapsOnCompactSpaces() {
 
             <ContentBox type="example" title="Example 7.3-4 (連続だが一様連続でない例)">
                 <p>
-                    <InlineMath math="\mathbb{R}" /> 上の関数 <InlineMath math="f(x) = x^2" /> は連続ですが、一様連続ではありません。
+                    <InlineMath math="\mathbb{R}" /> 上の関数 <InlineMath math="f(x) = x^2" /> は連続であるが、一様連続ではない。
                 </p>
                 <p className="mt-2 text-sm">
-                    <InlineMath math="x" /> が大きくなるほど、同じ幅 <InlineMath math="\delta" /> に対する関数の変化が激しくなるためです。
-                    例えば <InlineMath math="x_n = n, y_n = n + 1/n" /> とおくと、<InlineMath math="|x_n - y_n| \to 0" /> ですが、
+                    <InlineMath math="x" /> が大きくなるほど、同じ幅 <InlineMath math="\delta" /> に対する関数の変化が激しくなるためである。
+                    例えば <InlineMath math="x_n = n, y_n = n + 1/n" /> とおくと、<InlineMath math="|x_n - y_n| \to 0" /> であるが、
                     <BlockMath math="\begin{aligned} |f(x_n) - f(y_n)| &= |n^2 - (n + 1/n)^2| \\ &= |2 + 1/n^2| > 2 \end{aligned}" />
-                    となり、どれほど <InlineMath math="\delta" /> を小さくしても、遠くの方で差を <InlineMath math="\varepsilon" /> 以下に抑えることができません。
+                    となり、どれほど <InlineMath math="\delta" /> を小さくしても、遠くの方で差を <InlineMath math="\varepsilon" /> 以下に抑えることができない。
                 </p>
                 <p className="mt-2">
-                    しかし、<strong>定義域をコンパクトな閉区間 <InlineMath math="[a, b]" /> に制限すれば</strong>、ハイネ＝カントールの定理により一様連続になります。
+                    しかし、<strong>定義域をコンパクトな閉区間 <InlineMath math="[a, b]" /> に制限すれば</strong>、ハイネ＝カントールの定理により一様連続になる。
                 </p>
             </ContentBox>
 
@@ -212,6 +212,11 @@ export default function ContinuousMapsOnCompactSpaces() {
                     もし一様連続でなければ、特定の場所でいくら細かく区切っても急激な変化を捉えきれない、という事態が起こり得ます。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「コンパクト空間上の連続写像」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「積空間のコンパクト性とチコノフの定理」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.3 のまとめ">

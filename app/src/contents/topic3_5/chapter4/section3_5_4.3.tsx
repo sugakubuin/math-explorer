@@ -40,7 +40,7 @@ export default function QuasilinearPDEAndShockWaves() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.3-1 (破綻時刻)">
-                <p><InlineMath math="\phi" /> を <InlineMath math="C^1" /> 級で <InlineMath math="\phi'" /> が有界、<InlineMath math="\phi'" /> の最小値 <InlineMath math="m" /> が負であるとする。<InlineMath math="T^* = -1/m" /> とおくと、バーガーズ方程式の初期値問題 <InlineMath math="u(x, 0) = \phi(x)" /> は <InlineMath math="0 \le t < T^*" /> で <InlineMath math="C^1" /> 解を持ち、<InlineMath math="t \to T^*" /> で <InlineMath math="\sup_x|u_x(x, t)| \to \infty" /> となる。</p>
+                <p><InlineMath math="\phi" /> を <InlineMath math="C^1" /> 級で <InlineMath math="\phi'" /> が有界、<InlineMath math="\phi'" /> の最小値 <InlineMath math="m" /> が負であるとする。<InlineMath math="T^* = -1/m" /> とおくと、バーガーズ方程式の初期値問題 <InlineMath math="u(x, 0) = \phi(x)" /> は <InlineMath math="0 \le t < T^*" /> で <InlineMath math="C^1" /> 解を持ち、<InlineMath math="t \to T^*" /> で <InlineMath math="\displaystyle \sup_x|u_x(x, t)| \to \infty" /> となる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -132,6 +132,11 @@ export default function QuasilinearPDEAndShockWaves() {
             <ContentBox type="remark" title="エントロピー条件">
                 <p>物理的な衝撃波では、両側の特性曲線が不連続線に流れ込み、情報が不連続線で失われます。これを式にしたラックスのエントロピー条件 <InlineMath math="F'(u_L) > s > F'(u_R)" /> を課すと、Example 4.3-4 の衝撃波（<InlineMath math="1 > 1/2 > 0" />）は許され、Example 4.3-5 の不連続解（<InlineMath math="0 > 1/2" /> が成り立たない）は除外されて、希薄波が選ばれます。粘性項を加えた <InlineMath math="u_t + uu_x = \varepsilon u_{xx}" /> の解の <InlineMath math="\varepsilon \to 0" /> の極限も、同じ解を選びます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「1階準線形PDEと衝撃波」を学びました。大切な点を次に整理します。続く §4.4 では「2階線形PDEの分類」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -97,7 +97,7 @@ export default function ArtinRees() {
 
             <p className="leading-relaxed">この定理を使うと、有限生成加群の完備化を、テンソル積で表せます。その結果、完備化は完全列を保ちます。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.4-1 (完備化とテンソル積)">
+            <ContentBox type="corollary" title="Corollary 7.4-1 (完備化とテンソル積)">
                 <p>有限生成 <InlineMath math="A" /> 加群 <InlineMath math="M" /> に対して <InlineMath math="\hat{A} \otimes_A M \cong \hat{M}" /> である。また <InlineMath math="\hat{A}" /> は <InlineMath math="A" /> 上平坦で、<InlineMath math="I" /> がすべての極大イデアルに含まれるなら忠実平坦である。</p>
             </ContentBox>
 

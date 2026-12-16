@@ -24,7 +24,7 @@ export default function RiemannianMetricDefinition() {
             <ContentBox type="example" title="Example 1.1-1 (ユークリッド空間)">
                 <p><InlineMath math="\mathbb{R}^n" /> の標準計量は <InlineMath math="g_{ij} = \delta_{ij}" /> で与えられる。すなわち <InlineMath math="\displaystyle g = \sum_i (dx^i)^2" /> である。<InlineMath math="v = \sum v^i\partial_i" />、<InlineMath math="w = \sum w^i\partial_i" /> に対し <InlineMath math="\displaystyle g(v,w) = \sum_i v^iw^i" /> となり、標準内積に一致する。</p>
             </ContentBox>
-            <p className="leading-relaxed">計量は、あとから与える付加的な構造です。まず、どんな多様体にも計量が存在することを示します。証明には、4-6 多様体論の Theorem 1.5-1（1 の分割）を使います。</p>
+            <p className="leading-relaxed">計量は、あとから与える付加的な構造です。まず、どんな多様体にも計量が存在することを示します。証明には、4-6 多様体論 の Theorem 1.5-1（1 の分割）を使います。</p>
 
             <ContentBox type="proposition" title="Proposition 1.1-1 (計量の存在)">
                 <p>任意の滑らかな多様体 <InlineMath math="M" /> は、リーマン計量をもつ。</p>

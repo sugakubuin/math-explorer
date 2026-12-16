@@ -79,7 +79,7 @@ export default function ResidueDefinitionAndCalculation() {
 
             <ContentBox type="proposition" title={<span>Proposition 7.1-2 (<InlineMath math="m" /> 位の極における留数)</span>}>
                 <p><InlineMath math="c" /> が <InlineMath math="f" /> の <InlineMath math="m" /> 位以下の極（または除去可能特異点）ならば</p>
-                <BlockMath math="\mathrm{Res}(f; c) = \frac{1}{(m - 1)!}\lim_{z \to c} \frac{d^{m-1}}{dz^{m-1}}\bigl((z - c)^m f(z)\bigr)" />
+                <BlockMath math="\begin{aligned} &\mathrm{Res}(f; c) \\ &\quad = \frac{1}{(m - 1)!}\lim_{z \to c} \frac{d^{m-1}}{dz^{m-1}}\bigl((z - c)^m f(z)\bigr) \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
 
             </ContentBox>

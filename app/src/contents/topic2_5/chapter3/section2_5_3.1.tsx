@@ -157,6 +157,11 @@ export default function ContinuityDefinition() {
                 <p><InlineMath math="X" /> 上の任意の位相 <InlineMath math="\mathcal{O}" /> について、離散位相 <InlineMath math="\mathcal{O}_d" /> は <InlineMath math="\mathcal{O}" /> より強く、<InlineMath math="\mathcal{O}" /> は密着位相 <InlineMath math="\mathcal{O}_i = \{\emptyset, X\}" /> より強い。よって Proposition 3.1-2 より、恒等写像 <InlineMath math="(X, \mathcal{O}_d) \to (X, \mathcal{O})" /> と <InlineMath math="(X, \mathcal{O}) \to (X, \mathcal{O}_i)" /> はともに連続である。Example 3.1-2 は <InlineMath math="X = \mathbb{R}" />、<InlineMath math="\mathcal{O}" /> を通常の位相とした場合である。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「開集合による連続性の定義」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「連続性の同値条件」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

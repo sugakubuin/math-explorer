@@ -76,7 +76,7 @@ export default function SectionDefinitionOfCoveringMap() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="U" /> を均等に被覆される開集合とし、<InlineMath math="p^{-1}(U) = \bigsqcup_{\alpha \in A} V_\alpha" /> とする。各 <InlineMath math="x \in U" /> について、<InlineMath math="p|_{V_\alpha}" /> が全単射であるから、<InlineMath math="V_\alpha" /> は <InlineMath math="p^{-1}(x)" /> にちょうど 1 点を含み、<InlineMath math="p^{-1}(x)" /> は <InlineMath math="A" /> と同じ濃度をもつ。したがって、濃度は <InlineMath math="U" /> 上で定数である。</p>
+                <p><InlineMath math="U" /> を均等に被覆される開集合とし、<InlineMath math="\displaystyle p^{-1}(U) = \bigsqcup_{\alpha \in A} V_\alpha" /> とする。各 <InlineMath math="x \in U" /> について、<InlineMath math="p|_{V_\alpha}" /> が全単射であるから、<InlineMath math="V_\alpha" /> は <InlineMath math="p^{-1}(x)" /> にちょうど 1 点を含み、<InlineMath math="p^{-1}(x)" /> は <InlineMath math="A" /> と同じ濃度をもつ。したがって、濃度は <InlineMath math="U" /> 上で定数である。</p>
                 <p className="mt-4"><InlineMath math="X" /> が連結で、濃度 <InlineMath math="\kappa" /> をもつ点の集合 <InlineMath math="X_\kappa = \{x : |p^{-1}(x)| = \kappa\}" /> を考えると、上の議論により、各 <InlineMath math="X_\kappa" /> は開集合で、互いに素で、<InlineMath math="X" /> を覆う。連結性により、空でない <InlineMath math="X_\kappa" /> はただ 1 つで、<InlineMath math="X = X_\kappa" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -100,6 +100,11 @@ export default function SectionDefinitionOfCoveringMap() {
             <ContentBox type="remark" title="被覆写像と位相不変量">
                 <p>被覆写像は、局所的には同相ですが、大域的には同相でありません。例えば、<InlineMath math="\mathbb{R}" /> と <InlineMath math="S^1" /> はコンパクト性が異なります。この差を測るのが基本群です。次の節では、道とホモトピーが被覆空間へ一意的に持ち上がることを示し、<InlineMath math="p" /> が基本群の単射準同型を導くことを証明します。被覆空間がもつ構造を基本群に翻訳すると、被覆空間の分類が、基本群の部分群の分類に置き換わります（§7.3）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「被覆写像の定義」を学びました。大切な点を次に整理します。続く §6.2 では「持ち上げ性質」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -52,7 +52,7 @@ export default function ExtremeValueApplications() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">閾値を超える分布</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">閾値（いきち）を超える分布</h2>
 
             <p className="leading-relaxed">期間の最大値だけを使うと、多くのデータを捨てることになります。高い水準 <InlineMath math="u" /> を超えた観測をすべて使う方法を考えます。超えた分 <InlineMath math="X - u" /> の条件付き分布を <InlineMath math="F_u" /> とします。</p>
 
@@ -117,7 +117,7 @@ export default function ExtremeValueApplications() {
                 <p>分位点 <InlineMath math="v_p" /> はバリュー・アット・リスク、それを超えた場合の平均は期待ショートフォールと呼ばれ、金融機関の必要資本の計算に使われます。実際のデータには時間的な依存や変動の集まりがあるので、独立同分布という前提の確認が欠かせません。保険数理の大口損害や、数理ファイナンスのリスク尺度の理論へと、この分野はつながっていきます。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">極値理論による外挿は、仮定が成り立つ範囲で意味をもちます。推定値とともに、閾値の選び方や不確かさの幅を示すことが実務では大切です。</p>
+            <p className="leading-relaxed">極値理論による外挿は、仮定が成り立つ範囲で意味をもちます。推定値とともに、閾値（いきち）の選び方や不確かさの幅を示すことが実務では大切です。</p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -18,7 +18,7 @@ export default function Exercises2_3_Chapter3() {
                 <ExerciseProblem chapterId="3" number={2}>
                     <p>有界数列の上極限と下極限の定義を述べ、数列が収束するための同値条件を述べよ。また、<InlineMath math="a_n = (-1)^n\left(1 + \frac{1}{n}\right)" /> の上極限と下極限を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="M_k = \sup_{n \geq k} a_n" />、<InlineMath math="m_k = \inf_{n \geq k} a_n" /> とおくと、<InlineMath math="\{M_k\}" /> は単調減少、<InlineMath math="\{m_k\}" /> は単調増加である。<InlineMath math="\limsup a_n = \lim M_k" />、<InlineMath math="\liminf a_n = \lim m_k" /> と定める（Definition 3.4-1）。有界数列が収束することは、上極限と下極限が一致することと同値である（Theorem 3.4-1）。</p>
+                        <p><InlineMath math="\displaystyle M_k = \sup_{n \geq k} a_n" />、<InlineMath math="\displaystyle m_k = \inf_{n \geq k} a_n" /> とおくと、<InlineMath math="\{M_k\}" /> は単調減少、<InlineMath math="\{m_k\}" /> は単調増加である。<InlineMath math="\limsup a_n = \lim M_k" />、<InlineMath math="\liminf a_n = \lim m_k" /> と定める（Definition 3.4-1）。有界数列が収束することは、上極限と下極限が一致することと同値である（Theorem 3.4-1）。</p>
                         <p className="mt-2">偶数番目は <InlineMath math="1 + \frac{1}{n} \to 1" />、奇数番目は <InlineMath math="-1 - \frac{1}{n} \to -1" /> である。<InlineMath math="M_k" /> は <InlineMath math="k" /> 以上の最小の偶数 <InlineMath math="n" /> での値 <InlineMath math="1 + \frac{1}{n}" /> なので <InlineMath math="1" /> に収束し、同様に <InlineMath math="m_k \to -1" /> である。よって <InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> で、収束しない（Example 3.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

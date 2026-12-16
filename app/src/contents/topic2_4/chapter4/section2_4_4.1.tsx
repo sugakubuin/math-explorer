@@ -91,16 +91,16 @@ export default function OrderDefinitions() {
                 <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
                     <li>
                         <strong>実数の大小関係 <InlineMath math="(\mathbb{R}, \leq)" /></strong>：<br />
-                        これは<strong>全順序</strong>の代表例です。どんな2つの実数も一列に並べることができます。
+                        これは<strong>全順序</strong>の代表例である。どんな2つの実数も大小を比べられる。
                     </li>
                     <li>
                         <strong>べき集合の包含関係 <InlineMath math="(\mathcal{P}(A), \subset)" /></strong>：<br />
-                        これは一般には<strong>半順序</strong>です。例えば <InlineMath math="A = \{1, 2\}" /> のとき、<InlineMath math="\{1\}" /> と <InlineMath math="\{2\}" /> はどちらも他方を含まないため「比較不能」です。
+                        これは一般には<strong>半順序</strong>である。例えば <InlineMath math="A = \{1, 2\}" /> のとき、<InlineMath math="\{1\}" /> と <InlineMath math="\{2\}" /> はどちらも他方を含まないので「比較不能」である。
                     </li>
                     <li>
                         <strong>自然数の整除関係 <InlineMath math="(\mathbb{N}, \mid)" /></strong>：<br />
-                        「<InlineMath math="a \mid b \iff b" /> が <InlineMath math="a" /> で割り切れる」という関係も、反射律・反対称律・推移律を満たす<strong>半順序</strong>です。
-                        <InlineMath math="2" /> と <InlineMath math="3" /> は互いに割り切れないため、この順序では比較できません。
+                        「<InlineMath math="a \mid b \iff b" /> が <InlineMath math="a" /> で割り切れる」という関係も、反射律・反対称律・推移律を満たす<strong>半順序</strong>である。
+                        <InlineMath math="2" /> と <InlineMath math="3" /> はどちらも他方を割り切らないので、この順序では比較できない。
                     </li>
                 </ul>
             </ContentBox>
@@ -123,6 +123,11 @@ export default function OrderDefinitions() {
                     ハッセ図が「一本の縦線」になれば全順序であり、複雑に枝分かれしていれば、全順序ではない純粋な半順序であることを示しています。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「半順序と全順序の定義」の内容を、次にまとめます。続く §4.2 では「上限・下限・最大元・極大元」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.1 のまとめ">

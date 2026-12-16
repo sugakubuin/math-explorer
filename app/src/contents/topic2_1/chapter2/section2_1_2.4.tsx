@@ -177,6 +177,11 @@ export default function DimensionAndExtension() {
             <ContentBox type="remark" title="基底の拡張と縮小">
                 <p>基底を作る方法には、線形独立な集合に足していく方法（拡張）と、生成系から無駄なものを取り除いていく方法（縮小）の2通りがあります。どちらの操作でも最終的には同じ個数、すなわち次元に落ち着くことが Theorem 2.3-1 によって保証されています。後の章の証明では、部分空間の基底を全体の基底へ拡張するという操作が何度も登場します。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「次元と基底の拡張定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §2.5 では「座標と基底変換」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

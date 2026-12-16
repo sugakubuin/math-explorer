@@ -537,7 +537,7 @@
 
 - **1. ポアソンの和公式**
   - Theorem 6.3-1 (ポアソンの和公式：$f$ は帯 $|\mathrm{Im}\,z| < a$ で正則で、定数 $C$ により帯の中で $|f(x + iy)| \le C/(1 + x^2)$ を満たすとする。$\displaystyle \hat{f}(\xi) = \int_{-\infty}^\infty f(x)e^{-2\pi ix\xi}dx$ とすると、実数 $x$ で次が成り立つ。 $\sum_{n \in \mathbb{Z}}f(n + x) = \sum_{k \in \mathbb{Z}}\hat{f}(k)\,e^{2\pi ikx}$)
-  - Proof ($\displaystyle F(z) = \sum_n f(n + z)$ は仮定より帯の中で広義一様収束し、周期 $1$ の正則関数になる。よって $F(z) = G(e^{2\pi iz})$ となる、円環の上の正則関数 $G$ がある。$G$ のローラン展開（3-2 複素解析I Theorem 6.1-1）より、$F$ は実軸上で一様収束する級数 $\displaystyle \sum c_ke^{2\pi ikx}$ に展開され、係数は次で与えられる。 $\begin{aligned} c_k &= \int_0^1F(x)e^{-2\pi ikx}dx \\ &= \int_{-\infty}^\infty f(x)e^{-2\pi ikx}dx \end{aligned}$ 2行目では項別に積分し、$n$ ごとの区間をつなげた。よって $c_k = \hat{f}(k)$ である)
+  - Proof ($\displaystyle F(z) = \sum_n f(n + z)$ は仮定より帯の中で広義一様収束し、周期 $1$ の正則関数になる。よって $F(z) = G(e^{2\pi iz})$ となる、円環の上の正則関数 $G$ がある。$G$ のローラン展開（3-2 複素解析I の Theorem 6.1-1）より、$F$ は実軸上で一様収束する級数 $\displaystyle \sum c_ke^{2\pi ikx}$ に展開され、係数は次で与えられる。 $\begin{aligned} c_k &= \int_0^1F(x)e^{-2\pi ikx}dx \\ &= \int_{-\infty}^\infty f(x)e^{-2\pi ikx}dx \end{aligned}$ 2行目では項別に積分し、$n$ ごとの区間をつなげた。よって $c_k = \hat{f}(k)$ である)
   - Example 6.3-1 (ガウス関数：$f(z) = e^{-\pi z^2/t}$（$t > 0$）は Theorem 6.3-1 の仮定を満たす。指数を平方完成し、コーシーの定理で積分路を平行移動すると $\begin{aligned} \hat{f}(\xi) &= e^{-\pi t\xi^2} \\ &\quad \times \int_{-\infty}^\infty e^{-\pi(x + it\xi)^2/t}dx \\ &= \sqrt{t}\,e^{-\pi t\xi^2} \end{aligned}$ となる。よって次の等式が成り立つ。 $\begin{aligned} &\sum_ne^{-\pi(n+x)^2/t} \\ &= \sqrt{t}\sum_ke^{-\pi tk^2 + 2\pi ikx} \end{aligned}$)
 
 - **2. 変換公式**

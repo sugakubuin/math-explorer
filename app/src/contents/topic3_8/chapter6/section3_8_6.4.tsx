@@ -136,6 +136,11 @@ export default function NilpotentGroups() {
                 <p>Example 6.4-3 (2) の上三角単位行列は <InlineMath math="I + N" />（<InlineMath math="N" /> は対角成分が 0 の上三角行列）の形をしており、<InlineMath math="N" /> は <InlineMath math="N^3 = 0" /> を満たす冪零行列です。一般に <InlineMath math="n" /> 次の上三角単位行列全体は冪零群をなし、その冪零類は <InlineMath math="n - 1" /> です。対応する行列全体 <InlineMath math="\{N\}" /> は交換子 <InlineMath math="[A, B] = AB - BA" /> で冪零リー代数をなし、群の冪零性とリー代数の冪零性は指数写像で結びつきます。これはリー群とリー代数で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「冪零群」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「有限冪零群」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>上中心列 <InlineMath math="Z_{i+1}/Z_i = Z(G/Z_i)" /> が <InlineMath math="G" /> に達する群を冪零群といい、それは下中心列 <InlineMath math="\gamma_{i+1} = [\gamma_i, G]" /> が <InlineMath math="\{e\}" /> に達することと同値である。</li>

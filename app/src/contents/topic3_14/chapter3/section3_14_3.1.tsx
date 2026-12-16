@@ -130,6 +130,11 @@ export default function FirstFundamentalFormDefinition() {
                 <p>第一基本形式は、各接平面に、正定値な内積を与える対応です。これは、一般の多様体で定義されるリーマン計量の、原型となる考え方です。ここで大事なのは、第一基本形式は、曲面がどのように空間に入っているかではなく、曲面上で長さと角度を測る方法だけを表している点です。実際、曲面を空間内で動かしても（剛体運動）、<InlineMath math="E, F, G" /> は変わりません。次の節では、曲線の長さと面積を、<InlineMath math="E, F, G" /> で表し、§3.3 では、第一基本形式だけで決まる「内的」な幾何を調べます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「第一基本形式の定義」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「弧長と面積の計算」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第一基本形式は <InlineMath math="\mathrm{I}(w) = Ea^2 + 2Fab + Gb^2" /> で、計量行列は正定値である（Definition 3.1-1、Proposition 3.1-1）。</li>

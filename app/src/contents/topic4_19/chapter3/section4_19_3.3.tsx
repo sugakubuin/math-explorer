@@ -54,7 +54,7 @@ export default function BrownianStrongMarkov() {
 
             <p className="leading-relaxed"><InlineMath math="\tau = 0" /> の場合の強マルコフ性は、意外な結論を導きます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.3-1 (ブルーメンタールの0-1法則)">
+            <ContentBox type="corollary" title="Corollary 3.3-1 (ブルーメンタールの0-1法則)">
                 <p><InlineMath math="B" /> の自然なフィルトレーション <InlineMath math="(\mathcal{F}_t^B)" /> について、<InlineMath math="A \in \mathcal{F}_{0+}^B" /> ならば <InlineMath math="P(A)" /> は <InlineMath math="0" /> か <InlineMath math="1" /> である。</p>
             </ContentBox>
 

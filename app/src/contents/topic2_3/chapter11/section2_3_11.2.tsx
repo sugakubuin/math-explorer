@@ -63,6 +63,10 @@ export default function IntegrationBySubstitution() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 11.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 11.2-1 (置換積分の例)">
                 <p><InlineMath math="\displaystyle \int_0^1\sqrt{1 - x^2}\,dx" /> に <InlineMath math="x = \sin\theta" />（<InlineMath math="\theta \in [0, \pi/2]" />、<InlineMath math="C^1" /> 級）を適用すると、</p>
                 <BlockMath math="\begin{aligned} \int_0^{\pi/2}\sqrt{1 - \sin^2\theta}\cos\theta\,d\theta &= \int_0^{\pi/2}\cos^2\theta\,d\theta \\ &= \int_0^{\pi/2}\frac{1 + \cos 2\theta}{2}\,d\theta = \frac{\pi}{4} \end{aligned}" />
@@ -117,13 +121,26 @@ export default function IntegrationBySubstitution() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 11.2-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 11.2-3 (広義積分の置換積分)">
                 <p><InlineMath math="\displaystyle \int_0^1\frac{dx}{\sqrt{x(1 - x)}}" /> は <InlineMath math="x = 0, 1" /> で特異である。<InlineMath math="x = \sin^2\theta" />（<InlineMath math="\theta \in (0, \pi/2)" />、狭義単調増加）とおくと、<InlineMath math="dx = 2\sin\theta\cos\theta\,d\theta" />、<InlineMath math="\sqrt{x(1 - x)} = \sin\theta\cos\theta" /> であるから、<InlineMath math="\displaystyle \int_0^{\pi/2}2\,d\theta = \pi" /> である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「多変数の変数変換」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="多変数の変数変換">
                 <p>置換関数の微分可能性、単調性、端点の対応は、置換積分を使うときに確認すべき点です。多変数関数の変数変換公式（ヤコビアン）は微分積分学で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「置換積分と変数変換の厳密な証明」の内容を、次にまとめます。続く §11.3 では「部分積分の厳密な証明と応用」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§11.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

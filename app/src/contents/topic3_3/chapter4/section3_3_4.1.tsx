@@ -108,6 +108,11 @@ export default function LpSpaceDefinition() {
                 <p><InlineMath math="\|f + g\|_p \le \|f\|_p + \|g\|_p" /> は、<InlineMath math="p = 1" /> では <InlineMath math="|f + g| \le |f| + |g|" /> を積分するだけで得られますが、<InlineMath math="p > 1" /> では自明ではありません。Proposition 4.1-1 の評価には定数 <InlineMath math="2^{p-1}" /> が付いており、三角不等式にはなっていません。§4.3 で、ヘルダーの不等式を経由してミンコフスキーの不等式として証明します。なお <InlineMath math="0 < p < 1" /> では三角不等式は成り立たず（Example 4.3-4）、<InlineMath math="\|\cdot\|_p" /> はノルムになりません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「<InlineMath math="L^p" />空間の定義とノルム」の内容を、次にまとめます。続く §4.2 では「本質的上限と<InlineMath math="L^{\infty}" />空間」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="1 \le p < \infty" /> について、<InlineMath math="\int |f|^p < \infty" /> となる可測関数を a.e. で同一視した空間を <InlineMath math="L^p" /> といい、<InlineMath math="\|f\|_p = (\int |f|^p)^{1/p}" /> とおく。</li>

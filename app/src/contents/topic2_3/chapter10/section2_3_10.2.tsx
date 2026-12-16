@@ -89,6 +89,10 @@ export default function ImproperIntegralsUnboundedFunctions() {
                 <BlockMath math="\int_0^1\frac{dx}{\sqrt{1 - x^2}} = \lim_{\varepsilon \to +0}\arcsin(1 - \varepsilon) = \frac{\pi}{2}" />
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「無界関数と無限区間の相互変換」についての命題を述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 10.2-1 (無界関数と無限区間の相互変換)">
                 <p><InlineMath math="f" /> が <InlineMath math="(0, 1]" /> 上で連続ならば、<InlineMath math="\displaystyle \int_0^1f(x)\,dx" /> が収束することは</p>
                 <BlockMath math="\int_1^{\infty}f\left(\frac{1}{t}\right)\frac{dt}{t^2}" />
@@ -103,6 +107,10 @@ export default function ImproperIntegralsUnboundedFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 10.2-1 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 10.2-3 (変換による判定)">
                 <p><InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は、置換により</p>
@@ -151,6 +159,11 @@ export default function ImproperIntegralsUnboundedFunctions() {
             <ContentBox type="remark" title="無限区間と特異点、主値積分">
                 <p><InlineMath math="\displaystyle \int_1^\infty x^{-p}\,dx" /> が <InlineMath math="p > 1" /> で収束するのに対し、<InlineMath math="\displaystyle \int_0^1x^{-p}\,dx" /> は <InlineMath math="p < 1" /> で収束します。無限遠では関数が速く減衰するほど、原点では関数の増大が穏やかなほど、面積が有限になるためです。主値積分は、ヒルベルト変換や超関数論（フーリエ解析）で重要であり、複素積分の留数計算（複素解析）にも現れます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「広義積分の定義（無界関数）」について見てきました。最後に、要点をまとめておきます。次の §10.3 では「収束判定法」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

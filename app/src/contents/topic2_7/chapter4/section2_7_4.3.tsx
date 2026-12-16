@@ -131,6 +131,11 @@ export default function InverseExistenceCondition() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「逆元の存在条件」を学びました。大切な点を次に整理します。続く §4.4 では「1次合同方程式の解法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\overline{a}\,\overline{x} = \overline{1}" /> となる <InlineMath math="\overline{x}" /> を逆元といい、逆元をもつ元を可逆元という。</li>

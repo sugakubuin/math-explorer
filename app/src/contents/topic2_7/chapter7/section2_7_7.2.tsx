@@ -10,7 +10,7 @@ export default function QuadraticResidues() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">平方剰余とオイラーの規準</h2>
-            <p className="leading-relaxed">法 <InlineMath math="p" /> で「平方数になる数」と「ならない数」を区別します。</p>
+            <p className="leading-relaxed">整数の世界では、<InlineMath math="2" /> や <InlineMath math="3" /> は平方数ではありません。ところが法 <InlineMath math="7" /> では <InlineMath math="3^2 = 9 \equiv 2" /> なので、<InlineMath math="2" /> は「平方数」として振る舞います。そこで、法 <InlineMath math="p" /> で「平方数になる数」と「ならない数」を区別し、その区別を <InlineMath math="\pm 1" /> の値で表す記号を用意します。</p>
 
             <ContentBox type="definition" title="Definition 7.2-1 (平方剰余とルジャンドル記号)">
                 <p><InlineMath math="p" /> で割れない <InlineMath math="a" /> に対し、<InlineMath math="x^2 \equiv a \pmod{p}" /> が解をもつとき <InlineMath math="a" /> を <InlineMath math="p" /> の<b>平方剰余（quadratic residue）</b>、もたないとき<b>平方非剰余（quadratic non-residue）</b>という。<b>ルジャンドル記号（Legendre symbol）</b> <InlineMath math="\left( \dfrac{a}{p} \right)" /> を、平方剰余なら <InlineMath math="1" />、非剰余なら <InlineMath math="-1" />、<InlineMath math="p \mid a" /> なら <InlineMath math="0" /> と定める。</p>
@@ -19,7 +19,7 @@ export default function QuadraticResidues() {
             <ContentBox type="example" title="Example 7.2-1 (11の平方剰余)">
                 <p><InlineMath math="1^2, \ldots, 5^2" /> を <InlineMath math="11" /> で割った余りは <InlineMath math="1, 4, 9, 5, 3" /> である。<InlineMath math="(11 - x)^2 \equiv x^2" /> なので、平方剰余は <InlineMath math="1, 3, 4, 5, 9" /> の5個で、非剰余は <InlineMath math="2, 6, 7, 8, 10" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">平方剰余と非剰余は、ちょうど半分ずつあります。これは、べき乗を使った判定法から分かります。</p>
+            <p className="leading-relaxed">Example 7.2-1 では、<InlineMath math="1" /> から <InlineMath math="10" /> のうち平方剰余が5個、非剰余が5個でした。一般に、<InlineMath math="x" /> と <InlineMath math="p - x" /> の2乗は等しいので、平方剰余は <InlineMath math="1^2, 2^2, \ldots, P^2" /> の余りで尽くされ、高々 <InlineMath math="P" /> 個です。実際、平方剰余と非剰余はちょうど半分ずつあります。このことは、べき乗を使った次の判定法から分かります。この判定法は、2次方程式が解けるかどうかを、<InlineMath math="a^P" /> を計算するだけで判定できるという点でも便利です。</p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (オイラーの規準)">
                 <p>任意の整数 <InlineMath math="a" /> について次が成り立つ。</p>
@@ -33,7 +33,7 @@ export default function QuadraticResidues() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">この規準から、記号の計算規則が従います。</p>
+            <p className="leading-relaxed">たとえば <InlineMath math="p = 11" />、<InlineMath math="a = 3" /> では <InlineMath math="P = 5" />、<InlineMath math="3^5 = 243 = 22 \cdot 11 + 1" /> なので <InlineMath math="3^5 \equiv 1" /> であり、Example 7.2-1 のとおり <InlineMath math="3" /> は平方剰余です。この規準から、記号の計算規則が従います。</p>
 
             <ContentBox type="corollary" title="Corollary 7.2-1 (乗法性と第1補充法則)">
                 <p>整数 <InlineMath math="a, b" /> について次が成り立つ。</p>
@@ -55,7 +55,7 @@ export default function QuadraticResidues() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウスの補題と第2補充法則</h2>
-            <p className="leading-relaxed"><InlineMath math="2" /> が平方剰余かどうかを調べるには、別の判定法が便利です。</p>
+            <p className="leading-relaxed">乗法性により、<InlineMath math="a" /> を素因数分解すれば、ルジャンドル記号は素数 <InlineMath math="q" /> に対する <InlineMath math="\left( \frac{q}{p} \right)" /> の積に帰着します。<InlineMath math="-1" /> については第1補充法則で片付きました。残るのは <InlineMath math="q = 2" /> と奇素数 <InlineMath math="q" /> の場合です。<InlineMath math="2" /> が平方剰余かどうかを調べるには、オイラーの規準を直接使うよりも、ガウスによる次の判定法が便利です。</p>
 
             <ContentBox type="lemma" title="Lemma 7.2-1 (ガウスの補題)">
                 <p><InlineMath math="p \nmid a" /> とする。<InlineMath math="a, 2a, \ldots, Pa" /> を <InlineMath math="p" /> で割った余りのうち、<InlineMath math="p/2" /> より大きいものの個数を <InlineMath math="\nu" /> とすると、次が成り立つ。</p>
@@ -71,7 +71,7 @@ export default function QuadraticResidues() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">この補題を <InlineMath math="a = 2" /> に使うと、次が得られます。</p>
+            <p className="leading-relaxed">ガウスの補題は、べき乗の計算を「半分より大きい余りの個数を数える」という作業に置き換えます。たとえば <InlineMath math="p = 7" />、<InlineMath math="a = 2" /> では <InlineMath math="2, 4, 6" /> のうち <InlineMath math="7/2" /> より大きいのは <InlineMath math="4, 6" /> の2個なので、<InlineMath math="\left( \frac{2}{7} \right) = 1" /> です（実際 <InlineMath math="3^2 \equiv 2" />）。この補題を <InlineMath math="a = 2" /> に使うと、次が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 7.2-2 (第2補充法則)">
                 <p>次が成り立つ。</p>

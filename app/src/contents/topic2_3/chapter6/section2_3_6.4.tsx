@@ -122,12 +122,16 @@ export default function LHopitalsRule() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 1" /> は積の微分公式である。<InlineMath math="n" /> のとき成り立つとして両辺を微分すると、</p>
-                <BlockMath math="\begin{aligned} (fg)^{(n+1)} &= \sum_{k=0}^{n}\binom{n}{k}\left(f^{(k+1)}g^{(n-k)} + f^{(k)}g^{(n-k+1)}\right) \\ &= \sum_{k=0}^{n+1}\left\{\binom{n}{k-1} + \binom{n}{k}\right\}f^{(k)}g^{(n+1-k)} \end{aligned}" />
+                <BlockMath math="\begin{aligned} (fg)^{(n+1)} &= \sum_{k=0}^{n}\binom{n}{k}\bigl(f^{(k+1)}g^{(n-k)} \\ &\qquad + f^{(k)}g^{(n-k+1)}\bigr) \\ &= \sum_{k=0}^{n+1}\left\{\binom{n}{k-1} + \binom{n}{k}\right\}f^{(k)}g^{(n+1-k)} \end{aligned}" />
                 <p className="mt-2">である（<InlineMath math="\binom{n}{-1} = \binom{n}{n+1} = 0" /> とする）。二項係数の関係 <InlineMath math="\dbinom{n}{k-1} + \dbinom{n}{k} = \dbinom{n+1}{k}" /> より、<InlineMath math="n + 1" /> のときの公式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 6.4-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 6.4-4 (ライプニッツの公式の適用)">
                 <p><InlineMath math="f(x) = x^2e^x" /> について、<InlineMath math="(x^2)' = 2x" />、<InlineMath math="(x^2)'' = 2" />、<InlineMath math="(x^2)''' = 0" /> であり <InlineMath math="(e^x)^{(k)} = e^x" /> であるから、</p>
@@ -163,11 +167,19 @@ export default function LHopitalsRule() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 6.4-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 6.4-5 (連続でない場合の反例)">
                 <p><InlineMath math="f(x, y) = \dfrac{xy(x^2 - y^2)}{x^2 + y^2}" /> (<InlineMath math="(x, y) \neq (0, 0)" />)、<InlineMath math="f(0, 0) = 0" /> とする。<InlineMath math="y" /> を固定して <InlineMath math="x \to 0" /> とすると</p>
                 <BlockMath math="\dfrac{f(x, y)}{x} = \dfrac{y(x^2 - y^2)}{x^2 + y^2} \to -y" />
                 <p className="mt-2">であるから <InlineMath math="f_x(0, y) = -y" /> であり、<InlineMath math="f_{xy}(0, 0) = -1" /> である。同様に <InlineMath math="\dfrac{f(x, y)}{y} \to x" /> (<InlineMath math="y \to 0" />) より <InlineMath math="f_y(x, 0) = x" /> であり、<InlineMath math="f_{yx}(0, 0) = 1" /> である。したがって <InlineMath math="f_{xy}(0, 0) \neq f_{yx}(0, 0)" /> であり、定理の連続性の仮定は外せない（この <InlineMath math="f" /> では <InlineMath math="f_{xy}" /> と <InlineMath math="f_{yx}" /> は原点で連続でない）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「多変数関数の微分」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="多変数関数の微分">
                 <p>偏微分や全微分といった多変数関数の微分の理論は微分積分学で扱い、ベクトル解析への応用はベクトル解析で扱います。</p>

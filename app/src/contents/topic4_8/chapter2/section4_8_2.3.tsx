@@ -32,7 +32,7 @@ export default function CircleMapsAndRotationNumber() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f\circ\pi : \mathbb{R}\to S^1" /> は連続で、<InlineMath math="\mathbb{R}" /> は単連結である。位相幾何学の持ち上げ定理（3-13 位相幾何学の Theorem 6.3-1）より、<InlineMath math="\pi\circ F = f\circ\pi" /> となる連続写像 <InlineMath math="F" /> が存在する。</p>
+                <p><InlineMath math="f\circ\pi : \mathbb{R}\to S^1" /> は連続で、<InlineMath math="\mathbb{R}" /> は単連結である。位相幾何学の持ち上げ定理（3-13 位相幾何学 の Theorem 6.3-1）より、<InlineMath math="\pi\circ F = f\circ\pi" /> となる連続写像 <InlineMath math="F" /> が存在する。</p>
                 <p><InlineMath math="\pi(F(x+1)) = f(\pi(x+1)) = f(\pi(x)) = \pi(F(x))" /> より、<InlineMath math="F(x+1)-F(x)" /> は整数値の連続関数で、定数 <InlineMath math="d" /> である。向きを保つ仮定から <InlineMath math="d\ge1" /> である。もし <InlineMath math="d\ge2" /> なら、<InlineMath math="F([0,1))" /> は長さ <InlineMath math="d\ge2" /> の区間で、<InlineMath math="\pi" /> が単射でなくなるので、<InlineMath math="f" /> の単射性に反する。よって <InlineMath math="d = 1" /> である。2つのリフト <InlineMath math="F,F'" /> の差 <InlineMath math="F-F'" /> は整数値の連続関数なので、定数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -62,7 +62,7 @@ export default function CircleMapsAndRotationNumber() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="g_n(x) = F^n(x)-x" /> とおく。<InlineMath math="F^n(x+1) = F^n(x)+1" /> より <InlineMath math="g_n" /> は周期 <InlineMath math="1" /> の連続関数で、<InlineMath math="m_n = \min g_n" />、<InlineMath math="M_n = \max g_n" /> が存在する。</p>
                 <p>まず <InlineMath math="M_n-m_n<1" /> を示す。<InlineMath math="y<x<y+1" /> のとき、<InlineMath math="F^n" /> が狭義単調増加で <InlineMath math="F^n(y+1) = F^n(y)+1" /> なので、<InlineMath math="0<F^n(x)-F^n(y)<1" /> である。したがって <InlineMath math="g_n(x)-g_n(y) = (F^n(x)-F^n(y))-(x-y)" /> は、2つの <InlineMath math="(0,1)" /> の数の差で、<InlineMath math="(-1,1)" /> に入る。周期性により、すべての <InlineMath math="x,y" /> で同じ評価が成り立つので、<InlineMath math="M_n-m_n<1" /> である。</p>
-                <p>次に、<InlineMath math="g_{n+k}(x) = g_k(F^n(x)) + g_n(x)" /> より、<InlineMath math="m_{n+k}\ge m_n+m_k" /> かつ <InlineMath math="M_{n+k}\le M_n+M_k" /> である。劣加法的数列に関するフェケテの補題から、<InlineMath math="M_n/n" /> は <InlineMath math="\displaystyle \inf_nM_n/n" /> に、<InlineMath math="m_n/n" /> は <InlineMath math="\displaystyle \sup_nm_n/n" /> に収束する。<InlineMath math="0\le(M_n-m_n)/n<1/n" /> より、両者の極限は一致する。これを <InlineMath math="\rho" /> とすると、<InlineMath math="m_n\le g_n(x)\le M_n" /> より <InlineMath math="g_n(x)/n\to\rho" /> で、<InlineMath math="x" /> によらない。</p>
+                <p>次に、<InlineMath math="g_{n+k}(x) = g_k(F^n(x)) + g_n(x)" /> より、<InlineMath math="m_{n+k}\ge m_n+m_k" /> かつ <InlineMath math="M_{n+k}\le M_n+M_k" /> である。劣加法的（れつかほうてき）数列に関するフェケテの補題から、<InlineMath math="M_n/n" /> は <InlineMath math="\displaystyle \inf_nM_n/n" /> に、<InlineMath math="m_n/n" /> は <InlineMath math="\displaystyle \sup_nm_n/n" /> に収束する。<InlineMath math="0\le(M_n-m_n)/n<1/n" /> より、両者の極限は一致する。これを <InlineMath math="\rho" /> とすると、<InlineMath math="m_n\le g_n(x)\le M_n" /> より <InlineMath math="g_n(x)/n\to\rho" /> で、<InlineMath math="x" /> によらない。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

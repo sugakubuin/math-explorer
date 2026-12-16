@@ -111,6 +111,11 @@ export default function LebesgueDecomposition() {
                 <p><InlineMath math="\mathbb{R}" /> 上の <InlineMath math="\sigma" />-有限なボレル測度 <InlineMath math="\nu" /> は、ルベーグ測度に関して <InlineMath math="\nu = \nu_{ac} + \nu_s" /> と分解され、さらに特異部分は原子の集まりである部分 <InlineMath math="\displaystyle \nu_{pp} = \sum_x \nu(\{x\}) \delta_x" /> と、原子をもたない部分 <InlineMath math="\nu_{sc}" /> に分かれます（原子は高々可算個です）。こうして <InlineMath math="\nu = \nu_{pp} + \nu_{ac} + \nu_{sc}" />（原子部分、絶対連続部分、連続特異部分）が得られます。カントール測度は <InlineMath math="\nu_{sc}" /> の典型例です。この3分解は、量子力学の作用素のスペクトルを、束縛状態（固有値）に対応する点スペクトル、散乱状態に対応する絶対連続スペクトル、特異連続スペクトルに分類するときに使われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ルベーグ分解定理」を学びました。大切な点を次に整理します。続く §7.5 では「リースの表現定理（<InlineMath math="L^p" />）」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sigma" />-有限な測度 <InlineMath math="\nu" /> は、<InlineMath math="\mu" /> に関して絶対連続な部分と <InlineMath math="\mu" /> と相互特異な部分にただ一通りに分解される（ルベーグ分解定理）。</li>

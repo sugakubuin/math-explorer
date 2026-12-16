@@ -103,7 +103,7 @@ export default function JacobiEquationAndConjugatePoints() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>Step 1（正の解の構成）</b> <InlineMath math="h_0 = h_a" /> とし、<InlineMath math="h_1" /> を <InlineMath math="h(a) = 1" />、<InlineMath math="h'(a) = 0" /> を満たす解とする。<InlineMath math="h_0'(a) = 1" /> で、<InlineMath math="(a, b]" /> に零点がないので、<InlineMath math="h_0 > 0" />（<InlineMath math="a < x \le b" />）である。連続性から、<InlineMath math="[a, a + \delta]" /> で <InlineMath math="h_0' \ge 1/2" /> かつ <InlineMath math="h_1 \ge 1/2" /> となる <InlineMath math="\delta > 0" /> がある。<InlineMath math="m = \min_{[a + \delta, b]}h_0 > 0" />、<InlineMath math="M_1 = \max|h_1|" /> とし、<InlineMath math="0 < \varepsilon < m/M_1" /> とする。線形性から <InlineMath math="h = h_0 + \varepsilon h_1" /> もヤコビ方程式の解で、<InlineMath math="[a, a + \delta]" /> では <InlineMath math="h \ge 0 + \varepsilon/2 > 0" />、<InlineMath math="[a + \delta, b]" /> では <InlineMath math="h \ge m - \varepsilon M_1 > 0" /> である。よって <InlineMath math="[a, b]" /> 全体で <InlineMath math="h > 0" /> である。</p>
+                <p><b>Step 1（正の解の構成）</b> <InlineMath math="h_0 = h_a" /> とし、<InlineMath math="h_1" /> を <InlineMath math="h(a) = 1" />、<InlineMath math="h'(a) = 0" /> を満たす解とする。<InlineMath math="h_0'(a) = 1" /> で、<InlineMath math="(a, b]" /> に零点がないので、<InlineMath math="h_0 > 0" />（<InlineMath math="a < x \le b" />）である。連続性から、<InlineMath math="[a, a + \delta]" /> で <InlineMath math="h_0' \ge 1/2" /> かつ <InlineMath math="h_1 \ge 1/2" /> となる <InlineMath math="\delta > 0" /> がある。<InlineMath math="\displaystyle m = \min_{[a + \delta, b]}h_0 > 0" />、<InlineMath math="M_1 = \max|h_1|" /> とし、<InlineMath math="0 < \varepsilon < m/M_1" /> とする。線形性から <InlineMath math="h = h_0 + \varepsilon h_1" /> もヤコビ方程式の解で、<InlineMath math="[a, a + \delta]" /> では <InlineMath math="h \ge 0 + \varepsilon/2 > 0" />、<InlineMath math="[a + \delta, b]" /> では <InlineMath math="h \ge m - \varepsilon M_1 > 0" /> である。よって <InlineMath math="[a, b]" /> 全体で <InlineMath math="h > 0" /> である。</p>
                 <p><b>Step 2（平方完成）</b> <InlineMath math="w = Ph'/h" /> は <InlineMath math="C^1" /> 級で、ヤコビ方程式 <InlineMath math="(Ph')' = Qh" /> から</p>
                 <BlockMath math="w' = \frac{(Ph')'}{h} - \frac{Ph'^2}{h^2} = Q - \frac{w^2}{P}" />
                 <p>を満たす（リッカチ型の方程式）。<InlineMath math="\eta \in C^2_0" /> について <InlineMath math="\displaystyle \int_a^b(w\eta^2)'\,dx = 0" /> なので、Proposition 4.1-2 から</p>
@@ -141,6 +141,11 @@ export default function JacobiEquationAndConjugatePoints() {
             <ContentBox type="remark" title="共役点と焦点">
                 <p>一点から出た光線がレンズを通って再び一点に集まるとき、その点を焦点といいます。共役点はまさに極値曲線（光線）の焦点で、焦点を越えた光線は光路長が最小でなくなります。なお、強化されたルジャンドル条件と <InlineMath math="(a, b]" /> に共役点がないことを合わせると、極値曲線は実際に弱極小になることが知られています（ヤコビの十分条件）。その証明には、Theorem 4.3-2 の平方完成を極値曲線の近くで一様に行う評価が必要です。共役点の個数は、測地線の長さを減らす変分の方向の数（指数）に等しいというモースの指数定理につながり、微分幾何学やシンプレクティック幾何学で一般化されます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「ヤコビ方程式と共役点」を学びました。大切な点を次に整理します。続く §4.4 では「極値曲線の場とワイエルシュトラスの十分条件」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

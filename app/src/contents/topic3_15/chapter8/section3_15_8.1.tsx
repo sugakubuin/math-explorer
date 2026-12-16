@@ -25,7 +25,7 @@ export default function OrdinalNumbersAndArithmetic() {
             <Figure label="Figure 8.1-1" caption={<>小さい順序数の並び。</>}>
                 <Fig8_1_1 />
             </Figure>
-            <p className="leading-relaxed">順序数の基本性質を準備します。</p>
+            <p className="leading-relaxed">順序数の基本性質を準備します。順序数の大小は <InlineMath math="\in" /> で定めたので、「<InlineMath math="\alpha" /> の元」と「<InlineMath math="\alpha" /> より小さい順序数」は同じものを指します。次の補題は、順序数の元や、順序数に含まれる推移的集合が、また順序数になることを述べます。</p>
 
             <ContentBox type="lemma" title="Lemma 8.1-1 (順序数の元と部分集合)">
                 <p><InlineMath math="\alpha" /> を順序数とする。</p>
@@ -40,7 +40,7 @@ export default function OrdinalNumbersAndArithmetic() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">これから、順序数全体が一直線に並ぶことがわかります。</p>
+            <p className="leading-relaxed">これから、順序数全体が一直線に並ぶことがわかります。自然数では、どの 2 つも大小を比べられました。順序数でも、どの 2 つも、等しいか、一方が他方より小さいかのどちらかになります。</p>
 
             <ContentBox type="theorem" title="Theorem 8.1-1 (順序数の比較)">
                 <p>順序数 <InlineMath math="\alpha, \beta" /> について、<InlineMath math="\alpha < \beta" />、<InlineMath math="\alpha = \beta" />、<InlineMath math="\beta < \alpha" /> のちょうど一つが成り立つ。また、順序数からなる空でない集合は最小元をもつ。</p>
@@ -58,7 +58,7 @@ export default function OrdinalNumbersAndArithmetic() {
             <ContentBox type="example" title="Example 8.1-2 (すべての順序数は集合にならない)">
                 <p>順序数全体が集合 <InlineMath math="\mathrm{On}" /> をなすとすると、Lemma 8.1-1 と Theorem 8.1-1 により <InlineMath math="\mathrm{On}" /> は順序数となり、<InlineMath math="\mathrm{On} \in \mathrm{On}" /> となって矛盾する。これを<b>ブラリ＝フォルティのパラドックス</b>という。</p>
             </ContentBox>
-            <p className="leading-relaxed">順序数は、整列順序の「型」を代表します。</p>
+            <p className="leading-relaxed">順序数は、整列順序の「型」を代表します。たとえば、ふつうの順序で並べた自然数全体の順序型は <InlineMath math="\omega" /> です。その後ろに 1 つ点を加えた整列集合の順序型は、<InlineMath math="\omega + 1" /> です。</p>
 
             <ContentBox type="theorem" title="Theorem 8.1-2 (整列集合の順序型)">
                 <p>任意の整列集合 <InlineMath math="W" /> は、ただ一つの順序数と順序同型である。この順序数を <InlineMath math="W" /> の<b>順序型（order type）</b>という。</p>
@@ -86,7 +86,7 @@ export default function OrdinalNumbersAndArithmetic() {
                 <BlockMath math="1 + \omega = \omega < \omega + 1" />
                 <p>同様に <InlineMath math="2 \cdot \omega = \omega" /> だが、<InlineMath math="\omega \cdot 2 = \omega + \omega > \omega" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">交換法則は失われますが、結合法則などは残ります。</p>
+            <p className="leading-relaxed">交換法則は失われますが、結合法則などは残ります。整列集合を並べる操作では、並べる順番さえ守れば、どこで区切って考えても同じ結果になるからです。</p>
 
             <ContentBox type="proposition" title="Proposition 8.1-1 (順序数算術の法則)">
                 <p>順序数 <InlineMath math="\alpha, \beta, \gamma" /> について次が成り立つ。</p>

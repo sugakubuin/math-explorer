@@ -6,7 +6,7 @@ export default function GreensFunction() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p>
-                §5.3 の Example 5.3-3 では、定数変化法の結果が <InlineMath math="\displaystyle y_p = \int_{x_0}^x K(x, t)q(t)\,dt" /> という積分の形にまとまりました。本節では、このような積分表示を2階方程式について一般に考え、その核となる関数（グリーン関数）を導入します。グリーン関数は、「瞬間的な衝撃を加えたときの応答」として物理的に解釈でき、入力に対する出力を一つの積分で表す強力な道具です。
+                Example 5.3-3 では、定数変化法の結果が <InlineMath math="\displaystyle y_p = \int_{x_0}^x K(x, t)q(t)\,dt" /> という積分の形にまとまりました。本節では、このような積分表示を2階方程式について一般に考え、その核となる関数（グリーン関数）を導入します。グリーン関数は、「瞬間的な衝撃を加えたときの応答」として物理的に解釈でき、入力に対する出力を一つの積分で表す強力な道具です。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -146,6 +146,11 @@ export default function GreensFunction() {
                 <p><InlineMath math="\varepsilon \to 0" /> の極限の入力は、物理ではディラックのデルタ関数 <InlineMath math="\delta(t - t_0)" /> と書かれ、時刻 <InlineMath math="t_0" /> に瞬間的に加わる単位の衝撃（インパルス）を表します。Example 5.4-5 は、グリーン関数 <InlineMath math="G(x, t_0) = g(x - t_0)" /> がその応答、すなわちインパルス応答であることを示しています。Theorem 5.4-1 の積分は、任意の入力を衝撃の重ね合わせとみて、各衝撃への応答を足し合わせたものと解釈できます。デルタ関数は普通の関数ではなく、超関数として厳密に扱われます。この扱いはフーリエ解析で、境界条件を課した問題のグリーン関数はより進んだ微分方程式論で学びます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「グリーン関数の導入」の内容を、次にまとめます。次の第6章では「連立微分方程式」を学びます。
+            </p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

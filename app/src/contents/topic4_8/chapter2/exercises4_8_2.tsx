@@ -49,7 +49,7 @@ export default function Exercises4_8_Chapter2() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>Example 2.3-3 のリフト <InlineMath math="F_\alpha" /> で、<InlineMath math="\alpha = 1/(4\pi)" /> のとき固定点を求め、回転数を答えよ。</p>
+                    <p>円周の写像のリフト <InlineMath math="F_\alpha(x) = x + \alpha + \dfrac{1}{4\pi}\sin(2\pi x)" />（Example 2.3-3）で、<InlineMath math="\alpha = 1/(4\pi)" /> のとき固定点を求め、回転数を答えよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="F_\alpha(x) = x" /> は <InlineMath math="\sin(2\pi x) = -4\pi\alpha = -1" /> と同値で、<InlineMath math="x = 3/4" /> が解である。固定点をもつので、Theorem 2.3-2 より <InlineMath math="\rho(F_\alpha) = 0" /> である。このとき <InlineMath math="F_\alpha'(3/4) = 1+\frac12\cos(3\pi/2) = 1" /> で、固定点は接触型である。</p>
                     </ExerciseSolution>

@@ -90,8 +90,8 @@ export default function Exercises3_3_Chapter2() {
                     <p>(2) 任意の <InlineMath math="0 < \delta < 1" /> について、<InlineMath math="[\delta, 1]" /> 上では一様収束することを示せ。</p>
                     <p>(3) <InlineMath math="n \ge 4" /> について <InlineMath math="\lambda(\{f_n \ge 1/4\})" /> を計算し、<InlineMath math="f_n" /> が <InlineMath math="0" /> に測度収束することを確かめよ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> ならば <InlineMath math="0 \le f_n(x) \le nx / (n^2x^2) = 1/(nx) \to 0" /> である。一方 <InlineMath math="1/n \in [0, 1]" /> で <InlineMath math="f_n(1/n) = 1/2" /> なので、<InlineMath math="\sup_{[0, 1]} |f_n| \ge 1/2" /> であり、一様収束しない。</p>
-                        <p className="mt-4">(2) <InlineMath math="x \in [\delta, 1]" /> ならば (1) の評価より <InlineMath math="0 \le f_n(x) \le 1/(n\delta)" /> なので、<InlineMath math="\sup_{[\delta, 1]} |f_n| \le 1/(n\delta) \to 0" /> である。これはエゴロフの定理（Theorem 2.5-1）の結論を、除外集合 <InlineMath math="[0, \delta)" /> で具体的に実現したものである。</p>
+                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> ならば <InlineMath math="0 \le f_n(x) \le nx / (n^2x^2) = 1/(nx) \to 0" /> である。一方 <InlineMath math="1/n \in [0, 1]" /> で <InlineMath math="f_n(1/n) = 1/2" /> なので、<InlineMath math="\displaystyle \sup_{[0, 1]} |f_n| \ge 1/2" /> であり、一様収束しない。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \in [\delta, 1]" /> ならば (1) の評価より <InlineMath math="0 \le f_n(x) \le 1/(n\delta)" /> なので、<InlineMath math="\displaystyle \sup_{[\delta, 1]} |f_n| \le 1/(n\delta) \to 0" /> である。これはエゴロフの定理（Theorem 2.5-1）の結論を、除外集合 <InlineMath math="[0, \delta)" /> で具体的に実現したものである。</p>
                         <p className="mt-4">(3) <InlineMath math="t = nx \ge 0" /> とおくと、</p>
                         <BlockMath math="\begin{aligned} f_n(x) \ge \frac{1}{4} &\iff 4t \ge 1 + t^2 \\ &\iff t^2 - 4t + 1 \le 0 \\ &\iff 2 - \sqrt{3} \le t \le 2 + \sqrt{3} \end{aligned}" />
                         <p>である。<InlineMath math="n \ge 4 > 2 + \sqrt{3}" /> ならば <InlineMath math="(2 + \sqrt{3})/n < 1" /> なので</p>

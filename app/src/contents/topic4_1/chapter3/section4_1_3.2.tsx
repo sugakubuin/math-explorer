@@ -97,7 +97,7 @@ export default function OperatorNorm() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">この定理から、可逆性が小さな摂動で失われないことがわかります。</p>
+            <p className="leading-relaxed">この定理から、可逆性が小さな摂動（せつどう）で失われないことがわかります。</p>
 
             <ContentBox type="corollary" title="Corollary 3.2-1 (可逆作用素の全体は開集合)">
                 <p><InlineMath math="X, Y" /> をバナッハ空間とする。全単射で逆も有界な <InlineMath math="T \in B(X,Y)" /> 全体は、<InlineMath math="B(X,Y)" /> の開集合である。</p>

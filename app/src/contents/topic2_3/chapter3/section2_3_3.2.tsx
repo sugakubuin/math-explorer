@@ -125,14 +125,26 @@ export default function Section2_3_3_2() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 3.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 3.2-3 (単調部分列の取り出し)">
                 <p><InlineMath math="a_n = (-1)^n(1 - 1/n)" /> は有界である。偶数番目の部分列 <InlineMath math="a_{2k} = 1 - 1/(2k)" /> は狭義単調増加で上に有界、奇数番目の部分列 <InlineMath math="a_{2k-1} = -(1 - 1/(2k-1))" /> は狭義単調減少で下に有界であり、それぞれ <InlineMath math="1" />、<InlineMath math="-1" /> に収束する。Lemma 3.2-1 が保証する単調部分列が、具体的に取り出せていることが確認できる。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「部分列と収束の関係」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="部分列と収束の関係">
                 <p>数列が収束すれば、すべての部分列が同じ極限に収束します。逆に、収束しない有界な数列でも、収束する部分列は必ず存在します（ボルツァーノ＝ワイエルシュトラスの定理）。「収束する部分列を取り出す」手法は、以降の章で最大値の存在や一様連続性などを示すときに繰り返し用いられます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「部分列と集積点」の内容を、次にまとめます。続く §3.3 では「コーシー列と完備性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

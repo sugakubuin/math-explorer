@@ -47,7 +47,7 @@ export default function LinearDisjointness() {
 
             <p className="leading-relaxed">有限次の場合には、一次独立性を調べる代わりに、合成体の次数を計算するだけで判定できます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.3-1 (次数による判定)">
+            <ContentBox type="corollary" title="Corollary 3.3-1 (次数による判定)">
                 <p><InlineMath math="K/F" /> を有限次拡大とする。</p>
                 <p className="mt-2">(1) <InlineMath math="K" /> と <InlineMath math="L" /> が線形無交であることと、<InlineMath math="[KL : L] = [K : F]" /> は同値である。</p>
                 <p className="mt-2">(2) <InlineMath math="L/F" /> も有限次で次数が互いに素なら、線形無交である。</p>

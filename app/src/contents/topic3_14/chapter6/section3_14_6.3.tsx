@@ -140,6 +140,11 @@ export default function GeodesicCompleteness() {
                 <p>ホップ＝リノウの定理は、「曲面を、有限の時間で抜け出すことができない」という幾何学的性質が、距離空間としての完備性という、位相的な性質と同値であることを表します。この定理は、一般のリーマン多様体でも成り立ち、リーマン幾何学の中心的な道具です。たとえば、完備でガウス曲率が、正の定数以上の曲面は、コンパクトで、直径が <InlineMath math="\pi/\sqrt{K_0}" /> 以下であることが知られています（ボネ＝マイヤーズの定理）。次の章のガウス＝ボンネの定理は、曲面の大域的な位相が、曲率の積分で決まることを示します。そこでも、コンパクト曲面（完備な曲面）が主役になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「測地的完備性の概念」の内容を、次にまとめます。次の第7章では「ガウス＝ボンネの定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>すべての測地線が <InlineMath math="\mathbb{R}" /> に延長できる曲面を、測地的に完備という。<InlineMath math="\mathbb{R}^3" /> の閉集合である曲面は完備である（Definition 6.3-1、Proposition 6.3-1）。</li>

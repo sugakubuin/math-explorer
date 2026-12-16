@@ -45,11 +45,11 @@ export default function MartingaleConvergence() {
             <p className="leading-relaxed">不等式を使うと、収束定理はすぐに得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.4-1 (マルチンゲール収束定理)">
-                <p><InlineMath math="X" /> を劣マルチンゲールとし、<InlineMath math="\sup_n E[X_n^+] < \infty" /> とする。このとき <InlineMath math="X_n" /> はある可積分な確率変数 <InlineMath math="X_\infty" /> にほとんど確実に収束する。</p>
+                <p><InlineMath math="X" /> を劣マルチンゲールとし、<InlineMath math="\displaystyle \sup_n E[X_n^+] < \infty" /> とする。このとき <InlineMath math="X_n" /> はある可積分な確率変数 <InlineMath math="X_\infty" /> にほとんど確実に収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>不等式の右辺は <InlineMath math="\sup_n E[X_n^+] + |a|" /> 以下だから、単調収束定理より <InlineMath math="U_\infty(a,b) < \infty" /> a.s. である。有理数 <InlineMath math="a < b" /> は可算個なので、確率 <InlineMath math="1" /> ですべての区間の横断回数が有限となり、<InlineMath math="X_n" /> は <InlineMath math="[-\infty, \infty]" /> の中で収束する。<InlineMath math="E|X_n| = 2 E[X_n^+] - E[X_n] \leq 2 E[X_n^+] - E[X_0]" /> は有界だから、ファトゥの補題より極限は可積分で、とくに有限である。</p>
+                <p>不等式の右辺は <InlineMath math="\displaystyle \sup_n E[X_n^+] + |a|" /> 以下だから、単調収束定理より <InlineMath math="U_\infty(a,b) < \infty" /> a.s. である。有理数 <InlineMath math="a < b" /> は可算個なので、確率 <InlineMath math="1" /> ですべての区間の横断回数が有限となり、<InlineMath math="X_n" /> は <InlineMath math="[-\infty, \infty]" /> の中で収束する。<InlineMath math="E|X_n| = 2 E[X_n^+] - E[X_n] \leq 2 E[X_n^+] - E[X_0]" /> は有界だから、ファトゥの補題より極限は可積分で、とくに有限である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -57,7 +57,7 @@ export default function MartingaleConvergence() {
 
             <p className="leading-relaxed">応用の多くは、次の非負の場合です。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.4-1 (非負優マルチンゲールの収束)">
+            <ContentBox type="corollary" title="Corollary 2.4-1 (非負優マルチンゲールの収束)">
                 <p>非負の優マルチンゲール <InlineMath math="X_n" /> は、ある可積分な確率変数にほとんど確実に収束する。</p>
             </ContentBox>
 

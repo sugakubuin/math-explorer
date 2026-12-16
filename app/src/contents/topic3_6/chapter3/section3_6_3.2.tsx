@@ -84,6 +84,11 @@ export default function TransversalityCondition() {
                 <p>光は所要時間が停留する経路を進むというのがフェルマーの原理です。屈折率 <InlineMath math="n(x, y)" /> の媒質中の光路は <InlineMath math="\int n\sqrt{1 + u'^2}\,dx" /> の極値曲線です。このラグランジアンでも横断性条件は <InlineMath math="n(1 + u'\phi')/\sqrt{1 + u'^2} = 0" /> となり、やはり直交条件になります。点光源から出て最短時間で到達する点の集まり（波面）に、光線が直交するのはこのためです。反射の法則（入射角と反射角が等しい）やスネルの屈折の法則も、経路が途中で鏡や境界面に触れる問題として同様に導けます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「横断性条件」の内容を、次にまとめます。続く §3.3 では「端点が動く問題の例」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>終点が曲線 <InlineMath math="y = \phi(x)" /> 上を動く問題では、関数と積分区間の端をともに動かす。</li>

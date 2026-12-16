@@ -118,6 +118,10 @@ export default function EquivalenceOfRealNumberConstructions() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 1.4-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 1.4-2 (有理数体との比較)">
                 <p><InlineMath math="\mathbb{Q}" /> は順序体であるが、Proposition 1.1-1 により上に有界な集合 <InlineMath math="A = \{q \mid q > 0,\ q^2 < 2\}" /> が上限を持たないので、完備順序体ではない。したがって、完備順序体の一意性（Theorem 1.4-1 と Theorem 1.4-2）により、<InlineMath math="\mathbb{Q}" /> は <InlineMath math="\mathbb{R}" /> と同型でない。</p>
             </ContentBox>

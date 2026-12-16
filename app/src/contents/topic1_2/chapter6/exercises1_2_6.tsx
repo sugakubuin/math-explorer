@@ -55,7 +55,7 @@ export default function Exercises1_2_Chapter6() {
                     <p>積分の順序を交換して、次の累次積分の値を求めよ。</p>
                     <BlockMath math="\int_0^2 \left(\int_{x/2}^1 \cos(y^2)\,dy\right)dx" />
                     <ExerciseSolution>
-                        <p><InlineMath math="\cos(y^2)" /> の原始関数は初等関数で表せないので、このままでは内側の積分を計算できない。積分領域は <InlineMath math="0 \leq x \leq 2" />、<InlineMath math="\frac{x}{2} \leq y \leq 1" /> であり、これは横線領域 <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="0 \leq x \leq 2y" /> と同じである（§6.1 備考、Example 6.1-1）。よって</p>
+                        <p><InlineMath math="\cos(y^2)" /> の原始関数は初等関数で表せないので、このままでは内側の積分を計算できない。積分領域は <InlineMath math="0 \leq x \leq 2" />、<InlineMath math="\frac{x}{2} \leq y \leq 1" /> であり、これは横線領域 <InlineMath math="0 \leq y \leq 1" />、<InlineMath math="0 \leq x \leq 2y" /> と同じである（§6.1 備考、Example 6.1-4）。よって</p>
                         <BlockMath math="\begin{aligned} \int_0^1 \left(\int_0^{2y} \cos(y^2)\,dx\right)dy &= \int_0^1 2y\cos(y^2)\,dy \\ &= \Bigl[\sin(y^2)\Bigr]_0^1 = \sin 1 \end{aligned}" />
                         <p className="mt-2">である。最後の積分は <InlineMath math="t = y^2" /> の置換による（Theorem 3.4-1）。</p>
                     </ExerciseSolution>

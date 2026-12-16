@@ -78,6 +78,10 @@ export default function Section2_3_3_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                続いて、次の命題を示します。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 3.3-2 (コーシー列は有界)">
                 <p>コーシー列は有界である。</p>
             </ContentBox>
@@ -166,6 +170,10 @@ export default function Section2_3_3_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 3.3-3 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 3.3-3 (縮小列の適用)">
                 <p><InlineMath math="a_1 = 1" />、<InlineMath math="a_{n+1} = \dfrac{1}{2 + a_n}" /> とおく。<InlineMath math="a_n \ge 0" /> であるから、</p>
                 <BlockMath math="\begin{aligned} |a_{n+1} - a_n| &= \left|\dfrac{a_{n-1} - a_n}{(2 + a_n)(2 + a_{n-1})}\right| \\ &\le \dfrac{1}{4}|a_n - a_{n-1}| \end{aligned}" />
@@ -191,6 +199,11 @@ export default function Section2_3_3_3() {
                     実数においてコーシー列が全て収束するのは、この「無理数の穴」がすべて埋め尽くされているからに他なりません。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「コーシー列と完備性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「上極限・下極限」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.3 のまとめ">

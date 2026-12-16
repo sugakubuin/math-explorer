@@ -107,6 +107,11 @@ export default function GroupPresentations() {
                 <p>Example 5.2-4 は一般化され、<InlineMath math="S_n" /> は隣接互換 <InlineMath math="s_i = (i\ \ i{+}1)" />（<InlineMath math="1 \leq i \leq n - 1" />）を生成元とし、関係式 <InlineMath math="s_i^2 = e" />、<InlineMath math="(s_is_{i+1})^3 = e" />、<InlineMath math="|i - j| \geq 2" /> なら <InlineMath math="(s_is_j)^2 = e" /> で表示されます（コクセター表示）。一方、有限個の生成元と関係子で表示された群について、与えられた 2 つの語が同じ元を表すかを判定する問題を語の問題といいます。ノビコフとブーンは 1950 年代に、語の問題を解くアルゴリズムが存在しない有限表示群があることを示しました。表示から群がわかるとは限らないのです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「群の表示」を学びました。大切な点を次に整理します。続く §5.3 では「トッド＝コクセター法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>表示 <InlineMath math="\langle S \mid R \rangle" /> は、自由群 <InlineMath math="F(S)" /> を関係子 <InlineMath math="R" /> の正規閉包で割った群である。</li>

@@ -20,7 +20,7 @@ export default function ExpectationAsLebesgueIntegral() {
             <ContentBox type="definition" title="Definition 3.1-1 (単純確率変数の期待値)">
                 <p>有限個の値しかとらない確率変数を<b>単純確率変数</b>という。単純確率変数は、互いに素な事象 <InlineMath math="A_1, \ldots, A_n" /> と実数 <InlineMath math="c_1, \ldots, c_n" /> を用いて <InlineMath math="\displaystyle X = \sum_{k=1}^n c_k 1_{A_k}" /> と書ける。このとき</p>
                 <BlockMath math="E[X] = \sum_{k=1}^n c_k P(A_k)" />
-                <p>を <InlineMath math="X" /> の<b>期待値（expectation、平均、mean）</b>という。この値は表し方によらない（3-3 測度論 Lemma 3.1-1）。</p>
+                <p>を <InlineMath math="X" /> の<b>期待値（expectation、平均、mean）</b>という。この値は表し方によらない（3-3 測度論 の Lemma 3.1-1）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-1 (サイコロの目と指示関数)">
@@ -31,7 +31,7 @@ export default function ExpectationAsLebesgueIntegral() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                非負の確率変数は、下から単純確率変数で近似できます（3-3 測度論 Theorem 2.3-1）。そこで、近似する単純確率変数の期待値の上限として期待値を定めます。
+                非負の確率変数は、下から単純確率変数で近似できます（3-3 測度論 の Theorem 2.3-1）。そこで、近似する単純確率変数の期待値の上限として期待値を定めます。
             </p>
 
             <ContentBox type="definition" title="Definition 3.1-2 (非負確率変数の期待値)">
@@ -51,7 +51,7 @@ export default function ExpectationAsLebesgueIntegral() {
             </p>
 
             <ContentBox type="remark" title="期待値はルベーグ積分である">
-                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> は全測度 1 の測度空間なので、期待値 <InlineMath math="E[X]" /> はルベーグ積分 <InlineMath math="\displaystyle \int_\Omega X(\omega)\,P(d\omega)" /> そのものです。とくに、<InlineMath math="0 \le X_n \uparrow X" /> となる単純確率変数の列をとれば、単調収束定理（3-3 測度論 Theorem 3.3-1）により <InlineMath math="\displaystyle E[X] = \lim_n E[X_n]" /> となります。以後、積分論の結果は確率論の言葉に言い換えて自由に使います（§3.2 で主なものを整理します）。</p>
+                <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> は全測度 1 の測度空間なので、期待値 <InlineMath math="E[X]" /> はルベーグ積分 <InlineMath math="\displaystyle \int_\Omega X(\omega)\,P(d\omega)" /> そのものです。とくに、<InlineMath math="0 \le X_n \uparrow X" /> となる単純確率変数の列をとれば、単調収束定理（3-3 測度論 の Theorem 3.3-1）により <InlineMath math="\displaystyle E[X] = \lim_n E[X_n]" /> となります。以後、積分論の結果は確率論の言葉に言い換えて自由に使います（§3.2 で主なものを整理します）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -83,7 +83,7 @@ export default function ExpectationAsLebesgueIntegral() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="|X| = X^+ + X^-" /> である。非負確率変数の期待値は加法的である。実際、<InlineMath math="X^+" /> と <InlineMath math="X^-" /> をそれぞれ下から近似する単純確率変数の増加列 <InlineMath math="Y_n \uparrow X^+" />、<InlineMath math="Z_n \uparrow X^-" /> をとれば、<InlineMath math="Y_n + Z_n \uparrow |X|" /> であり、単純確率変数の期待値の加法性と単調収束定理（3-3 測度論 Corollary 3.3-1）から</p>
+                <p><InlineMath math="|X| = X^+ + X^-" /> である。非負確率変数の期待値は加法的である。実際、<InlineMath math="X^+" /> と <InlineMath math="X^-" /> をそれぞれ下から近似する単純確率変数の増加列 <InlineMath math="Y_n \uparrow X^+" />、<InlineMath math="Z_n \uparrow X^-" /> をとれば、<InlineMath math="Y_n + Z_n \uparrow |X|" /> であり、単純確率変数の期待値の加法性と単調収束定理（3-3 測度論 の Corollary 3.3-1）から</p>
                 <BlockMath math="E[|X|] = \lim_n (E[Y_n] + E[Z_n]) = E[X^+] + E[X^-]" />
                 <p>となる。右辺が有限であることは両方の項が有限であることと同値なので、主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -108,7 +108,7 @@ export default function ExpectationAsLebesgueIntegral() {
                 <BlockMath math="E[1_B(X)] = P(X \in B) = P_X(B) = \int 1_B\,dP_X" />
                 <p>である。</p>
                 <p>(ii) 単関数：<InlineMath math="\displaystyle g = \sum_k c_k 1_{B_k}" /> なら、両辺は線形なので (i) から等式が従う。</p>
-                <p>(iii) 非負関数：<InlineMath math="g \ge 0" /> に対して、単関数 <InlineMath math="0 \le g_n \uparrow g" /> をとる（3-3 測度論 Theorem 2.3-1）。このとき <InlineMath math="0 \le g_n(X) \uparrow g(X)" /> である。(ii) の等式 <InlineMath math="E[g_n(X)] = \int g_n\,dP_X" /> の両辺に単調収束定理を適用すると、<InlineMath math="E[g(X)] = \int g\,dP_X" /> を得る。</p>
+                <p>(iii) 非負関数：<InlineMath math="g \ge 0" /> に対して、単関数 <InlineMath math="0 \le g_n \uparrow g" /> をとる（3-3 測度論 の Theorem 2.3-1）。このとき <InlineMath math="0 \le g_n(X) \uparrow g(X)" /> である。(ii) の等式 <InlineMath math="E[g_n(X)] = \int g_n\,dP_X" /> の両辺に単調収束定理を適用すると、<InlineMath math="E[g(X)] = \int g\,dP_X" /> を得る。</p>
                 <p>(iv) 一般の場合：(iii) を <InlineMath math="|g|" /> に適用すると <InlineMath math="E[|g(X)|] = \int |g|\,dP_X" /> なので、可積分性の同値性が従う。さらに <InlineMath math="g = g^+ - g^-" /> と分け、<InlineMath math="g(X)^\pm = g^\pm(X)" /> に (iii) を適用して差をとれば等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -124,8 +124,8 @@ export default function ExpectationAsLebesgueIntegral() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Theorem 3.1-1 より、<InlineMath math="\int g\,dP_X" /> を計算すればよい。(1) 値の集合を <InlineMath math="S" />（高々可算）とすると、Proposition 2.3-1 より <InlineMath math="\displaystyle P_X = \sum_{x \in S} p(x)\delta_x" /> である。<InlineMath math="g \ge 0" /> なら、項別積分（3-3 測度論 Corollary 3.3-2）と <InlineMath math="\int g\,d\delta_x = g(x)" /> から <InlineMath math="\displaystyle \int g\,dP_X = \sum_x g(x)p(x)" /> となる。</p>
-                <p>(2) <InlineMath math="\displaystyle P_X(B) = \int_B f\,dx" /> は密度 <InlineMath math="f" /> をもつ測度なので、<InlineMath math="g \ge 0" /> に対して <InlineMath math="\int g\,dP_X = \int gf\,dx" /> である（3-3 測度論 Corollary 3.3-3）。</p>
+                <p>Theorem 3.1-1 より、<InlineMath math="\int g\,dP_X" /> を計算すればよい。(1) 値の集合を <InlineMath math="S" />（高々可算）とすると、Proposition 2.3-1 より <InlineMath math="\displaystyle P_X = \sum_{x \in S} p(x)\delta_x" /> である。<InlineMath math="g \ge 0" /> なら、項別積分（3-3 測度論 の Corollary 3.3-2）と <InlineMath math="\int g\,d\delta_x = g(x)" /> から <InlineMath math="\displaystyle \int g\,dP_X = \sum_x g(x)p(x)" /> となる。</p>
+                <p>(2) <InlineMath math="\displaystyle P_X(B) = \int_B f\,dx" /> は密度 <InlineMath math="f" /> をもつ測度なので、<InlineMath math="g \ge 0" /> に対して <InlineMath math="\int g\,dP_X = \int gf\,dx" /> である（3-3 測度論 の Corollary 3.3-3）。</p>
                 <p>一般の <InlineMath math="g" /> については、<InlineMath math="g^+" /> と <InlineMath math="g^-" /> に分けて差をとればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -155,7 +155,7 @@ export default function ExpectationAsLebesgueIntegral() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="\omega" /> で <InlineMath math="\displaystyle X(\omega) = \int_0^\infty 1_{\{t < X(\omega)\}}\,dt" /> である。関数 <InlineMath math="(\omega, t) \mapsto 1_{\{t < X(\omega)\}}" /> は、集合 <InlineMath math="\{(\omega, t) : t < X(\omega)\}" /> が <InlineMath math="\displaystyle \bigcup_{q \in \mathbb{Q}}(\{X > q\} \times [0, q))" /> と書けるので、直積 <InlineMath math="\sigma" />-加法族について可測である。トネリの定理（3-3 測度論 Theorem 5.3-1）で積分の順序を入れ替えると</p>
+                <p>各 <InlineMath math="\omega" /> で <InlineMath math="\displaystyle X(\omega) = \int_0^\infty 1_{\{t < X(\omega)\}}\,dt" /> である。関数 <InlineMath math="(\omega, t) \mapsto 1_{\{t < X(\omega)\}}" /> は、集合 <InlineMath math="\{(\omega, t) : t < X(\omega)\}" /> が <InlineMath math="\displaystyle \bigcup_{q \in \mathbb{Q}}(\{X > q\} \times [0, q))" /> と書けるので、直積 <InlineMath math="\sigma" />-加法族について可測である。トネリの定理（3-3 測度論 の Theorem 5.3-1）で積分の順序を入れ替えると</p>
                 <BlockMath math="E[X] = \int_0^\infty E[1_{\{X > t\}}]\,dt = \int_0^\infty P(X > t)\,dt" />
                 <p>を得る。<InlineMath math="X" /> が非負整数値なら、<InlineMath math="k - 1 \le t < k" /> で <InlineMath math="P(X > t) = P(X \ge k)" /> なので、積分を長さ 1 の区間に分けて和の形を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

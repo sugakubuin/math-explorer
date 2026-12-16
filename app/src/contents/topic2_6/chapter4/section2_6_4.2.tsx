@@ -132,6 +132,11 @@ export default function RepeatedRoots() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「重根の場合」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「複素根の場合」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>指数シフト公式 <InlineMath math="p(D)(ue^{\lambda x}) = e^{\lambda x}p(D + \lambda)u" /> により、作用素の計算が多項式への作用に帰着する（Lemma 4.2-1）。</li>

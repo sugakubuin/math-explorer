@@ -29,7 +29,7 @@ export default function DifferenceEquationsSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 方程式は <InlineMath math="\displaystyle y_n = \sum_{k=0}^{q}b_kx_{n-k} - \sum_{k=1}^{p}a_ky_{n-k}" /> と書ける。<InlineMath math="n < 0" /> で <InlineMath math="y_n = 0" /> とすると、この式により <InlineMath math="y_0, y_1, y_2, \ldots" /> が順に一意に定まる。<InlineMath math="n < 0" /> では両辺が 0 なので、方程式はすべての <InlineMath math="n" /> で成り立つ。</p>
-                <p>(2) <InlineMath math="\displaystyle M = \max(1, \sum_{k\ge 1}|a_k|)" />、<InlineMath math="\displaystyle B_0 = \sum_k|b_k|" />、<InlineMath math="m_n = \max_{j\le n}|h_j|" /> とおく。<InlineMath math="|\delta_j| \le 1" /> なので <InlineMath math="|h_n| \le B_0 + Mm_{n-1}" /> であり、<InlineMath math="M \ge 1" /> から <InlineMath math="m_n \le B_0 + Mm_{n-1}" /> である。<InlineMath math="m_{-1} = 0" /> から帰納的に</p>
+                <p>(2) <InlineMath math="\displaystyle M = \max(1, \sum_{k\ge 1}|a_k|)" />、<InlineMath math="\displaystyle B_0 = \sum_k|b_k|" />、<InlineMath math="\displaystyle m_n = \max_{j\le n}|h_j|" /> とおく。<InlineMath math="|\delta_j| \le 1" /> なので <InlineMath math="|h_n| \le B_0 + Mm_{n-1}" /> であり、<InlineMath math="M \ge 1" /> から <InlineMath math="m_n \le B_0 + Mm_{n-1}" /> である。<InlineMath math="m_{-1} = 0" /> から帰納的に</p>
                 <BlockMath math="m_n \le B_0\sum_{j=0}^{n}M^j \le B_0(n + 1)M^n \le B_0(2M)^n" />
                 <p>となり、<InlineMath math="C = B_0" />、<InlineMath math="\rho = 2M" /> とすればよい（<InlineMath math="B_0 = 0" /> なら <InlineMath math="h = 0" /> である）。</p>
                 <p>(3) <InlineMath math="\displaystyle w_n = \sum_{j}h_{n-j}x_j" />（和は <InlineMath math="0 \le j \le n" /> の有限和）とおくと、<InlineMath math="w" /> は因果的であり</p>
@@ -70,7 +70,7 @@ export default function DifferenceEquationsSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">BIBO 安定性</h2>
 
             <p className="leading-relaxed">
-                連続時間の場合（Definition 6.5-2）と同様に、システムが BIBO 安定であるとは、ある定数 <InlineMath math="C" /> について、有界な因果的入力 <InlineMath math="x" /> すべてに対し <InlineMath math="\sup_n|y_n| \le C\sup_n|x_n|" /> となることをいいます。離散時間では、BIBO 安定性は伝達関数の極が単位円の内部にあるかどうかで判定できます。
+                連続時間の場合（Definition 6.5-2）と同様に、システムが BIBO 安定であるとは、ある定数 <InlineMath math="C" /> について、有界な因果的入力 <InlineMath math="x" /> すべてに対し <InlineMath math="\displaystyle \sup_n|y_n| \le C\sup_n|x_n|" /> となることをいいます。離散時間では、BIBO 安定性は伝達関数の極が単位円の内部にあるかどうかで判定できます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-2 (離散システムの BIBO 安定性)">
@@ -113,6 +113,11 @@ export default function DifferenceEquationsSection() {
             <ContentBox type="remark" title="周波数応答と離散時間フーリエ変換">
                 <p>安定な系では <InlineMath math="H" /> が単位円上で定義され、<InlineMath math="\displaystyle H(e^{i\theta}) = \sum_nh_ne^{-in\theta}" /> は <InlineMath math="h" /> の<b>離散時間フーリエ変換</b>（係数 <InlineMath math="h_n" /> を持つフーリエ級数）です。両側に続く入力 <InlineMath math="x_n = e^{in\theta}" /> に対して出力は <InlineMath math="\displaystyle y_n = \sum_kh_ke^{i(n-k)\theta} = H(e^{i\theta})e^{in\theta}" /> となり、角周波数 <InlineMath math="\theta" /> の正弦波は <InlineMath math="|H(e^{i\theta})|" /> 倍に増幅され、位相が <InlineMath math="\arg H(e^{i\theta})" /> だけずれます。これは連続時間の周波数応答 <InlineMath math="G(i\omega)" />（§6.5）の離散版であり、<InlineMath math="z = e^{sT}" /> によって虚軸 <InlineMath math="s = i\omega" /> が単位円に対応します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「差分方程式と離散システム」を学びました。大切な点を次に整理します。次の第8章では「偏微分方程式への応用」を学びます。
+            </p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

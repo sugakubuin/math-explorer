@@ -149,7 +149,7 @@ export default function LinearizationAndLocalStability() {
                 <BlockMath math="\boldsymbol{\phi}(t) = e^{Jt}\boldsymbol{u}_0 + \int_0^t e^{J(t - s)}\boldsymbol{g}(\boldsymbol{\phi}(s))\,ds" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2">（第3段：評価）<InlineMath math="T" /> を、<InlineMath math="[0, t]" /> 上で <InlineMath math="|\boldsymbol{\phi}| \leq r" /> となる <InlineMath math="t \in [0, \beta)" /> の上限とする（<InlineMath math="|\boldsymbol{u}_0| < r" /> と連続性より <InlineMath math="T > 0" />）。<InlineMath math="0 \leq t < T" /> では</p>
-                <BlockMath math="|\boldsymbol{\phi}(t)| \leq Ce^{-\mu t}|\boldsymbol{u}_0| + \int_0^t Ce^{-\mu(t - s)}\varepsilon|\boldsymbol{\phi}(s)|\,ds" />
+                <BlockMath math="\begin{aligned} |\boldsymbol{\phi}(t)| &\leq Ce^{-\mu t}|\boldsymbol{u}_0| \\ &\quad + \int_0^t Ce^{-\mu(t - s)}\varepsilon|\boldsymbol{\phi}(s)|\,ds \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="w(t) = e^{\mu t}|\boldsymbol{\phi}(t)|" /> とおくと <InlineMath math="\displaystyle w(t) \leq C|\boldsymbol{u}_0| + C\varepsilon\int_0^t w(s)\,ds" /> となり、Lemma 2.3-2 より <InlineMath math="w(t) \leq C|\boldsymbol{u}_0|e^{C\varepsilon t} = C|\boldsymbol{u}_0|e^{\mu t/2}" /> である。よって</p>
                 <BlockMath math="|\boldsymbol{\phi}(t)| \leq C|\boldsymbol{u}_0|e^{-\mu t/2} \leq C\delta_0 = \frac{r}{2} \quad (0 \leq t < T)" />
                 <p className="mt-2">を得る。</p>
@@ -201,6 +201,11 @@ export default function LinearizationAndLocalStability() {
                 <p>平衡点が双曲型であれば、その近くでの非線形系の相図は、線形化方程式の相図を連続的に変形したものと同じ形になることが知られています（ハートマン＝グロブマンの定理）。特に、ヤコビ行列に実部が正の固有値があれば、平衡点は不安定です。これらの一般的な証明はより進んだ微分方程式論で扱います。本書では、不安定性は振り子（Example 7.4-2）のように個別の議論で確かめます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「線形化と局所安定性」の内容を、次にまとめます。続く §7.3 では「リャプノフ関数と安定性」に進みます。
+            </p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

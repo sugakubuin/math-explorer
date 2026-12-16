@@ -80,7 +80,7 @@ export default function GamblersRuin() {
 
             <p className="leading-relaxed">相手の資金が非常に大きい場合は、<InlineMath math="N" /> を大きくした極限を考えます。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.2-1 (無限の資金をもつ相手)">
+            <ContentBox type="corollary" title="Corollary 4.2-1 (無限の資金をもつ相手)">
                 <p>相手が無限の資金をもつとき、破産確率は <InlineMath math="p \leq 1/2" /> なら <InlineMath math="1" /> で、<InlineMath math="p > 1/2" /> なら <InlineMath math="(q/p)^i" /> である。</p>
             </ContentBox>
 

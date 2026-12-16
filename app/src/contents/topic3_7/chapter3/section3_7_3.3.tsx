@@ -173,8 +173,13 @@ export default function VarianceAndCovariance() {
             </p>
 
             <ContentBox type="remark" title={<span>ヒルベルト空間としての <InlineMath math="L^2" /></span>}>
-                <p><InlineMath math="\langle X, Y\rangle = E[XY]" /> とおくと、これは <InlineMath math="L^2" /> 上の内積になり（a.s. で等しい確率変数を同一視する）、<InlineMath math="L^2" /> は完備な内積空間、すなわちヒルベルト空間になります（3-3 測度論 Theorem 4.6-1）。この見方では、標準偏差はノルム <InlineMath math="\|X - E[X]\|" />、相関係数は中心化したベクトルのなす角の余弦です。§5.3 では、条件付き期待値を <InlineMath math="L^2" /> の部分空間への直交射影として捉えます。ヒルベルト空間の一般論は関数解析で学びます。</p>
+                <p><InlineMath math="\langle X, Y\rangle = E[XY]" /> とおくと、これは <InlineMath math="L^2" /> 上の内積になり（a.s. で等しい確率変数を同一視する）、<InlineMath math="L^2" /> は完備な内積空間、すなわちヒルベルト空間になります（3-3 測度論 の Theorem 4.6-1）。この見方では、標準偏差はノルム <InlineMath math="\|X - E[X]\|" />、相関係数は中心化したベクトルのなす角の余弦です。§5.3 では、条件付き期待値を <InlineMath math="L^2" /> の部分空間への直交射影として捉えます。ヒルベルト空間の一般論は関数解析で学びます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「分散・標準偏差・共分散」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「モーメントとモーメント母関数」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

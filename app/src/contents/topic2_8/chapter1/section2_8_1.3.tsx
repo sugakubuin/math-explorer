@@ -139,6 +139,11 @@ export default function AbelianGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「アーベル群（可換群）」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「群の基本的な性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>すべての <InlineMath math="a, b" /> で <InlineMath math="ab = ba" /> となる群をアーベル群（可換群）という。数の群、<InlineMath math="\mathbb{Z}/n\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/n\mathbb{Z})^{\times}" /> はアーベル群である。</li>

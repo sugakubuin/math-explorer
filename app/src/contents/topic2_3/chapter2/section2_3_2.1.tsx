@@ -80,7 +80,7 @@ export default function Section2_3_2_1() {
                             <li><InlineMath math="s" /> は <InlineMath math="A" /> の上界である。（任意の <InlineMath math="x \in A" /> で <InlineMath math="x \le s" />）</li>
                             <li><InlineMath math="s" /> は上界の中で<strong>最小</strong>である。（もし <InlineMath math="M" /> が <InlineMath math="A" /> の上界ならば、必ず <InlineMath math="s \le M" /> となる）</li>
                         </ol>
-                        上限を <InlineMath math="\sup A" /> または <InlineMath math="\sup_{x \in A} x" /> と書く。
+                        上限を <InlineMath math="\sup A" /> または <InlineMath math="\displaystyle \sup_{x \in A} x" /> と書く。
                     </div>
                     <div>
                         <strong>(2) 下限（Infimum）：</strong><br />
@@ -89,7 +89,7 @@ export default function Section2_3_2_1() {
                             <li><InlineMath math="i" /> は <InlineMath math="A" /> の下界である。（任意の <InlineMath math="x \in A" /> で <InlineMath math="i \le x" />）</li>
                             <li><InlineMath math="i" /> は下界の中で<strong>最大</strong>である。（もし <InlineMath math="L" /> が <InlineMath math="A" /> の下界ならば、必ず <InlineMath math="L \le i" /> となる）</li>
                         </ol>
-                        下限を <InlineMath math="\inf A" /> または <InlineMath math="\inf_{x \in A} x" /> と書く。
+                        下限を <InlineMath math="\inf A" /> または <InlineMath math="\displaystyle \inf_{x \in A} x" /> と書く。
                     </div>
                 </div>
             </ContentBox>
@@ -128,6 +128,10 @@ export default function Section2_3_2_1() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 2.1-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title={<span>Example 2.1-3 (<InlineMath math="\varepsilon" /> による特徴づけの利用)</span>}>
                 <p><InlineMath math="A = \{ n/(n+1) \mid n \in \mathbb{N} \}" /> の上限が <InlineMath math="1" /> であることを確かめる。</p>
@@ -199,13 +203,26 @@ export default function Section2_3_2_1() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 2.1-3 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 2.1-4 (和の上限)">
                 <p><InlineMath math="A = \{1 - 1/n\}" />、<InlineMath math="B = \{2 - 1/m\}" /> とすると、Example 2.1-3 と同様に <InlineMath math="\sup A = 1" />、<InlineMath math="\sup B = 2" /> である。したがって、Proposition 2.1-3 により <InlineMath math="\sup(A + B) = \sup\{3 - 1/n - 1/m\} = 3" /> となる。<InlineMath math="A + B" /> のどの元も <InlineMath math="3" /> より真に小さいので、この上限は最大元ではない。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「上限と最大値の違い」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="上限と最大値の違い">
                 <p>上限は、最大値が存在しない集合に対しても定まる点が重要です。たとえば開区間 <InlineMath math="(0, 1)" /> には最大値がありませんが、上限 <InlineMath math="1" /> をもちます。上限が集合に属するとき、それは最大値に一致します。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「上限と下限の定義」を学びました。大切な点を次に整理します。続く §2.2 では「上限公理（完備性公理）」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -7,7 +7,7 @@ import { Fig4_1_2 } from '../figures/Figures';
 export default function MayerVietorisSequence() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">基本群の計算では、空間を2つの開集合の和に分けて、ファン・カンペンの定理で、全体の基本群を求めました。ホモロジーにも、それに対応する計算法があります。マイヤー＝ビートリス完全系列です。空間 <InlineMath math="X" /> が、2つの部分空間 <InlineMath math="A, B" /> の和で、それぞれのホモロジー群と、共通部分のホモロジー群がわかっているとき、<InlineMath math="X" /> のホモロジー群を、完全系列から決定します。本節では、この完全系列を、前章の準備から導き、球面、懸垂、楔和のホモロジー群の計算に使います。</p>
+            <p className="leading-relaxed">基本群の計算では、空間を2つの開集合の和に分けて、ファン・カンペンの定理で、全体の基本群を求めました。ホモロジーにも、それに対応する計算法があります。マイヤー＝ビートリス完全系列です。空間 <InlineMath math="X" /> が、2つの部分空間 <InlineMath math="A, B" /> の和で、それぞれのホモロジー群と、共通部分のホモロジー群がわかっているとき、<InlineMath math="X" /> のホモロジー群を、完全系列から決定します。本節では、この完全系列を、前章の準備から導き、球面、懸垂（けんすい）、楔和のホモロジー群の計算に使います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -101,7 +101,7 @@ export default function MayerVietorisSequence() {
             <p className="leading-relaxed">この命題を、具体的な空間に適用します。</p>
 
             <ContentBox type="example" title="Example 4.1-3 (楔和の例)">
-                <p><InlineMath math="S^1 \vee S^1" /> では、<InlineMath math="\tilde{H}_1 = \mathbb{Z}^2" /> で、他は0である。一般に、<InlineMath math="m" /> 個の <InlineMath math="n" /> 次元球面の楔和 <InlineMath math="\bigvee_m S^n" /> では、<InlineMath math="\tilde{H}_n = \mathbb{Z}^m" /> で、他は0である（Theorem 3.5-3 を使う）。<InlineMath math="S^n \vee S^m" />（<InlineMath math="n \ne m" />）では、<InlineMath math="\tilde{H}_n = \tilde{H}_m = \mathbb{Z}" /> である。</p>
+                <p><InlineMath math="S^1 \vee S^1" /> では、<InlineMath math="\tilde{H}_1 = \mathbb{Z}^2" /> で、他は0である。一般に、<InlineMath math="m" /> 個の <InlineMath math="n" /> 次元球面の楔和 <InlineMath math="\displaystyle \bigvee_m S^n" /> では、<InlineMath math="\tilde{H}_n = \mathbb{Z}^m" /> で、他は0である（Theorem 3.5-3 を使う）。<InlineMath math="S^n \vee S^m" />（<InlineMath math="n \ne m" />）では、<InlineMath math="\tilde{H}_n = \tilde{H}_m = \mathbb{Z}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">以上の計算を踏まえて、基本群の場合との違いを確認します。</p>

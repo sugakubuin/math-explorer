@@ -42,7 +42,7 @@ export default function Exercises4_11_Chapter4() {
                 <ExerciseProblem chapterId="4" number={6}>
                     <p><InlineMath math="K/F" /> をガロア拡大、<InlineMath math="E" /> を <InlineMath math="[E : F] = n" /> の中間体とする。<InlineMath math="\mathrm{Gal}(K/E)" /> が指数 <InlineMath math="n" /> の開部分群であることを示し、<InlineMath math="\mathrm{Gal}(K/F)" /> を剰余類で分割せよ。</p>
                     <ExerciseSolution>
-                        <p>定理により <InlineMath math="\mathrm{Gal}(K/E)" /> は開で指数が <InlineMath math="n" /> である（Theorem 4.4-2）。<InlineMath math="E" /> の <InlineMath math="F" /> 上の埋め込み <InlineMath math="\tau_1, \ldots, \tau_n" /> を延長した <InlineMath math="\sigma_1, \ldots, \sigma_n" /> により、<InlineMath math="\mathrm{Gal}(K/F) = \bigsqcup_i \sigma_i \mathrm{Gal}(K/E)" /> となる。</p>
+                        <p>定理により <InlineMath math="\mathrm{Gal}(K/E)" /> は開で指数が <InlineMath math="n" /> である（Theorem 4.4-2）。<InlineMath math="E" /> の <InlineMath math="F" /> 上の埋め込み <InlineMath math="\tau_1, \ldots, \tau_n" /> を延長した <InlineMath math="\sigma_1, \ldots, \sigma_n" /> により、<InlineMath math="\displaystyle \mathrm{Gal}(K/F) = \bigsqcup_i \sigma_i \mathrm{Gal}(K/E)" /> となる。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="4" number={7}>

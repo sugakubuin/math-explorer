@@ -119,6 +119,11 @@ export default function ClosedSets() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「閉集合の定義と性質」を学びました。大切な点を次に整理します。続く §2.2 では「内部・閉包・境界・導集合」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

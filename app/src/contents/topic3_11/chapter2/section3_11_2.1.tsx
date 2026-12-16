@@ -84,7 +84,7 @@ export default function MultilinearMaps() {
             </ContentBox>
 
             <ContentBox type="example" title={<span>Example 2.1-4 (<InlineMath math="n" /> 重線形写像の例)</span>}>
-                <p>(1) <InlineMath math="n" /> 次正方行列を列ベクトル <InlineMath math="a_1, \ldots, a_n \in K^n" /> の組とみると、行列式 <InlineMath math="(a_1, \ldots, a_n) \mapsto \det(a_1, \ldots, a_n)" /> は <InlineMath math="n" /> 重線形形式である（1-1 Theorem 4.5-2）。</p>
+                <p>(1) <InlineMath math="n" /> 次正方行列を列ベクトル <InlineMath math="a_1, \ldots, a_n \in K^n" /> の組とみると、行列式 <InlineMath math="(a_1, \ldots, a_n) \mapsto \det(a_1, \ldots, a_n)" /> は <InlineMath math="n" /> 重線形形式である（1-1 線形代数学I の Theorem 4.5-2）。</p>
                 <p className="mt-2">(2) スカラー三重積 <InlineMath math="(u, v, w) \mapsto u \cdot (v \times w)" /> は <InlineMath math="\mathbb{R}^3" /> 上の <InlineMath math="3" /> 重線形形式である。<InlineMath math="u" /> については内積の線形性、<InlineMath math="v, w" /> についてはクロス積の双線形性（Example 2.1-1）と内積の線形性から従う。たとえば <InlineMath math="e_1 \cdot (e_2 \times e_3) = e_1 \cdot e_1 = 1" /> である。</p>
             </ContentBox>
 
@@ -128,6 +128,11 @@ export default function MultilinearMaps() {
             <ContentBox type="remark" title="双線形写像と線形写像の違い">
                 <p><InlineMath math="\dim V = m" />、<InlineMath math="\dim W = n" /> とします。直積 <InlineMath math="V \times W" /> は次元 <InlineMath math="m + n" /> のベクトル空間で、その上の線形形式は <InlineMath math="m + n" /> 個の値で決まります。一方、双線形形式を決めるには <InlineMath math="mn" /> 個の値 <InlineMath math="B(e_i, f_j)" /> が必要です（Theorem 2.1-1）。つまり双線形形式は <InlineMath math="V \times W" /> 上の線形形式ではなく、「次元 <InlineMath math="mn" /> の別の空間」上の線形形式とみなすのが自然です。この空間がテンソル積 <InlineMath math="V \otimes W" /> であり、§2.2 で普遍性によって定義します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「多重線形写像の定義」を学びました。大切な点を次に整理します。続く §2.2 では「テンソル積の普遍性」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

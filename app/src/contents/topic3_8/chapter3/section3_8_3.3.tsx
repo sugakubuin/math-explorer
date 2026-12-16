@@ -135,6 +135,11 @@ export default function SylowTheorems() {
                 <p>この定理は、ノルウェーの数学者シロー（1872 年）が置換群について証明しました。コーシーの定理の大幅な一般化であり、有限群をその素因数ごとの「<InlineMath math="p" /> 部分」に分けて調べる道を開きました。ここで紹介した存在定理の証明は、ヴィーラント（1959 年）による、部分集合全体への作用を使うものです。第二・第三定理の証明は、<InlineMath math="p" />-群を剰余類やシロー部分群の集合に作用させ、不動点を <InlineMath math="p" /> を法として数えるという、第 1 章の考え方をそのまま使っています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「シローの定理（第一・第二・第三）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「有限群の分類への応用」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>シローの第一定理：シロー <InlineMath math="p" />-部分群は存在する。証明は <InlineMath math="p^k" /> 元部分集合への作用と <InlineMath math="\binom{p^km}{p^k} \equiv m \pmod p" /> による。</li>

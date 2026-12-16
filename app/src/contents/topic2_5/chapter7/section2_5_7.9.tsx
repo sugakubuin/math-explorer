@@ -219,6 +219,11 @@ export default function ParacompactnessAndPartitionOfUnity() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「パラコンパクト性と1の分割」について見てきました。最後に、要点をまとめておきます。次の第8章では「連結性」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.9 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

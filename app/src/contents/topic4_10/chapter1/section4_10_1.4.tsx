@@ -53,7 +53,7 @@ export default function TransversalityTheorem() {
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">この補題を用いて、写像 <InlineMath math="f" /> の摂動の族を構成し、横断性定理を得ます。</p>
+            <p className="leading-relaxed">この補題を用いて、写像 <InlineMath math="f" /> の摂動（せつどう）の族を構成し、横断性定理を得ます。</p>
 
             <ContentBox type="theorem" title="Theorem 1.4-2 (横断性定理)">
                 <p><InlineMath math="M" /> を境界のないコンパクトな多様体、<InlineMath math="N" /> を境界のない多様体、<InlineMath math="W \subset N" /> を部分多様体とし、<InlineMath math="f : M \to N" /> を滑らかな写像とする。このとき、ある開球 <InlineMath math="B \subset \mathbb{R}^k" /> と、滑らかな写像 <InlineMath math="F : M \times B \to N" /> で、次を満たすものがある。</p>

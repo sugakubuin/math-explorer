@@ -89,6 +89,11 @@ export default function BerryEsseenTheorem() {
                 <p>と近似されます（<InlineMath math="\phi" /> は標準正規分布の密度）。これを<b>エッジワース展開</b>といい、Example 9.2-3 の誤差項 <InlineMath math="-it^3/(3\sqrt{n})" /> に対応しています。指数分布では <InlineMath math="\kappa_3 = 2" /> なので、<InlineMath math="x = 0" /> での補正は <InlineMath math="\phi(0)/30 \approx 0.0133" /> となり、Example 9.4-2 の実際の誤差とよく一致します。格子分布では、連続性補正にあたる別の補正項も必要です。エッジワース展開やブートストラップによる精度の改善は、数理統計学で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「収束の速さとベリー＝エセーン定理」の内容を、次にまとめます。
+            </p>
+
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ベリー＝エセーンの定理：3 次の絶対モーメントが有限なら、分布関数の誤差は <InlineMath math="C\rho/(\sigma^3\sqrt{n})" /> 以下である（<InlineMath math="C \le 0.4748" />）。</li>

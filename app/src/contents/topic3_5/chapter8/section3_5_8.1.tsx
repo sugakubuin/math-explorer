@@ -113,6 +113,11 @@ export default function HarmonicFunctionsIntro() {
                 <p><InlineMath math="n" /> 次元でも、調和関数は <InlineMath math="C^\infty" /> 級です（Corollary 8.2-1）。さらに実解析的であることも知られています。これは、波動方程式の解が初期値の角をそのまま運び、滑らかになるとは限らないこと（§6.2）と対照的です。方程式が <InlineMath math="C^2" /> 級を仮定するだけで解が自動的に滑らかになる性質は、楕円型方程式の特徴であり、§9.2 で弱解に対して一般化されます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「調和関数の定義と基本的性質」の内容を、次にまとめます。続く §8.2 では「平均値定理と最大値原理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\Delta u = 0" /> を満たす <InlineMath math="C^2" /> 関数を調和関数という。</li>

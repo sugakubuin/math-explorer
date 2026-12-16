@@ -103,6 +103,11 @@ export default function SectionSpheresAndDimensions() {
                 <p>Theorem 5.1-2 の証明では、1 点を除いた空間の基本群が決め手でした。<InlineMath math="\mathbb{R}^3" /> と <InlineMath math="\mathbb{R}^4" /> のように、1 点を除いても基本群がともに自明となるものは、この方法では区別できません。これらを区別するには、高次ホモトピー群 <InlineMath math="\pi_n" /> やホモロジー群が必要になります（<InlineMath math="\pi_n(S^n) \cong \mathbb{Z}" />、<InlineMath math="n \geqq 2" />）。基本群は、「1 次元の穴」を検出する不変量であると言えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「高次元球面の基本群」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「トーラスと射影空間」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>原点を除いた <InlineMath math="\mathbb{R}^n" /> は <InlineMath math="S^{n-1}" /> とホモトピー同値である（Lemma 5.1-1）。</li>

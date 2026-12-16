@@ -218,6 +218,11 @@ export default function OrthogonalityAndComplements() {
             <ContentBox type="remark" title="直交の考え方の広がり">
                 <p>内積が定義されていれば、数ベクトルに限らず関数のような抽象的なベクトルについても直交性を考えられます。たとえば区間 <InlineMath math="[-\pi,\pi]" /> 上の連続関数に内積 <InlineMath math="\displaystyle \langle f,g\rangle=\int_{-\pi}^{\pi}f(x)g(x)\,dx" /> を入れると、<InlineMath math="\sin x" /> と <InlineMath math="\cos x" /> は直交します。直交分解の考え方は、ベクトルを「互いに干渉しない成分」に分けて扱うための方法として、フーリエ級数など多くの場面で用いられます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「直交性と直交補空間」について見てきました。最後に、要点をまとめておきます。次の §8.5 では「射影作用素の理論」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

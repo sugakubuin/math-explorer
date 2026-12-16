@@ -126,6 +126,11 @@ export default function LinearDiophantineEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「1次不定方程式の解全体」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「拡張ユークリッド法のアルゴリズム」を扱います。
+            </p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>整数解を求める方程式 <InlineMath math="ax + by = c" /> を1次不定方程式という。</li>

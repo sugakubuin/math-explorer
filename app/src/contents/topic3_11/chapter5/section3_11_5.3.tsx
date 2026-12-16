@@ -162,6 +162,11 @@ export default function SectionGramDeterminant() {
                 <p>パラメータ表示された曲面 <InlineMath math="p(u, v)" /> の面積は <InlineMath math="\displaystyle \iint \sqrt{EG - F^2}\, du\, dv" /> で計算されます（ベクトル解析）。ここで <InlineMath math="E = \langle p_u, p_u \rangle" />、<InlineMath math="F = \langle p_u, p_v \rangle" />、<InlineMath math="G = \langle p_v, p_v \rangle" /> であり、<InlineMath math="EG - F^2" /> は接ベクトル <InlineMath math="p_u, p_v" /> のグラム行列式です。つまり、微小な平行四辺形の面積 <InlineMath math="\mathrm{vol}_2(p_u, p_v)" /> を足し合わせています。同様に、リーマン多様体の体積要素 <InlineMath math="\sqrt{\det g}\, dx^1 \wedge \cdots \wedge dx^n" /> は、Theorem 5.3-2 の後半を各点の接空間に適用したものです（微分幾何）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「内積空間の体積」について見てきました。最後に、要点をまとめておきます。次の第6章では「テンソルとしての行列と縮約」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>向き付けられた内積空間には、正の正規直交基底で値 <InlineMath math="1" /> をとる計量体積形式 <InlineMath math="\Omega_g = e^1 \wedge \cdots \wedge e^n" /> がただ一つある。</li>

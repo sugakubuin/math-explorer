@@ -113,6 +113,11 @@ export default function DensitySeparability() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「稠密性と可分性」の内容を、次にまとめます。続く §2.4 では「近傍と近傍系の定義」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -103,6 +103,11 @@ export default function SectionKnotGroup() {
                 <p>結び目群は強力な不変量ですが、完全ではありません。例えば、右手系と左手系の三つ葉結び目は、鏡像の関係にあり、同値でない（向きの保存を要求する場合）にもかかわらず、結び目群は同型です。また、結び目群の計算には、結び目の図式から読み取るウィルティンガー表示を用います。結び目群から、アレクサンダー多項式などのさらに精密な不変量が得られ、またジョーンズ多項式のように、基本群とは別の発想の不変量も知られています。これらは、結び目理論として独立した分野をなします。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「結び目群（概要）」の内容を、次にまとめます。次の第6章では「被覆空間」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>結び目 <InlineMath math="K \subset S^3" /> の補空間の基本群を結び目群という（Definition 5.4-2）。</li>

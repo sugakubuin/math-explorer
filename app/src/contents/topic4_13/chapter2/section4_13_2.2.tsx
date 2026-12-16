@@ -51,7 +51,7 @@ export default function StrongNullstellensatz() {
 
             <p className="leading-relaxed">強形を使うと、2 つの方程式系の零点集合の包含関係を、イデアルの根基の包含で判定できます。図形の比較が、環の計算の問題になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (包含の判定)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (包含の判定)">
                 <p>イデアル <InlineMath math="I" />、<InlineMath math="J" /> に対して、<InlineMath math="V(I) \subset V(J)" /> と <InlineMath math="J \subset \sqrt{I}" /> は同値である。特に <InlineMath math="V(I) = V(J)" /> と <InlineMath math="\sqrt{I} = \sqrt{J}" /> は同値である。</p>
             </ContentBox>
 
@@ -74,7 +74,7 @@ export default function StrongNullstellensatz() {
 
             <p className="leading-relaxed">根基に入るかどうかを、冪を 1 つずつ試して調べるのは効率がよくありません。強形の証明で使った変数の追加を使うと、イデアルが <InlineMath math="1" /> を含むかどうかという 1 回の判定に置き換えられます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-2 (根基の所属)">
+            <ContentBox type="corollary" title="Corollary 2.2-2 (根基の所属)">
                 <p><InlineMath math="f \in \sqrt{J}" /> と、<InlineMath math="J + (1 - t f) = (1)" />（<InlineMath math="k[x, t]" /> において）は同値である。</p>
             </ContentBox>
 

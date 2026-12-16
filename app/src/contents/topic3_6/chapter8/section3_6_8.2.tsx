@@ -115,6 +115,11 @@ export default function EulerLagrangeEquationsForMultipleVariables() {
                 <p>空間内の閉曲線を与えたとき、それを境界とする面積最小の曲面は存在するか、という問題を<b>プラトー問題</b>といいます。針金の枠を石けん水に浸すと膜が張ることを実験で調べたプラトーにちなんだ名前です。この問題は 1930 年ごろに、ダグラスとラドーによって独立に解決されました。ダグラスはこの業績により、1936 年に第 1 回のフィールズ賞を受賞しました。極小曲面の幾何学は、微分幾何で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「多変数オイラー＝ラグランジュ方程式」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「弱定式化の動機」を扱います。
+            </p>
+
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>多変数の基本補題と部分積分から、E-L 方程式 <InlineMath math="F_u - \sum\partial_{x_i}F_{p_i} = 0" /> が得られる。</li>

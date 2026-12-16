@@ -18,7 +18,7 @@ export default function AxiomaticSetTheory() {
                 ZF公理系は、ゼロから順に「安全な集合」を構築していくためのマニュアルのようなものです。ここではその主要なものを直感的な言葉で紹介します（現代の数理論理学ではすべて厳密な一階述語論理の言語によって記述されます）。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-1 (外延の公理：Axiom of Extensionality)">
+            <ContentBox type="axiom" title="Axiom 1.6-1 (外延の公理：Axiom of Extensionality)">
                 <p>
                     「2つの集合が全く同じ要素（元）を持っているならば、それらは同一の集合である。」
                 </p>
@@ -29,7 +29,7 @@ export default function AxiomaticSetTheory() {
                 外延の公理は、集合が元によって決まることを保証します。集合にとって重要なのは「中身が何か」だけであり、どのような条件で集められたかや、元を並べる順序は関係ありません。次に、そもそも集合が1つも存在しなければ議論が始まらないので、最初の集合として空集合の存在を要請します。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-2 (空集合の公理：Axiom of Empty Set)">
+            <ContentBox type="axiom" title="Axiom 1.6-2 (空集合の公理：Axiom of Empty Set)">
                 <p>
                     「元を持たない集合が存在する。」
                 </p>
@@ -39,7 +39,7 @@ export default function AxiomaticSetTheory() {
                 この公理が、すべての集合の構成の出発点となる「最初の無（ゼロ）」、すなわち空集合 <InlineMath math="\emptyset" /> の存在を保証します。しかし、空集合だけでは新しい集合を作る手段がありません。そこで、すでにある集合から新しい集合を作る公理を順に導入します。まず、2つの集合を元とする集合を作る対の公理です。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-3 (対の公理：Axiom of Pairing)">
+            <ContentBox type="axiom" title="Axiom 1.6-3 (対の公理：Axiom of Pairing)">
                 <p>
                     「任意の2つの元 <InlineMath math="a, b" /> に対して、その両方のみを要素とする新しい集合 <InlineMath math="\{a, b\}" /> が存在する。」
                 </p>
@@ -53,7 +53,7 @@ export default function AxiomaticSetTheory() {
                 対の公理で集められる元は2個までです。もっと多くの元を一度に集めるための操作が、次の和集合の公理です。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-4 (和集合の公理：Axiom of Union)">
+            <ContentBox type="axiom" title="Axiom 1.6-4 (和集合の公理：Axiom of Union)">
                 <p>
                     「任意の集合の族 <InlineMath math="\mathcal{F}" /> に対して、<InlineMath math="\mathcal{F}" /> のいずれかの元に属するもの全体を集めた集合が存在する。」
                 </p>
@@ -70,7 +70,7 @@ export default function AxiomaticSetTheory() {
                 ここまでの公理は、小さな集合を組み合わせるものでした。次は、ある集合のすべての部分集合を1つの集合としてまとめる公理です。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-5 (べき集合の公理：Axiom of Power Set)">
+            <ContentBox type="axiom" title="Axiom 1.6-5 (べき集合の公理：Axiom of Power Set)">
                 <p>
                     「どのような集合 <InlineMath math="A" /> に対しても、その<span className="font-bold">すべての部分集合</span>を集めた集合 <InlineMath math="\mathcal{P}(A)" /> が存在する。」
                 </p>
@@ -88,7 +88,7 @@ export default function AxiomaticSetTheory() {
                 ここからの2つの公理は、§1.5 で見たラッセルのパラドックスを避けるための要になります。まず、条件を満たす元を集める範囲を、すでにある集合の中に限定する分出公理です。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-6 (分出公理：Axiom of Separation / Specification)">
+            <ContentBox type="axiom" title="Axiom 1.6-6 (分出公理：Axiom of Separation / Specification)">
                 <p>
                     「任意の集合 <InlineMath math="A" /> と、任意の条件（論理式） <InlineMath math="P(x)" /> が与えられたとき、<strong><InlineMath math="A" /> の元であって、かつ <InlineMath math="P(x)" /> を満たすもの全体の集合</strong>が存在する。」
                 </p>
@@ -107,7 +107,7 @@ export default function AxiomaticSetTheory() {
                 分出公理によって、「すべての集合の集合」のような巨大すぎる集まりは排除されました。さらに、自分自身を元とするような奇妙な集合も、次の公理で排除します。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-7 (正則性公理：Axiom of Regularity / Foundation)">
+            <ContentBox type="axiom" title="Axiom 1.6-7 (正則性公理：Axiom of Regularity / Foundation)">
                 <p>
                     「すべての空でない集合 <InlineMath math="A" /> は、自分自身と互いに素な要素を少なくとも1つ持つ。」
                 </p>
@@ -144,7 +144,7 @@ export default function AxiomaticSetTheory() {
                 これまでの公理だけだと「有限個の要素を持つ集合」しか作れません。<InlineMath math="\mathbb{N}, \mathbb{Z}, \mathbb{R}" /> などを現代数学で扱うためには、「無限」を実体ある一つの一塊（実無限）として取り扱う公理が必要です。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-8 (無限公理：Axiom of Infinity)">
+            <ContentBox type="axiom" title="Axiom 1.6-8 (無限公理：Axiom of Infinity)">
                 <p>
                     「空集合を要素として含み、さらに <InlineMath math="x" /> が要素なら必ず <InlineMath math="x \cup \{x\}" /> も要素であるような、無限に続く集合が存在する。」
                 </p>
@@ -161,7 +161,7 @@ export default function AxiomaticSetTheory() {
                 ここまでの公理で、有限集合や自然数全体のような無限集合を扱えるようになりました。最後に、写像による像を再び集合として認める、強力な置換公理を導入します。
             </p>
 
-            <ContentBox type="axiom" title="Axiom 1.5-9 (置換公理：Axiom of Replacement)">
+            <ContentBox type="axiom" title="Axiom 1.6-9 (置換公理：Axiom of Replacement)">
                 <p>
                     「集合を関数（一意な対応）で写した先の『元であること』の集まりも、また集合となる。」
                 </p>
@@ -187,6 +187,11 @@ export default function AxiomaticSetTheory() {
                     解析学や代数学、位相空間論における主要な強力な定理（すべてのベクトル空間は基底を持つ、チコノフの定理、ハーン＝バナッハの定理など）は、この ZFC （特に C の力）を前提として証明されています。これ以降の章では、暗黙にこの ZFC 公理系の世界で数学をしているものとして進めます。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「公理的集合論の概観（ZF公理系）」を学びました。大切な点を次に整理します。次の第2章では「写像」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§1.6 のまとめ">

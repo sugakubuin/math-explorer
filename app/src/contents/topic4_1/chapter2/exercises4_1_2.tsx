@@ -89,7 +89,7 @@ export default function Exercises4_1_Chapter2() {
                 <ExerciseProblem chapterId="2" number={10}>
                     <p>無限次元バナッハ空間 <InlineMath math="X" /> の閉部分空間の増加列 <InlineMath math="M_1 \subset M_2 \subset \cdots" /> が <InlineMath math="\displaystyle X = \bigcup_n M_n" /> を満たすならば、ある <InlineMath math="n" /> で <InlineMath math="M_n = X" /> となることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="X" /> は完備距離空間なので、ベールのカテゴリー定理（2-5 位相空間論 Theorem 10.6-1）より、内点をもたない閉集合の可算和にはならない。<InlineMath math="\displaystyle X = \bigcup_n M_n" /> で各 <InlineMath math="M_n" /> は閉なので、ある <InlineMath math="M_n" /> は内点をもつ。内点をもつ部分空間は全体に一致する（Proposition 1.3-3 (2)）。したがって <InlineMath math="M_n = X" /> である。</p>
+                        <p><InlineMath math="X" /> は完備距離空間なので、ベールのカテゴリー定理（2-5 位相空間論 の Theorem 10.6-1）より、内点をもたない閉集合の可算和にはならない。<InlineMath math="\displaystyle X = \bigcup_n M_n" /> で各 <InlineMath math="M_n" /> は閉なので、ある <InlineMath math="M_n" /> は内点をもつ。内点をもつ部分空間は全体に一致する（Proposition 1.3-3 (2)）。したがって <InlineMath math="M_n = X" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

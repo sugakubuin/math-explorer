@@ -65,7 +65,7 @@ export default function LpDensity() {
                 <p><b>Step 1（コンパクト集合と開集合）</b>：正則性（Theorem 1.4-2）より、閉集合 <InlineMath math="F \subset A" /> と開集合 <InlineMath math="U \supset A" /> で <InlineMath math="\lambda(U \setminus F) < \varepsilon/2" /> となるものがある。<InlineMath math="\lambda(F) < \infty" /> なので、測度の連続性より <InlineMath math="\lambda(F \setminus [-n, n]) < \varepsilon/2" /> となる <InlineMath math="n" /> がある。<InlineMath math="K = F \cap [-n, n]" /> はコンパクトで、<InlineMath math="U_0 = U \cap (-n - 1, n + 1)" /> は <InlineMath math="K" /> を含む有界な開集合であり、</p>
                 <BlockMath math="\lambda(U_0 \setminus K) \le \lambda(U \setminus F) + \lambda(F \setminus [-n, n]) < \varepsilon" />
                 <p>である。</p>
-                <p><b>Step 2（連続関数の構成）</b>：<InlineMath math="d(x, S) = \inf_{y \in S} |x - y|" /> は <InlineMath math="x" /> の連続関数である。<InlineMath math="K" /> はコンパクト、<InlineMath math="U_0^c" /> は閉集合で互いに素なので、すべての <InlineMath math="x" /> で <InlineMath math="d(x, K) + d(x, U_0^c) > 0" /> である。</p>
+                <p><b>Step 2（連続関数の構成）</b>：<InlineMath math="\displaystyle d(x, S) = \inf_{y \in S} |x - y|" /> は <InlineMath math="x" /> の連続関数である。<InlineMath math="K" /> はコンパクト、<InlineMath math="U_0^c" /> は閉集合で互いに素なので、すべての <InlineMath math="x" /> で <InlineMath math="d(x, K) + d(x, U_0^c) > 0" /> である。</p>
                 <BlockMath math="g(x) = \frac{d(x, U_0^c)}{d(x, K) + d(x, U_0^c)}" />
                 <p>とおくと、<InlineMath math="g" /> は連続で <InlineMath math="0 \le g \le 1" />、<InlineMath math="K" /> 上で <InlineMath math="1" />、<InlineMath math="U_0" /> の外で <InlineMath math="0" /> である。台は <InlineMath math="[-n - 1, n + 1]" /> に含まれるので、<InlineMath math="g \in C_c(\mathbb{R})" /> である。</p>
                 <p><b>Step 3（誤差の評価）</b>：<InlineMath math="\mathbf{1}_A" /> と <InlineMath math="g" /> は <InlineMath math="K" /> 上ではともに <InlineMath math="1" />、<InlineMath math="U_0" /> の外ではともに <InlineMath math="0" /> なので、<InlineMath math="|\mathbf{1}_A - g| \le \mathbf{1}_{U_0 \setminus K}" /> である。よって</p>
@@ -106,7 +106,7 @@ export default function LpDensity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b><InlineMath math="g \in C_c(\mathbb{R})" /> の場合</b>：<InlineMath math="\operatorname{supp} g \subset [-R, R]" /> とする。<InlineMath math="g" /> は一様連続なので、<InlineMath math="h \to 0" /> で <InlineMath math="\omega(h) = \sup_x |g(x + h) - g(x)| \to 0" /> である。<InlineMath math="|h| \le 1" /> のとき <InlineMath math="g_h - g" /> は <InlineMath math="[-R - 1, R + 1]" /> の外で <InlineMath math="0" /> なので</p>
+                <p><b><InlineMath math="g \in C_c(\mathbb{R})" /> の場合</b>：<InlineMath math="\operatorname{supp} g \subset [-R, R]" /> とする。<InlineMath math="g" /> は一様連続なので、<InlineMath math="h \to 0" /> で <InlineMath math="\displaystyle \omega(h) = \sup_x |g(x + h) - g(x)| \to 0" /> である。<InlineMath math="|h| \le 1" /> のとき <InlineMath math="g_h - g" /> は <InlineMath math="[-R - 1, R + 1]" /> の外で <InlineMath math="0" /> なので</p>
                 <BlockMath math="\|g_h - g\|_p \le \omega(h)\,(2R + 2)^{1/p} \to 0" />
                 <p>である。</p>
                 <p><b>一般の場合</b>：<InlineMath math="\varepsilon > 0" /> とし、Theorem 4.5-2 より <InlineMath math="\|f - g\|_p < \varepsilon/3" /> となる <InlineMath math="g \in C_c(\mathbb{R})" /> をとる。平行移動不変性より <InlineMath math="\|f_h - g_h\|_p = \|f - g\|_p" /> なので、ミンコフスキーの不等式より</p>
@@ -134,6 +134,11 @@ export default function LpDensity() {
             <ContentBox type="remark" title="稠密論法">
                 <p>Corollary 4.5-1 の証明は、(i) 扱いやすい関数（連続関数）で主張を示し、(ii) 一般の関数を扱いやすい関数で近似し、(iii) 主張に現れる量がノルムについて連続であることを使って誤差を抑える、という3段階からなります。これを<b>稠密論法</b>と呼ぶことがあります。フーリエ変換の性質、畳み込みによる近似、リーマン＝ルベーグの補題など、多くの結果がこの型で証明されます（フーリエ解析）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「稠密性」の内容を、次にまとめます。続く §4.6 では「ヒルベルト空間としての<InlineMath math="L^2" />」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

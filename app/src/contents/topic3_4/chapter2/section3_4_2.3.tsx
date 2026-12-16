@@ -140,6 +140,11 @@ export default function FourierSeriesCalculus() {
                 <p>Theorem 2.3-3 と Proposition 2.3-1 を合わせると、「<InlineMath math="C^\infty" /> 級であること」と「係数が任意の多項式より速く減衰すること」は同値です。さらに強く、係数がある <InlineMath math="0 < r < 1" /> について <InlineMath math="|c_n| \le Cr^{|n|}" /> と指数的に減衰することは、<InlineMath math="f" /> が実解析的である（ある帯領域 <InlineMath math="|\mathrm{Im}\,z| < \rho" /> 上の正則関数に延長できる）ことと同値であることが知られています。滑らかさの程度が、係数の減衰の速さとして段階的に読み取れるわけです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「フーリエ級数の微分と積分」の内容を、次にまとめます。続く §2.4 では「多次元フーリエ級数」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="L^2" /> 関数のフーリエ級数は、各点収束しなくても任意の区間で項別積分でき、収束は区間について一様である。</li>

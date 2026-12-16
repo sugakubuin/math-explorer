@@ -140,6 +140,11 @@ export default function LinftySpaceDefinition() {
                 <p>連続関数 <InlineMath math="f" /> が区間上で定義されていれば、正の測度の開集合はどの点の近くにもあるので、<InlineMath math="\|f\|_\infty" /> は普通の上限 <InlineMath math="\sup |f|" />（一様ノルム）に一致します。つまり、連続関数の空間に一様ノルムを入れたものは <InlineMath math="L^\infty" /> の部分空間です。ただし <InlineMath math="L^\infty" /> は連続関数よりはるかに大きく、§4.5 で見るように、連続関数は <InlineMath math="L^\infty" /> の中で稠密ではありません。また、<InlineMath math="L^p" />（<InlineMath math="1 \le p < \infty" />）とは異なり、<InlineMath math="L^\infty" /> は可分でないことが知られています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「本質的上限と<InlineMath math="L^{\infty}" />空間」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「主要な不等式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>零集合を除いた上限を本質的上限 <InlineMath math="\|f\|_\infty" /> といい、<InlineMath math="|f| \le \|f\|_\infty" /> a.e. が成り立つ。</li>

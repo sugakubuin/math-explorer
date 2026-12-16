@@ -14,7 +14,7 @@ export default function BorelCantelliLemmas() {
             <h2 className="text-2xl font-bold mt-8 mb-6">第 1 補題</h2>
 
             <p className="leading-relaxed">
-                確率の和が有限なら、事象はほとんど確実に有限回しか起こりません。§6.1 の Theorem 6.1-2 の証明で使った議論を、独立した補題として述べます。
+                確率の和が有限なら、事象はほとんど確実に有限回しか起こりません。Theorem 6.1-2 の証明で使った議論を、独立した補題として述べます。
             </p>
 
             <ContentBox type="lemma" title="Lemma 8.1-1 (ボレル＝カンテリの第 1 補題)">
@@ -117,6 +117,11 @@ export default function BorelCantelliLemmas() {
             <ContentBox type="remark" title="コルモゴロフの 0-1 法則">
                 <p>独立な確率変数列 <InlineMath math="X_1, X_2, \ldots" /> について、有限個の <InlineMath math="X_n" /> の値を変えても起こるかどうかが変わらない事象を末尾事象といいます。「<InlineMath math="X_n = n" /> が無限回起こる」や「<InlineMath math="\bar{X}_n" /> が収束する」は末尾事象です。コルモゴロフの 0-1 法則によれば、独立列の末尾事象の確率は 0 か 1 のどちらかです。ボレル＝カンテリの補題は、その確率が 0 と 1 のどちらであるかを判定する具体的な基準とみることができます。0-1 法則の証明はより進んだ確率論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「ボレル＝カンテリの補題」の内容を、次にまとめます。続く §8.2 では「弱大数の法則」に進みます。
+            </p>
 
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

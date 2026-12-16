@@ -151,6 +151,11 @@ export default function PrimeDefinitionAndBasicProperties() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「素数の定義と基本性質」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「算術の基本定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="2" /> 以上で正の約数が <InlineMath math="1" /> と自分だけの整数を素数、<InlineMath math="2" /> 以上で素数でない整数を合成数という。</li>

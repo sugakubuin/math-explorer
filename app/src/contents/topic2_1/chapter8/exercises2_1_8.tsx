@@ -87,7 +87,7 @@ export default function Exercises2_1_Chapter8() {
                     <p className="mt-2">(2) <InlineMath math="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \frac{1}{4}\left(\|\boldsymbol{x} + \boldsymbol{y}\|^2 - \|\boldsymbol{x} - \boldsymbol{y}\|^2\right)" /></p>
                     <ExerciseSolution>
                         <p>内積の線形性と対称性（Definition 8.1-1）、およびノルムの定義（Definition 8.2-1）より</p>
-                        <BlockMath math="\|\boldsymbol{x} \pm \boldsymbol{y}\|^2 = \langle \boldsymbol{x} \pm \boldsymbol{y}, \boldsymbol{x} \pm \boldsymbol{y} \rangle = \|\boldsymbol{x}\|^2 \pm 2\langle \boldsymbol{x}, \boldsymbol{y} \rangle + \|\boldsymbol{y}\|^2" />
+                        <BlockMath math="\begin{aligned} \|\boldsymbol{x} \pm \boldsymbol{y}\|^2 &= \langle \boldsymbol{x} \pm \boldsymbol{y}, \boldsymbol{x} \pm \boldsymbol{y} \rangle \\ &= \|\boldsymbol{x}\|^2 \pm 2\langle \boldsymbol{x}, \boldsymbol{y} \rangle + \|\boldsymbol{y}\|^2 \end{aligned}" />
                         <p className="mt-2">である（複号同順）。</p>
                         <p className="mt-4">(1) 2 式を足すと、<InlineMath math="\pm 2\langle \boldsymbol{x}, \boldsymbol{y} \rangle" /> が打ち消し合い、右辺を得る。</p>
                         <p className="mt-4">(2) 2 式を引くと <InlineMath math="\|\boldsymbol{x} + \boldsymbol{y}\|^2 - \|\boldsymbol{x} - \boldsymbol{y}\|^2 = 4\langle \boldsymbol{x}, \boldsymbol{y} \rangle" /> であり、両辺を <InlineMath math="4" /> で割ればよい。</p>

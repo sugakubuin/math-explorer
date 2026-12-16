@@ -22,7 +22,7 @@ export default function BoundedVariation() {
             <ContentBox type="definition" title="Definition 6.1-1 (全変動と有界変動関数)">
                 <p><InlineMath math="f : [a, b] \to \mathbb{R}" /> と分割 <InlineMath math="P : a = x_0 < \dots < x_n = b" /> について</p>
                 <BlockMath math="V(f, P) = \sum_{i=1}^n |f(x_i) - f(x_{i-1})|" />
-                <p>とおき、すべての分割についての上限 <InlineMath math="V_a^b(f) = \sup_P V(f, P)" /> を <InlineMath math="f" /> の <InlineMath math="[a, b]" /> 上の<b>全変動（total variation）</b>という。<InlineMath math="V_a^b(f) < \infty" /> のとき、<InlineMath math="f" /> を<b>有界変動関数（BV 関数、function of bounded variation）</b>という。<InlineMath math="[a, b]" /> 上の有界変動関数全体を <InlineMath math="BV([a, b])" /> と書く。</p>
+                <p>とおき、すべての分割についての上限 <InlineMath math="\displaystyle V_a^b(f) = \sup_P V(f, P)" /> を <InlineMath math="f" /> の <InlineMath math="[a, b]" /> 上の<b>全変動（total variation）</b>という。<InlineMath math="V_a^b(f) < \infty" /> のとき、<InlineMath math="f" /> を<b>有界変動関数（BV 関数、function of bounded variation）</b>という。<InlineMath math="[a, b]" /> 上の有界変動関数全体を <InlineMath math="BV([a, b])" /> と書く。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-1 (全変動の計算)">
@@ -141,6 +141,11 @@ export default function BoundedVariation() {
             <ContentBox type="remark" title="全変動と曲線の長さ">
                 <p>平面曲線 <InlineMath math="\gamma(t) = (x(t), y(t))" />（<InlineMath math="a \le t \le b" />）の長さは、分割点を結ぶ折れ線の長さ <InlineMath math="\sum |\gamma(t_i) - \gamma(t_{i-1})|" /> の上限として定義されます。<InlineMath math="\max\{|u|, |v|\} \le \sqrt{u^2 + v^2} \le |u| + |v|" /> から、曲線の長さが有限であることは <InlineMath math="x(t)" /> と <InlineMath math="y(t)" /> がともに有界変動であることと同値です。特に関数 <InlineMath math="f" /> のグラフ <InlineMath math="(t, f(t))" /> の長さが有限であることは、<InlineMath math="f" /> が有界変動であることと同値です。Example 6.1-2 の関数のグラフは、連続な曲線でありながら長さが無限大です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「有界変動関数」を学びました。大切な点を次に整理します。続く §6.2 では「絶対連続関数」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

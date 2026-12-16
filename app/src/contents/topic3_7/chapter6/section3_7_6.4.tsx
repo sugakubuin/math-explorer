@@ -28,7 +28,7 @@ export default function ConvergenceInDistribution() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.4-2 (一様乱数の最大値の極限分布)">
-                <p><InlineMath math="U_1, \ldots, U_n" /> を <InlineMath math="U(0, 1)" /> の i.i.d. 列、<InlineMath math="M_n = \max_i U_i" />、<InlineMath math="Y_n = n(1 - M_n)" /> とする。<InlineMath math="P(M_n \le x) = x^n" />（<InlineMath math="0 \le x \le 1" />）なので、<InlineMath math="0 \le y \le n" /> について</p>
+                <p><InlineMath math="U_1, \ldots, U_n" /> を <InlineMath math="U(0, 1)" /> の i.i.d. 列、<InlineMath math="\displaystyle M_n = \max_i U_i" />、<InlineMath math="Y_n = n(1 - M_n)" /> とする。<InlineMath math="P(M_n \le x) = x^n" />（<InlineMath math="0 \le x \le 1" />）なので、<InlineMath math="0 \le y \le n" /> について</p>
                 <BlockMath math="P(Y_n > y) = P\Big(M_n < 1 - \frac{y}{n}\Big) = \Big(1 - \frac{y}{n}\Big)^n \to e^{-y}" />
                 <p>である。<InlineMath math="y < 0" /> では <InlineMath math="P(Y_n \le y) = 0" /> なので、すべての <InlineMath math="y" /> で <InlineMath math="Y_n" /> の分布関数は <InlineMath math="\mathrm{Exp}(1)" /> の分布関数 <InlineMath math="1 - e^{-y}" />（<InlineMath math="y \ge 0" />）に収束し、<InlineMath math="Y_n \xrightarrow{d} \mathrm{Exp}(1)" /> である。最大値が 1 に近づく速さは <InlineMath math="1/n" /> の程度で、その誤差を拡大すると指数分布が現れる。</p>
             </ContentBox>
@@ -157,6 +157,11 @@ export default function ConvergenceInDistribution() {
             <ContentBox type="remark" title="収束概念と極限定理の対応">
                 <p>大数の法則は、標本平均 <InlineMath math="\bar{X}_n" /> が平均 <InlineMath math="\mu" /> に近づくという主張で、確率収束で述べたものが弱大数の法則（§8.2）、概収束で述べたものが強大数の法則（§8.3）です。中心極限定理（第 9 章）は、<InlineMath math="\sqrt{n}(\bar{X}_n - \mu)/\sigma" /> の分布が標準正規分布に近づくという分布収束の主張です。標準化した和は概収束も確率収束もしないので、分布収束でしか述べられません。<InlineMath math="L^2" /> 収束は、ビエネメの等式（Theorem 4.3-2）による <InlineMath math="E[(\bar{X}_n - \mu)^2] = \sigma^2/n \to 0" /> のように、分散の計算から直接得られる収束です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「分布収束（法則収束）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「スルツキーの定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

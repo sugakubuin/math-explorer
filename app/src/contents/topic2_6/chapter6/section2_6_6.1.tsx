@@ -166,6 +166,11 @@ export default function MatrixFormOfSystems() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「行列形式への変換」を学びました。大切な点を次に整理します。続く §6.2 では「対角化可能な場合の解法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連立線形方程式は <InlineMath math="\boldsymbol{y}' = A(x)\boldsymbol{y} + \boldsymbol{b}(x)" /> と書け、<InlineMath math="n" /> 階方程式は同伴行列を使って連立系に書き換えられる（Proposition 6.1-1）。</li>

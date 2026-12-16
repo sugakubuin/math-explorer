@@ -66,7 +66,7 @@ export default function DegreeAndHandshaking() {
 
             <p className="leading-relaxed">1つの対象を2通りに数えるこの方法は、組合せの議論の基本です。直ちに次の系が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.4-1 (奇数次の頂点の個数)">
+            <ContentBox type="corollary" title="Corollary 1.4-1 (奇数次の頂点の個数)">
                 <p>次数が奇数の頂点の個数は偶数である。</p>
             </ContentBox>
 

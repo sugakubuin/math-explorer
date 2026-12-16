@@ -149,6 +149,11 @@ export default function ChristoffelSymbols() {
                 <p>共変微分は、曲面の住人が、外の空間を見ずに、「ベクトル場の変化率」を測る方法を与えます。これを使って、第 6 章では、加速度の共変微分が 0 になる曲線（測地線）を定義します。また、ベクトル場の共変微分が 0 になるような移動（平行移動）が定義できます。曲面が曲がっていると、閉じた曲線に沿って平行移動したベクトルが、元のベクトルと異なることがあり、その差が、ガウス曲率で測られます。次の節では、クリストッフェル記号の微分の間に成り立つ関係式（ガウス方程式）を導き、ガウス曲率を内的な量として表します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「クリストッフェル記号」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「ガウス方程式とコダッチ方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>クリストッフェル記号は <InlineMath math="\sigma_{ij} = \Gamma^k_{ij}\sigma_k + h_{ij}N" /> で定まり、<InlineMath math="\Gamma^k_{ij} = g^{kl}\langle \sigma_{ij}, \sigma_l \rangle" /> である（Definition 5.1-1、Proposition 5.1-1）。</li>

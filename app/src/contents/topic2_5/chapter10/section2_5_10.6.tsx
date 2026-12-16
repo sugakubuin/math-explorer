@@ -35,7 +35,7 @@ export default function BaireCategoryTheorem() {
                 <ul className="list-disc list-inside mt-2 ml-4">
                     <li>実数直線 <InlineMath math="\mathbb{R}" /> において、1点集合 <InlineMath math="\{x\}" /> は疎集合である。</li>
                     <li>有理数全体 <InlineMath math="\mathbb{Q}" /> は、可算個の点（疎集合）の和集合なので、第一類集合である。</li>
-                    <li>しかし、次に見る通り <InlineMath math="\mathbb{R}" /> 自体は第一類にはなれません。</li>
+                    <li>しかし、次に見る通り <InlineMath math="\mathbb{R}" /> 自体は第一類にはなれない。</li>
                 </ul>
             </ContentBox>
 
@@ -100,6 +100,11 @@ export default function BaireCategoryTheorem() {
             <ContentBox type="remark" title="ベールのカテゴリー定理と微分不可能な関数">
                 <p>閉区間 <InlineMath math="[0, 1]" /> 上の連続関数全体の集合 <InlineMath math="C[0, 1]" /> は、一様距離に関して完備距離空間となります。ベールのカテゴリー定理を用いると、「少なくとも一点で微分可能な関数」全体の集合が <InlineMath math="C[0, 1]" /> の中で第一類集合であることが示せます（証明は割愛します）。すなわち、連続関数のほとんど全ては、どの点においても微分不可能です。具体例を作るのが難しい「到る処微分不可能な関数」（ワイエルシュトラス関数など）は、実は空間の中では典型的な存在であることを、この定理は教えてくれます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ベールのカテゴリー定理」について見てきました。最後に、要点をまとめておきます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

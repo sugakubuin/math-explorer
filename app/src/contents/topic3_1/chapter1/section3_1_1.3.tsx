@@ -150,6 +150,11 @@ export default function RotationAndCurl() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「回転（rot/curl）」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「ベクトル演算の公式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>回転は <InlineMath math="\mathrm{rot}\,\mathbf{F} = \nabla \times \mathbf{F}" /> で定義されるベクトル場であり、平面の流れでは <InlineMath math="z" /> 成分 <InlineMath math="\partial Q/\partial x - \partial P/\partial y" /> だけをもつ。</li>

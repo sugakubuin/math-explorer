@@ -70,7 +70,7 @@ export default function AffineAndProjective() {
 
             <p className="leading-relaxed">このように、閉包の計算には注意が必要です。それでも、非斉次化と閉包という 2 つの操作は、次の意味で互いに整合します。アフィンの図形は、射影化してから元の部分に制限すると、元に戻ります。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.3-1 (往復の整合)">
+            <ContentBox type="corollary" title="Corollary 3.3-1 (往復の整合)">
                 <p><InlineMath math="Y \subset U_0" /> を閉部分集合とすると <InlineMath math="\bar{Y} \cap U_0 = Y" /> である。また、<InlineMath math="X \subset \mathbb{P}^n" /> が射影代数的集合で、<InlineMath math="X \cap U_0" /> が <InlineMath math="X" /> で稠密なら、<InlineMath math="\overline{X \cap U_0} = X" /> である。</p>
             </ContentBox>
 

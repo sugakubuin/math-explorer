@@ -26,7 +26,7 @@ export default function MonoidalCategories() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">モノイド対象</h2>
-            <p className="leading-relaxed">元を使わず、射の言葉でモノイドの公理を書きます。</p>
+            <p className="leading-relaxed">元を使わず、射の言葉でモノイドの公理を書きます。ふつうのモノイドでは、元 <InlineMath math="a, b, c" /> について <InlineMath math="(ab)c = a(bc)" /> と <InlineMath math="1a = a = a1" /> を要求しました。これを、積の写像 <InlineMath math="M \times M \to M" /> と、単位元を選ぶ写像 <InlineMath math="1 \to M" /> についての等式に書き直すと、元を使わない形になります。そのうえで、<InlineMath math="\times" /> を一般の <InlineMath math="\otimes" /> に置き換えます。</p>
 
             <ContentBox type="definition" title="Definition 9.3-2 (モノイド対象)">
                 <p>モノイダル圏の<b>モノイド対象（monoid object）</b>とは、対象 <InlineMath math="M" /> と射 <InlineMath math="\mu \colon M \otimes M \to M" />、<InlineMath math="e \colon I \to M" /> の組で、次を満たすものである。</p>
@@ -64,7 +64,7 @@ export default function MonoidalCategories() {
             <ContentBox type="example" title="Example 9.3-3 (内部ホム)">
                 <p><InlineMath math="\mathbf{Set}" /> はデカルト閉圏で、<InlineMath math="[B, C]" /> は写像の集合である（Theorem 6.2-1）。<InlineMath math="\mathbf{Vect}_k" /> は対称モノイダル閉圏で、<InlineMath math="[B, C]" /> は線形写像の空間である。<InlineMath math="\mathbf{Vect}_k" /> は直積に関しては閉でない。</p>
             </ContentBox>
-            <p className="leading-relaxed">閉であることから、分配法則などが自動的に従います。</p>
+            <p className="leading-relaxed">閉であることから、分配法則などが自動的に従います。閉であるとは、<InlineMath math="- \otimes B" /> が右随伴 <InlineMath math="[B, -]" /> をもつことでした。左随伴は余極限を保存する（Corollary 6.3-1）ので、<InlineMath math="- \otimes B" /> は直和などの余極限と可換になります。</p>
 
             <ContentBox type="proposition" title="Proposition 9.3-2 (閉モノイダル圏の性質)">
                 <p>閉モノイダル圏では、<InlineMath math="- \otimes B" /> は余極限を保存する。また、任意の対象 <InlineMath math="C" /> について次の同型がある。</p>

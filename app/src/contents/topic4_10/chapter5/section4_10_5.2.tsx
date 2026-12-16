@@ -117,7 +117,7 @@ export default function ApplicationsOfDegree() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof (概略)">
-                <p>必要性は、Theorem 5.1-1 (2) による。十分性は、ポントリャーギン＝サームの構成により、<InlineMath math="f" /> のホモトピー類が、<InlineMath math="f^{-1}(y)" />（正則値の逆像）の、枠付き同境類に対応することと、連結な <InlineMath math="M" /> では、同じ符号つきの個数の枠付き点集合が、枠付き同境であることから従う（§6.4 の Theorem 6.4-2 を参照）。</p>
+                <p>必要性は、Theorem 5.1-1 (2) による。十分性は、ポントリャーギン＝サームの構成により、<InlineMath math="f" /> のホモトピー類が、<InlineMath math="f^{-1}(y)" />（正則値の逆像）の、枠付き同境類に対応することと、連結な <InlineMath math="M" /> では、同じ符号つきの個数の枠付き点集合が、枠付き同境であることから従う（Theorem 6.4-2 を参照）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

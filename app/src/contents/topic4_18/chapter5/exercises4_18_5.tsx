@@ -15,7 +15,7 @@ export default function Exercises4_18_Chapter5() {
                 <ExerciseProblem chapterId="5" number={2}>
                     <p>大偏差原理の定義と、良いレート関数の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p>下半連続な <InlineMath math="I" /> について、すべての閉集合 <InlineMath math="F" /> で上極限が <InlineMath math="-\inf_F I" /> 以下、すべての開集合 <InlineMath math="G" /> で下極限が <InlineMath math="-\inf_G I" /> 以上となることである。ここで上極限と下極限は、確率の対数を <InlineMath math="n" /> で割ったものについてとる。すべての <InlineMath math="\{ I \leq a \}" /> がコンパクトなとき、良いレート関数という（Definition 5.2-1）。</p>
+                        <p>下半連続な <InlineMath math="I" /> について、すべての閉集合 <InlineMath math="F" /> で上極限が <InlineMath math="\displaystyle -\inf_F I" /> 以下、すべての開集合 <InlineMath math="G" /> で下極限が <InlineMath math="\displaystyle -\inf_G I" /> 以上となることである。ここで上極限と下極限は、確率の対数を <InlineMath math="n" /> で割ったものについてとる。すべての <InlineMath math="\{ I \leq a \}" /> がコンパクトなとき、良いレート関数という（Definition 5.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="5" number={3}>
@@ -60,7 +60,7 @@ export default function Exercises4_18_Chapter5() {
                     <BlockMath math="\lim_{n \to \infty} \frac1n \log P\Big( \frac{S_n}{n} \geq x \Big) = -I(x)" />
                     <ExerciseSolution>
                         <p>上からは、クラメールの定理の上界と <InlineMath math="[x, \infty)" /> 上の <InlineMath math="I" /> の単調性より、上極限は <InlineMath math="-I(x)" /> 以下である（Theorem 5.1-1）。</p>
-                        <p className="mt-2">下からは、開集合 <InlineMath math="(x, \infty)" /> に下界を使うと、下極限は <InlineMath math="-\inf_{y > x} I(y)" /> 以上である（Theorem 5.1-2）。<InlineMath math="x < y < z" /> で <InlineMath math="P(X_1 > z) > 0" /> となる <InlineMath math="z > x" /> があり、<InlineMath math="[m, z)" /> 上で <InlineMath math="I" /> は有限である。実際、<InlineMath math="\lambda \geq 0" /> で <InlineMath math="\lambda y - \Lambda(\lambda) \leq -\log P(X_1 > y)" /> である。有限な凸関数は開区間で連続だから、<InlineMath math="\inf_{y > x} I(y) = I(x)" /> である。</p>
+                        <p className="mt-2">下からは、開集合 <InlineMath math="(x, \infty)" /> に下界を使うと、下極限は <InlineMath math="\displaystyle -\inf_{y > x} I(y)" /> 以上である（Theorem 5.1-2）。<InlineMath math="x < y < z" /> で <InlineMath math="P(X_1 > z) > 0" /> となる <InlineMath math="z > x" /> があり、<InlineMath math="[m, z)" /> 上で <InlineMath math="I" /> は有限である。実際、<InlineMath math="\lambda \geq 0" /> で <InlineMath math="\lambda y - \Lambda(\lambda) \leq -\log P(X_1 > y)" /> である。有限な凸関数は開区間で連続だから、<InlineMath math="\displaystyle \inf_{y > x} I(y) = I(x)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

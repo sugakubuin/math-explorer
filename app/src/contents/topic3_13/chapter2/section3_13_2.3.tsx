@@ -19,7 +19,7 @@ export default function ChangeOfBasePointAndSimplyConnected() {
 
             <ContentBox type="theorem" title="Theorem 2.3-1 (基点変更の同型)">
                 <p><InlineMath math="\gamma" /> を <InlineMath math="x_0" /> から <InlineMath math="x_1" /> への道とするとき、</p>
-                <BlockMath math="\begin{aligned} \varphi_\gamma &: \pi_1(X, x_0) \to \pi_1(X, x_1), \ \varphi_\gamma([\alpha]) &= [\bar{\gamma} * \alpha * \gamma] \end{aligned}" />
+                <BlockMath math="\begin{aligned} \varphi_\gamma &: \pi_1(X, x_0) \to \pi_1(X, x_1), \\ \varphi_\gamma([\alpha]) &= [\bar{\gamma} * \alpha * \gamma] \end{aligned}" />
                 <p>は群の同型写像である。特に、<InlineMath math="X" /> が弧状連結ならば、<InlineMath math="\pi_1(X, x_0)" /> の同型類は基点 <InlineMath math="x_0" /> の取り方によらない。</p>
             </ContentBox>
 
@@ -148,6 +148,11 @@ export default function ChangeOfBasePointAndSimplyConnected() {
             <ContentBox type="remark" title="単連結性と「穴」">
                 <p>直感的には、単連結な空間には「ループが引っかかる 1 次元の穴」がありません。<InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> は、原点という穴をもつため単連結ではなく、基本群は <InlineMath math="\mathbb{Z}" /> になります（§3.1）。一方、<InlineMath math="\mathbb{R}^3 \setminus \{0\}" /> は、ループを原点を避けて動かせるので単連結ですが、「2 次元の穴」をもちます（§5.1）。このような高次元の穴は、基本群では検出できず、高次ホモトピー群やホモロジー群（代数的トポロジー）が必要になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「基点の変更」の内容を、次にまとめます。次の第3章では「円周の基本群と応用」を学びます。
+            </p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

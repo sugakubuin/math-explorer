@@ -61,7 +61,7 @@ export default function Exercises4_20_Chapter4() {
                     <ExerciseSolution>
                         <p>一定のリスクを <InlineMath math="c" /> とする。任意の決定関数 <InlineMath math="\delta'" /> について、最大値は平均以上だから、次が成り立つ。</p>
                         <BlockMath math="\sup_\theta R(\theta, \delta') \geq r(\pi, \delta') \geq r(\pi, \delta) = c" />
-                        <p className="mt-2"><InlineMath math="\sup_\theta R(\theta, \delta) = c" /> なので、<InlineMath math="\delta" /> は最悪のリスクが最小である。</p>
+                        <p className="mt-2"><InlineMath math="\displaystyle \sup_\theta R(\theta, \delta) = c" /> なので、<InlineMath math="\delta" /> は最悪のリスクが最小である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

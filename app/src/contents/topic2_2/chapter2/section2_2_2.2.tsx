@@ -92,7 +92,7 @@ export default function LagrangeMeanValueTheorem() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">単調性への応用</h2>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (導関数の符号と単調性の厳密な証明)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (導関数の符号と単調性の厳密な証明)">
                 <p className="leading-relaxed">
                     関数 <InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で微分可能であるとする。
                 </p>
@@ -186,6 +186,11 @@ export default function LagrangeMeanValueTheorem() {
                 <p>平均値定理の <InlineMath math="f'(c)" /> では、<InlineMath math="c" /> が区間のどこにあるかは分からないので、<InlineMath math="f'" /> の取りうる範囲（最大値・最小値や上界）を使って評価します。この発想は、次の章で扱うテイラーの定理の剰余項の評価にそのまま引き継がれます。テイラーの定理は、平均値定理を高階導関数まで拡張したものと見ることができます。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ラグランジュの平均値定理」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「コーシーの平均値定理」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.2 のまとめ">

@@ -71,7 +71,7 @@ export default function EuclidElementsAndAxiomaticMethod() {
             </p>
 
             <ContentBox type="definition" title="Definition 1.1-2 (無矛盾性・独立性・範疇性)">
-                <p>公理系から矛盾（ある命題とその否定の両方）が導かれないとき、その公理系は<b>無矛盾（consistent）</b>であるという。公理系の 1 つの公理が、残りの公理から導かれないとき、その公理は<b>独立（independent）</b>であるという。公理系の任意の 2 つのモデルが互いに同型であるとき、その公理系は<b>範疇的（categorical）</b>であるという。</p>
+                <p>公理系から矛盾（ある命題とその否定の両方）が導かれないとき、その公理系は<b>無矛盾（consistent）</b>であるという。公理系の 1 つの公理が、残りの公理から導かれないとき、その公理は<b>独立（independent）</b>であるという。公理系の任意の 2 つのモデルが互いに同型であるとき、その公理系は<b>範疇的（はんちゅうてき、categorical）</b>であるという。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-3 (範疇性と独立性)">

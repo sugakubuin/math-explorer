@@ -138,6 +138,11 @@ export default function CharacteristicFunctionMoments() {
                 <p><InlineMath math="\varphi'(0)" /> が存在しても、<InlineMath math="E|X| < \infty" /> とは限りません。たとえば対称な分布で、裾が <InlineMath math="P(|X| > x) \sim c/(x\log x)" /> のように減衰するものは、<InlineMath math="E|X| = \infty" /> ですが特性関数は原点で微分可能（<InlineMath math="\varphi'(0) = 0" />）になります。このような分布では標本平均が 0 に確率収束しますが、平均は存在しません。§8.2 のヒンチンの大数の法則が平均の存在を仮定するのは、このような場合を除外するためです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「特性関数とモーメントの関係」の内容を、次にまとめます。続く §7.3 では「特性関数による分布の決定」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="E|X|^n < \infty" /> なら特性関数は <InlineMath math="C^n" /> 級で、<InlineMath math="\varphi^{(k)}(0) = i^k E[X^k]" /> である。</li>

@@ -39,47 +39,47 @@ export default function VectorCauchySchwarz() {
                 <p>
                     任意の <InlineMath math="t \in \mathbb{R}" /> に対して、
                     <InlineMath math="\|\mathbf{a} + t\mathbf{b}\|^2 \geq 0" /> が成り立つことを利用する。
-                    （<InlineMath math="\mathbf{b} = \mathbf{0}" /> のときは明らかに成立するので <InlineMath math="\mathbf{b} \neq \mathbf{0}" /> とする）
+                    （<InlineMath math="\mathbf{b} = \mathbf{0}" /> のときは両辺がともに <InlineMath math="0" /> で、等号が成り立つ。このとき <InlineMath math="\mathbf{b} = 0\mathbf{a}" /> なので平行でもある。以下 <InlineMath math="\mathbf{b} \neq \mathbf{0}" /> とする）
                 </p>
-                {/* PC/Tablet: 改行なし */}
-                <div className="hidden md:block">
-                    <BlockMath math="
-                        \|\mathbf{a} + t\mathbf{b}\|^2
-                        = (\mathbf{a} + t\mathbf{b}) \cdot (\mathbf{a} + t\mathbf{b})
-                        = \|\mathbf{a}\|^2 + 2t(\mathbf{a} \cdot \mathbf{b}) + t^2\|\mathbf{b}\|^2
-                        \geq 0
-                    " />
-                </div>
-                {/* Mobile: 等号で揃えて改行 */}
-                <div className="block md:hidden overflow-x-auto">
-                    <BlockMath math="
-                        \begin{aligned}
-                        \|\mathbf{a} + t\mathbf{b}\|^2
-                        &= (\mathbf{a} + t\mathbf{b}) \cdot (\mathbf{a} + t\mathbf{b}) \\
-                        &= \|\mathbf{a}\|^2 + 2t(\mathbf{a} \cdot \mathbf{b}) + t^2\|\mathbf{b}\|^2 \\
-                        &\geq 0
-                        \end{aligned}
-                    " />
-                </div>
+                <BlockMath math="
+                    \begin{aligned}
+                    \|\mathbf{a} + t\mathbf{b}\|^2
+                    &= (\mathbf{a} + t\mathbf{b}) \cdot (\mathbf{a} + t\mathbf{b}) \\
+                    &= \|\mathbf{a}\|^2 + 2t(\mathbf{a} \cdot \mathbf{b}) + t^2\|\mathbf{b}\|^2 \\
+                    &\geq 0
+                    \end{aligned}
+                " />
                 <p>
-                    これは <InlineMath math="t" /> についての2次不等式である。
-                    常に <InlineMath math="0" /> 以上であるためには、判別式 <InlineMath math="D" /> が <InlineMath math="0" /> 以下でなければならない。
+                    右辺は <InlineMath math="t" /> の2次式で、<InlineMath math="t^2" /> の係数 <InlineMath math="\|\mathbf{b}\|^2" /> は正である。
+                    これがすべての実数 <InlineMath math="t" /> で <InlineMath math="0" /> 以上であるためには、判別式 <InlineMath math="D" /> が <InlineMath math="0" /> 以下でなければならない。
                 </p>
                 <BlockMath math="
                     D/4 = (\mathbf{a} \cdot \mathbf{b})^2 - \|\mathbf{a}\|^2 \|\mathbf{b}\|^2 \leq 0
                 " />
-                <p>よって、</p>
-                <BlockMath math="(\mathbf{a} \cdot \mathbf{b})^2 \leq \|\mathbf{a}\|^2 \|\mathbf{b}\|^2 \implies |\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\| \|\mathbf{b}\|." />
+                <p>よって <InlineMath math="(\mathbf{a} \cdot \mathbf{b})^2 \leq \|\mathbf{a}\|^2 \|\mathbf{b}\|^2" /> であり、両辺の <InlineMath math="0" /> 以上の平方根をとって不等式を得る。</p>
+                <p>
+                    等号条件を調べる。等号が成り立つことは <InlineMath math="D = 0" /> と同値であり、それは2次式がある実数 <InlineMath math="t_0" /> で値 <InlineMath math="0" /> をとることと同値である。
+                    <InlineMath math="\|\mathbf{a} + t_0\mathbf{b}\|^2 = 0" /> は、Proposition 1.3-2 より <InlineMath math="\mathbf{a} = -t_0\mathbf{b}" /> と同値である。
+                    よって等号が成り立つならば <InlineMath math="\mathbf{a}" /> は <InlineMath math="\mathbf{b}" /> の実数倍である。
+                    逆に <InlineMath math="\mathbf{a} = k\mathbf{b}" /> ならば <InlineMath math="t_0 = -k" /> で2次式が <InlineMath math="0" /> になるので <InlineMath math="D = 0" /> となり、等号が成り立つ。
+                    <InlineMath math="\mathbf{b} = k\mathbf{a}" />（<InlineMath math="k \neq 0" />）の場合は <InlineMath math="\mathbf{a} = k^{-1}\mathbf{b}" /> なので同じである。
+                </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark （なす角との関係）">
+            <p className="leading-relaxed">
+                この不等式によって、零でないベクトル <InlineMath math="\mathbf{a}, \mathbf{b}" /> に対する分数 <InlineMath math="\mathbf{a} \cdot \mathbf{b} / (\|\mathbf{a}\|\,\|\mathbf{b}\|)" /> が、必ず <InlineMath math="-1" /> 以上 <InlineMath math="1" /> 以下に入ることがわかりました。
+            </p>
+
+            <ContentBox type="remark" title="なす角との関係">
                 <p>
                     前節で見た <InlineMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\| \|\mathbf{b}\| \cos\theta" /> を思い出せば、
                     この不等式は <InlineMath math="|\cos\theta| \leq 1" /> という事実に対応しています。
                     コーシー＝シュワルツの不等式は、<InlineMath math="\mathbb{R}^n" /> において「なす角」を定義するための論理的な支柱でもあります。
+                    実際、<InlineMath math="n \geq 4" /> の零でないベクトルについては、<InlineMath math="\cos\theta = \mathbf{a} \cdot \mathbf{b} / (\|\mathbf{a}\|\,\|\mathbf{b}\|)" /> をみたす <InlineMath math="\theta" />（<InlineMath math="0 \leq \theta \leq \pi" />）を、<InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{b}" /> のなす角と定めます。
+                    この定理があるので、そのような <InlineMath math="\theta" /> がちょうど1つ存在します。
                 </p>
             </ContentBox>
 
@@ -100,7 +100,7 @@ export default function VectorCauchySchwarz() {
             {/* Theorem 1.4-2 */}
             <ContentBox type="theorem" title="Theorem 1.4-2 （三角不等式）">
                 <p>
-                    任意の <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、次の不等式が存在する。
+                    任意の <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> に対し、次の不等式が成り立つ。
                 </p>
                 <BlockMath math="\|\mathbf{a} + \mathbf{b}\| \leq \|\mathbf{a}\| + \|\mathbf{b}\|" />
                 <p>
@@ -109,7 +109,7 @@ export default function VectorCauchySchwarz() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>両辺ともに正なので、2乗して比較する。</p>
+                <p>両辺ともに <InlineMath math="0" /> 以上なので、2乗して比較すればよい。</p>
                 <BlockMath math="
                     \begin{aligned}
                     \|\mathbf{a} + \mathbf{b}\|^2 &= (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) \\
@@ -124,7 +124,14 @@ export default function VectorCauchySchwarz() {
                     &= (\|\mathbf{a}\| + \|\mathbf{b}\|)^2
                     \end{aligned}
                 " />
-                <p>したがって <InlineMath math="\|\mathbf{a} + \mathbf{b}\|^2 \leq (\|\mathbf{a}\| + \|\mathbf{b}\|)^2" /> となり、定理が得られる。</p>
+                <p>したがって <InlineMath math="\|\mathbf{a} + \mathbf{b}\|^2 \leq (\|\mathbf{a}\| + \|\mathbf{b}\|)^2" /> となり、不等式が得られる。</p>
+                <p>
+                    等号が成り立つのは、上の評価で <InlineMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|" /> となるときである。
+                    <InlineMath math="\mathbf{a} = \mathbf{0}" /> なら、これは常に成り立ち、<InlineMath math="\mathbf{a} = 0\mathbf{b}" /> は <InlineMath math="\mathbf{b}" /> の非負の実数倍である。
+                    <InlineMath math="\mathbf{a} \neq \mathbf{0}" /> のときは、<InlineMath math="\mathbf{a} \cdot \mathbf{b} \leq |\mathbf{a} \cdot \mathbf{b}| \leq \|\mathbf{a}\|\,\|\mathbf{b}\|" /> の両方で等号が成り立つので、Theorem 1.4-1 の等号条件から<InlineMath math="\mathbf{b} = k\mathbf{a}" /> と書ける。
+                    すると <InlineMath math="\mathbf{a} \cdot \mathbf{b} = k\|\mathbf{a}\|^2" />、<InlineMath math="\|\mathbf{a}\|\,\|\mathbf{b}\| = |k|\,\|\mathbf{a}\|^2" /> なので、等式は <InlineMath math="k = |k|" />、すなわち <InlineMath math="k \geq 0" /> と同値である。
+                    逆に <InlineMath math="\mathbf{b} = k\mathbf{a}" />（<InlineMath math="k \geq 0" />）なら、この計算を逆にたどって等号が成り立つ。
+                </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -145,6 +152,12 @@ export default function VectorCauchySchwarz() {
                 最後に、ベクトルを扱う上で最も重要な概念の一つである「一次独立」について学びます。
                 これは、ベクトルの組が「冗長であるかどうか」を表す概念です。
             </p>
+            <p>
+                ベクトル <InlineMath math="\mathbf{v}_1, \dots, \mathbf{v}_k" /> と実数 <InlineMath math="c_1, \dots, c_k" /> から作った式 <InlineMath math="c_1 \mathbf{v}_1 + \dots + c_k \mathbf{v}_k" /> を、
+                <InlineMath math="\mathbf{v}_1, \dots, \mathbf{v}_k" /> の<strong>一次結合</strong>（<strong>線形結合</strong>、linear combination）といいます。
+                係数をすべて <InlineMath math="0" /> にすれば、どんなベクトルの組でも一次結合は零ベクトルになります。
+                問題は、それ以外の係数で零ベクトルが作れるかどうかです。
+            </p>
 
             {/* Definition 1.4-1 */}
             <ContentBox type="definition" title="Definition 1.4-1 （一次独立）">
@@ -160,33 +173,10 @@ export default function VectorCauchySchwarz() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="note" title="直感的な意味">
-                <ul className="list-disc list-inside space-y-2">
-                    <li>
-                        <strong>一次従属</strong>: あるベクトルが、他のベクトルの一次結合（線形結合）で表せる状態。
-                        <br />
-                        例えば <InlineMath math="\mathbf{v}_3 = 2\mathbf{v}_1 - \mathbf{v}_2" /> のように書けるなら、<InlineMath math="\mathbf{v}_3" /> は「新しい方向」を持っておらず、情報として冗長です。
-                        このとき <InlineMath math="2\mathbf{v}_1 - \mathbf{v}_2 - \mathbf{v}_3 = \mathbf{0}" /> となり、係数がすべて0でない一次関係式が成り立ちます。
-                    </li>
-                    <li>
-                        <strong>一次独立</strong>: どのベクトルも、他のベクトルの一次結合では表せない状態。
-                        それぞれのベクトルが「独自の方向」を向いており、無駄がない状態です。
-                    </li>
-                </ul>
-            </ContentBox>
-
-            <Figure label="Figure 1.4-2" caption={<>一次独立と一次従属。2つのベクトルが一次独立ならば、平面を張る。一次従属ならば、同じ直線の上にある。</>}>
-                <Fig1_4_2 />
-            </Figure>
-
-            <p className="leading-relaxed">図で見たように、平面の2本のベクトルが一次従属になるのは、一方が他方の直線上に乗ってしまうときです。このとき2本を組み合わせても、その直線の外へは出られません。一次独立であれば、平面のどの点にも到達できます。</p>
-
-            <p className="leading-relaxed">具体的なベクトルで、一次独立かどうかを調べます。</p>
-
             {/* Example 1.4-1 */}
             <ContentBox type="example" title="Example 1.4-1">
                 <p>
-                    <InlineMath math="\mathbb{R}^2" /> において、次のベクトルの組は一次独立か？
+                    <InlineMath math="\mathbb{R}^2" /> において、次のベクトルの組は一次独立か。
                 </p>
                 <ol className="list-decimal list-inside space-y-2 mt-2">
                     <li>
@@ -209,6 +199,31 @@ export default function VectorCauchySchwarz() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                (2) では、<InlineMath math="\mathbf{d}" /> が <InlineMath math="\mathbf{c}" /> の2倍として書けることが、一次従属の原因でした。この見方は一般に通用します。
+            </p>
+
+            <ContentBox type="remark" title="一次独立・一次従属の直感的な意味">
+                <ul className="list-disc list-inside space-y-2">
+                    <li>
+                        <strong>一次従属</strong>: あるベクトルが、他のベクトルの一次結合で表せる状態です。
+                        <br />
+                        例えば <InlineMath math="\mathbf{v}_3 = 2\mathbf{v}_1 - \mathbf{v}_2" /> のように書けるなら、<InlineMath math="\mathbf{v}_3" /> は「新しい方向」を持っておらず、情報として冗長です。
+                        このとき <InlineMath math="2\mathbf{v}_1 - \mathbf{v}_2 - \mathbf{v}_3 = \mathbf{0}" /> となり、係数がすべて0でない一次関係式が成り立ちます。
+                    </li>
+                    <li>
+                        <strong>一次独立</strong>: どのベクトルも、他のベクトルの一次結合では表せない状態です。
+                        それぞれのベクトルが「独自の方向」を向いており、無駄がない状態です。
+                    </li>
+                </ul>
+            </ContentBox>
+
+            <Figure label="Figure 1.4-2" caption={<>一次独立と一次従属。2つのベクトルが一次独立ならば、平面を張る。一次従属ならば、同じ直線の上にある。</>}>
+                <Fig1_4_2 />
+            </Figure>
+
+            <p className="leading-relaxed">図で見たように、平面の2本のベクトルが一次従属になるのは、一方が他方の直線上に乗ってしまうときです。このとき2本を組み合わせても、その直線の外へは出られません。一次独立であれば、平面のどの点にも到達できます。</p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
@@ -225,7 +240,7 @@ export default function VectorCauchySchwarz() {
                         <span className="text-sm text-slate-600 dark:text-slate-400 ml-6">ベクトルの長さに関する基本的な性質。</span>
                     </li>
                     <li>
-                        <strong>一次独立</strong>: <InlineMath math="\sum c_i \mathbf{v}_i = \mathbf{0} \implies \text{all } c_i=0" />。<br />
+                        <strong>一次独立</strong>: <InlineMath math="\displaystyle \sum_{i=1}^{k} c_i \mathbf{v}_i = \mathbf{0} \implies c_1 = \cdots = c_k = 0" />。<br />
                         <span className="text-sm text-slate-600 dark:text-slate-400 ml-6">どのベクトルも他のベクトルの組み合わせで表せない状態。</span>
                     </li>
                 </ul>

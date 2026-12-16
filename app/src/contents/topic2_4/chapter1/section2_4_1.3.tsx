@@ -202,6 +202,11 @@ export default function PowerSetsAndCartesianProducts() {
                 <p className="mt-2">であり、<InlineMath math="r \ne s" /> ならば <InlineMath math="A_r \cap A_s = \emptyset" /> であるから <InlineMath math="\displaystyle \bigcap_{r \in \mathbb{R}} A_r = \emptyset" /> である。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「べき集合と直積」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「集合列の上極限と下極限」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

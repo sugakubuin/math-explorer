@@ -24,38 +24,43 @@ export default function ChainRuleMultivariable() {
             <ContentBox type="theorem" title="Theorem 5.4-1 （多変数関数の連鎖律）">
                 <p>
                     <strong>パターン1（1つのパラメータで動く）：</strong><br />
-                    関数 <InlineMath math="z = f(x, y)" /> において、<InlineMath math="x = x(t), y = y(t)" /> がともに <InlineMath math="t" /> の微分可能な関数であるとする。
-                    このとき合成関数 <InlineMath math="z = f(x(t), y(t))" /> は <InlineMath math="t" /> の関数となり、その全微分は以下で与えられる：
+                    関数 <InlineMath math="z = f(x, y)" /> が全微分可能（例えば <InlineMath math="C^1" /> 級）で、<InlineMath math="x = x(t), y = y(t)" /> がともに <InlineMath math="t" /> の微分可能な関数であるとする。
+                    このとき合成関数 <InlineMath math="z = f(x(t), y(t))" /> は <InlineMath math="t" /> について微分可能で、導関数は次で与えられる。
                 </p>
                 <BlockMath math="\frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}" />
 
                 <p className="mt-4">
                     <strong>パターン2（2つのパラメータで動く変数変換）：</strong><br />
-                    関数 <InlineMath math="z = f(x, y)" /> において、<InlineMath math="x = x(u, v), y = y(u, v)" /> がともに <InlineMath math="u, v" /> の微分可能な関数であるとする。
-                    このとき合成関数 <InlineMath math="z = f(x(u,v), y(u,v))" /> は <InlineMath math="u, v" /> の関数であり、偏導関数は以下で与えられる：
+                    関数 <InlineMath math="z = f(x, y)" /> が全微分可能で、<InlineMath math="x = x(u, v), y = y(u, v)" /> がともに <InlineMath math="u, v" /> について偏微分可能であるとする。
+                    このとき合成関数 <InlineMath math="z = f(x(u,v), y(u,v))" /> の偏導関数は次で与えられる。
                 </p>
                 <BlockMath math="\frac{\partial z}{\partial u} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial u} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial u}" />
                 <BlockMath math="\frac{\partial z}{\partial v} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial v} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial v}" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （連鎖律の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    全微分の定義（前節 Definition 5.3-1）から直ちに導かれます。
-                    <InlineMath math="z = f(x, y)" /> の全微分の式：
+                    パターン1を示す。<InlineMath math="t" /> の増分 <InlineMath math="\Delta t \neq 0" /> に対し、<InlineMath math="\Delta x = x(t + \Delta t) - x(t)" />、<InlineMath math="\Delta y = y(t + \Delta t) - y(t)" /> とおく。全微分可能性（Definition 5.3-1）と、§5.3 の命題（<InlineMath math="A = f_x, B = f_y" />）より
                 </p>
-                <BlockMath math="\Delta z \approx \frac{\partial z}{\partial x}\Delta x + \frac{\partial z}{\partial y}\Delta y" />
+                <BlockMath math="\begin{aligned} \Delta z &= f_x \Delta x + f_y \Delta y + \varepsilon \rho, \\ \rho &= \sqrt{(\Delta x)^2 + (\Delta y)^2} \end{aligned}" />
                 <p>
-                    この両辺を <InlineMath math="\Delta t" /> で割り、極限 <InlineMath math="\Delta t \to 0" /> をとることで、
+                    である。両辺を <InlineMath math="\Delta t" /> で割ると
                 </p>
-                <BlockMath math="\frac{\Delta z}{\Delta t} \approx \frac{\partial z}{\partial x}\frac{\Delta x}{\Delta t} + \frac{\partial z}{\partial y}\frac{\Delta y}{\Delta t} \implies \frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}" />
+                <BlockMath math="\begin{aligned} \frac{\Delta z}{\Delta t} &= f_x \frac{\Delta x}{\Delta t} + f_y \frac{\Delta y}{\Delta t} \\ &\quad + \varepsilon \cdot \frac{\rho}{\Delta t} \end{aligned}" />
                 <p>
-                    というように「経由するすべての経路（<InlineMath math="x" /> を経由するルートと <InlineMath math="y" /> を経由するルート）の微分の積を足し合わせる」という形になります。<br />
-                    <InlineMath math="u, v" /> の場合も全く同様に、<InlineMath math="\Delta u" /> で割ることで得られます。
+                    となる。<InlineMath math="\Delta t \to 0" /> のとき、<InlineMath math="\Delta x/\Delta t \to dx/dt" />、<InlineMath math="\Delta y/\Delta t \to dy/dt" /> である。
+                    また <InlineMath math="x(t), y(t)" /> は連続なので <InlineMath math="(\Delta x, \Delta y) \to (0, 0)" /> となり、<InlineMath math="\varepsilon \to 0" /> である。
+                    さらに <InlineMath math="|\rho/\Delta t| = \sqrt{(\Delta x/\Delta t)^2 + (\Delta y/\Delta t)^2}" /> は有限の値に近づくので、最後の項は <InlineMath math="0" /> に近づく。よって主張の式を得る。
+                </p>
+                <p>
+                    パターン2は、<InlineMath math="v" /> を固定して <InlineMath math="u" /> の関数とみればパターン1そのものであり、<InlineMath math="u" /> を固定した場合も同様である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">具体的な関数で、パターン1の公式を使ってみます。</p>
 
             <ContentBox type="example" title="Example 5.4-1 （連鎖律を用いた微分）">
                 <p>
@@ -73,9 +78,6 @@ export default function ChainRuleMultivariable() {
                 <BlockMath math="\begin{aligned} \frac{dz}{dt} &= \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt} \\ &= (2xy)(-\sin t) + (x^2)(\cos t) \\ &= -2x y \sin t + x^2 \cos t \end{aligned}" />
                 <p>最後に <InlineMath math="x, y" /> を <InlineMath math="t" /> の式で置き換えると：</p>
                 <BlockMath math="\frac{dz}{dt} = -2\cos t \sin^2 t + \cos^3 t" />
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ 最初に <InlineMath math="z = (\cos t)^2 (\sin t)" /> と代入してから <InlineMath math="t" /> で微分しても同じ結果が得られますが、複雑な関数の場合は連鎖律を用いると計算が整理されます。
-                </p>
             </ContentBox>
 
             <p className="leading-relaxed">この例は、先に <InlineMath math="x" /> と <InlineMath math="y" /> を代入して <InlineMath math="t" /> だけの関数にしてから微分しても、同じ結果になります。連鎖律の利点は、代入した式が複雑になる場合や、<InlineMath math="z" /> の具体的な形が分からない場合にも使えることです。</p>
@@ -102,7 +104,30 @@ export default function ChainRuleMultivariable() {
                 <BlockMath math="\frac{\partial z}{\partial r} = \cos\theta \frac{\partial z}{\partial x} + \sin\theta \frac{\partial z}{\partial y}" />
                 <BlockMath math="\frac{\partial z}{\partial \theta} = -r\sin\theta \frac{\partial z}{\partial x} + r\cos\theta \frac{\partial z}{\partial y}" />
                 <p>
-                    となる。（連鎖律の公式に、<InlineMath math="\frac{\partial x}{\partial r} = \cos\theta" /> などを代入したもの）。
+                    ここで <InlineMath math="f" /> は全微分可能とする。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="x = r\cos\theta" />、<InlineMath math="y = r\sin\theta" /> の偏導関数は
+                </p>
+                <BlockMath math="\begin{aligned} \frac{\partial x}{\partial r} &= \cos\theta, & \frac{\partial y}{\partial r} &= \sin\theta, \\ \frac{\partial x}{\partial \theta} &= -r\sin\theta, & \frac{\partial y}{\partial \theta} &= r\cos\theta \end{aligned}" />
+                <p>である。これを連鎖律（Theorem 5.4-1 のパターン2）に代入すればよい。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">原点からの距離だけで決まる関数で、変換則を確かめてみます。</p>
+
+            <ContentBox type="example" title="Example 5.4-2 （極座標での偏微分）">
+                <p>
+                    <InlineMath math="z = x^2 + y^2" /> とする。<InlineMath math="z_x = 2x" />、<InlineMath math="z_y = 2y" /> なので、Proposition 5.4-1 より
+                </p>
+                <BlockMath math="\begin{aligned} \frac{\partial z}{\partial r} &= \cos\theta \cdot 2r\cos\theta + \sin\theta \cdot 2r\sin\theta \\ &= 2r, \\ \frac{\partial z}{\partial \theta} &= -r\sin\theta \cdot 2r\cos\theta + r\cos\theta \cdot 2r\sin\theta \\ &= 0 \end{aligned}" />
+                <p>
+                    となる。<InlineMath math="z = r^2" /> を直接 <InlineMath math="r, \theta" /> で偏微分した結果と一致する。<InlineMath math="\partial z/\partial \theta = 0" /> は、原点を中心とする円の上で <InlineMath math="z" /> が一定であることを表す。
                 </p>
             </ContentBox>
 
@@ -111,39 +136,36 @@ export default function ChainRuleMultivariable() {
             {/* ──────────────────────────────
                  陰関数の微分
             ────────────────────────────── */}
-            <h2 className="text-2xl font-bold mt-8 mb-6">陰関数定理（連鎖律の応用）</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">陰関数の微分（連鎖律の応用）</h2>
 
             <p>
-                連鎖律を用いると、1変数関数のところで学んだ「陰関数 <InlineMath math="F(x,y) = 0" /> の微分」を、より簡潔で明快な公式として定式化できます。
+                連鎖律を用いると、§2.3 で学んだ「陰関数 <InlineMath math="F(x,y) = 0" /> の微分」を、簡潔な公式として表せます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 5.4-2 （陰関数の微分公式）">
                 <p>
-                    2変数関数 <InlineMath math="F(x, y)" /> が与えられ、方程式 <InlineMath math="F(x, y) = 0" /> によって <InlineMath math="y" /> が <InlineMath math="x" /> の関数（陰関数）として定義されているとする。<br />
-                    このとき、<InlineMath math="F_y \neq 0" /> の条件のもとで、陰関数の導関数は次のように表される。
+                    <InlineMath math="F(x, y)" /> を <InlineMath math="C^1" /> 級の2変数関数とし、微分可能な関数 <InlineMath math="y = y(x)" /> が <InlineMath math="F(x, y(x)) = 0" /> をみたす（陰関数である）とする。
+                    <InlineMath math="F_y(x, y(x)) \neq 0" /> となる点では、次が成り立つ。
                 </p>
                 <BlockMath math="\frac{dy}{dx} = -\frac{F_x(x,y)}{F_y(x,y)}" />
-                <p className="text-sm">※ <InlineMath math="F_x" /> は <InlineMath math="\frac{\partial F}{\partial x}" />、<InlineMath math="F_y" /> は <InlineMath math="\frac{\partial F}{\partial y}" />。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （陰関数微分の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    方程式 <InlineMath math="F(x, y) = 0" /> の両辺を <InlineMath math="x" /> で微分（全微分）します。
-                    <InlineMath math="y" /> も <InlineMath math="x" /> の関数であることに注意して連鎖律を適用すると：
+                    恒等式 <InlineMath math="F(x, y(x)) = 0" /> の両辺を <InlineMath math="x" /> で微分する。左辺は、<InlineMath math="x = x" />、<InlineMath math="y = y(x)" /> とした合成関数なので、連鎖律（Theorem 5.4-1 のパターン1、<InlineMath math="t = x" />）より
                 </p>
-                <BlockMath math="\begin{aligned} \frac{d}{dx} F(x, y(x)) &= \frac{\partial F}{\partial x} \frac{dx}{dx} + \frac{\partial F}{\partial y} \frac{dy}{dx} \\ &= F_x \cdot 1 + F_y \cdot \frac{dy}{dx} = 0 \end{aligned}" />
+                <BlockMath math="F_x \cdot 1 + F_y \cdot \frac{dy}{dx} = 0" />
                 <p>
-                    右辺の微分は <InlineMath math="0" /> のままです。<br />
-                    この式を <InlineMath math="\displaystyle \frac{dy}{dx}" /> について解く（<InlineMath math="F_x" /> を移項して <InlineMath math="F_y" /> で割る）と、
+                    となる。<InlineMath math="F_y \neq 0" /> なので、<InlineMath math="\dfrac{dy}{dx} = -\dfrac{F_x}{F_y}" /> を得る。
                 </p>
-                <BlockMath math="\frac{dy}{dx} = -\frac{F_x}{F_y}" />
-                <p>が直ちに得られます。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.4-2 （陰関数の微分の計算）">
+            <p className="leading-relaxed">円の方程式で、公式を確かめます。</p>
+
+            <ContentBox type="example" title="Example 5.4-3 （陰関数の微分の計算）">
                 <p>
                     円の方程式 <InlineMath math="F(x,y) = x^2 + y^2 - R^2 = 0" /> で定められる陰関数による導関数 <InlineMath math="y'" /> を求めよ。
                 </p>
@@ -157,7 +179,16 @@ export default function ChainRuleMultivariable() {
                 <p>となり、1変数関数のときに合成関数の微分を使った計算結果と一致する。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">この結果は、第2.3節で、方程式の両辺を <InlineMath math="x" /> で微分して求めたものと一致します。公式の形にしておくと、左辺の式の2つの偏導関数を計算するだけで、傾きが分かります。分母が <InlineMath math="0" /> になる点では、接線が縦になるため、公式は使えません。</p>
+            <p className="leading-relaxed">この結果は、§2.3 で、方程式の両辺を <InlineMath math="x" /> で微分して求めたものと一致します。公式の形にしておくと、左辺の式の2つの偏導関数を計算するだけで、傾きが分かります。分母が <InlineMath math="0" /> になる点では、接線が縦になるため、公式は使えません。</p>
+
+            <ContentBox type="remark" title="陰関数が存在するための条件">
+                <p>
+                    Proposition 5.4-2 は、陰関数 <InlineMath math="y(x)" /> があることを前提にしています。円 <InlineMath math="x^2 + y^2 = R^2" /> では、上半分 <InlineMath math="y = \sqrt{R^2 - x^2}" /> と下半分 <InlineMath math="y = -\sqrt{R^2 - x^2}" /> の2つの陰関数があり、<InlineMath math="(\pm R, 0)" /> の近くでは <InlineMath math="y" /> を <InlineMath math="x" /> の関数として表せません。そこはちょうど <InlineMath math="F_y = 2y = 0" /> となる点です。
+                    一般に、<InlineMath math="F" /> が <InlineMath math="C^1" /> 級で、<InlineMath math="F(a, b) = 0" />、<InlineMath math="F_y(a, b) \neq 0" /> ならば、点 <InlineMath math="(a, b)" /> の近くで微分可能な陰関数 <InlineMath math="y = \varphi(x)" /> がただ1つ存在する、という<strong>陰関数定理</strong>が成り立ちます。その証明は微分積分学II で学びます。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -62,7 +62,7 @@ export default function LurothTheorem() {
 
             <p className="leading-relaxed">幾何学の言葉では、直線から像が稠密な写像がある曲線は有理曲線である、と述べられます。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.2-1 (単有理曲線)">
+            <ContentBox type="corollary" title="Corollary 7.2-1 (単有理曲線)">
                 <p>曲線 <InlineMath math="V" /> の関数体が <InlineMath math="k(t)" /> に埋め込めるならば、<InlineMath math="V" /> は有理曲線である。</p>
             </ContentBox>
 

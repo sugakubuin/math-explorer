@@ -104,7 +104,7 @@ export default function PropertiesOfConditionalExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">最良予測としての条件付き期待値</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="\mathcal{G}" />-可測な 2 乗可積分確率変数全体を <InlineMath math="L^2(\mathcal{G})" /> と書きます（ほとんど確実に等しいものは同一視します）。これは確率空間 <InlineMath math="(\Omega, \mathcal{G}, P)" /> の <InlineMath math="L^2" /> 空間なので、3-3 Theorem 4.6-1 よりヒルベルト空間であり、<InlineMath math="L^2(\mathcal{F})" /> の閉部分空間です。射影定理（3-3 Theorem 4.6-2）は、ヒルベルト空間の各元に対して、閉部分空間の中で最も近い元がただ 1 つ存在し、差がその部分空間と直交することを述べています。
+                <InlineMath math="\mathcal{G}" />-可測な 2 乗可積分確率変数全体を <InlineMath math="L^2(\mathcal{G})" /> と書きます（ほとんど確実に等しいものは同一視します）。これは確率空間 <InlineMath math="(\Omega, \mathcal{G}, P)" /> の <InlineMath math="L^2" /> 空間なので、3-3 測度論 の Theorem 4.6-1 よりヒルベルト空間であり、<InlineMath math="L^2(\mathcal{F})" /> の閉部分空間です。射影定理（3-3 測度論 の Theorem 4.6-2）は、ヒルベルト空間の各元に対して、閉部分空間の中で最も近い元がただ 1 つ存在し、差がその部分空間と直交することを述べています。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.3-4 (直交射影と最良予測)">
@@ -138,6 +138,11 @@ export default function PropertiesOfConditionalExpectation() {
             <ContentBox type="remark" title="マルチンゲールとフィルタリングへ">
                 <p>時刻 <InlineMath math="n" /> までの情報を <InlineMath math="\mathcal{F}_n" />（<InlineMath math="\mathcal{F}_1 \subset \mathcal{F}_2 \subset \cdots" />）とし、<InlineMath math="M_n = E[X \mid \mathcal{F}_n]" /> とおくと、タワー性より <InlineMath math="E[M_{n+1} \mid \mathcal{F}_n] = M_n" /> が成り立ちます。この性質をもつ確率過程をマルチンゲールといい、公平な賭けのモデルとしてより進んだ確率論で詳しく扱います。また、ノイズを含む観測から時々刻々と状態を推定するフィルタリング（カルマンフィルタなど）は、Example 5.3-3 の考え方を時間発展する系に広げたもので、確率過程論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「条件付き期待値の性質」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「条件付き分布」を扱います。
+            </p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

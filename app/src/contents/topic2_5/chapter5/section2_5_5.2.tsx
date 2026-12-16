@@ -156,6 +156,11 @@ export default function ProductTopology() {
             <ContentBox type="remark" title="箱位相ではなく積位相を用いる理由">
                 <p>無限積を考えるとき、すべての成分で開集合を指定する「箱位相」を使うと、直積への写像の連続性が成分ごとに判定できなくなります。たとえば <InlineMath math="f(t) = (t, t, t, \dots)" /> の各成分は連続ですが、<InlineMath math="U = \prod (-1/n, 1/n)" /> の逆像は <InlineMath math="f^{-1}(U) = \{0\}" /> であり、<InlineMath math="\mathbb{R}" /> の開集合でないので、箱位相では <InlineMath math="f" /> は連続になりません。そこで無限積では、有限個の成分以外は全体 <InlineMath math="X_\alpha" /> であるような集合のみを開基とする積位相（チコノフ位相）を採用します。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「有限積位相の定義と普遍性」を学びました。大切な点を次に整理します。続く §5.3 では「商位相と商空間」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

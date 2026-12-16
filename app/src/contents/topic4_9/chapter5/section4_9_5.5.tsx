@@ -52,7 +52,7 @@ export default function FundamentalGroupAndHomology() {
             <p className="leading-relaxed">基本群の表示から、1次ホモロジー群を求めます。</p>
 
             <ContentBox type="example" title="Example 5.5-3 (基本群から1次ホモロジー群を求める)">
-                <p>(1) 円周の楔和 <InlineMath math="\bigvee_m S^1" />：基本群は自由群 <InlineMath math="F_m" /> で、<InlineMath math="H_1 = \mathbb{Z}^m" />（Example 5.5-1 (3)）。</p>
+                <p>(1) 円周の楔和 <InlineMath math="\displaystyle \bigvee_m S^1" />：基本群は自由群 <InlineMath math="F_m" /> で、<InlineMath math="H_1 = \mathbb{Z}^m" />（Example 5.5-1 (3)）。</p>
                 <p>(2) トーラス：<InlineMath math="\pi_1 = \mathbb{Z}^2" /> で、<InlineMath math="H_1 = \mathbb{Z}^2" /> である。</p>
                 <p>(3) 種数 <InlineMath math="g" /> の向き付け可能な閉曲面：<InlineMath math="\pi_1 = \langle a_i, b_i \mid \prod [a_i, b_i] \rangle" /> で、関係式がアーベル化で自明になるので、<InlineMath math="H_1 = \mathbb{Z}^{2g}" /> である。</p>
                 <p>(4) 向き付け不可能な閉曲面 <InlineMath math="N_k" />：<InlineMath math="\pi_1 = \langle a_i \mid a_1^2 \cdots a_k^2 \rangle" /> で、アーベル化は <InlineMath math="\mathbb{Z}^k / \langle (2, \ldots, 2) \rangle \cong \mathbb{Z}^{k-1} \oplus \mathbb{Z}/2" /> で、Proposition 5.4-2 と一致する。</p>

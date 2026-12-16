@@ -10,7 +10,7 @@ export default function UniformBoundednessPrinciple() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ベールの定理と一様有界性</h2>
-            <p className="leading-relaxed">ベールのカテゴリー定理（2-5 位相空間論 Theorem 10.6-1）は、完備距離空間が内点をもたない閉集合の可算個の和にはならないことを述べます。言い換えると、閉集合の列が全体を覆えば、どれかは球を含みます。</p>
+            <p className="leading-relaxed">ベールのカテゴリー定理（2-5 位相空間論 の Theorem 10.6-1）は、完備距離空間が内点をもたない閉集合の可算個の和にはならないことを述べます。言い換えると、閉集合の列が全体を覆えば、どれかは球を含みます。</p>
 
             <ContentBox type="theorem" title="Theorem 4.3-1 (一様有界性定理（バナッハ＝スタインハウスの定理）)">
                 <p><InlineMath math="X" /> をバナッハ空間、<InlineMath math="Y" /> をノルム空間、<InlineMath math="\{T_\lambda\}_{\lambda \in \Lambda} \subset B(X,Y)" /> を作用素の族とする。すべての <InlineMath math="x \in X" /> で <InlineMath math="\displaystyle \sup_\lambda \|T_\lambda x\| < \infty" /> ならば、次が成り立つ。</p>

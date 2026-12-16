@@ -92,7 +92,7 @@ export default function TaylorTheoremProof() {
                 <p className="leading-relaxed">
                     これを <InlineMath math="n+1" /> 回繰り返すと、ある <InlineMath math="c = c_{n+1} \in (a, x)" /> が存在して、
                 </p>
-                <BlockMath math="\frac{R_n(x)}{g(x)} = \frac{R_n^{(n+1)}(c)}{g^{(n+1)}(c)} = \frac{f^{(n+1)}(c)}{(n+1)!}" />
+                <BlockMath math="\begin{aligned} \frac{R_n(x)}{g(x)} &= \frac{R_n^{(n+1)}(c)}{g^{(n+1)}(c)} \\ &= \frac{f^{(n+1)}(c)}{(n+1)!} \end{aligned}" />
                 <p className="leading-relaxed">
                     したがって <InlineMath math="R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}" /> が得られる。
                 </p>
@@ -202,6 +202,11 @@ export default function TaylorTheoremProof() {
                 </ul>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「テイラーの定理の証明」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「剰余項の評価と精度」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">

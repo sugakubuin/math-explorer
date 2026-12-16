@@ -61,7 +61,7 @@ export default function MeasuresAndBasicProperties() {
                 <p><InlineMath math="(X, \mathcal{A}, \mu)" /> を測度空間とし、集合はすべて <InlineMath math="\mathcal{A}" /> の元とする。</p>
                 <p>(1) 互いに素な <InlineMath math="A_1, \dots, A_n" /> について <InlineMath math="\mu(A_1 \cup \dots \cup A_n) = \mu(A_1) + \dots + \mu(A_n)" />（有限加法性）。</p>
                 <p>(2) <InlineMath math="A \subset B" /> ならば <InlineMath math="\mu(A) \le \mu(B)" />（単調性）。さらに <InlineMath math="\mu(A) < \infty" /> ならば <InlineMath math="\mu(B \setminus A) = \mu(B) - \mu(A)" />。</p>
-                <p>(3) 任意の <InlineMath math="A_1, A_2, \dots" /> について次が成り立つ（可算劣加法性）。</p>
+                <p>(3) 任意の <InlineMath math="A_1, A_2, \dots" /> について次が成り立つ（可算劣加法性（れつかほうせい））。</p>
                 <BlockMath math="\mu\Bigl(\bigcup_{n=1}^\infty A_n\Bigr) \le \sum_{n=1}^\infty \mu(A_n)" />
             </ContentBox>
 
@@ -179,6 +179,11 @@ export default function MeasuresAndBasicProperties() {
             <ContentBox type="remark" title="測度の連続性と確率論">
                 <p>確率空間では <InlineMath math="\mu(X) = 1" /> なので、Theorem 1.2-1 の上からの連続性は無条件に使えます。たとえば「コインを投げ続けて、いつまでも表が出ない」という事象は、「最初の <InlineMath math="n" /> 回がすべて裏」という事象の減少列の共通部分であり、その確率は <InlineMath math="\lim 2^{-n} = 0" /> と計算できます。このように、無限回の試行に関わる事象の確率を有限回の試行の確率の極限として求められることが、コルモゴロフが測度論の上に確率論を築いた（1933年）ことの大きな利点です（確率論）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「測度の定義と基本的性質」を学びました。大切な点を次に整理します。続く §1.3 では「外測度と可測性」に進みます。
+            </p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -93,6 +93,11 @@ export default function CauchysTheorem() {
                 <p>この定理は、コーシー（1845 年）が置換群の研究の中で証明しました。ここで紹介した、積が単位元となる組に巡回シフトを作用させる短い証明は、マッケイ（1959 年）によるものです。群の位数についての帰納法や類等式を使う古典的な証明に比べ、作用と <InlineMath math="p" /> を法とした数え上げだけで完結しているのが特徴です。同じ発想、すなわち「うまい集合に <InlineMath math="p" />-群を作用させ、不動点を数える」という方法は、次の §3.2 と §3.3 でも繰り返し使われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「コーシーの定理」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「シロー部分群」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>コーシーの定理：素数 <InlineMath math="p" /> が <InlineMath math="|G|" /> を割り切れば、位数 <InlineMath math="p" /> の元が存在する。証明は積が <InlineMath math="e" /> となる組への巡回シフトの作用による。</li>

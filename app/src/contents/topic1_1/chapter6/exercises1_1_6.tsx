@@ -66,7 +66,7 @@ export default function Exercises1_1_Chapter6() {
                 <ExerciseProblem chapterId="6" number={6}>
                     <p><InlineMath math="A = \begin{pmatrix} 3 & 2 \\ 1 & 4 \end{pmatrix}" /> について、正の整数 <InlineMath math="n" /> に対する <InlineMath math="A^n" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>問題 6.5 より <InlineMath math="A = PDP^{-1}" />（<InlineMath math="D = \mathrm{diag}(2, 5)" />）なので、<InlineMath math="A^n = PDP^{-1}PDP^{-1}\cdots PDP^{-1} = PD^nP^{-1}" /> である（Example 6.4-2 と同じ方法）。<InlineMath math="D^n = \mathrm{diag}(2^n, 5^n)" /> なので</p>
+                        <p>問題 6.5 より <InlineMath math="A = PDP^{-1}" />（<InlineMath math="D = \mathrm{diag}(2, 5)" />）なので、<InlineMath math="A^n = PDP^{-1}PDP^{-1}\cdots PDP^{-1} = PD^nP^{-1}" /> である（Example 6.4-3 と同じ方法）。<InlineMath math="D^n = \mathrm{diag}(2^n, 5^n)" /> なので</p>
                         <BlockMath math="A^n = \frac{1}{3}\begin{pmatrix} 2 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 2^n & 0 \\ 0 & 5^n \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 1 & 2 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} 2^{n+1} + 5^n & -2^{n+1} + 2 \cdot 5^n \\ -2^n + 5^n & 2^n + 2 \cdot 5^n \end{pmatrix}" />
                         <p className="mt-2">である。<InlineMath math="n = 1" /> とすると <InlineMath math="\frac{1}{3}\begin{pmatrix} 9 & 6 \\ 3 & 12 \end{pmatrix} = A" /> となり、検算できる。</p>
                     </ExerciseSolution>

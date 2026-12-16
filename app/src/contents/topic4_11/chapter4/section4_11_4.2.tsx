@@ -69,7 +69,7 @@ export default function KrullTopology() {
 
             <p className="leading-relaxed">コンパクト性から、開部分群は指数が有限になります。開部分群の剰余類が全体を覆う開被覆になり、有限個で足りるからです。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.2-1 (開部分群の指数)">
+            <ContentBox type="corollary" title="Corollary 4.2-1 (開部分群の指数)">
                 <p><InlineMath math="G" /> の部分群 <InlineMath math="H" /> について、次が成り立つ。</p>
                 <p className="mt-2">(1) <InlineMath math="H" /> が開なら、閉で指数が有限である。</p>
                 <p className="mt-2">(2) <InlineMath math="H" /> が閉で指数が有限なら、開である。</p>

@@ -57,7 +57,7 @@ export default function Height() {
 
             <p className="leading-relaxed">ネーター環の素イデアルは有限個の元で生成されるので、この定理から高さは有限です。局所環の次元の有限性がわかります。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.2-1 (有限性)">
+            <ContentBox type="corollary" title="Corollary 8.2-1 (有限性)">
                 <p>ネーター環の素イデアルの高さは有限である。特に、ネーター局所環の次元は有限で、次が成り立つ。</p>
                 <BlockMath math="\dim A \leq \dim_{k} \mathfrak{m}/\mathfrak{m}^2" />
             </ContentBox>
@@ -99,7 +99,7 @@ export default function Height() {
 
             <p className="leading-relaxed">定理により、どのネーター局所環にもパラメータ系があります。次は、1 つの元で割ったときの次元の変化を調べます。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.2-2 (超曲面の次元)">
+            <ContentBox type="corollary" title="Corollary 8.2-2 (超曲面の次元)">
                 <p><InlineMath math="(A, \mathfrak{m})" /> をネーター局所環、<InlineMath math="x \in \mathfrak{m}" /> とすると <InlineMath math="\dim A/(x) \geq \dim A - 1" /> である。<InlineMath math="x" /> がどの極小素イデアルにも入らないなら、等号が成り立つ。</p>
             </ContentBox>
 

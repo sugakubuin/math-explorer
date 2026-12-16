@@ -118,6 +118,11 @@ export default function WilsonsTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ウィルソンの定理」を学びました。大切な点を次に整理します。続く §5.3 では「フェルマーの小定理とRSA暗号への応用」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>素数 <InlineMath math="p" /> について <InlineMath math="x^2 \equiv 1 \pmod{p}" /> の解は <InlineMath math="x \equiv \pm 1" /> だけである（Lemma 5.2-1）。</li>

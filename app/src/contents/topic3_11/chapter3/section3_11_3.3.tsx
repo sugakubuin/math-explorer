@@ -95,7 +95,7 @@ export default function SymmetricAndAlternatingTensors() {
             <h2 className="text-2xl font-bold mt-8 mb-6">交代テンソルと交代化</h2>
 
             <p className="leading-relaxed">
-                並べ替えると置換の符号倍になるテンソルを考えます。置換の符号 <InlineMath math="\mathrm{sgn}(\sigma) \in \{1, -1\}" /> は 2-8 群論I Definition 7.1-2 で定義したもので、<InlineMath math="\mathrm{sgn}(\sigma\tau) = \mathrm{sgn}(\sigma)\,\mathrm{sgn}(\tau)" />（2-8 Theorem 7.1-2）を満たし、互換の符号は <InlineMath math="-1" /> です。
+                並べ替えると置換の符号倍になるテンソルを考えます。置換の符号 <InlineMath math="\mathrm{sgn}(\sigma) \in \{1, -1\}" /> は 2-8 群論I の Definition 7.1-2 で定義したもので、<InlineMath math="\mathrm{sgn}(\sigma\tau) = \mathrm{sgn}(\sigma)\,\mathrm{sgn}(\tau)" />（2-8 群論I の Theorem 7.1-2）を満たし、互換の符号は <InlineMath math="-1" /> です。
             </p>
 
             <ContentBox type="definition" title="Definition 3.3-3 (交代テンソルと交代化作用素)">
@@ -185,6 +185,11 @@ export default function SymmetricAndAlternatingTensors() {
             <ContentBox type="remark" title="標数の仮定と外積代数への橋渡し">
                 <p>対称化・交代化では <InlineMath math="k!" /> で割るので、標数 <InlineMath math="p > 0" /> の体で <InlineMath math="k \geq p" /> のときは定義できません。また Proposition 3.3-3 (2) の証明では <InlineMath math="2\,\mathrm{Alt}(x) = 0" /> から <InlineMath math="\mathrm{Alt}(x) = 0" /> を導きましたが、標数 <InlineMath math="2" /> ではこれが成り立ちません。そこで Chapter 4 では、交代性を「同じベクトルを <InlineMath math="2" /> 回含むテンソルを <InlineMath math="0" /> とみなす」商空間として定義し、どんな体でも使える外積代数を作ります。標数 <InlineMath math="0" /> では、その外積代数が交代テンソルの空間 <InlineMath math="A^k(V)" /> と同型になります（§4.2 備考）。<InlineMath math="V^{\otimes k}" /> を <InlineMath math="S^k(V)" />、<InlineMath math="A^k(V)" /> 以外の部分まで含めて分解する問題は、表現論のシューア＝ワイル双対性で扱われます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「対称テンソルと交代テンソル」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第4章では「外積代数（Exterior Algebra）」を学びます。
+            </p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

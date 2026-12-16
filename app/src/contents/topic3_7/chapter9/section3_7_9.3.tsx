@@ -128,6 +128,11 @@ export default function NormalApproximationApplications() {
                 <p>中心極限定理は多次元にも拡張されます。平均ベクトル <InlineMath math="\boldsymbol{\mu}" />、共分散行列 <InlineMath math="\Sigma" /> の i.i.d. 確率ベクトルの列について、<InlineMath math="\sqrt{n}(\bar{\boldsymbol{X}}_n - \boldsymbol{\mu})" /> は多変量正規分布 <InlineMath math="\mathcal{N}(\boldsymbol{0}, \Sigma)" /> に分布収束します。証明は、任意の方向 <InlineMath math="\boldsymbol{a}" /> への射影 <InlineMath math="\boldsymbol{a}^\top\boldsymbol{X}_i" /> に 1 次元の中心極限定理を使い、多次元の特性関数の収束に帰着させる方法（クラメール＝ウォルドの方法）によります。これと、滑らかな関数による変換の極限分布を与えるデルタ法を組み合わせると、多くの推定量の漸近正規性が導かれます。検定や推定への体系的な応用は、数理統計学で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「正規近似と応用」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「収束の速さとベリー＝エセーン定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>二項分布の正規近似は、<InlineMath math="np" /> と <InlineMath math="n(1 - p)" /> が十分大きいときに有効で、連続性補正で精度が大きく上がる。</li>

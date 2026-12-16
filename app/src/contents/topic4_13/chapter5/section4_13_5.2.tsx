@@ -110,7 +110,7 @@ export default function Bezout() {
 
             <p className="leading-relaxed">ベズーの定理は、交点を数えるだけでなく、曲線の形を制限する道具にもなります。特異点は直線との交点数を大きくするので、特異点が多すぎると総数が次数の積を超えてしまいます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.2-1 (3 次曲線の特異点)">
+            <ContentBox type="corollary" title="Corollary 5.2-1 (3 次曲線の特異点)">
                 <p>既約な平面 3 次曲線の特異点は、高々 <InlineMath math="1" /> 個である。</p>
             </ContentBox>
 

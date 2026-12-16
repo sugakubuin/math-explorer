@@ -108,6 +108,11 @@ export default function RSAApplication() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「フェルマーの小定理とRSA暗号への応用」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「べき乗の高速計算」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>RSA 暗号では、異なる素数 <InlineMath math="p, q" /> から <InlineMath math="n = pq" /> を作り、<InlineMath math="ed \equiv 1 \pmod{(p - 1)(q - 1)}" /> となる <InlineMath math="e, d" /> を選ぶ。公開鍵は <InlineMath math="(n, e)" />、秘密鍵は <InlineMath math="d" /> である。</li>

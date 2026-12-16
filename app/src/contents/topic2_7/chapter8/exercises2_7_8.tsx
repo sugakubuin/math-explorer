@@ -100,7 +100,7 @@ export default function Exercises2_7_Chapter8() {
                     <p className="mt-2">が成り立つことを証明せよ。さらに、これを用いて <InlineMath math="C_0 < C_2 < C_4 < \cdots < x < \cdots < C_5 < C_3 < C_1" /> を示せ。</p>
                     <ExerciseSolution>
                         <p>Theorem 8.1-3 より、<InlineMath math="j \geq 1" /> で</p>
-                        <BlockMath math="C_j - C_{j-1} = \frac{p_j q_{j-1} - p_{j-1} q_j}{q_j q_{j-1}} = \frac{(-1)^{j-1}}{q_j q_{j-1}}" />
+                        <BlockMath math="\begin{aligned} C_j - C_{j-1} &= \frac{p_j q_{j-1} - p_{j-1} q_j}{q_j q_{j-1}} \\ &= \frac{(-1)^{j-1}}{q_j q_{j-1}} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="j = k + 2" /> と <InlineMath math="j = k + 1" /> の式を足すと</p>
                         <BlockMath math="\begin{aligned} C_{k+2} - C_k &= \frac{(-1)^{k+1}}{q_{k+2} q_{k+1}} + \frac{(-1)^k}{q_{k+1} q_k} \\ &= \frac{(-1)^k (q_{k+2} - q_k)}{q_k q_{k+1} q_{k+2}} \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="q_{k+2} - q_k = a_{k+2} q_{k+1}" />（Definition 8.1-2）を代入して約分すると、主張の等式を得る。</p>

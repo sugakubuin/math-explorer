@@ -162,6 +162,11 @@ export default function DefinitionOfBasis() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                この節で扱った「基底の定義と性質」の内容を、次にまとめます。続く §2.4 では「次元と基底の拡張定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

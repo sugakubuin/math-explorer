@@ -130,8 +130,8 @@ export default function Exercises2_4_Chapter1() {
                 <ExerciseProblem chapterId="1" number={11}>
                     <p>正則性公理（任意の空でない集合 <InlineMath math="X" /> は、<InlineMath math="X" /> と共通の元をもたない元 <InlineMath math="y \in X" /> をもつ）を仮定する。<InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> となる集合 <InlineMath math="x, y" /> は存在しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> と仮定し、<InlineMath math="X = \{x, y\}" /> を考える。対の公理（Axiom 1.5-3）より <InlineMath math="X" /> は集合で、空でない。</p>
-                        <p className="mt-2">正則性公理（Axiom 1.5-7）より、<InlineMath math="X" /> の元で <InlineMath math="X" /> と共通の元をもたないものがある。しかし、<InlineMath math="x" /> については <InlineMath math="y \in x" /> かつ <InlineMath math="y \in X" /> なので <InlineMath math="x \cap X \neq \emptyset" /> である。<InlineMath math="y" /> については <InlineMath math="x \in y" /> かつ <InlineMath math="x \in X" /> なので <InlineMath math="y \cap X \neq \emptyset" /> である。どちらの元も条件をみたさず、矛盾する。</p>
+                        <p><InlineMath math="x \in y" /> かつ <InlineMath math="y \in x" /> と仮定し、<InlineMath math="X = \{x, y\}" /> を考える。対の公理（Axiom 1.6-3）より <InlineMath math="X" /> は集合で、空でない。</p>
+                        <p className="mt-2">正則性公理（Axiom 1.6-7）より、<InlineMath math="X" /> の元で <InlineMath math="X" /> と共通の元をもたないものがある。しかし、<InlineMath math="x" /> については <InlineMath math="y \in x" /> かつ <InlineMath math="y \in X" /> なので <InlineMath math="x \cap X \neq \emptyset" /> である。<InlineMath math="y" /> については <InlineMath math="x \in y" /> かつ <InlineMath math="x \in X" /> なので <InlineMath math="y \cap X \neq \emptyset" /> である。どちらの元も条件をみたさず、矛盾する。</p>
                         <p className="mt-2"><InlineMath math="x = y" /> の場合は <InlineMath math="x \in x" /> となり、これも Proposition 1.6-1 に反する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

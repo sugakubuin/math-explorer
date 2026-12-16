@@ -193,8 +193,13 @@ export default function EigenvalueCalculationExamples() {
 
 
             <ContentBox type="remark" title="実行列の複素固有値">
-                <p>実行列であっても固有値が複素数になる場合があり、このとき実の固有ベクトルは存在しない。これは平面の回転（<InlineMath math="180^\circ" /> の回転を除く）が、実平面上のどの方向も保たないことに対応する。</p>
+                <p>実行列でも、固有値が実数でない複素数になることがあります。そのような固有値に対しては、実数を成分とする固有ベクトルは存在しません。これは、平面の回転（<InlineMath math="0^\circ" /> と <InlineMath math="180^\circ" /> の回転を除く）が、平面上のどの方向も保たないことに対応しています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「固有値の計算例」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「固有空間と重複度」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.3 のまとめ">

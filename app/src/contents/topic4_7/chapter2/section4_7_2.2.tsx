@@ -29,7 +29,7 @@ export default function LeviCivitaConnection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>反対称性は定義から明らかである。<InlineMath math="T(fX,Y) = f\nabla_XY - (Yf)X - f\nabla_YX - f[X,Y] + (Yf)X = fT(X,Y)" /> となり、<InlineMath math="Y" /> についても同様なので、<InlineMath math="T" /> は関数係数で双線形である。テンソル判定定理（4-6 の Theorem 5.3-1）により <InlineMath math="(1,2)" /> テンソル場である。</p>
+                <p>反対称性は定義から明らかである。<InlineMath math="T(fX,Y) = f\nabla_XY - (Yf)X - f\nabla_YX - f[X,Y] + (Yf)X = fT(X,Y)" /> となり、<InlineMath math="Y" /> についても同様なので、<InlineMath math="T" /> は関数係数で双線形である。テンソル判定定理（4-6 多様体論 の Theorem 5.3-1）により <InlineMath math="(1,2)" /> テンソル場である。</p>
                 <p>座標ベクトル場では <InlineMath math="[\partial_i,\partial_j] = 0" /> なので、<InlineMath math="T(\partial_i,\partial_j) = \sum(\Gamma^k_{ij} - \Gamma^k_{ji})\partial_k" /> である。テンソルは座標ベクトル場での値で決まるので、<InlineMath math="T = 0" /> であることと <InlineMath math="\Gamma^k_{ij} = \Gamma^k_{ji}" /> は同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -67,7 +67,7 @@ export default function LeviCivitaConnection() {
                 <p>計量的の条件の左辺から右辺を引いたものは、<InlineMath math="X,Y,Z" /> について関数係数で線形になる（積の法則で出る項が打ち消し合う）。したがって <InlineMath math="\nabla" /> が計量的であることは、座標ベクトル場 <InlineMath math="X = \partial_i" />、<InlineMath math="Y = \partial_k" />、<InlineMath math="Z = \partial_l" /> で成り立つことと同値で、次のように書ける。</p>
                 <BlockMath math="\frac{\partial g_{kl}}{\partial x^i} = \sum_m\bigl(\Gamma^m_{ik}\,g_{ml} + \Gamma^m_{il}\,g_{km}\bigr) \qquad (\mathrm{C})" />
                 <p>一方、曲線 <InlineMath math="c" /> に沿う任意のベクトル場 <InlineMath math="V,W" /> に対し、Definition 2.1-3 の式を使って <InlineMath math="\sum g_{kl}(c)V^kW^l" /> を微分し、共変微分の項と比べると、次を得る。</p>
-                <BlockMath math="\begin{aligned} &\frac{d}{dt}\,g(V,W) - g\!\left(\frac{DV}{dt},W\right) - g\!\left(V,\frac{DW}{dt}\right) \\ &\quad = \sum_{i,k,l}\Bigl(\frac{\partial g_{kl}}{\partial x^i} - \sum_m(\Gamma^m_{ik}g_{ml} + \Gamma^m_{il}g_{km})\Bigr)\frac{dc^i}{dt}V^kW^l \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\frac{d}{dt}\,g(V,W) - g\!\left(\frac{DV}{dt},W\right) \\ &\qquad - g\!\left(V,\frac{DW}{dt}\right) \\ &\quad = \sum_{i,k,l}\Bigl(\frac{\partial g_{kl}}{\partial x^i} \\ &\qquad\qquad - \sum_m(\Gamma^m_{ik}g_{ml} + \Gamma^m_{il}g_{km})\Bigr)\frac{dc^i}{dt}V^kW^l \end{aligned}" />
                 <p>(C) が成り立つならば右辺は <InlineMath math="0" /> なので、<InlineMath math="V,W" /> が平行のとき <InlineMath math="DV/dt = DW/dt = 0" /> より <InlineMath math="g(V,W)" /> は一定である。逆に、平行移動が内積を保つとする。平行なベクトル場 <InlineMath math="V,W" /> の初期値 <InlineMath math="V(0),W(0)" /> は任意にとれ、<InlineMath math="c'(0)" /> も任意なので、上の式の右辺の係数がすべて <InlineMath math="0" /> になる。これは (C) である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

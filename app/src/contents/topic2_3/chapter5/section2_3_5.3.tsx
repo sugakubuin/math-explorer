@@ -45,6 +45,10 @@ export default function ExtensionOfUniformlyContinuousFunctions() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 5.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 5.3-1 (連続延長の例)">
                 <p><InlineMath math="f(x) = x\sin(1/x)" /> を <InlineMath math="D = (0, 1]" /> 上で考える。<InlineMath math="f(0) = 0" /> とおいた関数は <InlineMath math="[0, 1]" /> 上で連続であるから（Example 5.2-1）、ハイネ＝カントールの定理により一様連続であり、その <InlineMath math="(0, 1]" /> への制限も一様連続である。Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数に一意に延長でき、その延長は <InlineMath math="f(0) = 0" /> で与えられる。</p>
             </ContentBox>
@@ -72,11 +76,19 @@ export default function ExtensionOfUniformlyContinuousFunctions() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 5.3-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 5.3-3 (有理数上の指数関数の延長)">
                 <p><InlineMath math="f(q) = 2^q" /> (<InlineMath math="q \in \mathbb{Q} \cap [0, 1]" />) は一様連続である。<InlineMath math="p < q" /> のとき</p>
                 <BlockMath math="0 \le 2^q - 2^p = 2^p(2^{q-p} - 1) \le 2(2^{q-p} - 1)" />
                 <p className="mt-2"><InlineMath math="2^{1/m} \to 1" /> であるから、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="2(2^{1/m} - 1) < \varepsilon" /> となる <InlineMath math="m" /> がとれる。<InlineMath math="\delta = 1/m" /> とおくと、<InlineMath math="|q - p| < \delta" /> のとき <InlineMath math="|2^q - 2^p| < \varepsilon" /> となる。したがって Theorem 5.3-1 により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上の連続関数 <InlineMath math="2^x" /> に一意に延長される。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「一様連続性と『完備化』の深い結びつき」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="一様連続性と「完備化」の深い結びつき">
                 <p>

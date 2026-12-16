@@ -144,6 +144,11 @@ export default function ConditionalProbabilityAndBayes() {
                 <p>ベイズの定理は、事前確率を観測データで事後確率に更新する規則と読めます。未知のパラメータそのものを確率変数とみなし、その分布（事前分布）をデータで更新していく考え方がベイズ統計学です。迷惑メールの判定や機械学習のモデルなど、応用は非常に広範です。パラメータが連続値をとる場合のベイズの定理には密度による条件付け（§5.1、§5.4）が必要で、統計的推測としての扱いは数理統計学で学びます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「条件付き確率とベイズの定理」の内容を、次にまとめます。次の第2章では「確率変数と分布」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>条件付き確率 <InlineMath math="P(A \mid B) = P(A \cap B)/P(B)" /> は、<InlineMath math="A" /> の関数として確率測度である。</li>

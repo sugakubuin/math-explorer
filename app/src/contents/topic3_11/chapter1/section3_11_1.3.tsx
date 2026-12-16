@@ -171,6 +171,11 @@ export default function TransposeMap() {
                 <p>双対写像 <InlineMath math="f^*" /> は <InlineMath math="W^*" /> から <InlineMath math="V^*" /> への写像で、<InlineMath math="V" /> や <InlineMath math="W" /> の上の写像ではありません。内積空間では §2.4 で見るように <InlineMath math="V \cong V^*" /> が内積から定まるので、双対写像を <InlineMath math="W \to V" /> の写像として実現できます。これが随伴作用素（2-1 線形代数学II Chapter 10）であり、正規直交基底に関する表現行列は、実行列では転置、複素行列では共役転置になります。双対写像は内積がなくても定義できる点で、随伴作用素より基本的な概念です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「転置写像」について見てきました。最後に、要点をまとめておきます。次の第2章では「多重線形写像」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>双対写像（転置写像）<InlineMath math="f^* : W^* \to V^*" /> は <InlineMath math="f^*\psi = \psi \circ f" /> で定まり、<InlineMath math="(h \circ f)^* = f^* \circ h^*" /> を満たす。</li>

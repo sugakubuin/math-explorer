@@ -66,7 +66,7 @@ export default function ZerosAndGaussQuadrature() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="f = qp_n + r" />（<InlineMath math="q" />、<InlineMath math="r" /> は <InlineMath math="n-1" /> 次以下）と割り算する。直交性より <InlineMath math="\int fw = \int rw" /> である。<InlineMath math="r" /> は <InlineMath math="n" /> 点での値の補間で正確に表せるので <InlineMath math="\displaystyle \int rw = \sum\lambda_jr(x_j)" />、また <InlineMath math="r(x_j) = f(x_j)" /> である。<InlineMath math="f = \ell_j^2" /> に適用すると <InlineMath math="\lambda_j = \int\ell_j^2w > 0" /> である。次にクリストッフェル＝ダルブーの公式（Theorem 4.1-3）の <InlineMath math="n" /> を <InlineMath math="n-1" /> にして <InlineMath math="y = x_j" /> とすると</p>
-                <BlockMath math="\sum_{k<n}\frac{p_k(x)p_k(x_j)}{h_k} = \frac{p_n(x)\,p_{n-1}(x_j)}{h_{n-1}\,(x-x_j)}" />
+                <BlockMath math="\begin{aligned} &\sum_{k<n}\frac{p_k(x)p_k(x_j)}{h_k} \\ &\quad = \frac{p_n(x)\,p_{n-1}(x_j)}{h_{n-1}\,(x-x_j)} \end{aligned}" />
                 <p>である。<InlineMath math="w" /> を掛けて積分すると、左辺は <InlineMath math="k = 0" /> の項だけが残って <InlineMath math="1" /> になる。右辺は <InlineMath math="p_n/(x-x_j) = p_n'(x_j)\ell_j" /> を使えば求まる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

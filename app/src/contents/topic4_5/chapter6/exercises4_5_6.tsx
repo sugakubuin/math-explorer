@@ -8,7 +8,7 @@ export default function Exercises4_5_Chapter6() {
             <ExerciseCategory type="confirmation">
 
                 <ExerciseProblem chapterId="6" number={1}>
-                    <p>最小化問題 <InlineMath math="\inf_x (f(x) + g(Ax))" /> に対するフェンシェル双対問題を書き、弱双対性を述べよ。</p>
+                    <p>最小化問題 <InlineMath math="\displaystyle \inf_x (f(x) + g(Ax))" /> に対するフェンシェル双対問題を書き、弱双対性を述べよ。</p>
                     <ExerciseSolution>
                         <p>双対問題は</p>
                         <BlockMath math="\sup_y\bigl(-f^*(A^\top y) - g^*(-y)\bigr)" />
@@ -42,7 +42,7 @@ export default function Exercises4_5_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={5}>
-                    <p><InlineMath math="\inf_x\bigl((x - a)^2/2 + |x|\bigr)" /> のフェンシェル双対問題を作り、両方を解いて値が一致することを <InlineMath math="a = 3" /> で確かめよ。</p>
+                    <p><InlineMath math="\displaystyle \inf_x\bigl((x - a)^2/2 + |x|\bigr)" /> のフェンシェル双対問題を作り、両方を解いて値が一致することを <InlineMath math="a = 3" /> で確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f(x) = (x-a)^2/2" />、<InlineMath math="g = |\cdot|" /> とすると <InlineMath math="f^*(y) = y^2/2 + ay" />、<InlineMath math="g^* = \delta_{[-1,1]}" /> である。双対問題は <InlineMath math="|y| \le 1" /> 上で <InlineMath math="-(y^2/2 + ay)" /> を最大化することである。<InlineMath math="a = 3" /> では <InlineMath math="y = -1" /> で値 <InlineMath math="5/2" /> となる。主問題は <InlineMath math="x = 2" /> で値 <InlineMath math="1/2 + 2 = 5/2" /> である。</p>
                     </ExerciseSolution>
@@ -51,7 +51,7 @@ export default function Exercises4_5_Chapter6() {
                 <ExerciseProblem chapterId="6" number={6}>
                     <p><InlineMath math="x^2 \le 0" /> のもとで <InlineMath math="x" /> を最小化する問題について、双対問題の値と、双対最適解の有無を調べよ。</p>
                     <ExerciseSolution>
-                        <p>実行可能点は <InlineMath math="x = 0" /> だけで主問題の値は <InlineMath math="0" /> である。<InlineMath math="q(\lambda) = \inf_x(x + \lambda x^2)" /> は、<InlineMath math="\lambda > 0" /> で <InlineMath math="-1/(4\lambda)" />、<InlineMath math="\lambda = 0" /> で <InlineMath math="-\infty" /> である。双対問題の値は <InlineMath math="0" /> だが、達成されない。スレーター条件が成り立たないためである。</p>
+                        <p>実行可能点は <InlineMath math="x = 0" /> だけで主問題の値は <InlineMath math="0" /> である。<InlineMath math="\displaystyle q(\lambda) = \inf_x(x + \lambda x^2)" /> は、<InlineMath math="\lambda > 0" /> で <InlineMath math="-1/(4\lambda)" />、<InlineMath math="\lambda = 0" /> で <InlineMath math="-\infty" /> である。双対問題の値は <InlineMath math="0" /> だが、達成されない。スレーター条件が成り立たないためである。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

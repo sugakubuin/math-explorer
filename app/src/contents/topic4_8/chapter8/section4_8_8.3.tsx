@@ -5,11 +5,13 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PoincareRecurrence() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">有限な測度を保存する系では、軌道は、出発した場所に、何度でも戻ってきます。これがポアンカレの再帰定理で、散逸のない系の、非常に一般的な性質です。本節では、この定理を証明し、その帰結を調べます。</p>
+            <p className="leading-relaxed">有限な測度を保存する系では、軌道は、出発した場所に、何度でも戻ってきます。これがポアンカレの再帰定理で、散逸（さんいつ）のない系の、非常に一般的な性質です。本節では、この定理を証明し、その帰結を調べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">再帰定理</h2>
+
+            <p className="leading-relaxed">測度を保存する写像では、どの可測集合も、逆像をとっても測度が変わりません。<InlineMath math="A" /> の点のうち、二度と <InlineMath math="A" /> に戻らない点の集合を <InlineMath math="W" /> とすると、<InlineMath math="W" /> と、その逆像 <InlineMath math="f^{-1}(W), f^{-2}(W), \ldots" /> は互いに交わらず、測度はすべて等しくなります。全体の測度は有限なので、<InlineMath math="W" /> の測度は <InlineMath math="0" /> でなければなりません。これが、次の定理の証明の考え方です。</p>
 
             <ContentBox type="theorem" title="Theorem 8.3-1 (ポアンカレの再帰定理)">
                 <p><InlineMath math="(X,\mathcal{B},\mu)" /> を確率空間（有限測度でもよい）、<InlineMath math="f:X\to X" /> を <InlineMath math="\mu" /> を保存する可測写像とし、<InlineMath math="A" /> を可測集合とする。このとき、<InlineMath math="\mu" />-ほとんどすべての <InlineMath math="x\in A" /> について、次を満たす <InlineMath math="n\ge1" /> が無限個存在する。</p>

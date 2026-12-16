@@ -101,6 +101,11 @@ export default function LyapunovStabilityDefinition() {
                 <p>線形化 <InlineMath math="Df(x^*)" /> のすべての固有値の実部が負なら、非線形系でも <InlineMath math="x^*" /> は漸近安定です（Theorem 3.3-2）。実部が正の固有値があれば非線形系でも不安定であることが知られています。しかし実部 0 の固有値があると、線形化では決まりません。たとえば <InlineMath math="x' = -x^3" /> と <InlineMath math="x' = x^3" /> の線形化はどちらも <InlineMath math="y' = 0" /> ですが、前者の原点は漸近安定（<InlineMath math="x^2" /> が減少する）、後者は不安定です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「リャプノフの安定性の定義」の内容を、次にまとめます。続く §3.3 では「リャプノフ関数法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>安定とは、初期値が平衡点に十分近ければ、解が将来にわたって平衡点の近くに留まることである。</li>

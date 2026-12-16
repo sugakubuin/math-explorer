@@ -101,6 +101,11 @@ export default function LusinsTheorem() {
                 <p>ルジンの定理はリトルウッドの第2原理（§2.5 備考）にあたり、可測関数は「測度の小さい集合を除けば連続」です。しかしこれは、<InlineMath math="f" /> がほとんどすべての点で連続であるという意味ではありません。ディリクレ関数 <InlineMath math="\mathbf{1}_{\mathbb{Q}}" /> はすべての点で不連続ですが、Example 2.6-1 のように閉集合 <InlineMath math="F" /> への制限は連続です。また、<InlineMath math="\mathbf{1}_{[0, 1/2]}" /> は a.e. で等しい連続関数をもちません。ルジンの定理が保証するのは「制限の連続性」であり、これは跳びや振動を、測度の小さい集合へ追い出すことで得られるものです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ルジンの定理」について見てきました。最後に、要点をまとめておきます。次の第3章では「ルベーグ積分」を学びます。
+            </p>
+
             <ContentBox type="note" title="§2.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>測度有限なルベーグ可測集合上の可測関数は、測度がいくらでも小さい集合を除いた閉集合上で連続になる（ルジンの定理）。</li>

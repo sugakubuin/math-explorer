@@ -114,6 +114,11 @@ export default function FastExponentiation() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「べき乗の高速計算」の内容を、次にまとめます。次の第6章では「オイラー関数」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>反復二乗法は、指数の2進表示を使い、二乗のくり返しで得た <InlineMath math="a^{2^i}" /> を掛け合わせて <InlineMath math="a^n \bmod m" /> を求める方法である。</li>

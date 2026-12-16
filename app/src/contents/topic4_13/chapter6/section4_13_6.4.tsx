@@ -46,7 +46,7 @@ export default function Outlook() {
             <p className="leading-relaxed">点の集合が同じでも、環が違えば区別する、というのがスキームの考え方です。第5章の交点数は、この区別を数値にしたものでした。</p>
 
             <ContentBox type="example" title="Example 6.4-2 (重複を記憶する交点)">
-                <p><InlineMath math="y = x^2" /> と <InlineMath math="y = 0" /> の交わりは、多様体としては原点の <InlineMath math="1" /> 点です。環 <InlineMath math="k[x, y]/(y - x^2, y) \cong k[x]/(x^2)" /> は、交点数 <InlineMath math="2" /> を冪零元として記憶します。</p>
+                <p><InlineMath math="y = x^2" /> と <InlineMath math="y = 0" /> の交わりは、多様体としては原点の <InlineMath math="1" /> 点である。環 <InlineMath math="k[x, y]/(y - x^2, y) \cong k[x]/(x^2)" /> は、交点数 <InlineMath math="2" /> を冪零元として記憶する。</p>
             </ContentBox>
 
             <Figure label="Figure 6.4-1" caption={<>直線を <InlineMath math="y = 0" /> に近づけると 2 交点は原点に重なり、<InlineMath math="k[x]/(x^2)" /> はその重複を記憶する。</>}>
@@ -70,7 +70,7 @@ export default function Outlook() {
             <p className="leading-relaxed">この例では、全体の関数環を見ただけでは、穴があることがわかりません。開集合ごとの関数環をすべて記録しておく必要があります。この記録の仕組みが層です。</p>
 
             <ContentBox type="example" title="Example 6.4-3 (層への展望)">
-                <p>開集合 <InlineMath math="U" /> ごとに正則関数の環 <InlineMath math="\mathcal{O}(U)" /> を対応させると、制限と貼り合わせの性質をもちます。これが層で、スキームは局所的に <InlineMath math="\mathrm{Spec}" /> である環の層つき空間です。</p>
+                <p>開集合 <InlineMath math="U" /> ごとに正則関数の環 <InlineMath math="\mathcal{O}(U)" /> を対応させると、制限と貼り合わせの性質をもつ。これが層で、スキームは局所的に <InlineMath math="\mathrm{Spec}" /> である環の層つき空間である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">ここから先には、多くの話題が広がっています。学習の道しるべとして、いくつか挙げておきます。</p>

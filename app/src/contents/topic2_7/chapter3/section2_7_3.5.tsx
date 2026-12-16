@@ -150,6 +150,11 @@ export default function SieveOfEratosthenesAndPrimeDistribution() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「エラトステネスの篩と素数分布」について見てきました。最後に、要点をまとめておきます。次の第4章では「合同式」を学びます。
+            </p>
+
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>エラトステネスの篩は、<InlineMath math="\sqrt{n}" /> 以下の素数の倍数を消して <InlineMath math="n" /> 以下の素数をすべて求める手順であり、残る数はちょうど素数である（Proposition 3.5-1）。</li>

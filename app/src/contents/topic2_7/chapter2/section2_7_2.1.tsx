@@ -155,6 +155,11 @@ export default function BezoutsIdentityProof() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ベズーの等式の証明」を学びました。大切な点を次に整理します。続く §2.2 では「1次不定方程式の解全体」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>少なくとも一方が <InlineMath math="0" /> でない整数 <InlineMath math="a, b" /> について、<InlineMath math="ax + by = \gcd(a, b)" /> となる整数 <InlineMath math="x, y" /> が存在する（ベズーの等式、Theorem 2.1-1）。ベズー係数は一意ではない。</li>

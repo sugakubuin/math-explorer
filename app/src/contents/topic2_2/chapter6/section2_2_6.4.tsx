@@ -60,7 +60,7 @@ export default function MultivariableExtremeValueExamples() {
             </ContentBox>
 
             <p>
-                固有値を求める代わりに、行列の首座小行列式の符号を調べるだけで定値性が判定できます。この方法は線形代数での結果にそのまま基づいています。
+                固有値を求める代わりに、行列の首座小行列式（しゅざしょうぎょうれつしき）の符号を調べるだけで定値性が判定できます。この方法は線形代数での結果にそのまま基づいています。
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.4-1 (シルベスターの判定条件)">
@@ -122,6 +122,11 @@ export default function MultivariableExtremeValueExamples() {
                 <p>有界閉集合上の連続関数は必ず最大値と最小値をとります。これは1変数の最大値・最小値の定理の多変数版であり、位相的な性質（コンパクト性）に基づく結果で、位相空間論で一般的に扱います。この事実により、最大値・最小値は「内部の臨界点」か「境界上の点」のどちらかでとられることが分かるので、両方の候補を比較すれば確定します。</p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                以上で「多変数の具体的な例題」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第7章では「ラグランジュの未定乗数法」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.4 のまとめ">

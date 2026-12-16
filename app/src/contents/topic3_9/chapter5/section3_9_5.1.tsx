@@ -31,7 +31,7 @@ export default function EuclideanDomains() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                体上の多項式環も、次数をユークリッド関数として ED になります。
+                体上の多項式環も、次数をユークリッド関数として ED になります。ここで「体上」という仮定が大切です。割る式の最高次係数で割り算できないと、最高次の項を消す操作が進まないからです。たとえば <InlineMath math="\mathbb{Z}[x]" /> で <InlineMath math="x" /> を <InlineMath math="2x" /> で割ろうとすると、商の係数に <InlineMath math="1/2" /> が必要になり、<InlineMath math="\mathbb{Z}[x]" /> の中では割り算が完了しません。
             </p>
 
             <ContentBox type="proposition" title={<span>Proposition 5.1-1 (<InlineMath math="F[x]" /> はユークリッド整域)</span>}>
@@ -44,7 +44,7 @@ export default function EuclideanDomains() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                係数に分数が現れる割り算の例を見ます。
+                係数に分数が現れる割り算の例を見ます。割る式 <InlineMath math="2x + 1" /> の最高次係数 <InlineMath math="2" /> が <InlineMath math="\mathbb{Q}" /> では可逆なので、商の係数に <InlineMath math="1/2" /> や <InlineMath math="1/4" /> が現れても問題ありません。
             </p>
 
             <ContentBox type="example" title={<span>Example 5.1-2 (<InlineMath math="\mathbb{Q}[x]" /> での割り算)</span>}>
@@ -80,7 +80,7 @@ export default function EuclideanDomains() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                すべての整域が ED になるわけではありません。
+                すべての整域が ED になるわけではありません。ED であることを示すには、うまいユークリッド関数を1つ見つければ十分です。しかし ED でないことを示すには、どんな関数を選んでも割り算がうまくいかないことを示す必要があり、一般には難しくなります。そこで、ED が必ずもつ性質（次章の「すべてのイデアルが主イデアル」など）が成り立たないことを示す、という間接的な方法を使います。
             </p>
 
             <ContentBox type="remark" title="ユークリッド整域でない整域">

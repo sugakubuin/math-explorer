@@ -180,6 +180,11 @@ export default function MaclaurinSeriesConvergence() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                以上で「マクローリン展開と収束半径」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「テイラー展開の応用」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

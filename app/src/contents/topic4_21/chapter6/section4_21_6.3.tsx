@@ -24,7 +24,7 @@ export default function ProofTheoreticOrdinals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-1 (小さいべき)">
-                <p><InlineMath math="\omega^{1} = \omega" />、<InlineMath math="\omega^{2} = \omega \cdot \omega" /> であり、<InlineMath math="\omega^{\omega} = \sup_n \omega^{n}" /> である。指数が大きいほど値も真に大きくなる。</p>
+                <p><InlineMath math="\omega^{1} = \omega" />、<InlineMath math="\omega^{2} = \omega \cdot \omega" /> であり、<InlineMath math="\displaystyle \omega^{\omega} = \sup_n \omega^{n}" /> である。指数が大きいほど値も真に大きくなる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">このべきを使うと、どの順序数も、十進法のように一通りに書き表せます。</p>
@@ -56,7 +56,7 @@ export default function ProofTheoreticOrdinals() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-3 (不動点であること)">
-                <p><InlineMath math="\omega^{\varepsilon_0} = \sup_n \omega^{\omega_n} = \sup_n \omega_{n+1} = \varepsilon_0" /> である。逆に <InlineMath math="\omega^{\alpha} = \alpha" /> なら <InlineMath math="\alpha \geq \omega" /> で、帰納法により <InlineMath math="\alpha \geq \omega_n" /> がすべての <InlineMath math="n" /> で成り立つので <InlineMath math="\alpha \geq \varepsilon_0" /> である。よって <InlineMath math="\alpha \lt \varepsilon_0" /> の標準形の指数は、すべて <InlineMath math="\alpha" /> より小さい。</p>
+                <p><InlineMath math="\displaystyle \omega^{\varepsilon_0} = \sup_n \omega^{\omega_n} = \sup_n \omega_{n+1} = \varepsilon_0" /> である。逆に <InlineMath math="\omega^{\alpha} = \alpha" /> なら <InlineMath math="\alpha \geq \omega" /> で、帰納法により <InlineMath math="\alpha \geq \omega_n" /> がすべての <InlineMath math="n" /> で成り立つので <InlineMath math="\alpha \geq \varepsilon_0" /> である。よって <InlineMath math="\alpha \lt \varepsilon_0" /> の標準形の指数は、すべて <InlineMath math="\alpha" /> より小さい。</p>
             </ContentBox>
 
             <p className="leading-relaxed"><InlineMath math="\varepsilon_0" /> より小さい順序数は、有限の木として表せます。指数の中も再帰的に標準形にすると、有限の記号列になります。</p>

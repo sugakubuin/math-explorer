@@ -127,6 +127,11 @@ export default function FiniteNilpotentGroups() {
                 <p>ホールは、すべての素数 <InlineMath math="p" /> について、<InlineMath math="p" /> 以外の素数全体の集合 <InlineMath math="\pi" /> に対するホール <InlineMath math="\pi" />-部分群をもつ有限群は可解であることも示しました。この証明には、位数 <InlineMath math="p^aq^b" />（<InlineMath math="p, q" /> は素数）の群は可解であるというバーンサイドの定理が使われます。バーンサイドの定理は、群の表現（群を行列で表すこと）の指標を使って証明されるもので、表現論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「有限冪零群」を学びました。大切な点を次に整理します。
+            </p>
+
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>シロー部分群 <InlineMath math="P" /> について <InlineMath math="N_G(N_G(P)) = N_G(P)" /> である。</li>

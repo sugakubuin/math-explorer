@@ -139,6 +139,11 @@ export default function FFTApplicationsSection() {
                 <p>現実の信号は厳密に帯域制限されていないので、標本化の前に<b>アンチエイリアスフィルタ</b>（ローパスフィルタ）で高い周波数の成分を除いてから標本化します。たとえば CD の音声は毎秒 44100 回で標本化されており、人の可聴域（約 20 kHz まで）を復元できるように選ばれています。標本化した信号の FFT によるスペクトル解析は、音声認識、地震波の解析、MRI の画像再構成（2次元・3次元の FFT）など、多くの分野で使われています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「FFTの応用」の内容を、次にまとめます。次の第6章では「ラプラス変換」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>次数 <InlineMath math="p" />、<InlineMath math="q" /> の多項式の係数列を長さ <InlineMath math="N \ge p + q + 1" /> にゼロ詰めすると、循環畳み込みが積の係数に一致し、FFT により <InlineMath math="O(n\log n)" /> で積が求まる。</li>

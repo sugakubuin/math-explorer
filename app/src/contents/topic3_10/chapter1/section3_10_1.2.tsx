@@ -42,7 +42,7 @@ export default function AlgebraicAndTranscendentalElements() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>代入準同型 <InlineMath math="\mathrm{ev}_\alpha" /> は全射で、超越性の定義から核は <InlineMath math="\{0\}" /> なので同型である。<InlineMath math="g \neq 0" /> なら <InlineMath math="g(\alpha) \neq 0" /> は体 <InlineMath math="K" /> の中で可逆なので、商体の普遍性（3-9 環論 Theorem 4.3-2）により、<InlineMath math="\mathrm{ev}_\alpha" /> は <InlineMath math="f/g \mapsto f(\alpha)g(\alpha)^{-1}" /> という単射準同型 <InlineMath math="F(x) \to K" /> に延長される。その像は <InlineMath math="F" /> と <InlineMath math="\alpha" /> を含む体で、<InlineMath math="F(\alpha)" /> の元だけからなるので、<InlineMath math="F(\alpha)" /> に等しい。</p>
+                <p>代入準同型 <InlineMath math="\mathrm{ev}_\alpha" /> は全射で、超越性の定義から核は <InlineMath math="\{0\}" /> なので同型である。<InlineMath math="g \neq 0" /> なら <InlineMath math="g(\alpha) \neq 0" /> は体 <InlineMath math="K" /> の中で可逆なので、商体の普遍性（3-9 環論 の Theorem 4.3-2）により、<InlineMath math="\mathrm{ev}_\alpha" /> は <InlineMath math="f/g \mapsto f(\alpha)g(\alpha)^{-1}" /> という単射準同型 <InlineMath math="F(x) \to K" /> に延長される。その像は <InlineMath math="F" /> と <InlineMath math="\alpha" /> を含む体で、<InlineMath math="F(\alpha)" /> の元だけからなるので、<InlineMath math="F(\alpha)" /> に等しい。</p>
                 <p className="mt-2"><InlineMath math="\displaystyle \sum_{k=0}^{n} c_k \alpha^k = 0" />（<InlineMath math="c_k \in F" />）なら、<InlineMath math="\alpha" /> は多項式 <InlineMath math="\sum c_k x^k" /> の根なので、超越性からこの多項式は <InlineMath math="0" />、すなわち全係数が <InlineMath math="0" /> である。よって <InlineMath math="1, \alpha, \alpha^2, \ldots" /> は一次独立で、<InlineMath math="[F(\alpha) : F] = \infty" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -64,7 +64,7 @@ export default function AlgebraicAndTranscendentalElements() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>代数的数は、分母を払うと整数係数の <InlineMath math="0" /> でない多項式の根になる。次数 <InlineMath math="n" /> の整数係数多項式は係数の組 <InlineMath math="(a_0, \ldots, a_n) \in \mathbb{Z}^{n+1}" /> で決まるので可算個であり、<InlineMath math="n" /> について合併しても可算個である。<InlineMath math="0" /> でない多項式の根は高々次数個（3-9 環論 Corollary 4.2-1）なので、代数的数全体は可算集合の可算個の合併に含まれ、可算である。</p>
+                <p>代数的数は、分母を払うと整数係数の <InlineMath math="0" /> でない多項式の根になる。次数 <InlineMath math="n" /> の整数係数多項式は係数の組 <InlineMath math="(a_0, \ldots, a_n) \in \mathbb{Z}^{n+1}" /> で決まるので可算個であり、<InlineMath math="n" /> について合併しても可算個である。<InlineMath math="0" /> でない多項式の根は高々次数個（3-9 環論 の Corollary 4.2-1）なので、代数的数全体は可算集合の可算個の合併に含まれ、可算である。</p>
                 <p className="mt-2"><InlineMath math="\mathbb{C}" /> は非可算なので、その補集合である超越数全体は空でなく、非可算である（可算集合 2 つの合併は可算だからである）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>

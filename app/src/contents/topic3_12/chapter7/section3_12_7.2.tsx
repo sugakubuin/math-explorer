@@ -14,7 +14,7 @@ export default function EllipticGeometry() {
             <h2 className="text-2xl font-bold mt-8 mb-6">楕円平面</h2>
 
             <p className="leading-relaxed">
-                球面の対蹠点の組を、1 つの点とみなします。
+                球面の対蹠点の組を、1 つの点とみなします。対蹠点は、球の中心に関して反対側にある点で、北極と南極が典型的な例です。こうしてできる空間の点は、原点を通る直線と 1 対 1 に対応します。
             </p>
 
             <ContentBox type="definition" title="Definition 7.2-1 (楕円平面)">
@@ -28,7 +28,7 @@ export default function EllipticGeometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                楕円平面では、結合の公理が、直線と交点の両方について成り立ちます。
+                楕円平面では、結合の公理が、直線と交点の両方について成り立ちます。球面で 2 点を通る大円が無数にあったのは、2 点が対蹠点のときに限られました。対蹠点を 1 点とみなした後は、この例外がなくなります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (楕円平面の結合性)">
@@ -43,7 +43,7 @@ export default function EllipticGeometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                定義した距離が、距離の公理を満たすことを確かめます。
+                定義した距離が、距離の公理を満たすことを確かめます。距離の式で内積 <InlineMath math="p \cdot q" /> の絶対値をとるのは、代表元を <InlineMath math="p" /> から <InlineMath math="-p" /> に取り替えても、値が変わらないようにするためです。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.2-1 (距離の公理)">
@@ -66,7 +66,7 @@ export default function EllipticGeometry() {
             <h2 className="text-2xl font-bold mt-8 mb-6">楕円幾何の性質</h2>
 
             <p className="leading-relaxed">
-                対蹠点を同一視する操作により、直線の長さや平面の面積が半分になります。
+                対蹠点を同一視する操作により、直線の長さや平面の面積が半分になります。単位球面では、大円の長さは <InlineMath math="2\pi" />、全面積は <InlineMath math="4\pi" /> でした。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.2-2 (直線の長さと面積)">

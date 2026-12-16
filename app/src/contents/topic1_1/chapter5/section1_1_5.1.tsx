@@ -28,18 +28,25 @@ export default function InverseMatrixDefinition() {
             <ContentBox type="definition" title="Definition 5.1-1 （正則行列と逆行列）">
                 <p>
                     <InlineMath math="n \times n" /> 正方行列 <InlineMath math="A" /> に対して、
-                    <BlockMath math="AX = XA = I" />
-                    を満たす <InlineMath math="X" /> が存在するとき、<InlineMath math="A" /> は<strong>正則</strong>（regular, invertible）であるという。
-                    この <InlineMath math="X" /> を <InlineMath math="A" /> の<strong>逆行列</strong>（inverse matrix）と呼び、<InlineMath math="A^{-1}" /> で表す。
                 </p>
-                <BlockMath math="AA^{-1} = A^{-1}A = I" />
+                <BlockMath math="AX = XA = I" />
+                <p>
+                    を満たす <InlineMath math="n \times n" /> 行列 <InlineMath math="X" /> が存在するとき、<InlineMath math="A" /> は<strong>正則</strong>（regular, invertible、可逆）であるという。
+                    この <InlineMath math="X" /> を <InlineMath math="A" /> の<strong>逆行列</strong>（inverse matrix）と呼び、<InlineMath math="A^{-1}" /> で表す（Theorem 5.1-1 で示すように、<InlineMath math="X" /> はただ一つである）。
+                    正則でない正方行列を<strong>特異行列</strong>（singular matrix）という。
+                </p>
             </ContentBox>
 
-            <ContentBox type="note" title="Note">
+            <ContentBox type="example" title="Example 5.1-1 （逆行列であることの確認）">
+                <p><InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}" />、<InlineMath math="X = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}" /> とすると、</p>
+                <BlockMath math="\begin{aligned} AX &= \begin{pmatrix} 6 - 5 & -2 + 2 \\ 15 - 15 & -5 + 6 \end{pmatrix} = I, \\ XA &= \begin{pmatrix} 6 - 5 & 3 - 3 \\ -10 + 10 & -5 + 6 \end{pmatrix} = I \end{aligned}" />
                 <p>
-                    逆行列が存在しない行列は、<strong>特異行列</strong>（singular matrix）と呼ばれます。
+                    なので、<InlineMath math="A" /> は正則で <InlineMath math="A^{-1} = X" /> である。
+                    一方、零行列 <InlineMath math="O_2" /> は、どんな <InlineMath math="X" /> に対しても <InlineMath math="O_2 X = O_2 \neq I" /> なので特異行列である。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">定義では <InlineMath math="AX = I" /> と <InlineMath math="XA = I" /> の両方を要求しました。行列の積は可換ではないので、片方だけでは足りないように見えるからです（実は正方行列なら片方から他方が従いますが、それは §5.3 で確かめます）。次に、逆行列がいくつあるかを調べます。</p>
 
             {/* Theorem 5.1-1 */}
             <ContentBox type="theorem" title="Theorem 5.1-1 （逆行列の一意性）">
@@ -81,31 +88,33 @@ export default function InverseMatrixDefinition() {
             {/* Theorem 5.1-2 */}
             <ContentBox type="theorem" title="Theorem 5.1-2 （正則条件）">
                 <p>
-                    <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> が正則であること（逆行列を持つこと）と、
-                    行列式が <InlineMath math="0" /> でないことは同値である。
+                    <InlineMath math="n \times n" /> 行列 <InlineMath math="A" /> が正則である（逆行列を持つ）ための必要十分条件は、次が成り立つことである。
                 </p>
-                <BlockMath math="A \text{ is invertible} \iff \det(A) \neq 0" />
+                <BlockMath math="\det(A) \neq 0" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="(\Rightarrow)" /> もし <InlineMath math="A" /> が正則なら、<InlineMath math="AA^{-1} = I" />。
-                    両辺の行列式をとると、<InlineMath math="|A||A^{-1}| = |I| = 1" />。
-                    よって <InlineMath math="|A| \neq 0" />。
-                    <br />
-                    <InlineMath math="(\Leftarrow)" /> もし <InlineMath math="|A| \neq 0" /> なら、余因子行列 <InlineMath math="\tilde{A}" /> を用いて
-                    <InlineMath math="A \tilde{A} = |A| I" /> が成り立つ。
-                    両辺を <InlineMath math="|A|" /> で割れば <InlineMath math="A (\frac{1}{|A|}\tilde{A}) = I" /> となり、逆行列が存在する。
+                    <InlineMath math="(\Rightarrow)" /> <InlineMath math="A" /> が正則なら <InlineMath math="AA^{-1} = I" /> である。
+                    両辺の行列式をとると、Theorem 4.5-4 と 4.5-3 より <InlineMath math="|A||A^{-1}| = |I| = 1" /> となる。
+                    よって <InlineMath math="|A| \neq 0" /> である。
+                </p>
+                <p>
+                    <InlineMath math="(\Leftarrow)" /> <InlineMath math="|A| \neq 0" /> なら、次節の Theorem 5.2-1 より、余因子行列 <InlineMath math="\tilde{A}" /> を使った <InlineMath math="X = \frac{1}{|A|}\tilde{A}" /> が <InlineMath math="AX = XA = I" /> を満たす。
+                    Theorem 5.2-1 の証明は余因子展開だけを使い、この定理を使わない。よって <InlineMath math="A" /> は正則である。
+                </p>
+                <p>
+                    なお、<InlineMath math="(\Rightarrow)" /> の計算から <InlineMath math="|A^{-1}| = 1/|A|" /> もわかる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            {/* Example 5.1-1 */}
+            {/* Example 5.1-2 */}
             <p className="leading-relaxed">定理により、逆行列があるかどうかは行列式という1つの数で判定できます。行列式が <InlineMath math="0" /> の行列は、平面や空間をより低い次元へつぶしてしまうため、元に戻す操作が存在しません。具体的な行列で確かめます。</p>
 
-            <ContentBox type="example" title="Example 5.1-1">
+            <ContentBox type="example" title="Example 5.1-2">
                 <p>次の行列は正則か判定せよ。</p>
                 <p>
                     (1) <InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}" />
@@ -128,7 +137,17 @@ export default function InverseMatrixDefinition() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
-            <p className="leading-relaxed">正則性は、ここまで学んだ多くの条件と結び付いています。行列式が <InlineMath math="0" /> でないこと、階数が次数に等しいこと、方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解が零ベクトルだけであることは、どれも同じ性質の言い換えです。次節では、逆行列を実際に計算します。</p>
+            <p className="leading-relaxed">正則性は、ここまで学んだ多くの条件と結び付いています。それらをまとめておきます。</p>
+
+            <ContentBox type="remark" title="正則性の言い換え">
+                <p>
+                    <InlineMath math="n" /> 次正方行列 <InlineMath math="A" /> について、行列式が <InlineMath math="0" /> でないこと、階数が <InlineMath math="n" /> に等しいこと、方程式 <InlineMath math="A\mathbf{x} = \mathbf{0}" /> の解が零ベクトルだけであること、列ベクトルが一次独立であることは、どれも同じ性質の言い換えです。
+                    行列式と階数の関係は Theorem 4.6-1 の証明で、階数と方程式・一次独立の関係は §3.4 の備考で見たとおりです。
+                    逆に、階数が <InlineMath math="n" /> なら簡約行階段形は <InlineMath math="I" /> になり、行基本変形で行列式に掛かる数は <InlineMath math="0" /> でないので、<InlineMath math="|A| \neq 0" /> となります。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">次節では、逆行列を実際に計算します。</p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -94,6 +94,11 @@ export default function ContinuumHypothesis() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                この節では「連続体濃度と連続体仮説」を学びました。大切な点を次に整理します。次の第6章では「選択公理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -24,7 +24,7 @@ export default function MonotoneConvergence() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f = \sup_n f_n" /> は可測である（Theorem 2.2-1）。<InlineMath math="f_n \le f_{n+1} \le f" /> と Proposition 3.2-1 (1) より、<InlineMath math="\int f_n" /> は増加し、極限 <InlineMath math="L = \lim \int f_n" /> は <InlineMath math="L \le \int f" /> を満たす。</p>
+                <p><InlineMath math="\displaystyle f = \sup_n f_n" /> は可測である（Theorem 2.2-1）。<InlineMath math="f_n \le f_{n+1} \le f" /> と Proposition 3.2-1 (1) より、<InlineMath math="\int f_n" /> は増加し、極限 <InlineMath math="L = \lim \int f_n" /> は <InlineMath math="L \le \int f" /> を満たす。</p>
                 <p>逆向きの不等式を示す。単関数 <InlineMath math="s" /> を <InlineMath math="0 \le s \le f" /> を満たすものとし、<InlineMath math="0 < c < 1" /> を固定して</p>
                 <BlockMath math="E_n = \{f_n \ge cs\}" />
                 <p>とおく。<InlineMath math="E_n" /> は可測で、<InlineMath math="f_n" /> が増加するので <InlineMath math="E_1 \subset E_2 \subset \cdots" /> である。<InlineMath math="\displaystyle \bigcup_n E_n = X" /> を示す。<InlineMath math="s(x) = 0" /> ならば <InlineMath math="x \in E_1" /> である。<InlineMath math="s(x) > 0" /> ならば <InlineMath math="cs(x) < s(x) \le f(x)" /> なので、十分大きい <InlineMath math="n" /> で <InlineMath math="f_n(x) > cs(x)" />、すなわち <InlineMath math="x \in E_n" /> である。</p>
@@ -153,6 +153,11 @@ export default function MonotoneConvergence() {
             <ContentBox type="remark" title="リーマン積分に対する本質的な強み">
                 <p>リーマン積分で極限と積分を交換するには、通常は一様収束を仮定する必要がありました。単調収束定理は、非負性と単調性だけで交換を保証します。積分の値が <InlineMath math="\infty" /> でもかまいません。さらに、リーマン積分可能な関数の増大列の極限がリーマン積分可能でない場合（有理数を1つずつ加えた特性関数の列がディリクレ関数に近づく場合など）も、ルベーグ積分では極限の積分が自然に定まります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「単調収束定理（MCT）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「ファトゥの補題」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

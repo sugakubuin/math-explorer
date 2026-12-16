@@ -18,7 +18,7 @@ export default function DualityPrinciple() {
             </p>
 
             <ContentBox type="definition" title="Definition 4.4-1 (双対射影空間)">
-                <p>ベクトル空間 <InlineMath math="V" /> の双対空間 <InlineMath math="V^*" />（2-1 Definition 4.1-2）に対し、<InlineMath math="\mathbb{P}(V^*)" /> を <InlineMath math="\mathbb{P}(V)" /> の<b>双対射影空間（dual projective space）</b>といい、<InlineMath math="\mathbb{P}(V)^*" /> と書く。<InlineMath math="V = K^3" /> のとき、直線 <InlineMath math="ax + by + cz = 0" /> に <InlineMath math="[a : b : c] \in (\mathbb{P}^2)^*" /> を対応させ、これを<b>線座標（line coordinates）</b>という。</p>
+                <p>ベクトル空間 <InlineMath math="V" /> の双対空間 <InlineMath math="V^*" />（2-1 線形代数学II の Definition 4.1-2）に対し、<InlineMath math="\mathbb{P}(V^*)" /> を <InlineMath math="\mathbb{P}(V)" /> の<b>双対射影空間（dual projective space）</b>といい、<InlineMath math="\mathbb{P}(V)^*" /> と書く。<InlineMath math="V = K^3" /> のとき、直線 <InlineMath math="ax + by + cz = 0" /> に <InlineMath math="[a : b : c] \in (\mathbb{P}^2)^*" /> を対応させ、これを<b>線座標（line coordinates）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.4-1 (点を通る直線の全体)">
@@ -37,7 +37,7 @@ export default function DualityPrinciple() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="W" /> の基底 <InlineMath math="e_1, \ldots, e_m" /> を <InlineMath math="V" /> の基底 <InlineMath math="e_1, \ldots, e_{n + 1}" /> に延長し、その双対基底（2-1 Theorem 4.2-1）を <InlineMath math="e^1, \ldots, e^{n + 1}" /> とする。<InlineMath math="\varphi = \sum_i\varphi_ie^i" /> が <InlineMath math="W" /> 上で零であるための必要十分条件は <InlineMath math="\varphi_1 = \cdots = \varphi_m = 0" /> であるから、<InlineMath math="W^0" /> は <InlineMath math="e^{m + 1}, \ldots, e^{n + 1}" /> で張られ、次元は <InlineMath math="n + 1 - m" />。全単射であることは、有限次元では <InlineMath math="W^{00} = W" />（二重双対空間 <InlineMath math="V^{**} = V" />、2-1 Definition 4.4-1）による。</p>
+                <p>(1) <InlineMath math="W" /> の基底 <InlineMath math="e_1, \ldots, e_m" /> を <InlineMath math="V" /> の基底 <InlineMath math="e_1, \ldots, e_{n + 1}" /> に延長し、その双対基底（2-1 線形代数学II の Theorem 4.2-1）を <InlineMath math="e^1, \ldots, e^{n + 1}" /> とする。<InlineMath math="\displaystyle \varphi = \sum_i\varphi_ie^i" /> が <InlineMath math="W" /> 上で零であるための必要十分条件は <InlineMath math="\varphi_1 = \cdots = \varphi_m = 0" /> であるから、<InlineMath math="W^0" /> は <InlineMath math="e^{m + 1}, \ldots, e^{n + 1}" /> で張られ、次元は <InlineMath math="n + 1 - m" />。全単射であることは、有限次元では <InlineMath math="W^{00} = W" />（二重双対空間 <InlineMath math="V^{**} = V" />、2-1 線形代数学II の Definition 4.4-1）による。</p>
                 <p>(2) <InlineMath math="W_1 \subset W_2" /> ならば、<InlineMath math="W_2" /> 上で零の形式は <InlineMath math="W_1" /> 上でも零であるから <InlineMath math="W_2^0 \subset W_1^0" />。逆は (1) の全単射と、<InlineMath math="W^{00} = W" /> を使って同様に従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

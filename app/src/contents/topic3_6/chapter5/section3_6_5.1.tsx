@@ -111,12 +111,17 @@ export default function LegendreTransformAndMomentum() {
                 <p>で、凸解析の中心的な概念です。熱力学で内部エネルギーから自由エネルギーへ変数を取り替える操作も、ルジャンドル変換です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ルジャンドル変換と一般化運動量」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「正準方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>一般化運動量は <InlineMath math="p = F_{u'}" /> であり、質点の力学では通常の運動量になる。</li>
                     <li><InlineMath math="F_{u'u'} > 0" /> のもとで <InlineMath math="u'" /> を <InlineMath math="p" /> で表し、ハミルトニアン <InlineMath math="H = pu' - F" /> を定める（ルジャンドル変換）。</li>
                     <li><InlineMath math="H_p = u'" />、<InlineMath math="H_u = -F_u" />、<InlineMath math="H_{pp} = 1/F_{u'u'}" /> が成り立つ。</li>
-                    <li>ルジャンドル変換を 2 回行うともとに戻り、<InlineMath math="H(p) = \max_q(pq - F(q))" /> と特徴づけられる。</li>
+                    <li>ルジャンドル変換を 2 回行うともとに戻り、<InlineMath math="\displaystyle H(p) = \max_q(pq - F(q))" /> と特徴づけられる。</li>
                 </ul>
             </ContentBox>
         </section>

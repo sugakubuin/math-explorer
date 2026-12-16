@@ -150,6 +150,11 @@ export default function LinearIndependenceOfEigenvectors() {
             <ContentBox type="remark" title="異なる固有値の方向は混ざらない">
                 <p>Theorem 5.5-1 は、異なる固有値に属する固有ベクトルは互いに他の線形結合で表せない、という主張です。固有ベクトルは行列が向きを変えずに伸縮するだけの方向ですから、固有値が異なれば伸縮の仕方も異なり、方向が混ざり合うことはないと理解できます。この事実は、Chapter 6 で行列が対角化できるかどうかを判定するときの土台になります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「異なる固有値の固有ベクトルの独立性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.6 では「ゲルシュゴリンの定理」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

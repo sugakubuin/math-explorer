@@ -187,6 +187,11 @@ export default function MatrixGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「行列群」について見てきました。最後に、要点をまとめておきます。
+            </p>
+
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^{\times}" />、<InlineMath math="Z(SL_2(\mathbb{R})) = \{\pm I\}" /> である。</li>

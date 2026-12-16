@@ -79,7 +79,7 @@ export default function AbelRuffiniTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f" /> は既約で標数 <InlineMath math="0" /> なので重根をもたない（Corollary 2.1-1）。<InlineMath math="K \subset \mathbb{C}" /> を分解体、<InlineMath math="G = \mathrm{Gal}(f) \subset S_p" /> とする。根 <InlineMath math="\alpha" /> について <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = p" /> は <InlineMath math="[K : \mathbb{Q}] = |G|" /> を割るので、コーシーの定理（3-8 群論II Theorem 3.1-1）より <InlineMath math="G" /> は位数 <InlineMath math="p" /> の元をもつ。置換の位数は巡回置換分解の長さの最小公倍数であり、長さは <InlineMath math="p" /> 以下なので、位数 <InlineMath math="p" /> の元は <InlineMath math="p" />-巡回置換である。</p>
+                <p><InlineMath math="f" /> は既約で標数 <InlineMath math="0" /> なので重根をもたない（Corollary 2.1-1）。<InlineMath math="K \subset \mathbb{C}" /> を分解体、<InlineMath math="G = \mathrm{Gal}(f) \subset S_p" /> とする。根 <InlineMath math="\alpha" /> について <InlineMath math="[\mathbb{Q}(\alpha) : \mathbb{Q}] = p" /> は <InlineMath math="[K : \mathbb{Q}] = |G|" /> を割るので、コーシーの定理（3-8 群論II の Theorem 3.1-1）より <InlineMath math="G" /> は位数 <InlineMath math="p" /> の元をもつ。置換の位数は巡回置換分解の長さの最小公倍数であり、長さは <InlineMath math="p" /> 以下なので、位数 <InlineMath math="p" /> の元は <InlineMath math="p" />-巡回置換である。</p>
                 <p className="mt-2">一方、複素共役は <InlineMath math="f" /> の根を根に移すので <InlineMath math="K" /> を <InlineMath math="K" /> に移し、その制限は <InlineMath math="G" /> の元である。これは実根を固定し、2 つの虚根を入れ替えるので互換である。Lemma 7.4-1 より <InlineMath math="G = S_p" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -89,7 +89,7 @@ export default function AbelRuffiniTheorem() {
             </p>
 
             <ContentBox type="example" title={<span>Example 7.4-3 (<InlineMath math="x^5 - 4x + 2" /> は冪根で解けない)</span>}>
-                <p><InlineMath math="f = x^5 - 4x + 2" /> は素数 2 についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）より既約である。<InlineMath math="f'(x) = 5x^4 - 4" /> の実根は <InlineMath math="\pm c" />（<InlineMath math="c^4 = 4/5" />、<InlineMath math="c \approx 0.946" />）で、<InlineMath math="f" /> は <InlineMath math="(-\infty, -c]" /> で増加、<InlineMath math="[-c, c]" /> で減少、<InlineMath math="[c, \infty)" /> で増加する。<InlineMath math="c^5 = (4/5)c" /> より</p>
+                <p><InlineMath math="f = x^5 - 4x + 2" /> は素数 2 についてのアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）より既約である。<InlineMath math="f'(x) = 5x^4 - 4" /> の実根は <InlineMath math="\pm c" />（<InlineMath math="c^4 = 4/5" />、<InlineMath math="c \approx 0.946" />）で、<InlineMath math="f" /> は <InlineMath math="(-\infty, -c]" /> で増加、<InlineMath math="[-c, c]" /> で減少、<InlineMath math="[c, \infty)" /> で増加する。<InlineMath math="c^5 = (4/5)c" /> より</p>
                 <BlockMath math="f(\pm c) = \pm\Bigl(\frac{4}{5} - 4\Bigr)c + 2 = 2 \mp \frac{16}{5}c" />
                 <p>であり、<InlineMath math="c > 5/8" />（<InlineMath math="(5/8)^4 < 4/5" />）なので <InlineMath math="f(c) < 0 < f(-c)" /> である。<InlineMath math="x \to \pm\infty" /> で <InlineMath math="f \to \pm\infty" /> なので、3 つの単調な区間にそれぞれちょうど 1 個の実根があり、実根は 3 個、虚根は 2 個である。Proposition 7.4-1 より <InlineMath math="\mathrm{Gal}(f) \cong S_5" /> であり、これは可解でないので、Theorem 7.3-1 より <InlineMath math="f" /> は冪根で解けない。</p>
             </ContentBox>

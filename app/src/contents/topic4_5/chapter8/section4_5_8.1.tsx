@@ -68,7 +68,7 @@ export default function ProximalOperator() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="p = \mathrm{prox}_{\gamma f}x" />、<InlineMath math="q = \mathrm{prox}_{\gamma f}y" />、<InlineMath math="g = (x - p)/\gamma \in \partial f(p)" /> とする。劣勾配不等式 <InlineMath math="f(q) \ge f(p) + \langle g, q - p\rangle" /> を使い、<InlineMath math="r = (y - q) - (x - p)" /> とおいて整理すると</p>
                 <BlockMath math="\begin{aligned} &e_\gamma f(y) - e_\gamma f(x) - \langle g, y - x\rangle \\ &\quad \ge \frac{\|r\|^2}{2\gamma} \ge 0 \end{aligned}" />
-                <p>となる。一方、<InlineMath math="e_\gamma f(y) \le f(p) + \|y - p\|^2/(2\gamma)" /> より、同じ左辺は <InlineMath math="\|y - x\|^2/(2\gamma)" /> 以下である。よって微分可能で勾配は <InlineMath math="g" /> である。リプシッツ性は、<InlineMath math="I - \mathrm{prox}_{\gamma f}" /> も Theorem 8.1-1 より非拡大であることによる。最後に、<InlineMath math="\inf_x e_\gamma f = \inf_u f" /> は下限の順序交換で従う。<InlineMath math="\nabla e_\gamma f(x) = 0" /> は <InlineMath math="x = \mathrm{prox}_{\gamma f}x" />、すなわち <InlineMath math="0 \in \partial f(x)" /> と同値である。</p>
+                <p>となる。一方、<InlineMath math="e_\gamma f(y) \le f(p) + \|y - p\|^2/(2\gamma)" /> より、同じ左辺は <InlineMath math="\|y - x\|^2/(2\gamma)" /> 以下である。よって微分可能で勾配は <InlineMath math="g" /> である。リプシッツ性は、<InlineMath math="I - \mathrm{prox}_{\gamma f}" /> も Theorem 8.1-1 より非拡大であることによる。最後に、<InlineMath math="\displaystyle \inf_x e_\gamma f = \inf_u f" /> は下限の順序交換で従う。<InlineMath math="\nabla e_\gamma f(x) = 0" /> は <InlineMath math="x = \mathrm{prox}_{\gamma f}x" />、すなわち <InlineMath math="0 \in \partial f(x)" /> と同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

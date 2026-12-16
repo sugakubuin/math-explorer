@@ -196,6 +196,11 @@ export default function RolleTheorem() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節では「ロルの定理」を学びました。大切な点を次に整理します。続く §2.2 では「ラグランジュの平均値定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

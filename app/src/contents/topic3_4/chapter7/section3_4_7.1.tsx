@@ -96,6 +96,11 @@ export default function ZTransformDefinitionSection() {
                 <p>因果的な列（<InlineMath math="n < 0" /> で 0）では <InlineMath math="r_2 = \infty" /> なので、収束域はある円の外側 <InlineMath math="|z| > r_1" /> です。逆に反因果的な列の収束域は円の内側になります。有理関数の変換では、収束域の境界の円はいずれかの極を通ります。また、単位円 <InlineMath math="|z| = 1" /> が収束域に含まれることは <InlineMath math="\sum|x_n| < \infty" /> と同値であり、§7.4 で見るように、これが離散システムの安定性に対応します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「<InlineMath math="z" />変換の定義と収束域」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「<InlineMath math="z" />変換の性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="z" /> 変換は <InlineMath math="\displaystyle X(z) = \sum_nx_nz^{-n}" /> であり、<InlineMath math="\mathcal{Z}[\delta] = 1" />、<InlineMath math="\mathcal{Z}[u] = z/(z - 1)" />（<InlineMath math="|z| > 1" />）である。</li>

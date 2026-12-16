@@ -99,7 +99,7 @@ export default function HopfRinow() {
             <p className="leading-relaxed">具体例として、ユークリッド空間内の閉曲面を見ます。</p>
 
             <ContentBox type="example" title="Example 3.4-3 (ユークリッド空間内の閉曲面)">
-                <p><InlineMath math="\mathbb{R}^3" /> は完備なので、閉集合である埋め込まれた曲面は、誘導計量について完備である。たとえば、単位球面 <InlineMath math="S^2" />、双曲面 <InlineMath math="\{x^2 + y^2 - z^2 = -1,\ z > 0\}" />、懸垂面（カテノイド）がそうである。一方、<InlineMath math="\{x^2 + y^2 < 1,\ z = 0\}" /> は閉集合でないので、完備でない。</p>
+                <p><InlineMath math="\mathbb{R}^3" /> は完備なので、閉集合である埋め込まれた曲面は、誘導計量について完備である。たとえば、単位球面 <InlineMath math="S^2" />、双曲面 <InlineMath math="\{x^2 + y^2 - z^2 = -1,\ z > 0\}" />、懸垂面（けんすいめん、カテノイド）がそうである。一方、<InlineMath math="\{x^2 + y^2 < 1,\ z = 0\}" /> は閉集合でないので、完備でない。</p>
             </ContentBox>
             <p className="leading-relaxed">完備性と最短測地線について、注意しておきます。</p>
 

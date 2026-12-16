@@ -73,7 +73,7 @@ export default function ClassificationOfClosedSurfaces() {
                 <p>連結な閉曲面は、次のいずれか1つだけと同相である。</p>
                 <p>(1) 向き付け可能：<InlineMath math="\Sigma_g" />（<InlineMath math="g \ge 0" />、<InlineMath math="\Sigma_0 = S^2" />）</p>
                 <p>(2) 向き付け不可能：<InlineMath math="N_k" />（<InlineMath math="k \ge 1" />）</p>
-                <p>ここで、<InlineMath math="\Sigma_g" /> は <InlineMath math="g" /> 個のトーラスの連結和、<InlineMath math="N_k" /> は <InlineMath math="k" /> 個の射影平面の連結和である（4-9 代数的トポロジー の標準的な閉曲面）。</p>
+                <p>ここで、<InlineMath math="\Sigma_g" /> は <InlineMath math="g" /> 個のトーラスの連結和、<InlineMath math="N_k" /> は <InlineMath math="k" /> 個の射影平面の連結和である（3-13 位相幾何学 の Definition 5.3-2 の標準的な閉曲面）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

@@ -75,7 +75,7 @@ export default function LpConvergence() {
 
             <ContentBox type="example" title="Example 6.3-4 (一様可積分である族とそうでない族)">
                 <p>(1) 可積分な <InlineMath math="Y" /> があって、すべての <InlineMath math="i" /> で <InlineMath math="|X_i| \le Y" /> なら一様可積分である。実際 <InlineMath math="E[|X_i| 1_{\{|X_i| > M\}}] \le E[Y 1_{\{Y > M\}}]" /> であり、右辺は優収束定理により <InlineMath math="M \to \infty" /> で 0 に収束する。とくに、有限個の可積分な確率変数からなる族は（<InlineMath math="\displaystyle Y = \sum_i |X_i|" /> として）一様可積分である。</p>
-                <p>(2) <InlineMath math="X_n = n 1_{[0, 1/n]}" /> では、<InlineMath math="n > M" /> なら <InlineMath math="E[X_n 1_{\{X_n > M\}}] = E[X_n] = 1" /> である。よって <InlineMath math="\sup_n E[X_n 1_{\{X_n > M\}}] = 1" /> がすべての <InlineMath math="M" /> で成り立ち、一様可積分でない。</p>
+                <p>(2) <InlineMath math="X_n = n 1_{[0, 1/n]}" /> では、<InlineMath math="n > M" /> なら <InlineMath math="E[X_n 1_{\{X_n > M\}}] = E[X_n] = 1" /> である。よって <InlineMath math="\displaystyle \sup_n E[X_n 1_{\{X_n > M\}}] = 1" /> がすべての <InlineMath math="M" /> で成り立ち、一様可積分でない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -83,8 +83,8 @@ export default function LpConvergence() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 6.3-1 (一様可積分性の十分条件と性質)">
-                <p>(1) ある <InlineMath math="p > 1" /> と <InlineMath math="K" /> について <InlineMath math="\sup_i E|X_i|^p \le K" /> なら、<InlineMath math="\{X_i\}" /> は一様可積分である。</p>
-                <p>(2) <InlineMath math="\{X_i\}" /> が一様可積分なら、<InlineMath math="\sup_i E|X_i| < \infty" /> であり、さらに任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> があって、<InlineMath math="P(A) < \delta" /> なら <InlineMath math="\sup_i E[|X_i| 1_A] < \varepsilon" /> となる（一様絶対連続性）。</p>
+                <p>(1) ある <InlineMath math="p > 1" /> と <InlineMath math="K" /> について <InlineMath math="\displaystyle \sup_i E|X_i|^p \le K" /> なら、<InlineMath math="\{X_i\}" /> は一様可積分である。</p>
+                <p>(2) <InlineMath math="\{X_i\}" /> が一様可積分なら、<InlineMath math="\displaystyle \sup_i E|X_i| < \infty" /> であり、さらに任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> があって、<InlineMath math="P(A) < \delta" /> なら <InlineMath math="\displaystyle \sup_i E[|X_i| 1_A] < \varepsilon" /> となる（一様絶対連続性）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -93,7 +93,7 @@ export default function LpConvergence() {
                 <p>である（<InlineMath math="p > 1" /> を使った）。</p>
                 <p>(2) 事象 <InlineMath math="A" /> を <InlineMath math="\{|X_i| \le M\}" /> と <InlineMath math="\{|X_i| > M\}" /> の部分に分けると</p>
                 <BlockMath math="E\big[|X_i| 1_A\big] \le M\,P(A) + E\big[|X_i| 1_{\{|X_i| > M\}}\big]" />
-                <p>である。<InlineMath math="A = \Omega" /> とし、第 2 項が 1 以下になる <InlineMath math="M" /> をとれば <InlineMath math="\sup_i E|X_i| \le M + 1" /> となる。また <InlineMath math="\varepsilon > 0" /> に対して、第 2 項が <InlineMath math="i" /> によらず <InlineMath math="\varepsilon/2" /> 未満になる <InlineMath math="M" /> をとり、<InlineMath math="\delta = \varepsilon/(2M)" /> とすれば、<InlineMath math="P(A) < \delta" /> のとき右辺は <InlineMath math="\varepsilon" /> 未満である。</p>
+                <p>である。<InlineMath math="A = \Omega" /> とし、第 2 項が 1 以下になる <InlineMath math="M" /> をとれば <InlineMath math="\displaystyle \sup_i E|X_i| \le M + 1" /> となる。また <InlineMath math="\varepsilon > 0" /> に対して、第 2 項が <InlineMath math="i" /> によらず <InlineMath math="\varepsilon/2" /> 未満になる <InlineMath math="M" /> をとり、<InlineMath math="\delta = \varepsilon/(2M)" /> とすれば、<InlineMath math="P(A) < \delta" /> のとき右辺は <InlineMath math="\varepsilon" /> 未満である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -114,7 +114,7 @@ export default function LpConvergence() {
                 <p>なので、<InlineMath math="X" /> は可積分である。次に <InlineMath math="\varepsilon > 0" /> を固定し、<InlineMath math="A_n = \{|X_n - X| > \varepsilon\}" /> とおくと</p>
                 <BlockMath math="E|X_n - X| \le \varepsilon + E\big[|X_n| 1_{A_n}\big] + E\big[|X| 1_{A_n}\big]" />
                 <p>である。Proposition 6.3-1 (2) を <InlineMath math="\{X_n\}" /> と（一様可積分な）<InlineMath math="\{X\}" /> に適用して <InlineMath math="\delta" /> を選ぶと、<InlineMath math="P(A_n) \to 0" /> なので、十分大きい <InlineMath math="n" /> では <InlineMath math="P(A_n) < \delta" /> となり、右辺の第 2 項と第 3 項はそれぞれ <InlineMath math="\varepsilon" /> 未満になる。よって <InlineMath math="\displaystyle \limsup_n E|X_n - X| \le 3\varepsilon" /> であり、<InlineMath math="\varepsilon" /> は任意なので <InlineMath math="L^1" /> 収束する。</p>
-                <p>(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="n > N" /> で <InlineMath math="E|X_n - X| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="L^1" /> 収束する列は <InlineMath math="L^1" /> 有界なので <InlineMath math="C = \sup_n E|X_n| < \infty" /> であり、マルコフの不等式より <InlineMath math="P(|X_n| > M) \le C/M" /> である。<InlineMath math="\{X\}" /> に Proposition 6.3-1 (2) を適用して <InlineMath math="\delta" /> を選び、<InlineMath math="C/M < \delta" /> となる <InlineMath math="M" /> をとると、<InlineMath math="n > N" /> について</p>
+                <p>(2) <InlineMath math="\Rightarrow" /> (1)：<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="n > N" /> で <InlineMath math="E|X_n - X| < \varepsilon" /> となる <InlineMath math="N" /> をとる。<InlineMath math="L^1" /> 収束する列は <InlineMath math="L^1" /> 有界なので <InlineMath math="\displaystyle C = \sup_n E|X_n| < \infty" /> であり、マルコフの不等式より <InlineMath math="P(|X_n| > M) \le C/M" /> である。<InlineMath math="\{X\}" /> に Proposition 6.3-1 (2) を適用して <InlineMath math="\delta" /> を選び、<InlineMath math="C/M < \delta" /> となる <InlineMath math="M" /> をとると、<InlineMath math="n > N" /> について</p>
                 <BlockMath math="\begin{aligned} E\big[|X_n| 1_{\{|X_n| > M\}}\big] &\le E|X_n - X| + E\big[|X| 1_{\{|X_n| > M\}}\big] \\ &< 2\varepsilon \end{aligned}" />
                 <p>となる。残りの有限個 <InlineMath math="X_1, \ldots, X_N" /> は一様可積分なので（Example 6.3-4 (1)）、<InlineMath math="M" /> をさらに大きくとれば、すべての <InlineMath math="n" /> で左辺は <InlineMath math="2\varepsilon" /> 未満になる。よって一様可積分である。</p>
                 <p>最後の主張は <InlineMath math="|E[X_n] - E[X]| \le E|X_n - X|" /> による。</p>
@@ -126,7 +126,7 @@ export default function LpConvergence() {
             </p>
 
             <ContentBox type="example" title={<span>Example 6.3-5 (<InlineMath math="L^2" /> 有界な列の期待値)</span>}>
-                <p><InlineMath math="X_n \xrightarrow{P} X" /> で <InlineMath math="\sup_n E[X_n^2] < \infty" /> なら、Proposition 6.3-1 (1) より <InlineMath math="\{X_n\}" /> は一様可積分であり、Theorem 6.3-2 より <InlineMath math="E[X_n] \to E[X]" /> である。たとえば <InlineMath math="\Omega = [0, 1]" /> 上で <InlineMath math="X_n = \sqrt{n}\,1_{[0, 1/n]}" /> とすると、<InlineMath math="X_n \to 0" /> a.s.、<InlineMath math="E[X_n^2] = 1" /> であり、実際 <InlineMath math="E[X_n] = 1/\sqrt{n} \to 0" /> となる。これに対し <InlineMath math="n 1_{[0, 1/n]}" /> では <InlineMath math="E[X_n^2] = n" /> が有界でなく、期待値は 0 に収束しない（Example 6.3-2）。</p>
+                <p><InlineMath math="X_n \xrightarrow{P} X" /> で <InlineMath math="\displaystyle \sup_n E[X_n^2] < \infty" /> なら、Proposition 6.3-1 (1) より <InlineMath math="\{X_n\}" /> は一様可積分であり、Theorem 6.3-2 より <InlineMath math="E[X_n] \to E[X]" /> である。たとえば <InlineMath math="\Omega = [0, 1]" /> 上で <InlineMath math="X_n = \sqrt{n}\,1_{[0, 1/n]}" /> とすると、<InlineMath math="X_n \to 0" /> a.s.、<InlineMath math="E[X_n^2] = 1" /> であり、実際 <InlineMath math="E[X_n] = 1/\sqrt{n} \to 0" /> となる。これに対し <InlineMath math="n 1_{[0, 1/n]}" /> では <InlineMath math="E[X_n^2] = n" /> が有界でなく、期待値は 0 に収束しない（Example 6.3-2）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -136,6 +136,11 @@ export default function LpConvergence() {
             <ContentBox type="remark" title="支配関数の代わりとしての一様可積分性">
                 <p>優収束定理は、すべての <InlineMath math="X_n" /> を 1 つの可積分な関数で抑えることを要求しますが、そのような関数が見つからない場合も多くあります。一様可積分性は、支配関数がなくても期待値と極限を交換できる、ちょうど必要十分な条件です（Theorem 6.3-2）。マルチンゲールの収束定理では、マルチンゲールが <InlineMath math="L^1" /> 収束するための条件として一様可積分性が中心的な役割を果たします。これはより進んだ確率論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「<InlineMath math="L^p" />収束」の内容を、次にまとめます。続く §6.4 では「分布収束（法則収束）」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

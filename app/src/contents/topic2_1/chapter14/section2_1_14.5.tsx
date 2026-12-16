@@ -98,6 +98,11 @@ export default function PolarDecomposition() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節では「極分解」を学びました。大切な点を次に整理します。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§14.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

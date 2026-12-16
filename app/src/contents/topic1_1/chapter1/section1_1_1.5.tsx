@@ -77,10 +77,7 @@ export default function CrossProduct() {
                 <Fig1_5_1 />
             </Figure>
 
-            <p className="leading-relaxed">外積を使うと、体積も表せます。</p>
-            <p className="leading-relaxed">面積の次は体積です。外積と内積を組み合わせます。</p>
-
-            <p className="leading-relaxed">平行四辺形を底面にして、もう1本のベクトル方向に厚みをつけると、平行六面体ができます。その体積を1つの数で表すために、外積で作ったベクトルと残りの1本との内積をとります。</p>
+            <p className="leading-relaxed">面積の次は体積です。平行四辺形を底面にして、もう1本のベクトル方向に厚みをつけると、平行六面体ができます。その体積を1つの数で表すために、外積で作ったベクトルと残りの1本との内積をとります。</p>
 
             <ContentBox type="definition" title="Definition 1.5-2 (スカラー三重積)">
                 <p><InlineMath math="\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})" /> を、<InlineMath math="\mathbf{a}, \mathbf{b}, \mathbf{c}" /> の<b>スカラー三重積（scalar triple product）</b>といい、<InlineMath math="[\mathbf{a}, \mathbf{b}, \mathbf{c}]" /> とも書く。</p>
@@ -94,8 +91,7 @@ export default function CrossProduct() {
                 <Fig1_5_2 />
             </Figure>
 
-            <p className="leading-relaxed">外積は、物理にも現れます。</p>
-            <p className="leading-relaxed">スカラー三重積の絶対値は、3つのベクトルが作る平行六面体の体積です。底面を <InlineMath math="\mathbf{b}, \mathbf{c}" /> の平行四辺形とすると、面積は <InlineMath math="\|\mathbf{b} \times \mathbf{c}\|" /> です。高さは、<InlineMath math="\mathbf{a}" /> を底面に垂直な方向 <InlineMath math="\mathbf{b} \times \mathbf{c}" /> へ射影した長さです。この2つの積が <InlineMath math="|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|" /> になります。</p>
+            <p className="leading-relaxed">スカラー三重積の絶対値は、3つのベクトルが作る平行六面体の体積です。底面を <InlineMath math="\mathbf{b}, \mathbf{c}" /> の平行四辺形とすると、面積は <InlineMath math="\|\mathbf{b} \times \mathbf{c}\|" /> です。高さは、<InlineMath math="\mathbf{a}" /> を底面に垂直な方向 <InlineMath math="\mathbf{b} \times \mathbf{c}" /> へ射影した長さです。なす角の公式（Proposition 1.3-3）より、その長さは <InlineMath math="|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})| / \|\mathbf{b} \times \mathbf{c}\|" /> です。この2つの積が <InlineMath math="|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|" /> になります。外積は、幾何だけでなく物理にも現れます。</p>
 
             <ContentBox type="remark" title="物理に現れる外積">
                 <p>力 <InlineMath math="\mathbf{F}" /> が位置 <InlineMath math="\mathbf{r}" /> の点に働くときの力のモーメント（トルク）は <InlineMath math="\mathbf{r} \times \mathbf{F}" /> です。磁場の中を動く荷電粒子が受ける力も、外積で表されます。外積は3次元に特有の演算で、一般の次元への拡張は多重線形代数学の外積代数で扱います。</p>

@@ -22,7 +22,7 @@ export default function WhitneyApproximationTheorem() {
                 <p>次のように定める。</p>
                 <BlockMath math="g(x) = \sum_i \rho_i(x)\, f(p_i)" />
                 <p>この和は局所有限なので滑らかである。各 <InlineMath math="x" /> について、<InlineMath math="\rho_i(x) \ne 0" /> となる <InlineMath math="i" /> では <InlineMath math="x \in V_{p_i}" /> なので、<InlineMath math="|f(p_i) - f(x)| < \varepsilon(p_i)/4 < \varepsilon(x)/2" /> である。<InlineMath math="\sum \rho_i(x) = 1" /> より、次を得る。</p>
-                <BlockMath math="|g(x) - f(x)| \le \sum_i \rho_i(x)\, |f(p_i) - f(x)| < \frac{\varepsilon(x)}{2} < \varepsilon(x)" />
+                <BlockMath math="\begin{aligned} |g(x) - f(x)| &\le \sum_i \rho_i(x)\, |f(p_i) - f(x)| \\ &< \frac{\varepsilon(x)}{2} < \varepsilon(x) \end{aligned}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

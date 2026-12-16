@@ -46,7 +46,7 @@ export default function FundamentalGroupOfCircle() {
                 <p>一意性：2 つの持ち上げ <InlineMath math="\tilde{F}_1, \tilde{F}_2" /> に対し、<InlineMath math="p(\tilde{F}_1) = p(\tilde{F}_2)" /> より、連続関数 <InlineMath math="\tilde{F}_1 - \tilde{F}_2" /> は整数値をとる。<InlineMath math="I \times I" /> は連結であるから、これは定数で、<InlineMath math="(0, 0)" /> での値は <InlineMath math="0" /> であるから、<InlineMath math="\tilde{F}_1 = \tilde{F}_2" /> である。(2) の一意性も、<InlineMath math="I" /> の連結性から同様に従う。</p>
                 <p className="mt-4">存在：<InlineMath math="S^1 \setminus \{-1\}" /> から <InlineMath math="(-1/2, 1/2)" /> への連続写像 <InlineMath math="L" /> を、偏角の主値により <InlineMath math="L(e^{i\theta}) = \theta/(2\pi)" />（<InlineMath math="-\pi < \theta < \pi" />）と定めると、<InlineMath math="p(L(w)) = w" /> である。<InlineMath math="F" /> は <InlineMath math="I \times I" /> 上で一様連続であるから、ある <InlineMath math="N" /> について、<InlineMath math="|t - t'| \leqq 1/N" /> ならば、すべての <InlineMath math="s" /> で <InlineMath math="|F(t, s) - F(t', s)| < 2" /> となる。<InlineMath math="t_k = k/N" /> とおく。このとき、<InlineMath math="w = F(t, s)/F(t_{k-1}, s)" /> は <InlineMath math="|w - 1| = |F(t, s) - F(t_{k-1}, s)| < 2" /> を満たすから <InlineMath math="w \neq -1" /> である。</p>
                 <p className="mt-4">まず、<InlineMath math="s \mapsto F(0, s)" /> の持ち上げ <InlineMath math="\delta : I \to \mathbb{R}" /> を、同じ方法で 1 変数について構成する。すなわち、一様連続性から <InlineMath math="s_j = j/M" /> を、隣り合う点で <InlineMath math="|F(0, s) - F(0, s_{j-1})| < 2" /> となるようにとり、<InlineMath math="\delta(0) = t_0" />、<InlineMath math="s \in [s_{j-1}, s_j]" /> で <InlineMath math="\delta(s) = \delta(s_{j-1}) + L\bigl(F(0, s)/F(0, s_{j-1})\bigr)" /> と定める。そして、<InlineMath math="k = 1, \ldots, N" /> について、<InlineMath math="t \in [t_{k-1}, t_k]" /> で帰納的に</p>
-                <BlockMath math="\begin{aligned} \tilde{F}(t, s) &= \tilde{F}(t_{k-1}, s) + L\!\left(\frac{F(t, s)}{F(t_{k-1}, s)}\right), \ \tilde{F}(0, s) &= \delta(s) \end{aligned}" />
+                <BlockMath math="\begin{aligned} \tilde{F}(t, s) &= \tilde{F}(t_{k-1}, s) + L\!\left(\frac{F(t, s)}{F(t_{k-1}, s)}\right), \\ \tilde{F}(0, s) &= \delta(s) \end{aligned}" />
                 <p>と定める。帰納法の仮定 <InlineMath math="p(\tilde{F}(t_{k-1}, s)) = F(t_{k-1}, s)" /> から、<InlineMath math="p(\tilde{F}(t, s)) = F(t_{k-1}, s) \cdot F(t, s)/F(t_{k-1}, s) = F(t, s)" /> である。<InlineMath math="t = t_k" /> で次の区間の式に入れても <InlineMath math="L(1) = 0" /> であるから、値が一致する。各 <InlineMath math="k" /> について <InlineMath math="s \mapsto \tilde{F}(t_k, s)" /> は連続な関数の和であるから連続で、各帯 <InlineMath math="[t_{k-1}, t_k] \times I" /> 上で <InlineMath math="\tilde{F}" /> は連続である。これらを貼り合わせて、<InlineMath math="\tilde{F}" /> は <InlineMath math="I \times I" /> 上で連続になる。<InlineMath math="\tilde{F}(0, 0) = \delta(0) = t_0" /> である。</p>
                 <p className="mt-4">(2) の存在：<InlineMath math="F(t, s) = \gamma(t)" /> に (1) を適用し、<InlineMath math="\tilde{\gamma}(t) = \tilde{F}(t, 0)" /> とおく。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -139,6 +139,11 @@ export default function FundamentalGroupOfCircle() {
             <ContentBox type="remark" title="巻き数と複素積分">
                 <p>巻き数は、複素解析の周回積分とも結びついています。原点を通らない閉曲線 <InlineMath math="\gamma" /> に対し、<InlineMath math="\dfrac{1}{2\pi i}\displaystyle\oint_\gamma \dfrac{dz}{z}" /> は、<InlineMath math="\gamma/|\gamma|" /> の巻き数と一致します。ここで示した持ち上げによる定義は、微分可能性を仮定せず、連続な道に対して巻き数が定まる点が特徴です。この考え方は、Chapter 6 で、一般の被覆空間の道の持ち上げ（Theorem 6.2-1）に拡張されます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「円周の基本群」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「代数学の基本定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

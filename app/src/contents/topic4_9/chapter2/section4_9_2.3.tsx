@@ -95,7 +95,7 @@ export default function DefinitionOfHomologyGroups() {
             <ContentBox type="definition" title="Definition 2.3-4 (ベッチ数と捩れ部分群)">
                 <p>有限生成アーベル群 <InlineMath math="H_n(K)" /> を、次のように分解する。</p>
                 <BlockMath math="H_n(K) \cong \mathbb{Z}^{b_n} \oplus T_n" />
-                <p>ここで、<InlineMath math="T_n" /> は有限アーベル群（<b>捩れ部分群</b>、torsion subgroup）である。自由部分の階数 <InlineMath math="b_n = \mathrm{rank}\, H_n(K)" /> を、<b><InlineMath math="n" /> 次ベッチ数（Betti number）</b>という。</p>
+                <p>ここで、<InlineMath math="T_n" /> は有限アーベル群（<b>捩れ（ねじれ）部分群</b>、torsion subgroup）である。自由部分の階数 <InlineMath math="b_n = \mathrm{rank}\, H_n(K)" /> を、<b><InlineMath math="n" /> 次ベッチ数（Betti number）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.3-4 (ベッチ数の例)">

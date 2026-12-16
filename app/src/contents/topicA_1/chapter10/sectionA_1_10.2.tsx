@@ -90,7 +90,7 @@ export default function LaplacianMatrix() {
 
             <p className="leading-relaxed">固有値を使った形にもできます。</p>
 
-            <ContentBox type="theorem" title="Corollary 10.2-1 (固有値による表示)">
+            <ContentBox type="corollary" title="Corollary 10.2-1 (固有値による表示)">
                 <p><InlineMath math="n" /> 頂点のグラフについて、次が成り立つ。</p>
                 <BlockMath math="\tau(G) = \frac{1}{n} \mu_2 \mu_3 \cdots \mu_n" />
             </ContentBox>

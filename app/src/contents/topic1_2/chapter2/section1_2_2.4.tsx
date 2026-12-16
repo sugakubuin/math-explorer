@@ -65,7 +65,7 @@ export default function HyperbolicFunctions() {
             <p className="leading-relaxed"><InlineMath math="\cosh x \geq 1" /> なので <InlineMath math="\sinh" /> は単調増加です。また <InlineMath math="\tanh x" /> は単調増加で、<InlineMath math="x \to \pm\infty" /> のとき <InlineMath math="\pm 1" /> に近づきます。</p>
 
             <ContentBox type="example" title="Example 2.4-2 (懸垂線)">
-                <p><InlineMath math="y = a \cosh(x/a)" />（<InlineMath math="a > 0" />）のグラフを<b>懸垂線（カテナリー、catenary）</b>という。一様な重さの鎖の両端を持って垂らすと、この形になる。<InlineMath math="y' = \sinh(x/a)" /> なので、<InlineMath math="1 + (y')^2 = \cosh^2(x/a)" /> となり、弧の長さが積分で簡単に計算できる。</p>
+                <p><InlineMath math="y = a \cosh(x/a)" />（<InlineMath math="a > 0" />）のグラフを<b>懸垂線</b>（けんすいせん、カテナリー、catenary）という。一様な重さの鎖の両端を持って垂らすと、この形になる。<InlineMath math="y' = \sinh(x/a)" /> なので、<InlineMath math="1 + (y')^2 = \cosh^2(x/a)" /> となり、弧の長さが積分で簡単に計算できる。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -74,7 +74,7 @@ export default function HyperbolicFunctions() {
             <p className="leading-relaxed"><InlineMath math="\sinh" /> は実数全体から実数全体への単調増加な全単射なので、逆関数をもちます。<InlineMath math="\cosh" /> は <InlineMath math="x \geq 0" /> に制限すると、<InlineMath math="[1, \infty)" /> への全単射になります。</p>
 
             <ContentBox type="definition" title="Definition 2.4-2 (逆双曲線関数)">
-                <p><InlineMath math="\sinh" /> の逆関数を <InlineMath math="\sinh^{-1}" /> または <InlineMath math="\mathrm{arsinh}" />、<InlineMath math="x \geq 0" /> に制限した <InlineMath math="\cosh" /> の逆関数を <InlineMath math="\cosh^{-1}" /> または <InlineMath math="\mathrm{arcosh}" />、<InlineMath math="\tanh" /> の逆関数を <InlineMath math="\tanh^{-1}" /> または <InlineMath math="\mathrm{artanh}" /> と書き、<b>逆双曲線関数（inverse hyperbolic functions）</b>という。</p>
+                <p><InlineMath math="\sinh" /> の逆関数（定義域は実数全体）を <InlineMath math="\sinh^{-1}" /> または <InlineMath math="\mathrm{arsinh}" />、<InlineMath math="x \geq 0" /> に制限した <InlineMath math="\cosh" /> の逆関数（定義域は <InlineMath math="[1, \infty)" />）を <InlineMath math="\cosh^{-1}" /> または <InlineMath math="\mathrm{arcosh}" />、<InlineMath math="\tanh" /> の逆関数（定義域は <InlineMath math="(-1, 1)" />）を <InlineMath math="\tanh^{-1}" /> または <InlineMath math="\mathrm{artanh}" /> と書き、<b>逆双曲線関数（inverse hyperbolic functions）</b>という。<InlineMath math="\sinh^{-1} x" /> は <InlineMath math="1/\sinh x" /> ではないことに注意する。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-3 (逆双曲線関数の値)">
@@ -94,19 +94,51 @@ export default function HyperbolicFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">この定理は、そのまま積分公式になります。</p>
+            <p className="leading-relaxed">この定理は、そのまま積分公式になります。高校で学んだように、定積分は原始関数（微分すると被積分関数になる関数）の差で計算できるからです（第3章で改めて扱います）。</p>
 
             <ContentBox type="example" title="Example 2.4-4 (根号を含む積分)">
                 <BlockMath math="\int_0^{3/4} \frac{dx}{\sqrt{x^2 + 1}} = \sinh^{-1} \frac{3}{4} = \log 2" />
             </ContentBox>
 
             <p className="leading-relaxed">この積分は、三角置換のような工夫をしなくても、逆双曲線関数を知っていれば一度で計算できます。根号の中が <InlineMath math="x^2 + 1" /> の形をしているときは、<InlineMath math="x = \sinh t" /> と置くと、恒等式によって根号が外れるからです。</p>
-            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <ContentBox type="remark" title="オイラーの公式との対応">
-                <p>複素数まで考えると、<InlineMath math="\cos x = \cosh(ix)" />、<InlineMath math="i \sin x = \sinh(ix)" /> という関係があります。三角関数の公式と双曲線関数の公式がよく似ていて、符号だけが違うのはこのためです。詳しくは複素解析で扱います。</p>
+            <h2 className="text-2xl font-bold mt-8 mb-6">オイラーの公式</h2>
+            <p className="leading-relaxed">三角関数の恒等式と双曲線関数の恒等式は、符号が一部違うだけでよく似ています。この類似は、指数関数の変数を複素数に広げると説明できます。ここでは、高校で学んだ複素数 <InlineMath math="i" />（<InlineMath math="i^2 = -1" />）を使って、純虚数の指数を定義します。</p>
+
+            <ContentBox type="definition" title="Definition 2.4-3 (複素指数関数とオイラーの公式)">
+                <p>実数 <InlineMath math="\theta" /> に対し、複素数 <InlineMath math="e^{i\theta}" /> を次の式で定める。</p>
+                <BlockMath math="e^{i\theta} = \cos\theta + i \sin\theta" />
+                <p>この式を<b>オイラーの公式</b>（Euler's formula）という。さらに実数 <InlineMath math="x, y" /> に対し、<InlineMath math="e^{x + iy} = e^x e^{iy}" /> と定める。<InlineMath math="\exp(i\theta)" /> とも書く。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
+
+            <ContentBox type="example" title="Example 2.4-5 (オイラーの公式の値)">
+                <p><InlineMath math="e^{i\pi/2} = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = i" />、<InlineMath math="e^{i\pi} = -1" />、<InlineMath math="e^{2\pi i} = 1" /> である。特に <InlineMath math="e^{i\pi} + 1 = 0" /> が成り立つ。また、<InlineMath math="e^{i\theta}" /> は複素平面上で、原点を中心とする半径 <InlineMath math="1" /> の円（単位円）上の、偏角 <InlineMath math="\theta" /> の点を表す。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この定義は、実数の指数関数と同じ指数法則を満たします。三角関数の加法定理が、そのまま指数法則になるのです。</p>
+
+            <ContentBox type="proposition" title="Proposition 2.4-3 (複素指数関数の性質)">
+                <p>実数 <InlineMath math="\alpha, \beta, \theta" /> について次が成り立つ。</p>
+                <BlockMath math="\begin{aligned} e^{i\alpha} e^{i\beta} &= e^{i(\alpha + \beta)}, \\ |e^{i\theta}| &= 1, \\ \cos\theta &= \frac{e^{i\theta} + e^{-i\theta}}{2}, \\ \sin\theta &= \frac{e^{i\theta} - e^{-i\theta}}{2i} \end{aligned}" />
+                <p>さらに、<InlineMath math="e^{i\theta} = 1" /> となるのは <InlineMath math="\theta" /> が <InlineMath math="2\pi" /> の整数倍のときに限る。したがって <InlineMath math="e^{i\theta}" /> は周期 <InlineMath math="2\pi" /> をもつ。</p>
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>定義に代入して展開すると、<InlineMath math="i^2 = -1" /> より</p>
+                <BlockMath math="\begin{aligned} e^{i\alpha} e^{i\beta} &= (\cos\alpha\cos\beta - \sin\alpha\sin\beta) \\ &\quad + i(\sin\alpha\cos\beta + \cos\alpha\sin\beta) \end{aligned}" />
+                <p>となる。三角関数の加法定理より、これは <InlineMath math="\cos(\alpha+\beta) + i\sin(\alpha+\beta) = e^{i(\alpha+\beta)}" /> に等しい。</p>
+                <p><InlineMath math="|e^{i\theta}|^2 = \cos^2\theta + \sin^2\theta = 1" /> である。<InlineMath math="e^{-i\theta} = \cos\theta - i\sin\theta" />（<InlineMath math="\cos" /> は偶関数、<InlineMath math="\sin" /> は奇関数）を <InlineMath math="e^{i\theta}" /> と足し引きすると、残りの2式を得る。</p>
+                <p>最後に、<InlineMath math="e^{i\theta} = 1" /> は <InlineMath math="\cos\theta = 1" /> かつ <InlineMath math="\sin\theta = 0" /> と同値であり、これは <InlineMath math="\theta" /> が <InlineMath math="2\pi" /> の整数倍であることと同値である。<InlineMath math="e^{i(\theta + 2\pi)} = e^{i\theta} e^{2\pi i} = e^{i\theta}" /> より周期 <InlineMath math="2\pi" /> をもつ。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+            <p className="leading-relaxed">命題の <InlineMath math="\cos" />、<InlineMath math="\sin" /> の表示を、<InlineMath math="\cosh" />、<InlineMath math="\sinh" /> の定義と比べてみましょう。</p>
+
+            <ContentBox type="remark" title="三角関数と双曲線関数の関係">
+                <p>Definition 2.4-1 の式の <InlineMath math="x" /> に形式的に <InlineMath math="i\theta" /> を代入すると、上の命題から <InlineMath math="\cosh(i\theta) = \cos\theta" />、<InlineMath math="\sinh(i\theta) = i\sin\theta" /> となります。三角関数の公式と双曲線関数の公式がよく似ていて、符号だけが違うのはこのためです。例えば <InlineMath math="\cosh^2 - \sinh^2 = 1" /> に代入すると <InlineMath math="\cos^2\theta + \sin^2\theta = 1" /> が得られます。<InlineMath math="e^{i\theta}" /> がなぜこの式で定義されるのが自然なのかは §4.4 のテイラー展開から、複素数を変数とする指数関数の一般論は複素解析で学びます。</p>
+            </ContentBox>
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
@@ -114,6 +146,7 @@ export default function HyperbolicFunctions() {
                     <li><InlineMath math="\cosh^2 x - \sinh^2 x = 1" /> が成り立つ。</li>
                     <li><InlineMath math="\sinh" /> と <InlineMath math="\cosh" /> は、微分すると互いに入れ替わる。</li>
                     <li>逆双曲線関数は対数で表せ、根号を含む積分の原始関数になる。</li>
+                    <li>オイラーの公式 <InlineMath math="e^{i\theta} = \cos\theta + i\sin\theta" /> で純虚数の指数を定めると、指数法則 <InlineMath math="e^{i\alpha}e^{i\beta} = e^{i(\alpha+\beta)}" /> が成り立つ。</li>
                 </ul>
             </ContentBox>
         </section>

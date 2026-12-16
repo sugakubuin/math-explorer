@@ -81,7 +81,7 @@ export default function CrossRatioAndHarmonicConjugates() {
 
             <ContentBox type="definition" title="Definition 5.1-2 (直線上の 4 点と直線束の複比)">
                 <p>射影平面の直線 <InlineMath math="\ell" /> に対し、<InlineMath math="\ell" /> に対応する 2 次元部分空間の基底を選ぶと <InlineMath math="\ell \cong \mathbb{P}^1" /> となり、<InlineMath math="\ell" /> 上の 4 点の複比が定まる（基底の取り方による違いは射影変換であり、Theorem 5.1-1 により複比は変わらない）。点 <InlineMath math="S" /> を通る相異なる 4 直線の複比は、<InlineMath math="S" /> を通らない直線がそれらと交わる 4 点の複比とする。</p>
-                <p>点 <InlineMath math="S" /> を通らない 2 直線 <InlineMath math="\ell, m" /> に対し、<InlineMath math="\ell" /> の点 <InlineMath math="x" /> を、直線 <InlineMath math="Sx" /> と <InlineMath math="m" /> の交点に移す写像 <InlineMath math="\ell \to m" /> を、<InlineMath math="S" /> を中心とする<b>配景（perspectivity）</b>という。</p>
+                <p>点 <InlineMath math="S" /> を通らない 2 直線 <InlineMath math="\ell, m" /> に対し、<InlineMath math="\ell" /> の点 <InlineMath math="x" /> を、直線 <InlineMath math="Sx" /> と <InlineMath math="m" /> の交点に移す写像 <InlineMath math="\ell \to m" /> を、<InlineMath math="S" /> を中心とする<b>配景（はいけい、perspectivity）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.1-3 (直線束の複比)">

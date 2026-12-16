@@ -10,7 +10,7 @@ export default function PeanoArithmetic() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ペアノ算術の公理</h2>
-            <p className="leading-relaxed">言語は <InlineMath math="\mathcal{L}_{\mathrm{A}} = \{0, S, +, \cdot\}" /> です。<InlineMath math="S" /> は「次の数」を表します。</p>
+            <p className="leading-relaxed">言語は <InlineMath math="\mathcal{L}_{\mathrm{A}} = \{0, S, +, \cdot\}" /> です。<InlineMath math="S" /> は「次の数」を表します。<InlineMath math="0" /> は最初の自然数を表す定数で、<InlineMath math="+" /> と <InlineMath math="\cdot" /> は足し算と掛け算を表す記号です。たとえば <InlineMath math="2" /> は、項 <InlineMath math="S(S(0))" /> で表されます。次の公理のうち、(A1)(A2) は「<InlineMath math="0" /> はどの数の次の数でもない」ことと「次の数が等しければ、もとの数も等しい」ことを述べ、(A3)〜(A6) は足し算と掛け算の計算規則を与えます。</p>
 
             <ContentBox type="definition" title="Definition 6.1-1 (ペアノ算術)">
                 <p><b>ペアノ算術（Peano arithmetic、PA、一階ペアノ算術）</b>は、次の公理からなる <InlineMath math="\mathcal{L}_{\mathrm{A}}" />-理論である（自由変数は全称閉包をとる）。</p>
@@ -29,7 +29,7 @@ export default function PeanoArithmetic() {
             <ContentBox type="example" title="Example 6.1-1 (標準モデルと帰納法)">
                 <p>通常の自然数 <InlineMath math="\mathbb{N}" /> は PA のモデルであり、<b>標準モデル</b>と呼ばれる。帰納法の公理は、論理式で表せる性質についてだけ帰納法を許す。「すべての部分集合」についての帰納法は一階では書けないため、PA には超準モデルも存在する（Theorem 5.3-3）。</p>
             </ContentBox>
-            <p className="leading-relaxed">PA の中で、小学校以来の計算法則を証明できます。</p>
+            <p className="leading-relaxed">PA の中で、小学校以来の計算法則を証明できます。公理 (A3)(A4) は、足し算を右側の数についての漸化式で定めています。そのため、<InlineMath math="0 + x = x" /> のように左側に <InlineMath math="0" /> がある式は、公理からすぐには出てきません。このような式は、帰納法の公理を使って示します。</p>
 
             <ContentBox type="proposition" title="Proposition 6.1-1 (加法の基本法則)">
                 <p>PA は次の文を証明する。</p>
@@ -66,7 +66,7 @@ export default function PeanoArithmetic() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">順序は、<InlineMath math="x \leq y" /> を <InlineMath math="\exists z\, (z + x = y)" /> の略記として定めます。</p>
+            <p className="leading-relaxed">順序は、<InlineMath math="x \leq y" /> を <InlineMath math="\exists z\, (z + x = y)" /> の略記として定めます。たとえば <InlineMath math="\overline{3} + \overline{2} = \overline{5}" /> なので、<InlineMath math="z = \overline{3}" /> をとれば <InlineMath math="\overline{2} \leq \overline{5}" /> が成り立ちます。</p>
 
             <ContentBox type="proposition" title="Proposition 6.1-3 (有界な範囲の性質)">
                 <p>任意の自然数 <InlineMath math="n" /> に対して、PA は次を証明する。</p>

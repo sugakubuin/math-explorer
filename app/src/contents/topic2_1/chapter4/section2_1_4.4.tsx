@@ -142,6 +142,11 @@ export default function DoubleDualSpace() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「二重双対と自然な同型」について見てきました。最後に、要点をまとめておきます。次の第5章では「固有値理論」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

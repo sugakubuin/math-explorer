@@ -36,15 +36,15 @@ export default function WellOrderedSets() {
                 <ul className="list-disc list-inside space-y-4 mt-2 ml-4">
                     <li>
                         <strong>自然数集合 <InlineMath math="\mathbb{N} = \{0, 1, 2, \dots\}" /></strong>：<br />
-                        どのように空でない部分集合を取っても、その中に最小の数が必ず存在します。よって<strong>整列集合</strong>です。
+                        どのように空でない部分集合を取っても、その中に最小の数が必ず存在する。よって<strong>整列集合</strong>である。
                     </li>
                     <li>
                         <strong>整数集合 <InlineMath math="\mathbb{Z}" /></strong>：<br />
-                        <InlineMath math="\mathbb{Z}" /> 自身が空でない部分集合ですが、最小元を持ちません（いくらでも小さな負の数が存在するため）。よって整列集合ではありません。
+                        <InlineMath math="\mathbb{Z}" /> 自身が空でない部分集合であるが、最小元を持たない（いくらでも小さな負の数が存在するため）。よって整列集合ではない。
                     </li>
                     <li>
                         <strong>正の実数集合 <InlineMath math="\mathbb{R}_{>0}" /></strong>：<br />
-                        開区間 <InlineMath math="(0, 1)" /> には最小元が存在しないため、整列集合ではありません。
+                        開区間 <InlineMath math="(0, 1)" /> には最小元が存在しないので、整列集合ではない。
                     </li>
                 </ul>
             </ContentBox>
@@ -138,6 +138,11 @@ export default function WellOrderedSets() {
                     これは私たちの直感を大きく超える結論であり、集合論の奥深さを象徴するテーマの一つです。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「整列集合と数学的帰納法の基礎」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「ペアノの公理と自然数の構成」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">

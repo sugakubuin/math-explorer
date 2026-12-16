@@ -20,7 +20,7 @@ export default function SecondIncompletenessTheorem() {
             <ContentBox type="example" title="Example 6.4-1 (Con の内容)">
                 <p><InlineMath math="\mathrm{Con}(\mathrm{PA})" /> は「どの自然数も、<InlineMath math="0 = S(0)" /> の PA における証明の番号ではない」と述べる算術の文である。PA は無矛盾なので、この文は標準モデルで真である。</p>
             </ContentBox>
-            <p className="leading-relaxed"><InlineMath math="\Box" /> は、次の3つの性質をもちます。</p>
+            <p className="leading-relaxed"><InlineMath math="\Box" /> は、次の3つの性質をもちます。(D1) は「証明できる文は、証明できることも証明できる」という性質です。(D2) は、体系の中で「<InlineMath math="\sigma \to \tau" /> と <InlineMath math="\sigma" /> から <InlineMath math="\tau" /> を導く」推論が使えることを表し、(D3) は (D1) を体系の中で述べたものです。</p>
 
             <ContentBox type="theorem" title="Theorem 6.4-1 (ヒルベルト＝ベルナイスの可導性条件)">
                 <p>任意の文 <InlineMath math="\sigma, \tau" /> について、次が成り立つ。</p>
@@ -40,7 +40,7 @@ export default function SecondIncompletenessTheorem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">第二不完全性定理</h2>
-            <p className="leading-relaxed">条件 (D1)〜(D3) と対角化補題だけから、定理が導かれます。</p>
+            <p className="leading-relaxed">条件 (D1)〜(D3) と対角化補題だけから、定理が導かれます。証明の中では、証明の番号づけの細部を直接は扱いません。そのため、同じ議論が、PA を含む再帰的に公理化された理論のすべてにそのまま当てはまります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.4-2 (第二不完全性定理)">
                 <p><InlineMath math="T" /> が無矛盾ならば、次は成り立たない。</p>

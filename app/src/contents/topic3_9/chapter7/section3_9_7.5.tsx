@@ -16,7 +16,7 @@ export default function HierarchyOfDomains() {
             <h2 className="text-2xl font-bold mt-8 mb-6">包含関係</h2>
 
             <p className="leading-relaxed">
-                これまでの定理をつなぐと、次の包含関係が得られます。
+                これまでの定理をつなぐと、次の包含関係が得られます。左のクラスほど条件が強く、整数に近い算術が成り立ちます。ED では割り算が、PID ではイデアルが1つの元で生成されることが、UFD では素因数分解の一意性が保証されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.5-1 (整域のクラスの包含関係)">
@@ -64,6 +64,10 @@ export default function HierarchyOfDomains() {
             <Figure label="Figure 7.5-1" caption={<>整域の包含関係と、各階層で止まる例。</>}>
                 <Fig7_5_1 />
             </Figure>
+
+            <p className="leading-relaxed">
+                図のように、4つの包含はどれも真の包含です。特に「PID だが ED でない」例は、どんな関数をとっても割り算ができないことを示す必要があるため、他の例より証明が難しくなります。逆に、ある環が ED であると分かれば、PID であることも UFD であることも自動的に従います。具体的な環を調べるときは、まず ED かどうか（ユークリッド関数が見つかるか）を試すのが近道です。
+            </p>
 
             <p className="leading-relaxed">
                 最後に、各クラスで成り立つ性質を比較表にまとめます。

@@ -28,7 +28,7 @@ export default function PositiveDefiniteSquareRoot() {
                 <BlockMath math="R^2 = A" />
                 <p>
                     この唯一の行列 <InlineMath math="R" /> を、<InlineMath math="A" /> の<strong>平方根</strong>と呼び、<InlineMath math="R = \sqrt{A}" /> あるいは <InlineMath math="R = A^{1/2}" /> と書く。<br />
-                    さらに、<InlineMath math="A" /> が正定値（固有値がすべて <InlineMath math="&gt; 0" />）であれば、<InlineMath math="R" /> もまた正定値行列となる。
+                    さらに、<InlineMath math="A" /> が正定値（固有値がすべて <InlineMath math="> 0" />）であれば、<InlineMath math="R" /> もまた正定値行列となる。
                 </p>
             </ContentBox>
 
@@ -129,7 +129,7 @@ export default function PositiveDefiniteSquareRoot() {
                     「行列 <InlineMath math="A" /> が与えられたら、ただ一つの正のルート行列 <InlineMath math="\sqrt{A}" /> を安全に作ることができる」という事実は、理論・応用の両面で重要な性質です。
                 </p>
                 <p>
-                    複素数 <InlineMath math="z" /> を絶対値（長さ：<InlineMath math="r &gt; 0" />）と偏角（回転：<InlineMath math="e^{i\theta}" />）に分解する「極形式（<InlineMath math="z = r e^{i\theta}" />）」に見覚えがあるでしょうか。<br />
+                    複素数 <InlineMath math="z" /> を絶対値（長さ：<InlineMath math="r > 0" />）と偏角（回転：<InlineMath math="e^{i\theta}" />）に分解する「極形式（<InlineMath math="z = r e^{i\theta}" />）」に見覚えがあるでしょうか。<br />
                     実のところ、任意の正方行列 <InlineMath math="X" /> も、これと全く同じように「正定値行列（伸縮：<InlineMath math="P = \sqrt{XX^*}" />）」と「ユニタリ行列（回転：<InlineMath math="U" />）」の積として分解することができます。これを<strong>「極分解（Polar Decomposition）」</strong>と呼び、その存在を支える最も重要な土台が、この「一意な平方根の存在定理」なのです。
                 </p>
                 <p>
@@ -137,6 +137,11 @@ export default function PositiveDefiniteSquareRoot() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節で扱った「正定値行列と行列の平方根」の内容を、次にまとめます。次の第14章では「特異値分解（SVD）」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§13.4 のまとめ">

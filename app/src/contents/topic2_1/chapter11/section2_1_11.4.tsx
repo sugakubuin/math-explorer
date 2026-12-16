@@ -192,6 +192,11 @@ export default function HermitianAndNormalMatrices() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節では「エルミート行列と正規行列」を学びました。大切な点を次に整理します。続く §11.5 では「レイリー商とミニマックス原理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§11.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

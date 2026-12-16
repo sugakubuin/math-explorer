@@ -93,7 +93,7 @@ export default function StructureOfArtinianRings() {
 
             <p className="leading-relaxed">冪零元がない場合は、さらに単純になります。各局所成分が体になるからです。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.4-1 (被約なアルティン環)">
+            <ContentBox type="corollary" title="Corollary 1.4-1 (被約なアルティン環)">
                 <p>冪零元が <InlineMath math="0" /> だけのアルティン環（被約なアルティン環）は、有限個の体の直積である。特に半単純環である。</p>
             </ContentBox>
 

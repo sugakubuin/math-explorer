@@ -81,8 +81,8 @@ export default function MultidimensionalFourierSeries() {
                 <p><b>直交性</b>：フビニの定理と Proposition 1.1-1 (1) から</p>
                 <BlockMath math="\begin{aligned} &\frac{1}{(2\pi)^d}\int_Q e^{i\mathbf{m}\cdot\mathbf{x}}\overline{e^{i\mathbf{n}\cdot\mathbf{x}}}\,d\mathbf{x} \\ &= \prod_{j=1}^d\frac{1}{2\pi}\int_{-\pi}^{\pi}e^{i(m_j - n_j)x_j}dx_j \end{aligned}" />
                 <p>であり、これは <InlineMath math="\mathbf{m} = \mathbf{n}" /> のとき 1、それ以外で 0 である。</p>
-                <p><b>最良近似</b>：<InlineMath math="\max_j|n_j| \le N" /> の指数関数の一次結合全体を <InlineMath math="T_N" /> とすると、Proposition 1.3-1 と同じ議論で、<InlineMath math="S_N f" /> は <InlineMath math="T_N" /> の中で <InlineMath math="f" /> に最も近く、<InlineMath math="\displaystyle \|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{\max|n_j|\le N}|c_{\mathbf{n}}|^2" /> である。</p>
-                <p><b>一様近似</b>：Lemma 1.3-1 の証明の核 <InlineMath math="k_N" /> を用いて <InlineMath math="K_N(\mathbf{t}) = k_N(t_1)\cdots k_N(t_d)" /> とおく。<InlineMath math="K_N \ge 0" />、平均値は 1 であり、<InlineMath math="K_N" /> は各変数について <InlineMath math="N" /> 次の三角多項式である。各変数について周期的な連続関数 <InlineMath math="g" /> に対して <InlineMath math="\displaystyle P_N(\mathbf{x}) = (2\pi)^{-d}\int_Q g(\mathbf{x} - \mathbf{t})K_N(\mathbf{t})\,d\mathbf{t}" /> は <InlineMath math="T_N" /> に属する。<InlineMath math="\max_j|t_j| \ge \delta" /> となる領域では、ある <InlineMath math="j" /> で <InlineMath math="|t_j| \ge \delta" /> なので、他の因子の平均値が 1 であることから、その領域上の <InlineMath math="(2\pi)^{-d}\int K_N" /> は <InlineMath math="d\cdot\sup_{\delta\le|t|\le\pi}k_N(t)" /> 以下であり、0 に収束する。あとは Lemma 1.3-1 と同様に、<InlineMath math="g" /> の一様連続性を使って <InlineMath math="P_N \to g" />（一様）を得る。</p>
+                <p><b>最良近似</b>：<InlineMath math="\displaystyle \max_j|n_j| \le N" /> の指数関数の一次結合全体を <InlineMath math="T_N" /> とすると、Proposition 1.3-1 と同じ議論で、<InlineMath math="S_N f" /> は <InlineMath math="T_N" /> の中で <InlineMath math="f" /> に最も近く、<InlineMath math="\displaystyle \|f - S_N f\|_2^2 = \|f\|_2^2 - \sum_{\max|n_j|\le N}|c_{\mathbf{n}}|^2" /> である。</p>
+                <p><b>一様近似</b>：Lemma 1.3-1 の証明の核 <InlineMath math="k_N" /> を用いて <InlineMath math="K_N(\mathbf{t}) = k_N(t_1)\cdots k_N(t_d)" /> とおく。<InlineMath math="K_N \ge 0" />、平均値は 1 であり、<InlineMath math="K_N" /> は各変数について <InlineMath math="N" /> 次の三角多項式である。各変数について周期的な連続関数 <InlineMath math="g" /> に対して <InlineMath math="\displaystyle P_N(\mathbf{x}) = (2\pi)^{-d}\int_Q g(\mathbf{x} - \mathbf{t})K_N(\mathbf{t})\,d\mathbf{t}" /> は <InlineMath math="T_N" /> に属する。<InlineMath math="\displaystyle \max_j|t_j| \ge \delta" /> となる領域では、ある <InlineMath math="j" /> で <InlineMath math="|t_j| \ge \delta" /> なので、他の因子の平均値が 1 であることから、その領域上の <InlineMath math="(2\pi)^{-d}\int K_N" /> は <InlineMath math="\displaystyle d\cdot\sup_{\delta\le|t|\le\pi}k_N(t)" /> 以下であり、0 に収束する。あとは Lemma 1.3-1 と同様に、<InlineMath math="g" /> の一様連続性を使って <InlineMath math="P_N \to g" />（一様）を得る。</p>
                 <p><b>結論</b>：<InlineMath math="(-\pi, \pi)^d" /> にコンパクトな台を持つ連続関数は <InlineMath math="L^2(Q)" /> で稠密であり（測度論）、その周期延長は連続である。Theorem 1.3-1 の証明と同様に、一様近似と最良近似を組み合わせて <InlineMath math="\|f - S_N f\|_2 \to 0" /> を得る。これから完全性が従い、誤差の公式で <InlineMath math="N \to \infty" /> としてパーセバルの等式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -134,8 +134,13 @@ export default function MultidimensionalFourierSeries() {
             </p>
 
             <ContentBox type="remark" title="部分和の取り方">
-                <p>1次元では部分和の取り方は <InlineMath math="|n| \le N" /> の1通りでしたが、多次元では <InlineMath math="\max_j|n_j| \le N" />（正方形型）、<InlineMath math="|\mathbf{n}| \le R" />（球型）など、さまざまな取り方があります。<InlineMath math="L^2" /> 収束（Theorem 2.4-1）はどの取り方でも成り立ちますが、各点収束や <InlineMath math="L^p" />（<InlineMath math="p \neq 2" />）での収束は取り方によって振る舞いが大きく異なり、球型の部分和は <InlineMath math="d \ge 2" /> では <InlineMath math="L^p" /> で収束しないことがある（フェファーマンの定理）など、1次元にはない難しさがあります。</p>
+                <p>1次元では部分和の取り方は <InlineMath math="|n| \le N" /> の1通りでしたが、多次元では <InlineMath math="\displaystyle \max_j|n_j| \le N" />（正方形型）、<InlineMath math="|\mathbf{n}| \le R" />（球型）など、さまざまな取り方があります。<InlineMath math="L^2" /> 収束（Theorem 2.4-1）はどの取り方でも成り立ちますが、各点収束や <InlineMath math="L^p" />（<InlineMath math="p \neq 2" />）での収束は取り方によって振る舞いが大きく異なり、球型の部分和は <InlineMath math="d \ge 2" /> では <InlineMath math="L^p" /> で収束しないことがある（フェファーマンの定理）など、1次元にはない難しさがあります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「多次元フーリエ級数」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「フーリエ変換の基礎」を学びます。
+            </p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

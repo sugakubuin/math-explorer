@@ -48,9 +48,9 @@ export default function Exercises3_13_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={6}>
-                    <p><InlineMath math="p : S^n \to \mathbb{R}P^n" />（<InlineMath math="n \geqq 2" />）について、<InlineMath math="e_1 = -e_0" /> を満たす <InlineMath math="e_0, e_1 \in S^n" /> に対し、<InlineMath math="e_0" /> を <InlineMath math="e_1" /> に送る被覆変換が存在することを、Theorem 7.1-1 の条件の確認と、具体的な構成の 2 通りで示せ。</p>
+                    <p><InlineMath math="p : S^n \to \mathbb{R}P^n" />（<InlineMath math="n \geqq 2" />）について、<InlineMath math="e_1 = -e_0" /> を満たす <InlineMath math="e_0, e_1 \in S^n" /> に対し、<InlineMath math="e_0" /> を <InlineMath math="e_1" /> に送る被覆変換が存在することを、次の2通りで示せ。(a) <InlineMath math="E" /> が弧状連結かつ局所弧状連結である被覆写像 <InlineMath math="p : E \to X" /> と <InlineMath math="e_0, e_1 \in p^{-1}(x_0)" /> について、<InlineMath math="e_0" /> を <InlineMath math="e_1" /> に送る被覆変換が存在するための必要十分条件は <InlineMath math="p_*\pi_1(E, e_0) = p_*\pi_1(E, e_1)" /> である、という判定法を使う（Theorem 7.1-1）。(b) 被覆変換を具体的に構成する。</p>
                     <ExerciseSolution>
-                        <p>条件の確認：<InlineMath math="S^n" /> は単連結であるから、<InlineMath math="p_*\pi_1(S^n, e_0) = p_*\pi_1(S^n, e_1) = 1" /> で、一致する。したがって存在する。</p>
+                        <p>条件の確認：<InlineMath math="S^n" />（<InlineMath math="n\ge2" />）は弧状連結かつ局所弧状連結で、単連結であるから、<InlineMath math="p_*\pi_1(S^n, e_0) = p_*\pi_1(S^n, e_1) = 1" /> で、一致する。したがって存在する。</p>
                         <p className="mt-4">具体的な構成：<InlineMath math="\varphi(x) = -x" /> は、同相写像で、<InlineMath math="p(-x) = p(x)" /> であるから被覆変換で、<InlineMath math="\varphi(e_0) = -e_0 = e_1" /> を満たす。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

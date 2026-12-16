@@ -41,7 +41,7 @@ export default function UniformlyMostPowerful() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\theta_1 < \theta_2" /> とし、<InlineMath math="A = \{ p_{\theta_2} > p_{\theta_1} \}" />、<InlineMath math="B = \{ p_{\theta_2} < p_{\theta_1} \}" /> とする。比が <InlineMath math="1" /> を超える点の <InlineMath math="T" /> は、<InlineMath math="1" /> 未満の点の <InlineMath math="T" /> より大きい。よって <InlineMath math="b = \sup_B \psi(T)" /> は <InlineMath math="a = \inf_A \psi(T)" /> 以下である。2つの密度の積分はともに <InlineMath math="1" /> だから、次が成り立つ。</p>
+                <p><InlineMath math="\theta_1 < \theta_2" /> とし、<InlineMath math="A = \{ p_{\theta_2} > p_{\theta_1} \}" />、<InlineMath math="B = \{ p_{\theta_2} < p_{\theta_1} \}" /> とする。比が <InlineMath math="1" /> を超える点の <InlineMath math="T" /> は、<InlineMath math="1" /> 未満の点の <InlineMath math="T" /> より大きい。よって <InlineMath math="\displaystyle b = \sup_B \psi(T)" /> は <InlineMath math="\displaystyle a = \inf_A \psi(T)" /> 以下である。2つの密度の積分はともに <InlineMath math="1" /> だから、次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} & E_{\theta_2} \psi - E_{\theta_1} \psi \\ &\geq (a - b) \int_A (p_{\theta_2} - p_{\theta_1}) \, d\nu \geq 0 \end{aligned}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

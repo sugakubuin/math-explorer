@@ -27,7 +27,7 @@ export default function GeneralSolutionOfOrderN() {
             <ContentBox type="proof" title="Proof">
                 <p>根の重複度の合計は <InlineMath math="n" /> なので、<InlineMath math="m_1 + \cdots + m_r + 2(n_1 + \cdots + n_s) = n" /> であり、関数はちょうど <InlineMath math="n" /> 個ある。Theorem 4.2-1 と Theorem 4.3-2 より、どれも解である。</p>
                 <p className="mt-2">一次独立性を示す。実数 <InlineMath math="c_{jk}" />、<InlineMath math="a_{lk}" />、<InlineMath math="b_{lk}" /> について</p>
-                <BlockMath math="\sum_{j,k}c_{jk}x^ke^{\lambda_jx} + \sum_{l,k}x^ke^{\alpha_lx}\bigl(a_{lk}\cos\beta_lx + b_{lk}\sin\beta_lx\bigr) = 0" />
+                <BlockMath math="\begin{aligned} &\sum_{j,k}c_{jk}x^ke^{\lambda_jx} \\ &\quad + \sum_{l,k}x^ke^{\alpha_lx}\bigl(a_{lk}\cos\beta_lx + b_{lk}\sin\beta_lx\bigr) \\ &\quad = 0 \end{aligned}" />
                 <p className="mt-2">とする。<InlineMath math="\cos\theta = (e^{i\theta} + e^{-i\theta})/2" />、<InlineMath math="\sin\theta = (e^{i\theta} - e^{-i\theta})/(2i)" /> を使うと</p>
                 <BlockMath math="\begin{aligned} e^{\alpha x}(a\cos\beta x + b\sin\beta x) &= \frac{a - ib}{2}e^{(\alpha + i\beta)x} \\ &\quad + \frac{a + ib}{2}e^{(\alpha - i\beta)x} \end{aligned}" />
                 <p className="mt-2">と書けるので、関係式は、相異なる複素数 <InlineMath math="\lambda_j" />、<InlineMath math="\alpha_l \pm i\beta_l" /> と複素数係数の多項式による <InlineMath math="\displaystyle \sum_\mu P_\mu(x)e^{\mu x} = 0" /> の形になる。Theorem 4.2-2 の証明の主張は、§4.3 で述べたとおり複素数の指数と複素数係数の多項式に対しても成り立つ（<InlineMath math="|e^{\mu x}| = e^{(\operatorname{Re}\mu)x} \neq 0" /> であることにも注意する）。よってすべての <InlineMath math="P_\mu" /> は 0 である。</p>
@@ -93,6 +93,11 @@ export default function GeneralSolutionOfOrderN() {
                 <p>おもりに外から周期的な力 <InlineMath math="F\cos\Omega x" /> が加わると、方程式は非斉次方程式 <InlineMath math="y'' + 2\gamma y' + \omega_0^2y = F\cos\Omega x" /> になります。特に抵抗がなく（<InlineMath math="\gamma = 0" />）、外力の角振動数 <InlineMath math="\Omega" /> が固有の角振動数 <InlineMath math="\omega_0" /> に一致すると、振幅が時間に比例して増え続ける共鳴が起こります。非斉次方程式の特殊解の求め方と共鳴の計算は、§5.1 で扱います。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「<InlineMath math="n" />階方程式の一般解の構造」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「コーシー＝オイラー方程式」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

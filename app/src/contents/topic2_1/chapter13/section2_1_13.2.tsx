@@ -119,10 +119,15 @@ export default function NormalMatrixUnitaryDiagonalization() {
 
 
             <ContentBox type="remark" title="正規行列に対するスペクトル分解の効用">
-                <p>スペクトル分解を用いると、正規行列の随伴、べき乗、関数がすべて固有値に対する対応する演算に帰着される。例えば、随伴は固有値を複素共役にとることに、<InlineMath math="m" /> 乗は固有値を <InlineMath math="m" /> 乗することに対応する。この考え方は次節の行列関数の定義につながる。</p>
+                <p>スペクトル分解を用いると、正規行列の随伴、べき乗、関数は、どれも固有値に対する同じ演算に帰着されます。例えば、随伴をとることは固有値の複素共役をとることに、<InlineMath math="m" /> 乗することは固有値を <InlineMath math="m" /> 乗することに対応します。この考え方が、次節の行列関数の定義につながります。</p>
             </ContentBox>
 
 
+
+
+            <p className="leading-relaxed">
+                この節では「正規行列のユニタリ対角化」を学びました。大切な点を次に整理します。続く §13.3 では「行列関数の定義と計算」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§13.2 のまとめ">

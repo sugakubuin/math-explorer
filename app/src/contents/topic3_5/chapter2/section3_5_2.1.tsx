@@ -18,7 +18,7 @@ export default function MatrixExponentialDefinitionsAndProperties() {
             <p className="leading-relaxed">行列の冪は何度でも計算できるので、級数の各項には意味があります。問題は、無限に足し合わせた結果が定まるかどうかです。ノルムによる評価を使うと、数の指数関数の収束に帰着できます。</p>
 
             <p className="leading-relaxed">
-                指数関数のテイラー級数 <InlineMath math="e^a = \sum a^n/n!" /> で、<InlineMath math="a" /> を行列に置き換えます。級数の収束を論じるために、行列のノルムとして作用素ノルム <InlineMath math="\|A\| = \sup_{|x|=1}|Ax|" /> を使います。これは <InlineMath math="\|AB\| \le \|A\|\|B\|" /> を満たすので、<InlineMath math="\|A^n\| \le \|A\|^n" /> です。
+                指数関数のテイラー級数 <InlineMath math="e^a = \sum a^n/n!" /> で、<InlineMath math="a" /> を行列に置き換えます。級数の収束を論じるために、行列のノルムとして作用素ノルム <InlineMath math="\displaystyle \|A\| = \sup_{|x|=1}|Ax|" /> を使います。これは <InlineMath math="\|AB\| \le \|A\|\|B\|" /> を満たすので、<InlineMath math="\|A^n\| \le \|A\|^n" /> です。
             </p>
 
             <ContentBox type="definition" title="Definition 2.1-1 (行列指数関数)">
@@ -116,6 +116,11 @@ export default function MatrixExponentialDefinitionsAndProperties() {
             <ContentBox type="remark" title="スカラーとの類比">
                 <p><InlineMath math="x' = \lambda x" /> の解 <InlineMath math="e^{\lambda t}x_0" /> と <InlineMath math="x' = Ax" /> の解 <InlineMath math="e^{At}x_0" /> は同じ形をしています。違いは、行列の積が可換でないことだけです。そのため指数法則は可換な行列の組でしか使えず、<InlineMath math="A(t)" /> が時間に依存する方程式 <InlineMath math="x' = A(t)x" /> の解は、一般には <InlineMath math="\displaystyle \exp\int_0^tA(s)\,ds" /> になりません。<InlineMath math="e^{At}" /> を具体的に計算する方法は、§2.2 で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「行列指数関数<InlineMath math="e^{At}" />の定義と基本性質」を学びました。大切な点を次に整理します。続く §2.2 では「ジョルダン標準形による<InlineMath math="e^{At}" />の計算」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

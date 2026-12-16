@@ -78,7 +78,7 @@ export default function SymmetricSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">グラスマン多様体</h2>
-            <p className="leading-relaxed">球面と双曲空間の他に、グラスマン多様体が、重要な例です。<InlineMath math="\mathbb{R}^n" /> の <InlineMath math="k" /> 次元部分空間全体を、それへの直交射影行列と同一視して、実対称行列の空間 <InlineMath math="\mathrm{Sym}_n" />（内積 <InlineMath math="\langle X,Y\rangle = \mathrm{tr}(XY)" />）の部分集合として扱います。</p>
+            <p className="leading-relaxed">球面と双曲空間の他に、グラスマン多様体が、重要な例です。<InlineMath math="\mathbb{R}^n" /> の <InlineMath math="k" /> 次元部分空間全体を、それへの直交射影行列と同一視して、実対称行列の空間 <InlineMath math="\mathrm{Sym}_n" />（内積 <InlineMath math="\langle X,Y\rangle = \mathrm{tr}(XY)" />）の部分集合として扱います。ここでの <InlineMath math="\mathrm{Sym}_n" /> は <InlineMath math="n" /> 次の実対称行列全体のなすベクトル空間で、位相幾何学などで使う対称群 <InlineMath math="\mathrm{Sym}(W)" /> とは別のものです。</p>
 
             <ContentBox type="proposition" title="Proposition 6.4-1 (グラスマン多様体は対称空間)">
                 <p><InlineMath math="\mathrm{Gr}_k(\mathbb{R}^n) = \{P \in \mathrm{Sym}_n : P^2 = P,\ \mathrm{tr}\,P = k\}" /> は、<InlineMath math="O(n)" /> の共役 <InlineMath math="P \mapsto APA^{-1}" /> による軌道で、<InlineMath math="\mathrm{Sym}_n" /> のコンパクトな部分多様体である。誘導計量について、<InlineMath math="\mathrm{Gr}_k(\mathbb{R}^n)" /> は対称空間である。</p>

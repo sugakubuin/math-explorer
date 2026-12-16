@@ -29,7 +29,7 @@ export default function OperationsOnIndependentRandomVariables() {
                 <p>(i) 単純確率変数の場合。<InlineMath math="\displaystyle X = \sum_i a_i 1_{A_i}" />、<InlineMath math="\displaystyle Y = \sum_j b_j 1_{B_j}" /> で、<InlineMath math="A_i = \{X = a_i\} \in \sigma(X)" />、<InlineMath math="B_j = \{Y = b_j\} \in \sigma(Y)" /> とする。独立性より <InlineMath math="P(A_i \cap B_j) = P(A_i)P(B_j)" /> なので</p>
                 <BlockMath math="\begin{aligned} E[XY] &= \sum_{i,j} a_i b_j P(A_i \cap B_j) \\ &= \sum_i a_i P(A_i) \sum_j b_j P(B_j) = E[X]E[Y] \end{aligned}" />
                 <p>である。</p>
-                <p>(ii) 非負の場合。3-3 Theorem 2.3-1 の近似関数 <InlineMath math="\varphi_n" />（非負ボレル可測で値が有限個、<InlineMath math="\varphi_n(x) \uparrow x" />）を使い、<InlineMath math="X_n = \varphi_n(X)" />、<InlineMath math="Y_n = \varphi_n(Y)" /> とおく。Proposition 4.2-2 より <InlineMath math="X_n" /> と <InlineMath math="Y_n" /> は独立な単純確率変数で、<InlineMath math="X_n \uparrow X" />、<InlineMath math="Y_n \uparrow Y" />、<InlineMath math="X_n Y_n \uparrow XY" /> である。(i) と単調収束定理（Theorem 3.2-2）より</p>
+                <p>(ii) 非負の場合。3-3 測度論 の Theorem 2.3-1 の近似関数 <InlineMath math="\varphi_n" />（非負ボレル可測で値が有限個、<InlineMath math="\varphi_n(x) \uparrow x" />）を使い、<InlineMath math="X_n = \varphi_n(X)" />、<InlineMath math="Y_n = \varphi_n(Y)" /> とおく。Proposition 4.2-2 より <InlineMath math="X_n" /> と <InlineMath math="Y_n" /> は独立な単純確率変数で、<InlineMath math="X_n \uparrow X" />、<InlineMath math="Y_n \uparrow Y" />、<InlineMath math="X_n Y_n \uparrow XY" /> である。(i) と単調収束定理（Theorem 3.2-2）より</p>
                 <BlockMath math="E[XY] = \lim_{n \to \infty} E[X_n]E[Y_n] = E[X]E[Y]" />
                 <p>となる。</p>
                 <p>(iii) 一般の場合。<InlineMath math="|X|" /> と <InlineMath math="|Y|" /> は独立（Proposition 4.2-2）なので、(ii) より <InlineMath math="E|XY| = E|X|\,E|Y| < \infty" /> であり、<InlineMath math="XY" /> は可積分である。<InlineMath math="X^\pm" /> と <InlineMath math="Y^\pm" /> も独立なので</p>
@@ -120,7 +120,7 @@ export default function OperationsOnIndependentRandomVariables() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>Corollary 4.2-2 (2) より <InlineMath math="(X, Y)" /> は結合密度 <InlineMath math="f_X(x)f_Y(y)" /> をもつ。トネリの定理（3-3 Theorem 5.3-1）で <InlineMath math="x" /> から先に積分し、内側で <InlineMath math="x = u - y" /> と置換すると</p>
+                <p>Corollary 4.2-2 (2) より <InlineMath math="(X, Y)" /> は結合密度 <InlineMath math="f_X(x)f_Y(y)" /> をもつ。トネリの定理（3-3 測度論 の Theorem 5.3-1）で <InlineMath math="x" /> から先に積分し、内側で <InlineMath math="x = u - y" /> と置換すると</p>
                 <BlockMath math="\begin{aligned} P(X + Y \le z) &= \int_{-\infty}^{\infty} f_Y(y) \int_{-\infty}^{z - y} f_X(x)\,dx\,dy \\ &= \int_{-\infty}^{\infty} f_Y(y) \int_{-\infty}^{z} f_X(u - y)\,du\,dy \\ &= \int_{-\infty}^{z} \Big(\int_{-\infty}^{\infty} f_X(u - y)f_Y(y)\,dy\Big) du \end{aligned}" />
                 <p>となる。最後の等号でも、被積分関数が非負なのでトネリの定理により積分順序を交換した。これは <InlineMath math="f_X * f_Y" /> が <InlineMath math="X + Y" /> の分布関数の密度であることを示している（Definition 2.4-1）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -170,6 +170,11 @@ export default function OperationsOnIndependentRandomVariables() {
             <ContentBox type="remark" title="母関数は畳み込みを積に変える">
                 <p><InlineMath math="X, Y" /> が独立なら、<InlineMath math="e^{tX}" /> と <InlineMath math="e^{tY}" /> も独立なので（Proposition 4.2-2）、Theorem 4.3-1 の非負の場合より <InlineMath math="M_{X+Y}(t) = M_X(t)M_Y(t)" /> です。つまり、畳み込みという積分が、モーメント母関数（Definition 3.4-2）の世界では単なる積になります。たとえば <InlineMath math="\mathrm{Po}(\lambda)" /> のモーメント母関数 <InlineMath math="e^{\lambda(e^t - 1)}" /> の積から再生性が読み取れます。ただし、母関数から分布を決めるには一意性の定理が必要です。第 7 章では、常に存在する特性関数を使ってこの方法を厳密にします（§7.3）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「独立確率変数の演算」を学びました。大切な点を次に整理します。続く §4.4 では「無相関と独立の違い」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

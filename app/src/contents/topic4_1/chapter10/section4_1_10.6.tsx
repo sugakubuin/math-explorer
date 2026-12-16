@@ -60,7 +60,7 @@ export default function UnboundedOperatorsBasics() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="C_c(\mathbb{R})" /> は <InlineMath math="L^2(\mathbb{R})" /> で稠密であり（3-3 測度論 Theorem 4.5-2）、両端の近くで <InlineMath math="0" /> になる連続な切り落とし関数を掛ければ、台が <InlineMath math="(0,1)" /> に含まれる連続関数 <InlineMath math="h" /> で近似できる。次に <InlineMath math="\rho(t) = c\,e^{-1/(1-t^2)}" />（<InlineMath math="|t| < 1" />、他では <InlineMath math="0" />）を積分が <InlineMath math="1" /> になるようにとり、<InlineMath math="\rho_\varepsilon(t) = \rho(t/\varepsilon)/\varepsilon" /> とする。</p>
+                <p><InlineMath math="C_c(\mathbb{R})" /> は <InlineMath math="L^2(\mathbb{R})" /> で稠密であり（3-3 測度論 の Theorem 4.5-2）、両端の近くで <InlineMath math="0" /> になる連続な切り落とし関数を掛ければ、台が <InlineMath math="(0,1)" /> に含まれる連続関数 <InlineMath math="h" /> で近似できる。次に <InlineMath math="\rho(t) = c\,e^{-1/(1-t^2)}" />（<InlineMath math="|t| < 1" />、他では <InlineMath math="0" />）を積分が <InlineMath math="1" /> になるようにとり、<InlineMath math="\rho_\varepsilon(t) = \rho(t/\varepsilon)/\varepsilon" /> とする。</p>
                 <BlockMath math="h_\varepsilon(x) = \int h(y)\,\rho_\varepsilon(x-y)\,dy" />
                 <p>は積分記号下の微分により滑らかで、<InlineMath math="\varepsilon" /> が小さければ台は <InlineMath math="(0,1)" /> に含まれる。<InlineMath math="h" /> の一様連続性より <InlineMath math="h_\varepsilon \to h" /> は一様収束である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -76,7 +76,7 @@ export default function UnboundedOperatorsBasics() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\displaystyle W(x) = \int_0^x w" /> は絶対連続で <InlineMath math="W' = w" /> である（3-3 測度論 Theorem 6.4-2）。部分積分により、<InlineMath math="v = u - W" /> はすべての <InlineMath math="\varphi" /> で <InlineMath math="\displaystyle \int v\varphi' = 0" /> を満たす。積分が <InlineMath math="1" /> の <InlineMath math="\eta \in C_c^\infty(0,1)" /> を固定すると、<InlineMath math="\varphi - (\int \varphi)\eta" /> は積分が <InlineMath math="0" /> なので、ある <InlineMath math="C_c^\infty(0,1)" /> の関数の導関数である。よって <InlineMath math="c = \int v\eta" /> とすれば、<InlineMath math="\displaystyle \int (v - c)\varphi = 0" /> がすべての <InlineMath math="\varphi" /> で成り立つ。Lemma 10.6-1 より <InlineMath math="v = c" />（a.e.）であり、<InlineMath math="u = c + W" /> となる。</p>
+                <p><InlineMath math="\displaystyle W(x) = \int_0^x w" /> は絶対連続で <InlineMath math="W' = w" /> である（3-3 測度論 の Theorem 6.4-2）。部分積分により、<InlineMath math="v = u - W" /> はすべての <InlineMath math="\varphi" /> で <InlineMath math="\displaystyle \int v\varphi' = 0" /> を満たす。積分が <InlineMath math="1" /> の <InlineMath math="\eta \in C_c^\infty(0,1)" /> を固定すると、<InlineMath math="\varphi - (\int \varphi)\eta" /> は積分が <InlineMath math="0" /> なので、ある <InlineMath math="C_c^\infty(0,1)" /> の関数の導関数である。よって <InlineMath math="c = \int v\eta" /> とすれば、<InlineMath math="\displaystyle \int (v - c)\varphi = 0" /> がすべての <InlineMath math="\varphi" /> で成り立つ。Lemma 10.6-1 より <InlineMath math="v = c" />（a.e.）であり、<InlineMath math="u = c + W" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

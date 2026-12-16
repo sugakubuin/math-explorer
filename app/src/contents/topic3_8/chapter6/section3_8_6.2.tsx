@@ -89,6 +89,11 @@ export default function JordanHolder() {
                 <p><InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> と <InlineMath math="V_4" /> の組成因子はどちらも <InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> 2 個であり、<InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> と <InlineMath math="S_3" /> の組成因子はどちらも <InlineMath math="\mathbb{Z}/2\mathbb{Z}" /> と <InlineMath math="\mathbb{Z}/3\mathbb{Z}" /> です。組成因子が同じでも群は同型とは限りません。有限群を理解するという問題は、(1) 組成因子になりうる有限単純群をすべて求めること（§3.4 の Remark で触れた有限単純群の分類）と、(2) 与えられた単純群から組み立てられる群をすべて求めること（§4.4 の拡大問題）の 2 段階に分かれます。後者は前者以上に難しく、一般的な答えは知られていません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ジョルダン＝ヘルダーの定理」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「可解群の性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ジョルダン＝ヘルダーの定理：有限群の 2 つの組成列は長さが等しく、組成因子は並べ替えと同型を除いて一致する。</li>

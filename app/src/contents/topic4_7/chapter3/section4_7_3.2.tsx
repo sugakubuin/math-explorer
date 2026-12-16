@@ -57,7 +57,7 @@ export default function VariationalCharacterization() {
 
             <ContentBox type="proof" title="Proof">
                 <p>各小区間では <InlineMath math="H" /> が滑らかなので、積分記号の下で微分できる。計量的の性質と Lemma 3.2-1 より</p>
-                <BlockMath math="\frac{d}{ds}E(c_s) = \int_a^bg\bigl(D_s\partial_tH,\partial_tH\bigr)dt = \int_a^bg\bigl(D_t\partial_sH,\partial_tH\bigr)dt" />
+                <BlockMath math="\begin{aligned} \frac{d}{ds}E(c_s) &= \int_a^bg\bigl(D_s\partial_tH,\partial_tH\bigr)dt \\ &= \int_a^bg\bigl(D_t\partial_sH,\partial_tH\bigr)dt \end{aligned}" />
                 <p>である。<InlineMath math="s = 0" /> で、被積分関数は <InlineMath math="g(D_tV,\gamma') = \frac{d}{dt}g(V,\gamma') - g(V,D_t\gamma')" /> と書ける。各小区間 <InlineMath math="[t_{i-1},t_i]" /> で積分すると、<InlineMath math="g(V,\gamma')" /> の端点での値の差と <InlineMath math="-\int g(V,D_t\gamma')" /> が現れる。<InlineMath math="V" /> は連続なので、内部の分点 <InlineMath math="t_i" /> では、左の小区間から <InlineMath math="+g(V(t_i),\gamma'(t_i^-))" />、右の小区間から <InlineMath math="-g(V(t_i),\gamma'(t_i^+))" /> が出る。これらを足し合わせると、公式になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -156,7 +156,7 @@ export default function VariationalCharacterization() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>4-6 多様体論の Theorem 5.4-2 より <InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])" /> である。計量的の条件で <InlineMath math="X\,g(Y,Z) = g(\nabla_XY,Z) + g(Y,\nabla_XZ)" /> と書き、ねじれなしより <InlineMath math="[X,Y] = \nabla_XY - \nabla_YX" />、<InlineMath math="[X,Z] = \nabla_XZ - \nabla_ZX" /> を代入すると、<InlineMath math="g(\nabla_XY,Z)" /> と <InlineMath math="g(Y,\nabla_XZ)" /> が打ち消し合い、公式を得る。<InlineMath math="Z = Y" />、<InlineMath math="\mathcal{L}_Xg = 0" /> とすると後半を得る。</p>
+                <p>4-6 多様体論 の Theorem 5.4-2 より <InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])" /> である。計量的の条件で <InlineMath math="X\,g(Y,Z) = g(\nabla_XY,Z) + g(Y,\nabla_XZ)" /> と書き、ねじれなしより <InlineMath math="[X,Y] = \nabla_XY - \nabla_YX" />、<InlineMath math="[X,Z] = \nabla_XZ - \nabla_ZX" /> を代入すると、<InlineMath math="g(\nabla_XY,Z)" /> と <InlineMath math="g(Y,\nabla_XZ)" /> が打ち消し合い、公式を得る。<InlineMath math="Z = Y" />、<InlineMath math="\mathcal{L}_Xg = 0" /> とすると後半を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

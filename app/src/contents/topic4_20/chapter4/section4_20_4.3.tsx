@@ -17,7 +17,7 @@ export default function AdmissibilityMinimax() {
             <h2 className="text-2xl font-bold mt-8 mb-6">許容性</h2>
 
             <ContentBox type="definition" title="Definition 4.3-1 (許容性とミニマックス性)">
-                <p>すべての <InlineMath math="\theta" /> で <InlineMath math="R(\theta, \delta') \leq R(\theta, \delta)" /> で、ある <InlineMath math="\theta" /> で不等号が真に成り立つとき、<InlineMath math="\delta'" /> は <InlineMath math="\delta" /> を<b>優越する</b>という。優越する決定関数がない <InlineMath math="\delta" /> を<b>許容的</b>という。また <InlineMath math="\sup_\theta R(\theta, \delta)" /> を最小にする <InlineMath math="\delta" /> を<b>ミニマックス</b>であるという。</p>
+                <p>すべての <InlineMath math="\theta" /> で <InlineMath math="R(\theta, \delta') \leq R(\theta, \delta)" /> で、ある <InlineMath math="\theta" /> で不等号が真に成り立つとき、<InlineMath math="\delta'" /> は <InlineMath math="\delta" /> を<b>優越する</b>という。優越する決定関数がない <InlineMath math="\delta" /> を<b>許容的</b>という。また <InlineMath math="\displaystyle \sup_\theta R(\theta, \delta)" /> を最小にする <InlineMath math="\delta" /> を<b>ミニマックス</b>であるという。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.3-1 (定数の推定量)">
@@ -44,11 +44,11 @@ export default function AdmissibilityMinimax() {
             <p className="leading-relaxed">ベイズリスクは最悪のリスクを超えません。このことから、ミニマックス性の判定法が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 4.3-2 (ミニマックス性の判定)">
-                <p>事前分布の列 <InlineMath math="\pi_m" /> の最小ベイズリスク <InlineMath math="r_m" /> が <InlineMath math="r_m \to r" /> で、決定関数 <InlineMath math="\delta" /> が <InlineMath math="\sup_\theta R(\theta, \delta) \leq r" /> を満たすならば、<InlineMath math="\delta" /> はミニマックスである。</p>
+                <p>事前分布の列 <InlineMath math="\pi_m" /> の最小ベイズリスク <InlineMath math="r_m" /> が <InlineMath math="r_m \to r" /> で、決定関数 <InlineMath math="\delta" /> が <InlineMath math="\displaystyle \sup_\theta R(\theta, \delta) \leq r" /> を満たすならば、<InlineMath math="\delta" /> はミニマックスである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>任意の <InlineMath math="\delta'" /> について、<InlineMath math="\sup_\theta R(\theta, \delta') \geq r(\pi_m, \delta') \geq r_m" /> である。<InlineMath math="m \to \infty" /> として <InlineMath math="\sup_\theta R(\theta, \delta') \geq r" /> を得る。</p>
+                <p>任意の <InlineMath math="\delta'" /> について、<InlineMath math="\displaystyle \sup_\theta R(\theta, \delta') \geq r(\pi_m, \delta') \geq r_m" /> である。<InlineMath math="m \to \infty" /> として <InlineMath math="\displaystyle \sup_\theta R(\theta, \delta') \geq r" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

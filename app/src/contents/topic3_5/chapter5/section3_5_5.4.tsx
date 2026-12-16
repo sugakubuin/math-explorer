@@ -131,6 +131,11 @@ export default function EigenfunctionExpansionCompleteness() {
                 <p>完全性定理がなければ、固有関数展開で表せない初期値や右辺が存在するかもしれず、分離変数法で得た解が一般解である保証がありません。完全性は、熱方程式（§7.4）や波動方程式（§6.3）の解がすべて固有関数展開で表せることを保証します。Lemma 5.4-1 は行列の対角化を無限次元に拡張したもので、量子力学の数学的基礎でもあります。より一般のコンパクト作用素の理論は、関数解析で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「固有関数展開と完全性」の内容を、次にまとめます。次の第6章では「波動方程式」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>固有関数展開の係数は <InlineMath math="c_n = \langle f, \phi_n\rangle_w/\|\phi_n\|_w^2" /> で、部分和は <InlineMath math="L^2_w" /> の意味の最良近似である。</li>

@@ -123,6 +123,11 @@ export default function PlancherelTheoremSection() {
                 <p>信号 <InlineMath math="f(t)" /> の2乗積分 <InlineMath math="\int|f(t)|^2dt" /> は、物理的には信号の総エネルギーを表します。プランシュレルの定理は、このエネルギーが周波数ごとのエネルギー密度 <InlineMath math="|\hat{f}(\xi)|^2/(2\pi)" /> の積分に等しいことを述べています。<InlineMath math="|\hat{f}(\xi)|^2" /> をパワースペクトルと呼び、どの周波数にエネルギーが集中しているかを表します。フーリエ級数のパーセバルの等式（Theorem 1.3-2）の連続版にあたります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「プランシュレルの定理」を学びました。大切な点を次に整理します。続く §3.5 では「代表的な関数のフーリエ変換」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="f \in L^1 \cap L^2" /> なら <InlineMath math="\|\hat{f}\|_2^2 = 2\pi\|f\|_2^2" /> である。証明には自己相関 <InlineMath math="f * \tilde{f}" /> の変換が <InlineMath math="|\hat{f}|^2" /> になることを使う。</li>

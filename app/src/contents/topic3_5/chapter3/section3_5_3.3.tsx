@@ -134,6 +134,11 @@ export default function LyapunovFunctionMethod() {
                 <p>力学系ではエネルギーが、化学反応や生態系では相対エントロピーに似た関数がリャプノフ関数の候補になります。一般的な構成法はありませんが、線形系では Theorem 3.3-2 の証明のように、リャプノフ方程式 <InlineMath math="A^TP + PA = -Q" />（<InlineMath math="Q" /> は正定値）を解けば系統的に得られます。この方程式は制御系の設計で基本的な役割を果たします（制御理論で扱います）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「リャプノフ関数法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「ポアンカレ＝ベンディクソンの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>平衡点で最小となり、解に沿って増えない関数（リャプノフ関数）があれば、平衡点は安定である。</li>

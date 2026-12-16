@@ -119,6 +119,11 @@ export default function LocalGaussBonnetTheorem() {
                 <p>この定理は、ガウス曲率の積分という、内的な量が、境界の曲線だけの情報（測地曲率と外角）で、決まることを意味します。平面では <InlineMath math="K = 0" /> で、閉曲線の回転数の定理に、帰着します。球面や擬球面では、測地三角形の内角の和が、<InlineMath math="\pi" /> からずれる量で、ガウス曲率が測定できます。ガウスは、実際に、3 つの山頂を結ぶ大きな三角形の内角を測量し、空間の曲がりを検出しようとしたと伝えられます。次の節では、閉曲面全体を、三角形に分割して、この定理を足し合わせ、曲面の位相を決める量（オイラー標数）との関係を導きます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「局所版ガウス＝ボンネの定理」の内容を、次にまとめます。続く §7.3 では「大域版ガウス＝ボンネの定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>単純領域の境界の頂点での外角 <InlineMath math="\theta_i = \pi - \phi_i" /> を定義した（Definition 7.2-1）。</li>

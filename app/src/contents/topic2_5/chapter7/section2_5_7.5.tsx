@@ -51,15 +51,15 @@ export default function HeineBorelTheorem() {
 
             <ContentBox type="example" title="Example 7.5-2 (有界だが閉でない例)">
                 <p>
-                    <InlineMath math="\mathbb{R}" /> において、開区間 <InlineMath math="(0, 1)" /> は有界ですが、閉集合ではありません。
-                    §7.1 で見た通り、これはコンパクトではありません。
+                    <InlineMath math="\mathbb{R}" /> において、開区間 <InlineMath math="(0, 1)" /> は有界であるが、閉集合ではない。
+                    §7.1 で見た通り、これはコンパクトではない。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.5-3 (閉だが有界でない例)">
                 <p>
-                    <InlineMath math="\mathbb{R}" /> において、半開区間 <InlineMath math="[0, \infty)" /> は閉集合ですが、有界ではありません。
-                    開被覆 <InlineMath math="\{(-1, n)\}_{n=1, 2, \dots}" /> を考えると、どのような有限個を選んでも全体を覆うことはできず、コンパクトではありません。
+                    <InlineMath math="\mathbb{R}" /> において、半開区間 <InlineMath math="[0, \infty)" /> は閉集合であるが、有界ではない。
+                    開被覆 <InlineMath math="\{(-1, n)\}_{n=1, 2, \dots}" /> を考えると、どのような有限個を選んでも全体を覆うことはできず、コンパクトではない。
                 </p>
             </ContentBox>
 
@@ -79,6 +79,11 @@ export default function HeineBorelTheorem() {
             <ContentBox type="remark" title="一般の距離空間での注意">
                 <p>ハイネ＝ボレルの定理は、一般の距離空間では必ずしも成り立ちません。「コンパクト <InlineMath math="\implies" /> 有界かつ閉」は常に成り立ちますが、逆の「有界閉 <InlineMath math="\implies" /> コンパクト」は、無限次元の空間では一般に成立しません。たとえば、数列空間 <InlineMath math="\ell^2" /> の閉単位球は有界閉集合ですが、標準基底 <InlineMath math="e_1, e_2, \dots" /> は互いの距離が <InlineMath math="\sqrt{2}" /> であり、収束部分列をもたないので、コンパクトではありません（§7.6）。ハイネ＝ボレルの定理は、ユークリッド空間（有限次元空間）に特有の性質であることを意識しておく必要があります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ハイネ＝ボレルの定理」について見てきました。最後に、要点をまとめておきます。次の §7.6 では「逐次コンパクト性」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.5 のまとめ">

@@ -135,6 +135,11 @@ export default function CurvatureAndPrincipalNormal() {
                 <p>曲率が 0 になる点では <InlineMath math="T' = 0" /> で、主法線ベクトルは定義できません。本章では、特に断らない限り、<InlineMath math="\kappa > 0" /> である曲線を扱います。なお、平面曲線では、<InlineMath math="T" /> を反時計回りに <InlineMath math="90^\circ" /> 回転したベクトルを法線にとることで、曲がる向きまで含めた符号つき曲率が定義でき、変曲点では符号が変わります。また、曲率 <InlineMath math="\kappa > 0" /> の点で、主法線方向に距離 <InlineMath math="1/\kappa" /> だけ進んだ点を中心とする円を、接触円といい、曲線を局所的に最もよく近似する円です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「曲率と主法線ベクトル」を学びました。大切な点を次に整理します。続く §1.3 では「捩率と従法線ベクトル」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲率は単位接ベクトルの変化率 <InlineMath math="\kappa = |T'|" /> で、<InlineMath math="T' \perp T" /> である（Definition 1.2-1、Proposition 1.2-1）。</li>

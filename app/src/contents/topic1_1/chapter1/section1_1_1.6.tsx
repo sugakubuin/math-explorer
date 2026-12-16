@@ -74,8 +74,7 @@ export default function LinesAndPlanes() {
                 <Fig1_6_2 />
             </Figure>
 
-            <p className="leading-relaxed">具体的な点と平面で、距離を計算します。</p>
-            <p className="leading-relaxed">証明に現れた点 <InlineMath math="\mathbf{h}" /> は、<InlineMath math="\mathbf{q}" /> から平面に下ろした垂線の足です。</p>
+            <p className="leading-relaxed">証明に現れた点 <InlineMath math="\mathbf{h}" /> は、<InlineMath math="\mathbf{q}" /> から平面に下ろした垂線の足です。具体的な点と平面で、距離と垂線の足を計算します。</p>
 
             <ContentBox type="example" title="Example 1.6-3 (距離と垂線の足)">
                 <p>平面 <InlineMath math="6x + 3y + 2z = 6" /> と原点を考える。<InlineMath math="\|\mathbf{n}\| = \sqrt{36 + 9 + 4} = 7" /> なので、距離は <InlineMath math="6/7" /> である。<InlineMath math="s = -6/49" /> より、垂線の足は <InlineMath math="(36/49, 18/49, 12/49)" /> である。</p>
@@ -85,8 +84,6 @@ export default function LinesAndPlanes() {
             <ContentBox type="remark" title="連立1次方程式との関係">
                 <p>空間の1次方程式は1枚の平面を表します。したがって、3元の連立1次方程式を解くことは、何枚かの平面の共通部分を求めることです。共通部分が1点になるか、直線になるか、空になるかは、Chapter 3 で学ぶ解の個数の分類に対応します。</p>
             </ContentBox>
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
-
             <p className="leading-relaxed">直線はパラメータを使う形で、平面は1本の方程式で表すと扱いやすいことがわかりました。パラメータ表示は図形の点を作り出すのに向き、方程式は与えられた点が図形上にあるかを調べるのに向いています。この2つの見方は、連立1次方程式の解集合を記述するときにも現れます。</p>
 
             <ContentBox type="note" title="§1.6 のまとめ">

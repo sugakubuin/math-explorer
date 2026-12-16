@@ -39,7 +39,7 @@ export default function EulerFormula() {
 
             <p className="leading-relaxed">公式から、面の個数は埋め込みの仕方によらないことが分かります。<InlineMath math="F = E - V + 2" /> だからです。描き方を変えると個々の面の形は変わりますが、枚数は変わりません。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (成分が複数の場合)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (成分が複数の場合)">
                 <p><InlineMath math="c" /> 個の連結成分を持つ平面グラフでは、次が成り立つ。</p>
                 <BlockMath math="V - E + F = 1 + c" />
             </ContentBox>

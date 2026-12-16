@@ -15,7 +15,7 @@ export default function Exercises4_9_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={2}>
-                    <p>球面 <InlineMath math="S^4" />、トーラス <InlineMath math="T^2" />、実射影平面 <InlineMath math="\mathbb{R}P^2" /> の、ホモロジーによるオイラー標数を求めよ。ただし、ホモロジー群は、Theorem 3.5-3、Proposition 2.4-4、Proposition 2.4-5 を用いてよい。</p>
+                    <p>球面 <InlineMath math="S^4" />、トーラス <InlineMath math="T^2" />、実射影平面 <InlineMath math="\mathbb{R}P^2" /> の、ホモロジーによるオイラー標数を求めよ。ただし、ホモロジー群は次を用いてよい（Theorem 3.5-3、Proposition 2.4-4、Proposition 2.4-5）。<InlineMath math="H_0(S^4) \cong H_4(S^4) \cong \mathbb{Z}" /> で、その他の <InlineMath math="H_k(S^4)" /> は <InlineMath math="0" />。<InlineMath math="H_0(T^2) \cong \mathbb{Z}" />、<InlineMath math="H_1(T^2) \cong \mathbb{Z}^2" />、<InlineMath math="H_2(T^2) \cong \mathbb{Z}" /> で、それ以外の <InlineMath math="H_k(T^2)" /> は <InlineMath math="0" />。<InlineMath math="H_0(\mathbb{R}P^2) \cong \mathbb{Z}" />、<InlineMath math="H_1(\mathbb{R}P^2) \cong \mathbb{Z}/2" /> で、それ以外の <InlineMath math="H_k(\mathbb{R}P^2)" /> は <InlineMath math="0" />。</p>
                     <ExerciseSolution>
                         <p>Definition 4.5-1 より、<InlineMath math="\displaystyle \chi_H = \sum_k (-1)^k b_k" /> である。<InlineMath math="S^4" /> は <InlineMath math="b_0 = b_4 = 1" /> なので、<InlineMath math="\chi_H(S^4) = 2" /> である。<InlineMath math="T^2" /> は <InlineMath math="b_0 = 1, b_1 = 2, b_2 = 1" /> なので、<InlineMath math="\chi_H(T^2) = 1 - 2 + 1 = 0" /> である。<InlineMath math="\mathbb{R}P^2" /> は <InlineMath math="H_1 \cong \mathbb{Z}/2" /> で、<InlineMath math="b_1 = 0" />（捩れはベッチ数に寄与しない）なので、<InlineMath math="\chi_H(\mathbb{R}P^2) = 1 - 0 + 0 = 1" /> である。</p>
                     </ExerciseSolution>
@@ -54,11 +54,13 @@ export default function Exercises4_9_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={7}>
-                    <p>球面 <InlineMath math="S^2" /> を、2つの閉半球 <InlineMath math="D_+, D_-" /> の和とみて、Proposition 4.5-2 (2) からオイラー標数 <InlineMath math="\chi_H(S^2)" /> を求めよ（開近傍は、それぞれ閉半球に変形レトラクトするものをとる）。また、Proposition 4.5-2 (1) を対 <InlineMath math="(D^n, S^{n-1})" /> に用いて、<InlineMath math="\chi_H(D^n, S^{n-1})" /> を求めよ。</p>
+                    <p>ホモロジー群が有限生成で、有限個を除いて0である空間について、オイラー標数は次の加法性をもつ。<InlineMath math="X = \mathrm{int}\, A \cup \mathrm{int}\, B" /> ならば <InlineMath math="\chi_H(X) = \chi_H(A) + \chi_H(B) - \chi_H(A \cap B)" /> であり、<InlineMath math="A \subset X" /> ならば <InlineMath math="\chi_H(X) = \chi_H(A) + \chi_H(X, A)" /> である（Proposition 4.5-2）。</p>
+                    <p>(1) 球面 <InlineMath math="S^2" /> を、2つの閉半球 <InlineMath math="D_+, D_-" /> の和とみて、前者の式からオイラー標数 <InlineMath math="\chi_H(S^2)" /> を求めよ（開近傍は、それぞれ閉半球に変形レトラクトするものをとる）。</p>
+                    <p>(2) 後者の式を対 <InlineMath math="(D^n, S^{n-1})" /> に用いて、<InlineMath math="\chi_H(D^n, S^{n-1})" /> を求めよ。</p>
                     <ExerciseSolution>
-                        <p>開近傍 <InlineMath math="A, B" /> を、<InlineMath math="D_+, D_-" /> に変形レトラクトするものとし、<InlineMath math="A \cap B" /> は赤道 <InlineMath math="S^1" /> に変形レトラクトするものとする。<InlineMath math="D_\pm" /> は可縮なので <InlineMath math="\chi_H(A) = \chi_H(B) = 1" /> で、<InlineMath math="\chi_H(S^1) = 1 - 1 = 0" /> である（Proposition 4.5-1）。Proposition 4.5-2 (2) より、次を得る。</p>
+                        <p>(1) 開近傍 <InlineMath math="A, B" /> を、<InlineMath math="D_+, D_-" /> に変形レトラクトするものとし、<InlineMath math="A \cap B" /> は赤道 <InlineMath math="S^1" /> に変形レトラクトするものとする。<InlineMath math="D_\pm" /> は可縮なので <InlineMath math="\chi_H(A) = \chi_H(B) = 1" /> で、<InlineMath math="\chi_H(S^1) = 1 - 1 = 0" /> である（Proposition 4.5-1）。Proposition 4.5-2 (2) より、次を得る。</p>
                         <BlockMath math="\chi_H(S^2) = 1 + 1 - 0 = 2" />
-                        <p>次に、Proposition 4.5-2 (1) を <InlineMath math="(D^n, S^{n-1})" /> に用いると、<InlineMath math="\chi_H(D^n) = \chi_H(S^{n-1}) + \chi_H(D^n, S^{n-1})" /> である。<InlineMath math="\chi_H(D^n) = 1" />、<InlineMath math="\chi_H(S^{n-1}) = 1 + (-1)^{n-1}" /> なので、<InlineMath math="\chi_H(D^n, S^{n-1}) = -(-1)^{n-1} = (-1)^n" /> である。これは、<InlineMath math="H_n(D^n, S^{n-1}) \cong \mathbb{Z}" /> のみが0でないこと（問題 3.5）と整合する。</p>
+                        <p>(2) Proposition 4.5-2 (1) を <InlineMath math="(D^n, S^{n-1})" /> に用いると、<InlineMath math="\chi_H(D^n) = \chi_H(S^{n-1}) + \chi_H(D^n, S^{n-1})" /> である。<InlineMath math="\chi_H(D^n) = 1" />、<InlineMath math="\chi_H(S^{n-1}) = 1 + (-1)^{n-1}" /> なので、<InlineMath math="\chi_H(D^n, S^{n-1}) = -(-1)^{n-1} = (-1)^n" /> である。これは、<InlineMath math="H_n(D^n, S^{n-1}) \cong \mathbb{Z}" /> のみが0でないこと（問題 3.5）と整合する。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

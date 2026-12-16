@@ -40,12 +40,12 @@ export default function MLEAsymptotics() {
             <p className="leading-relaxed">点ごとの大数の法則だけでは、最大点の収束は言えません。パラメータについて一様な収束が必要です。</p>
 
             <ContentBox type="lemma" title="Lemma 3.2-2 (一様大数の法則)">
-                <p><InlineMath math="K" /> をコンパクトな距離空間、<InlineMath math="m(x, \theta)" /> を <InlineMath math="\theta" /> について連続な関数とし、<InlineMath math="E \sup_{\theta \in K} |m(X, \theta)| < \infty" /> とする。<InlineMath math="M(\theta) = E \, m(X, \theta)" />、<InlineMath math="M_n" /> を標本平均とすると、確率 <InlineMath math="1" /> で次が成り立つ。</p>
+                <p><InlineMath math="K" /> をコンパクトな距離空間、<InlineMath math="m(x, \theta)" /> を <InlineMath math="\theta" /> について連続な関数とし、<InlineMath math="\displaystyle E \sup_{\theta \in K} |m(X, \theta)| < \infty" /> とする。<InlineMath math="M(\theta) = E \, m(X, \theta)" />、<InlineMath math="M_n" /> を標本平均とすると、確率 <InlineMath math="1" /> で次が成り立つ。</p>
                 <BlockMath math="\sup_{\theta \in K} |M_n(\theta) - M(\theta)| \to 0" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\varepsilon > 0" /> とする。各点 <InlineMath math="\theta" /> の小さい近傍 <InlineMath math="U" /> で、<InlineMath math="w_U(x) = \sup_{\theta' \in U} |m(x, \theta') - m(x, \theta)|" /> の期待値は、ルベーグの収束定理より <InlineMath math="\varepsilon" /> 未満にできる。有限個の近傍 <InlineMath math="U_j" />（中心 <InlineMath math="\theta_j" />）で <InlineMath math="K" /> を覆う。<InlineMath math="U_j" /> の上では、差 <InlineMath math="|M_n(\theta') - M(\theta')|" /> は次の3つの和以下である。</p>
+                <p><InlineMath math="\varepsilon > 0" /> とする。各点 <InlineMath math="\theta" /> の小さい近傍 <InlineMath math="U" /> で、<InlineMath math="\displaystyle w_U(x) = \sup_{\theta' \in U} |m(x, \theta') - m(x, \theta)|" /> の期待値は、ルベーグの収束定理より <InlineMath math="\varepsilon" /> 未満にできる。有限個の近傍 <InlineMath math="U_j" />（中心 <InlineMath math="\theta_j" />）で <InlineMath math="K" /> を覆う。<InlineMath math="U_j" /> の上では、差 <InlineMath math="|M_n(\theta') - M(\theta')|" /> は次の3つの和以下である。</p>
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="w_{U_j}" /> の標本平均</li>
                     <li><InlineMath math="|M_n(\theta_j) - M(\theta_j)|" /></li>
@@ -60,7 +60,7 @@ export default function MLEAsymptotics() {
             <p className="leading-relaxed">一様な収束が得られたので、標本の平均の最大点が期待値の最大点に近づくことを示せます。</p>
 
             <ContentBox type="theorem" title="Theorem 3.2-1 (最尤推定量の一致性)">
-                <p><InlineMath math="\Theta" /> はコンパクトで、モデルは識別可能とする。<InlineMath math="\log p_\theta(x)" /> は <InlineMath math="\theta" /> について連続で、<InlineMath math="E \sup_\theta |\log p_\theta(X)| < \infty" /> とする。このとき最尤推定量 <InlineMath math="\hat{\theta}_n" /> は確率 <InlineMath math="1" /> で <InlineMath math="\theta_0" /> に収束する。</p>
+                <p><InlineMath math="\Theta" /> はコンパクトで、モデルは識別可能とする。<InlineMath math="\log p_\theta(x)" /> は <InlineMath math="\theta" /> について連続で、<InlineMath math="\displaystyle E \sup_\theta |\log p_\theta(X)| < \infty" /> とする。このとき最尤推定量 <InlineMath math="\hat{\theta}_n" /> は確率 <InlineMath math="1" /> で <InlineMath math="\theta_0" /> に収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

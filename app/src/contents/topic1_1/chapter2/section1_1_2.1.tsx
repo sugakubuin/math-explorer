@@ -36,13 +36,6 @@ export default function MatrixDefinition() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark （記法）">
-                <p>
-                    <InlineMath math="m \times n" /> 行列全体の集合を <InlineMath math="M_{m,n}(\mathbb{R})" /> や <InlineMath math="\mathbb{R}^{m \times n}" /> と表します。
-                    また、行列 <InlineMath math="A" /> の成分を略記して <InlineMath math="A = [a_{ij}]" /> と書くこともあります。
-                </p>
-            </ContentBox>
-
             {/* Example 2.1-1 */}
             <ContentBox type="example" title="Example 2.1-1">
                 <p>次の行列の型（<InlineMath math="m \times n" />）と、指定された成分を答えよ。</p>
@@ -57,6 +50,18 @@ export default function MatrixDefinition() {
                     <strong>(1)</strong> 縦に2行、横に3列並んでいるので、<strong><InlineMath math="2 \times 3" /> 行列</strong>である。<br />
                     <strong>(2)</strong> 1行目の3列目にある数は <InlineMath math="-1" /> なので、<InlineMath math="a_{13} = -1" />。<br />
                     <strong>(3)</strong> 2行目の2列目にある数は <InlineMath math="5" /> なので、<InlineMath math="a_{22} = 5" />。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                成分の添字は「行の番号、列の番号」の順に読みます。<InlineMath math="a_{13}" /> と <InlineMath math="a_{31}" /> は別の位置を指すので、取り違えないようにしてください。行列全体をまとめて扱うための記号も、ここで決めておきます。
+            </p>
+
+            <ContentBox type="remark" title="行列の集合の記号と略記">
+                <p>
+                    <InlineMath math="m \times n" /> 行列全体の集合を <InlineMath math="M_{m,n}(\mathbb{R})" /> や <InlineMath math="\mathbb{R}^{m \times n}" /> と表します。
+                    また、行列 <InlineMath math="A" /> の成分を略記して <InlineMath math="A = [a_{ij}]" /> や <InlineMath math="A = (a_{ij})" /> と書くこともあります。
+                    たとえば Example 2.1-1 の <InlineMath math="A" /> は <InlineMath math="M_{2,3}(\mathbb{R})" /> の元です。
                 </p>
             </ContentBox>
 
@@ -101,23 +106,18 @@ export default function MatrixDefinition() {
             {/* Example 2.1-2 */}
             <ContentBox type="example" title="Example 2.1-2">
                 <p>次の等式を満たす <InlineMath math="x, y, z" /> を求めよ。</p>
-                <BlockMath math="\begin{pmatrix} x+y & 2 \\ 3 & z \end{pmatrix} = \begin{pmatrix} 4 & 2 \\ 3 & x-y \end{pmatrix}" />
+                <BlockMath math="\begin{pmatrix} x+y & x-y \\ 3 & z \end{pmatrix} = \begin{pmatrix} 4 & 2 \\ 3 & 2x \end{pmatrix}" />
                 <p className="font-bold mt-4">解．</p>
-                <p>対応する成分を比較すると：</p>
+                <p>両辺はともに <InlineMath math="2 \times 2" /> 行列なので、対応する成分を比較すると次のようになる。</p>
                 <ul className="list-disc list-inside ml-4">
                     <li><InlineMath math="(1, 1)" /> 成分: <InlineMath math="x + y = 4" /> ...①</li>
-                    <li><InlineMath math="(1, 2)" /> 成分: <InlineMath math="2 = 2" /> （自明）</li>
-                    <li><InlineMath math="(2, 1)" /> 成分: <InlineMath math="3 = 3" /> （自明）</li>
-                    <li><InlineMath math="(2, 2)" /> 成分: <InlineMath math="z = x - y" /> ...②</li>
+                    <li><InlineMath math="(1, 2)" /> 成分: <InlineMath math="x - y = 2" /> ...②</li>
+                    <li><InlineMath math="(2, 1)" /> 成分: <InlineMath math="3 = 3" /> （常に成り立つ）</li>
+                    <li><InlineMath math="(2, 2)" /> 成分: <InlineMath math="z = 2x" /> ...③</li>
                 </ul>
                 <p className="mt-2">
-                    未知数が3つで式が2つなので解は一意に定まらないように見えるが、ここでは例えば <InlineMath math="x=3, y=1" /> とすれば ① を満たす。
-                    このとき ② より <InlineMath math="z = 3 - 1 = 2" />。
-                    （注：問題設定として <InlineMath math="x, y" /> が一意に定まる条件が不足しているが、行列の相等の例としては成分比較を行うことを理解できれば良い）
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ 修正：通常の問題では <InlineMath math="x, y" /> が求まる連立方程式になることが多いです。
-                    例えば <InlineMath math="(1,2)" /> 成分が <InlineMath math="x-y" /> で右辺が <InlineMath math="2" /> なら連立方程式として解けます。
+                    ① と ② を足すと <InlineMath math="2x = 6" /> なので <InlineMath math="x = 3" />、① から <InlineMath math="y = 1" /> である。
+                    ③ より <InlineMath math="z = 6" /> である。
                 </p>
             </ContentBox>
 
@@ -138,6 +138,14 @@ export default function MatrixDefinition() {
                 <BlockMath math="A = \begin{pmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{n1} & \cdots & a_{nn} \end{pmatrix}" />
                 <p>
                     このとき、成分 <InlineMath math="a_{11}, a_{22}, \dots, a_{nn}" /> を<strong>対角成分</strong>（diagonal elements）という。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-3 （正方行列と対角成分）">
+                <BlockMath math="B = \begin{pmatrix} 1 & 4 & 0 \\ -2 & 5 & 3 \\ 7 & 0 & 6 \end{pmatrix}" />
+                <p>
+                    は3行3列なので3次の正方行列であり、対角成分は左上から右下へ並ぶ <InlineMath math="b_{11} = 1" />、<InlineMath math="b_{22} = 5" />、<InlineMath math="b_{33} = 6" /> である。
+                    一方、Example 2.1-1 の <InlineMath math="2 \times 3" /> 行列 <InlineMath math="A" /> は行と列の個数が違うので、正方行列ではない。
                 </p>
             </ContentBox>
 

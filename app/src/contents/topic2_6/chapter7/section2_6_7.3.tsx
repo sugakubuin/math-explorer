@@ -159,6 +159,11 @@ export default function LyapunovFunctions() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「リャプノフ関数と安定性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「応用例」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>平衡点で 0、それ以外で正の関数を正定値といい、<InlineMath math="\dot{V} = \nabla V \cdot \boldsymbol{f}" /> は解に沿った <InlineMath math="V" /> の変化率である（Proposition 7.3-1）。</li>

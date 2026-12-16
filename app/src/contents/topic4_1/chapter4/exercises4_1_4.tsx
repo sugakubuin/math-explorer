@@ -85,7 +85,7 @@ export default function Exercises4_1_Chapter4() {
                 <ExerciseProblem chapterId="4" number={10}>
                     <p><InlineMath math="M" /> を <InlineMath math="C[0,1]" />（一様ノルム）の閉部分空間で、<InlineMath math="M \subset C^1[0,1]" /> を満たすものとする。<InlineMath math="M" /> は有限次元であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="D : M \to C[0,1]" />、<InlineMath math="Df = f'" /> を考える。<InlineMath math="M" /> はバナッハ空間である。<InlineMath math="f_n \to f" />、<InlineMath math="f_n' \to g" /> が一様収束すれば <InlineMath math="f' = g" /> なので、<InlineMath math="D" /> のグラフは閉である。Theorem 4.5-2 より <InlineMath math="\|f'\|_\infty \le C\|f\|_\infty" /> となる。したがって <InlineMath math="M" /> の閉単位球 <InlineMath math="B_M" /> の元は一様有界かつ同程度連続であり、アスコリ＝アルツェラの定理（2-3 実解析 Theorem 7.5-1）より相対コンパクトである。<InlineMath math="B_M" /> は閉なのでコンパクトとなり、Theorem 1.4-2 より <InlineMath math="M" /> は有限次元である。</p>
+                        <p><InlineMath math="D : M \to C[0,1]" />、<InlineMath math="Df = f'" /> を考える。<InlineMath math="M" /> はバナッハ空間である。<InlineMath math="f_n \to f" />、<InlineMath math="f_n' \to g" /> が一様収束すれば <InlineMath math="f' = g" /> なので、<InlineMath math="D" /> のグラフは閉である。Theorem 4.5-2 より <InlineMath math="\|f'\|_\infty \le C\|f\|_\infty" /> となる。したがって <InlineMath math="M" /> の閉単位球 <InlineMath math="B_M" /> の元は一様有界かつ同程度連続であり、アスコリ＝アルツェラの定理（2-3 実解析 の Theorem 7.5-1）より相対コンパクトである。<InlineMath math="B_M" /> は閉なのでコンパクトとなり、Theorem 1.4-2 より <InlineMath math="M" /> は有限次元である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

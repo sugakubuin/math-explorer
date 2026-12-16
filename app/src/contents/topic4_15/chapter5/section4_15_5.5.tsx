@@ -59,7 +59,7 @@ export default function Content4_15_5_5() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="A" /> の組成列 <InlineMath math="A = A_0 \supset A_1 \supset \cdots \supset A_m = 0" /> の各因子は単純だから、<InlineMath math="J A_i \subset A_{i+1}" /> である。よって <InlineMath math="J^m = 0" /> である。</p>
-                <p className="mt-2">次元が有限だから、有限個の単純加群と元を使って <InlineMath math="A/J" /> は単純加群の直和に埋め込める。よって <InlineMath math="A/J" /> は半単純であり（3-9 環論の Corollary 12.1-1）、アルティン＝ウェダーバーンの定理（3-9 環論の Theorem 12.2-1）により行列環の直積になる。<InlineMath math="k" /> は代数閉体だから、現れる斜体は <InlineMath math="k" /> である。単純加群は各因子の列ベクトルの空間であり、主張を得る。</p>
+                <p className="mt-2">次元が有限だから、有限個の単純加群と元を使って <InlineMath math="A/J" /> は単純加群の直和に埋め込める。よって <InlineMath math="A/J" /> は半単純であり（3-9 環論 の Corollary 12.1-1）、アルティン＝ウェダーバーンの定理（3-9 環論 の Theorem 12.2-1）により行列環の直積になる。<InlineMath math="k" /> は代数閉体だから、現れる斜体は <InlineMath math="k" /> である。単純加群は各因子の列ベクトルの空間であり、主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -126,7 +126,7 @@ export default function Content4_15_5_5() {
 
             <p className="leading-relaxed">基底であることが分かったので、ある加群のブラウアー指標を単純加群の指標の一次結合で表すと、係数はただ1通りに決まります。直和に分解できない加群についても、含まれる部品の個数は指標から読み取れます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.5-1 (組成因子の一意性)">
+            <ContentBox type="corollary" title="Corollary 5.5-1 (組成因子の一意性)">
                 <p>有限次元の <InlineMath math="k[G]" />-加群の組成因子の重複度は、組成列の取り方によらない。</p>
             </ContentBox>
 

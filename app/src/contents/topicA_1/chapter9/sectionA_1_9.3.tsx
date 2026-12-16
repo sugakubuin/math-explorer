@@ -70,7 +70,7 @@ export default function MaxFlowMinCut() {
 
             <p className="leading-relaxed">この特徴づけと、手順が終了することを組み合わせると、目標の定理になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 9.3-1 (最大流最小カット定理)">
+            <ContentBox type="corollary" title="Corollary 9.3-1 (最大流最小カット定理)">
                 <p>容量が整数のネットワークでは、最大フローの値と、カットの容量の最小値は等しい。整数の値の最大フローがある。</p>
             </ContentBox>
 

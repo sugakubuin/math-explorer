@@ -76,8 +76,8 @@ export default function MeanValueAndMaximumPrinciple() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 8.2-2 (強最大値原理)">
-                <p>(1) <InlineMath math="\Omega" /> を連結な開集合、<InlineMath math="u" /> を <InlineMath math="\Omega" /> 上の調和関数とする。<InlineMath math="u" /> が <InlineMath math="\Omega" /> の点で最大値 <InlineMath math="M = \sup_\Omega u" /> をとるならば、<InlineMath math="u" /> は定数である。</p>
-                <p>(2) <InlineMath math="\Omega" /> が有界で、<InlineMath math="u \in C^2(\Omega) \cap C(\bar{\Omega})" /> が <InlineMath math="\Omega" /> で調和ならば、<InlineMath math="\max_{\bar{\Omega}}u = \max_{\partial\Omega}u" /> である。</p>
+                <p>(1) <InlineMath math="\Omega" /> を連結な開集合、<InlineMath math="u" /> を <InlineMath math="\Omega" /> 上の調和関数とする。<InlineMath math="u" /> が <InlineMath math="\Omega" /> の点で最大値 <InlineMath math="\displaystyle M = \sup_\Omega u" /> をとるならば、<InlineMath math="u" /> は定数である。</p>
+                <p>(2) <InlineMath math="\Omega" /> が有界で、<InlineMath math="u \in C^2(\Omega) \cap C(\bar{\Omega})" /> が <InlineMath math="\Omega" /> で調和ならば、<InlineMath math="\displaystyle \max_{\bar{\Omega}}u = \max_{\partial\Omega}u" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -109,7 +109,7 @@ export default function MeanValueAndMaximumPrinciple() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="w = u_1 - u_2" /> は <InlineMath math="\Omega" /> で調和で、境界で <InlineMath math="g_1 - g_2" /> に等しい。<InlineMath math="m = \sup_{\partial\Omega}|g_1 - g_2|" /> とすると、Theorem 8.2-2 (2) を <InlineMath math="w" /> と <InlineMath math="-w" /> に使って <InlineMath math="w \le m" />、<InlineMath math="-w \le m" /> である。</p>
+                <p><InlineMath math="w = u_1 - u_2" /> は <InlineMath math="\Omega" /> で調和で、境界で <InlineMath math="g_1 - g_2" /> に等しい。<InlineMath math="\displaystyle m = \sup_{\partial\Omega}|g_1 - g_2|" /> とすると、Theorem 8.2-2 (2) を <InlineMath math="w" /> と <InlineMath math="-w" /> に使って <InlineMath math="w \le m" />、<InlineMath math="-w \le m" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -120,6 +120,11 @@ export default function MeanValueAndMaximumPrinciple() {
             <ContentBox type="remark" title="平均値の性質の逆とリウヴィルの定理">
                 <p>逆に、連続関数がすべての球で平均値の性質を満たせば、その関数は調和です。また平均値定理からリウヴィルの定理「<InlineMath math="\mathbb{R}^n" /> 全体で有界な調和関数は定数である」が導かれます。2 点を中心とする大きな同じ半径の球で球体平均を比べると、2 つの球の重ならない部分の体積の割合が半径とともに 0 に近づくからです。複素解析のリウヴィルの定理（有界な整関数は定数）の実関数版です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「平均値定理と最大値原理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「ディリクレ問題とノイマン問題」を扱います。
+            </p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

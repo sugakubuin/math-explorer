@@ -96,7 +96,7 @@ export default function CharacteristicFunctionBasics() {
             <h2 className="text-2xl font-bold mt-8 mb-6">正規分布の特性関数</h2>
 
             <p className="leading-relaxed">
-                中心極限定理で最も重要なのは、正規分布の特性関数です。積分を直接計算する代わりに、特性関数が満たす微分方程式を導きます。微分と積分の交換には、測度論の積分記号下の微分（3-3 Theorem 3.6-2）を使います。
+                中心極限定理で最も重要なのは、正規分布の特性関数です。積分を直接計算する代わりに、特性関数が満たす微分方程式を導きます。微分と積分の交換には、測度論の積分記号下の微分（3-3 測度論 の Theorem 3.6-2）を使います。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.1-2 (標準正規分布の特性関数)">
@@ -131,6 +131,11 @@ export default function CharacteristicFunctionBasics() {
             <ContentBox type="remark" title="ガウス関数はフーリエ変換で形を変えない">
                 <p>標準正規密度 <InlineMath math="e^{-x^2/2}/\sqrt{2\pi}" /> の特性関数 <InlineMath math="e^{-t^2/2}" /> は、定数倍を除いて同じ関数です。ガウス関数はフーリエ変換の固有関数なのです。中心極限定理の証明（§9.1）では、標準化した和の特性関数が <InlineMath math="(1 - t^2/(2n) + o(1/n))^n" /> の形になり、これが <InlineMath math="e^{-t^2/2}" /> に収束することを示します。特性関数の極限がちょうど正規分布の特性関数になるので、正規分布が普遍的な極限として現れるのです。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「特性関数の定義と基本性質」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「特性関数とモーメントの関係」を扱います。
+            </p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

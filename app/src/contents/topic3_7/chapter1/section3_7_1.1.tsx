@@ -173,6 +173,11 @@ export default function SampleSpacesAndAlgebrasOfEvents() {
                 <p>上極限事象 <InlineMath math="\limsup A_n" /> は、英語で <InlineMath math="\{A_n \text{ i.o.}\}" />（infinitely often、無限回）とも書かれます。たとえば <InlineMath math="A_n" /> を「<InlineMath math="n" /> 回目に表が出る」とすれば、<InlineMath math="\limsup A_n" /> は「表が無限回出る」という事象です。この事象の確率が 0 か 1 かを判定するのが、§8.1 のボレル＝カンテリの補題です。また (4) は、「無限回起こる、ということはない」が「ある時点から先は起こらない」と同じ意味であることを表しています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「標本空間と事象の代数」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「<InlineMath math="\sigma" />-加法族の定義と例」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>試行の結果全体を標本空間 <InlineMath math="\Omega" /> とし、事象をその部分集合として扱う。</li>

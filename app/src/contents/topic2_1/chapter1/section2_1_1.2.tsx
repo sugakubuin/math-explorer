@@ -94,6 +94,11 @@ export default function VectorSpaceExamples() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                この節では「ベクトル空間の例」を学びました。大切な点を次に整理します。続く §1.3 では「部分空間の定義と判定」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PrenexAndSkolemization() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">量化子が式の中に散らばっていると、論理式の意味を読み取りにくく、機械的にも扱いにくくなります。本節では、量化子をすべて先頭に集める冠頭標準形と、存在量化子を関数記号で置き換えるスコーレム化を学びます。</p>
+            <p className="leading-relaxed">量化子が式の中に散らばっていると、論理式の意味を読み取りにくく、機械的にも扱いにくくなります。本節では、量化子をすべて先頭に集める冠頭標準形（かんとうひょうじゅんけい）と、存在量化子を関数記号で置き換えるスコーレム化を学びます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

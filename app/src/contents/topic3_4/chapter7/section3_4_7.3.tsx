@@ -114,6 +114,11 @@ export default function InverseZTransformSection() {
                 <p>有理関数の変換には、<InlineMath math="X(z)/z" /> の部分分数分解と基本対（Proposition 7.3-1）を使うのが最も実用的です。対数関数や指数関数を含む変換には、既知のテイラー展開を使うべき級数法が向いています。積分公式（Theorem 7.3-1）は、逆変換の一意性や存在を論じる一般論や、留数で一気に計算したいときに使います。どの方法でも、収束域を指定しないと答えが決まらないことに注意してください。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「逆<InlineMath math="z" />変換」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「差分方程式と離散システム」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>逆変換は収束域でのローラン展開の係数であり、一意に定まる。</li>

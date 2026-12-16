@@ -85,7 +85,7 @@ export default function MultivariateRandomVariables() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f \ge 0" /> は可測なので、トネリの定理（3-3 測度論 Theorem 5.3-1）により <InlineMath math="x \mapsto \int f(x, y)\,dy" /> は（値 <InlineMath math="+\infty" /> を許す）可測関数であり、積分の順序を入れ替えられる。ボレル集合 <InlineMath math="B \subset \mathbb{R}" /> に対して</p>
+                <p><InlineMath math="f \ge 0" /> は可測なので、トネリの定理（3-3 測度論 の Theorem 5.3-1）により <InlineMath math="x \mapsto \int f(x, y)\,dy" /> は（値 <InlineMath math="+\infty" /> を許す）可測関数であり、積分の順序を入れ替えられる。ボレル集合 <InlineMath math="B \subset \mathbb{R}" /> に対して</p>
                 <BlockMath math="\begin{aligned} P(X \in B) &= P((X, Y) \in B \times \mathbb{R}) \\ &= \iint 1_B(x)f(x, y)\,dx\,dy \\ &= \int_B \Big(\int f(x, y)\,dy\Big)dx \end{aligned}" />
                 <p>である。<InlineMath math="B = \mathbb{R}" /> とすると全体の積分が 1 なので、<InlineMath math="f_X" /> はほとんどいたるところ有限であり（無限大となる零集合上では 0 に定め直せばよい）、<InlineMath math="f_X" /> は <InlineMath math="X" /> の密度である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -150,6 +150,11 @@ export default function MultivariateRandomVariables() {
             <ContentBox type="remark" title="相関係数の意味と今後の扱い">
                 <p>§3.3 では、共分散と相関係数を期待値によって一般の確率変数に定義し直し、コーシー＝シュワルツの不等式から <InlineMath math="|\rho| \le 1" /> を示します。<InlineMath math="|\rho| = 1" /> は <InlineMath math="Y" /> が <InlineMath math="X" /> の 1 次関数であることと同値です。ただし相関係数が測るのは線形な関係の強さだけです。たとえば角 <InlineMath math="\theta" /> が <InlineMath math="[0, 2\pi]" /> 上で一様なとき、<InlineMath math="(\cos\theta, \sin\theta)" /> は円周上にあって完全に関係しているのに、相関係数は 0 になります（Example 3.3-5）。無相関と独立の違いは §4.4 で詳しく調べます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「多次元確率変数と周辺分布」を学びました。大切な点を次に整理します。次の第3章では「期待値とモーメント」を学びます。
+            </p>
 
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

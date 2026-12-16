@@ -50,7 +50,7 @@ export default function EuclideanAlgorithm() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                ガウス整数で同伴であることを確かめてみます。
+                ガウス整数で同伴であることを確かめてみます。<InlineMath math="\mathbb{Z}[i]" /> の単元は <InlineMath math="\pm 1, \pm i" /> の4つなので、ある元と同伴な元は、その元を <InlineMath math="90^\circ" /> ずつ回転させた4つの元です。
             </p>
 
             <ContentBox type="example" title="Example 5.3-2 (ガウス整数の同伴)">
@@ -106,7 +106,7 @@ export default function EuclideanAlgorithm() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                互除法は計算機で最大公約数を求める標準的な方法でもあります。
+                3つの例とも、割り算のたびに余りのユークリッド関数の値（絶対値、次数、ノルム）が真に小さくなっています。値は <InlineMath math="0" /> 以上の整数なので、この減少は無限には続かず、互除法は必ず有限回で終わります。互除法は計算機で最大公約数を求める標準的な方法でもあります。
             </p>
 
             <ContentBox type="remark" title="互除法の効率と応用">

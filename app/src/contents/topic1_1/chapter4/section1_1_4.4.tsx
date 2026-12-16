@@ -73,7 +73,11 @@ export default function PermutationDeterminant() {
                 <p>符号を調べる。<InlineMath math="\sigma" /> の並びから <InlineMath math="i" /> 番目の値 <InlineMath math="j" /> を除いた並びを <InlineMath math="\sigma'" /> とする。<InlineMath math="j" /> が関係する転倒の個数を <InlineMath math="k" /> とする。<InlineMath math="j" /> より前にある <InlineMath math="i - 1" /> 個の値のうち、<InlineMath math="j" /> より大きいものを <InlineMath math="m" /> 個とする。<InlineMath math="j" /> より小さい値は全部で <InlineMath math="j - 1" /> 個あり、そのうち <InlineMath math="i - 1 - m" /> 個が前にある。よって後ろには <InlineMath math="j - i + m" /> 個あり、<InlineMath math="k = m + (j - i + m)" /> となる。したがって <InlineMath math="(-1)^k = (-1)^{i + j}" /> であり、次を得る。</p>
                 <BlockMath math="\mathrm{sgn}(\sigma) = (-1)^{i + j}\, \mathrm{sgn}(\sigma')" />
                 <p><InlineMath math="\sigma(i) = j" /> となる <InlineMath math="\sigma" /> と <InlineMath math="\sigma' \in S_{n-1}" /> は1対1に対応するので、この部分の和は <InlineMath math="a_{ij} (-1)^{i+j} D(M_{ij})" /> である。<InlineMath math="j" /> について足せば主張を得る。</p>
-                <p>行列式は第1行の余因子展開で帰納的に定まるので、<InlineMath math="n" /> についての帰納法により <InlineMath math="D(A) = |A|" /> である。</p>
+                <p>
+                    最後に <InlineMath math="D(A) = |A|" /> を <InlineMath math="n" /> についての帰納法で示す。<InlineMath math="n = 1" /> では両辺とも <InlineMath math="a_{11}" /> である。
+                    <InlineMath math="(n-1)" /> 次で成り立つとすると、上の式で <InlineMath math="i = 1" /> とした右辺の <InlineMath math="D(M_{1j})" /> は <InlineMath math="|M_{1j}|" /> に等しく、右辺は Definition 4.3-2 の <InlineMath math="|A|" /> そのものになる。
+                    よって <InlineMath math="D(A) = |A|" /> であり、上の式は、どの行 <InlineMath math="i" /> で展開しても <InlineMath math="|A|" /> が得られることを示している。
+                </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -101,7 +105,6 @@ export default function PermutationDeterminant() {
             </ContentBox>
             <p className="leading-relaxed">置換の公式は、項の個数が階乗になるため数値計算には向きません。一方で、すべての成分が対等に扱われる形をしているので、行列式の性質を証明するのに適しています。次節では、この性質を整理して計算に活用します。</p>
 
-            <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

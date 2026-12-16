@@ -149,6 +149,11 @@ export default function SingularValueComputation() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「特異値の計算と幾何的意味」について見てきました。最後に、要点をまとめておきます。次の §14.3 では「低ランク近似とエッカート＝ヤングの定理」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§14.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

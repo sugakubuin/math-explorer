@@ -58,7 +58,7 @@ export default function ChurchTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\mathrm{Q}" /> の7個の公理の全称閉包をすべて「かつ」で結んだ文を <InlineMath math="\alpha" /> とする。演繹定理、健全性、完全性により、任意の文 <InlineMath math="\sigma" /> について次が成り立つ。</p>
+                <p><InlineMath math="\mathrm{Q}" /> の7個の公理の全称閉包をすべて「かつ」で結んだ文を <InlineMath math="\alpha" /> とする。演繹定理（えんえきていり）、健全性、完全性により、任意の文 <InlineMath math="\sigma" /> について次が成り立つ。</p>
                 <BlockMath math="\mathrm{Q} \vdash \sigma \iff \models \alpha \to \sigma" />
                 <p className="mt-2">右辺の判定ができれば <InlineMath math="\mathrm{Q}" /> の定理が判定できるので、本質的決定不可能性に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

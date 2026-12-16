@@ -36,7 +36,7 @@ export default function LindebergFellerTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="X_{nk} / s_n" /> を改めて <InlineMath math="X_{nk}" /> とし、<InlineMath math="s_n = 1" /> とする。<InlineMath math="\max_k \sigma_{nk}^2 \leq \varepsilon^2 + L_n(\varepsilon)" /> だから、<InlineMath math="\max_k \sigma_{nk}^2 \to 0" /> である。</p>
+                <p><InlineMath math="X_{nk} / s_n" /> を改めて <InlineMath math="X_{nk}" /> とし、<InlineMath math="s_n = 1" /> とする。<InlineMath math="\displaystyle \max_k \sigma_{nk}^2 \leq \varepsilon^2 + L_n(\varepsilon)" /> だから、<InlineMath math="\displaystyle \max_k \sigma_{nk}^2 \to 0" /> である。</p>
                 <p className="mt-2">特性関数のテイラー展開の剰余は <InlineMath math="|e^{ix} - 1 - ix + x^2/2| \leq \min(|x|^3 / 6, x^2)" /> を満たす。<InlineMath math="|X_{nk}| \leq \varepsilon" /> と <InlineMath math="|X_{nk}| > \varepsilon" /> に分けると</p>
                 <BlockMath math="\begin{aligned} &\sum_k \Big| \varphi_{nk}(t) - 1 + \frac{t^2 \sigma_{nk}^2}{2} \Big| \\ &\quad \leq \frac{\varepsilon |t|^3}{6} + t^2 L_n(\varepsilon) \end{aligned}" />
                 <p className="mt-2">となる。また <InlineMath math="\displaystyle \sum_k |e^{-t^2 \sigma_{nk}^2 / 2} - 1 + t^2 \sigma_{nk}^2 / 2| \leq t^4 \max_k \sigma_{nk}^2 / 8" /> である。</p>
@@ -59,7 +59,7 @@ export default function LindebergFellerTheorem() {
             <p className="leading-relaxed">次に逆向きを考えます。1つの項が分散の大部分を占める場合には、その項が正規分布であれば、リンデベルグ条件が破れていても中心極限定理が成り立ちます。そのような場合を除くために、各項が一様に小さいという条件を置きます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.1-2 (フェラーの定理)">
-                <p>三角配列が <InlineMath math="\max_k \sigma_{nk}^2 / s_n^2 \to 0" /> を満たし、<InlineMath math="S_n / s_n \xrightarrow{d} N(0,1)" /> ならば、リンデベルグ条件が成り立つ。</p>
+                <p>三角配列が <InlineMath math="\displaystyle \max_k \sigma_{nk}^2 / s_n^2 \to 0" /> を満たし、<InlineMath math="S_n / s_n \xrightarrow{d} N(0,1)" /> ならば、リンデベルグ条件が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -76,12 +76,12 @@ export default function LindebergFellerTheorem() {
             <p className="leading-relaxed">各項が小さいという仮定を落とすと何が起こるかを、極端な例で確かめます。</p>
 
             <ContentBox type="example" title="Example 2.1-3 (1つの項が支配する場合)">
-                <p><InlineMath math="X_{n1}" /> を標準正規分布、<InlineMath math="k \geq 2" /> の <InlineMath math="X_{nk}" /> を <InlineMath math="0" /> とする。<InlineMath math="S_n / s_n = X_{n1}" /> は常に標準正規分布に従う。しかし <InlineMath math="L_n(\varepsilon) = E[X_{n1}^2 ; |X_{n1}| > \varepsilon]" /> は <InlineMath math="0" /> に収束しない。<InlineMath math="\max_k \sigma_{nk}^2 / s_n^2 = 1" /> なので、Theorem 2.1-2 の仮定は満たされていない。</p>
+                <p><InlineMath math="X_{n1}" /> を標準正規分布、<InlineMath math="k \geq 2" /> の <InlineMath math="X_{nk}" /> を <InlineMath math="0" /> とする。<InlineMath math="S_n / s_n = X_{n1}" /> は常に標準正規分布に従う。しかし <InlineMath math="L_n(\varepsilon) = E[X_{n1}^2 ; |X_{n1}| > \varepsilon]" /> は <InlineMath math="0" /> に収束しない。<InlineMath math="\displaystyle \max_k \sigma_{nk}^2 / s_n^2 = 1" /> なので、Theorem 2.1-2 の仮定は満たされていない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">実際の問題では、リンデベルグ条件を直接調べるより、高い次数のモーメントを使うほうが簡単なことが多いです。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.1-1 (リアプノフの条件)">
+            <ContentBox type="corollary" title="Corollary 2.1-1 (リアプノフの条件)">
                 <p>ある <InlineMath math="\delta > 0" /> で次が <InlineMath math="0" /> に収束するならば、リンデベルグ条件が成り立つ。</p>
                 <BlockMath math="\frac{1}{s_n^{2+\delta}} \sum_k E|X_{nk}|^{2+\delta}" />
             </ContentBox>

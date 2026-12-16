@@ -131,6 +131,11 @@ export default function EigenvalueAndEigenvector() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                以上で「固有値・固有ベクトルの定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「固有多項式と特性方程式」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

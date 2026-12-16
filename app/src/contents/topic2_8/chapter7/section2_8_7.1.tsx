@@ -316,6 +316,11 @@ export default function SymmetricGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「対称群<InlineMath math="S_n" />」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「交代群<InlineMath math="A_n" />」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>任意の置換は互いに素な巡回置換の積に一意に分解でき、その位数は巡回置換の長さの最小公倍数である。</li>

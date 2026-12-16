@@ -190,6 +190,11 @@ export default function SetDefinitionsAndNotations() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「集合の定義と表記法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「集合演算」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

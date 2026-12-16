@@ -85,7 +85,7 @@ export default function CauchySchwarzAndParallelogram() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ノルムが内積に由来する条件</h2>
-            <p className="leading-relaxed">平行四辺形法則は、実は十分条件でもあります。</p>
+            <p className="leading-relaxed">平行四辺形法則は、実は十分条件でもあります。ノルムが平行四辺形法則を満たせば、偏極恒等式の右辺を使って内積を定義できます。難しいのは、こうして定義した式が、加法やスカラー倍と両立することの確認です。</p>
 
             <ContentBox type="theorem" title="Theorem 6.2-3 (ジョルダン＝フォン・ノイマンの定理)">
                 <p>ノルム空間のノルムが平行四辺形法則を満たすならば、<InlineMath math="\|x\|^2 = \langle x,x\rangle" /> となる内積がただ1つ存在する。</p>
@@ -100,7 +100,7 @@ export default function CauchySchwarzAndParallelogram() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">偏極恒等式の応用を1つ挙げます。</p>
+            <p className="leading-relaxed">偏極恒等式の応用を1つ挙げます。偏極恒等式は、内積をノルムだけで表す式でした。そのため、ノルムを保つ線形写像は、内積も保ちます。</p>
 
             <ContentBox type="example" title="Example 6.2-3 (等長写像は内積を保つ)">
                 <p>内積空間の間の線形等長写像 <InlineMath math="U" /> は、偏極恒等式により <InlineMath math="\langle Ux, Uy\rangle = \langle x, y\rangle" /> を満たす。長さを保つ線形写像は、自動的に角度も保つ。</p>

@@ -93,7 +93,7 @@ export default function JordanNormalFormCalculation() {
 
 
             <ContentBox type="remark" title="誤った証明について">
-                <p><InlineMath math="\Phi_A(t)=\det(tI-A)" /> の <InlineMath math="t" /> に <InlineMath math="A" /> を代入して <InlineMath math="\det(AI-A)=\det O=0" /> とする「証明」は誤りである。行列式の中の <InlineMath math="t" /> はスカラーであり、そこに行列 <InlineMath math="A" /> を代入すると、行列である <InlineMath math="\Phi_A(A)" /> ではなくスカラー <InlineMath math="\det(O)" /> を計算してしまうため、両者は異なる対象である。</p>
+                <p><InlineMath math="\Phi_A(t)=\det(tI-A)" /> の <InlineMath math="t" /> に <InlineMath math="A" /> を代入して <InlineMath math="\det(AI-A)=\det O=0" /> とする「証明」は誤りです。行列式の中の <InlineMath math="t" /> はスカラーなので、そこに行列 <InlineMath math="A" /> を入れて計算したものは、スカラー <InlineMath math="\det(O)" /> です。示したいのは行列 <InlineMath math="\Phi_A(A)" /> が零行列であることで、両者は別の対象です。</p>
             </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -129,26 +129,29 @@ export default function JordanNormalFormCalculation() {
                 <ol className="list-decimal pl-5 mt-2 space-y-4">
                     <li>
                         <strong>特性多項式を計算する：</strong><br />
-                        <InlineMath math="\Phi_A(t) = \det(tI - A) = (t - \lambda_1)^{a_1} (t - \lambda_2)^{a_2} \dots" /> を求め、各固有値の「代数的重複度（<InlineMath math="a_i" />）」を特定する。<br />
-                        <span className="text-sm text-slate-600 dark:text-slate-400">（<InlineMath math="\lambda_i" /> に対するすべてのジョルダン細胞のサイズの「合計」が <InlineMath math="a_i" /> になる。）</span>
+                        <InlineMath math="\Phi_A(t) = \det(tI - A) = (t - \lambda_1)^{a_1} (t - \lambda_2)^{a_2} \dots" /> を求め、各固有値の「代数的重複度（<InlineMath math="a_i" />）」を調べます。<br />
+                        <span className="text-sm text-slate-600 dark:text-slate-400">（<InlineMath math="\lambda_i" /> に対するすべてのジョルダン細胞のサイズの「合計」が <InlineMath math="a_i" /> になります。）</span>
                     </li>
                     <li>
                         <strong>幾何的重複度を計算する：</strong><br />
-                        各固有値について <InlineMath math="(A - \lambda_i I)\boldsymbol{x} = \boldsymbol{0}" /> を解き、独立な固有ベクトルの数（幾何的重複度 <InlineMath math="g_i = \dim W(\lambda_i)" />）を求める。<br />
-                        <span className="text-sm text-slate-600 dark:text-slate-400">（これが <InlineMath math="\lambda_i" /> に対するジョルダン細胞の「個数」を表す。）</span>
+                        各固有値について <InlineMath math="(A - \lambda_i I)\boldsymbol{x} = \boldsymbol{0}" /> を解き、1次独立な固有ベクトルの数（幾何的重複度 <InlineMath math="g_i = \dim W(\lambda_i)" />）を求めます。<br />
+                        <span className="text-sm text-slate-600 dark:text-slate-400">（これが <InlineMath math="\lambda_i" /> に対するジョルダン細胞の「個数」です。）</span>
                     </li>
                     <li>
                         <strong>最小多項式を特定する：</strong><br />
-                        <InlineMath math="A" /> を代入して零行列になる多項式の中で、最もべき乗の少ないものを探す。<br />
-                        たとえば <InlineMath math="\mu_A(t) = (t - \lambda_1)^{m_1} (t - \lambda_2)^{m_2} \dots" /> であれば、この <InlineMath math="m_i" /> が <InlineMath math="\lambda_i" /> に対するジョルダン細胞の「最大サイズ」を表す。
+                        <InlineMath math="A" /> を代入して零行列になるモニック多項式のうち、次数が最小のものを求めます。<br />
+                        たとえば <InlineMath math="\mu_A(t) = (t - \lambda_1)^{m_1} (t - \lambda_2)^{m_2} \dots" /> であれば、この <InlineMath math="m_i" /> が <InlineMath math="\lambda_i" /> に対するジョルダン細胞の「最大サイズ」です。
                     </li>
                     <li>
                         <strong>個数、合計サイズ、最大サイズから形を決定する：</strong><br />
-                        「合計サイズが <InlineMath math="a_i" />」「個数が <InlineMath math="g_i" />」「一番大きいブロックのサイズが <InlineMath math="m_i" />」という3つの情報を使って、細胞のサイズの組み合わせ（例：3次細胞1個と1次細胞2個、など）を一意に特定する。
+                        「合計サイズが <InlineMath math="a_i" />」「個数が <InlineMath math="g_i" />」「一番大きいブロックのサイズが <InlineMath math="m_i" />」という3つの情報を使って、細胞のサイズの組み合わせ（例：3次細胞1個と1次細胞2個、など）を絞り込みます。
                     </li>
                 </ol>
-                <p className="mt-4 text-sm font-bold text-blue-600 dark:text-blue-400">
-                    ※ 固有値の代数的重複度が <InlineMath math="3" /> 以下であれば (1) と (2) だけでジョルダン細胞の構成が一つに決まる。代数的重複度が <InlineMath math="4" /> 以上では、幾何的重複度が同じでも <InlineMath math="(3,1)" /> と <InlineMath math="(2,2)" /> のように構成が複数残る場合があり、最小多項式が必要になる。
+                <p className="mt-4">
+                    固有値の代数的重複度が <InlineMath math="3" /> 以下であれば、(1) と (2) だけでジョルダン細胞の構成が1つに決まります。重複度が <InlineMath math="4" /> 以上になると、幾何的重複度が同じでも <InlineMath math="(3,1)" /> と <InlineMath math="(2,2)" /> のように構成が複数残ることがあり、(3) の最小多項式が必要になります。重複度が <InlineMath math="6" /> 以下なら、(1)〜(3) で構成が1つに決まります。
+                </p>
+                <p className="mt-2">
+                    ただし、重複度が <InlineMath math="7" /> 以上では、3つの情報でも決まらないことがあります。例えば、重複度 <InlineMath math="7" />、個数 <InlineMath math="3" />、最大サイズ <InlineMath math="3" /> の場合、<InlineMath math="(3,3,1)" /> と <InlineMath math="(3,2,2)" /> の2通りが残ります。このようなときは、<InlineMath math="k = 1, 2, \dots" /> について <InlineMath math="\dim \ker (A - \lambda_i I)^k" /> を計算します。<InlineMath math="\dim \ker (A - \lambda_i I)^k - \dim \ker (A - \lambda_i I)^{k-1}" /> が、サイズ <InlineMath math="k" /> 以上の細胞の個数に等しいので、これで構成が決まります。
                 </p>
             </ContentBox>
 
@@ -174,6 +177,11 @@ export default function JordanNormalFormCalculation() {
                     これによって「4次と1次」の可能性が消え、ジョルダン細胞は「3次の細胞が1つと、2次の細胞が1つ（3+2）」であることが完全に特定できるのである。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「ジョルダン標準形の計算手順」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「ジョルダン基底の構成」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.3 のまとめ">

@@ -89,6 +89,11 @@ export default function QuotientSpaceExamples() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「商空間の例」の内容を、次にまとめます。次の第6章では「分離公理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

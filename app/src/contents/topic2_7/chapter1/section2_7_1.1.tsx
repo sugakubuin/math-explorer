@@ -157,6 +157,11 @@ export default function DivisibilityBasics() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「整除の定義と基本性質」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「最大公約数の定義と性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="b = ka" /> となる整数 <InlineMath math="k" /> があるとき <InlineMath math="a \mid b" /> と書き、<InlineMath math="a" /> を <InlineMath math="b" /> の約数、<InlineMath math="b" /> を <InlineMath math="a" /> の倍数という。</li>

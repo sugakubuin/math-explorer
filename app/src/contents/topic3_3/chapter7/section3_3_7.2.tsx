@@ -115,6 +115,11 @@ export default function JordanDecomposition() {
                 <p><InlineMath math="F" /> を <InlineMath math="[a, b]" /> 上の右連続な有界変動関数とすると、<InlineMath math="\nu((x, y]) = F(y) - F(x)" /> をみたす有限な符号付き測度 <InlineMath math="\nu" />（ルベーグ＝スティルチェス測度）が定まります。このとき、関数のジョルダン分解（Theorem 6.1-1）で得られる単調関数 <InlineMath math="V_a^x(F)" /> は測度 <InlineMath math="|\nu|" /> の分布関数 <InlineMath math="|\nu|((a, x])" /> に、関数の全変動 <InlineMath math="V_a^b(F)" /> は測度の全変動 <InlineMath math="\|\nu\|" /> に対応します。Proposition 7.2-1 の「分割についての上限」は、Definition 6.1-1 の「分割についての上限」の測度版です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ジョルダン分解」の内容を、次にまとめます。続く §7.3 では「ラドン＝ニコディムの定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>空間を2つに分けて、一方の測度が一方の部分の上で <InlineMath math="0" /> になるとき、2つの測度は相互特異であるという。</li>

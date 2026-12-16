@@ -11,7 +11,7 @@ export default function MorseInequalities() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">臨界点と相対ホモロジー</h2>
 
-            <p className="leading-relaxed">以下、<InlineMath math="M" /> は境界のないコンパクトな <InlineMath math="n" /> 次元多様体、<InlineMath math="f" /> は、臨界値が相異なるモース関数とします（Proposition 3.3-1）。体 <InlineMath math="F" /> を係数とするホモロジー群（4-9 代数的トポロジー のユニバーサル係数定理の節で扱う）を <InlineMath math="H_k(\,\cdot\,)" /> と書きます。まず、臨界点を1つ通過する前後の相対ホモロジーを求めます。</p>
+            <p className="leading-relaxed">以下、<InlineMath math="M" /> は境界のないコンパクトな <InlineMath math="n" /> 次元多様体、<InlineMath math="f" /> は、臨界値が相異なるモース関数とします（Proposition 3.3-1）。体 <InlineMath math="F" /> を係数とするホモロジー群（代数的トポロジーで、ユニバーサル係数定理とともに扱うもの。4-9 代数的トポロジー の Theorem 7.3-2 を参照）を <InlineMath math="H_k(\,\cdot\,)" /> と書きます。まず、臨界点を1つ通過する前後の相対ホモロジーを求めます。</p>
 
             <ContentBox type="lemma" title="Lemma 3.4-1 (1つの臨界点を通過するときの相対ホモロジー)">
                 <p><InlineMath math="f" /> の臨界点 <InlineMath math="p" /> の指数を <InlineMath math="\lambda" />、<InlineMath math="f(p) = c" /> とし、<InlineMath math="\varepsilon > 0" /> を Theorem 3.3-2 のようにとる。このとき、次が成り立つ。</p>

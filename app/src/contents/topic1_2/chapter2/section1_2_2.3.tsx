@@ -40,27 +40,34 @@ export default function CompositeInverseDerivatives() {
                 <BlockMath math="\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （連鎖律の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="x" /> の増分 <InlineMath math="\Delta x" /> に対する <InlineMath math="u" /> の増分を <InlineMath math="\Delta u = g(x+\Delta x) - g(x)" />、
-                    <InlineMath math="y" /> の増分を <InlineMath math="\Delta y = f(u+\Delta u) - f(u)" /> とします。
+                    <InlineMath math="u = g(x)" /> とし、<InlineMath math="x" /> の増分 <InlineMath math="\Delta x \neq 0" /> に対する <InlineMath math="u" /> の増分を <InlineMath math="\Delta u = g(x+\Delta x) - g(x)" />、
+                    <InlineMath math="y" /> の増分を <InlineMath math="\Delta y = f(u+\Delta u) - f(u)" /> とする。
+                    <InlineMath math="\Delta u \neq 0" /> なら <InlineMath math="\dfrac{\Delta y}{\Delta x} = \dfrac{\Delta y}{\Delta u} \cdot \dfrac{\Delta u}{\Delta x}" /> と分数のように約分できるが、<InlineMath math="\Delta u = 0" /> となる場合もあるので、次の補助関数を使う。
                 </p>
+                <BlockMath math="
+                    \varphi(k) =
+                    \begin{cases}
+                    \dfrac{f(u+k) - f(u)}{k} & (k \neq 0) \\
+                    f'(u) & (k = 0)
+                    \end{cases}
+                " />
                 <p>
-                    <InlineMath math="\Delta u \neq 0" /> の場合、微分の定義式は次のように変形できます：
+                    <InlineMath math="f" /> は <InlineMath math="u" /> で微分可能なので <InlineMath math="\displaystyle \lim_{k \to 0} \varphi(k) = f'(u) = \varphi(0)" />、つまり <InlineMath math="\varphi" /> は <InlineMath math="k = 0" /> で連続である。
+                    また、<InlineMath math="k = 0" /> のときも両辺が <InlineMath math="0" /> になることから、すべての <InlineMath math="k" /> で <InlineMath math="f(u+k) - f(u) = \varphi(k)\,k" /> が成り立つ。<InlineMath math="k = \Delta u" /> とおいて <InlineMath math="\Delta x" /> で割ると
                 </p>
-                <BlockMath math="\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}" />
+                <BlockMath math="\frac{\Delta y}{\Delta x} = \varphi(\Delta u) \cdot \frac{\Delta u}{\Delta x}" />
                 <p>
-                    ここで <InlineMath math="\Delta x \to 0" /> とすると、<InlineMath math="g(x)" /> の連続性から <InlineMath math="\Delta u \to 0" /> となります。
-                    したがって各項の極限をとると、
+                    となる。<InlineMath math="\Delta x \to 0" /> とすると、<InlineMath math="g" /> の連続性（Theorem 2.1-1）から <InlineMath math="\Delta u \to 0" /> なので <InlineMath math="\varphi(\Delta u) \to f'(u)" /> であり、<InlineMath math="\Delta u / \Delta x \to g'(x)" /> である。よって
                 </p>
-                <BlockMath math="\begin{aligned} \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} &= \left( \lim_{\Delta u \to 0} \frac{\Delta y}{\Delta u} \right) \cdot \left( \lim_{\Delta x \to 0} \frac{\Delta u}{\Delta x} \right) \\ &= f'(u) \cdot g'(x) = \frac{dy}{du} \cdot \frac{du}{dx} \end{aligned}" />
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ 厳密には <InlineMath math="\Delta u = 0" /> となるケースを避けるための補助関数を導入する必要がありますが、直感的なアイディアはこの分数のような約分にあります。
-                </p>
+                <BlockMath math="\lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = f'(g(x)) \cdot g'(x)" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">証明の考え方は、変化率の掛け算を分数の約分のように扱うことでした。具体的な計算では、内側の関数を <InlineMath math="u" /> とおくと見通しがよくなります。</p>
 
             <ContentBox type="example" title="Example 2.3-1 （連鎖律の適用）">
                 <p>
@@ -92,26 +99,26 @@ export default function CompositeInverseDerivatives() {
 
             <ContentBox type="theorem" title="Theorem 2.3-2 （逆関数の微分法則）">
                 <p>
-                    関数 <InlineMath math="y = f(x)" /> の逆関数 <InlineMath math="x = f^{-1}(y)" /> について、<InlineMath math="f'(x) \neq 0" /> のとき、次が成り立つ：
+                    関数 <InlineMath math="y = f(x)" /> は区間で連続かつ狭義単調であるとし、その逆関数を <InlineMath math="x = f^{-1}(y)" /> とする。
+                    ここで狭義単調とは、区間内の <InlineMath math="x_1 < x_2" /> に対して常に <InlineMath math="f(x_1) < f(x_2)" />（狭義単調増加）、または常に <InlineMath math="f(x_1) > f(x_2)" />（狭義単調減少）となることをいう。
+                    <InlineMath math="f" /> が点 <InlineMath math="x" /> で微分可能で <InlineMath math="f'(x) \neq 0" /> ならば、<InlineMath math="f^{-1}" /> は <InlineMath math="y = f(x)" /> で微分可能であり、次が成り立つ。
                 </p>
-                <BlockMath math="\frac{dx}{dy} = \frac{1}{\frac{dy}{dx}}" />
-                <p className="mt-2 text-sm text-center">
-                    （つまり、<InlineMath math="(f^{-1})'(y) = \dfrac{1}{f'(x)}" />）
+                <BlockMath math="(f^{-1})'(y) = \frac{1}{f'(x)}" />
+                <p className="mt-2">
+                    ライプニッツの記法では <InlineMath math="\dfrac{dx}{dy} = 1 \Big/ \dfrac{dy}{dx}" /> と書ける。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （逆関数の微分法則）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="y = f(x)" /> に対して <InlineMath math="x = f^{-1}(y)" /> の関係があります。
-                    両辺を <InlineMath math="y" /> で微分すると、左辺は <InlineMath math="\frac{dx}{dy}" /> になります。
-                    右辺について、<InlineMath math="f(f^{-1}(y)) = y" /> という恒等式を考えます。<br />
-                    この両辺を <InlineMath math="y" /> で連鎖律を用いて微分すると：
+                    <InlineMath math="f" /> のグラフは途切れず、<InlineMath math="f^{-1}" /> のグラフはそれを直線 <InlineMath math="y = x" /> で折り返したものなので、<InlineMath math="f^{-1}" /> も連続である（連続で狭義単調な関数の逆関数が連続になることは、中間値の定理から従う。厳密な証明は微分積分学IIで扱う）。
+                    <InlineMath math="k \neq 0" /> に対し <InlineMath math="\Delta x = f^{-1}(y+k) - f^{-1}(y)" /> とおくと、<InlineMath math="f^{-1}" /> は単射なので <InlineMath math="\Delta x \neq 0" /> であり、連続性より <InlineMath math="k \to 0" /> のとき <InlineMath math="\Delta x \to 0" /> である。
+                    <InlineMath math="f(x + \Delta x) = y + k" /> なので <InlineMath math="k = f(x+\Delta x) - f(x)" /> であり、
                 </p>
-                <BlockMath math="\frac{d}{dy}\Big[f(f^{-1}(y))\Big] = f'\big(f^{-1}(y)\big) \cdot \big(f^{-1}\big)'(y) = 1" />
+                <BlockMath math="\frac{f^{-1}(y+k) - f^{-1}(y)}{k} = 1 \Bigg/ \frac{f(x+\Delta x) - f(x)}{\Delta x}" />
                 <p>
-                    <InlineMath math="f^{-1}(y) = x" /> ですから、これを書き換えると
+                    となる。<InlineMath math="k \to 0" /> のとき右辺の分母は <InlineMath math="f'(x) \neq 0" /> に近づくので、左辺は <InlineMath math="1/f'(x)" /> に近づく。
                 </p>
-                <BlockMath math="f'(x) \cdot \frac{dx}{dy} = 1 \implies \frac{dx}{dy} = \frac{1}{f'(x)} = \frac{1}{\frac{dy}{dx}}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -121,7 +128,7 @@ export default function CompositeInverseDerivatives() {
                 <Fig2_3_1 />
             </Figure>
 
-            <p className="leading-relaxed">逆関数の微分の公式を、具体例で確かめます。</p>
+            <p className="leading-relaxed">逆関数の微分の公式を、具体例で確かめます。<InlineMath math="e^x" /> は連続で狭義単調増加なので、定理の仮定を満たします。</p>
 
             <ContentBox type="example" title="Example 2.3-2 （自然対数関数の微分の別証明）">
                 <p>
@@ -150,29 +157,31 @@ export default function CompositeInverseDerivatives() {
 
             <ContentBox type="proposition" title="Proposition 2.3-1 （対数微分法）">
                 <p>
-                    関数 <InlineMath math="y = f(x)" /> に対して：
+                    <InlineMath math="x \neq 0" /> で <InlineMath math="(\log|x|)' = \dfrac{1}{x}" /> である。
+                    したがって、関数 <InlineMath math="y = f(x)" /> が微分可能で <InlineMath math="f(x) \neq 0" /> ならば、次が成り立つ。
                 </p>
-                <ol className="list-decimal pl-5 mt-2 space-y-1">
-                    <li>両辺の絶対値の自然対数をとる：<InlineMath math="\log|y| = \log|f(x)|" /></li>
-                    <li>両辺を <InlineMath math="x" /> で微分する。左辺は連鎖律により <InlineMath math="(\log|y|)' = \frac{1}{y} \cdot y' = \frac{y'}{y}" /></li>
-                    <li><InlineMath math="y'" /> について解く：<InlineMath math="y' = y \cdot (\log|f(x)|)'" /></li>
-                </ol>
+                <BlockMath math="(\log|f(x)|)' = \frac{f'(x)}{f(x)}" />
+                <p>
+                    特に <InlineMath math="y' = y \cdot (\log|y|)'" /> である。そこで、<InlineMath math="\log|y|" /> を計算しやすい形に変形してから微分し、最後に <InlineMath math="y" /> を掛けて <InlineMath math="y'" /> を求める方法を<strong>対数微分法</strong>という。
+                </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （対数微分法）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    合成関数の微分（連鎖律）の直接的な応用です。
-                    <InlineMath math="u = y(x)" /> とおくと、左辺の微分の部分は <InlineMath math="\frac{d}{dx}(\log|y|)" /> です。
+                    <InlineMath math="x > 0" /> では <InlineMath math="\log|x| = \log x" /> なので導関数は <InlineMath math="1/x" /> である（Proposition 2.1-1）。
+                    <InlineMath math="x < 0" /> では <InlineMath math="\log|x| = \log(-x)" /> なので、連鎖律より導関数は <InlineMath math="\dfrac{1}{-x} \cdot (-1) = \dfrac{1}{x}" /> である。
+                    よって <InlineMath math="(\log|x|)' = 1/x" /> である。これと連鎖律より
                 </p>
-                <BlockMath math="\frac{d}{dx}(\log|y|) = \frac{d}{dy}(\log|y|) \cdot \frac{dy}{dx} = \frac{1}{y} \cdot y'" />
+                <BlockMath math="(\log|f(x)|)' = \frac{1}{f(x)} \cdot f'(x)" />
                 <p>
-                    右辺の微分を <InlineMath math="\frac{d}{dx}(\log|f(x)|)" /> と書けば、<br />
-                    <InlineMath math="\frac{y'}{y} = \frac{d}{dx}(\log|f(x)|)" /> となり、両辺に <InlineMath math="y" /> をかければ公式が得られます。
+                    を得る。両辺に <InlineMath math="y = f(x)" /> を掛ければ <InlineMath math="y' = y \cdot (\log|y|)'" /> となる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">対数をとると、積は和に、累乗は積に変わります。そのため、指数にも底にも変数を含む関数を微分するときに威力を発揮します。</p>
 
             <ContentBox type="example" title="Example 2.3-3">
                 <p>
@@ -205,34 +214,45 @@ export default function CompositeInverseDerivatives() {
                 方程式の両辺をそのまま <InlineMath math="x" /> で微分（<InlineMath math="y" /> は <InlineMath math="x" /> の関数として連鎖律を適用）することで <InlineMath math="y'" /> を求めることができます。
             </p>
 
-            <ContentBox type="remark" title="Remark （陰関数とは？）">
+            <ContentBox type="remark" title="陽関数と陰関数">
                 <p>
                     <InlineMath math="y = x^2 + 3x" /> のように、<InlineMath math="y" /> が <InlineMath math="x" /> の式で直接表されている形を<strong>陽関数 (Explicit function)</strong> と呼びます。<br />
                     これに対し、<InlineMath math="x^2 + y^2 - 1 = 0" /> のように、ある関係式 <InlineMath math="F(x, y) = 0" /> の中に <InlineMath math="y" /> が「陰に」潜んでいて、
                     部分的に <InlineMath math="y" /> を <InlineMath math="x" /> の関数 <InlineMath math="y = f(x)" /> と見なせる状態のことを<strong>陰関数 (Implicit function)</strong> と呼びます。
+                    例えば円 <InlineMath math="x^2 + y^2 = 1" /> の上半分は <InlineMath math="y = \sqrt{1 - x^2}" /> と陽に書けますが、一般の関係式ではこのように解けるとは限りません。
+                    陰関数がどのようなときに存在するかは、多変数の微分積分学（陰関数定理）で扱います。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 2.3-2 （陰関数定理の初等版）">
+            <p className="leading-relaxed">陰関数が存在して微分可能であることがわかっていれば、式を <InlineMath math="y" /> について解かなくても導関数を計算できます。</p>
+
+            <ContentBox type="proposition" title="Proposition 2.3-2 （陰関数微分法）">
                 <p>
-                    方程式 <InlineMath math="F(x, y) = 0" /> で陰に定義される関数 <InlineMath math="y(x)" /> の導関数 <InlineMath math="y'" /> は、
-                    両辺を <InlineMath math="x" /> で微分し（その際 <InlineMath math="y" /> の微分の項には必ず連鎖律により <InlineMath math="y'" /> をかける）、<InlineMath math="y'" /> について解くことで得られる。
+                    微分可能な関数 <InlineMath math="y = y(x)" /> が関係式 <InlineMath math="F(x, y(x)) = 0" /> を恒等的に満たすとする。
+                    このとき、関係式の両辺を <InlineMath math="x" /> で微分した式が成り立つ。その際、<InlineMath math="y" /> を含む項 <InlineMath math="g(y)" /> の微分は次のようになる。
+                </p>
+                <BlockMath math="\frac{d}{dx} g(y) = g'(y) \cdot y'" />
+                <p>
+                    得られた式を <InlineMath math="y'" /> について解けば、<InlineMath math="y'" /> が <InlineMath math="x" /> と <InlineMath math="y" /> の式で求まる。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （陰関数微分法）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    両辺を <InlineMath math="x" /> で微分する際に関数 <InlineMath math="y" /> を <InlineMath math="x" /> の関数とみなして連鎖律を適用するだけです。<br />
-                    たとえば項が <InlineMath math="g(y)" /> の場合、<InlineMath math="x" /> で微分すると
+                    左辺 <InlineMath math="F(x, y(x))" /> は <InlineMath math="x" /> の関数として恒等的に <InlineMath math="0" /> なので、<InlineMath math="x \mapsto F(x, y(x))" /> が微分可能であれば、その導関数も <InlineMath math="0" /> であり、両辺を微分した式が成り立つ（<InlineMath math="F" /> が <InlineMath math="x, y" /> の式で、<InlineMath math="y(x)" /> が微分可能なので、以下の規則で微分できる）。
+                    <InlineMath math="x y^2" /> のように <InlineMath math="x" /> と <InlineMath math="y" /> の積の形の項（混合項）は、積の微分法則（Theorem 2.2-1）と組み合わせて微分する。
+                    <InlineMath math="g(y)" /> の形の項は <InlineMath math="g" /> と <InlineMath math="y(x)" /> の合成関数なので、連鎖律（Theorem 2.3-1）より
                 </p>
                 <BlockMath math="\frac{d}{dx}\big[g(y)\big] = \frac{d}{dy}\big[g(y)\big] \cdot \frac{dy}{dx} = g'(y) \cdot y'" />
                 <p>
-                    となり、必ず <InlineMath math="y'" /> がくっつきます。あとはできた方程式を移項して <InlineMath math="y'" /> について解くだけの代数操作です。
+                    となる。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">円の接線の傾きを、この方法で求めてみます。</p>
 
             <ContentBox type="example" title="Example 2.3-4">
                 <p>

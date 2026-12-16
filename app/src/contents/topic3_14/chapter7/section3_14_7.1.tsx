@@ -147,6 +147,11 @@ export default function GeodesicCurvatureAndAngleExcess() {
                 <p>測地曲率は、曲面の住人が、曲線の曲がり具合を測る方法です。測地曲率が <InlineMath math="0" /> の曲線が測地線であるという事実は、「曲がっていない」曲線が、曲面の中では、最短（に近い）曲線であることに対応します。ジラールの定理は、球面の内的な幾何（ガウス曲率 <InlineMath math="K = 1/r^2" />）が、三角形の内角の和に現れることを示します。次の節では、これを、一般の曲面とガウス曲率に拡張します。そこでは、<InlineMath math="A(T) = \displaystyle\iint_T dA" /> の代わりに、<InlineMath math="\displaystyle\iint_T K\,dA" /> が現れます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「測地曲率と角の余剰」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「局所版ガウス＝ボンネの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>測地曲率 <InlineMath math="k_g = \langle \gamma'', N \times \gamma' \rangle" /> で、測地線であることは <InlineMath math="k_g \equiv 0" /> と同値である（Definition 7.1-1、Proposition 7.1-1）。</li>

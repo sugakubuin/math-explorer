@@ -144,6 +144,11 @@ export default function ComplexRoots() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「複素根の場合」を学びました。大切な点を次に整理します。続く §4.4 では「<InlineMath math="n" />階方程式の一般解の構造」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>複素指数関数 <InlineMath math="e^{(\alpha + i\beta)x} = e^{\alpha x}(\cos\beta x + i\sin\beta x)" /> は <InlineMath math="(e^{\lambda x})' = \lambda e^{\lambda x}" /> をみたす。</li>

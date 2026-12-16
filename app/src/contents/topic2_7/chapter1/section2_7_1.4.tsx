@@ -156,6 +156,11 @@ export default function ComplexityAndApplication() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「互除法の計算量と応用」の内容を、次にまとめます。次の第2章では「ベズーの等式」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>互除法の割り算の回数をステップ数といい、隣り合うフィボナッチ数 <InlineMath math="(F_{n+1}, F_n)" /> ではちょうど <InlineMath math="n - 1" /> になる（Proposition 1.4-1）。</li>

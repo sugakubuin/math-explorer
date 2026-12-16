@@ -148,6 +148,10 @@ export default function Section2_3_3_1() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 3.1-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 3.1-3 (逆が成り立たない例)">
                 <p><InlineMath math="a_n = (-1)^n" /> は <InlineMath math="|a_n| \le 1" /> で有界であるが収束しない（Example 3.1-2）。また、<InlineMath math="a_n = n" /> は有界でないから、Proposition 3.1-1 の対偶により収束しない。有界であっても収束するとは限らない。</p>
             </ContentBox>
@@ -211,6 +215,10 @@ export default function Section2_3_3_1() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 3.1-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 3.1-4 (有理式の極限)">
                 <p><InlineMath math="a_n = \dfrac{3n^2 + n}{n^2 + 1}" /> は、分母分子を <InlineMath math="n^2" /> で割ると <InlineMath math="a_n = \dfrac{3 + 1/n}{1 + 1/n^2}" /> となる。<InlineMath math="1/n \to 0" />、<InlineMath math="1/n^2 \to 0" /> であるから、Theorem 3.1-2 により <InlineMath math="a_n \to \dfrac{3 + 0}{1 + 0} = 3" /> となる。</p>
             </ContentBox>
@@ -239,6 +247,10 @@ export default function Section2_3_3_1() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 3.1-3 が実際にどう働くかを、次の例で確認します。
+            </p>
+
             <ContentBox type="example" title={<span>Example 3.1-5 (<InlineMath math="\sqrt[n]{n} \to 1" /> の証明)</span>}>
                 <p><InlineMath math="n \ge 2" /> に対して <InlineMath math="\sqrt[n]{n} = 1 + h_n" />（<InlineMath math="h_n \ge 0" />）とおくと、二項定理により</p>
                 <BlockMath math="n = (1 + h_n)^n \ge 1 + \dfrac{n(n-1)}{2}h_n^2 \ge \dfrac{n(n-1)}{2}h_n^2" />
@@ -264,9 +276,18 @@ export default function Section2_3_3_1() {
                 <p><InlineMath math="a_n = n^2" /> は、<InlineMath math="M > 0" /> に対して <InlineMath math="N > \sqrt{M}" /> とすれば、<InlineMath math="n \ge N" /> のとき <InlineMath math="a_n = n^2 > M" /> となるので、<InlineMath math="a_n \to \infty" /> である。また、<InlineMath math="a_n > 0" /> で <InlineMath math="a_n \to \infty" /> ならば <InlineMath math="1/a_n \to 0" /> である。実際、<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="M = 1/\varepsilon" /> をとると、十分大きな <InlineMath math="n" /> で <InlineMath math="a_n > 1/\varepsilon" />、すなわち <InlineMath math="0 < 1/a_n < \varepsilon" /> となる。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「収束の定義の読み方」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="収束の定義の読み方">
                 <p><InlineMath math="\varepsilon" />-<InlineMath math="N" /> 論法では、先に <InlineMath math="\varepsilon" /> を与えられてから <InlineMath math="N" /> を探します。<InlineMath math="N" /> は一般に <InlineMath math="\varepsilon" /> に依存し、<InlineMath math="\varepsilon" /> を小さくするほど大きな <InlineMath math="N" /> が必要になります。「十分先の項はすべて <InlineMath math="a" /> の近くにある」という状態を、量化子の順序で正確に述べたものです。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「数列の収束と発散の定義」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「部分列と集積点」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

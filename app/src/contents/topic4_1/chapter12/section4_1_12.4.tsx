@@ -43,7 +43,7 @@ export default function StoneTheoremCauchyProblem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">抽象コーシー問題</h2>
-            <p className="leading-relaxed">半群の理論を、微分方程式の言葉で述べ直します。</p>
+            <p className="leading-relaxed">半群の理論を、微分方程式の言葉で述べ直します。半群は、初期値 <InlineMath math="x" /> を時刻 <InlineMath math="t" /> の状態 <InlineMath math="T(t)x" /> に送る操作でした。これを、生成作用素 <InlineMath math="A" /> を係数にもつ微分方程式の解として読み直します。</p>
 
             <ContentBox type="definition" title="Definition 12.4-2 (抽象コーシー問題)">
                 <p>バナッハ空間の作用素 <InlineMath math="A" /> と <InlineMath math="x \in X" /> に対し</p>
@@ -79,7 +79,7 @@ export default function StoneTheoremCauchyProblem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">熱方程式とシュレーディンガー方程式</h2>
-            <p className="leading-relaxed">2つの基本的な方程式を比べます。</p>
+            <p className="leading-relaxed">2つの基本的な方程式を比べます。どちらも同じラプラシアンを使いますが、熱方程式は時間とともに高い周波数の成分を減衰させます。一方、シュレーディンガー方程式は、ノルムを保ったまま、各成分の位相だけを回します。</p>
 
             <ContentBox type="example" title="Example 12.4-4 (熱方程式)">
                 <p><InlineMath math="L^2(0,1)" /> のディリクレ・ラプラシアン <InlineMath math="A" /> は熱半群を生成する（Example 12.2-2）。固有展開により</p>

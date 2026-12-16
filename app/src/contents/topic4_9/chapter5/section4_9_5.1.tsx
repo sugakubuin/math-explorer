@@ -21,7 +21,7 @@ export default function CellularChainComplex() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="n = 0" /> のとき、<InlineMath math="X^0" /> は <InlineMath math="c_0" /> 個の点からなる離散空間で、Proposition 3.1-3 から明らか。<InlineMath math="n \ge 1" /> のとき、特性写像 <InlineMath math="\Phi_\alpha : D^n \to X^n" /> は、連続な全単射 <InlineMath math="\bigvee_\alpha (D^n_\alpha / S^{n-1}) \to X^n / X^{n-1}" /> を導く。コンパクトからハウスドルフへの連続な全単射なので、同相写像で、<InlineMath math="X^n / X^{n-1}" /> は <InlineMath math="c_n" /> 個の <InlineMath math="n" /> 次元球面の楔和である。有限 CW 対は良い対なので（Example 3.5-3 (2)）、Theorem 3.5-2、Proposition 4.1-3、Theorem 3.5-3 から、<InlineMath math="H_k(X^n, X^{n-1}) \cong \tilde{H}_k(\bigvee S^n)" /> は、主張どおりの群である。</p>
+                <p>(1) <InlineMath math="n = 0" /> のとき、<InlineMath math="X^0" /> は <InlineMath math="c_0" /> 個の点からなる離散空間で、Proposition 3.1-3 から明らか。<InlineMath math="n \ge 1" /> のとき、特性写像 <InlineMath math="\Phi_\alpha : D^n \to X^n" /> は、連続な全単射 <InlineMath math="\displaystyle \bigvee_\alpha (D^n_\alpha / S^{n-1}) \to X^n / X^{n-1}" /> を導く。コンパクトからハウスドルフへの連続な全単射なので、同相写像で、<InlineMath math="X^n / X^{n-1}" /> は <InlineMath math="c_n" /> 個の <InlineMath math="n" /> 次元球面の楔和である。有限 CW 対は良い対なので（Example 3.5-3 (2)）、Theorem 3.5-2、Proposition 4.1-3、Theorem 3.5-3 から、<InlineMath math="H_k(X^n, X^{n-1}) \cong \tilde{H}_k(\bigvee S^n)" /> は、主張どおりの群である。</p>
                 <p>(2) 長完全系列 <InlineMath math="H_{k+1}(X^n, X^{n-1}) \to H_k(X^{n-1}) \to H_k(X^n) \to H_k(X^n, X^{n-1})" /> で、<InlineMath math="k > n" /> ならば、両端が (1) より0なので、<InlineMath math="H_k(X^{n-1}) \cong H_k(X^n)" /> である。<InlineMath math="n" /> を下げていくと、<InlineMath math="H_k(X^n) \cong H_k(X^0) = 0" />（<InlineMath math="k \ge 1" />）を得る。</p>
                 <p>(3) <InlineMath math="m \ge k + 1" /> について、上の長完全系列で、<InlineMath math="H_{k+1}(X^{m+1}, X^m)" /> と <InlineMath math="H_k(X^{m+1}, X^m)" /> は、<InlineMath math="k + 1 \ne m + 1" />、<InlineMath math="k \ne m + 1" /> より、(1) から0である。よって、<InlineMath math="H_k(X^m) \to H_k(X^{m+1})" /> は同型で、<InlineMath math="X = X^N" />（<InlineMath math="N" /> は <InlineMath math="X" /> の次元）まで繰り返せばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -64,7 +64,7 @@ export default function CellularChainComplex() {
 
             <ContentBox type="definition" title="Definition 5.1-2 (胞体境界写像)">
                 <p><InlineMath math="n \ge 1" /> について、次の合成準同型を、<b>胞体境界写像（cellular boundary map）</b>といい、<InlineMath math="d_n : C_n^{CW}(X) \to C_{n-1}^{CW}(X)" /> と書く。</p>
-                <BlockMath math="d_n : H_n(X^n, X^{n-1}) \xrightarrow{\ \partial_n\ } H_{n-1}(X^{n-1}) \xrightarrow{\ j_{n-1}\ } H_{n-1}(X^{n-1}, X^{n-2})" />
+                <BlockMath math="\begin{aligned} d_n : H_n(X^n, X^{n-1}) &\xrightarrow{\ \partial_n\ } H_{n-1}(X^{n-1}) \\ &\xrightarrow{\ j_{n-1}\ } H_{n-1}(X^{n-1}, X^{n-2}) \end{aligned}" />
                 <p>ここで、<InlineMath math="\partial_n" /> は、対 <InlineMath math="(X^n, X^{n-1})" /> の連結準同型、<InlineMath math="j_{n-1}" /> は、対 <InlineMath math="(X^{n-1}, X^{n-2})" /> の包含写像が導く準同型である。<InlineMath math="d_0 = 0" /> とおく。</p>
             </ContentBox>
 

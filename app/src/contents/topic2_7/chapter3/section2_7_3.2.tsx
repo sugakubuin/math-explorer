@@ -157,6 +157,11 @@ export default function FundamentalTheoremOfArithmetic() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「算術の基本定理」の内容を、次にまとめます。続く §3.3 では「ルジャンドルの公式」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="2" /> 以上の整数はすべて素数の積で表せる（Theorem 3.2-1）。</li>

@@ -120,13 +120,13 @@ export default function HessianMatrixDefinition() {
 
             <ContentBox type="theorem" title="Theorem 6.1-1 (2次の多変数テイラーの定理)">
                 <p><InlineMath math="f" /> が <InlineMath math="C^2" /> 級で、線分 <InlineMath math="\{\boldsymbol{a} + t\boldsymbol{h} : 0 \leq t \leq 1\}" /> を含む開集合で定義されているとする。このとき、ある <InlineMath math="\theta \in (0, 1)" /> が存在して</p>
-                <BlockMath math="f(\boldsymbol{a} + \boldsymbol{h}) = f(\boldsymbol{a}) + \nabla f(\boldsymbol{a}) \cdot \boldsymbol{h} + \dfrac{1}{2}\boldsymbol{h}^T H_f(\boldsymbol{a} + \theta\boldsymbol{h})\boldsymbol{h}" />
+                <BlockMath math="\begin{aligned} f(\boldsymbol{a} + \boldsymbol{h}) &= f(\boldsymbol{a}) + \nabla f(\boldsymbol{a}) \cdot \boldsymbol{h} \\ &\quad + \dfrac{1}{2}\boldsymbol{h}^T H_f(\boldsymbol{a} + \theta\boldsymbol{h})\boldsymbol{h} \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\varphi(t) = f(\boldsymbol{a} + t\boldsymbol{h})" /> とおく。<InlineMath math="f" /> は <InlineMath math="C^1" /> 級であるから Theorem 4.4-1 より全微分可能であり、連鎖律（Theorem 5.1-1）より <InlineMath math="\displaystyle \varphi'(t) = \sum_i f_{x_i}(\boldsymbol{a} + t\boldsymbol{h})h_i = \nabla f(\boldsymbol{a} + t\boldsymbol{h}) \cdot \boldsymbol{h}" /> である。<InlineMath math="f_{x_i}" /> も <InlineMath math="C^1" /> 級であるから、もう一度連鎖律を適用して</p>
-                <BlockMath math="\varphi''(t) = \sum_{i,j} f_{x_ix_j}(\boldsymbol{a} + t\boldsymbol{h})h_ih_j = \boldsymbol{h}^T H_f(\boldsymbol{a} + t\boldsymbol{h})\boldsymbol{h}" />
+                <BlockMath math="\begin{aligned} \varphi''(t) &= \sum_{i,j} f_{x_ix_j}(\boldsymbol{a} + t\boldsymbol{h})h_ih_j \\ &= \boldsymbol{h}^T H_f(\boldsymbol{a} + t\boldsymbol{h})\boldsymbol{h} \end{aligned}" />
                 <p className="mt-2">を得る。<InlineMath math="\varphi" /> は <InlineMath math="[0, 1]" /> で <InlineMath math="C^2" /> 級であるから、Theorem 3.1-1（<InlineMath math="n = 1" />）より、ある <InlineMath math="\theta \in (0, 1)" /> が存在して <InlineMath math="\varphi(1) = \varphi(0) + \varphi'(0) + \dfrac{1}{2}\varphi''(\theta)" /> となる。これを書き直せば主張の式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -148,6 +148,11 @@ export default function HessianMatrixDefinition() {
             <ContentBox type="remark" title="2次近似の意味">
                 <p>勾配が <InlineMath math="\boldsymbol{0}" /> の点（臨界点）では、テイラーの定理の1次の項 <InlineMath math="\nabla f \cdot \boldsymbol{h}" /> が消えます。すると <InlineMath math="f(\boldsymbol{a} + \boldsymbol{h}) - f(\boldsymbol{a})" /> の符号は、ほぼ2次形式 <InlineMath math="\boldsymbol{h}^T H \boldsymbol{h}" /> の符号で決まります。1変数の場合に <InlineMath math="f'(a) = 0" /> のとき <InlineMath math="f''(a)" /> の符号で極大・極小が決まったことの、多変数版にあたります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「ヘッセ行列の定義」を学びました。大切な点を次に整理します。続く §6.2 では「臨界点の分類（極値判定）」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

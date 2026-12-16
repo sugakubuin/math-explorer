@@ -25,7 +25,7 @@ export default function FatouLemma() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="g_n = \inf_{k \ge n} f_k" /> とおく。<InlineMath math="g_n" /> は非負値可測関数（Theorem 2.2-1）の増大列で、定義より <InlineMath math="\displaystyle g_n \uparrow \liminf_n f_n" /> である。<InlineMath math="k \ge n" /> ならば <InlineMath math="g_n \le f_k" /> なので、Proposition 3.2-1 (1) より</p>
+                <p><InlineMath math="\displaystyle g_n = \inf_{k \ge n} f_k" /> とおく。<InlineMath math="g_n" /> は非負値可測関数（Theorem 2.2-1）の増大列で、定義より <InlineMath math="\displaystyle g_n \uparrow \liminf_n f_n" /> である。<InlineMath math="k \ge n" /> ならば <InlineMath math="g_n \le f_k" /> なので、Proposition 3.2-1 (1) より</p>
                 <BlockMath math="\int g_n \, d\mu \le \inf_{k \ge n} \int f_k \, d\mu" />
                 <p>である。<InlineMath math="n \to \infty" /> とすると、左辺は単調収束定理（Theorem 3.3-1）より <InlineMath math="\int \liminf f_n" /> に収束し、右辺は <InlineMath math="\liminf \int f_n" /> に収束する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -101,9 +101,14 @@ export default function FatouLemma() {
                 <p>補題の名はフランスの数学者ファトゥ（1906年）に由来します。不等号の向きは、Example 3.4-1 のような「質量の逃亡」を思い浮かべると覚えやすくなります。極限をとると質量は失われることはあっても増えることはないので、「極限の積分」は「積分の極限」以下です。下極限（<InlineMath math="\liminf" />）を使うのは、関数列や積分の列が収束しない場合にも主張を意味あるものにするためです。ファトゥの補題は、収束を仮定せずに使える点で、単調収束定理や優収束定理よりも適用範囲が広い道具です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ファトゥの補題」を学びました。大切な点を次に整理します。続く §3.5 では「ルベーグ可積分」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>非負値可測関数の列について <InlineMath math="\int \liminf f_n \le \liminf \int f_n" /> が成り立つ（ファトゥの補題）。証明は <InlineMath math="\inf_{k \ge n} f_k" /> に単調収束定理を適用する。</li>
+                    <li>非負値可測関数の列について <InlineMath math="\int \liminf f_n \le \liminf \int f_n" /> が成り立つ（ファトゥの補題）。証明は <InlineMath math="\displaystyle \inf_{k \ge n} f_k" /> に単調収束定理を適用する。</li>
                     <li>等号は一般に成り立たない。質量が無限遠や1点に逃げる列が反例である。</li>
                     <li>非負性の仮定は外せない。</li>
                     <li>積分が一様に <InlineMath math="M" /> 以下の列の概収束極限は、積分が <InlineMath math="M" /> 以下である。</li>

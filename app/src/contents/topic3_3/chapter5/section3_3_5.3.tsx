@@ -103,6 +103,11 @@ export default function TonelliTheorem() {
                 <p>トネリの定理は、関数が非負で可測でありさえすれば、値が <InlineMath math="\infty" /> になる場合も含めて積分の順序を交換してよいことを保証します。このため、一般の関数 <InlineMath math="f" /> が直積測度について可積分かどうかは、<InlineMath math="|f|" /> の反復積分を計算しやすい順序で求めれば判定できます。§5.4 のフビニの定理は可積分性を仮定するので、その仮定の確認にトネリの定理を使うのが標準的な手順です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「トネリの定理」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「フビニの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sigma" />-有限な測度空間の直積上の非負値可測関数について、反復積分は可測関数の積分として定まり、どちらの順序でも直積測度による積分に等しい（トネリの定理）。</li>

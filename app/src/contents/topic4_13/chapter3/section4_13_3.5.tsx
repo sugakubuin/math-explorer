@@ -45,7 +45,7 @@ export default function Products() {
 
             <p className="leading-relaxed">この定理で、直積に多様体の構造を入れます。<InlineMath math="\mathbb{P}^n \times \mathbb{P}^m" /> は像と同一視し、準射影多様体 <InlineMath math="X \times Y" /> はその中の部分集合とします。こうすると、射影や、射の組が、期待どおり射になります。特に対角線が閉集合になることは、位相のハウスドルフ性の代わりになる大切な性質です。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.5-1 (直積の性質)">
+            <ContentBox type="corollary" title="Corollary 3.5-1 (直積の性質)">
                 <p>(1) 準射影多様体 <InlineMath math="X" />、<InlineMath math="Y" /> の直積は準射影多様体で、アフィンならアフィンである。</p>
                 <p className="mt-2">(2) 射影 <InlineMath math="X \times Y \to X, Y" /> は射で、射 <InlineMath math="f : Z \to X" />、<InlineMath math="g : Z \to Y" /> の組 <InlineMath math="(f, g)" /> は射である。</p>
                 <p className="mt-2">(3) 対角線 <InlineMath math="\{ (x, x) \} \subset X \times X" /> は閉集合である。</p>
@@ -106,7 +106,7 @@ export default function Products() {
 
             <p className="leading-relaxed">この同型の利点は、次数 <InlineMath math="d" /> の方程式が、行き先の座標では 1 次式になることです。高次の超曲面の問題を、超平面の問題に置き換えられます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.5-2 (超曲面の補集合)">
+            <ContentBox type="corollary" title="Corollary 3.5-2 (超曲面の補集合)">
                 <p>射影代数的集合 <InlineMath math="X \subset \mathbb{P}^n" /> と、次数 <InlineMath math="d > 0" /> の斉次多項式 <InlineMath math="F" /> に対して、<InlineMath math="X \setminus V(F)" /> はアフィン代数的集合に同型である。</p>
             </ContentBox>
 

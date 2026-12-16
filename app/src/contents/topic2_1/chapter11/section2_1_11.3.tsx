@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import ContentBox from '../../../components/content/ContentBox';
 import 'katex/dist/katex.min.css';
+import Figure from '../../../components/content/Figure';
+import { Fig11_3_1 } from '../figures/Figures';
 
 export default function SpectralTheoremSymmetric() {
     return (
@@ -93,7 +95,7 @@ export default function SpectralTheoremSymmetric() {
             <ContentBox type="remark" title="スペクトル定理の幾何学的・物理的意味">
                 <p>
                     「対角化」とは元の複雑な行列を、独立した「各軸方向への単なる定数倍」へと分解することでした。<br />
-                    そして「直交行列による対角化（<InlineMath math="Q^T A Q" />）」とは、元の空間を切り刻むことなく<strong>「そのまま全体を回転（または鏡映）させる座標変換」</strong>だけで、行列を最もシンプルな対角行列の形にできることを意味します。
+                    そして「直交行列による対角化（<InlineMath math="Q^T A Q" />）」とは、元の空間を切り刻むことなく<strong>「そのまま全体を回転（または鏡映（きょうえい）、つまり鏡に映したような折り返し）させる座標変換」</strong>だけで、行列を最もシンプルな対角行列の形にできることを意味します。
                 </p>
                 <p>
                     つまりスペクトル定理は、<strong>「どんな実対称行列であっても、空間の座標軸をうまく回転（直交変換）させてやるだけで、すべての成分が各軸方向への単純な『伸び縮み（固有値倍）』に分解できる」</strong>という事実を述べています。<br />
@@ -101,6 +103,19 @@ export default function SpectralTheoremSymmetric() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Example 11.3-1 の行列 <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> で、この「伸び縮み」を図で見てみます。<InlineMath math="A" /> は単位円を楕円に写しますが、その楕円の長軸と短軸は、固有ベクトル <InlineMath math="\boldsymbol{v}_1=(1,1)^T/\sqrt{2}" />、<InlineMath math="\boldsymbol{v}_2=(1,-1)^T/\sqrt{2}" /> の方向を向いています。長半軸・短半軸の長さは、それぞれ固有値 <InlineMath math="3" /> と <InlineMath math="1" /> です。2本の軸が直交していることが、固有ベクトルの直交性（§11.2）に対応しています。
+            </p>
+
+            <Figure label="Figure 11.3-1" caption={<><InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> による単位円（点線）の像（青の楕円）。楕円の軸は固有ベクトル <InlineMath math="\boldsymbol{v}_1" />（赤、固有値 <InlineMath math="3" />）と <InlineMath math="\boldsymbol{v}_2" />（緑、固有値 <InlineMath math="1" />）の方向で、互いに直交する。</>}>
+                <Fig11_3_1 />
+            </Figure>
+
+
+
+            <p className="leading-relaxed">
+                以上で「スペクトル定理（実対称行列版）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §11.4 では「エルミート行列と正規行列」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.3 のまとめ">

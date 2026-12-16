@@ -30,7 +30,7 @@ export default function Section2_2_12_1() {
                     曲線 <InlineMath math="C" /> を <InlineMath math="n" /> 個の微小区間に分割し、第 <InlineMath math="i" /> 区間の長さを <InlineMath math="\Delta s_i" />、その区間内の任意の代表点を <InlineMath math="(x_i^*, y_i^*, z_i^*)" /> とする。
                     このとき、分割を無限に細かくした極限（分割の最大幅 <InlineMath math="\to 0" />）が存在するならば、その極限値を <InlineMath math="C" /> に沿った <InlineMath math="f" /> の<b>線積分</b>といい、次のように表す：
                 </p>
-                <BlockMath math="\int_C f(x, y, z) \, ds = \lim_{\max \Delta s_i \to 0} \sum_{i=1}^n f(x_i^*, y_i^*, z_i^*) \Delta s_i" />
+                <BlockMath math="\begin{aligned} &\int_C f(x, y, z) \, ds \\ &= \lim_{\max \Delta s_i \to 0} \sum_{i=1}^n f(x_i^*, y_i^*, z_i^*) \Delta s_i \end{aligned}" />
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                     （※ <InlineMath math="ds" /> は微小な「弧長要素」を表す。密度を積分すれば質量、<InlineMath math="f=1" /> を積分すれば前章で定義した曲線の「弧長」そのものになる。）
                 </p>
@@ -59,7 +59,7 @@ export default function Section2_2_12_1() {
                 <p className="mt-2">
                     成分で書き下せば：
                 </p>
-                <BlockMath math="\begin{aligned} &\int_C f(x, y, z) \, ds \\ &= \int_a^b f(x(t), y(t), z(t)) \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2 + \left(\frac{dz}{dt}\right)^2} \, dt \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\int_C f(x, y, z) \, ds \\ &= \int_a^b f(x(t), y(t), z(t)) \\ &\qquad \times \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2 + \left(\frac{dz}{dt}\right)^2} \, dt \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -67,7 +67,7 @@ export default function Section2_2_12_1() {
                 <BlockMath math="\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\,\|\boldsymbol{r}'(\xi_i)\|\,\Delta t_i" />
                 <p className="mt-2">である。</p>
                 <p className="mt-2"><InlineMath math="\boldsymbol{r}" /> は正則であるから、<InlineMath math="m = \min\|\boldsymbol{r}'\| > 0" /> および <InlineMath math="M = \max\|\boldsymbol{r}'\|" /> が存在して <InlineMath math="m\Delta t_i \le \Delta s_i \le M\Delta t_i" /> であり、<InlineMath math="\max\Delta s_i \to 0" /> と <InlineMath math="|\Delta| \to 0" /> は同値である。</p>
-                <p className="mt-2"><InlineMath math="\|\boldsymbol{r}'\|" /> は閉区間 <InlineMath math="[a,b]" /> 上で一様連続であり、<InlineMath math="f \circ \boldsymbol{r}" /> は連続なので有界である。<InlineMath math="|f(\boldsymbol{r}(t))| \le K" /> とし、<InlineMath math="\omega(\delta) = \sup_{|t - t'| \le \delta}\big|\,\|\boldsymbol{r}'(t)\| - \|\boldsymbol{r}'(t')\|\,\big|" /> とおくと <InlineMath math="\omega(\delta) \to 0" />（<InlineMath math="\delta \to 0" />）であり、</p>
+                <p className="mt-2"><InlineMath math="\|\boldsymbol{r}'\|" /> は閉区間 <InlineMath math="[a,b]" /> 上で一様連続であり、<InlineMath math="f \circ \boldsymbol{r}" /> は連続なので有界である。<InlineMath math="|f(\boldsymbol{r}(t))| \le K" /> とし、<InlineMath math="\displaystyle \omega(\delta) = \sup_{|t - t'| \le \delta}\big|\,\|\boldsymbol{r}'(t)\| - \|\boldsymbol{r}'(t')\|\,\big|" /> とおくと <InlineMath math="\omega(\delta) \to 0" />（<InlineMath math="\delta \to 0" />）であり、</p>
                 <BlockMath math="\begin{aligned} &\left|\sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\big(\|\boldsymbol{r}'(\xi_i)\| - \|\boldsymbol{r}'(\tau_i)\|\big)\Delta t_i\right| \\ &\quad \le K\,\omega(|\Delta|)\,(b - a) \to 0 \end{aligned}" />
                 <p className="mt-2">である。一方、<InlineMath math="\displaystyle \sum_{i=1}^n f(\boldsymbol{r}(\tau_i))\|\boldsymbol{r}'(\tau_i)\|\Delta t_i" /> は連続関数 <InlineMath math="f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|" /> のリーマン和であるから、<InlineMath math="|\Delta| \to 0" /> のとき <InlineMath math="\displaystyle\int_a^b f(\boldsymbol{r}(t))\|\boldsymbol{r}'(t)\|\,dt" /> に収束する。したがって、線積分の定義の極限が存在し、その値はこの積分に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -98,6 +98,11 @@ export default function Section2_2_12_1() {
                     同一の幾何学的な曲線 <InlineMath math="C" /> を表すパラメータ表示が複数あったとしても、積分の値は変化しません。なぜなら、置換積分法により <InlineMath math="\|\mathbf{r}'(t)\| dt" /> の部分がうまい具合にパラメータの変更分を吸収し、常に「幾何学的な弧長要素 <InlineMath math="ds" />」として不変に保たれるからです。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「スカラー場の線積分」の内容を、次にまとめます。続く §12.2 では「ベクトル場の線積分（仕事）」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§12.1 のまとめ">

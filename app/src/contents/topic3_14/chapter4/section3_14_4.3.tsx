@@ -77,7 +77,7 @@ export default function GaussianAndMeanCurvature() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                次に、これまでの議論を一般の形にまとめます。
+                楕円点と双曲点では、接平面に対する曲面の位置が異なります。この違いを、次の命題で述べます。
             </p>
 
             <ContentBox type="proposition" title="Proposition 4.3-2 (楕円点・双曲点の局所形状)">
@@ -137,6 +137,11 @@ export default function GaussianAndMeanCurvature() {
             <ContentBox type="remark" title="極小曲面と面積の最小化">
                 <p>「極小曲面」の名は、これが面積の臨界点（変分の停留点）であることに由来します。実際、曲面を法線方向に微小に動かしたときの面積の変化率が、<InlineMath math="-2\displaystyle\iint H\varphi\,dA" /> で与えられるため、すべての変分で、面積が停留することは、<InlineMath math="H = 0" /> と同値です（ここでは証明しません）。針金の枠に張った石鹸膜は、表面張力で面積を最小にするため、極小曲面になります。また、ヘリコイドとカテノイドは、極小曲面の例であり、互いに局所等長ですが、空間内の形は異なります。この 2 つの曲面でガウス曲率が一致する（Example 4.3-5）ことは、第 5 章で示すように、ガウス曲率が内的な量であることの現れです。一方、平均曲率は外的な量で、等長写像で保たれるとは限りません。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「ガウス曲率と平均曲率」を学びました。大切な点を次に整理します。続く §4.4 では「法曲率とオイラーの公式」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

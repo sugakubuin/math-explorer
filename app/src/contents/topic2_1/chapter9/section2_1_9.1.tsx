@@ -191,6 +191,11 @@ export default function OrthonormalSystems() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「正規直交系と正規直交基底」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「グラム＝シュミット直交化のアルゴリズム」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

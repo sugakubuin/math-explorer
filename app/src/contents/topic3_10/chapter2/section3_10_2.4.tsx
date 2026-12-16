@@ -64,7 +64,7 @@ export default function PrimitiveElementTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="F" /> が有限体なら <InlineMath math="K" /> も有限体であり、<InlineMath math="K^\times" /> は巡回群である（3-9 環論 Corollary 11.4-2）。その生成元 <InlineMath math="\gamma" /> について、<InlineMath math="K" /> の <InlineMath math="0" /> でない元は <InlineMath math="\gamma" /> の冪なので <InlineMath math="K = F(\gamma)" /> である。</p>
+                <p><InlineMath math="F" /> が有限体なら <InlineMath math="K" /> も有限体であり、<InlineMath math="K^\times" /> は巡回群である（3-9 環論 の Corollary 11.4-2）。その生成元 <InlineMath math="\gamma" /> について、<InlineMath math="K" /> の <InlineMath math="0" /> でない元は <InlineMath math="\gamma" /> の冪なので <InlineMath math="K = F(\gamma)" /> である。</p>
                 <p className="mt-2"><InlineMath math="F" /> が無限体なら、<InlineMath math="K" /> の <InlineMath math="F" />-基底 <InlineMath math="\alpha_1, \ldots, \alpha_n" /> をとると <InlineMath math="K = F(\alpha_1, \ldots, \alpha_n)" /> である。<InlineMath math="n" /> についての帰納法で示す。<InlineMath math="F(\alpha_1, \ldots, \alpha_{n-1}) = F(\gamma')" /> とすると、<InlineMath math="K = F(\gamma', \alpha_n)" /> で <InlineMath math="\alpha_n" /> は分離的なので、Theorem 2.4-1 より <InlineMath math="K = F(\gamma' + c\alpha_n)" /> となる <InlineMath math="c" /> がある。後半は Theorem 2.3-1 と Corollary 2.3-1 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>

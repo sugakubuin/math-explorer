@@ -96,6 +96,11 @@ export default function GeneralVariationOfParameters() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「定数変化法（一般化）」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「グリーン関数の導入」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="n" /> 階方程式の定数変化法では、<InlineMath math="n - 1" /> 個の補助条件 <InlineMath math="\displaystyle \sum_kv_k'\phi_k^{(j)} = 0" /> を課し、<InlineMath math="v_k' = W_k/W" /> で係数関数を定める（Theorem 5.3-1）。</li>

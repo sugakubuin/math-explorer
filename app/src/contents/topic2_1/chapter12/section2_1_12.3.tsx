@@ -152,6 +152,11 @@ export default function QuadraticFormsStandardization() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節では「標準形への変換」を学びました。大切な点を次に整理します。続く §12.4 では「シルベスターの慣性法則」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§12.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

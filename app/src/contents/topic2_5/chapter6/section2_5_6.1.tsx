@@ -29,18 +29,18 @@ export default function T0T1Spaces() {
 
             <ContentBox type="example" title="Example 6.1-1 (T0 でない例：密着位相)">
                 <p>
-                    2点以上からなる集合に密着位相（開集合が <InlineMath math="\emptyset" /> と全体集合のみ）を入れた空間は、T0 ではありません。
-                    どの開集合をとっても、2点を同時に含んでしまうか、同時に含まないかのどちらかであり、点を区別する「壁」が一切存在しないからです。
+                    2点以上からなる集合に密着位相（開集合が <InlineMath math="\emptyset" /> と全体集合のみ）を入れた空間は、T0 ではない。
+                    どの開集合をとっても、2点を同時に含んでしまうか、同時に含まないかのどちらかであり、点を区別する「壁」が一切存在しないからである。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-2 (T0 だが T1 でない例：Sierpinski 空間)">
                 <p>
-                    集合 <InlineMath math="X = \{0, 1\}" /> に開集合系 <InlineMath math="\mathcal{O} = \{\emptyset, \{1\}, \{0, 1\}\}" /> を入れたものを <strong>Sierpinski 空間</strong> と呼びます。
+                    集合 <InlineMath math="X = \{0, 1\}" /> に開集合系 <InlineMath math="\mathcal{O} = \{\emptyset, \{1\}, \{0, 1\}\}" /> を入れたものを <strong>Sierpinski 空間</strong> と呼ぶ。
                 </p>
                 <ul className="list-disc list-inside mt-2 ml-4">
-                    <li><InlineMath math="1" /> を含み <InlineMath math="0" /> を含まない開集合 <InlineMath math="\{1\}" /> があるため、<strong>T0</strong> です。</li>
-                    <li>しかし、<InlineMath math="0" /> を含み <InlineMath math="1" /> を含まない開集合は存在しないため、<strong>T1 ではありません</strong>。</li>
+                    <li><InlineMath math="1" /> を含み <InlineMath math="0" /> を含まない開集合 <InlineMath math="\{1\}" /> があるため、<strong>T0</strong> である。</li>
+                    <li>しかし、<InlineMath math="0" /> を含み <InlineMath math="1" /> を含まない開集合は存在しないため、<strong>T1 ではない</strong>。</li>
                 </ul>
             </ContentBox>
 
@@ -63,12 +63,12 @@ export default function T0T1Spaces() {
 
             <ContentBox type="example" title="Example 6.1-3 (T1 だが T2 でない例：余有限位相)">
                 <p>
-                    無限集合 <InlineMath math="X" /> に対し、空集合および「補集合が有限集合であるような部分集合」を開集合とする位相を <strong>余有限位相 (Cofinite topology)</strong> と呼びます。
+                    無限集合 <InlineMath math="X" /> に対し、空集合および「補集合が有限集合であるような部分集合」を開集合とする位相を <strong>余有限位相 (Cofinite topology)</strong> と呼ぶ。
                 </p>
                 <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>任意の点 <InlineMath math="x" /> に対し、<InlineMath math="X \setminus \{x\}" /> は開集合なので、Proposition 6.1-1 より <strong>T1</strong> です。</li>
-                    <li>しかし、空でない任意の2つの開集合 <InlineMath math="U, V" /> は、補集合がそれぞれ有限であるため、その共通部分 <InlineMath math="U \cap V" /> が空になることはありません（<InlineMath math="X" /> が無限集合であるため）。</li>
-                    <li>したがって、点を開集合で「完全に引き離す」ことはできず、<strong>ハウスドルフ (T2) ではありません</strong>。</li>
+                    <li>任意の点 <InlineMath math="x" /> に対し、<InlineMath math="X \setminus \{x\}" /> は開集合なので、Proposition 6.1-1 より <strong>T1</strong> である。</li>
+                    <li>しかし、空でない任意の2つの開集合 <InlineMath math="U, V" /> は、補集合がそれぞれ有限であるため、その共通部分 <InlineMath math="U \cap V" /> が空になることはない（<InlineMath math="X" /> が無限集合であるため）。</li>
+                    <li>したがって、点を開集合で「完全に引き離す」ことはできず、<strong>ハウスドルフ (T2) ではない</strong>。</li>
                 </ul>
             </ContentBox>
 
@@ -144,6 +144,11 @@ export default function T0T1Spaces() {
                     逆が成り立たない例として、「特殊点位相（ある1点 <InlineMath math="p" /> を含む集合を開集合とする）」などが挙げられます。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「<InlineMath math="T_0" />・<InlineMath math="T_1" />空間の定義」を学びました。大切な点を次に整理します。続く §6.2 では「ハウスドルフ空間（<InlineMath math="T_2" />）」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.1 のまとめ">

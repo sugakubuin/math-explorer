@@ -120,6 +120,11 @@ export default function DFTDefinitionSection() {
                 <p>となります。これはフーリエ係数 <InlineMath math="\displaystyle c_k = \frac{1}{2\pi}\int_0^{2\pi}f(x)e^{-ikx}dx" /> を、刻み <InlineMath math="2\pi/N" /> の台形公式（周期関数なので両端の扱いは不要）で近似したものです。ただし <InlineMath math="X_k" /> は <InlineMath math="k" /> について周期 <InlineMath math="N" /> なので、近似が意味を持つのは <InlineMath math="|k|" /> が <InlineMath math="N/2" /> より十分小さいときです。正確な関係は §5.4 のエイリアシング公式で与えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「離散フーリエ変換（DFT）の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「DFTの性質」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>DFT は <InlineMath math="\displaystyle X_k = \sum_n x_n\omega_N^{nk}" />（<InlineMath math="\omega_N = e^{-2\pi i/N}" />）で定義され、<InlineMath math="k" /> について周期 <InlineMath math="N" /> を持つ。</li>

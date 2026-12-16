@@ -29,7 +29,7 @@ export default function TestingFramework() {
             <p className="leading-relaxed">検定関数の値が <InlineMath math="0" /> と <InlineMath math="1" /> の間をとる場合は、その確率で乱数を使って棄却します。理論上は便利ですが、実際にはあまり使いません。</p>
 
             <ContentBox type="definition" title="Definition 6.1-2 (誤りの確率と検出力)">
-                <p><InlineMath math="H_0" /> が正しいのに棄却する誤りを<b>第1種の誤り</b>、<InlineMath math="H_1" /> が正しいのに棄却しない誤りを<b>第2種の誤り</b>という。<InlineMath math="\beta_\varphi(\theta) = E_\theta \varphi(X)" /> を<b>検出力関数</b>、<InlineMath math="\sup_{\theta \in \Theta_0} \beta_\varphi(\theta)" /> を検定の<b>サイズ</b>という。サイズが <InlineMath math="\alpha" /> 以下の検定を<b>有意水準</b> <InlineMath math="\alpha" /> の検定という。</p>
+                <p><InlineMath math="H_0" /> が正しいのに棄却する誤りを<b>第1種の誤り</b>、<InlineMath math="H_1" /> が正しいのに棄却しない誤りを<b>第2種の誤り</b>という。<InlineMath math="\beta_\varphi(\theta) = E_\theta \varphi(X)" /> を<b>検出力関数</b>、<InlineMath math="\displaystyle \sup_{\theta \in \Theta_0} \beta_\varphi(\theta)" /> を検定の<b>サイズ</b>という。サイズが <InlineMath math="\alpha" /> 以下の検定を<b>有意水準</b> <InlineMath math="\alpha" /> の検定という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.1-2 (平均の片側検定)">

@@ -109,7 +109,7 @@ export default function OrthogonalDecomposition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>写像 <InlineMath math="M^\perp \to H/M" />、<InlineMath math="n \mapsto n + M" /> は分解定理より全単射である。<InlineMath math="\|n + M\| = \inf_{m \in M}\|n + m\|" /> であり、<InlineMath math="\|n+m\|^2 = \|n\|^2 + \|m\|^2" /> なので下限は <InlineMath math="\|n\|" /> である。</p>
+                <p>写像 <InlineMath math="M^\perp \to H/M" />、<InlineMath math="n \mapsto n + M" /> は分解定理より全単射である。<InlineMath math="\displaystyle \|n + M\| = \inf_{m \in M}\|n + m\|" /> であり、<InlineMath math="\|n+m\|^2 = \|n\|^2 + \|m\|^2" /> なので下限は <InlineMath math="\|n\|" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

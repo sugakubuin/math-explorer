@@ -250,6 +250,24 @@ export default function KernelAndImage() {
                 <p>Example 3.2-2 の <InlineMath math="f" /> は <InlineMath math="\ker f=\mathrm{Span}\{(1,-1,1)\}\neq\{\boldsymbol{0}\}" /> であるから単射でなく、<InlineMath math="\mathrm{Im}\,f=\mathbb{R}^2" /> であるから全射である。一方 <InlineMath math="g(x,y)=(x+y,\,x-y)" /> は、<InlineMath math="g(x,y)=(0,0)" /> から <InlineMath math="x+y=0" />、<InlineMath math="x-y=0" /> より <InlineMath math="x=y=0" /> となり <InlineMath math="\ker g=\{\boldsymbol{0}\}" /> であるから、Proposition 3.2-4 により単射である。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                核と像は抽象的に定義しましたが、行列で表された線形写像では、どちらも連立1次方程式の言葉で読み直せます。
+            </p>
+
+            <ContentBox type="remark" title="核・像と連立1次方程式">
+                <p>
+                    <InlineMath math="m \times n" /> 行列 <InlineMath math="A" /> が定める線形写像 <InlineMath math="f(\boldsymbol{x}) = A\boldsymbol{x}" /> を考えます。核 <InlineMath math="\ker f" /> は、斉次方程式 <InlineMath math="A\boldsymbol{x} = \boldsymbol{0}" /> の解全体です。像 <InlineMath math="\mathrm{Im}\,f" /> は、方程式 <InlineMath math="A\boldsymbol{x} = \boldsymbol{b}" /> が解をもつような <InlineMath math="\boldsymbol{b}" /> 全体で、<InlineMath math="A" /> の列ベクトルが生成する部分空間（列空間）に一致します。
+                </p>
+                <p className="mt-2">
+                    また、<InlineMath math="A\boldsymbol{x} = \boldsymbol{b}" /> の解 <InlineMath math="\boldsymbol{x}_0" /> を1つ見つければ、解全体は <InlineMath math="\boldsymbol{x}_0 + \ker f" /> と書けます。したがって、核が <InlineMath math="\{\boldsymbol{0}\}" /> であること（単射であること）は、解があれば1つしかないことと同じです。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「核と像」の内容を、次にまとめます。続く §3.3 では「次元定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

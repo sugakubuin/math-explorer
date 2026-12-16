@@ -120,6 +120,11 @@ export default function TwoVariableExtremeValueTest() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「2変数の場合の具体的判定」の内容を、次にまとめます。続く §6.4 では「多変数の具体的な例題」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

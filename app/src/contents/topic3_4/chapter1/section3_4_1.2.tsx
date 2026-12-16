@@ -166,6 +166,11 @@ export default function PointwiseConvergenceAndDirichletTheorem() {
                 <p>証明では、<InlineMath math="g_\pm" /> が可積分であることだけを使いました。<InlineMath math="f" /> を点 <InlineMath math="x" /> の近傍の外で変更しても、<InlineMath math="g_\pm" /> の可積分性は変わりません。したがって、点 <InlineMath math="x" /> での部分和が収束するかどうか、および極限の値は、<InlineMath math="x" /> の近くでの <InlineMath math="f" /> の振る舞いだけで決まります（リーマンの局所性原理）。また、証明は <InlineMath math="x" /> で片側の差商が有界であれば同じように進むので、区分的 <InlineMath math="C^1" /> 級という条件は「各点で片側リプシッツ条件を満たす」程度まで弱められます。一方、Remark「ディリクレ核の難点」で述べたように、連続性だけでは不十分です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「フーリエ級数の各点収束（ディリクレの定理）」を学びました。大切な点を次に整理します。続く §1.3 では「パーセバルの等式と<InlineMath math="L^2" />収束」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>部分和はディリクレ核 <InlineMath math="D_N(t) = \sin((N+\frac{1}{2})t)/\sin(t/2)" /> との積分で表される。</li>

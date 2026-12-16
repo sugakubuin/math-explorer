@@ -74,7 +74,7 @@ export default function Content4_15_1_3() {
 
             <p className="leading-relaxed">分解を繰り返すと、次数は下がっていくので、有限回で既約な成分に行き着きます。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.3-1 (完全可約性)">
+            <ContentBox type="corollary" title="Corollary 1.3-1 (完全可約性)">
                 <p><InlineMath math="G" /> の <InlineMath math="0" /> でない表現は、既約な部分表現の直和に分解する。この性質を<b>完全可約性</b>（complete reducibility）という。</p>
             </ContentBox>
 
@@ -96,7 +96,7 @@ export default function Content4_15_1_3() {
             <p className="leading-relaxed">なお、群が有限であるという仮定は本質的です。整数の加法群 <InlineMath math="\mathbb{Z}" /> の表現 <InlineMath math="\displaystyle n \mapsto \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}" /> では、第1座標軸は不変ですが、不変な補空間はありません。平均をとるための有限和が使えないからです。</p>
 
             <ContentBox type="remark" title="係数体の標数">
-                <p>マシュケの定理は、複素数体に限らず、体の標数が群の位数を割らなければ成り立ちます（3-9 環論の Theorem 12.5-1）。証明には内積の代わりに、射影を群全体で平均する方法を使います。標数が位数を割る場合には定理は破れ、表現の様子は大きく変わります。これがモジュラー表現論の出発点です。</p>
+                <p>マシュケの定理は、複素数体に限らず、体の標数が群の位数を割らなければ成り立ちます（3-9 環論 の Theorem 12.5-1）。証明には内積の代わりに、射影を群全体で平均する方法を使います。標数が位数を割る場合には定理は破れ、表現の様子は大きく変わります。これがモジュラー表現論の出発点です。</p>
             </ContentBox>
 
             <p className="leading-relaxed">平均化の操作は、内積のほかにも、不変な元や絡作用素を作るときに繰り返し現れます。群が有限であることの最も直接的な使い方です。</p>

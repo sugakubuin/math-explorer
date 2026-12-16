@@ -64,7 +64,7 @@ export default function Content4_15_2_2() {
 
             <p className="leading-relaxed">この定理から、表現の分解についての知りたいことが、ほぼすべて得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (重複度と指標による判定)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (重複度と指標による判定)">
                 <p><InlineMath math="V_1, \ldots, V_s" /> を既約表現の代表、<InlineMath math="\chi_i" /> をその指標とする。</p>
                 <p className="mt-2">(1) <InlineMath math="V \cong V_1^{m_1} \oplus \cdots \oplus V_s^{m_s}" /> ならば <InlineMath math="m_i = \langle \chi_V, \chi_i \rangle" /> である。</p>
                 <p className="mt-2">(2) <InlineMath math="V \cong W" /> であることと <InlineMath math="\chi_V = \chi_W" /> は同値である。</p>

@@ -103,9 +103,17 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 8.2-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 8.2-2 (公式による計算)">
                 <p><InlineMath math="\sum\frac{2^n}{n}x^n" /> は、<InlineMath math="\sqrt[n]{|a_n|} = \dfrac{2}{\sqrt[n]{n}} \to 2" /> であるから <InlineMath math="L = 2" />、<InlineMath math="R = 1/2" /> である。<InlineMath math="\sum n^nx^n" /> は、<InlineMath math="\sqrt[n]{|a_n|} = n \to \infty" /> であるから <InlineMath math="L = \infty" />、<InlineMath math="R = 0" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                続いて、命題「比による収束半径の公式」に進みます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 8.2-1 (比による収束半径の公式)">
                 <p><InlineMath math="a_n \neq 0" /> で、</p>
@@ -121,6 +129,10 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 8.2-1 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 8.2-3 (比による計算)">
                 <p><InlineMath math="\sum\frac{x^n}{n^2}" /> は、</p>
@@ -189,6 +201,10 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 8.2-3 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 8.2-5 (アーベルの定理の適用)">
                 <BlockMath math="\ln(1 + x) = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n" />
                 <p>(<InlineMath math="|x| < 1" />) は §8.3 の項別積分で得られる。<InlineMath math="x = 1" /> で右辺は交代調和級数として収束するので、アーベルの定理により</p>
@@ -199,9 +215,18 @@ export default function PowerSeriesAndRadiusOfConvergence() {
                 <BlockMath math="\dfrac{\pi}{4} = 1 - \dfrac{1}{3} + \dfrac{1}{5} - \cdots" />
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「収束区間の端点と複素数への拡張」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="収束区間の端点と複素数への拡張">
                 <p>収束区間の端点上では、収束することも発散することも起こりえます。べき級数を複素数の変数に拡張すると、収束する領域は収束円板になります（複素解析）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「べき級数の収束と収束半径」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「べき級数の一様収束と項別微積分」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

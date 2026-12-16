@@ -59,7 +59,7 @@ export default function Content4_14_2_1() {
 
             <p className="leading-relaxed">実数体と複素数体では、直交基底のベクトルを定数倍することで、係数をさらに簡単にできます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.1-1 (実数体と複素数体上の分類)">
+            <ContentBox type="corollary" title="Corollary 2.1-1 (実数体と複素数体上の分類)">
                 <p><InlineMath math="(V, q)" /> を非退化な二次空間とする。</p>
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="K = \mathbb{C}" /> ならば、ある基底で <InlineMath math="q(x) = x_1^2 + \cdots + x_n^2" /> となる。</li>

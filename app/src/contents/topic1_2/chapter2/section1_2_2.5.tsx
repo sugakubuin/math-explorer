@@ -36,7 +36,7 @@ export default function HigherOrderDerivatives() {
                     <li><InlineMath math="n" /> 回微分（第 <InlineMath math="n" /> 次導関数）：<InlineMath math="y^{(n)}, \quad f^{(n)}(x), \quad \frac{d^n y}{dx^n}" /></li>
                 </ul>
                 <p className="mt-2 text-sm">
-                    ※ 4次以上は <InlineMath math="y''''" /> ではなく <InlineMath math="y^{(4)}" /> のように括弧付きの数字で表します（累乗 <InlineMath math="y^4" /> と区別するため）。
+                    4次以上は <InlineMath math="y''''" /> ではなく <InlineMath math="y^{(4)}" /> のように括弧付きの数字で表す（累乗 <InlineMath math="y^4" /> と区別するため）。また <InlineMath math="f^{(0)} = f" /> と約束する。<InlineMath math="n" /> 回微分可能で <InlineMath math="f^{(n)}" /> が連続な関数を <InlineMath math="C^n" /> 級の関数という。
                 </p>
             </ContentBox>
 
@@ -49,14 +49,14 @@ export default function HigherOrderDerivatives() {
                     <div>
                         <p><strong>(2)</strong> <InlineMath math="y = e^{2x}" /> の第 <InlineMath math="n" /> 次導関数を求めよ。</p>
                         <BlockMath math="\begin{aligned} y' &= e^{2x} \cdot 2 = 2e^{2x} \\ y'' &= 2 \cdot (e^{2x} \cdot 2) = 2^2 e^{2x} \\ y''' &= 2^2 \cdot (e^{2x} \cdot 2) = 2^3 e^{2x} \end{aligned}" />
-                        <p>したがって帰納的に推測して、<InlineMath math="y^{(n)} = 2^n e^{2x}" /> となる。</p>
+                        <p>この規則から <InlineMath math="y^{(n)} = 2^n e^{2x}" /> と推測できる。実際、<InlineMath math="y^{(n)} = 2^n e^{2x}" /> が成り立てば、連鎖律より <InlineMath math="y^{(n+1)} = 2^n \cdot 2e^{2x} = 2^{n+1} e^{2x}" /> となるので、数学的帰納法によりすべての自然数 <InlineMath math="n" /> で成り立つ。</p>
                     </div>
                 </div>
             </ContentBox>
 
             <p className="leading-relaxed">多項式は、微分するたびに次数が1つずつ下がり、何回か微分すると <InlineMath math="0" /> になります。これに対して、<InlineMath math="\sin x" /> は4回微分すると元に戻り、<InlineMath math="e^x" /> は何回微分しても変わりません。高階導関数のふるまいは、関数の種類をよく反映します。一般の第 <InlineMath math="n" /> 次導関数の式を求めたいときは、何回か計算して規則を見つけ、数学的帰納法で確かめる、という手順が基本です。</p>
 
-            <ContentBox type="remark" title="Remark （物理的意味）">
+            <ContentBox type="remark" title="高階導関数の物理的意味">
                 <p>
                     位置 <InlineMath math="x" /> が時間 <InlineMath math="t" /> の関数 <InlineMath math="x = x(t)" /> で表されるとき：
                 </p>
@@ -99,6 +99,34 @@ export default function HigherOrderDerivatives() {
                 </ul>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="n" /> についての数学的帰納法で示す。<InlineMath math="n = 1" /> のときは積の微分法則（Theorem 2.2-1）そのものである。
+                    <InlineMath math="n" /> で成り立つとし、<InlineMath math="u, v" /> が <InlineMath math="n+1" /> 回微分可能であるとする。
+                    仮定の式の各項を積の微分法則で微分すると
+                </p>
+                <BlockMath math="
+                    \begin{aligned}
+                    (uv)^{(n+1)}
+                    &= \sum_{k=0}^{n} \binom{n}{k} u^{(n+1-k)} v^{(k)} \\
+                    &\quad + \sum_{k=0}^{n} \binom{n}{k} u^{(n-k)} v^{(k+1)}
+                    \end{aligned}
+                " />
+                <p>
+                    となる。第2の和で <InlineMath math="k+1" /> を改めて <InlineMath math="k" /> とおくと、<InlineMath math="k = 1, \ldots, n+1" /> にわたる <InlineMath math="\binom{n}{k-1} u^{(n+1-k)} v^{(k)}" /> の和になる。
+                    2つの和で <InlineMath math="u^{(n+1-k)} v^{(k)}" /> の係数をまとめると、パスカルの三角形の関係式
+                </p>
+                <BlockMath math="\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}" />
+                <p>
+                  （<InlineMath math="1 \leq k \leq n" />）と、両端の係数 <InlineMath math="\binom{n}{0} = \binom{n+1}{0} = 1" />、<InlineMath math="\binom{n}{n} = \binom{n+1}{n+1} = 1" /> から、<InlineMath math="n+1" /> の場合の式を得る。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">証明は、二項定理を帰納法で示すときとまったく同じ形をしています。公式を、具体的な関数に使ってみます。</p>
+
             <ContentBox type="example" title="Example 2.5-2 （ライプニッツの公式の適用）">
                 <p>
                     <InlineMath math="y = x^2 e^x" /> の第 <InlineMath math="n" /> 次導関数を求めよ。
@@ -116,7 +144,7 @@ export default function HigherOrderDerivatives() {
                 <p>
                     ライプニッツの公式より、第 <InlineMath math="3" /> 項以降（<InlineMath math="k \ge 3" />）はすべて <InlineMath math="0" /> となる：
                 </p>
-                <BlockMath math="\begin{aligned} (e^x x^2)^{(n)} &= \binom{n}{0} e^x \cdot x^2 + \binom{n}{1} e^x \cdot 2x + \binom{n}{2} e^x \cdot 2 \\ &= 1 \cdot e^x x^2 + n \cdot e^x 2x + \frac{n(n-1)}{2} e^x \cdot 2 \\ &= e^x \{x^2 + 2nx + n(n-1)\} \end{aligned}" />
+                <BlockMath math="\begin{aligned} (e^x x^2)^{(n)} &= \binom{n}{0} e^x x^2 + \binom{n}{1} e^x \cdot 2x \\ &\quad + \binom{n}{2} e^x \cdot 2 \\ &= e^x x^2 + 2n x e^x + n(n-1) e^x \\ &= e^x \{x^2 + 2nx + n(n-1)\} \end{aligned}" />
             </ContentBox>
 
             <p className="leading-relaxed">この例では、<InlineMath math="x^2" /> の第3次以降の導関数が <InlineMath math="0" /> なので、和の中で残る項は3つだけです。多項式と、何回微分しても形の崩れない関数との積では、ライプニッツの公式が特に役立ちます。<InlineMath math="n" /> がどれだけ大きくても、計算の手間は変わりません。</p>

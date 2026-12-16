@@ -146,6 +146,11 @@ export default function Section2_2_7_4() {
             <ContentBox type="remark" title="候補点が最大・最小であることの確認">
                 <p>ラグランジュの未定乗数法が与えるのは、極値の「候補点」であって、それが最大値・最小値であることまでは保証しません。確認の方法として、(1) 制約集合が有界閉集合であれば、連続関数は最大値・最小値をとるので、候補点の値を比較する、(2) Example 7.5-3 や AM-GM 不等式の証明のように、境界に近づくと目的関数が <InlineMath math="0" /> や <InlineMath math="\infty" /> に発散することから、内部の唯一の候補点が最大（最小）であると結論する、といった方法があります。どちらの場合も、候補点を挙げるだけで終わらず、存在の議論を忘れないことが大切です。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「具体的な最適化問題」について見てきました。最後に、要点をまとめておきます。次の第8章では「陰関数定理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

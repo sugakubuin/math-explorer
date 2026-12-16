@@ -19,7 +19,7 @@ export default function MixingAndSpectralGap() {
             <p className="leading-relaxed">有限状態の連鎖で、定常分布 <InlineMath math="\pi" /> があるとします。</p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (混合時間)">
-                <p><InlineMath math="d(n) = \max_x d(p^{(n)}(x, \cdot), \pi)" /> とする。<InlineMath math="\varepsilon > 0" /> に対して</p>
+                <p><InlineMath math="\displaystyle d(n) = \max_x d(p^{(n)}(x, \cdot), \pi)" /> とする。<InlineMath math="\varepsilon > 0" /> に対して</p>
                 <BlockMath math="t_{\mathrm{mix}}(\varepsilon) = \min \lbrace n \mid d(n) \leq \varepsilon \rbrace" />
                 <p className="mt-2">を<b>混合時間</b>（mixing time）という。</p>
             </ContentBox>
@@ -31,7 +31,7 @@ export default function MixingAndSpectralGap() {
             <p className="leading-relaxed">固有値との関係を述べるため、次の量を定めます。</p>
 
             <ContentBox type="definition" title="Definition 5.4-2 (スペクトルギャップ)">
-                <p>可逆な既約連鎖の固有値を <InlineMath math="1 = \lambda_1 > \lambda_2 \geq \cdots \geq \lambda_N" /> とし、<InlineMath math="\lambda_* = \max_{j \geq 2} |\lambda_j|" /> とする。<InlineMath math="\gamma_* = 1 - \lambda_*" /> を<b>絶対スペクトルギャップ</b>、<InlineMath math="\gamma = 1 - \lambda_2" /> を<b>スペクトルギャップ</b>（spectral gap）という。</p>
+                <p>可逆な既約連鎖の固有値を <InlineMath math="1 = \lambda_1 > \lambda_2 \geq \cdots \geq \lambda_N" /> とし、<InlineMath math="\displaystyle \lambda_* = \max_{j \geq 2} |\lambda_j|" /> とする。<InlineMath math="\gamma_* = 1 - \lambda_*" /> を<b>絶対スペクトルギャップ</b>、<InlineMath math="\gamma = 1 - \lambda_2" /> を<b>スペクトルギャップ</b>（spectral gap）という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.4-2 (天気のギャップ)">
@@ -69,8 +69,8 @@ export default function MixingAndSpectralGap() {
 
             <p className="leading-relaxed">上下の評価を合わせると、混合時間はスペクトルギャップの逆数の程度だと分かります。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.4-1 (混合時間の上界)">
-                <p><InlineMath math="\pi_{\min} = \min_x \pi(x)" /> とすると、次が成り立つ。</p>
+            <ContentBox type="corollary" title="Corollary 5.4-1 (混合時間の上界)">
+                <p><InlineMath math="\displaystyle \pi_{\min} = \min_x \pi(x)" /> とすると、次が成り立つ。</p>
                 <BlockMath math="t_{\mathrm{mix}}(\varepsilon) \leq \Bigl\lceil \frac{1}{\gamma_*} \log \frac{1}{2 \varepsilon \sqrt{\pi_{\min}}} \Bigr\rceil" />
             </ContentBox>
 

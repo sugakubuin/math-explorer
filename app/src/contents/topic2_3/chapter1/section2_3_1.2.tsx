@@ -37,6 +37,10 @@ export default function DedekindCutsAndRealNumbers() {
                 <p className="mt-2"><InlineMath math="A" /> は空でなく、<InlineMath math="B" /> も空でない（<InlineMath math="1 \in A" />、<InlineMath math="2 \in B" />）。<InlineMath math="a \in A" /> ならば <InlineMath math="a < \dfrac{a + 2}{2} < 2" /> であるから、<InlineMath math="\dfrac{a+2}{2} \in A" /> は <InlineMath math="a" /> より大きく、<InlineMath math="A" /> に最大元は存在しない。また、<InlineMath math="B" /> は最小元 <InlineMath math="2" /> を持つ。したがって <InlineMath math="(A, B)" /> は切断であり、有理数 <InlineMath math="2" /> に対応する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例を踏まえて、次の定義を述べます。
+            </p>
+
             <ContentBox type="definition" title="Definition 1.2-2 (デデキント切断による実数の定義)">
                 <p>
                     有理数体 <InlineMath math="\mathbb{Q}" /> のデデキント切断 <InlineMath math="(A, B)" /> の全体を考え、その切断の一つ一つを「<strong>実数（Real number）</strong>」と定義し、すべての実数の集合を <InlineMath math="\mathbb{R}" /> と書く。
@@ -199,6 +203,11 @@ export default function DedekindCutsAndRealNumbers() {
             <ContentBox type="remark" title="切断による構成の長所と短所">
                 <p>切断による構成では、実数が有理数の集合だけで定義され、順序と上限の議論が極めて自然に進みます。一方で、加法・乗法が定義されたあとの体の公理の検証は、正負の場合分けを伴って煩雑になります。次節のコーシー列による構成は、これと対照的に、演算の定義が簡単で順序の扱いが少し複雑になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「デデキントの切断」を学びました。大切な点を次に整理します。続く §1.3 では「コーシー列による構成」に進みます。
+            </p>
 
             {/* Summary Box */}
             <ContentBox type="note" title="§1.2 のまとめ">

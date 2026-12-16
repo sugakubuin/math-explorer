@@ -52,7 +52,7 @@ export default function LowenheimSkolemTheorem() {
             <p className="leading-relaxed">理論の性質を、モデルの一意性から導く方法があります。</p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (範疇性と完全な理論)">
-                <p>無矛盾な理論 <InlineMath math="T" /> が、任意の文 <InlineMath math="\sigma" /> について <InlineMath math="T \vdash \sigma" /> または <InlineMath math="T \vdash \neg\sigma" /> を満たすとき、<InlineMath math="T" /> は<b>完全（complete）</b>であるという。濃度 <InlineMath math="\kappa" /> の <InlineMath math="T" /> のモデルがすべて同型であるとき（かつそのようなモデルがあるとき）、<InlineMath math="T" /> は <InlineMath math="\kappa" />-<b>範疇的（categorical）</b>であるという。</p>
+                <p>無矛盾な理論 <InlineMath math="T" /> が、任意の文 <InlineMath math="\sigma" /> について <InlineMath math="T \vdash \sigma" /> または <InlineMath math="T \vdash \neg\sigma" /> を満たすとき、<InlineMath math="T" /> は<b>完全（complete）</b>であるという。濃度 <InlineMath math="\kappa" /> の <InlineMath math="T" /> のモデルがすべて同型であるとき（かつそのようなモデルがあるとき）、<InlineMath math="T" /> は <InlineMath math="\kappa" />-<b>範疇的（はんちゅうてき、categorical）</b>であるという。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.4-3 (集合の理論)">

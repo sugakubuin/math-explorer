@@ -129,7 +129,7 @@ export default function Exercises3_6_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={10}>
                     <p><InlineMath math="F \in C^2(\mathbb{R})" /> は <InlineMath math="F'' > 0" /> を満たし、<InlineMath math="F'" /> は <InlineMath math="\mathbb{R}" /> から開区間 <InlineMath math="I" /> への全単射であるとする。<InlineMath math="F" /> のルジャンドル変換を <InlineMath math="H(p) = p\psi(p) - F(\psi(p))" />（<InlineMath math="\psi" /> は <InlineMath math="F'" /> の逆関数、<InlineMath math="p \in I" />）とする。次を証明せよ。</p>
-                    <p>(1) すべての <InlineMath math="p \in I" /> で <InlineMath math="H(p) = \max_{q \in \mathbb{R}}\big(pq - F(q)\big)" /> であり、最大値をとる <InlineMath math="q" /> は <InlineMath math="\psi(p)" /> だけである。</p>
+                    <p>(1) すべての <InlineMath math="p \in I" /> で <InlineMath math="\displaystyle H(p) = \max_{q \in \mathbb{R}}\big(pq - F(q)\big)" /> であり、最大値をとる <InlineMath math="q" /> は <InlineMath math="\psi(p)" /> だけである。</p>
                     <p>(2) すべての <InlineMath math="q \in \mathbb{R}" />、<InlineMath math="p \in I" /> で <InlineMath math="pq \le F(q) + H(p)" /> が成り立ち、等号は <InlineMath math="p = F'(q)" /> のときに限る。</p>
                     <p>(3) <InlineMath math="H" /> は <InlineMath math="I" /> 上の凸関数である。ただし、(3) では <InlineMath math="H" /> の微分可能性を使わずに示せ。</p>
                     <ExerciseSolution>

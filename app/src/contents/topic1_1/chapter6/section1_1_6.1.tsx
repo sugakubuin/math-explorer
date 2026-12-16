@@ -41,8 +41,8 @@ export default function EigenIntro() {
                     <InlineMath math="\mathbf{x}" /> を <InlineMath math="\lambda" /> に対する<strong>固有ベクトル</strong>（eigenvector）という。
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                    注意: <InlineMath math="\mathbf{x} = \mathbf{0}" /> は定義より除外されます（<InlineMath math="A\mathbf{0} = \lambda \mathbf{0}" /> は常に成り立ってしまうため）。
-                    一方、固有値 <InlineMath math="\lambda" /> が <InlineMath math="0" /> になることはあり得ます。
+                    注意: <InlineMath math="\mathbf{x} = \mathbf{0}" /> は定義より除外される（<InlineMath math="A\mathbf{0} = \lambda \mathbf{0}" /> はどんな <InlineMath math="\lambda" /> でも成り立ってしまうため）。
+                    一方、固有値 <InlineMath math="\lambda" /> が <InlineMath math="0" /> になることはありうる。
                 </p>
             </ContentBox>
 
@@ -57,8 +57,9 @@ export default function EigenIntro() {
                 </p>
                 <BlockMath math="A\mathbf{x} = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \end{pmatrix} = 3 \begin{pmatrix} 1 \\ 0 \end{pmatrix} = 3\mathbf{x}" />
                 <p>
-                    となり、<InlineMath math="\mathbf{x}" /> は向きを変えずに長さが3倍になっています。
-                    よって、<InlineMath math="\lambda = 3" /> は固有値であり、<InlineMath math="\mathbf{x} = {}^t(1, 0)" /> はその固有ベクトルです。
+                    となり、<InlineMath math="\mathbf{x}" /> は向きを変えずに長さが3倍になっている。
+                    よって、<InlineMath math="\lambda = 3" /> は固有値であり、<InlineMath math="\mathbf{x} = {}^t(1, 0)" /> はその固有ベクトルである。
+                    同様に <InlineMath math="A\,{}^t(0, 1) = {}^t(0, 1)" /> なので、<InlineMath math="1" /> も固有値である。
                 </p>
             </ContentBox>
 
@@ -66,23 +67,21 @@ export default function EigenIntro() {
                 <Fig6_1_1 />
             </Figure>
 
-            <p className="leading-relaxed">例では、行列を掛けても向きが変わらないベクトルと、そのときの倍率を確かめました。固有ベクトルを定数倍したものも、同じ固有値の固有ベクトルになります。つまり意味があるのは個々のベクトルではなく方向です。</p>
+            <p className="leading-relaxed">例では、行列を掛けても向きが変わらないベクトルと、そのときの倍率を確かめました。ただし、ある固有値に対する固有ベクトルは1本には決まりません。</p>
 
-            <p className="leading-relaxed">この性質が、固有ベクトルの考え方の出発点になります。</p>
-
-            <ContentBox type="note" title="Note">
+            <ContentBox type="remark" title="固有ベクトルの定数倍">
                 <p>
-                    固有ベクトルは一つではありません。
                     例えば上の例では <InlineMath math="\mathbf{x}' = {}^t(2, 0)" /> も <InlineMath math="A\mathbf{x}' = 3\mathbf{x}'" /> を満たすため、固有値3に対する固有ベクトルです。
-                    一般に、固有ベクトル <InlineMath math="\mathbf{x}" /> の定数倍 <InlineMath math="c\mathbf{x} (c \neq 0)" /> もまた固有ベクトルです。
+                    一般に、固有ベクトル <InlineMath math="\mathbf{x}" /> の定数倍 <InlineMath math="c\mathbf{x}" />（<InlineMath math="c \neq 0" />）もまた固有ベクトルです。
+                    実際、<InlineMath math="A(c\mathbf{x}) = c(A\mathbf{x}) = c\lambda\mathbf{x} = \lambda(c\mathbf{x})" /> であり、<InlineMath math="c\mathbf{x} \neq \mathbf{0}" /> だからです（Theorem 2.2-1）。
+                    つまり意味があるのは個々のベクトルではなく、その方向です。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
-            <p className="leading-relaxed">固有値と固有ベクトルがわかると、行列の働きを方向ごとの伸び縮みに分解して理解できます。ただし定義の式には未知のものが2つ含まれているので、そのままでは解けません。次節では、まず固有値だけを決める方程式を導きます。</p>
-            <p className="leading-relaxed">固有値という考え方は、振動の解析や微分方程式など、同じ変換を何度も繰り返す場面や時間変化を扱う場面で特に力を発揮します。</p>
+            <p className="leading-relaxed">固有値と固有ベクトルがわかると、行列の働きを方向ごとの伸び縮みに分解して理解できます。ただし定義の式には未知のものが2つ含まれているので、そのままでは解けません。次節では、まず固有値だけを決める方程式を導きます。固有値という考え方は、振動の解析や微分方程式など、同じ変換を何度も繰り返す場面や時間変化を扱う場面で特に力を発揮します。</p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

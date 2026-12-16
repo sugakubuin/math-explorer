@@ -42,7 +42,7 @@ export default function Exercises4_8_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={5}>
-                    <p>円周上の写像 <InlineMath math="T_3(x) = 3x\bmod1" /> について、すべての点でのリャプノフ指数を求め、Proposition 7.2-2 により、鋭敏性定数を1つ与えよ。</p>
+                    <p>円周上の写像 <InlineMath math="T_3(x) = 3x\bmod1" /> について、すべての点でのリャプノフ指数を求めよ。また、円周上の <InlineMath math="C^1" /> 級写像 <InlineMath math="f" /> が、すべての点で <InlineMath math="|f'| \ge \rho > 1" /> を満たすならば初期値鋭敏依存性をもつこと（Proposition 7.2-2）を用いて、<InlineMath math="T_3" /> の鋭敏性定数を1つ与えよ（証明では、<InlineMath math="M = \max|f'|" /> として <InlineMath math="r = 1/(2M)" /> をとる）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="T_3' = 3" /> なので、すべての点で <InlineMath math="\lambda = \log3" /> である。<InlineMath math="\rho = 3" />、<InlineMath math="M = 3" /> で、Proposition 7.2-2 の鋭敏性定数は <InlineMath math="r = 1/(2M) = 1/6" /> である。</p>
                     </ExerciseSolution>

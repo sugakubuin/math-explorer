@@ -43,7 +43,7 @@ export default function ArtinSchreierTheorem() {
 
             <p className="leading-relaxed">この定理を絶対ガロア群の言葉に直すと、群の形を強く制限する主張になります。単位元でない有限位数の元は、位数 <InlineMath math="2" /> に限ります。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.3-1 (有限位数の元)">
+            <ContentBox type="corollary" title="Corollary 6.3-1 (有限位数の元)">
                 <p>任意の体 <InlineMath math="F" /> の絶対ガロア群 <InlineMath math="G_F" /> で、有限位数の元の位数は <InlineMath math="1" /> か <InlineMath math="2" /> である。</p>
             </ContentBox>
 

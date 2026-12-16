@@ -28,7 +28,7 @@ export default function LocalProperties() {
 
             <p className="leading-relaxed">完全系列が保たれるので、部分加群と商加群は局所化と交換します。単射や全射という性質も失われません。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.4-1 (部分加群と商)">
+            <ContentBox type="corollary" title="Corollary 4.4-1 (部分加群と商)">
                 <p><InlineMath math="f : M \to N" /> に対して、<InlineMath math="\ker (S^{-1}f) = S^{-1} \ker f" />、<InlineMath math="\mathrm{Im} (S^{-1}f) = S^{-1} \mathrm{Im} f" /> である。特に <InlineMath math="f" /> が単射、全射なら <InlineMath math="S^{-1}f" /> もそうで、<InlineMath math="S^{-1}(M/N) \cong S^{-1}M/S^{-1}N" /> である。</p>
             </ContentBox>
 
@@ -67,7 +67,7 @@ export default function LocalProperties() {
 
             <p className="leading-relaxed">加群が <InlineMath math="0" /> かどうかが局所的に判定できるので、写像の単射性や全射性、イデアルの包含も、局所的に判定できます。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.4-2 (写像とイデアルの局所性)">
+            <ContentBox type="corollary" title="Corollary 4.4-2 (写像とイデアルの局所性)">
                 <p><InlineMath math="f : M \to N" /> が単射（全射）であることと、すべての極大イデアル <InlineMath math="\mathfrak{m}" /> で <InlineMath math="f_{\mathfrak{m}}" /> が単射（全射）であることは同値である。また、部分加群 <InlineMath math="L_1" />、<InlineMath math="L_2" /> が、すべての <InlineMath math="\mathfrak{m}" /> で <InlineMath math="(L_1)_{\mathfrak{m}} = (L_2)_{\mathfrak{m}}" /> なら一致する。</p>
             </ContentBox>
 

@@ -34,7 +34,7 @@ export default function Exercises3_2_Chapter4() {
                         <BlockMath math="n(\gamma, a) = \frac{1}{2\pi i}\oint_\gamma \frac{dz}{z - a}" />
                         <p className="mt-2">で定義される（Definition 4.4-2）。</p>
                         <p className="mt-2"><InlineMath math="\gamma'(t) = 4ie^{2it}" /> なので</p>
-                        <BlockMath math="n(\gamma, 0) = \frac{1}{2\pi i}\int_0^{2\pi} \frac{4ie^{2it}}{2e^{2it}}\,dt = \frac{1}{2\pi i}\int_0^{2\pi} 2i\,dt = 2" />
+                        <BlockMath math="\begin{aligned} n(\gamma, 0) &= \frac{1}{2\pi i}\int_0^{2\pi} \frac{4ie^{2it}}{2e^{2it}}\,dt \\ &= \frac{1}{2\pi i}\int_0^{2\pi} 2i\,dt = 2 \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="\gamma" /> は円周 <InlineMath math="|z| = 2" /> を2周する。</p>
                         <p className="mt-2"><InlineMath math="1/(z - 3)" /> は開円板 <InlineMath math="D(0, 3)" /> 上で正則で、<InlineMath math="\gamma^* \subset D(0, 3)" /> である。<InlineMath math="D(0, 3)" /> は凸なので星形領域であり、Theorem 4.3-1 より <InlineMath math="\displaystyle \oint_\gamma dz/(z - 3) = 0" />、すなわち <InlineMath math="n(\gamma, 3) = 0" /> である。</p>
                     </ExerciseSolution>

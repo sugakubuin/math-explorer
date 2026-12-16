@@ -17,11 +17,11 @@ export default function Likelihood() {
             <h2 className="text-2xl font-bold mt-8 mb-6">尤度と最尤推定量</h2>
 
             <ContentBox type="definition" title="Definition 3.1-1 (尤度関数と最尤推定量)">
-                <p>支配されたモデルの密度 <InlineMath math="p_\theta(x)" /> を、観測値 <InlineMath math="x" /> を固定して <InlineMath math="\theta" /> の関数とみた <InlineMath math="L(\theta) = p_\theta(x)" /> を<b>尤度関数</b>（likelihood function）、<InlineMath math="\ell(\theta) = \log L(\theta)" /> を<b>対数尤度</b>という。<InlineMath math="\Theta" /> の上で <InlineMath math="L" /> を最大にする <InlineMath math="\hat{\theta}(x)" /> を<b>最尤推定量</b>（maximum likelihood estimator, MLE）という。</p>
+                <p>支配されたモデルの密度 <InlineMath math="p_\theta(x)" /> を、観測値 <InlineMath math="x" /> を固定して <InlineMath math="\theta" /> の関数とみた <InlineMath math="L(\theta) = p_\theta(x)" /> を<b>尤度関数</b>（ゆうどかんすう、likelihood function）、<InlineMath math="\ell(\theta) = \log L(\theta)" /> を<b>対数尤度</b>という。<InlineMath math="\Theta" /> の上で <InlineMath math="L" /> を最大にする <InlineMath math="\hat{\theta}(x)" /> を<b>最尤推定量</b>（maximum likelihood estimator, MLE）という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.1-1 (ベルヌーイ標本)">
-                <p><InlineMath math="\displaystyle t = \sum x_i" /> とすると <InlineMath math="\ell(\theta) = t \log \theta + (n - t) \log (1 - \theta)" /> である。<InlineMath math="0 < t < n" /> のとき、導関数を <InlineMath math="0" /> とおくと <InlineMath math="\hat{\theta} = t/n" /> を得る。<InlineMath math="t = n" /> の場合は <InlineMath math="\theta" /> が <InlineMath math="1" /> に近いほど尤度が大きく、<InlineMath math="(0,1)" /> の中に最大点はない。</p>
+                <p>観測値 <InlineMath math="x = (x_1, \ldots, x_n)" /> の各 <InlineMath math="x_i" /> が、確率 <InlineMath math="\theta" /> で <InlineMath math="1" />、確率 <InlineMath math="1 - \theta" /> で <InlineMath math="0" /> をとる独立な確率変数の実現値であるとする（<InlineMath math="\Theta = [0, 1]" />）。このとき <InlineMath math="\displaystyle p_\theta(x) = \prod_{i=1}^{n} \theta^{x_i}(1 - \theta)^{1 - x_i}" /> である。<InlineMath math="\displaystyle t = \sum x_i" /> とすると <InlineMath math="\ell(\theta) = t \log \theta + (n - t) \log (1 - \theta)" /> である。<InlineMath math="0 < t < n" /> のとき、導関数を <InlineMath math="0" /> とおくと <InlineMath math="\hat{\theta} = t/n" /> を得る。<InlineMath math="t = n" /> の場合は <InlineMath math="\theta" /> が <InlineMath math="1" /> に近いほど尤度が大きく、<InlineMath math="(0,1)" /> の中に最大点はない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">最大点は存在しないことも、複数あることもあります。尤度が微分できる内点で最大になるときは、<b>尤度方程式</b> <InlineMath math="\nabla \ell(\theta) = 0" /> が成り立ちます。ただし、この方程式の解がすべて最大点とは限りません。</p>
@@ -63,17 +63,17 @@ export default function Likelihood() {
             <p className="leading-relaxed">最尤推定には、パラメータの表し方に依存しないという便利な性質があります。</p>
 
             <ContentBox type="proposition" title="Proposition 3.1-2 (最尤推定量の不変性と十分性)">
-                <p><InlineMath math="g" /> が <InlineMath math="\Theta" /> から <InlineMath math="\Lambda" /> への全単射で、<InlineMath math="\hat{\theta}" /> が最尤推定量ならば、<InlineMath math="\lambda = g(\theta)" /> の最尤推定量は <InlineMath math="g(\hat{\theta})" /> である。また十分統計量 <InlineMath math="T" /> があり、分解定理の <InlineMath math="h(x) > 0" /> ならば、最尤推定量は <InlineMath math="T(x)" /> の関数として選べる。</p>
+                <p><InlineMath math="\psi" /> が <InlineMath math="\Theta" /> から <InlineMath math="\Lambda" /> への全単射で、<InlineMath math="\hat{\theta}" /> が最尤推定量ならば、<InlineMath math="\lambda = \psi(\theta)" /> の最尤推定量は <InlineMath math="\psi(\hat{\theta})" /> である。また十分統計量 <InlineMath math="T" /> があり、分解定理の <InlineMath math="h(x) > 0" /> ならば、最尤推定量は <InlineMath math="T(x)" /> の関数として選べる。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\lambda" /> で番号づけた尤度は <InlineMath math="L(g^{-1}(\lambda))" /> だから、最大点は <InlineMath math="g(\hat{\theta})" /> である。分解 <InlineMath math="p_\theta(x) = g_\theta(T(x)) h(x)" /> より、最大化は <InlineMath math="g_\theta(T(x))" /> の最大化と同じで、<InlineMath math="T(x)" /> だけで決まる。</p>
+                <p><InlineMath math="\lambda" /> で番号づけた尤度は <InlineMath math="L(\psi^{-1}(\lambda))" /> だから、最大点は <InlineMath math="\psi(\hat{\theta})" /> である。分解 <InlineMath math="p_\theta(x) = g_\theta(T(x)) h(x)" /> より、最大化は <InlineMath math="g_\theta(T(x))" /> の最大化と同じで、<InlineMath math="T(x)" /> だけで決まる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed"><InlineMath math="g" /> が単射でない場合も、<InlineMath math="g(\hat{\theta})" /> を <InlineMath math="g(\theta)" /> の最尤推定量と呼びます。たとえば標準偏差の最尤推定値は、分散の最尤推定値の平方根です。一方、不偏性はこのような変換で失われます。</p>
+            <p className="leading-relaxed"><InlineMath math="\psi" /> が単射でない場合も、<InlineMath math="\psi(\hat{\theta})" /> を <InlineMath math="\psi(\theta)" /> の最尤推定量と呼びます。たとえば標準偏差の最尤推定値は、分散の最尤推定値の平方根です。一方、不偏性はこのような変換で失われます。</p>
 
             <ContentBox type="remark" title="尤度が有界でないモデル">
                 <p>正規分布を2つ混ぜたモデルで、各成分の平均と分散を未知とすると、1つの成分の平均をある観測値に合わせて分散を <InlineMath math="0" /> に近づければ、尤度はいくらでも大きくなります。大域的な最大点は存在しません。このときは、分散に下限を設けるか、尤度方程式の適切な局所解を使います。</p>

@@ -35,7 +35,7 @@ export default function MonotoneAndConvexFunctions() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.5-1 (単調性の確認)">
-                <p><InlineMath math="f(x) = x^3" /> は、<InlineMath math="x < y" /> ならば <InlineMath math="y^3 - x^3 = (y - x)(x^2 + xy + y^2) > 0" /> であるから狭義単調増加である。床関数 <InlineMath math="\lfloor x \rfloor" /> は、<InlineMath math="x < y" /> ならば <InlineMath math="\lfloor x \rfloor \le \lfloor y \rfloor" /> であるから単調増加であるが、狭義ではなく、整数点で不連続である。</p>
+                <p><InlineMath math="f(x) = x^3" /> は、<InlineMath math="x < y" /> ならば <InlineMath math="y^3 - x^3 = (y - x)(x^2 + xy + y^2) > 0" /> であるから狭義単調増加である。床関数 <InlineMath math="\lfloor x \rfloor" />（<InlineMath math="x" /> 以下の最大の整数。たとえば <InlineMath math="\lfloor 2.7 \rfloor = 2" />、<InlineMath math="\lfloor -0.5 \rfloor = -1" />）は、<InlineMath math="x < y" /> ならば <InlineMath math="\lfloor x \rfloor \le \lfloor y \rfloor" /> であるから単調増加であるが、狭義ではなく、整数点で不連続である。</p>
             </ContentBox>
 
             <p>
@@ -76,6 +76,10 @@ export default function MonotoneAndConvexFunctions() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 4.5-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 4.5-2 (不連続点が稠密な単調関数)">
                 <p>有理数全体を数列 <InlineMath math="q_1, q_2, \dots" /> として並べ（Example 2.3-6）、<InlineMath math="\displaystyle f(x) = \sum_{n:\ q_n \le x} 2^{-n}" /> と定める。これは <InlineMath math="\sum 2^{-n} = 1" /> より <InlineMath math="0 \le f \le 1" /> をみたす単調増加関数である。各有理数 <InlineMath math="q_n" /> で、<InlineMath math="f(q_n+) - f(q_n-) \ge 2^{-n} > 0" /> となる跳びがあるので不連続であり、不連続点は有理数全体（稠密）である。一方、無理数 <InlineMath math="x" /> では、跳びの大きさ <InlineMath math="2^{-n}" /> の項を有限個除いた残りが小さく抑えられることから連続である。Theorem 4.5-2 により不連続点は高々可算であり、この例ではちょうど有理数全体である。</p>
             </ContentBox>
@@ -94,6 +98,10 @@ export default function MonotoneAndConvexFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 4.5-3 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 4.5-3 (逆関数の連続性)">
                 <p><InlineMath math="f(x) = x^n" /> は <InlineMath math="[0, \infty)" /> 上で連続かつ狭義単調増加で、像は <InlineMath math="[0, \infty)" /> である。したがって、逆関数 <InlineMath math="x \mapsto \sqrt[n]{x}" /> は <InlineMath math="[0, \infty)" /> 上で連続である。</p>
@@ -217,7 +225,7 @@ export default function MonotoneAndConvexFunctions() {
                     開区間 <InlineMath math="(a, b)" /> 上で定義された凸関数 <InlineMath math="f" /> は、その区間の各点で連続である。
                 </p>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    ※ 注意：定義域を閉区間 <InlineMath math="[a, b]" /> とした場合、開区間 <InlineMath math="(a, b)" /> では連続になるが、端点 <InlineMath math="a" /> や <InlineMath math="b" /> においては不連続になる場合があります（例：端点だけ値が跳ね上がっているような凸関数）。
+                    ※ 注意：定義域を閉区間 <InlineMath math="[a, b]" /> とした場合、開区間 <InlineMath math="(a, b)" /> では連続になるが、端点 <InlineMath math="a" /> や <InlineMath math="b" /> においては不連続になる場合がある（例：端点だけ値が跳ね上がっているような凸関数）。
                 </p>
             </ContentBox>
 
@@ -227,6 +235,10 @@ export default function MonotoneAndConvexFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 4.5-4 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 4.5-5 (端点での不連続)">
                 <p>閉区間 <InlineMath math="[0, 1]" /> 上で <InlineMath math="f(x) = 0" /> (<InlineMath math="0 \le x < 1" />)、<InlineMath math="f(1) = 1" /> と定める。<InlineMath math="x, y < 1" /> ならば <InlineMath math="f(tx + (1-t)y) = 0 \le tf(x) + (1-t)f(y)" />、<InlineMath math="y = 1" />、<InlineMath math="x < 1" />、<InlineMath math="0 < t \le 1" /> のとき <InlineMath math="tx + (1-t) < 1" /> であるから <InlineMath math="f(tx + (1-t)\cdot 1) = 0 \le (1 - t)" /> が成り立つので、<InlineMath math="f" /> は凸関数である。しかし <InlineMath math="f" /> は <InlineMath math="x = 1" /> で不連続である。Theorem 4.5-4 の連続性は開区間の内部でしか保証されない。</p>
@@ -250,6 +262,10 @@ export default function MonotoneAndConvexFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 4.5-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 4.5-6 (算術平均と幾何平均の不等式)">
                 <p><InlineMath math="-\ln x" /> は <InlineMath math="(0, \infty)" /> 上の凸関数である（Proposition 6.2-3）。<InlineMath math="\lambda_i = 1/n" /> としてイェンセンの不等式を適用すると、正の数 <InlineMath math="x_1, \dots, x_n" /> に対して</p>

@@ -135,7 +135,7 @@ export default function Exercises3_1_Chapter4() {
                         <BlockMath math="\begin{aligned} \oint_{C_\rho} \nabla u \cdot \mathbf{n}\,ds &= \iint_{D_\rho} \mathrm{div}(\nabla u)\,dx\,dy \\ &= \iint_{D_\rho} \Delta u\,dx\,dy = 0 \end{aligned}" />
                         <p className="mt-2">となる。したがって <InlineMath math="(0, R]" /> 上で <InlineMath math="M'(\rho) = 0" /> であり、<InlineMath math="M" /> は定数である。</p>
                         <p className="mt-2">最後に <InlineMath math="\rho \to 0" /> の極限を調べる。<InlineMath math="u" /> は原点で連続なので、任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="\delta > 0" /> があり、<InlineMath math="|\mathbf{x}| < \delta" /> ならば <InlineMath math="|u(\mathbf{x}) - u(0, 0)| < \varepsilon" /> である。<InlineMath math="\rho < \delta" /> のとき</p>
-                        <BlockMath math="\begin{aligned} |M(\rho) - u(0, 0)| &\le \frac{1}{2\pi}\int_0^{2\pi} |u(\rho\,\mathbf{e}(\theta)) - u(0, 0)|\,d\theta \\ &< \varepsilon \end{aligned}" />
+                        <BlockMath math="\begin{aligned} &|M(\rho) - u(0, 0)| \\ &\quad \le \frac{1}{2\pi}\int_0^{2\pi} |u(\rho\,\mathbf{e}(\theta)) - u(0, 0)|\,d\theta \\ &\quad < \varepsilon \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="M" /> は定数なので <InlineMath math="M(\rho) = u(0, 0)" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

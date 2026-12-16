@@ -89,6 +89,11 @@ export default function CountabilityInMetricSpaces() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「距離空間の可算性」の内容を、次にまとめます。次の第10章では「完備距離空間」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

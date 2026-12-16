@@ -33,7 +33,7 @@ export default function DonskerTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="F" /> を有界連続とし、<InlineMath math="F_k(x) = \inf_y ( F(y) + k \| x - y \| )" /> とする。<InlineMath math="F_k" /> は有界でリプシッツ定数 <InlineMath math="k" /> をもち、<InlineMath math="k" /> について増加して <InlineMath math="F" /> に収束する。よって <InlineMath math="E F(W_n)" /> の下極限は <InlineMath math="E F_k(W)" /> 以上で、<InlineMath math="k \to \infty" /> として <InlineMath math="E F(W)" /> 以上となる。<InlineMath math="-F" /> にも適用する。</p>
+                <p><InlineMath math="F" /> を有界連続とし、<InlineMath math="\displaystyle F_k(x) = \inf_y ( F(y) + k \| x - y \| )" /> とする。<InlineMath math="F_k" /> は有界でリプシッツ定数 <InlineMath math="k" /> をもち、<InlineMath math="k" /> について増加して <InlineMath math="F" /> に収束する。よって <InlineMath math="E F(W_n)" /> の下極限は <InlineMath math="E F_k(W)" /> 以上で、<InlineMath math="k \to \infty" /> として <InlineMath math="E F(W)" /> 以上となる。<InlineMath math="-F" /> にも適用する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -42,7 +42,7 @@ export default function DonskerTheorem() {
             <p className="leading-relaxed">次に、途中の最大値を終点の分布で抑える不等式を用意します。</p>
 
             <ContentBox type="lemma" title="Lemma 3.6-2 (オッタヴィアーニの不等式)">
-                <p><InlineMath math="S_k" /> を独立な項の部分和とし、<InlineMath math="c = \max_{k \leq n} P(|S_n - S_k| > a) < 1" /> とする。このとき次が成り立つ。</p>
+                <p><InlineMath math="S_k" /> を独立な項の部分和とし、<InlineMath math="\displaystyle c = \max_{k \leq n} P(|S_n - S_k| > a) < 1" /> とする。このとき次が成り立つ。</p>
                 <BlockMath math="P(\max_{k \leq n} |S_k| > 2a) \leq \frac{P(|S_n| > a)}{1 - c}" />
             </ContentBox>
 
@@ -83,7 +83,7 @@ export default function DonskerTheorem() {
             <p className="leading-relaxed">定理の応用は、汎関数 <InlineMath math="G" /> を選ぶことで得られます。<InlineMath math="G" /> が連続ならば、有界連続な <InlineMath math="f" /> との合成も有界連続なので、<InlineMath math="G(W_n)" /> は <InlineMath math="G(B)" /> に分布収束します。</p>
 
             <ContentBox type="example" title="Example 3.6-2 (ランダムウォークの最大値)">
-                <p><InlineMath math="G(w) = \max w" /> は連続である。よって <InlineMath math="\max_{k \leq n} S_k / \sqrt{n}" /> は <InlineMath math="M_1" /> に分布収束し、極限は <InlineMath math="|Z|" /> の分布である。<InlineMath math="n" /> が大きいとき、<InlineMath math="100" /> 歩の硬貨投げの最大値が <InlineMath math="10" /> を超える確率はおよそ <InlineMath math="0.32" /> と見積もれる。</p>
+                <p><InlineMath math="G(w) = \max w" /> は連続である。よって <InlineMath math="\displaystyle \max_{k \leq n} S_k / \sqrt{n}" /> は <InlineMath math="M_1" /> に分布収束し、極限は <InlineMath math="|Z|" /> の分布である。<InlineMath math="n" /> が大きいとき、<InlineMath math="100" /> 歩の硬貨投げの最大値が <InlineMath math="10" /> を超える確率はおよそ <InlineMath math="0.32" /> と見積もれる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">整数値の歩みでは、有限の歩数のときの端の扱いで誤差が出ます。それでも大きさの目安としては十分に使えます。</p>

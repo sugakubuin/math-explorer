@@ -64,8 +64,8 @@ export default function ImageAndPreimageProperties() {
                     <li>一方、<InlineMath math="f(A) = \{c\}" /> かつ <InlineMath math="f(B) = \{c\}" /> なので、それらの共通部分は <InlineMath math="f(A) \cap f(B) = \{c\}" />。</li>
                 </ul>
                 <p className="mt-4">
-                    明らかに <InlineMath math="\emptyset \neq \{c\}" /> であり、左辺の方が小さくなります。
-                    このズレは、<strong>「定義域では別々の場所にいた元たちが、写像によって定義域外の一点に合流してしまった」</strong>ことで発生します。
+                    明らかに <InlineMath math="\emptyset \neq \{c\}" /> であり、左辺の方が小さくなる。
+                    このズレは、<strong>「定義域では別々の場所にいた元たちが、写像によって定義域外の一点に合流してしまった」</strong>ことで生じる。
                 </p>
             </ContentBox>
 
@@ -180,6 +180,11 @@ export default function ImageAndPreimageProperties() {
                     写像を「前方へ写す」よりも「後方へ引き戻す（Pullback）」方が、数学的には扱いやすいことが多いのです。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「像と逆像の性質」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「関係」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">

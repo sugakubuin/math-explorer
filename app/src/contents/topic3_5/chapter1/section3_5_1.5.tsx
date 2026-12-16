@@ -155,6 +155,11 @@ export default function LegendreEquationsAndPolynomials() {
                 <p>と展開されます（多重極展開）。<InlineMath math="P_n" /> を一般化した球面調和関数は、量子力学の角運動量や地球の重力場の記述に使われます（特殊関数論）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ルジャンドル方程式とルジャンドル多項式」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第2章では「行列指数関数と連立ODE」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ルジャンドル方程式の漸化式は <InlineMath math="k = n" /> で途切れ、<InlineMath math="n" /> 次の多項式解が定数倍を除いて一意に存在する。</li>

@@ -6,7 +6,7 @@ export default function ConicStandardFormsAndClassification() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                楕円・放物線・双曲線は、古代ギリシャ以来、円錐曲線として研究されてきました。座標を導入すると、これらは 2 変数の 2 次方程式の解集合として統一的に扱えます。この節では、線形代数学の二次形式の対角化（Theorem 12.3-1）とシルベスターの慣性法則（Theorem 12.4-1）を使って、平面の 2 次曲線を合同変換によって標準形に直し、判別式で分類します。
+                楕円・放物線・双曲線は、古代ギリシャ以来、円錐曲線として研究されてきました。座標を導入すると、これらは 2 変数の 2 次方程式の解集合として統一的に扱えます。この節では、線形代数学の二次形式の対角化（2-1 線形代数学II の Theorem 12.3-1）とシルベスターの慣性法則（2-1 線形代数学II の Theorem 12.4-1）を使って、平面の 2 次曲線を合同変換によって標準形に直し、判別式で分類します。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -14,7 +14,7 @@ export default function ConicStandardFormsAndClassification() {
             <h2 className="text-2xl font-bold mt-8 mb-6">二次曲線と行列表示</h2>
 
             <p className="leading-relaxed">
-                一般の 2 次方程式は 2 次の項、1 次の項、定数項からなります。2 次の項は 2-1 Definition 12.1-1 の二次形式であり、1 次の項と定数項も合わせると、<InlineMath math="3 \times 3" /> の対称行列で表せます。
+                一般の 2 次方程式は 2 次の項、1 次の項、定数項からなります。2 次の項は 2-1 線形代数学II の Definition 12.1-1 の二次形式であり、1 次の項と定数項も合わせると、<InlineMath math="3 \times 3" /> の対称行列で表せます。
             </p>
 
             <ContentBox type="definition" title="Definition 3.1-1 (二次曲線)">
@@ -51,7 +51,7 @@ export default function ConicStandardFormsAndClassification() {
             <h2 className="text-2xl font-bold mt-8 mb-6">標準形と分類</h2>
 
             <p className="leading-relaxed">
-                2-1 Theorem 12.3-1 によれば、実対称行列 <InlineMath math="A" /> は直交行列で対角化できます。これを使って <InlineMath math="xy" /> の項を消し、続いて平方完成で 1 次の項を消すと、二次曲線は 5 種類の標準形に帰着されます。
+                2-1 線形代数学II の Theorem 12.3-1 によれば、実対称行列 <InlineMath math="A" /> は直交行列で対角化できます。これを使って <InlineMath math="xy" /> の項を消し、続いて平方完成で 1 次の項を消すと、二次曲線は 5 種類の標準形に帰着されます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.1-1 (二次曲線の標準形)">
@@ -63,7 +63,7 @@ export default function ConicStandardFormsAndClassification() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>2-1 Theorem 12.3-1 より、直交行列 <InlineMath math="P" />（必要なら列の符号を換えて <InlineMath math="\det P = 1" /> とする）で <InlineMath math="P^{\mathsf{T}}AP = \mathrm{diag}(\lambda_1, \lambda_2)" /> とできる。座標を回転すると、方程式は</p>
+                <p>2-1 線形代数学II の Theorem 12.3-1 より、直交行列 <InlineMath math="P" />（必要なら列の符号を換えて <InlineMath math="\det P = 1" /> とする）で <InlineMath math="P^{\mathsf{T}}AP = \mathrm{diag}(\lambda_1, \lambda_2)" /> とできる。座標を回転すると、方程式は</p>
                 <BlockMath math="\lambda_1x^2 + \lambda_2y^2 + 2d'x + 2e'y + f = 0" />
                 <p>の形になる。<InlineMath math="A \neq 0" /> なので <InlineMath math="\lambda_1, \lambda_2" /> は同時には <InlineMath math="0" /> でない。</p>
                 <p><b>(i) <InlineMath math="\lambda_1\lambda_2 \neq 0" /> のとき。</b>平方完成して平行移動すると <InlineMath math="\lambda_1X^2 + \lambda_2Y^2 = k" /> となる。<InlineMath math="k \neq 0" /> の場合、両辺を <InlineMath math="k" /> で割ると、<InlineMath math="\lambda_1/k" />、<InlineMath math="\lambda_2/k" /> がともに正なら楕円、異符号なら双曲線（必要なら <InlineMath math="X, Y" /> を入れ替える）、ともに負なら空集合である。<InlineMath math="k = 0" /> の場合、<InlineMath math="\lambda_1, \lambda_2" /> が同符号なら 1 点、異符号なら交わる 2 直線である。</p>
@@ -116,7 +116,7 @@ export default function ConicStandardFormsAndClassification() {
             </p>
 
             <ContentBox type="remark" title="慣性法則とアフィン分類・射影分類">
-                <p>実数体上の分類は、2-1 Theorem 12.4-1（シルベスターの慣性法則）の符号数による分類を、座標の取り替えの範囲で細かくしたものです。アフィン変換（拡大・縮小を含む）まで許すと、楕円・双曲線・放物線は、それぞれ 1 種類（<InlineMath math="x^2 + y^2 = 1" />、<InlineMath math="x^2 - y^2 = 1" />、<InlineMath math="y = x^2" />）にまとまります。さらに射影変換まで許すと、楕円・双曲線・放物線は 1 種類に統一されます（§5.4）。</p>
+                <p>実数体上の分類は、2-1 線形代数学II の Theorem 12.4-1（シルベスターの慣性法則）の符号数による分類を、座標の取り替えの範囲で細かくしたものです。アフィン変換（拡大・縮小を含む）まで許すと、楕円・双曲線・放物線は、それぞれ 1 種類（<InlineMath math="x^2 + y^2 = 1" />、<InlineMath math="x^2 - y^2 = 1" />、<InlineMath math="y = x^2" />）にまとまります。さらに射影変換まで許すと、楕円・双曲線・放物線は 1 種類に統一されます（§5.4）。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

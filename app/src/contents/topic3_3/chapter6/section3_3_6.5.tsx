@@ -115,6 +115,11 @@ export default function CantorFunction() {
                 <p>単調増加な連続関数 <InlineMath math="f" /> は、区間 <InlineMath math="(x, y]" /> に <InlineMath math="f(y) - f(x)" /> を与える測度 <InlineMath math="\mu_f" />（ルベーグ＝スティルチェス測度）を定めます。Proposition 6.5-3 の分解はこの測度の分解に対応し、<InlineMath math="f_{ac}" /> の部分は密度 <InlineMath math="f'" /> をもつ測度 <InlineMath math="f' \, d\lambda" /> を、<InlineMath math="f_s" /> の部分はルベーグ測度と互いに特異な測度（カントール関数ならば零集合 <InlineMath math="C" /> の上に集中した測度）を与えます。不連続な単調関数ではさらに跳びの部分が加わり、点に集中した測度に対応します。これらは §7.4 のルベーグ分解定理として、一般の測度について定式化されます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「カントール関数」を学びました。大切な点を次に整理します。次の第7章では「測度の分解と表現定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>カントール関数は連続な単調増加関数で、a.e. で導関数が <InlineMath math="0" /> なので <InlineMath math="\displaystyle \int_0^1 c' = 0 < 1 = c(1) - c(0)" /> となる。</li>

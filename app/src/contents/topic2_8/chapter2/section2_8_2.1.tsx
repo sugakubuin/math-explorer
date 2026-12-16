@@ -204,6 +204,11 @@ export default function SubgroupsAndCriteria() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「部分群の定義と判定法」を学びました。大切な点を次に整理します。続く §2.2 では「巡回群」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>群 <InlineMath math="G" /> の部分集合 <InlineMath math="H" /> が <InlineMath math="G" /> の演算で群になるとき <InlineMath math="H \leq G" /> と書き、部分群という。部分群の単位元と逆元は <InlineMath math="G" /> のものと一致する。</li>

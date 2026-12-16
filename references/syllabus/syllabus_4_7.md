@@ -90,14 +90,14 @@
 
 - **2. キリング方程式**
   - Proposition 1.4-2 (キリング方程式：局所座標で $X = X^k\partial_k$ とする。$\mathcal{L}_Xg$ の成分は次で与えられる。 $(\mathcal{L}_Xg)_{ij} = X^k\frac{\partial g_{ij}}{\partial x^k} + g_{kj}\frac{\partial X^k}{\partial x^i} + g_{ik}\frac{\partial X^k}{\partial x^j}$ したがって $X$ がキリング場であることは、すべての $i,j$ でこの式が $0$ になることと同値である。これをキリング方程式（Killing equation）という)
-  - Proof (4-6 多様体論の Theorem 5.4-2 より、$(\mathcal{L}_Xg)(Y,Z) = X(g(Y,Z)) - g([X,Y],Z) - g(Y,[X,Z])$ である。$Y = \partial_i$、$Z = \partial_j$ を代入する)
+  - Proof (4-6 多様体論 の Theorem 5.4-2 より、$(\mathcal{L}_Xg)(Y,Z) = X(g(Y,Z)) - g([X,Y],Z) - g(Y,[X,Z])$ である。$Y = \partial_i$、$Z = \partial_j$ を代入する)
   - Example 1.4-3 (球面上の判定：$S^2$ で $g = d\theta^2 + \sin^2\theta\,d\phi^2$ とする。$X = \partial_\phi$ では $X^k$ が定数で、$g_{ij}$ が $\phi$ によらないので、すべての成分が $0$ である。よって $\partial_\phi$ はキリング場である（軸のまわりの回転）。一方 $X = \partial_\theta$ では $(\mathcal{L}_Xg)_{\phi\phi} = \partial_\theta(\sin^2\theta) = 2\sin\theta\cos\theta$ は $\theta \ne \pi/2$ で $0$ でない。よって $\partial_\theta$ はキリング場でない)
   - Example 1.4-4 (上半平面のキリング場：$\mathbb{H}^2$ で $g_{ij} = y^{-2}\delta_{ij}$ とする。次の3つはキリング場である。 (1) $\partial_x$：$g_{ij}$ が $x$ によらないので成立する。 (2) $x\partial_x + y\partial_y$：$X^k\partial_k(y^{-2}) = y\cdot(-2y^{-3}) = -2y^{-2}$ で、$\partial_iX^k = \delta_i^k$ より残りの項の和は $2y^{-2}\delta_{ij}$ である。合計は $0$ になる。 (3) $X = (x^2-y^2)\partial_x + 2xy\,\partial_y$：$X^k\partial_k(y^{-2}) = -4xy^{-2}$ である。$\partial_xX^x = \partial_yX^y = 2x$、$\partial_xX^y = 2y$、$\partial_yX^x = -2y$ より、$(x,x)$ 成分と $(y,y)$ 成分は $-4xy^{-2} + 2y^{-2}\cdot 2x = 0$、$(x,y)$ 成分は $y^{-2}(2y-2y) = 0$ となる。これらのフローは、順に平行移動、拡大、そして Proposition 1.3-3 の等長変換の1パラメータ族にあたる)
 
 - **3. キリング場のリー代数**
   - Proposition 1.4-3 (括弧積で閉じること：$X,Y$ がキリング場ならば、$[X,Y]$ もキリング場である)
-  - Proof (4-6 多様体論の Theorem 5.4-2 より、$X$ がキリング場であることは、任意のベクトル場 $A,B$ に対して次が成り立つことと同値である。 $X\,g(A,B) = g([X,A],B) + g(A,[X,B])$ $Z = [X,Y]$ とおく)
-  - Definition 1.4-2 (キリング場のリー代数：$(M,g)$ のキリング場全体の集合を、リー括弧積とともに考えたものを、キリング場のリー代数（Lie algebra of Killing fields）といい、$\mathfrak{kill}(M,g)$ と書く。これは実線形空間で、括弧積は双線形、反対称で、ヤコビ恒等式（4-6 の Proposition 4.4-2）を満たす)
+  - Proof (4-6 多様体論 の Theorem 5.4-2 より、$X$ がキリング場であることは、任意のベクトル場 $A,B$ に対して次が成り立つことと同値である。 $X\,g(A,B) = g([X,A],B) + g(A,[X,B])$ $Z = [X,Y]$ とおく)
+  - Definition 1.4-2 (キリング場のリー代数：$(M,g)$ のキリング場全体の集合を、リー括弧積とともに考えたものを、キリング場のリー代数（Lie algebra of Killing fields）といい、$\mathfrak{kill}(M,g)$ と書く。これは実線形空間で、括弧積は双線形、反対称で、ヤコビ恒等式（4-6 多様体論 の Proposition 4.4-2）を満たす)
   - Example 1.4-5 (平面のキリング場：$\mathbb{R}^2$ のキリング場 $P = \partial_x$、$Q = \partial_y$、$R = x\partial_y - y\partial_x$ の括弧積は次のとおりである。 $[P,Q] = 0, [P,R] = \partial_y = Q, [Q,R] = -\partial_x = -P$ よって $\mathrm{span}\{P,Q,R\}$ は括弧積で閉じた3次元のリー代数である)
   - Example 1.4-6 (球面のキリング場：$A$ を $(n+1)$ 次の歪対称行列とし、$\mathbb{R}^{n+1}$ 上のベクトル場 $X_A(x) = Ax$ を考える。$\langle Ax,x\rangle = 0$ なので、$X_A$ は $S^n$ に接する。フローは $x \mapsto e^{tA}x$ で、$e^{tA} \in O(n+1)$ である。Example 1.3-5 と Proposition 1.4-1 より、$X_A|_{S^n}$ は $S^n$ のキリング場である。成分で書くと $X_A = \sum A_{ij}x^j\partial_i$ で、$x^i\partial_j - x^j\partial_i$ が基底になる。直接計算すると $[X_A,X_B] = X_{BA-AB}$ となり、これらは $n(n+1)/2$ 次元のリー代数をなす)
   - Remark (対称性と保存量：ユークリッド空間のキリング場は、平行移動と回転です。物理では、平行移動対称性から運動量が、回転対称性から角運動量が保存されます。一般のリーマン多様体でも、キリング場 $X$ があると、測地線に沿って $g(c',X)$ が一定になります)
@@ -263,7 +263,7 @@
   - Proposition 3.2-2 (測地線方程式のオイラー＝ラグランジュ形式：ラグランジュ関数 $\mathcal{L}(x,\dot x) = \frac12\sum g_{ij}(x)\dot x^i\dot x^j$ に対するオイラー＝ラグランジュ方程式は、測地線方程式と同値である。 $\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot x^k} - \frac{\partial\mathcal{L}}{\partial x^k} = 0$)
   - Proof ($\displaystyle \partial\mathcal{L}/\partial\dot x^k = \sum_jg_{kj}\dot x^j$ を $t$ で微分すると、$\sum g_{kj}\ddot x^j + \sum\partial_ig_{kj}\,\dot x^i\dot x^j$ である)
   - Lemma 3.2-2 (キリング場の共変微分：ベクトル場 $X$ と、任意のベクトル場 $Y,Z$ に対し、次が成り立つ。 $(\mathcal{L}_Xg)(Y,Z) = g(\nabla_YX,Z) + g(Y,\nabla_ZX)$ 特に $X$ がキリング場ならば、$g(\nabla_YX,Y) = 0$ である)
-  - Proof (4-6 多様体論の Theorem 5.4-2 より $(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])$ である)
+  - Proof (4-6 多様体論 の Theorem 5.4-2 より $(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])$ である)
   - Proposition 3.2-3 (キリング場と保存量：$X$ をキリング場、$\gamma$ を測地線とする。このとき $g(\gamma',X)$ は $\gamma$ に沿って一定である)
   - Proof (Proposition 2.2-2 の証明で示した式と $D_t\gamma' = 0$ より $\frac{d}{dt}\,g(\gamma',X) = g\!\left(\frac{D\gamma'}{dt},X\right) + g\!\left(\gamma',\frac{DX}{dt}\right) = g(\gamma',\nabla_{\gamma'}X)$ である)
   - Example 3.2-5 (球面の測地線：$S^2$ で $\partial_\phi$ はキリング場である（Example 1.4-3）。測地線 $(\theta(t),\phi(t))$ は、単位速さとして $\dot\theta^2 + \sin^2\theta\,\dot\phi^2 = 1$ を満たし、Proposition 3.2-3 より $g(\gamma',\partial_\phi) = \sin^2\theta\,\dot\phi = c$ は一定である。この2式から $\dot\theta^2 = 1 - \frac{c^2}{\sin^2\theta}$ を得る。測地線が極に最も近づく点では $\dot\theta = 0$ なので、そこで $\sin\theta = |c|$ である。これは、大円が、軸から測った傾きに応じて、極から決まった距離までしか近づかないことを表す)
@@ -665,7 +665,7 @@
 **内容:** 接束・余接束・テンソル束をベクトル束として統一的に扱う（多様体論の復習）
 
 - **1. ベクトル束と変換関数**
-  - Definition 7.1-1 (コサイクルによるベクトル束：開被覆 $\{U_\alpha\}$ 上の、滑らかな関数の族 $g_{\alpha\beta} : U_\alpha\cap U_\beta \to GL(r,\mathbb{K})$ が、次を満たすとき、コサイクル（cocycle）という。 $g_{\alpha\alpha} = I, \qquad g_{\alpha\beta}\,g_{\beta\gamma} = g_{\alpha\gamma} \quad (U_\alpha\cap U_\beta\cap U_\gamma \text{ 上})$ コサイクルから、$\bigsqcup_\alpha U_\alpha\times\mathbb{K}^r$ を $(x,v)_\beta \sim (x,g_{\alpha\beta}(x)v)_\alpha$ で同一視して、ベクトル束 $E$ が得られる（4-6 多様体論の Theorem 4.1-1）)
+  - Definition 7.1-1 (コサイクルによるベクトル束：開被覆 $\{U_\alpha\}$ 上の、滑らかな関数の族 $g_{\alpha\beta} : U_\alpha\cap U_\beta \to GL(r,\mathbb{K})$ が、次を満たすとき、コサイクル（cocycle）という。 $g_{\alpha\alpha} = I, \qquad g_{\alpha\beta}\,g_{\beta\gamma} = g_{\alpha\gamma} \quad (U_\alpha\cap U_\beta\cap U_\gamma \text{ 上})$ コサイクルから、$\bigsqcup_\alpha U_\alpha\times\mathbb{K}^r$ を $(x,v)_\beta \sim (x,g_{\alpha\beta}(x)v)_\alpha$ で同一視して、ベクトル束 $E$ が得られる（4-6 多様体論 の Theorem 4.1-1）)
   - Example 7.1-1 (接束とその変換関数：多様体 $M$ の座標近傍 $(U_\alpha,x_\alpha)$ に対し、接束 $TM$ の局所自明化は、座標ベクトルの基底による。変換関数は、座標変換のヤコビ行列 $g_{\alpha\beta} = \partial x_\alpha/\partial x_\beta$ で、コサイクル条件は、連鎖律である)
   - Proposition 7.1-1 (ベクトル束の演算：コサイクル $g_{\alpha\beta}$（階数 $r$）、$g'_{\alpha\beta}$（階数 $r'$）で与えられるベクトル束 $E,E'$ に対し、次も、同じ開被覆上のコサイクルである。 (1) 直和 $E\oplus E'$：$\mathrm{diag}(g_{\alpha\beta},g'_{\alpha\beta})$ (2) テンソル積 $E\otimes E'$：$g_{\alpha\beta}\otimes g'_{\alpha\beta}$（クロネッカー積） (3) 双対束 $E^*$：$(g_{\alpha\beta}^{-1})^T$ (4) 外積冪 $\Lambda^kE$：$\Lambda^kg_{\alpha\beta}$)
   - Proof (恒等条件と積の条件は、ブロック対角行列、クロネッカー積、逆転置、外積冪が、それぞれ行列の積を保つ（$\Lambda^k(AB) = \Lambda^kA\,\Lambda^kB$ など）ことと、$(AB)^{-T} = A^{-T}B^{-T}$ から従う)
@@ -870,7 +870,7 @@
 - **3. 位相的な帰結**
   - Corollary 8.4-2 (消えないベクトル場の非存在：向き付けられた閉リーマン多様体 $M^{2m}$ で、$\chi(M) \ne 0$ ならば、どこでも $0$ でないベクトル場は存在しない。特に、$TM$ は自明でない)
   - Proof (消えないベクトル場 $V$ があれば、$TM = \mathbb{R}V\oplus V^\perp$ で、自明な直線束を直和因子にもつ)
-  - Example 8.4-3 (毛玉の定理とトーラス：$\chi(S^{2m}) = 2 \ne 0$ なので、偶数次元球面には、消えないベクトル場がない（毛玉の定理。4-6 多様体論の Theorem 8.4-2）。向き付けられた閉曲面では、種数 $g \ne 1$ ならば $\chi = 2 - 2g \ne 0$ で、消えないベクトル場がなく、トーラス（$\chi = 0$）には存在する（座標ベクトル場 $\partial_x$）)
+  - Example 8.4-3 (毛玉の定理とトーラス：$\chi(S^{2m}) = 2 \ne 0$ なので、偶数次元球面には、消えないベクトル場がない（毛玉の定理。4-6 多様体論 の Theorem 8.4-2）。向き付けられた閉曲面では、種数 $g \ne 1$ ならば $\chi = 2 - 2g \ne 0$ で、消えないベクトル場がなく、トーラス（$\chi = 0$）には存在する（座標ベクトル場 $\partial_x$）)
   - Remark (オイラー類の意味と指数定理へ：オイラー類は、「一般の切断が零になる点の個数」（ポアンカレ双対）という幾何的な意味をもち、ポアンカレ＝ホップの定理は、その接束への適用です)
 
 ---

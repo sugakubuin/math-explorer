@@ -81,7 +81,7 @@ export default function Exercises2_6_Chapter6() {
                     <p><InlineMath math="A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}" /> について、<InlineMath math="e^{Ax}" /> を行列指数関数の定義から求め、初期条件 <InlineMath math="\boldsymbol{y}(0) = (1, 1)^\top" /> をみたす <InlineMath math="\boldsymbol{y}' = A\boldsymbol{y}" /> の解を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="A = 2I + N" />、<InlineMath math="N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}" /> と書ける。<InlineMath math="2I" /> と <InlineMath math="N" /> は可換で <InlineMath math="N^2 = O" /> なので、二項定理より <InlineMath math="A^k = 2^kI + k2^{k-1}N" /> である。よって</p>
-                        <BlockMath math="e^{Ax} = \sum_{k=0}^{\infty}\frac{x^k}{k!}2^kI + \sum_{k=1}^{\infty}\frac{x^k}{(k - 1)!}2^{k-1}N = e^{2x}I + xe^{2x}N = e^{2x}\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}" />
+                        <BlockMath math="\begin{aligned} e^{Ax} &= \sum_{k=0}^{\infty}\frac{x^k}{k!}2^kI + \sum_{k=1}^{\infty}\frac{x^k}{(k - 1)!}2^{k-1}N \\ &= e^{2x}I + xe^{2x}N \\ &= e^{2x}\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix} \end{aligned}" />
                         <p className="mt-2">である（Definition 6.2-1）。Theorem 6.2-1 より解は</p>
                         <BlockMath math="\boldsymbol{y} = e^{Ax}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = e^{2x}\begin{pmatrix} 1 + x \\ 1 \end{pmatrix}" />
                         <p className="mt-2">である。<InlineMath math="A" /> の固有値は 2 のみで、固有ベクトルは <InlineMath math="(1, 0)^\top" /> の定数倍しかないので、<InlineMath math="A" /> は対角化できない。</p>

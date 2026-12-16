@@ -175,6 +175,11 @@ export default function FundamentalSolutionByContinuedFractions() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「連分数による基本解の構成」を学びました。大切な点を次に整理します。続く §9.3 では「解全体の構造」に進みます。
+            </p>
+
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sqrt{d}" /> の展開は <InlineMath math="P_{k+1} = a_k Q_k - P_k" />、<InlineMath math="Q_{k+1} = (d - P_{k+1}^2)/Q_k" /> の整数の漸化式で計算でき、近似分数は <InlineMath math="p_{k-1}^2 - dq_{k-1}^2 = (-1)^k Q_k" /> をみたす（Proposition 9.2-1）。</li>

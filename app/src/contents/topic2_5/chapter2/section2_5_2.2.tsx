@@ -170,6 +170,11 @@ export default function InteriorClosureBoundary() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「内部・閉包・境界・導集合」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「稠密性と可分性」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

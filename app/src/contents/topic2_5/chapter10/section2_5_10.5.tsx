@@ -100,6 +100,11 @@ export default function CompactnessInMetricSpaces() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「距離空間のコンパクト性と全有界性」を学びました。大切な点を次に整理します。続く §10.6 では「ベールのカテゴリー定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

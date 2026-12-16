@@ -162,6 +162,11 @@ export default function CharacteristicPolynomial() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「固有多項式と特性方程式」を学びました。大切な点を次に整理します。続く §5.3 では「固有値の計算例」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

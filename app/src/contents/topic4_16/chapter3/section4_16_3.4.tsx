@@ -31,7 +31,7 @@ export default function PrimesInArithmeticProgressions() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>乗法群は巡回群の直積である（3-9 環論の Theorem 11.4-1）。巡回群の準同型は生成元の行き先の1の冪根で決まるので、指標の個数は群の位数に等しく、単位元でない元 <InlineMath math="u" /> には <InlineMath math="\psi(u) \neq 1" /> となる指標 <InlineMath math="\psi" /> がある。指標の全体に <InlineMath math="\psi" /> を掛けても全体は変わらないので、<InlineMath math="\displaystyle \sum \chi(u) = \psi(u) \sum \chi(u)" /> となり、和は <InlineMath math="0" /> である。<InlineMath math="u" /> を <InlineMath math="n a^{-1}" /> とすれば主張を得る。</p>
+                <p>乗法群は巡回群の直積である（3-9 環論 の Theorem 11.4-1）。巡回群の準同型は生成元の行き先の1の冪根で決まるので、指標の個数は群の位数に等しく、単位元でない元 <InlineMath math="u" /> には <InlineMath math="\psi(u) \neq 1" /> となる指標 <InlineMath math="\psi" /> がある。指標の全体に <InlineMath math="\psi" /> を掛けても全体は変わらないので、<InlineMath math="\displaystyle \sum \chi(u) = \psi(u) \sum \chi(u)" /> となり、和は <InlineMath math="0" /> である。<InlineMath math="u" /> を <InlineMath math="n a^{-1}" /> とすれば主張を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

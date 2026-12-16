@@ -78,7 +78,7 @@ export default function IntegralClosure() {
 
             <p className="leading-relaxed"><InlineMath math="\mathfrak{a} = A" /> の場合は、整な元の判定法になります。最小多項式の係数が <InlineMath math="A" /> に入るかどうかを見るだけでよいのです。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (整の判定法)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (整の判定法)">
                 <p><InlineMath math="A" /> を整閉整域、<InlineMath math="x" /> を商体 <InlineMath math="K" /> 上代数的な元とする。<InlineMath math="x" /> が <InlineMath math="A" /> 上整であることと、<InlineMath math="x" /> の最小多項式の係数がすべて <InlineMath math="A" /> に入ることは同値である。</p>
             </ContentBox>
 

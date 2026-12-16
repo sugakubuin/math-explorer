@@ -90,7 +90,7 @@ export default function ChainComplexesAndBoundaryOperators() {
 
             <ContentBox type="proof" title="Proof">
                 <p>生成元 <InlineMath math="[v_0, \ldots, v_n]" /> について計算する。<InlineMath math="v_i" /> を除いたあとで、さらに <InlineMath math="v_j" /> を除く操作を考える。</p>
-                <BlockMath math="\partial_{n-1}\partial_n [v_0, \ldots, v_n] = \sum_{i} \sum_{j} (-1)^i \varepsilon_{ij}\, [\ldots, \hat{v}_i, \ldots, \hat{v}_j, \ldots]" />
+                <BlockMath math="\begin{aligned} &\partial_{n-1}\partial_n [v_0, \ldots, v_n] \\ &\quad = \sum_{i} \sum_{j} (-1)^i \varepsilon_{ij}\, [\ldots, \hat{v}_i, \ldots, \hat{v}_j, \ldots] \end{aligned}" />
                 <p>ここで、<InlineMath math="j < i" /> のとき、<InlineMath math="v_i" /> を除いた列で、<InlineMath math="v_j" /> の位置は <InlineMath math="j" /> のままなので <InlineMath math="\varepsilon_{ij} = (-1)^j" />、<InlineMath math="j > i" /> のとき、位置は <InlineMath math="j - 1" /> になるので <InlineMath math="\varepsilon_{ij} = (-1)^{j-1}" /> である。2つの頂点 <InlineMath math="v_a, v_b" />（<InlineMath math="a < b" />）を除いた単体 <InlineMath math="[\ldots, \hat{v}_a, \ldots, \hat{v}_b, \ldots]" /> の係数は、<InlineMath math="(i, j) = (b, a)" /> の項で <InlineMath math="(-1)^{b + a}" />、<InlineMath math="(i, j) = (a, b)" /> の項で <InlineMath math="(-1)^{a + b - 1}" /> となり、和は0になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -49,7 +49,7 @@ export default function LaplaceInverseSection() {
             <ContentBox type="proposition" title="Proposition 6.3-1 (有理関数の逆変換)">
                 <p><InlineMath math="F = P/Q" /> を多項式の比で <InlineMath math="\deg P < \deg Q" /> とし、<InlineMath math="F" /> の極を <InlineMath math="s_1, \ldots, s_r" /> とする。</p>
                 <BlockMath math="f(t) = \sum_{k=1}^{r}\mathrm{Res}\big[F(s)e^{st};\ s_k\big] \qquad (t \ge 0)" />
-                <p>とおくと、<InlineMath math="f" /> は連続で、<InlineMath math="\mathrm{Re}\,s > \max_k\mathrm{Re}\,s_k" /> で <InlineMath math="\mathcal{L}[f] = F" /> を満たす。このような連続関数は <InlineMath math="f" /> だけである。</p>
+                <p>とおくと、<InlineMath math="f" /> は連続で、<InlineMath math="\displaystyle \mathrm{Re}\,s > \max_k\mathrm{Re}\,s_k" /> で <InlineMath math="\mathcal{L}[f] = F" /> を満たす。このような連続関数は <InlineMath math="f" /> だけである。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -120,6 +120,11 @@ export default function LaplaceInverseSection() {
             <ContentBox type="remark" title="逆変換の数値計算の難しさ">
                 <p>ブロムウィッチ積分は複素平面上の積分なので、<InlineMath math="F(s)" /> が実軸上の値しか分からない場合には使えません。実軸上の値から <InlineMath math="f" /> を求める問題は理論的には一意に解けます（一致の定理）が、数値的には非常に不安定で、<InlineMath math="F" /> のわずかな誤差が <InlineMath math="f" /> の大きな誤差を生みます。実用上は、<InlineMath math="F" /> が有理関数ならこの節の部分分数分解を使い、それ以外は変換表と諸法則を組み合わせて逆変換を求めます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「逆ラプラス変換」の内容を、次にまとめます。続く §6.4 では「ODE・連立ODEへの応用」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -130,7 +130,7 @@ export default function CoordinatesAndChangeOfBasis() {
                     ベクトル <InlineMath math="\boldsymbol{x}" /> を新しい基底 <InlineMath math="B'" /> で <InlineMath math="\displaystyle \boldsymbol{x} = \sum_{j=1}^n c_j' \boldsymbol{u}_j" /> と表す。<br />
                     ここで、<InlineMath math="\boldsymbol{u}_j" /> を古い基底 <InlineMath math="B" /> の展開式 <InlineMath math="\displaystyle \boldsymbol{u}_j = \sum_{i=1}^n p_{ij} \boldsymbol{v}_i" /> で置き換える。
                 </p>
-                <BlockMath math="\boldsymbol{x} = \sum_{j=1}^n c_j' \left( \sum_{i=1}^n p_{ij} \boldsymbol{v}_i \right) = \sum_{i=1}^n \left( \sum_{j=1}^n p_{ij} c_j' \right) \boldsymbol{v}_i" />
+                <BlockMath math="\begin{aligned} \boldsymbol{x} &= \sum_{j=1}^n c_j' \left( \sum_{i=1}^n p_{ij} \boldsymbol{v}_i \right) \\ &= \sum_{i=1}^n \left( \sum_{j=1}^n p_{ij} c_j' \right) \boldsymbol{v}_i \end{aligned}" />
                 <p>
                     この式は <InlineMath math="\boldsymbol{x}" /> を古い基底 <InlineMath math="B" /> で表したものでもある。したがって、<InlineMath math="B" /> の係数（つまり座標 <InlineMath math="c_i" />）は、
                 </p>
@@ -162,6 +162,11 @@ export default function CoordinatesAndChangeOfBasis() {
             <ContentBox type="remark" title="座標はベクトルそのものではない">
                 <p>座標ベクトル <InlineMath math="[\boldsymbol{x}]_B" /> は、ベクトル <InlineMath math="\boldsymbol{x}" /> が基底 <InlineMath math="B" /> に対してどのように見えるかを表すもので、<InlineMath math="\boldsymbol{x}" /> そのものではありません。同じベクトルでも基底を変えれば座標は変わります。地図に例えると、同じ場所でも座標軸の取り方によって緯度経度のような数値の組が変わるのと同じです。座標写像が同型であることは、基底を選べば抽象的な空間を <InlineMath math="K^n" /> の計算に置き換えられることを意味しており、以降の章で行列を使って議論できる理由になっています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「座標と基底変換」を学びました。大切な点を次に整理します。次の第3章では「線形写像」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

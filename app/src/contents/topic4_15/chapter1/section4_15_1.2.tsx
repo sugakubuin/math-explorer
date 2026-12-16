@@ -84,7 +84,7 @@ export default function Content4_15_1_2() {
 
             <p className="leading-relaxed">(2) の証明では、固有値が存在することを使いました。実数体では固有値がないことがあるので、この結論は成り立ちません。シューアの補題から、可換な群の既約表現は完全に決まります。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.2-1 (可換群の既約表現)">
+            <ContentBox type="corollary" title="Corollary 1.2-1 (可換群の既約表現)">
                 <p><InlineMath math="G" /> が可換群ならば、<InlineMath math="G" /> の既約表現はすべて 1 次である。</p>
             </ContentBox>
 

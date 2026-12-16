@@ -43,6 +43,9 @@ export default function LinearSystemsMatrix() {
                     <li><InlineMath math="\mathbf{x}" />: <strong>未知数ベクトル</strong>（vector of unknowns）</li>
                     <li><InlineMath math="\mathbf{b}" />: <strong>定数項ベクトル</strong>（constant vector）</li>
                 </ul>
+                <p className="mt-2">
+                    <InlineMath math="A\mathbf{x} = \mathbf{b}" /> を満たすベクトル <InlineMath math="\mathbf{x} \in \mathbb{R}^n" /> を、この連立1次方程式の<strong>解</strong>（solution）といい、解全体の集合を<strong>解集合</strong>という。
+                </p>
             </ContentBox>
 
             {/* Example 3.1-1 */}
@@ -68,10 +71,6 @@ export default function LinearSystemsMatrix() {
 
             <p className="leading-relaxed">解を求める操作で実際に変化するのは、係数と定数項の数値だけです。未知数の文字は、どの列にあるかという位置の情報で表せます。そこで、右辺の定数項まで含めた1つの行列にまとめておくと、あとの計算を見通しよく進められます。これを定義します。</p>
 
-            <p>
-                連立方程式を解く際、未知数の文字（<InlineMath math="x, y, \dots" />）や等号を書くのは面倒です。
-                係数と定数項だけを並べた行列を使うと、計算がずっと楽になります。
-            </p>
 
             {/* Definition 3.1-2 */}
             <ContentBox type="definition" title="Definition 3.1-2 （拡大係数行列）">
@@ -96,9 +95,14 @@ export default function LinearSystemsMatrix() {
                 <BlockMath math="\tilde{A} = \begin{pmatrix} 1 & 2 & -1 & 4 \\ 3 & -1 & 5 & 2 \\ -2 & 0 & 4 & 0 \end{pmatrix}" />
             </ContentBox>
 
-            <ContentBox type="note" title="Note">
+            <p className="leading-relaxed">
+                拡大係数行列の各行は、もとの方程式の1本1本に対応しています。この対応を使うと、方程式に対して行う操作を、行列の言葉に翻訳できます。
+            </p>
+
+            <ContentBox type="remark" title="方程式の操作と行の操作">
                 <p>
-                    連立方程式を解く操作（足したり引いたり代入したり）は、この拡大係数行列に対する操作（行の変形）として完全に記述できます。
+                    連立方程式を解く操作（式を何倍かする、式どうしを足し引きする、式の順番を入れ替える）は、この拡大係数行列に対する操作（行の変形）として完全に記述できます。
+                    たとえば「1本目の式の3倍を2本目の式から引く」は、「第1行の3倍を第2行から引く」ことです。
                     次節以降では、この拡大係数行列を変形していくことで解を求めます。
                 </p>
             </ContentBox>

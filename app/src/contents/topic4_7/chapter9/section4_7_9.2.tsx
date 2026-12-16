@@ -76,7 +76,7 @@ export default function AnalyticAndTopologicalIndex() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\alpha \in \Omega^{\mathrm{ev}}" /> に対し、<InlineMath math="\|D\alpha\|^2 = \|d\alpha\|^2 + \|d^*\alpha\|^2 + 2\mathrm{Re}\langle d\alpha,d^*\alpha\rangle" /> で、<InlineMath math="\langle d\alpha,d^*\alpha\rangle = \langle d^2\alpha,\alpha\rangle = 0" /> なので、<InlineMath math="\|D\alpha\|^2 = \|d\alpha\|^2 + \|d^*\alpha\|^2" /> である。よって、<InlineMath math="\ker D = \bigoplus_{k\,\mathrm{even}}\mathcal{H}^k" /> である。同様に、<InlineMath math="D^* = d + d^*" />（奇数次から偶数次）の核は、<InlineMath math="\bigoplus_{k\,\mathrm{odd}}\mathcal{H}^k" /> である。Proposition 9.2-3 により、次を得る。</p>
+                <p><InlineMath math="\alpha \in \Omega^{\mathrm{ev}}" /> に対し、<InlineMath math="\|D\alpha\|^2 = \|d\alpha\|^2 + \|d^*\alpha\|^2 + 2\mathrm{Re}\langle d\alpha,d^*\alpha\rangle" /> で、<InlineMath math="\langle d\alpha,d^*\alpha\rangle = \langle d^2\alpha,\alpha\rangle = 0" /> なので、<InlineMath math="\|D\alpha\|^2 = \|d\alpha\|^2 + \|d^*\alpha\|^2" /> である。よって、<InlineMath math="\displaystyle \ker D = \bigoplus_{k\,\mathrm{even}}\mathcal{H}^k" /> である。同様に、<InlineMath math="D^* = d + d^*" />（奇数次から偶数次）の核は、<InlineMath math="\displaystyle \bigoplus_{k\,\mathrm{odd}}\mathcal{H}^k" /> である。Proposition 9.2-3 により、次を得る。</p>
                 <BlockMath math="\mathrm{ind}(D) = \sum_{k\,\mathrm{even}}b_k - \sum_{k\,\mathrm{odd}}b_k = \chi(M)" />
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -125,7 +125,7 @@ export default function AnalyticAndTopologicalIndex() {
 
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>閉多様体上の楕円型作用素は、核と余核が有限次元で、解析的指数 <InlineMath math="\mathrm{ind}(P) = \dim\ker P - \dim\ker P^*" /> が定まり、連続な変形と低階の摂動で不変である（Definition 9.2-1、Proposition 9.2-2）。</li>
+                    <li>閉多様体上の楕円型作用素は、核と余核が有限次元で、解析的指数 <InlineMath math="\mathrm{ind}(P) = \dim\ker P - \dim\ker P^*" /> が定まり、連続な変形と低階の摂動（せつどう）で不変である（Definition 9.2-1、Proposition 9.2-2）。</li>
                     <li>ホッジの定理により、ド・ラーム作用素の指数は <InlineMath math="\chi(M)" /> に等しい（Proposition 9.2-3、Theorem 9.2-1）。</li>
                     <li>位相的指数は、特性類の積分として定義され、ド・ラーム作用素では、解析的指数と一致する（Definition 9.2-3）。</li>
                 </ul>

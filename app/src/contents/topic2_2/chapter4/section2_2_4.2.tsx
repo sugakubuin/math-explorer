@@ -164,6 +164,11 @@ export default function PartialDirectionalDerivatives() {
             <ContentBox type="remark" title="偏微分だけでは足りない理由">
                 <p>偏導関数は座標軸方向の情報しかもたないため、斜めの方向の挙動を制御できません。Example 4.2-1 のように、座標軸方向の変化率が存在しても、原点を斜めに横切る経路上では関数が飛んでしまうことがあります。次節の全微分可能性は、すべての方向の挙動を一度に制御する概念であり、勾配と方向微分の関係式 <InlineMath math="D_{\boldsymbol{u}}f = \nabla f \cdot \boldsymbol{u}" /> は、その条件のもとでの定理として Theorem 4.4-2 で最大増加方向と結びつけて証明されます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「偏微分と方向微分」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「全微分可能性の定義」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

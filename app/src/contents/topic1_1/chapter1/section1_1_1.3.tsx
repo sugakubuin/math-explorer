@@ -58,7 +58,25 @@ export default function InnerProductAndNorm() {
                 </ol>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>各性質を、Definition 1.3-1 の和の形に戻して確かめる。</p>
+                <p>1. 実数の乗法の交換法則 <InlineMath math="a_i b_i = b_i a_i" /> より、</p>
+                <BlockMath math="\mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{n} a_i b_i = \sum_{i=1}^{n} b_i a_i = \mathbf{b} \cdot \mathbf{a}." />
+                <p>2. <InlineMath math="\mathbf{a} + \mathbf{b}" /> の第 <InlineMath math="i" /> 成分は <InlineMath math="a_i + b_i" /> なので、分配法則より</p>
+                <BlockMath math="\begin{aligned} (\mathbf{a} + \mathbf{b}) \cdot \mathbf{c} &= \sum_{i=1}^{n} (a_i + b_i) c_i \\ &= \sum_{i=1}^{n} a_i c_i + \sum_{i=1}^{n} b_i c_i \\ &= \mathbf{a} \cdot \mathbf{c} + \mathbf{b} \cdot \mathbf{c}. \end{aligned}" />
+                <p>3. <InlineMath math="\lambda\mathbf{a}" /> の第 <InlineMath math="i" /> 成分は <InlineMath math="\lambda a_i" /> なので、</p>
+                <BlockMath math="(\lambda\mathbf{a}) \cdot \mathbf{b} = \sum_{i=1}^{n} \lambda a_i b_i = \lambda \sum_{i=1}^{n} a_i b_i = \lambda(\mathbf{a} \cdot \mathbf{b})." />
+                <p>4. <InlineMath math="\displaystyle \mathbf{a} \cdot \mathbf{a} = \sum_{i=1}^{n} a_i^2" /> であり、実数の2乗は <InlineMath math="0" /> 以上なので、<InlineMath math="\mathbf{a} \cdot \mathbf{a} \geq 0" /> である。
+                    <InlineMath math="\mathbf{a} = \mathbf{0}" /> なら明らかに <InlineMath math="\mathbf{a} \cdot \mathbf{a} = 0" /> である。
+                    逆に <InlineMath math="\mathbf{a} \cdot \mathbf{a} = 0" /> とすると、<InlineMath math="0" /> 以上の数 <InlineMath math="a_1^2, \ldots, a_n^2" /> の和が <InlineMath math="0" /> なので、どの <InlineMath math="a_i^2" /> も <InlineMath math="0" /> である。
+                    よって全ての <InlineMath math="a_i" /> が <InlineMath math="0" /> で、<InlineMath math="\mathbf{a} = \mathbf{0}" /> である。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <p className="mt-4">
+                性質 2 と 3 を合わせると、内積は和とスカラー倍を「外に出せる」ことがわかります。対称性（性質 1）を使えば、右側の因子についても同じことが言えます。
                 性質 4 に登場する <InlineMath math="\mathbf{a} \cdot \mathbf{a}" /> は <InlineMath math="a_1^2 + a_2^2 + \cdots + a_n^2 \geq 0" /> であり、
                 全成分が <InlineMath math="0" /> のときに限り <InlineMath math="0" /> になります。この値の平方根がベクトルの「長さ」を与えます。
             </p>
@@ -113,6 +131,20 @@ export default function InnerProductAndNorm() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    1. 平方根は <InlineMath math="0" /> 以上なので、<InlineMath math="\|\mathbf{a}\| \geq 0" /> である。
+                    また <InlineMath math="\|\mathbf{a}\| = 0" /> と <InlineMath math="\mathbf{a} \cdot \mathbf{a} = 0" /> は同値であり、Proposition 1.3-1 の性質 4 より、これは <InlineMath math="\mathbf{a} = \mathbf{0}" /> と同値である。
+                </p>
+                <p>2. Proposition 1.3-1 の性質 1 と 3 より、</p>
+                <BlockMath math="(\lambda\mathbf{a}) \cdot (\lambda\mathbf{a}) = \lambda^2 (\mathbf{a} \cdot \mathbf{a})" />
+                <p>である。両辺の <InlineMath math="0" /> 以上の平方根をとると、<InlineMath math="\sqrt{\lambda^2} = |\lambda|" /> より次を得る。</p>
+                <BlockMath math="\|\lambda\mathbf{a}\| = |\lambda| \, \|\mathbf{a}\|" />
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
             <h3 className="text-xl font-bold mt-10 mb-4">単位ベクトル</h3>
 
             {/* Definition 1.3-3 */}
@@ -159,20 +191,49 @@ export default function InnerProductAndNorm() {
 
             <p>
                 <InlineMath math="\mathbb{R}^2, \mathbb{R}^3" /> では、内積とノルムを使って2つのベクトルの<strong>なす角</strong>を表すことができます。
+                ここでのなす角とは、2つのベクトルを原点を始点とする矢印として描いたときに、矢印どうしが作る角 <InlineMath math="\theta" />（<InlineMath math="0 \leq \theta \leq \pi" />）のことです。
                 これが内積の幾何学的な意味の核心です。
             </p>
 
             {/* Proposition 1.3-3 */}
             <ContentBox type="proposition" title="Proposition 1.3-3 （内積となす角）">
                 <p>
-                    零ベクトルでない <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> のなす角を <InlineMath math="\theta\ (0 \leq \theta \leq \pi)" /> とすると、
+                    <InlineMath math="n = 2" /> または <InlineMath math="n = 3" /> とする。零ベクトルでない <InlineMath math="\mathbf{a}, \mathbf{b} \in \mathbb{R}^n" /> のなす角を <InlineMath math="\theta\ (0 \leq \theta \leq \pi)" /> とすると、次が成り立つ。
                 </p>
-                <BlockMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\| \, \|\mathbf{b}\| \cos\theta." />
+                <BlockMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\| \, \|\mathbf{b}\| \cos\theta" />
                 <p>
                     同値な表現として、
                 </p>
                 <BlockMath math="\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \, \|\mathbf{b}\|}." />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    まず、<InlineMath math="\mathbf{a}" /> と <InlineMath math="\mathbf{b}" /> が同じ直線上にない場合を考える。
+                    原点 O、<InlineMath math="\mathbf{a}" /> の終点 A、<InlineMath math="\mathbf{b}" /> の終点 B は三角形をなし、
+                    辺の長さは <InlineMath math="\mathrm{OA} = \|\mathbf{a}\|" />、<InlineMath math="\mathrm{OB} = \|\mathbf{b}\|" />、<InlineMath math="\mathrm{AB} = \|\mathbf{a} - \mathbf{b}\|" />、O における角は <InlineMath math="\theta" /> である。
+                    余弦定理より、
+                </p>
+                <BlockMath math="\|\mathbf{a} - \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2\|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta." />
+                <p>一方、Proposition 1.3-1 の性質 1〜3 を使って展開すると、</p>
+                <BlockMath math="\begin{aligned} \|\mathbf{a} - \mathbf{b}\|^2 &= (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) \\ &= \|\mathbf{a}\|^2 - 2\,\mathbf{a} \cdot \mathbf{b} + \|\mathbf{b}\|^2. \end{aligned}" />
+                <p>2つの式を比べると <InlineMath math="\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta" /> を得る。</p>
+                <p>
+                    次に、同じ直線上にある場合は、ある実数 <InlineMath math="t \neq 0" /> で <InlineMath math="\mathbf{b} = t\mathbf{a}" /> と書ける。
+                    <InlineMath math="t > 0" /> なら <InlineMath math="\theta = 0" /> で、<InlineMath math="\mathbf{a} \cdot \mathbf{b} = t\|\mathbf{a}\|^2" />、<InlineMath math="\|\mathbf{b}\| = t\|\mathbf{a}\|" /> より両辺はともに <InlineMath math="t\|\mathbf{a}\|^2" /> である。
+                    <InlineMath math="t < 0" /> なら <InlineMath math="\theta = \pi" /> で、<InlineMath math="\|\mathbf{b}\| = -t\|\mathbf{a}\|" />（Proposition 1.3-2）より右辺は <InlineMath math="-t\|\mathbf{a}\|^2 \cdot (-1) = t\|\mathbf{a}\|^2" /> となり、左辺と一致する。
+                    2つ目の式は、1つ目の式の両辺を <InlineMath math="\|\mathbf{a}\|\,\|\mathbf{b}\| > 0" /> で割れば得られる。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                <InlineMath math="n \geq 4" /> では矢印を描けないので、なす角を図から決めることはできません。
+                そこで、次節の Theorem 1.4-1（コーシー・シュワルツの不等式）で右辺の分数が <InlineMath math="-1" /> 以上 <InlineMath math="1" /> 以下であることを確かめたうえで、
+                この式を <InlineMath math="\mathbb{R}^n" /> でのなす角の<em>定義</em>として使います。
+            </p>
 
             <Figure label="Figure 1.3-2" caption={<>内積となす角。<InlineMath math="\mathbf{b}" /> の <InlineMath math="\mathbf{a}" /> 方向への正射影の長さは <InlineMath math="\|\mathbf{b}\|\cos\theta" /> で、内積 <InlineMath math="\mathbf{a}\cdot\mathbf{b}" /> は、これに <InlineMath math="\|\mathbf{a}\|" /> を掛けたものである。</>}>
                 <Fig1_3_2 />
@@ -180,7 +241,7 @@ export default function InnerProductAndNorm() {
 
             <p className="leading-relaxed">次の備考で、なす角が直角のときを調べます。</p>
 
-            <ContentBox type="remark" title="Remark （直交の条件）">
+            <ContentBox type="remark" title="直交の条件">
                 <p>
                     Proposition 1.3-3 より、<InlineMath math="\theta = 90^\circ" />（すなわち <InlineMath math="\cos\theta = 0" />）のとき
                     <InlineMath math="\mathbf{a} \cdot \mathbf{b} = 0" /> が成り立ちます。
@@ -189,6 +250,10 @@ export default function InnerProductAndNorm() {
                 </p>
                 <BlockMath math="\mathbf{a} \perp \mathbf{b} \iff \mathbf{a} \cdot \mathbf{b} = 0." />
             </ContentBox>
+
+            <p className="leading-relaxed">
+                なす角の公式は、内積と2つのノルムという、成分から計算できる量だけで角度を求めるものです。実際に角度を求めてみます。
+            </p>
 
             {/* Example 1.3-4 */}
             <ContentBox type="example" title="Example 1.3-4">

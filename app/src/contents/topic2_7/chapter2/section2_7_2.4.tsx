@@ -171,6 +171,11 @@ export default function PropertiesOfCoprimeIntegers() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「互いに素な整数の性質」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「素数」を学びます。
+            </p>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\gcd(a, b) = 1" /> のとき <InlineMath math="a" /> と <InlineMath math="b" /> は互いに素であるといい、それは <InlineMath math="ax + by = 1" /> となる整数 <InlineMath math="x, y" /> が存在することと同値である（Theorem 2.4-1）。</li>

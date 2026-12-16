@@ -95,6 +95,11 @@ export default function HeatEquationDerivation() {
                 <p>熱方程式は高い周波数の成分を急速に消します。逆に、現在の温度分布から過去の温度分布を復元しようとすると、観測の小さな誤差のうち高い周波数の成分が増幅されます。この問題は解が初期値に連続に依存せず、不適切な問題の典型例です（§9.4）。熱方程式が時間の向きを区別することは、熱力学の第二法則の数学的な表れといえます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「熱方程式の導出と基本的性質」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「基本解（熱核）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>熱収支とフーリエの法則から熱方程式 <InlineMath math="u_t = \kappa u_{xx}" />（<InlineMath math="\kappa = k/(\rho c_p)" />）が導かれる。</li>

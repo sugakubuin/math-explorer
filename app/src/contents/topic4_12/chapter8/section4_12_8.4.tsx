@@ -118,7 +118,7 @@ export default function RegularLocalRings() {
 
             <p className="leading-relaxed">この 2 つの定理から、正則性は局所化で保たれます。定義だけを見ると非自明なこの事実が、加群の言葉を使うと簡単に示せます。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.4-1 (正則局所環の局所化)">
+            <ContentBox type="corollary" title="Corollary 8.4-1 (正則局所環の局所化)">
                 <p>正則局所環の素イデアル <InlineMath math="\mathfrak{q}" /> での局所化 <InlineMath math="A_{\mathfrak{q}}" /> は正則局所環である。</p>
             </ContentBox>
 

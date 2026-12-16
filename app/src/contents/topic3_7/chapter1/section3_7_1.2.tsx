@@ -150,6 +150,11 @@ export default function SigmaAlgebrasAndExamples() {
                 <p><InlineMath math="[0,1]" /> 上の「一様な」確率、つまり区間の確率がその長さに等しい確率を考えます。このとき、平行移動で確率が変わらず <InlineMath math="\sigma" />-加法性をもつような値を、<InlineMath math="[0,1]" /> のすべての部分集合に割り当てることはできません。選択公理を使うと、どんな値も矛盾を生むヴィタリ集合が構成できるからです（3-3 測度論 §1.5）。そこで、確率を割り当てる事象を、区間から可算回の演算で作られる集合、すなわちボレル集合に制限します。応用に現れる集合はほとんどすべてボレル集合なので、この制限で困ることはありません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「<InlineMath math="\sigma" />-加法族の定義と例」を学びました。大切な点を次に整理します。続く §1.3 では「確率測度の定義と基本性質」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sigma" />-加法族は全体を含み、補集合と可算和で閉じた族であり、可算個の共通部分や上極限・下極限でも閉じる。</li>

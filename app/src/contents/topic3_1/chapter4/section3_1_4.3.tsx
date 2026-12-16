@@ -142,6 +142,11 @@ export default function AreaFormulas() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「面積の計算公式」を学びました。大切な点を次に整理します。続く §4.4 では「ベクトル形式での解釈」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>面積は <InlineMath math="\oint x\,dy = -\oint y\,dx = (1/2)\oint (x\,dy - y\,dx)" /> で計算できる。</li>

@@ -19,7 +19,7 @@ export default function StrongDualityAndSlater() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>摂動した問題の値</p>
+                <p>摂動（せつどう）した問題の値</p>
                 <BlockMath math="v(u) = \inf_x\bigl(f(x) + g(Ax + u)\bigr)" />
                 <p>を考える。Proposition 3.3-2 (3) より <InlineMath math="v" /> は凸で、<InlineMath math="v(0) = p" /> である。<InlineMath math="\mathrm{dom}\,v = \mathrm{dom}\,g - A(\mathrm{dom}\,f)" /> なので、Theorem 1.4-3 より</p>
                 <BlockMath math="\mathrm{ri}(\mathrm{dom}\,v) = \mathrm{ri}(\mathrm{dom}\,g) - A\,\mathrm{ri}(\mathrm{dom}\,f)" />

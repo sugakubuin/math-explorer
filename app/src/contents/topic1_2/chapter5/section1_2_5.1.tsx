@@ -37,6 +37,17 @@ export default function MultivariableFunctions() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.1-1 （2変数関数の例）">
+                <p>
+                    (1) 縦 <InlineMath math="x" />、横 <InlineMath math="y" /> の長方形の面積 <InlineMath math="f(x, y) = xy" /> は、<InlineMath math="D = \{(x, y) \mid x > 0, \ y > 0\}" /> を定義域とする2変数関数である。例えば <InlineMath math="f(2, 3) = 6" /> である。
+                </p>
+                <p>
+                    (2) <InlineMath math="f(x, y) = \sqrt{1 - x^2 - y^2}" /> は、根号の中が <InlineMath math="0" /> 以上となる点全体、すなわち単位円板 <InlineMath math="D = \{(x, y) \mid x^2 + y^2 \leq 1\}" /> を定義域にとるのが自然である。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">1変数関数ではグラフを描いて関数の様子をつかみました。2変数関数でも、グラフと、地図のような等高線を使って様子をつかみます。</p>
+
             <ContentBox type="definition" title="Definition 5.1-2 （グラフと等高線）">
                 <ul className="list-disc pl-5 mt-2 space-y-4">
                     <li>
@@ -50,7 +61,7 @@ export default function MultivariableFunctions() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.1-1 （グラフと等高線の例）">
+            <ContentBox type="example" title="Example 5.1-2 （グラフと等高線の例）">
                 <p>
                     関数 <InlineMath math="z = x^2 + y^2" /> について考える。
                     このグラフは原点 <InlineMath math="(0,0,0)" /> を頂点として上に広がる「放物面（お椀型）」となる。
@@ -89,12 +100,12 @@ export default function MultivariableFunctions() {
                     この <InlineMath math="L" /> を極限値といい、次のように表す：
                 </p>
                 <BlockMath math="\lim_{(x,y) \to (a,b)} f(x,y) = L" />
-                <p className="mt-2 text-sm text-red-600 dark:text-red-400 font-bold">
-                    【注意】「近づく経路」によって異なる極限値になる場合、その極限は「存在しない」。
+                <p className="mt-2">
+                    特に、近づく経路によって異なる値に近づく場合は、極限は存在しない。
                 </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 5.1-2 （極限が存在しない例）">
+            <ContentBox type="example" title="Example 5.1-3 （極限が存在しない例）">
                 <p>
                     関数 <InlineMath math="\displaystyle f(x,y) = \frac{xy}{x^2 + y^2}" /> の <InlineMath math="(x,y) \to (0,0)" /> における極限を調べよ。
                 </p>
@@ -110,7 +121,7 @@ export default function MultivariableFunctions() {
 
             <p className="leading-relaxed">極限が存在しないことを示すには、近づき方を2つ選んで、異なる値が出ることを見れば十分です。反対に、存在することを示すには、いくつかの経路を調べるだけでは足りません。</p>
 
-            <ContentBox type="example" title="Example 5.1-3 （極限が存在する例：極座標の利用）">
+            <ContentBox type="example" title="Example 5.1-4 （極限が存在する例：極座標の利用）">
                 <p>
                     関数 <InlineMath math="\displaystyle f(x,y) = \frac{x^2 y}{x^2 + y^2}" /> の <InlineMath math="(x,y) \to (0,0)" /> における極限を調べよ。
                 </p>
@@ -119,7 +130,7 @@ export default function MultivariableFunctions() {
                     近づく経路によらず極限が一致することを示すために、極座標 <InlineMath math="x = r\cos\theta, y = r\sin\theta" /> を用いる。
                     <InlineMath math="(x,y) \to (0,0)" /> は、<InlineMath math="\theta" /> の値（近づく方向）に関わらず <InlineMath math="r \to 0" /> となることに対応する。
                 </p>
-                <BlockMath math="\begin{aligned} f(r\cos\theta, r\sin\theta) &= \frac{(r\cos\theta)^2 (r\sin\theta)}{(r\cos\theta)^2 + (r\sin\theta)^2} \\ &= \frac{r^3 \cos^2\theta \sin\theta}{r^2 (\cos^2\theta + \sin^2\theta)} = r \cos^2\theta \sin\theta \end{aligned}" />
+                <BlockMath math="\begin{aligned} f(r\cos\theta, r\sin\theta) &= \frac{(r\cos\theta)^2 (r\sin\theta)}{r^2 (\cos^2\theta + \sin^2\theta)} \\ &= \frac{r^3 \cos^2\theta \sin\theta}{r^2} \\ &= r \cos^2\theta \sin\theta \end{aligned}" />
                 <p>
                     ここで、<InlineMath math="|\cos^2\theta \sin\theta| \le 1" /> であるから、<InlineMath math="0 \le |f(r\cos\theta, r\sin\theta)| \le r" /> が成り立つ。
                 </p>
@@ -139,11 +150,30 @@ export default function MultivariableFunctions() {
                 <BlockMath math="\lim_{(x,y) \to (a,b)} f(x,y) = f(a,b)" />
                 <p>
                     が成り立つとき、<InlineMath math="f(x, y)" /> は点 <InlineMath math="(a, b)" /> で<strong>連続 (Continuous)</strong> であるという。
-                </p>
-                <p className="mt-2 text-sm">
-                    ※ 定義域内のすべての点で連続な関数を単に連続関数という。多項式や三角関数などは、多変数であっても分母が0にならない限り連続である。
+                    定義域内のすべての点で連続な関数を、単に<strong>連続関数</strong>という。
                 </p>
             </ContentBox>
+
+            <ContentBox type="example" title="Example 5.1-5 （原点での連続性）">
+                <p>
+                    (1) <InlineMath math="f(x, y) = \dfrac{x^2 y}{x^2 + y^2}" />（<InlineMath math="(x, y) \neq (0, 0)" />）、<InlineMath math="f(0, 0) = 0" /> と定めると、Example 5.1-4 より極限は <InlineMath math="0 = f(0, 0)" /> なので、<InlineMath math="f" /> は原点で連続である。
+                </p>
+                <p>
+                    (2) <InlineMath math="g(x, y) = \dfrac{xy}{x^2 + y^2}" />（<InlineMath math="(x, y) \neq (0, 0)" />）、<InlineMath math="g(0, 0) = 0" /> と定めると、Example 5.1-3 より原点での極限が存在しないので、<InlineMath math="g" /> は原点で連続でない。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">1変数の場合と同じく、連続関数の和・差・積・商（分母が <InlineMath math="0" /> でない点）や合成も連続になります。そのため、<InlineMath math="x" /> と <InlineMath math="y" /> の多項式、指数関数・三角関数などを組み合わせた式は、分母が <InlineMath math="0" /> にならない点で連続です。ただし、2変数の連続性には、1変数にはない注意点があります。</p>
+
+            <ContentBox type="remark" title="各変数ごとの連続性との違い">
+                <p>
+                    上の例 (2) の <InlineMath math="g" /> は、<InlineMath math="y = 0" /> に固定すると <InlineMath math="g(x, 0) = 0" />、<InlineMath math="x = 0" /> に固定すると <InlineMath math="g(0, y) = 0" /> なので、どちらの変数について見ても原点で連続です。
+                    それでも、直線 <InlineMath math="y = x" /> に沿って近づくと値は <InlineMath math="1/2" /> なので、2変数関数としては連続ではありません。
+                    1つずつの変数について連続であることと、2変数関数として連続であることは、別のことなのです。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -154,6 +184,7 @@ export default function MultivariableFunctions() {
                     <li>2変数関数のグラフは空間内の「曲面」となり、平面上の「等高線」で立体形状を把握できる（Definition 5.1-2）。</li>
                     <li>多変数の極限において最も重要な点は、<strong>「あらゆる方向から近づいたとき」に極限が一致しなければならない</strong>ことである（Definition 5.1-3）。</li>
                     <li>近づく経路（例：<InlineMath math="y=mx" />）によって値が変わる場合、極限は存在しない。</li>
+                    <li>極限値が関数の値と一致する点で、関数は連続である（Definition 5.1-4）。各変数ごとに連続でも、2変数関数として連続とは限らない。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -57,6 +57,10 @@ export default function ExtremeValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 4.4-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 4.4-1 (最大値・最小値の確認)">
                 <p><InlineMath math="f(x) = x^2 - 2x" /> は <InlineMath math="[0, 3]" /> 上で連続である。<InlineMath math="f(x) = (x - 1)^2 - 1" /> より、<InlineMath math="x = 1" /> で最小値 <InlineMath math="-1" />、端点 <InlineMath math="x = 3" /> で最大値 <InlineMath math="f(3) = 3" /> をとる。定理が保証する最大値・最小値が、実際に具体的な点で達成されている。</p>
             </ContentBox>
@@ -97,6 +101,11 @@ export default function ExtremeValueTheorem() {
             <ContentBox type="remark" title="コンパクト性への一般化">
                 <p>最大値・最小値定理の本質は、有界閉区間が「コンパクト」であることにあります。位相空間論 では、コンパクト集合上の連続関数が最大値・最小値をとることが一般化して示されます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「最大値・最小値定理」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「単調関数と凸関数」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

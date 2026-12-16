@@ -147,6 +147,11 @@ export default function BorsukUlamTheorem() {
                 <p>ボルスク＝ウラムの定理は、一般に、連続写像 <InlineMath math="S^n \to \mathbb{R}^n" /> について成り立ちます。<InlineMath math="n \geqq 3" /> の場合は、基本群ではなく、ホモロジー群や写像度（代数的トポロジー）を用います。この定理の <InlineMath math="n" /> 次元版から、<InlineMath math="\mathbb{R}^n" /> の <InlineMath math="n" /> 個の可測集合を、1 枚の超平面で同時に二等分できる、一般のハム・サンドイッチ定理が従います。名前は、<InlineMath math="n = 3" /> のとき、パン 2 枚とハムを 1 回の包丁で同時に二等分できる、という主張に由来します。また、これらの定理は、ネックレスの公平な分割など、組合せ論の問題にも応用されます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ボルスク＝ウラムの定理」を学びました。大切な点を次に整理します。続く §3.5 では「ジョルダン曲線定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>円周から円周への連続な奇写像の巻き数は奇数である（Lemma 3.4-1）。円板に拡張できる写像の巻き数は <InlineMath math="0" /> である（Lemma 3.4-2）。</li>

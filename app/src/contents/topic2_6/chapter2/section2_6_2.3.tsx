@@ -118,7 +118,7 @@ export default function PicardLindelofTheorem() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.3-2 (ピカール＝リンデレーフの定理)">
-                <p><InlineMath math="a, b > 0" /> とし、閉長方形 <InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> 上で <InlineMath math="f" /> は連続で、定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたすとする。<InlineMath math="M = \max_R |f|" /> とし、</p>
+                <p><InlineMath math="a, b > 0" /> とし、閉長方形 <InlineMath math="R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]" /> 上で <InlineMath math="f" /> は連続で、定数 <InlineMath math="L" /> の <InlineMath math="y" /> に関するリプシッツ条件をみたすとする。<InlineMath math="\displaystyle M = \max_R |f|" /> とし、</p>
                 <BlockMath math="h = \min\left(a, \frac{b}{M}\right)" />
                 <p className="mt-2">とおく（<InlineMath math="M = 0" /> のときは <InlineMath math="h = a" />）。このとき、初期値問題 <InlineMath math="y' = f(x, y)" />、<InlineMath math="y(x_0) = y_0" /> の区間 <InlineMath math="I = [x_0 - h, x_0 + h]" /> 上の解が、ただ一つ存在する。</p>
 
@@ -133,7 +133,7 @@ export default function PicardLindelofTheorem() {
                 <p className="mt-2">（第2段：差の評価）すべての <InlineMath math="k \geq 0" /> と <InlineMath math="x \in I" /> について</p>
                 <BlockMath math="|\phi_{k+1}(x) - \phi_k(x)| \leq \frac{ML^k|x - x_0|^{k+1}}{(k+1)!}" />
                 <p className="mt-2">を帰納法で示す。<InlineMath math="k = 0" /> のときは第1段の評価そのものである。<InlineMath math="k" /> で成り立つとすると、リプシッツ条件より</p>
-                <BlockMath math="\begin{aligned} |\phi_{k+2}(x) - \phi_{k+1}(x)| &\leq \left|\int_{x_0}^{x} L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k+1)!}\,dt\right| \\ &= \frac{ML^{k+1}|x - x_0|^{k+2}}{(k+2)!} \end{aligned}" />
+                <BlockMath math="\begin{aligned} &|\phi_{k+2}(x) - \phi_{k+1}(x)| \\ &\quad \leq \left|\int_{x_0}^{x} L|\phi_{k+1}(t) - \phi_k(t)|\,dt\right| \\ &\quad \leq \left|\int_{x_0}^{x}\frac{ML^{k+1}|t - x_0|^{k+1}}{(k+1)!}\,dt\right| \\ &\quad = \frac{ML^{k+1}|x - x_0|^{k+2}}{(k+2)!} \end{aligned}" />
                 <p className="mt-2">となり、<InlineMath math="k + 1" /> でも成り立つ。</p>
                 <p className="mt-2">（第3段：一様収束）<InlineMath math="I" /> 上で <InlineMath math="|\phi_{k+1} - \phi_k| \leq c_k" />、<InlineMath math="c_k = ML^kh^{k+1}/(k+1)!" /> であり、<InlineMath math="\sum c_k" /> は指数関数の級数と同様に収束する。ワイエルシュトラスの <InlineMath math="M" /> 判定法により、<InlineMath math="\displaystyle \phi_n = \phi_0 + \sum_{k=0}^{n-1}(\phi_{k+1} - \phi_k)" /> は <InlineMath math="I" /> 上で一様収束する。その極限を <InlineMath math="\phi" /> とすると、<InlineMath math="\phi" /> は連続で <InlineMath math="|\phi(x) - y_0| \leq b" /> をみたす。</p>
                 <p className="mt-2">（第4段：極限が解であること）リプシッツ条件より</p>
@@ -166,6 +166,11 @@ export default function PicardLindelofTheorem() {
                 <p>Theorem 2.3-2 は、<InlineMath math="x_0" /> の近くでの解の存在と一意性を述べる局所的な定理です。得られた解をどこまで延長できるかは別の問題であり、§3.4 で扱います。また、未知関数がベクトル値 <InlineMath math="\boldsymbol{y} = (y_1, \ldots, y_n)" /> の連立方程式 <InlineMath math="\boldsymbol{y}' = \boldsymbol{f}(x, \boldsymbol{y})" /> に対しても、絶対値をユークリッドノルム <InlineMath math="|\boldsymbol{y}|" /> に置き換え、ベクトル値関数の積分の評価 <InlineMath math="\left|\int \boldsymbol{v}\,dt\right| \leq \left|\int |\boldsymbol{v}|\,dt\right|" /> を使えば、Lemma 2.3-1、Theorem 2.3-1、Theorem 2.3-2 は同じ証明でそのまま成り立ちます。Chapter 6、Chapter 7 では、このベクトル版を用います。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「ピカール＝リンデレーフの定理」の内容を、次にまとめます。続く §2.4 では「逐次近似による証明」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

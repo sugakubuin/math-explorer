@@ -57,7 +57,7 @@ export default function SymmetryAndTransformationGroups() {
             <ContentBox type="example" title="Example 6.1-2 (回転の復元)">
                 <p>回転の生成子 <InlineMath math="(-u, x)" /> は <InlineMath math="z = (x, u)^{\mathsf{T}}" /> に対して <InlineMath math="V(z) = Az" />、</p>
                 <BlockMath math="A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" />
-                <p>と書ける。<InlineMath math="\gamma' = A\gamma" /> の解は <InlineMath math="\gamma(s) = e^{sA}z" />（3-5 微分方程式II Theorem 2.1-1）である。<InlineMath math="A^2 = -I" /> なので、指数関数の級数を偶数次と奇数次に分けると</p>
+                <p>と書ける。<InlineMath math="\gamma' = A\gamma" /> の解は <InlineMath math="\gamma(s) = e^{sA}z" />（3-5 微分方程式II の Theorem 2.1-1）である。<InlineMath math="A^2 = -I" /> なので、指数関数の級数を偶数次と奇数次に分けると</p>
                 <BlockMath math="e^{sA} = (\cos s)I + (\sin s)A = \begin{pmatrix} \cos s & -\sin s \\ \sin s & \cos s \end{pmatrix}" />
                 <p>となり、回転行列が復元される。</p>
             </ContentBox>
@@ -97,6 +97,11 @@ export default function SymmetryAndTransformationGroups() {
             <ContentBox type="remark" title="対称性と保存則の対応の予告">
                 <p>力学では独立変数 <InlineMath math="x" /> は時刻です。ラグランジアンが時刻を含まないこと（時間の一様性）からはエネルギーの保存が、空間の平行移動で不変であること（空間の一様性）からは運動量の保存が、回転で不変であること（空間の等方性）からは角運動量の保存が導かれます。これらは §6.3 で、ネーターの定理の例として順に確かめます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「対称性と1パラメータ変換群」を学びました。大切な点を次に整理します。続く §6.2 では「ネーターの定理の証明」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

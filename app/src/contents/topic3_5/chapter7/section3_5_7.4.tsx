@@ -114,6 +114,11 @@ export default function HeatBoundaryValueProblem() {
                 <p>ディリクレ条件では端の温度が固定され、熱は端を通って出入りします。解は端の値で決まる定常解に近づき、初期の熱量は保存されません。ノイマン条件では熱が逃げないので、熱量が保存され、解は初期温度の平均値に近づきます。数学的には、ノイマン条件では固有値 0（定数の固有関数）があることが違いの源です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「境界値問題と分離変数」を学びました。大切な点を次に整理します。続く §7.5 では「最大値原理と一意性」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ディリクレ条件の解は正弦級数で表され、第 <InlineMath math="n" /> モードは <InlineMath math="e^{-\kappa(n\pi/L)^2t}" /> で減衰する。</li>

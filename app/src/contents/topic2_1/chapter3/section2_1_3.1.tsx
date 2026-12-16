@@ -148,6 +148,11 @@ export default function DefinitionOfLinearMap() {
             <ContentBox type="remark" title="線形写像の幾何学的イメージ">
                 <p>線形写像は原点を原点に写し、直線や平面を直線や平面（またはそれらがつぶれたもの）に写す変換です。回転、拡大、射影、せん断などはいずれも線形写像の例です。一方、平行移動 <InlineMath math="\boldsymbol{x}\mapsto\boldsymbol{x}+\boldsymbol{b}" />（<InlineMath math="\boldsymbol{b}\neq\boldsymbol{0}" />）は原点を動かしてしまうので線形写像ではありません。この点は Proposition 3.1-1 から確かめられます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「線形写像の定義と例」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「核と像」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

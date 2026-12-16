@@ -43,7 +43,7 @@ export default function Exercises3_10_Chapter7() {
                     <p><InlineMath math="f = x^3 - 7x + 7" /> と <InlineMath math="g = x^3 + 3x + 1" /> のそれぞれについて、<InlineMath math="\mathbb{Q}" /> 上のガロア群を求めよ。<InlineMath math="x^3 + px + q" /> の判別式が <InlineMath math="-4p^3 - 27q^2" /> であることは用いてよい。</p>
                     <ExerciseSolution>
                         <p>既約な 3 次式のガロア群は根に推移的に作用するので（Proposition 5.5-1）、位数が 3 で割り切れる <InlineMath math="S_3" /> の部分群、すなわち <InlineMath math="A_3" /> または <InlineMath math="S_3" /> である。Proposition 7.2-1 より、判別式が有理数の 2 乗なら <InlineMath math="A_3" />、そうでなければ <InlineMath math="S_3" /> である（Example 7.2-3 と同じ議論）。</p>
-                        <p className="mt-4"><InlineMath math="f" /> は素数 <InlineMath math="7" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）より既約である。判別式は</p>
+                        <p className="mt-4"><InlineMath math="f" /> は素数 <InlineMath math="7" /> についてのアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）より既約である。判別式は</p>
                         <BlockMath math="-4(-7)^3 - 27 \cdot 7^2 = 1372 - 1323 = 49 = 7^2" />
                         <p>なので、<InlineMath math="\mathrm{Gal}(f) \cong A_3 \cong \mathbb{Z}/3\mathbb{Z}" /> である。</p>
                         <p className="mt-4"><InlineMath math="g" /> の有理根の候補は <InlineMath math="\pm 1" /> で、<InlineMath math="g(1) = 5" />、<InlineMath math="g(-1) = -3" /> なので根をもたず、3 次なので既約である。判別式は</p>

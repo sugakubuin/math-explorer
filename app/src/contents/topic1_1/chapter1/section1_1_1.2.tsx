@@ -38,13 +38,6 @@ export default function VectorOperations() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark （次元の一致）">
-                <p>
-                    和・差は<strong>同じ次元</strong>のベクトル同士にしか定義されません。
-                    たとえば <InlineMath math="\mathbb{R}^2" /> のベクトルと <InlineMath math="\mathbb{R}^3" /> のベクトルを足すことはできません。
-                </p>
-            </ContentBox>
-
             {/* Example 1.2-1 */}
             <ContentBox type="example" title="Example 1.2-1">
                 <p>
@@ -58,6 +51,18 @@ export default function VectorOperations() {
                 <p className="font-bold mt-4">解．</p>
                 <BlockMath math="(1)\quad \mathbf{a} + \mathbf{b} = \begin{pmatrix} 3+1 \\ -1+4 \\ 2+(-3) \end{pmatrix} = \begin{pmatrix} 4 \\ 3 \\ -1 \end{pmatrix}." />
                 <BlockMath math="(2)\quad \mathbf{a} - \mathbf{b} = \begin{pmatrix} 3-1 \\ -1-4 \\ 2-(-3) \end{pmatrix} = \begin{pmatrix} 2 \\ -5 \\ 5 \end{pmatrix}." />
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この例では、どちらのベクトルも成分が3個ずつだったので、成分を1つずつ組にして計算できました。成分の個数が違うときはどうなるかを、確認しておきます。
+            </p>
+
+            <ContentBox type="remark" title="次元の一致">
+                <p>
+                    和・差は<strong>同じ次元</strong>のベクトル同士にしか定義されません。
+                    たとえば <InlineMath math="\mathbb{R}^2" /> のベクトルと <InlineMath math="\mathbb{R}^3" /> のベクトルを足すことはできません。
+                    第3成分の相手がいないからです。
+                </p>
             </ContentBox>
 
             {/* 図：和の平行四辺形法則 */}
@@ -98,15 +103,6 @@ export default function VectorOperations() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark （「スカラー」とは）">
-                <p>
-                    線形代数では、ベクトルに対して「ただの実数」を<strong>スカラー（scalar）</strong>と呼んで区別します。
-                    本テキストの範囲ではスカラー <InlineMath math="= \mathbb{R}" /> の元と考えてください。
-                    また <InlineMath math="c = -1" /> のとき <InlineMath math="(-1)\mathbf{a}" /> を <InlineMath math="-\mathbf{a}" /> と書き、
-                    <InlineMath math="\mathbf{a}" /> の<strong>逆ベクトル</strong>といいます。
-                </p>
-            </ContentBox>
-
             {/* Example 1.2-2 */}
             <ContentBox type="example" title="Example 1.2-2">
                 <p>
@@ -127,7 +123,21 @@ export default function VectorOperations() {
                     <BlockMath math="\begin{aligned} &(1)\quad 3\mathbf{a} = \begin{pmatrix} 6 \\ -9 \\ 3 \end{pmatrix}, \\ &(2)\quad -2\mathbf{a} = \begin{pmatrix} -4 \\ 6 \\ -2 \end{pmatrix}, \\ &(3)\quad 0\mathbf{a} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = \mathbf{0}. \end{aligned}" />
                 </div>
                 <p>
-                    （3）は任意のベクトルを <InlineMath math="0" /> 倍すると零ベクトルになることを示しています。
+                    （3）は、どのベクトルも <InlineMath math="0" /> 倍すると零ベクトルになることを示している。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                （2）のように負の数を掛けると、各成分の符号が入れ替わります。特に <InlineMath math="-1" /> 倍はよく使うので、名前と記号を決めておきます。
+            </p>
+
+            <ContentBox type="remark" title="スカラーと逆ベクトル">
+                <p>
+                    線形代数では、ベクトルに対して「ただの実数」を<strong>スカラー（scalar）</strong>と呼んで区別します。
+                    本テキストの範囲では、スカラーは <InlineMath math="\mathbb{R}" /> の元（実数）と考えてください。
+                    また <InlineMath math="c = -1" /> のとき <InlineMath math="(-1)\mathbf{a}" /> を <InlineMath math="-\mathbf{a}" /> と書き、
+                    <InlineMath math="\mathbf{a}" /> の<strong>逆ベクトル</strong>といいます。
+                    差 <InlineMath math="\mathbf{a} - \mathbf{b}" /> は、和 <InlineMath math="\mathbf{a} + (-\mathbf{b})" /> と成分がすべて一致するので、同じベクトルです。
                 </p>
             </ContentBox>
 
@@ -138,7 +148,7 @@ export default function VectorOperations() {
                 <InlineMath math="c > 1" /> なら伸び、<InlineMath math="0 < c < 1" /> なら縮み、<InlineMath math="c < 0" /> なら向きが反転します。
             </p>
 
-            <Figure label="Figure 1.2-2" caption={<>スカラー倍の効果。<InlineMath math="2\mathbf{a}" /> は伸び、<InlineMath math="	frac{1}{2}\mathbf{a}" /> は縮み、<InlineMath math="-\mathbf{a}" /> は逆向きになる。</>}>
+            <Figure label="Figure 1.2-2" caption={<>スカラー倍の効果。<InlineMath math="2\mathbf{a}" /> は伸び、<InlineMath math="\frac{1}{2}\mathbf{a}" /> は縮み、<InlineMath math="-\mathbf{a}" /> は逆向きになる。</>}>
                 <Fig1_2_2 />
             </Figure>
 
@@ -171,30 +181,41 @@ export default function VectorOperations() {
                 </ol>
             </ContentBox>
 
-            <p>
-                証明は性質 1 を例に示します。残りも同様に成分を書き下して確認できます。
-            </p>
-
-            {/* Proof of 1 */}
-            <ContentBox type="proof" title="Proof （性質 1 の証明）">
-                <p>Definition 1.2-1 より、</p>
-                <BlockMath math="\mathbf{a} + \mathbf{b} = \begin{pmatrix} a_1 + b_1 \\ \vdots \\ a_n + b_n \end{pmatrix}." />
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    実数の加法では <InlineMath math="a_i + b_i = b_i + a_i" /> が成り立つ（実数の交換法則）から、
+                    Definition 1.1-3 より、2つのベクトルが等しいことは、各 <InlineMath math="i = 1, \ldots, n" /> について第 <InlineMath math="i" /> 成分が等しいことと同じである。
+                    また Definition 1.2-1、1.2-2 より、和とスカラー倍の第 <InlineMath math="i" /> 成分は、それぞれ <InlineMath math="a_i + b_i" />、<InlineMath math="\lambda a_i" /> である。
+                    したがって、各性質の両辺の第 <InlineMath math="i" /> 成分を計算し、実数の計算法則で一致を確かめればよい。
                 </p>
-                <BlockMath math="\begin{pmatrix} a_1 + b_1 \\ \vdots \\ a_n + b_n \end{pmatrix} = \begin{pmatrix} b_1 + a_1 \\ \vdots \\ b_n + a_n \end{pmatrix} = \mathbf{b} + \mathbf{a}." />
+                <p>1. 第 <InlineMath math="i" /> 成分は、左辺が <InlineMath math="a_i + b_i" />、右辺が <InlineMath math="b_i + a_i" /> で、実数の加法の交換法則より等しい。</p>
+                <p>2. 左辺は <InlineMath math="(a_i + b_i) + c_i" />、右辺は <InlineMath math="a_i + (b_i + c_i)" /> で、実数の加法の結合法則より等しい。</p>
+                <p>3. 零ベクトルの第 <InlineMath math="i" /> 成分は <InlineMath math="0" /> なので、左辺は <InlineMath math="a_i + 0 = a_i" /> である。</p>
+                <p>4. <InlineMath math="-\mathbf{a} = (-1)\mathbf{a}" /> の第 <InlineMath math="i" /> 成分は <InlineMath math="-a_i" /> なので、左辺は <InlineMath math="a_i + (-a_i) = 0" /> であり、これは零ベクトルの第 <InlineMath math="i" /> 成分である。</p>
+                <p>5. 左辺は <InlineMath math="\lambda(a_i + b_i)" />、右辺は <InlineMath math="\lambda a_i + \lambda b_i" /> で、実数の分配法則より等しい。</p>
+                <p>6. 左辺は <InlineMath math="(\lambda + \mu)a_i" />、右辺は <InlineMath math="\lambda a_i + \mu a_i" /> で、実数の分配法則より等しい。</p>
+                <p>7. 左辺は <InlineMath math="(\lambda\mu)a_i" />、右辺は <InlineMath math="\lambda(\mu a_i)" /> で、実数の乗法の結合法則より等しい。</p>
+                <p>8. 左辺は <InlineMath math="1 \cdot a_i = a_i" /> である。</p>
+                <p>以上により、8つの性質はすべて成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="Remark （これらの性質の重要性）">
+            <p className="leading-relaxed">
+                証明からわかるように、8つの性質はどれも「実数の計算法則が、成分ごとにそのまま受け継がれる」ことから従います。この8つの性質には、もう少し大きな意味があります。
+            </p>
+
+            <ContentBox type="remark" title="ベクトル空間の公理との関係">
                 <p>
                     Proposition 1.2-1 の性質 1〜8 は、<InlineMath math="\mathbb{R}^n" /> が<em>ベクトル空間</em>の公理を満たすことを意味します。
-                    ベクトル空間の概念は線形代数 II（Lv.2）で厳密に定義しますが、
+                    ベクトル空間の概念は、より進んだ線形代数で厳密に定義しますが、
                     この段階では「これらの計算規則を自由に使ってよい」ということを確認しておいてください。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                これらの規則を使うと、括弧を外す順序やスカラー倍を先に配る順序を、気にせずに計算できます。次の例で確かめます。
+            </p>
 
             {/* Example 1.2-3 */}
             <ContentBox type="example" title="Example 1.2-3">
@@ -208,7 +229,7 @@ export default function VectorOperations() {
                 </p>
                 <BlockMath math="= 3\begin{pmatrix}3\\-1\\3\end{pmatrix} - 2\begin{pmatrix}4\\0\\-1\end{pmatrix} = \begin{pmatrix}9\\-3\\9\end{pmatrix} - \begin{pmatrix}8\\0\\-2\end{pmatrix} = \begin{pmatrix}1\\-3\\11\end{pmatrix}." />
                 <p>
-                    Proposition 1.2-1 の性質 5〜7 を用いれば、スカラー倍を先に展開する方法でも同じ結果が得られます。
+                    Proposition 1.2-1 の性質 5〜7 を用いれば、スカラー倍を先に展開する方法でも同じ結果が得られる。
                 </p>
             </ContentBox>
 

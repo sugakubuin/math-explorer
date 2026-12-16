@@ -69,7 +69,7 @@ export default function EigenvalueEigenfunctionProperties() {
 
             <ContentBox type="theorem" title="Theorem 5.3-3 (固有値の単純性と下界)">
                 <p>(1) 正則な SL 問題の各固有値について、固有関数は定数倍を除いて一意である（固有空間は 1 次元）。</p>
-                <p>(2) ディリクレ条件 <InlineMath math="y(a) = y(b) = 0" /> のもとでは、すべての固有値 <InlineMath math="\lambda" /> は <InlineMath math="\lambda > \min_{[a,b]}(-q/w)" /> を満たす。特に <InlineMath math="q \le 0" /> なら固有値は正である。</p>
+                <p>(2) ディリクレ条件 <InlineMath math="y(a) = y(b) = 0" /> のもとでは、すべての固有値 <InlineMath math="\lambda" /> は <InlineMath math="\displaystyle \lambda > \min_{[a,b]}(-q/w)" /> を満たす。特に <InlineMath math="q \le 0" /> なら固有値は正である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -98,6 +98,11 @@ export default function EigenvalueEigenfunctionProperties() {
             <ContentBox type="remark" title="振動定理">
                 <p>正則な SL 問題の固有値は可算無限個あり、<InlineMath math="\lambda_1 < \lambda_2 < \cdots" />、<InlineMath math="\lambda_n \to \infty" /> と並べられます。さらに <InlineMath math="n" /> 番目の固有関数は開区間 <InlineMath math="(a, b)" /> にちょうど <InlineMath math="n - 1" /> 個の零点を持ちます（シュトゥルムの振動定理）。<InlineMath math="\sin n\pi x" /> がその典型例です。これらの証明には、シュトゥルムの比較定理やプリュファー変換などの道具が必要であり、特殊関数論や関数解析で扱われます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「固有値と固有関数の性質」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「固有関数展開と完全性」を扱います。
+            </p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

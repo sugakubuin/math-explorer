@@ -57,7 +57,7 @@ export default function LaplaceControlSection() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><b>(c) <InlineMath math="\Rightarrow" /> (b)</b>：<InlineMath math="\displaystyle g(t) = \sum_k(\text{多項式})\,e^{s_kt}" /> である（Proposition 6.3-1 の証明）。<InlineMath math="-\delta = \max_k\mathrm{Re}\,s_k < 0" /> とすると、<InlineMath math="|g(t)| \le Ce^{-\delta t/2}" /> となる定数 <InlineMath math="C" /> があり、<InlineMath math="g" /> は可積分である。</p>
+                <p><b>(c) <InlineMath math="\Rightarrow" /> (b)</b>：<InlineMath math="\displaystyle g(t) = \sum_k(\text{多項式})\,e^{s_kt}" /> である（Proposition 6.3-1 の証明）。<InlineMath math="\displaystyle -\delta = \max_k\mathrm{Re}\,s_k < 0" /> とすると、<InlineMath math="|g(t)| \le Ce^{-\delta t/2}" /> となる定数 <InlineMath math="C" /> があり、<InlineMath math="g" /> は可積分である。</p>
                 <p><b>(b) <InlineMath math="\Rightarrow" /> (a)</b>：<InlineMath math="\displaystyle |y(t)| \le \int_0^t|g(t - \tau)||u(\tau)|d\tau \le \|g\|_1\sup|u|" /> である。</p>
                 <p><b>(a) <InlineMath math="\Rightarrow" /> (b)</b>：BIBO 安定の定数を <InlineMath math="C" /> とし、<InlineMath math="T > 0" /> を固定する。<InlineMath math="g" /> は恒等的に 0 でない限り（そのとき (b) は自明）、<InlineMath math="[0, T]" /> に有限個の零点しか持たない（指数多項式なので、一致の定理による）。<InlineMath math="0 \le \tau \le T" /> で <InlineMath math="u(\tau) = \overline{g(T - \tau)}/|g(T - \tau)|" />（零点では 0）、<InlineMath math="\tau > T" /> で <InlineMath math="u = 0" /> とおくと、<InlineMath math="u" /> は区分的に連続で <InlineMath math="|u| \le 1" /> であり</p>
                 <BlockMath math="y(T) = \int_0^Tg(T - \tau)u(\tau)\,d\tau = \int_0^T|g(t)|\,dt" />
@@ -150,6 +150,11 @@ export default function LaplaceControlSection() {
             <ContentBox type="remark" title="フィードバックの役割">
                 <p>Example 6.5-5 のように、開ループでは安定でない系も、フィードバックのゲインを適切に選ぶことで安定化できます。さらにゲインによって、応答の速さや振動の程度を調整できます。実用では、比例（P）・積分（I）・微分（D）の3つの動作を組み合わせた PID 制御が広く使われ、高次の系の安定性はラウス＝フルビッツの判定法や、<InlineMath math="G(i\omega)" /> の軌跡を使うナイキストの判定法で調べられます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「制御システムへの応用」を学びました。大切な点を次に整理します。次の第7章では「<InlineMath math="z" />変換」を学びます。
+            </p>
 
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

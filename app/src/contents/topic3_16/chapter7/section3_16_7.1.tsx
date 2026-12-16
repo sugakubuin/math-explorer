@@ -30,7 +30,7 @@ export default function DefinitionOfMonads() {
                 <BlockMath math="\begin{aligned} \bigcup \{\{a\} \mid a \in S\} &= S, \\ \bigcup \{S\} &= S \end{aligned}" />
             </ContentBox>
             <p className="leading-relaxed">乗法と単位という名前は、モノイドとの類似から来ています。実際、公理は、モノイドの結合法則と単位元の法則を、元の代わりに自然変換で書いた形をしています。</p>
-            <p className="leading-relaxed">次の例は、列を扱うモナドです。</p>
+            <p className="leading-relaxed">次の例は、列を扱うモナドです。べき集合モナドと異なり、列では、元の並ぶ順番と重複が区別されます。</p>
 
             <ContentBox type="example" title="Example 7.1-2 (列のモナド)">
                 <p>集合 <InlineMath math="A" /> の元の有限列（空列を含む）の全体を <InlineMath math="T A = A^{\ast}" /> とする。<InlineMath math="\eta_A(a) = (a)" /> は長さ1の列、<InlineMath math="\mu_A" /> は「列の列」を順につないで1つの列にする写像とする。たとえば次のようになる。</p>
@@ -49,7 +49,7 @@ export default function DefinitionOfMonads() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">順序集合の上のモナド</h2>
-            <p className="leading-relaxed">圏が順序集合の場合、モナドはなじみのある概念になります。</p>
+            <p className="leading-relaxed">圏が順序集合の場合、モナドはなじみのある概念になります。順序集合を圏とみるときは、<InlineMath math="p \leq q" /> のときにだけ、<InlineMath math="p" /> から <InlineMath math="q" /> への射がただ 1 つあると考えます。このとき、関手は単調写像、自然変換は各点での不等式になり、図式の可換性は自動的に成り立ちます。</p>
 
             <ContentBox type="definition" title="Definition 7.1-2 (閉包作用素)">
                 <p>順序集合 <InlineMath math="P" /> の上の単調写像 <InlineMath math="c \colon P \to P" /> が、任意の <InlineMath math="p \in P" /> で次を満たすとき、<InlineMath math="c" /> を<b>閉包作用素（closure operator）</b>という。</p>
@@ -59,7 +59,7 @@ export default function DefinitionOfMonads() {
             <ContentBox type="example" title="Example 7.1-4 (位相の閉包と部分群の生成)">
                 <p>位相空間の部分集合に閉包を対応させる写像は、べき集合の上の閉包作用素である。群の部分集合に、それが生成する部分群を対応させる写像も閉包作用素である。</p>
             </ContentBox>
-            <p className="leading-relaxed">閉包作用素とモナドは、同じものです。</p>
+            <p className="leading-relaxed">閉包作用素とモナドは、同じものです。モナドの単位 <InlineMath math="\eta" /> が不等式 <InlineMath math="p \leq c(p)" /> を、乗法 <InlineMath math="\mu" /> が不等式 <InlineMath math="c(c(p)) \leq c(p)" /> を与えます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.1-1 (順序集合のモナド)">
                 <p>順序集合を圏とみるとき、その上のモナドは閉包作用素と一対一に対応する。</p>

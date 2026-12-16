@@ -23,7 +23,7 @@ export default function InfimalConvolution() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.5-1 (距離関数)">
-                <p><InlineMath math="f = \delta_C" />、<InlineMath math="g = \|\cdot\|" /> とすると、<InlineMath math="(f \mathbin{\square} g)(x) = \inf_{u\in C}\|x - u\| = d_C(x)" /> である。また <InlineMath math="\delta_C \mathbin{\square} \delta_D = \delta_{C + D}" /> となる。</p>
+                <p><InlineMath math="f = \delta_C" />、<InlineMath math="g = \|\cdot\|" /> とすると、<InlineMath math="\displaystyle (f \mathbin{\square} g)(x) = \inf_{u\in C}\|x - u\| = d_C(x)" /> である。また <InlineMath math="\delta_C \mathbin{\square} \delta_D = \delta_{C + D}" /> となる。</p>
             </ContentBox>
             <p className="leading-relaxed">エピグラフで見ると、下限畳み込みは2つのエピグラフの和にほぼ対応します。</p>
 

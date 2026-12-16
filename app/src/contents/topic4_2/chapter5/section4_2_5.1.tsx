@@ -50,7 +50,7 @@ export default function PoissonIntegralAndHarnack() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 5.1-1 (1) より <InlineMath math="u" /> は <InlineMath math="z" /> の正則関数の実部だから調和である。境界点 <InlineMath math="e^{i\phi_0}" /> で連続性を示す。(2) より</p>
-                <BlockMath math="u(z) - g(e^{i\phi_0}) = \frac{1}{2\pi}\int P_r(\phi - t)\,(g(e^{it}) - g(e^{i\phi_0}))\,dt" />
+                <BlockMath math="\begin{aligned} &u(z) - g(e^{i\phi_0}) \\ &\quad = \frac{1}{2\pi}\int P_r(\phi - t)\,(g(e^{it}) - g(e^{i\phi_0}))\,dt \end{aligned}" />
                 <p>である。<InlineMath math="\varepsilon > 0" /> に対し <InlineMath math="|t - \phi_0| < \delta" /> で差は <InlineMath math="\varepsilon" /> 未満である。この範囲の寄与は <InlineMath math="\varepsilon" /> 以下である。残りの範囲では、<InlineMath math="\phi" /> が <InlineMath math="\phi_0" /> に近いとき <InlineMath math="|\phi - t| \ge \delta/2" /> で、<InlineMath math="P_r(\phi - t)" /> は <InlineMath math="r \to 1" /> で一様に <InlineMath math="0" /> に近づく。</p>
                 <p>一意性は、2つの解の差が境界で <InlineMath math="0" /> の調和関数なので、最大値原理と最小値原理より <InlineMath math="0" /> となることによる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

@@ -161,6 +161,11 @@ export default function DiagonalizationConditions() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「対角化の条件」を学びました。大切な点を次に整理します。続く §6.2 では「対角化の手順と応用」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

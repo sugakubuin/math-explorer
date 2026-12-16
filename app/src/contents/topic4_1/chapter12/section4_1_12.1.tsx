@@ -92,7 +92,7 @@ export default function StronglyContinuousSemigroups() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="(T(h) - I)T(t)x/h = T(t)(T(h)x - x)/h \to T(t)Ax" /> なので右微分が得られる。左微分は <InlineMath math="T(t-h)" /> の一様有界性と <InlineMath math="T(t)Ax" /> の連続性から同じ値になる。</p>
                 <p>(2) <InlineMath math="\displaystyle x_t = \int_0^tT(s)x\,ds" /> とすると</p>
-                <BlockMath math="\frac{T(h)x_t - x_t}{h} = \frac1h\int_t^{t+h}T(s)x\,ds - \frac1h\int_0^hT(s)x\,ds" />
+                <BlockMath math="\begin{aligned} \frac{T(h)x_t - x_t}{h} &= \frac1h\int_t^{t+h}T(s)x\,ds \\ &\quad - \frac1h\int_0^hT(s)x\,ds \end{aligned}" />
                 <p>は <InlineMath math="T(t)x - x" /> に収束する。よって <InlineMath math="x_t \in D(A)" /> で、<InlineMath math="x_t/t \to x" /> より <InlineMath math="D(A)" /> は稠密である。<InlineMath math="x_n \to x" />、<InlineMath math="Ax_n \to y" /> とすると、(1) と Proposition 12.1-1 (4) より <InlineMath math="\displaystyle T(t)x_n - x_n = \int_0^tT(s)Ax_n\,ds" /> である。極限をとって <InlineMath math="t" /> で割り、<InlineMath math="t \to 0" /> とすると <InlineMath math="Ax = y" /> を得る。</p>
                 <p>(3) <InlineMath math="S" /> も生成作用素 <InlineMath math="A" /> をもつとする。<InlineMath math="x \in D(A)" /> に対し <InlineMath math="s \mapsto T(t-s)S(s)x" /> の導関数は <InlineMath math="-T(t-s)AS(s)x + T(t-s)AS(s)x = 0" /> なので、<InlineMath math="s = 0" /> と <InlineMath math="s = t" /> の値は等しい（Proposition 12.1-1 (4)）。稠密性より <InlineMath math="T(t) = S(t)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

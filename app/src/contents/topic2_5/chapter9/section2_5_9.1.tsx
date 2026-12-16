@@ -39,7 +39,7 @@ export default function MetricSpacesDefinition() {
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>ユークリッド距離：<InlineMath math="\displaystyle d_2(x, y) = \sqrt{\sum_i (x_i - y_i)^2}" /></li>
                     <li>タクシー距離：<InlineMath math="\displaystyle d_1(x, y) = \sum_i |x_i - y_i|" /></li>
-                    <li>一様距離：<InlineMath math="d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
+                    <li>一様距離：<InlineMath math="\displaystyle d_\infty(x, y) = \max_i |x_i - y_i|" /></li>
                 </ul>
                 <p className="mt-2">いずれも距離の公理を満たす。<InlineMath math="d_1" /> と <InlineMath math="d_\infty" /> の三角不等式は、実数の不等式 <InlineMath math="|a + b| \leq |a| + |b|" /> から従う。<InlineMath math="d_2" /> の三角不等式はコーシー＝シュワルツの不等式から従う。</p>
                 <p className="mt-2">また、任意の集合 <InlineMath math="X" /> 上で、<InlineMath math="x = y" /> ならば <InlineMath math="d(x, y) = 0" />、<InlineMath math="x \neq y" /> ならば <InlineMath math="d(x, y) = 1" /> と定めたものを <b>離散距離</b> という。三角不等式は、<InlineMath math="x \neq z" /> のとき <InlineMath math="y" /> は <InlineMath math="x" /> または <InlineMath math="z" /> と異なるので、右辺が <InlineMath math="1" /> 以上になることから従う。</p>
@@ -128,7 +128,7 @@ export default function MetricSpacesDefinition() {
             <ContentBox type="proof" title="Proof">
                 <p>
                     互いに素な 2 つの閉集合 <InlineMath math="A, B \subset X" /> をとる。
-                    各点 <InlineMath math="a \in A" /> に対して、 <InlineMath math="B" /> は閉集合であり <InlineMath math="a \notin B" /> であるから、 <InlineMath math="\varepsilon_a = d(a, B) = \inf_{b \in B} d(a, b) > 0" /> が成り立つ。
+                    各点 <InlineMath math="a \in A" /> に対して、 <InlineMath math="B" /> は閉集合であり <InlineMath math="a \notin B" /> であるから、 <InlineMath math="\displaystyle \varepsilon_a = d(a, B) = \inf_{b \in B} d(a, b) > 0" /> が成り立つ。
                     同様に各点 <InlineMath math="b \in B" /> に対して <InlineMath math="\varepsilon_b = d(b, A) > 0" /> である。
                 </p>
                 <p className="mt-4">
@@ -164,6 +164,11 @@ export default function MetricSpacesDefinition() {
                     この「数値で制御できる」という性質が、解析学における距離空間の絶大な信頼性の源泉となっています。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「距離関数と距離空間」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「距離空間での連続性・収束」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§9.1 のまとめ">

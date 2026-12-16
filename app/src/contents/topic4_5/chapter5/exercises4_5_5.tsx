@@ -56,7 +56,7 @@ export default function Exercises4_5_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={7}>
-                    <p><InlineMath math="f(x) = |x|" /> と <InlineMath math="g(x) = x^2/2" /> の下限畳み込み <InlineMath math="(f \,\square\, g)(x) = \inf_u(f(u) + g(x-u))" /> を求め、その共役が <InlineMath math="f^* + g^*" /> に等しいことを確かめよ。</p>
+                    <p><InlineMath math="f(x) = |x|" /> と <InlineMath math="g(x) = x^2/2" /> の下限畳み込み <InlineMath math="\displaystyle (f \,\square\, g)(x) = \inf_u(f(u) + g(x-u))" /> を求め、その共役が <InlineMath math="f^* + g^*" /> に等しいことを確かめよ。</p>
                     <ExerciseSolution>
                         <p>下限は、<InlineMath math="|x| \le 1" /> で <InlineMath math="u = 0" />、<InlineMath math="|x| > 1" /> で <InlineMath math="u = x - \mathrm{sgn}\,x" /> で達成される。値は <InlineMath math="x^2/2" />、<InlineMath math="|x| - 1/2" /> である。この関数の共役は、<InlineMath math="|y| \le 1" /> では <InlineMath math="x = y" /> で最大となり <InlineMath math="y^2/2" />、<InlineMath math="|y| > 1" /> では <InlineMath math="+\infty" /> である。これは <InlineMath math="\delta_{[-1,1]}(y) + y^2/2" /> に等しい。</p>
                     </ExerciseSolution>

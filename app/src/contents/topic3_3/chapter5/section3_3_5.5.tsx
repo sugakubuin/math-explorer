@@ -97,7 +97,7 @@ export default function NDimensionalLebesgue() {
             </Figure>
 
             <p className="leading-relaxed">
-                非線形な変換でも、各点の近くでは微分（線形写像）で近似できるので、局所的な体積の変化率は <InlineMath math="|\det D\Phi|" /> になると予想されます。これを積分の形で述べたものが変数変換公式です。以下、<InlineMath math="\mathbb{R}^n" /> のノルムを <InlineMath math="\|x\|_\infty = \max_i |x_i|" /> とし、行列 <InlineMath math="A = (a_{ij})" /> のノルムを <InlineMath math="\displaystyle \|A\| = \max_i \sum_j |a_{ij}|" /> とします。このとき <InlineMath math="\|Ax\|_\infty \le \|A\| \|x\|_\infty" /> であり、中心 <InlineMath math="a" />、辺の長さ <InlineMath math="2r" /> の閉立方体は <InlineMath math="\{x \mid \|x - a\|_\infty \le r\}" /> と書けます。
+                非線形な変換でも、各点の近くでは微分（線形写像）で近似できるので、局所的な体積の変化率は <InlineMath math="|\det D\Phi|" /> になると予想されます。これを積分の形で述べたものが変数変換公式です。以下、<InlineMath math="\mathbb{R}^n" /> のノルムを <InlineMath math="\displaystyle \|x\|_\infty = \max_i |x_i|" /> とし、行列 <InlineMath math="A = (a_{ij})" /> のノルムを <InlineMath math="\displaystyle \|A\| = \max_i \sum_j |a_{ij}|" /> とします。このとき <InlineMath math="\|Ax\|_\infty \le \|A\| \|x\|_\infty" /> であり、中心 <InlineMath math="a" />、辺の長さ <InlineMath math="2r" /> の閉立方体は <InlineMath math="\{x \mid \|x - a\|_\infty \le r\}" /> と書けます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.5-2 (変数変換公式)">
@@ -107,7 +107,7 @@ export default function NDimensionalLebesgue() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 立方体の像の評価。<InlineMath math="Q \subset U" /> を中心 <InlineMath math="a" />、辺の長さ <InlineMath math="2r" /> の閉立方体、<InlineMath math="T" /> を正則行列とし、<InlineMath math="h = \sup_{z \in Q} \|T^{-1} D\Phi(z)\|" /> とする。<InlineMath math="\Psi = T^{-1} \circ \Phi" /> の各成分に平均値の定理を使うと、<InlineMath math="x \in Q" /> について <InlineMath math="\|\Psi(x) - \Psi(a)\|_\infty \le h r" /> である。よって <InlineMath math="\Psi(Q)" /> は辺の長さ <InlineMath math="2hr" /> の立方体に含まれ、<InlineMath math="\Phi(Q) = T(\Psi(Q))" /> と Theorem 5.5-1 より</p>
+                <p>(1) 立方体の像の評価。<InlineMath math="Q \subset U" /> を中心 <InlineMath math="a" />、辺の長さ <InlineMath math="2r" /> の閉立方体、<InlineMath math="T" /> を正則行列とし、<InlineMath math="\displaystyle h = \sup_{z \in Q} \|T^{-1} D\Phi(z)\|" /> とする。<InlineMath math="\Psi = T^{-1} \circ \Phi" /> の各成分に平均値の定理を使うと、<InlineMath math="x \in Q" /> について <InlineMath math="\|\Psi(x) - \Psi(a)\|_\infty \le h r" /> である。よって <InlineMath math="\Psi(Q)" /> は辺の長さ <InlineMath math="2hr" /> の立方体に含まれ、<InlineMath math="\Phi(Q) = T(\Psi(Q))" /> と Theorem 5.5-1 より</p>
                 <BlockMath math="\lambda_n(\Phi(Q)) \le |\det T| \, h^n \lambda_n(Q)" />
                 <p>である。</p>
                 <p>(2) 立方体での不等式。閉立方体 <InlineMath math="Q \subset U" /> について <InlineMath math="\displaystyle \lambda_n(\Phi(Q)) \le \int_Q |J_\Phi| \, dx" /> を示す。<InlineMath math="\varepsilon > 0" /> をとる。<InlineMath math="Q" /> はコンパクトなので、<InlineMath math="D\Phi" /> は <InlineMath math="Q" /> 上一様連続で、<InlineMath math="\|D\Phi^{-1}\|" /> は有界である。よって <InlineMath math="\delta > 0" /> を、<InlineMath math="x, z \in Q" />、<InlineMath math="\|x - z\|_\infty \le \delta" /> ならば <InlineMath math="\|D\Phi(x)^{-1} D\Phi(z)\| \le 1 + \varepsilon" /> となるようにとれる。<InlineMath math="Q" /> を辺の長さ <InlineMath math="\delta" /> 以下の閉立方体 <InlineMath math="Q_1, \dots, Q_m" /> に分割し（境界は零集合）、<InlineMath math="x_k \in Q_k" /> を <InlineMath math="|J_\Phi|" /> が <InlineMath math="Q_k" /> で最小となる点とする。(1) を <InlineMath math="T = D\Phi(x_k)" /> として適用すると</p>
@@ -154,6 +154,11 @@ export default function NDimensionalLebesgue() {
             <ContentBox type="remark" title="微分積分学との関係">
                 <p>微分積分学の重積分の変数変換公式は、有界な閉領域（ジョルダン可測集合）上の連続関数について述べられ、広義積分は極限で別に扱いました。Theorem 5.5-2 は、開集合上の任意の非負値可測関数や可積分関数について一度に成り立ち、ガウス積分のような非有界領域の積分も特別扱いせずに計算できます。また §5.1 の Remark のとおり <InlineMath math="\mathcal{L} \otimes \mathcal{L} \neq \mathcal{L}_2" /> ですが、<InlineMath math="\mathcal{B}(\mathbb{R}^2) \subset \mathcal{L} \otimes \mathcal{L} \subset \mathcal{L}_2" /> なので、<InlineMath math="\lambda \otimes \lambda" /> を <InlineMath math="\mathcal{L} \otimes \mathcal{L}" /> 上で作って完備化しても、同じ <InlineMath math="\lambda_2" /> が得られます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「<InlineMath math="n" />次元ルベーグ測度」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第6章では「ルベーグ積分と微分」を学びます。
+            </p>
 
             <ContentBox type="note" title="§5.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

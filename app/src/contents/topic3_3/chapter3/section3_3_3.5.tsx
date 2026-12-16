@@ -134,6 +134,11 @@ export default function LebesgueIntegrable() {
                 <p><InlineMath math="L^1" /> の元は厳密には関数ではなく関数の同値類なので、「<InlineMath math="L^1" /> の元の1点での値」は意味をもちません。一方、積分や <InlineMath math="\|f\|_1" /> など、零集合上の値に影響されない量はすべて同値類に対して定まります。第4章では、<InlineMath math="1 \le p \le \infty" /> について <InlineMath math="L^p" /> 空間を同じ方法で構成し、それが完備なノルム空間（バナッハ空間）になることを示します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ルベーグ可積分」について見てきました。最後に、要点をまとめておきます。次の §3.6 では「ルベーグの優収束定理（DCT）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\int |f| < \infty" /> となる可測関数を可積分といい、<InlineMath math="\int f = \int f^+ - \int f^-" /> と定める。</li>

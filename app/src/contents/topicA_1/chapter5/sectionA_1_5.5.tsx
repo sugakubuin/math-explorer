@@ -53,7 +53,7 @@ export default function DiracAndOreTheorems() {
 
             <p className="leading-relaxed">次数の下限だけで述べた形が、歴史的には先に示されました。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.5-1 (ディラックの定理)">
+            <ContentBox type="corollary" title="Corollary 5.5-1 (ディラックの定理)">
                 <p><InlineMath math="n \geq 3" /> 頂点の単純グラフで、最小次数が次をみたすならば、ハミルトン閉路がある。</p>
                 <BlockMath math="\delta(G) \geq \frac{n}{2}" />
             </ContentBox>

@@ -148,7 +148,9 @@ export default function ChangeOfBasisAndRepresentation() {
 
 
             <ContentBox type="proof" title="Proof">
-                <p>行列式の積性から <InlineMath math="\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A" /> である。トレースの巡回性 <InlineMath math="\mathrm{tr}(XY)=\mathrm{tr}(YX)" /> から <InlineMath math="\mathrm{tr}(P^{-1}AP)=\mathrm{tr}(APP^{-1})=\mathrm{tr}\,A" /> である。階数については、<InlineMath math="P" /> が正則であるから <InlineMath math="AP" /> の像は <InlineMath math="A" /> の像に等しく、さらに <InlineMath math="P^{-1}" /> は単射であるから像の次元を変えない。よって <InlineMath math="\mathrm{rank}(P^{-1}AP)=\mathrm{rank}\,A" /> である。</p>
+                <p>行列式の積性から <InlineMath math="\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A" /> である。トレースについては、まず <InlineMath math="n" /> 次正方行列 <InlineMath math="X=(x_{ij})" />、<InlineMath math="Y=(y_{ij})" /> に対して巡回性 <InlineMath math="\mathrm{tr}(XY)=\mathrm{tr}(YX)" /> を示す。和の順序を入れ替えると</p>
+                <BlockMath math="\begin{aligned} \mathrm{tr}(XY) &= \sum_{i=1}^n \sum_{j=1}^n x_{ij} y_{ji} \\ &= \sum_{j=1}^n \sum_{i=1}^n y_{ji} x_{ij} = \mathrm{tr}(YX) \end{aligned}" />
+                <p>である。これを <InlineMath math="X=P^{-1}" />、<InlineMath math="Y=AP" /> に使うと <InlineMath math="\mathrm{tr}(P^{-1}AP)=\mathrm{tr}(APP^{-1})=\mathrm{tr}\,A" /> である。階数については、<InlineMath math="P" /> が正則であるから <InlineMath math="AP" /> の像は <InlineMath math="A" /> の像に等しく、さらに <InlineMath math="P^{-1}" /> は単射であるから像の次元を変えない。よって <InlineMath math="\mathrm{rank}(P^{-1}AP)=\mathrm{rank}\,A" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -162,6 +164,11 @@ export default function ChangeOfBasisAndRepresentation() {
             <ContentBox type="example" title="Example 3.5-3 （不変量の確認）">
                 <p>Example 3.5-2 の <InlineMath math="A=\begin{pmatrix}2&1\\0&3\end{pmatrix}" /> と <InlineMath math="P^{-1}AP=\mathrm{diag}(2,3)" /> について、<InlineMath math="\det A=6=2\cdot 3" />、<InlineMath math="\mathrm{tr}\,A=5=2+3" /> であり、行列式とトレースが一致する。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「基底変換と表現行列の変換」について見てきました。最後に、要点をまとめておきます。次の §3.6 では「商ベクトル空間」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.5 のまとめ">

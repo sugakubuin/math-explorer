@@ -32,7 +32,7 @@ export default function RiemannRoch() {
             <p className="leading-relaxed">不足分が除数によらず上から抑えられるので、その最大値を考えることができます。曲線の複雑さを 1 つの整数で表すこの不変量が、種数です。複素数体の上では、曲面としての穴の数と一致することが知られています。</p>
 
             <ContentBox type="definition" title="Definition 5.5-1 (種数)">
-                <p><InlineMath math="g = \max_D \{ \deg D - \ell(D) + 1 \}" /> を <InlineMath math="C" /> の<b>種数</b>という。</p>
+                <p><InlineMath math="\displaystyle g = \max_D \{ \deg D - \ell(D) + 1 \}" /> を <InlineMath math="C" /> の<b>種数</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.5-1 (直線の種数)">
@@ -152,7 +152,7 @@ export default function RiemannRoch() {
 
             <p className="leading-relaxed">定理の左辺の <InlineMath math="\ell(W - D)" /> が、リーマンの不等式の不足分を表しています。特別な <InlineMath math="D" /> を代入すると、種数と標準除数の関係などの重要な等式が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.5-1 (標準除数の性質)">
+            <ContentBox type="corollary" title="Corollary 5.5-1 (標準除数の性質)">
                 <p><InlineMath math="\ell(W) = g" />、<InlineMath math="\deg W = 2g - 2" /> である。<InlineMath math="\deg D > 2g - 2" /> なら <InlineMath math="\ell(D) = \deg D + 1 - g" /> である。</p>
             </ContentBox>
 

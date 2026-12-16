@@ -85,7 +85,7 @@ export default function VectorDefinition() {
 
                 {/* Example 1.1-1 */}
                 <ContentBox type="example" title="Example 1.1-1">
-                    <p className="mb-2">以下はいずれも列ベクトルの例です。</p>
+                    <p className="mb-2">次はいずれも列ベクトルの例である。</p>
                     {/* PC/Tablet: 改行なし */}
                     <div className="hidden md:block">
                         <BlockMath math="\mathbf{a} = \begin{pmatrix} 3 \\ -1 \end{pmatrix} \in \mathbb{R}^2, \qquad \mathbf{b} = \begin{pmatrix} 1 \\ 0 \\ -2 \end{pmatrix} \in \mathbb{R}^3, \qquad \mathbf{c} = \begin{pmatrix} 2 \\ 5 \\ 0 \\ -3 \end{pmatrix} \in \mathbb{R}^4." />
@@ -95,13 +95,17 @@ export default function VectorDefinition() {
                         <BlockMath math="\begin{aligned} \mathbf{a} &= \begin{pmatrix} 3 \\ -1 \end{pmatrix} \in \mathbb{R}^2, \\ \mathbf{b} &= \begin{pmatrix} 1 \\ 0 \\ -2 \end{pmatrix} \in \mathbb{R}^3, \\ \mathbf{c} &= \begin{pmatrix} 2 \\ 5 \\ 0 \\ -3 \end{pmatrix} \in \mathbb{R}^4. \end{aligned}" />
                     </div>
                     <p className="mt-4">
-                        <InlineMath math="\mathbf{a}" /> は第1成分が <InlineMath math="3" />、第2成分が <InlineMath math="-1" /> の2次元ベクトルです。<br />
-                        <InlineMath math="\mathbf{c}" /> のような4次元以上のベクトルは「矢印」として図示できませんが、定義は全く同様に成立します。
+                        <InlineMath math="\mathbf{a}" /> は第1成分が <InlineMath math="3" />、第2成分が <InlineMath math="-1" /> の2次元ベクトルである。<br />
+                        <InlineMath math="\mathbf{c}" /> のような4次元以上のベクトルは「矢印」として図示できないが、定義はまったく同様に成り立つ。
                     </p>
                 </ContentBox>
 
+                <p className="leading-relaxed">
+                    ここまでは成分を縦に並べましたが、横に並べる書き方もよく使います。どちらを標準にするかを決めておかないと、後で行列と掛け合わせるときに混乱するので、本テキストの約束を述べておきます。
+                </p>
+
                 {/* Remark: Row Vectors */}
-                <ContentBox type="remark" title="Remark （行ベクトル）">
+                <ContentBox type="remark" title="行ベクトルと転置">
                     <p>
                         成分を<em>横</em>に並べたものを<strong>行ベクトル</strong>といいます：
                     </p>
@@ -118,7 +122,18 @@ export default function VectorDefinition() {
                 <ContentBox type="definition" title="Definition 1.1-2 （零ベクトル）">
                     <p className="mb-2">全成分が <InlineMath math="0" /> のベクトル</p>
                     <BlockMath math="\mathbf{0} = \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{pmatrix}" />
-                    <p className="mt-2">を<strong>零ベクトル</strong>（zero vector）という。</p>
+                    <p className="mt-2">を<strong>零ベクトル</strong>（zero vector）という。次元 <InlineMath math="n" /> を明示したいときは <InlineMath math="\mathbf{0}_n" /> とも書く。</p>
+                </ContentBox>
+
+                <ContentBox type="example" title="Example 1.1-2 （零ベクトル）">
+                    <p>
+                        <InlineMath math="\mathbb{R}^2" /> と <InlineMath math="\mathbb{R}^3" /> の零ベクトルは、それぞれ次のとおりである。
+                    </p>
+                    <BlockMath math="\mathbf{0}_2 = \begin{pmatrix} 0 \\ 0 \end{pmatrix}, \qquad \mathbf{0}_3 = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}" />
+                    <p>
+                        一方、<InlineMath math="\begin{pmatrix} 0 \\ 1 \end{pmatrix}" /> は第2成分が <InlineMath math="0" /> でないので、零ベクトルではない。
+                        また、<InlineMath math="\mathbf{0}_2" /> と <InlineMath math="\mathbf{0}_3" /> は成分の個数が違うので、別のベクトルである。
+                    </p>
                 </ContentBox>
 
                 <hr className="border-slate-200 dark:border-slate-800 my-10" />
@@ -139,8 +154,8 @@ export default function VectorDefinition() {
                     </p>
                 </ContentBox>
 
-                {/* Example 1.1-2 */}
-                <ContentBox type="example" title="Example 1.1-2">
+                {/* Example 1.1-3 */}
+                <ContentBox type="example" title="Example 1.1-3">
                     <p className="mb-2">次の等式が成り立つように実数 <InlineMath math="x, y" /> を定めよ。</p>
                     <BlockMath math="\begin{pmatrix} x + y \\ 2x - y \end{pmatrix} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}" />
                     <p className="mt-4 font-bold">解.</p>
@@ -163,27 +178,35 @@ export default function VectorDefinition() {
                     <Fig1_1_1 />
                 </Figure>
 
-                <p className="leading-relaxed">矢印の始点について、注意しておきます。</p>
+                <p className="leading-relaxed">矢印による見方と、成分を並べた定義との関係について、注意しておきます。</p>
 
                 {/* Remark: Arbitrary Origin */}
-                <ContentBox type="remark" title="Remark （矢印の始点は任意）">
+                <ContentBox type="remark" title="矢印の始点は任意">
                     <p>
-                        ベクトルは<em>向きと大きさのみ</em>で決まります。したがって、矢印の始点を原点に置く必要はなく、
-                        平行移動しても同じベクトルを表します。これはベクトルの「自由さ」を表す重要な性質です。
-                        ただし本テキストでは計算を明快にするため、原点始点の表示を標準とします。
+                        高校で学ぶ幾何ベクトル（矢印）は、<em>向きと大きさ</em>だけで決まり、どこに置いたかは区別しません。
+                        矢印を平行移動しても同じベクトルを表すので、始点を原点に置く必要はありません。
+                    </p>
+                    <p>
+                        この見方は Definition 1.1-1 と食い違いません。平面の矢印を、始点を原点に移してから終点の座標 <InlineMath math="(a_1, a_2)" /> を読むと、
+                        平行移動しても変わらない2つの数が得られます。この2つの数を縦に並べたものが、本テキストのベクトル <InlineMath math="\mathbf{a}" /> です。
+                        つまり、成分による定義は「平行移動で重なる矢印をひとまとめにしたもの」を、数の組で表したものです。
+                        本テキストでは計算を明快にするため、図では原点を始点とする矢印を標準にします。
                     </p>
                 </ContentBox>
 
                 <hr className="border-slate-200 dark:border-slate-800 my-10" />
 
+                <p className="leading-relaxed">
+                    この節では、ベクトルを数の組として定め、零ベクトルと相等という最も基本的な約束を確認しました。次の §1.2 では、ベクトルどうしの和とスカラー倍を定め、零ベクトルがその計算の中でどのような役割を果たすかを見ます。
+                </p>
+
                 {/* Summary */}
-                <ContentBox type="remark" title="§1.1 のまとめ">
-                    <p className="mb-2">この節で学んだことを振り返ります。</p>
+                <ContentBox type="note" title="§1.1 のまとめ">
                     <ul className="list-disc list-inside space-y-1">
-                        <li><InlineMath math="n" /> 次元列ベクトルは、<InlineMath math="n" /> 個の実数を縦に並べたものです（Definition 1.1-1）。</li>
-                        <li>全成分が <InlineMath math="0" /> のベクトルを零ベクトル <InlineMath math="\mathbf{0}" /> と呼びます（Definition 1.1-2）。</li>
-                        <li>2つのベクトルが等しいとは、全成分が一致することを意味します（Definition 1.1-3）。</li>
-                        <li><InlineMath math="n=2,3" /> では、ベクトルを平面・空間上の矢印として視覚化できます。</li>
+                        <li><InlineMath math="n" /> 次元列ベクトルは、<InlineMath math="n" /> 個の実数を縦に並べたものである（Definition 1.1-1）。</li>
+                        <li>全成分が <InlineMath math="0" /> のベクトルを零ベクトル <InlineMath math="\mathbf{0}" /> という（Definition 1.1-2）。</li>
+                        <li>2つのベクトルが等しいとは、全成分が一致することである（Definition 1.1-3）。</li>
+                        <li><InlineMath math="n=2,3" /> では、ベクトルを平面・空間上の矢印として視覚化できる。</li>
                     </ul>
                 </ContentBox>
             </div>

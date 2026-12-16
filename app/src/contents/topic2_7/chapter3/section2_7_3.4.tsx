@@ -121,6 +121,11 @@ export default function InfinitudeOfPrimes() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「素数の無限性」を学びました。大切な点を次に整理します。続く §3.5 では「エラトステネスの篩（ふるい）と素数分布」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>素数は無限に存在する（Theorem 3.4-1）。証明は <InlineMath math="N = p_1 \cdots p_k + 1" /> の素因数が新しい素数になることによる。</li>

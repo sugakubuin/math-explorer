@@ -14,7 +14,7 @@ export default function HyperbolicTrigonometry() {
             <h2 className="text-2xl font-bold mt-8 mb-6">双曲余弦定理</h2>
 
             <p className="leading-relaxed">
-                辺の長さと、1 つの角の関係を与えるのが余弦定理です。
+                辺の長さと、1 つの角の関係を与えるのが余弦定理です。ユークリッド平面の余弦定理と同じく、2 辺の長さとその間の角から、残りの辺の長さが決まります。証明では、角 <InlineMath math="\gamma" /> の頂点を円板モデルの原点に移します。すると、その頂点から出る 2 辺は原点を通る直径の上にのり、Proposition 6.3-1 の距離の公式がそのまま使えます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.5-1 (双曲余弦定理)">
@@ -34,7 +34,7 @@ export default function HyperbolicTrigonometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                直角三角形の場合は、ピタゴラスの定理の双曲版が得られます。
+                直角三角形の場合は、ピタゴラスの定理の双曲版が得られます。<InlineMath math="\gamma = 90^\circ" /> のときは <InlineMath math="\cos\gamma = 0" /> なので、余弦定理の最後の項が消えます。ユークリッドの <InlineMath math="c^2 = a^2 + b^2" /> の「和」が、双曲線関数の「積」に置き換わる点に注目してください。
             </p>
 
             <ContentBox type="corollary" title="Corollary 6.5-1 (双曲ピタゴラスの定理)">
@@ -50,7 +50,7 @@ export default function HyperbolicTrigonometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                具体的な数値で確かめます。
+                具体的な数値で確かめます。辺の長さに <InlineMath math="\log 2" /> を選ぶと、<InlineMath math="\cosh" /> と <InlineMath math="\sinh" /> の値が分数になり、計算を手で追えます。2 つ目の例では、三角形が小さいときに、ユークリッドの余弦定理が近似として現れることを見ます。
             </p>
 
             <ContentBox type="example" title="Example 6.5-1 (直角三角形の斜辺)">
@@ -100,7 +100,7 @@ export default function HyperbolicTrigonometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                角に関する余弦定理も成り立つことを補足します。
+                角に関する余弦定理も成り立つことを補足します。ユークリッド幾何では、3 つの角がそれぞれ等しい2つの三角形は相似ですが、大きさまでは決まりませんでした。双曲幾何では、この事情が大きく変わります。
             </p>
 
             <ContentBox type="remark" title="角の余弦定理とすべての角による合同">

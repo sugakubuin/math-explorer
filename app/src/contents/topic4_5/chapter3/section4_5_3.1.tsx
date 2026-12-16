@@ -79,7 +79,7 @@ export default function ConvexFunctionsAndExamples() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>凸性は、<InlineMath math="C" /> に含まれる各直線上の制限が凸であることと同じである。<InlineMath math="g(t) = f(x + td)" /> の2階導関数は <InlineMath math="g''(t) = \langle\nabla^2 f(x + td)d, d\rangle" /> である。1変数では、凸性は <InlineMath math="g'' \ge 0" /> と同値である（2-3 実解析 Proposition 6.2-3）。</p>
+                <p>凸性は、<InlineMath math="C" /> に含まれる各直線上の制限が凸であることと同じである。<InlineMath math="g(t) = f(x + td)" /> の2階導関数は <InlineMath math="g''(t) = \langle\nabla^2 f(x + td)d, d\rangle" /> である。1変数では、凸性は <InlineMath math="g'' \ge 0" /> と同値である（2-3 実解析 の Proposition 6.2-3）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -112,7 +112,7 @@ export default function ConvexFunctionsAndExamples() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="凸関数はどこに現れるか">
-                <p>最小2乗法の目的関数 <InlineMath math="\|Ax - b\|^2" />、統計の対数尤度の符号を変えたもの、機械学習のロジスティック損失は、いずれも凸関数です。凸であれば、見つけた局所的な最小値が全体の最小値であることが保証されます。</p>
+                <p>最小2乗法の目的関数 <InlineMath math="\|Ax - b\|^2" />、統計の対数尤度（ゆうど）の符号を変えたもの、機械学習のロジスティック損失は、いずれも凸関数です。凸であれば、見つけた局所的な最小値が全体の最小値であることが保証されます。</p>
             </ContentBox>
             <p className="leading-relaxed">本節の判定法をまとめると、定義の不等式、接平面の不等式、ヘッセ行列、操作の規則の4つになります。扱う関数の形に応じて、使いやすいものを選んでください。</p>
 

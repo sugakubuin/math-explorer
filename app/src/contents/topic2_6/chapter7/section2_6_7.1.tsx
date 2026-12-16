@@ -155,6 +155,11 @@ export default function EquilibriaAndPhasePlane() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「平衡点と相平面」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「線形化と局所安定性」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>右辺が時刻を陽に含まない方程式 <InlineMath math="\boldsymbol{y}' = \boldsymbol{f}(\boldsymbol{y})" /> を自律系といい、解を時間方向に平行移動したものも解である（Proposition 7.1-1）。</li>

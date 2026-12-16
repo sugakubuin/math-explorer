@@ -107,7 +107,7 @@ export default function PerfectFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>有限体 <InlineMath math="F" /> の標数は 0 ではない（標数 0 なら <InlineMath math="1, 1 + 1, \ldots" /> がすべて異なり無限集合になる）ので、素数 <InlineMath math="p" /> である（3-9 環論 Proposition 2.4-2）。フロベニウス写像 <InlineMath math="F \to F" /> は単射で、<InlineMath math="F" /> は有限集合なので全射でもある。Theorem 2.3-1 (2) より <InlineMath math="F" /> は完全体である。</p>
+                <p>有限体 <InlineMath math="F" /> の標数は 0 ではない（標数 0 なら <InlineMath math="1, 1 + 1, \ldots" /> がすべて異なり無限集合になる）ので、素数 <InlineMath math="p" /> である（3-9 環論 の Proposition 2.4-2）。フロベニウス写像 <InlineMath math="F \to F" /> は単射で、<InlineMath math="F" /> は有限集合なので全射でもある。Theorem 2.3-1 (2) より <InlineMath math="F" /> は完全体である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

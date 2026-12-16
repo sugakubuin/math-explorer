@@ -144,6 +144,11 @@ export default function MultiDimensionalSection() {
                 <p>のように0次のベッセル関数 <InlineMath math="J_0" /> が現れます。一般の <InlineMath math="n" /> 次元では <InlineMath math="(n/2 - 1)" /> 次のベッセル関数が現れます。円形の開口による回折像などの計算は、この形になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「多次元フーリエ変換」を学びました。大切な点を次に整理します。続く §4.4 では「不確定性原理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>多次元フーリエ変換は <InlineMath math="\hat{f}(\boldsymbol{\xi}) = \int f(\mathbf{x})e^{-i\mathbf{x}\cdot\boldsymbol{\xi}}d\mathbf{x}" /> で定義され、逆変換の係数は <InlineMath math="(2\pi)^{-n}" /> である。</li>

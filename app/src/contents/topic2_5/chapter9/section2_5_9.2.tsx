@@ -113,6 +113,11 @@ export default function ContinuityInMetricSpaces() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「距離空間での連続性・収束」を学びました。大切な点を次に整理します。続く §9.3 では「距離空間の等長写像」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

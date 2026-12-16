@@ -21,7 +21,7 @@ export default function MomentsAndMomentGeneratingFunctions() {
                 <p><InlineMath math="n" /> を正の整数とし、<InlineMath math="E[|X|^n] < \infty" /> とする。</p>
                 <p>(1) <InlineMath math="E[X^n]" /> を <InlineMath math="X" /> の <b><InlineMath math="n" /> 次モーメント（積率、moment）</b>、<InlineMath math="E[|X|^n]" /> を <b><InlineMath math="n" /> 次絶対モーメント</b>という。</p>
                 <p>(2) <InlineMath math="\mu = E[X]" /> として、<InlineMath math="E[(X - \mu)^n]" /> を <b><InlineMath math="n" /> 次中心モーメント</b>という。2 次中心モーメントは分散である。</p>
-                <p>(3) 分散 <InlineMath math="\sigma^2 > 0" /> のとき、<InlineMath math="E[(X - \mu)^3]/\sigma^3" /> を<b>歪度（skewness）</b>、<InlineMath math="E[(X - \mu)^4]/\sigma^4" /> を<b>尖度（kurtosis）</b>という。</p>
+                <p>(3) 分散 <InlineMath math="\sigma^2 > 0" /> のとき、<InlineMath math="E[(X - \mu)^3]/\sigma^3" /> を<b>歪度（わいど、skewness）</b>、<InlineMath math="E[(X - \mu)^4]/\sigma^4" /> を<b>尖度（kurtosis）</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.4-1 (標準正規分布のモーメント)">
@@ -132,6 +132,11 @@ export default function MomentsAndMomentGeneratingFunctions() {
             <ContentBox type="remark" title="モーメント母関数は分布を決めるか">
                 <p>原点の近くでモーメント母関数が有限なら、それは分布を一意に決めます。ただし、その証明には複素変数への拡張と、Chapter 7 の特性関数の一意性定理が必要です。原点の近くで有限でない場合は、すべてのモーメントが一致しても分布が異なることがあります。<InlineMath math="Z \sim \mathcal{N}(0,1)" /> のとき <InlineMath math="e^Z" /> の分布（対数正規分布）は、<InlineMath math="E[e^{nZ}] = e^{n^2/2}" /> とすべてのモーメントが有限ですが、同じモーメントをもつ別の分布が存在することが知られています。この弱点のない特性関数 <InlineMath math="E[e^{itX}]" /> を Chapter 7 で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「モーメントとモーメント母関数」を学びました。大切な点を次に整理します。次の第4章では「独立性」を学びます。
+            </p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

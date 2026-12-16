@@ -171,6 +171,11 @@ export default function KernelsAndNormalSubgroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「核と正規部分群」を学びました。大切な点を次に整理します。続く §5.3 では「同型写像」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>準同型の核は正規部分群であり、<InlineMath math="f(a) = f(b) \Leftrightarrow a\,\mathrm{Ker}\, f = b\,\mathrm{Ker}\, f" /> である。</li>

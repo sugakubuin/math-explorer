@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_1_1 } from '../figures/Figures';
 
 export default function PathsAndLoops() {
     return (
@@ -39,6 +41,12 @@ export default function PathsAndLoops() {
                 <BlockMath math="(\alpha * \beta)(t) = \begin{cases} (2t, 0) & (0 \leqq t \leqq 1/2), \\ (1, 2t - 1) & (1/2 \leqq t \leqq 1) \end{cases}" />
                 <p>で、たとえば <InlineMath math="(\alpha * \beta)(1/4) = (1/2, 0)" />、<InlineMath math="(\alpha * \beta)(1/2) = (1, 0)" />、<InlineMath math="(\alpha * \beta)(3/4) = (1, 1/2)" /> である。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.1-1" caption={<>Example 2.1-2 の結合 <InlineMath math="\alpha * \beta" />。前半の時間 <InlineMath math="0 \leqq t \leqq 1/2" /> で <InlineMath math="\alpha" /> を、後半で <InlineMath math="\beta" /> を 2 倍の速さでたどる。</>}>
+                <Fig2_1_1 />
+            </Figure>
+
+            <p className="leading-relaxed">図のように、<InlineMath math="\alpha * \beta" /> は、時刻 <InlineMath math="1/2" /> でちょうど <InlineMath math="\alpha" /> の終点に着き、そこから <InlineMath math="\beta" /> に乗り換えます。</p>
 
             <p className="leading-relaxed">
                 結合した写像が確かに道であること、すなわち連続であることを確認します。つなぎ目 <InlineMath math="t = 1/2" /> での連続性が要点です。
@@ -100,6 +108,11 @@ export default function PathsAndLoops() {
             <ContentBox type="remark" title="道の演算を群にするために">
                 <p>Example 2.1-5 が示すように、道の結合は「道そのもの」の演算としては、結合律・単位元・逆元のいずれも成り立ちません。しかし、これらの違いは「道のスピードの違い」や「行って戻る無駄な動き」にすぎず、連続変形で解消できます。そこで、次の節で端点を固定した連続変形（道ホモトピー）を導入し、道ホモトピー類の間の演算としては、これらがすべて成り立つことを示します。これによって、ループのホモトピー類が群になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「道とループ」を学びました。大切な点を次に整理します。続く §2.2 では「基本群の定義」に進みます。
+            </p>
 
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

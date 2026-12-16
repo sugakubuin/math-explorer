@@ -175,6 +175,11 @@ export default function MoorePenrosePseudoinverse() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                以上で「ムーア＝ペンローズ擬逆行列」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §14.5 では「極分解」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§14.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

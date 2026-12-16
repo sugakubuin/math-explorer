@@ -58,7 +58,7 @@ export default function EdmondsKarp() {
 
             <p className="leading-relaxed">回数の上界には容量が現れません。したがって、容量が実数でも手順は有限回で終わり、増加路のないフローが得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 9.4-1 (実数容量の最大流最小カット定理)">
+            <ContentBox type="corollary" title="Corollary 9.4-1 (実数容量の最大流最小カット定理)">
                 <p>非負の実数の容量を持つネットワークでは、最大フローが存在し、その値はカットの容量の最小値に等しい。</p>
             </ContentBox>
 

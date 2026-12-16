@@ -8,6 +8,7 @@ import SectionPage from './pages/SectionPage';
 import ExercisePage from './pages/ExercisePage';
 import PrerequisiteFlowPage from './pages/PrerequisiteFlowPage';
 import AboutPage from './pages/AboutPage';
+import BasicsPage from './pages/BasicsPage';
 import DefinitionListPage from './pages/DefinitionListPage';
 import PropositionListPage from './pages/PropositionListPage';
 import ContentQuizPage from './pages/ContentQuizPage';
@@ -117,6 +118,10 @@ export const routes: RouteRecord[] = [
             {
                 path: 'mathematician-timeline',
                 element: <MathematicianTimelinePage />,
+            },
+            {
+                path: 'basics',
+                element: <BasicsPage />,
             },
             {
                 path: 'about',

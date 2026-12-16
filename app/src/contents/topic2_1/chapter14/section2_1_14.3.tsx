@@ -138,6 +138,11 @@ export default function LowRankApproximation() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「低ランク近似とエッカート＝ヤングの定理」の内容を、次にまとめます。続く §14.4 では「ムーア＝ペンローズ擬逆行列」（擬逆行列は「ぎぎゃくぎょうれつ」と読みます）に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§14.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

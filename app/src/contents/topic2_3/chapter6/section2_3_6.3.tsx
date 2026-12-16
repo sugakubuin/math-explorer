@@ -73,6 +73,10 @@ export default function TaylorsTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 6.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 6.3-1 (近似の誤差評価)">
                 <p><InlineMath math="f(x) = e^x" /> を <InlineMath math="a = 0" />、<InlineMath math="b = 1" /> でテイラーの定理に適用すると、</p>
                 <BlockMath math="e = \sum_{k=0}^{n}\frac{1}{k!} + \frac{e^c}{(n + 1)!}" />
@@ -114,12 +118,16 @@ export default function TaylorsTheorem() {
                 <p>とおき、<InlineMath math="R(x)/(x - a)^n \to 0" /> を <InlineMath math="n" /> に関する帰納法で示す。<InlineMath math="n = 1" /> のときは、微分係数の定義より</p>
                 <BlockMath math="\dfrac{R(x)}{x - a} = \dfrac{f(x) - f(a)}{x - a} - f'(a) \to 0" />
                 <p className="mt-2"><InlineMath math="n - 1" /> のとき成り立つとする。<InlineMath math="R'" /> は <InlineMath math="f'" /> から、<InlineMath math="f'" /> の <InlineMath math="a" /> におけるテイラー多項式（次数 <InlineMath math="n - 1" />）を引いたものであるから、帰納法の仮定により <InlineMath math="R'(t)/(t - a)^{n-1} \to 0" /> (<InlineMath math="t \to a" />) である。<InlineMath math="R(a) = 0" /> であり、平均値定理により <InlineMath math="R(x) = R'(\xi)(x - a)" /> となる <InlineMath math="\xi" />（<InlineMath math="a" /> と <InlineMath math="x" /> の間）がある。<InlineMath math="0 < |\xi - a| < |x - a|" /> より</p>
-                <BlockMath math="\left|\frac{R(x)}{(x - a)^n}\right| = \frac{|R'(\xi)|}{|x - a|^{n-1}} \le \frac{|R'(\xi)|}{|\xi - a|^{n-1}} \to 0 \quad (x \to a)" />
+                <BlockMath math="\begin{aligned} \left|\frac{R(x)}{(x - a)^n}\right| &= \frac{|R'(\xi)|}{|x - a|^{n-1}} \\ &\le \frac{|R'(\xi)|}{|\xi - a|^{n-1}} \to 0 \quad (x \to a) \end{aligned}" />
                 <p className="mt-2">となり、結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 6.3-2 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 6.3-3 (極限の計算)">
                 <p><InlineMath math="\sin x" /> は <InlineMath math="C^{\infty}" /> であり、<InlineMath math="x^4" /> の項は現れないので、</p>
@@ -127,6 +135,10 @@ export default function TaylorsTheorem() {
                 <p className="mt-2">(<InlineMath math="x \to 0" />) と展開できる。したがって、</p>
                 <BlockMath math="\lim_{x \to 0}\frac{\sin x - x + x^3/6}{x^5} = \frac{1}{120}" />
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「高階導関数による極値判定」についての命題を述べます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 6.3-1 (高階導関数による極値判定)">
                 <p><InlineMath math="f" /> が <InlineMath math="a" /> で <InlineMath math="m" /> 階微分可能（<InlineMath math="m \ge 2" />）で、<InlineMath math="f'(a) = \cdots = f^{(m-1)}(a) = 0" />、<InlineMath math="f^{(m)}(a) \neq 0" /> であるとする。<InlineMath math="m" /> が偶数ならば <InlineMath math="f" /> は <InlineMath math="a" /> で極値をとり、<InlineMath math="f^{(m)}(a) > 0" /> なら極小、<InlineMath math="f^{(m)}(a) < 0" /> なら極大である。<InlineMath math="m" /> が奇数ならば <InlineMath math="f" /> は <InlineMath math="a" /> で極値をとらない。</p>
@@ -140,6 +152,10 @@ export default function TaylorsTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 6.3-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 6.3-4 (極値判定)">
                 <p><InlineMath math="f(x) = x^4" /> は <InlineMath math="f'(0) = f''(0) = f'''(0) = 0" />、<InlineMath math="f^{(4)}(0) = 24 > 0" /> より <InlineMath math="x = 0" /> で極小である。<InlineMath math="f(x) = x^3" /> は <InlineMath math="f'(0) = f''(0) = 0" />、<InlineMath math="f'''(0) = 6 \neq 0" /> で <InlineMath math="m = 3" /> が奇数であるから、極値をとらない。<InlineMath math="f(x) = x^2 - \cos x + 1" /> は <InlineMath math="f'(0) = 0" />、<InlineMath math="f''(0) = 2 + \cos 0 = 3 > 0" /> より <InlineMath math="x = 0" /> で極小である。</p>
@@ -165,6 +181,10 @@ export default function TaylorsTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 6.3-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title={<span>Example 6.3-5 (<InlineMath math="\sin x" /> のテイラー展開の収束)</span>}>
                 <p><InlineMath math="|R_n(x)| \le \dfrac{|x|^{n+1}}{(n + 1)!} \to 0" /> であるから、すべての <InlineMath math="x" /> について</p>
                 <BlockMath math="\sin x = \sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+1}}{(2k + 1)!}" />
@@ -180,6 +200,10 @@ export default function TaylorsTheorem() {
                 <BlockMath math="f^{(n)}(0) = \lim_{h \to 0}\frac{p_{n-1}(1/h)e^{-1/h^2}}{h} = 0" />
                 <p className="mt-2">が帰納的に従う。したがって <InlineMath math="f" /> のテイラー級数は恒等的に <InlineMath math="0" /> であり、<InlineMath math="x \neq 0" /> では <InlineMath math="f(x) \neq 0" /> であるから元の関数に一致しない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「無限回の微分可能性と解析性」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="無限回の微分可能性と解析性">
                 <p>実数の世界では、<b>テイラー級数が収束しても、元の関数に一致するとは限りません</b>。何回でも微分できる関数を <InlineMath math="C^{\infty}" /> 関数と呼びますが、<InlineMath math="C^{\infty}" /> 関数の集合の中で、テイラー級数が元の関数に一致する関数だけを特別に<b>解析関数</b>（analytic function）と呼びます。Example 6.3-6 は、<InlineMath math="C^{\infty}" /> でありながら解析的でない関数の例です。</p>

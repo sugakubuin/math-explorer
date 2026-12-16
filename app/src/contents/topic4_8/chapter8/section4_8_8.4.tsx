@@ -13,6 +13,8 @@ export default function SymplecticDynamicsOutlook() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ハミルトン系とシンプレクティック行列</h2>
 
+            <p className="leading-relaxed">ハミルトン系は、位置 <InlineMath math="q" /> と運動量 <InlineMath math="p" /> の組を変数とし、エネルギーを表す関数 <InlineMath math="H" /> から運動方程式を作る系です。単振り子や調和振動子など、摩擦のない力学の系は、この形に書けます。</p>
+
             <ContentBox type="definition" title="Definition 8.4-1 (ハミルトン系とシンプレクティック行列)">
                 <p><InlineMath math="\mathbb{R}^{2n}" /> の座標を <InlineMath math="x = (q,p)" />（<InlineMath math="q,p\in\mathbb{R}^n" />）とし、<InlineMath math="n" /> 次の単位行列を <InlineMath math="I_n" /> として、次の行列 <InlineMath math="J" /> を定める。</p>
                 <BlockMath math="J = \begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}" />

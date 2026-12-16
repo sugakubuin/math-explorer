@@ -22,7 +22,7 @@ export default function DualSpaceAndDualBasis() {
             <ContentBox type="definition" title="Definition 1.1-1 (双対空間)">
                 <p><InlineMath math="V" /> を <InlineMath math="K" /> 上のベクトル空間とする。<InlineMath math="V" /> から <InlineMath math="K" /> への線形写像の全体</p>
                 <BlockMath math="V^* = \mathrm{Hom}(V, K)" />
-                <p>を <InlineMath math="V" /> の<b>双対空間（dual space）</b>という。<InlineMath math="V^*" /> の元を<b>線形形式（linear form）</b>、<b>線形汎関数（linear functional）</b>、<b>余ベクトル（covector）</b>、<b><InlineMath math="1" /> 形式（<InlineMath math="1" />-form）</b>という。<InlineMath math="V^*" /> は写像としての和 <InlineMath math="(\varphi + \psi)(v) = \varphi(v) + \psi(v)" /> とスカラー倍 <InlineMath math="(a\varphi)(v) = a\varphi(v)" /> によって <InlineMath math="K" /> 上のベクトル空間になる（2-1 Definition 4.1-2、Proposition 4.1-1）。</p>
+                <p>を <InlineMath math="V" /> の<b>双対空間（dual space）</b>という。<InlineMath math="V^*" /> の元を<b>線形形式（linear form）</b>、<b>線形汎関数（linear functional）</b>、<b>余ベクトル（covector）</b>、<b><InlineMath math="1" /> 形式（<InlineMath math="1" />-form）</b>という。<InlineMath math="V^*" /> は写像としての和 <InlineMath math="(\varphi + \psi)(v) = \varphi(v) + \psi(v)" /> とスカラー倍 <InlineMath math="(a\varphi)(v) = a\varphi(v)" /> によって <InlineMath math="K" /> 上のベクトル空間になる（2-1 線形代数学II の Definition 4.1-2、Proposition 4.1-1）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-1 (線形形式の例)">
@@ -51,7 +51,7 @@ export default function DualSpaceAndDualBasis() {
             <ContentBox type="definition" title="Definition 1.1-2 (双対基底)">
                 <p><InlineMath math="e_1, \ldots, e_n" /> を <InlineMath math="V" /> の基底とする。各 <InlineMath math="i" /> について</p>
                 <BlockMath math="e^i(e_j) = \delta^i_j \qquad (j = 1, \ldots, n)" />
-                <p>を満たす線形形式 <InlineMath math="e^i \in V^*" /> を定める。ここで <InlineMath math="\delta^i_j" /> は <InlineMath math="i = j" /> のとき <InlineMath math="1" />、<InlineMath math="i \neq j" /> のとき <InlineMath math="0" /> を表す<b>クロネッカーのデルタ（Kronecker delta）</b>で、<InlineMath math="\delta_{ij}" /> とも書く。<InlineMath math="e^1, \ldots, e^n" /> を <InlineMath math="e_1, \ldots, e_n" /> の<b>双対基底（dual basis）</b>という。2-1 Definition 4.2-1 では <InlineMath math="e_i^*" /> と書いたが、本トピックでは上付き添字 <InlineMath math="e^i" /> を用いる。</p>
+                <p>を満たす線形形式 <InlineMath math="e^i \in V^*" /> を定める。ここで <InlineMath math="\delta^i_j" /> は <InlineMath math="i = j" /> のとき <InlineMath math="1" />、<InlineMath math="i \neq j" /> のとき <InlineMath math="0" /> を表す<b>クロネッカーのデルタ（Kronecker delta）</b>で、<InlineMath math="\delta_{ij}" /> とも書く。<InlineMath math="e^1, \ldots, e^n" /> を <InlineMath math="e_1, \ldots, e_n" /> の<b>双対基底（dual basis）</b>という。2-1 線形代数学II の Definition 4.2-1 では <InlineMath math="e_i^*" /> と書いたが、本トピックでは上付き添字 <InlineMath math="e^i" /> を用いる。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-2 (非標準基底の双対基底)">
@@ -140,6 +140,11 @@ export default function DualSpaceAndDualBasis() {
             <ContentBox type="remark" title="反変と共変">
                 <p>基底を <InlineMath math="P" /> で変えると、ベクトルの成分は逆行列 <InlineMath math="P^{-1}" /> で変わり、線形形式の成分は <InlineMath math="P" /> そのもので変わります。前者を<b>反変（contravariant）</b>、後者を<b>共変（covariant）</b>といい、成分の添字を前者は上付き（<InlineMath math="v^i" />）、後者は下付き（<InlineMath math="\varphi_i" />）で書く習慣があります。たとえば基底ベクトルを <InlineMath math="2" /> 倍に伸ばすと、ベクトルの成分は半分になり、線形形式の成分は <InlineMath math="2" /> 倍になります。この上下の添字の区別は、Chapter 3 の <InlineMath math="(p, q)" /> 型テンソルの変換則へと一般化されます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「双対基底」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「二重双対空間<InlineMath math="V^{**}" />」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

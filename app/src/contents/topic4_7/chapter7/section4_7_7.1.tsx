@@ -12,12 +12,12 @@ export default function VectorBundleReview() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ベクトル束と変換関数</h2>
-            <p className="leading-relaxed">ベクトル束の定義と、変換関数によるその記述を、確認します。階数 <InlineMath math="r" /> の（実または複素）ベクトル束 <InlineMath math="\pi : E \to M" /> は、<InlineMath math="M" /> の開被覆 <InlineMath math="\{U_\alpha\}" /> と、局所自明化 <InlineMath math="\varphi_\alpha : \pi^{-1}(U_\alpha) \to U_\alpha\times\mathbb{K}^r" />（<InlineMath math="\mathbb{K} = \mathbb{R}" /> または <InlineMath math="\mathbb{C}" />）をもち、変換関数 <InlineMath math="g_{\alpha\beta} : U_\alpha\cap U_\beta \to GL(r,\mathbb{K})" /> が、各ファイバーで線形に <InlineMath math="\varphi_\alpha\circ\varphi_\beta^{-1}(x,v) = (x,g_{\alpha\beta}(x)v)" /> として作用します（4-6 多様体論の Definition 4.1-1、Definition 4.1-2）。変換関数は、次のコサイクル条件を満たします（4-6 多様体論の Proposition 4.1-1）。</p>
+            <p className="leading-relaxed">ベクトル束の定義と、変換関数によるその記述を、確認します。階数 <InlineMath math="r" /> の（実または複素）ベクトル束 <InlineMath math="\pi : E \to M" /> は、<InlineMath math="M" /> の開被覆 <InlineMath math="\{U_\alpha\}" /> と、局所自明化 <InlineMath math="\varphi_\alpha : \pi^{-1}(U_\alpha) \to U_\alpha\times\mathbb{K}^r" />（<InlineMath math="\mathbb{K} = \mathbb{R}" /> または <InlineMath math="\mathbb{C}" />）をもち、変換関数 <InlineMath math="g_{\alpha\beta} : U_\alpha\cap U_\beta \to GL(r,\mathbb{K})" /> が、各ファイバーで線形に <InlineMath math="\varphi_\alpha\circ\varphi_\beta^{-1}(x,v) = (x,g_{\alpha\beta}(x)v)" /> として作用します（4-6 多様体論 の Definition 4.1-1、Definition 4.1-2）。変換関数は、次のコサイクル条件を満たします（4-6 多様体論 の Proposition 4.1-1）。</p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (コサイクルによるベクトル束)">
                 <p>開被覆 <InlineMath math="\{U_\alpha\}" /> 上の、滑らかな関数の族 <InlineMath math="g_{\alpha\beta} : U_\alpha\cap U_\beta \to GL(r,\mathbb{K})" /> が、次を満たすとき、<b>コサイクル（cocycle）</b>という。</p>
                 <BlockMath math="g_{\alpha\alpha} = I, \qquad g_{\alpha\beta}\,g_{\beta\gamma} = g_{\alpha\gamma} \quad (U_\alpha\cap U_\beta\cap U_\gamma \text{ 上})" />
-                <p>コサイクルから、<InlineMath math="\bigsqcup_\alpha U_\alpha\times\mathbb{K}^r" /> を <InlineMath math="(x,v)_\beta \sim (x,g_{\alpha\beta}(x)v)_\alpha" /> で同一視して、ベクトル束 <InlineMath math="E" /> が得られる（4-6 多様体論の Theorem 4.1-1）。</p>
+                <p>コサイクルから、<InlineMath math="\displaystyle \bigsqcup_\alpha U_\alpha\times\mathbb{K}^r" /> を <InlineMath math="(x,v)_\beta \sim (x,g_{\alpha\beta}(x)v)_\alpha" /> で同一視して、ベクトル束 <InlineMath math="E" /> が得られる（4-6 多様体論 の Theorem 4.1-1）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-1 (接束とその変換関数)">

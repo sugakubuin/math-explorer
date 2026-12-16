@@ -94,7 +94,7 @@ export default function Section2_2_8_4() {
                     また、点 <InlineMath math="P" /> における曲面の<strong>接平面の方程式</strong>は、点 <InlineMath math="P" /> を通り法線ベクトルが <InlineMath math="\mathbf{n}" /> の平面であるから次で与えられる：
                 </p>
                 <BlockMath math="\begin{aligned}
-                                    F_x(a,b,c)(x - a) + F_y(a,b,c)(y - b) + F_z(a,b,c)(z - c) \\ = 0
+                                    &F_x(a,b,c)(x - a) + F_y(a,b,c)(y - b) \\ &\quad + F_z(a,b,c)(z - c) = 0
                                 \end{aligned}" />
             </ContentBox>
 
@@ -156,6 +156,11 @@ export default function Section2_2_8_4() {
             <ContentBox type="remark" title="曲面のグラフ表示との関係">
                 <p>勾配が等位面に直交するという性質は、グラフ <InlineMath math="z = f(x,y)" /> の接平面の公式を含んでいます。<InlineMath math="F(x,y,z) = z - f(x,y)" /> とおくと <InlineMath math="\nabla F = (-f_x, -f_y, 1)" /> であり、接平面の方程式は <InlineMath math="z - f(a,b) = f_x(a,b)(x - a) + f_y(a,b)(y - b)" /> となって、全微分可能性の定義で現れた接平面に一致します。この考え方は、微分幾何における曲面論の出発点になります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「曲線・曲面の接線・法線への応用」について見てきました。最後に、要点をまとめておきます。次の第9章では「逆写像定理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

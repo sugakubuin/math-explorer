@@ -67,7 +67,7 @@ export default function CompleteVarieties() {
 
             <p className="leading-relaxed">複素解析では、コンパクトな複素多様体の上の正則関数は定数でした。代数幾何でも同じことが成り立ちました。そのため、座標関数という豊富な関数をもつアフィン多様体とは、ほとんど両立しません。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.1-1 (アフィンかつ完備)">
+            <ContentBox type="corollary" title="Corollary 6.1-1 (アフィンかつ完備)">
                 <p>既約なアフィン多様体が完備ならば、<InlineMath math="1" /> 点である。</p>
             </ContentBox>
 

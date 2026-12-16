@@ -10,7 +10,7 @@ export default function Content4_14_1_2() {
 
             <p className="leading-relaxed">前の節の対称代数は、基底を使わずに定義しました。この節では基底を一つ選び、<InlineMath math="S(V)" /> がなじみの深い多項式環そのものになることを確かめます。これによって、<InlineMath math="S(V)" /> の元の書き方や各次数の次元が、完全に分かるようになります。</p>
 
-            <p className="leading-relaxed">多変数多項式環の定義と、その普遍性（3-9 環論の Theorem 8.1-2）を思い出しておきます。多項式環 <InlineMath math="K[x_1, \ldots, x_n]" /> からの環準同型は、変数の行き先を自由に指定するだけで決まるのでした。対称代数からの準同型も、基底の行き先を指定すれば決まります。二つの普遍性はとてもよく似ているので、両方向の写像を作って互いに逆であることを示せます。</p>
+            <p className="leading-relaxed">多変数多項式環の定義と、その普遍性（3-9 環論 の Theorem 8.1-2）を思い出しておきます。多項式環 <InlineMath math="K[x_1, \ldots, x_n]" /> からの環準同型は、変数の行き先を自由に指定するだけで決まるのでした。対称代数からの準同型も、基底の行き先を指定すれば決まります。二つの普遍性はとてもよく似ているので、両方向の写像を作って互いに逆であることを示せます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -33,14 +33,14 @@ export default function Content4_14_1_2() {
 
             <p className="leading-relaxed">この同型のもとで、<InlineMath math="S(V)" /> の元は、基底 <InlineMath math="e_i" /> を変数とする多項式として書けます。特に各次数の基底と次元が、単項式を数えるだけで分かります。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.2-1 (対称冪の基底と次元)">
+            <ContentBox type="corollary" title="Corollary 1.2-1 (対称冪の基底と次元)">
                 <p><InlineMath math="S(V)_k" /> の基底は、単項式 <InlineMath math="e_1^{a_1} e_2^{a_2} \cdots e_n^{a_n}" />（<InlineMath math="a_1 + \cdots + a_n = k" />）の全体である。したがって</p>
                 <BlockMath math="\dim S(V)_k = \binom{n + k - 1}{k}" />
                 <p className="mt-2">が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>多項式は単項式の線形結合としてただ一通りに書ける（3-9 環論の Proposition 8.1-1）。同型は次数を保つから、<InlineMath math="k" /> 次の単項式が <InlineMath math="S(V)_k" /> の基底になる。</p>
+                <p>多項式は単項式の線形結合としてただ一通りに書ける（3-9 環論 の Proposition 8.1-1）。同型は次数を保つから、<InlineMath math="k" /> 次の単項式が <InlineMath math="S(V)_k" /> の基底になる。</p>
                 <p className="mt-2"><InlineMath math="a_1 + \cdots + a_n = k" /> の非負整数解は、<InlineMath math="k" /> 個の丸と <InlineMath math="n - 1" /> 個の仕切りの並べ方と一対一に対応する。その個数は二項係数 <InlineMath math="\binom{n + k - 1}{k}" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

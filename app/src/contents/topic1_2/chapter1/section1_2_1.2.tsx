@@ -26,20 +26,20 @@ export default function SqueezeTheoremAndBasicLimits() {
 
             <ContentBox type="theorem" title="Theorem 1.2-1 （関数のはさみうちの原理）">
                 <p>
-                    <InlineMath math="a" /> の近く（ただし <InlineMath math="x \neq a" /> でもよい）で
-                    <InlineMath math="g(x) \le f(x) \le h(x)" /> が成り立つとする。
-                    このとき
+                    <InlineMath math="a" /> の近くの <InlineMath math="x \neq a" /> で
+                    <InlineMath math="g(x) \le f(x) \le h(x)" /> が成り立ち（<InlineMath math="x = a" /> では成り立たなくてもよい）、
+                    <InlineMath math="\displaystyle \lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L" /> であるとする。このとき次が成り立つ。
                 </p>
-                <BlockMath math="\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L \implies \lim_{x \to a} f(x) = L" />
+                <BlockMath math="\lim_{x \to a} f(x) = L" />
                 <p>
-                    が成り立つ。<InlineMath math="x \to \pm\infty" /> の場合も同様である。
+                    <InlineMath math="x \to \pm\infty" /> の場合も同様である。
                 </p>
             </ContentBox>
 
             <p className="leading-relaxed">
                 証明の骨格は数列の場合と同じです。上下の関数が同じ極限に収束するなら、
                 その隙間はいくらでも小さくなり、間に閉じ込められた <InlineMath math="f(x)" /> も同じ値へ追い込まれます。
-                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による記述は実解析で扱います。
+                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> 論法による証明は微分積分学IIで扱います。
             </p>
 
             <ContentBox type="proof" title="Proof">
@@ -158,11 +158,13 @@ export default function SqueezeTheoremAndBasicLimits() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    単調増加かつ上に有界な場合を述べる。上に有界な実数の集合は上限（最小上界）を持つ、というのが実数の完備性である（実解析）。
+                    単調増加かつ上に有界な場合を述べる。
+                    実数の集合 <InlineMath math="S" /> のすべての元以上である数を <InlineMath math="S" /> の<b>上界</b>といい、上界のうち最小のものを<b>上限</b>（supremum）といって <InlineMath math="\sup S" /> と書く。
+                    上に有界な空でない実数の集合は必ず上限を持つ、というのが実数の完備性である（実解析で詳しく扱う）。
                     <InlineMath math="\alpha = \sup\{a_n \mid n \in \mathbb{N}\}" /> とおく。
                 </p>
                 <p className="mt-2">
-                    上限の定義より、任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\alpha - \varepsilon" /> より大きい項 <InlineMath math="a_N" /> が存在する。
+                    任意の <InlineMath math="\varepsilon > 0" /> に対して、<InlineMath math="\alpha - \varepsilon" /> は <InlineMath math="\alpha" /> より小さいので上界ではない。よって <InlineMath math="\alpha - \varepsilon" /> より大きい項 <InlineMath math="a_N" /> が存在する。
                     単調増加性から <InlineMath math="n \ge N" /> なら <InlineMath math="a_N \le a_n \le \alpha" /> なので
                     <InlineMath math="|a_n - \alpha| < \varepsilon" />。
                     よって <InlineMath math="a_n \to \alpha" />。
@@ -175,7 +177,7 @@ export default function SqueezeTheoremAndBasicLimits() {
                 </div>
             </ContentBox>
 
-            <Figure label="Figure 1.2-2" caption={<>上に有界な単調増加数列。項は上限 <InlineMath math="\alpha" /> を超えずに増え続け、<InlineMath math="\alpha" /> に限りなく近づく。</>}>
+            <Figure label="Figure 1.2-1" caption={<>上に有界な単調増加数列。項は上限 <InlineMath math="\alpha" /> を超えずに増え続け、<InlineMath math="\alpha" /> に限りなく近づく。</>}>
                 <Fig1_2_2 />
             </Figure>
 
@@ -216,15 +218,18 @@ export default function SqueezeTheoremAndBasicLimits() {
                 </p>
                 <BlockMath math="\begin{aligned}
                     a_n &= \sum_{k=0}^{n} \binom{n}{k} \frac{1}{n^k} \\
-                    &= 1 + 1 + \sum_{k=2}^{n} \frac{1}{k!} \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right).
+                    &= 1 + 1 + \sum_{k=2}^{n} \frac{1}{k!}\, c_{n,k}
                 \end{aligned}" />
+                <p>ここで</p>
+                <BlockMath math="c_{n,k} = \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right)" />
+                <p>である。</p>
                 <p>
-                    <InlineMath math="n" /> を増やすと、和の項数が増えるうえ、各 <InlineMath math="k" /> に対する括弧内も増加する。よって <InlineMath math="a_n \le a_{n+1}" />（単調増加）。
+                    <InlineMath math="n" /> を <InlineMath math="n+1" /> に増やすと、和の項数が増えるうえ（増えた項も正）、各 <InlineMath math="k" /> に対する <InlineMath math="c_{n,k}" /> の各因子 <InlineMath math="1 - j/n" /> も大きくなる。よって <InlineMath math="a_n \le a_{n+1}" />（単調増加）。
                 </p>
                 <p className="mt-2">
-                    また <InlineMath math="k \ge 2" /> では括弧はすべて <InlineMath math="1" /> 以下なので
+                    また <InlineMath math="0 < c_{n,k} \le 1" /> なので
                 </p>
-                <BlockMath math="\begin{aligned} a_n &\le 1 + 1 + \sum_{k=2}^{n} \frac{1}{k!} \le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}} \\ &= 2 + \left(1 - \frac{1}{2^{n-1}}\right) < 3. \end{aligned}" />
+                <BlockMath math="\begin{aligned} a_n &\le 2 + \sum_{k=2}^{n} \frac{1}{k!} \le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}} \\ &= 2 + \left(1 - \frac{1}{2^{n-1}}\right) < 3 \end{aligned}" />
                 <p>
                     ここで <InlineMath math="k! = 2 \cdot 3 \cdots k \ge 2^{k-1}" /> を用いた。よって上に有界である。
                     Theorem 1.2-2 より <InlineMath math="\{a_n\}" /> は収束する。
@@ -235,7 +240,7 @@ export default function SqueezeTheoremAndBasicLimits() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                収束先に名前を付けます。この定数は指数関数・対数関数の自然な底になり、Chapter 2 以降で繰り返し現れます。
+                収束先に名前を付けます。この定数は指数関数・対数関数の自然な底になり、第2章以降で繰り返し現れます。
             </p>
 
             <ContentBox type="definition" title="Definition 1.2-2 （ネイピア数）">
@@ -304,7 +309,7 @@ export default function SqueezeTheoremAndBasicLimits() {
             <h2 className="text-2xl font-bold mt-8 mb-6">三角関数の基本極限</h2>
 
             <p className="leading-relaxed">
-                Chapter 2 で <InlineMath math="(\sin x)' = \cos x" /> を定義から導くとき、本質的に使うのが次の極限です。
+                第2章で <InlineMath math="(\sin x)' = \cos x" /> を定義から導くとき、本質的に使うのが次の極限です。
                 本コースでは角度の単位は<b>ラジアン</b>とします。度数法のままではこの極限は <InlineMath math="1" /> になりません。
             </p>
 
@@ -320,7 +325,7 @@ export default function SqueezeTheoremAndBasicLimits() {
                 単位円上で、弦の長さ・弧の長さ・接線の長さを比較してはさみうちします。
             </p>
 
-            <Figure label="Figure 1.2-1" caption={<>単位円において、三角形 OAP の面積 <InlineMath math="\le" /> 扇形 OAP の面積 <InlineMath math="\le" /> 三角形 OAT の面積。</>}>
+            <Figure label="Figure 1.2-2" caption={<>単位円において、三角形 OAP の面積 <InlineMath math="\le" /> 扇形 OAP の面積 <InlineMath math="\le" /> 三角形 OAT の面積。</>}>
                 <Fig1_2_1 />
             </Figure>
 
@@ -350,9 +355,8 @@ export default function SqueezeTheoremAndBasicLimits() {
             </p>
 
             <ContentBox type="corollary" title={<span>Corollary 1.2-1 （<InlineMath math="\lim_{x \to 0}(1-\cos x)/x^2 = 1/2" />）</span>}>
-                <p>
-                    <InlineMath math="\displaystyle\lim_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}" />。
-                </p>
+                <p>次が成り立つ。</p>
+                <BlockMath math="\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac{1}{2}" />
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -365,8 +369,8 @@ export default function SqueezeTheoremAndBasicLimits() {
                 </p>
                 <BlockMath math="\begin{aligned}
                     \frac{1 - \cos x}{x^2}
-                    &= \frac{2\sin^2(x/2)}{x^2}
-                    = \frac{1}{2} \left(\frac{\sin(x/2)}{x/2}\right)^2.
+                    &= \frac{2\sin^2(x/2)}{x^2} \\
+                    &= \frac{1}{2} \left(\frac{\sin(x/2)}{x/2}\right)^2
                 \end{aligned}" />
                 <p>
                     <InlineMath math="x \to 0" /> のとき <InlineMath math="x/2 \to 0" /> なので、Theorem 1.2-4 よりこの値は <InlineMath math="1/2 \cdot 1^2 = 1/2" /> に収束する。

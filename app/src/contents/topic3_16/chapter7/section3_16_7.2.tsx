@@ -10,7 +10,7 @@ export default function MonadsFromAdjunctions() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">随伴からモナドを作る</h2>
-            <p className="leading-relaxed"><InlineMath math="F" /> で自由な代数系を作り、<InlineMath math="G" /> で台集合に戻る。この往復が自己関手 <InlineMath math="T = GF" /> です。</p>
+            <p className="leading-relaxed"><InlineMath math="F" /> で自由な代数系を作り、<InlineMath math="G" /> で台集合に戻る。この往復が自己関手 <InlineMath math="T = GF" /> です。たとえば、<InlineMath math="F" /> を自由モノイドを作る関手、<InlineMath math="G" /> を忘却関手とすると、<InlineMath math="TA" /> は、<InlineMath math="A" /> の元の有限列の全体を集合とみなしたものです。これは、Example 7.1-2 の列のモナドと同じ集合です。</p>
 
             <ContentBox type="theorem" title="Theorem 7.2-1 (随伴の定めるモナド)">
                 <p>随伴 <InlineMath math="F \dashv G" />（<InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" />）の単位を <InlineMath math="\eta" />、余単位を <InlineMath math="\varepsilon" /> とする。<InlineMath math="T = GF" /> と次の <InlineMath math="\mu" /> により、<InlineMath math="(T, \eta, \mu)" /> は <InlineMath math="\mathcal{C}" /> の上のモナドになる。</p>
@@ -32,7 +32,7 @@ export default function MonadsFromAdjunctions() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">例の確認</h2>
-            <p className="leading-relaxed">Example 7.1-2 の列のモナドが、随伴から得られることを確かめます。</p>
+            <p className="leading-relaxed">Example 7.1-2 の列のモナドが、随伴から得られることを確かめます。自由モノイドと忘却関手の随伴をつくり、その単位と、余単位から作った <InlineMath math="\mu" /> が、列の場合の <InlineMath math="\eta" /> と <InlineMath math="\mu" /> に一致することを見ます。</p>
 
             <ContentBox type="example" title="Example 7.2-1 (自由モノイド)">
                 <p><InlineMath math="\mathbf{Mon}" /> をモノイドと準同型の圏、<InlineMath math="U \colon \mathbf{Mon} \to \mathbf{Set}" /> を忘却関手とする。有限列の全体 <InlineMath math="A^{\ast}" /> は、列の連結を積、空列を単位元とするモノイドであり、<InlineMath math="U" /> の左随伴の値である。写像 <InlineMath math="g \colon A \to U M" /> は、<InlineMath math="(a_1, \dots, a_n) \mapsto g(a_1) \cdots g(a_n)" /> にただ一通りに拡張されるからである。余単位 <InlineMath math="\varepsilon_M" /> は、<InlineMath math="M" /> の元の列を <InlineMath math="M" /> の中で掛け合わせる写像である。<InlineMath math="M = A^{\ast}" /> とすると、<InlineMath math="\mu_A = U \varepsilon_{A^{\ast}}" /> は列の連結になる。</p>

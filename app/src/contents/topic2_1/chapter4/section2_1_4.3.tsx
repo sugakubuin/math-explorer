@@ -169,6 +169,11 @@ export default function DualMap() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「双対写像（転置写像）」を学びました。大切な点を次に整理します。続く §4.4 では「二重双対と自然な同型」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

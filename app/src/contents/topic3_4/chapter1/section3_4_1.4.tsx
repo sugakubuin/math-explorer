@@ -190,6 +190,11 @@ export default function GibbsPhenomenonAndFejerSummation() {
                 <p>部分和はディリクレ核との積分であり、核が負の値を取るために、近似の値が関数の値域をはみ出したり（ギブス現象）、連続関数でも発散したりします。チェザロ平均は高い周波数の成分に <InlineMath math="1 - |k|/N" /> という減衰する重みを掛ける操作であり、その結果として核が非負になり、近似が安定します。Lemma 1.3-1 の証明で使った核も同じ性質を持っていました。信号処理で、急に打ち切る代わりに滑らかに減衰する窓関数を掛けてリンギングを抑えるのも、同じ考え方です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ギブス現象とフェイェール総和法」の内容を、次にまとめます。次の第2章では「フーリエ級数の発展」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>矩形波の部分和は不連続点の近くで極限 <InlineMath math="\displaystyle \frac{2}{\pi}\int_0^\pi\frac{\sin t}{t}dt \approx 1.179" /> まで超過し、跳びの約 9% の超過が消えない（ギブス現象）。</li>

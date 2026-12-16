@@ -48,7 +48,7 @@ export default function SpectralDecompositionTheorem() {
                     <li>
                         <InlineMath math="A = Q \Lambda Q^T" /> を列ベクトルと行ベクトルの積へと展開する。
                         <BlockMath math="A = (\boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n) \begin{pmatrix} \lambda_1 & & O \\ & \ddots & \\ O & & \lambda_n \end{pmatrix} \begin{pmatrix} \boldsymbol{q}_1^T \\ \boldsymbol{q}_2^T \\ \vdots \\ \boldsymbol{q}_n^T \end{pmatrix}" />
-                        <BlockMath math="= \lambda_1 \boldsymbol{q}_1 \boldsymbol{q}_1^T + \lambda_2 \boldsymbol{q}_2 \boldsymbol{q}_2^T + \dots + \lambda_n \boldsymbol{q}_n \boldsymbol{q}_n^T = \sum_{i=1}^n \lambda_i \boldsymbol{q}_i \boldsymbol{q}_i^T" />
+                        <BlockMath math="\begin{aligned} &= \lambda_1 \boldsymbol{q}_1 \boldsymbol{q}_1^T + \lambda_2 \boldsymbol{q}_2 \boldsymbol{q}_2^T + \dots + \lambda_n \boldsymbol{q}_n \boldsymbol{q}_n^T \\ &= \sum_{i=1}^n \lambda_i \boldsymbol{q}_i \boldsymbol{q}_i^T \end{aligned}" />
                     </li>
                     <li>
                         ここで、<InlineMath math="\boldsymbol{q}_i \boldsymbol{q}_i^T" /> は、ノルムが1のベクトル <InlineMath math="\boldsymbol{q}_i" /> が張る1次元の空間への<strong>（直交）射影行列</strong>である。
@@ -112,7 +112,7 @@ export default function SpectralDecompositionTheorem() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="j" /> を一つ選び、<InlineMath math="\displaystyle A=\sum_i\mu_iP_i'" /> の両辺に右から <InlineMath math="P_j'" /> を掛ける。<InlineMath math="P_i'P_j'=O" />（<InlineMath math="i\neq j" />）、<InlineMath math="P_j'^2=P_j'" /> より <InlineMath math="AP_j'=\mu_jP_j'" /> を得る。<InlineMath math="P_j'\neq O" /> なので、ある <InlineMath math="\boldsymbol{x}" /> について <InlineMath math="\boldsymbol{v}=P_j'\boldsymbol{x}\neq\boldsymbol{0}" /> であり、<InlineMath math="A\boldsymbol{v}=A P_j'\boldsymbol{x}=\mu_jP_j'\boldsymbol{x}=\mu_j\boldsymbol{v}" /> であるから、<InlineMath math="\mu_j" /> は <InlineMath math="A" /> の固有値であり、<InlineMath math="P_j'" /> の像は固有空間 <InlineMath math="W(\mu_j)" /> に含まれる。</p>
-                <p className="mt-2">次に、<InlineMath math="\mu_j" /> が <InlineMath math="A" /> の固有値のすべてであり、<InlineMath math="\mathrm{Im}\,P_j'=W(\mu_j)" /> であることを示す。<InlineMath math="\boldsymbol{y}\neq\boldsymbol{0}" /> を <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> の固有ベクトルとする。<InlineMath math="\displaystyle \sum_iP_i'=I" /> より <InlineMath math="\displaystyle \boldsymbol{y}=\sum_iP_i'\boldsymbol{y}" /> であり、<InlineMath math="\displaystyle A\boldsymbol{y}=\sum_i\mu_iP_i'\boldsymbol{y}" /> と <InlineMath math="\displaystyle A\boldsymbol{y}=\lambda\boldsymbol{y}=\sum_i\lambda P_i'\boldsymbol{y}" /> の左から <InlineMath math="P_l'" /> を掛けると <InlineMath math="(\mu_l-\lambda)P_l'\boldsymbol{y}=\boldsymbol{0}" /> を得る。すべての <InlineMath math="l" /> で <InlineMath math="\mu_l\neq\lambda" /> なら <InlineMath math="P_l'\boldsymbol{y}=\boldsymbol{0}" />（<InlineMath math="\forall l" />）となり <InlineMath math="\displaystyle \boldsymbol{y}=\sum_lP_l'\boldsymbol{y}=\boldsymbol{0}" /> と矛盾する。よって <InlineMath math="\lambda" /> はある <InlineMath math="\mu_l" /> に等しく、<InlineMath math="\mu_j" /> が固有値のすべてである。さらに <InlineMath math="\lambda=\mu_l" /> のとき、<InlineMath math="j\neq l" /> では <InlineMath math="\mu_j\neq\lambda" /> より <InlineMath math="P_j'\boldsymbol{y}=\boldsymbol{0}" /> であるから <InlineMath math="\boldsymbol{y}=P_l'\boldsymbol{y}\in\mathrm{Im}\,P_l'" /> である。したがって <InlineMath math="W(\mu_l)\subset\mathrm{Im}\,P_l'" /> であり、前段と合わせて <InlineMath math="\mathrm{Im}\,P_l'=W(\mu_l)" /> となる。<InlineMath math="P_l'" /> は対称な冪等行列であるから、像 <InlineMath math="W(\mu_l)" /> への直交射影である。</p>
+                <p className="mt-2">次に、<InlineMath math="\mu_j" /> が <InlineMath math="A" /> の固有値のすべてであり、<InlineMath math="\mathrm{Im}\,P_j'=W(\mu_j)" /> であることを示す。<InlineMath math="\boldsymbol{y}\neq\boldsymbol{0}" /> を <InlineMath math="A" /> の固有値 <InlineMath math="\lambda" /> の固有ベクトルとする。<InlineMath math="\displaystyle \sum_iP_i'=I" /> より <InlineMath math="\displaystyle \boldsymbol{y}=\sum_iP_i'\boldsymbol{y}" /> であり、<InlineMath math="\displaystyle A\boldsymbol{y}=\sum_i\mu_iP_i'\boldsymbol{y}" /> と <InlineMath math="\displaystyle A\boldsymbol{y}=\lambda\boldsymbol{y}=\sum_i\lambda P_i'\boldsymbol{y}" /> の左から <InlineMath math="P_l'" /> を掛けると <InlineMath math="(\mu_l-\lambda)P_l'\boldsymbol{y}=\boldsymbol{0}" /> を得る。すべての <InlineMath math="l" /> で <InlineMath math="\mu_l\neq\lambda" /> なら <InlineMath math="P_l'\boldsymbol{y}=\boldsymbol{0}" />（<InlineMath math="\forall l" />）となり <InlineMath math="\displaystyle \boldsymbol{y}=\sum_lP_l'\boldsymbol{y}=\boldsymbol{0}" /> と矛盾する。よって <InlineMath math="\lambda" /> はある <InlineMath math="\mu_l" /> に等しく、<InlineMath math="\mu_j" /> が固有値のすべてである。さらに <InlineMath math="\lambda=\mu_l" /> のとき、<InlineMath math="j\neq l" /> では <InlineMath math="\mu_j\neq\lambda" /> より <InlineMath math="P_j'\boldsymbol{y}=\boldsymbol{0}" /> であるから <InlineMath math="\boldsymbol{y}=P_l'\boldsymbol{y}\in\mathrm{Im}\,P_l'" /> である。したがって <InlineMath math="W(\mu_l)\subset\mathrm{Im}\,P_l'" /> であり、前段と合わせて <InlineMath math="\mathrm{Im}\,P_l'=W(\mu_l)" /> となる。<InlineMath math="P_l'" /> は対称な冪等（べきとう）行列であるから、像 <InlineMath math="W(\mu_l)" /> への直交射影である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -173,6 +173,11 @@ export default function SpectralDecompositionTheorem() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                以上で「スペクトル分解定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §13.2 では「正規行列のユニタリ対角化」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§13.1 のまとめ">

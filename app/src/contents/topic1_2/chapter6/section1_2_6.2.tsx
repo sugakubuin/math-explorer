@@ -23,15 +23,27 @@ export default function TripleIntegrals() {
             <ContentBox type="definition" title="Definition 6.2-1 （三重積分）">
                 <p>
                     3次元空間 <InlineMath math="xyz" /> 内の有界な閉領域 <InlineMath math="V" /> において、関数 <InlineMath math="f(x, y, z)" /> が定義されているとする。
-                    <InlineMath math="V" /> を微小な直方体に分割し、それぞれの体積を <InlineMath math="\Delta V_i" /> とする。代表点 <InlineMath math="(x_i, y_i, z_i)" /> における関数値との積の和の極限：
+                    <InlineMath math="V" /> を小さな部分に分割し、それぞれの体積を <InlineMath math="\Delta V_i" />、代表点を <InlineMath math="(x_i, y_i, z_i)" /> として、リーマン和
                 </p>
-                <BlockMath math="\lim_{n \to \infty} \sum_{i=1}^n f(x_i, y_i, z_i) \Delta V_i" />
+                <BlockMath math="\sum_{i=1}^n f(x_i, y_i, z_i) \Delta V_i" />
                 <p>
-                    が存在するとき、関数 <InlineMath math="f" /> は領域 <InlineMath math="V" /> で積分可能であるという。
+                    を作る。分割を限りなく細かくしたとき、分割の仕方や代表点の選び方によらずリーマン和が一定の値に近づくならば、関数 <InlineMath math="f" /> は領域 <InlineMath math="V" /> で積分可能であるという。
                     この極限値を <InlineMath math="V" /> 上の<strong>三重積分</strong>といい、次のように表す：
                 </p>
                 <BlockMath math="\iiint_V f(x, y, z) \, dx dy dz \quad \text{または} \quad \iiint_V f(x, y, z) \, dV" />
             </ContentBox>
+
+            <ContentBox type="example" title="Example 6.2-1 （リーマン和による三重積分の計算）">
+                <p>
+                    立方体 <InlineMath math="V = [0, 1]^3" />（<InlineMath math="0 \le x, y, z \le 1" />）上で <InlineMath math="f(x, y, z) = xyz" /> を考える。各辺を <InlineMath math="n" /> 等分して <InlineMath math="n^3" /> 個の小立方体（体積 <InlineMath math="1/n^3" />）に分け、各小立方体の、座標が最も大きい頂点 <InlineMath math="(i/n, j/n, k/n)" /> を代表点にとると、リーマン和は
+                </p>
+                <BlockMath math="\left( \frac{1}{n^2} \sum_{i=1}^n i \right)^3 = \left( \frac{n+1}{2n} \right)^3 \to \frac{1}{8}" />
+                <p>
+                    となる。<InlineMath math="f" /> は連続なので積分可能であり、リーマン和の極限が積分の値を与える。よって <InlineMath math="\displaystyle \iiint_V xyz \, dV = \frac{1}{8}" /> である。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">三重積分のグラフは4次元になるので、図に描いて体積として理解することはできません。その代わりに、次のような意味づけが役に立ちます。</p>
 
             <ContentBox type="remark" title="三重積分の意味と活用例">
                 <p>
@@ -70,15 +82,24 @@ export default function TripleIntegrals() {
                 <p>
                     立体領域 <InlineMath math="V" /> が、<InlineMath math="xy" /> 平面上の領域 <InlineMath math="D" /> に対して、高さ <InlineMath math="z" /> が2つの関数 <InlineMath math="E_1(x,y), E_2(x,y)" /> で挟まれていると表せる場合：
                 </p>
-                <BlockMath math="V = \{ (x,y,z) \mid (x,y) \in D, \,\, E_1(x,y) \le z \le E_2(x,y) \}" />
-                <p>このときの三重積分は、以下のようにまず <InlineMath math="z" /> について積分し、その後に <InlineMath math="D" /> 上で二重積分を行う形に帰着できる：</p>
+                <BlockMath math="\begin{aligned} V = \{ (x,y,z) \mid\ & (x,y) \in D, \\ & E_1(x,y) \le z \le E_2(x,y) \} \end{aligned}" />
+                <p><InlineMath math="f" /> が <InlineMath math="V" /> 上で連続で、<InlineMath math="E_1, E_2" /> が連続ならば、三重積分は、まず <InlineMath math="z" /> について積分し、その後に <InlineMath math="D" /> 上で二重積分を行う形に帰着できる。</p>
                 <BlockMath math="\begin{aligned} &\iiint_V f(x,y,z) \, dx dy dz \\ &\quad = \iint_D \left( \int_{E_1(x,y)}^{E_2(x,y)} f(x,y,z) \, dz \right) dx dy \end{aligned}" />
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ どのような順序（例：<InlineMath math="x \to y \to z" />、<InlineMath math="z \to x \to y" />）で積分を計算しても結果は同じになりますが、領域の表しやすさに応じて最適な順序を選ぶことが計算を楽にするコツです。
-                </p>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 6.2-1 （三重積分の計算）">
+            <ContentBox type="proof" title="Proof (概略)">
+                <p>
+                    Theorem 6.1-1 と同じく、<InlineMath math="V" /> を含む直方体を小直方体に分けたリーマン和を、まず <InlineMath math="z" /> の方向の和、次に <InlineMath math="(x, y)" /> の方向の和の順にまとめる。<InlineMath math="z" /> の方向の和は、<InlineMath math="(x, y)" /> を固定した1変数の積分 <InlineMath math="\displaystyle \int_{E_1(x,y)}^{E_2(x,y)} f\,dz" /> のリーマン和になっており、残りはその <InlineMath math="D" /> 上のリーマン和になる。
+                    分割を細かくした極限を正当化する詳細は、二重積分の場合と同様に微分積分学II で扱う。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">領域が別の向きにも同様の形で表せれば、<InlineMath math="x \to y \to z" /> や <InlineMath math="z \to x \to y" /> など、どの順序で積分しても結果は同じです。領域の表しやすさに応じて、計算が楽になる順序を選びます。</p>
+
+            <ContentBox type="example" title="Example 6.2-2 （三重積分の計算）">
                 <p>
                     領域 <InlineMath math="V = \{ (x,y,z) \mid 0 \le x \le 1, \, 0 \le y \le 1, \, 0 \le z \le y \}" /> における関数 <InlineMath math="f(x,y,z) = 2x+y+z" /> の三重積分 <InlineMath math="\displaystyle \iiint_V (2x+y+z) \, dV" /> を求めよ。
                 </p>
@@ -88,15 +109,15 @@ export default function TripleIntegrals() {
                 </p>
                 <BlockMath math="\int_0^1 \left( \int_0^1 \left( \int_0^y (2x+y+z) \, dz \right) dy \right) dx" />
                 <p>1つ目の積分（<InlineMath math="z" /> について、<InlineMath math="x, y" /> は定数）：</p>
-                <BlockMath math="\begin{aligned} \int_0^y (2x+y+z) \, dz &= \left[ (2x+y)z + \frac{1}{2}z^2 \right]_{z=0}^{y} \\ &= (2x+y)y + \frac{1}{2}y^2 = 2xy + \frac{3}{2}y^2\end{aligned}" />
+                <BlockMath math="\begin{aligned} \int_0^y (2x+y+z) \, dz &= \left[ (2x+y)z + \frac{1}{2}z^2 \right]_{z=0}^{y} \\ &= (2x+y)y + \frac{1}{2}y^2 \\ &= 2xy + \frac{3}{2}y^2\end{aligned}" />
                 <p>2つ目の積分（<InlineMath math="y" /> について、<InlineMath math="x" /> は定数）：</p>
-                <BlockMath math="\int_0^1 \left( 2xy + \frac{3}{2}y^2 \right) \, dy = \left[ xy^2 + \frac{1}{2}y^3 \right]_{y=0}^1 = x + \frac{1}{2}" />
+                <BlockMath math="\begin{aligned} \int_0^1 \left( 2xy + \frac{3}{2}y^2 \right) dy &= \left[ xy^2 + \frac{1}{2}y^3 \right]_{y=0}^1 \\ &= x + \frac{1}{2} \end{aligned}" />
                 <p>3つ目の積分（<InlineMath math="x" /> について）：</p>
                 <BlockMath math="\int_0^1 \left( x + \frac{1}{2} \right) \, dx = \left[ \frac{1}{2}x^2 + \frac{1}{2}x \right]_0^1 = \frac{1}{2} + \frac{1}{2} = 1" />
                 <p>したがって、この三重積分の値は <InlineMath math="1" /> である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">この計算では、内側の積分から順に、外側の変数を定数とみなして実行しました。内側の積分の区間には、外側の変数が含まれてもかまいませんが、外側の区間には、内側の変数が現れてはいけません。最後の結果が定数になることは、立式の確かめになります。同じ考え方は、変数が4つ以上の積分にも、そのまま通用します。</p>
+            <p className="leading-relaxed">この計算では、内側の積分から順に、外側の変数を定数とみなして実行しました。内側の積分の区間には、外側の変数が含まれてもかまいませんが、外側の区間には、内側の変数が現れてはいけません。最後の結果が定数になることは、立式の確かめになります。同じ考え方は、変数が4つ以上の積分にも、そのまま通用します。この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

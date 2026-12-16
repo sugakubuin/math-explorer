@@ -90,7 +90,7 @@ export default function KunnethFormula() {
 
             <ContentBox type="corollary" title="Corollary 7.4-1 (ベッチ数とオイラー標数)">
                 <p><InlineMath math="X, Y" /> が、ホモロジー群が有限生成で、有限個を除いて0のとき、次が成り立つ。</p>
-                <BlockMath math="b_n(X \times Y) = \sum_{i+j=n} b_i(X)\, b_j(Y),\qquad \chi_H(X \times Y) = \chi_H(X)\, \chi_H(Y)" />
+                <BlockMath math="\begin{aligned} b_n(X \times Y) &= \sum_{i+j=n} b_i(X)\, b_j(Y), \\ \chi_H(X \times Y) &= \chi_H(X)\, \chi_H(Y) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

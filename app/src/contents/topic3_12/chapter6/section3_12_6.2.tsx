@@ -56,7 +56,7 @@ export default function PoincareModels() {
             <ContentBox type="definition" title="Definition 6.2-2 (実メビウス変換)">
                 <p><InlineMath math="ad - bc = 1" /> を満たす実数 <InlineMath math="a, b, c, d" /> に対し、</p>
                 <BlockMath math="g(z) = \frac{az + b}{cz + d}" />
-                <p>を<b>実メビウス変換</b>といい、その全体の群を <InlineMath math="PSL_2(\mathbb{R})" /> と書く。これは 3-2 Definition 8.2-1 のメビウス変換の特別な場合である。</p>
+                <p>を<b>実メビウス変換</b>といい、その全体の群を <InlineMath math="PSL_2(\mathbb{R})" /> と書く。これは 3-2 複素解析I の Definition 8.2-1 のメビウス変換の特別な場合である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.2-2 (生成元)">
@@ -74,7 +74,7 @@ export default function PoincareModels() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="g(z) = \dfrac{az + b}{cz + d}" /> に対し、<InlineMath math="ad - bc = 1" /> より</p>
                 <BlockMath math="\mathrm{Im}\,g(z) = \frac{\mathrm{Im}\,z}{|cz + d|^2}" />
-                <p>である。したがって <InlineMath math="g" /> は <InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathbb{H}" /> に移す。メビウス変換は円と直線を円または直線に移し（3-2 Theorem 8.2-1）、正則で <InlineMath math="g' \neq 0" /> なので等角である。さらに係数が実数なので <InlineMath math="\mathbb{R} \cup \{\infty\}" /> を自分自身に移す。実軸に直交する円（または直線）は、実軸に直交する円（または直線）に移るから、測地線は測地線に移る。</p>
+                <p>である。したがって <InlineMath math="g" /> は <InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathbb{H}" /> に移す。メビウス変換は円と直線を円または直線に移し（3-2 複素解析I の Theorem 8.2-1）、正則で <InlineMath math="g' \neq 0" /> なので等角である。さらに係数が実数なので <InlineMath math="\mathbb{R} \cup \{\infty\}" /> を自分自身に移す。実軸に直交する円（または直線）は、実軸に直交する円（または直線）に移るから、測地線は測地線に移る。</p>
                 <p>推移性を示す。任意の <InlineMath math="x + iy \in \mathbb{H}" /> に対し、</p>
                 <BlockMath math="g = \begin{pmatrix} \sqrt{y} & x/\sqrt{y} \\ 0 & 1/\sqrt{y} \end{pmatrix}" />
                 <p>（行列式 <InlineMath math="1" />）は <InlineMath math="g(i) = \dfrac{\sqrt{y}\,i + x/\sqrt{y}}{1/\sqrt{y}} = x + iy" /> を満たす。よって任意の点を <InlineMath math="i" /> から移せる。</p>
@@ -141,7 +141,7 @@ export default function PoincareModels() {
             <ContentBox type="proof" title="Proof">
                 <p>展開すると</p>
                 <BlockMath math="|1 - \bar{a}w|^2 - |w - a|^2 = (1 - |a|^2)(1 - |w|^2)" />
-                <p>が成り立つ。<InlineMath math="|w| < 1" /> のとき右辺は正であるから、<InlineMath math="\left|\dfrac{w - a}{1 - \bar{a}w}\right| < 1" /> となり、<InlineMath math="\mathbb{D}" /> が <InlineMath math="\mathbb{D}" /> に移る。<InlineMath math="|w| = 1" /> のときは右辺が <InlineMath math="0" /> で、単位円は単位円に移る。この写像はメビウス変換なので円と角を保ち（3-2 Proposition 8.2-3）、単位円に直交する円や直径を、単位円に直交する円や直径に移す。</p>
+                <p>が成り立つ。<InlineMath math="|w| < 1" /> のとき右辺は正であるから、<InlineMath math="\left|\dfrac{w - a}{1 - \bar{a}w}\right| < 1" /> となり、<InlineMath math="\mathbb{D}" /> が <InlineMath math="\mathbb{D}" /> に移る。<InlineMath math="|w| = 1" /> のときは右辺が <InlineMath math="0" /> で、単位円は単位円に移る。この写像はメビウス変換なので円と角を保ち（3-2 複素解析I の Proposition 8.2-3）、単位円に直交する円や直径を、単位円に直交する円や直径に移す。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

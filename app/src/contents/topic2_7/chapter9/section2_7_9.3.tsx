@@ -158,6 +158,11 @@ export default function StructureOfAllSolutions() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「解全体の構造」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「関連する不定方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>解 <InlineMath math="(x, y)" /> について、<InlineMath math="x + y\sqrt{d} > 1" /> と <InlineMath math="x, y > 0" /> は同値である（Lemma 9.3-1）。</li>

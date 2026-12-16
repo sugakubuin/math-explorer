@@ -73,7 +73,7 @@ export default function FrobeniusAndPerfectClosure() {
 
             <p className="leading-relaxed">特に、<InlineMath math="F" /> が完全体であることは、<InlineMath math="F" /> の有限次拡大が完全体であることと同値になります。有限次拡大をしても、完全さは得られも失われもしません。次の形では、有限次でない代数拡大にも使えます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.1-1 (完全体の代数拡大)">
+            <ContentBox type="corollary" title="Corollary 2.1-1 (完全体の代数拡大)">
                 <p>(1) 完全体の代数拡大は完全体である。</p>
                 <p className="mt-2">(2) <InlineMath math="[F : F^p]" /> が有限で <InlineMath math="F" /> が完全体でなければ、<InlineMath math="F" /> の有限次拡大も完全体でない。</p>
             </ContentBox>

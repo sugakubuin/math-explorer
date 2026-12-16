@@ -145,7 +145,7 @@
   - Definition 2.3-1 (リフト：連続写像 $f : S^1\to S^1$ に対し、連続写像 $F : \mathbb{R}\to\mathbb{R}$ が次を満たすとき、$F$ を $f$ のリフト（lift）という。 $\pi\circ F = f\circ\pi$ 同相写像 $f$ が向きを保つとは、リフトが狭義単調増加であることをいう)
   - Example 2.3-1 (回転のリフト：回転 $R_\alpha(x) = x+\alpha \bmod 1$ のリフトは $F(x) = x+\alpha$ で、これは狭義単調増加である。また、$F(x) = x+\alpha+\varepsilon\sin(2\pi x)/(2\pi)$（$0<\varepsilon<1$）は、$F'(x) = 1+\varepsilon\cos(2\pi x)>0$ より狭義単調増加で、$F(x+1) = F(x)+1$ を満たす。これは円周の向きを保つ同相写像 $f = \pi\circ F\circ\pi^{-1}$ のリフトである)
   - Proposition 2.3-1 (リフトの存在と一意性：向きを保つ同相写像 $f : S^1\to S^1$ は、リフト $F$ をもつ。$F$ はすべて、次を満たす。 $F(x+1) = F(x)+1$ また、リフトは整数の差を除いて一意的である)
-  - Proof ($f\circ\pi : \mathbb{R}\to S^1$ は連続で、$\mathbb{R}$ は単連結である。位相幾何学の持ち上げ定理（3-13 位相幾何学の Theorem 6.3-1）より、$\pi\circ F = f\circ\pi$ となる連続写像 $F$ が存在する)
+  - Proof ($f\circ\pi : \mathbb{R}\to S^1$ は連続で、$\mathbb{R}$ は単連結である。位相幾何学の持ち上げ定理（3-13 位相幾何学 の Theorem 6.3-1）より、$\pi\circ F = f\circ\pi$ となる連続写像 $F$ が存在する)
 
 - **2. 回転数の存在**
   - Definition 2.3-2 (回転数：向きを保つ同相写像 $f$ のリフト $F$ に対し、次の極限が存在するとき、これを $F$ の回転数（rotation number）といい $\rho(F)$ と書く。 $\rho(F) = \lim_{n\to\infty}\frac{F^n(x)-x}{n}$ $f$ の回転数 $\rho(f)\in\mathbb{R}/\mathbb{Z}$ は、$\rho(F)$ の $1$ を法とした値である)

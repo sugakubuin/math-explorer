@@ -55,7 +55,7 @@ export default function BoundednessAndContinuity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>連続ならば核は閉である。逆に核 <InlineMath math="M" /> が閉とする。<InlineMath math="\varphi(x_0) = 1" /> となる <InlineMath math="x_0" /> をとると <InlineMath math="x_0 \notin M" /> なので <InlineMath math="\delta = \inf_{m \in M}\|x_0 - m\| > 0" /> である。<InlineMath math="\varphi(x) \ne 0" /> ならば <InlineMath math="x_0 - x/\varphi(x) \in M" /> なので <InlineMath math="\|x/\varphi(x)\| \ge \delta" />、すなわち <InlineMath math="|\varphi(x)| \le \|x\|/\delta" /> となる。この不等式は <InlineMath math="\varphi(x) = 0" /> でも成り立つので、<InlineMath math="\varphi" /> は有界である。</p>
+                <p>連続ならば核は閉である。逆に核 <InlineMath math="M" /> が閉とする。<InlineMath math="\varphi(x_0) = 1" /> となる <InlineMath math="x_0" /> をとると <InlineMath math="x_0 \notin M" /> なので <InlineMath math="\displaystyle \delta = \inf_{m \in M}\|x_0 - m\| > 0" /> である。<InlineMath math="\varphi(x) \ne 0" /> ならば <InlineMath math="x_0 - x/\varphi(x) \in M" /> なので <InlineMath math="\|x/\varphi(x)\| \ge \delta" />、すなわち <InlineMath math="|\varphi(x)| \le \|x\|/\delta" /> となる。この不等式は <InlineMath math="\varphi(x) = 0" /> でも成り立つので、<InlineMath math="\varphi" /> は有界である。</p>
                 <p>後半を示す。<InlineMath math="\overline{M}" /> は <InlineMath math="M" /> を含む部分空間で、<InlineMath math="M" /> は余次元 <InlineMath math="1" /> なので、<InlineMath math="\overline{M}" /> は <InlineMath math="M" /> か <InlineMath math="X" /> である。連続でなければ <InlineMath math="M" /> は閉でないので <InlineMath math="\overline{M} = X" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

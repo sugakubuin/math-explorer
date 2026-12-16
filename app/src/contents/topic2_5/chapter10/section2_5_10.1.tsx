@@ -133,6 +133,11 @@ export default function CauchySequencesAndCompleteness() {
                 <p>完備性はコーシー列を用いて定義されており、距離そのものに依存します。Example 10.1-4 のように、<InlineMath math="\mathbb{R}" /> と同相な <InlineMath math="(0, 1)" /> は完備ではありません。</p>
                 <p className="mt-2">同じ位相を与える2つの距離のうち、一方だけが完備であることもあります。<InlineMath math="\mathbb{R}" /> 上の距離 <InlineMath math="\rho(x, y) = |\arctan x - \arctan y|" /> を考えると、<InlineMath math="\arctan" /> は <InlineMath math="(\mathbb{R}, \rho)" /> から開区間 <InlineMath math="(-\pi/2, \pi/2)" />（通常の距離）への等長同型であり、通常の位相における同相写像でもあるので、<InlineMath math="\rho" /> は <InlineMath math="\mathbb{R}" /> の通常の位相を定めます。しかし、<InlineMath math="\{n\}" /> は <InlineMath math="\rho" /> に関するコーシー列であるのに収束しないので、<InlineMath math="(\mathbb{R}, \rho)" /> は完備ではありません。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「コーシー列と完備性の定義」を学びました。大切な点を次に整理します。続く §10.2 では「完備な距離空間の例」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

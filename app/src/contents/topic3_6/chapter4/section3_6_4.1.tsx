@@ -142,6 +142,11 @@ export default function SecondVariation() {
                 <p>有限次元では、勾配が 0 でヘッセ行列が正定値なら極小でした。無限次元では、すべての <InlineMath math="\eta \ne 0" /> で <InlineMath math="\delta^2J[u; \eta] > 0" /> というだけでは、<InlineMath math="\eta" /> の大きさに比べて第二変分がいくらでも小さくなりうるので、高次の項に負けて極小とならないことがあります。そのため、第二変分の正値性を「<InlineMath math="P = F_{u'u'}" /> の符号」（ルジャンドル条件、§4.2）と「ヤコビ方程式の解の零点」（ヤコビの条件、§4.3）という扱いやすい条件に分解して調べます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「第二変分の定義と計算」の内容を、次にまとめます。続く §4.2 では「ルジャンドル条件」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第二変分は <InlineMath math="J[u + \varepsilon\eta]" /> の <InlineMath math="\varepsilon = 0" /> での 2 階微分係数である。</li>

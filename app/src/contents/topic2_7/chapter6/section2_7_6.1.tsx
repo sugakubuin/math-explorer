@@ -109,6 +109,11 @@ export default function EulerPhiDefinitionAndFormula() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「<InlineMath math="\phi(n)" />の定義と計算公式」を学びました。大切な点を次に整理します。続く §6.2 では「<InlineMath math="\phi" />の乗法性」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="1 \leq k \leq n" /> で <InlineMath math="n" /> と互いに素な <InlineMath math="k" /> の個数を <InlineMath math="\phi(n)" /> と書き、オイラー関数という。</li>

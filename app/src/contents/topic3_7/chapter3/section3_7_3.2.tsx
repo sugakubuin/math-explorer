@@ -26,9 +26,9 @@ export default function PropertiesOfExpectation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1)(2) は、確率空間を測度空間とみたときの積分の線形性と、零集合を除いた単調性（3-3 測度論 Proposition 3.5-1、Proposition 3.2-1）そのものである。</p>
+                <p>(1)(2) は、確率空間を測度空間とみたときの積分の線形性と、零集合を除いた単調性（3-3 測度論 の Proposition 3.5-1、3-3 測度論 の Proposition 3.2-1）そのものである。</p>
                 <p>(3) <InlineMath math="-|X| \le X \le |X|" /> に (2) を適用すると <InlineMath math="-E[|X|] \le E[X] \le E[|X|]" /> である。</p>
-                <p>(4) <InlineMath math="n \ge 1" /> について <InlineMath math="\frac{1}{n}1_{\{X \ge 1/n\}} \le X" /> a.s. なので、(2) より <InlineMath math="P(X \ge 1/n) \le nE[X] = 0" /> である。<InlineMath math="\displaystyle \{X > 0\} = \bigcup_n \{X \ge 1/n\}" /> なので、可算劣加法性から <InlineMath math="P(X > 0) = 0" /> となる（3-3 測度論 Corollary 3.2-1 と同じ議論）。</p>
+                <p>(4) <InlineMath math="n \ge 1" /> について <InlineMath math="\frac{1}{n}1_{\{X \ge 1/n\}} \le X" /> a.s. なので、(2) より <InlineMath math="P(X \ge 1/n) \le nE[X] = 0" /> である。<InlineMath math="\displaystyle \{X > 0\} = \bigcup_n \{X \ge 1/n\}" /> なので、可算劣加法性から <InlineMath math="P(X > 0) = 0" /> となる（3-3 測度論 の Corollary 3.2-1 と同じ議論）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -59,7 +59,7 @@ export default function PropertiesOfExpectation() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>期待値は確率測度 <InlineMath math="P" /> に関する積分なので、(1)(2)(3) はそれぞれ 3-3 測度論 Theorem 3.3-1（単調収束定理）、Lemma 3.4-1（ファトゥの補題）、Theorem 3.6-1（ルベーグの優収束定理）を測度空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> に適用したものである。a.s. の仮定は、確率 0 の例外集合の上で確率変数を 0 に定め直せば、いたるところでの仮定に帰着する。零集合上の値の変更は期待値を変えない。有界収束定理は、定数 <InlineMath math="C" /> が全測度 1 の空間で可積分であることによる（3-3 測度論 Corollary 3.6-1）。</p>
+                <p>期待値は確率測度 <InlineMath math="P" /> に関する積分なので、(1)(2)(3) はそれぞれ 3-3 測度論 の Theorem 3.3-1（単調収束定理）、3-3 測度論 の Lemma 3.4-1（ファトゥの補題）、3-3 測度論 の Theorem 3.6-1（ルベーグの優収束定理）を測度空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> に適用したものである。a.s. の仮定は、確率 0 の例外集合の上で確率変数を 0 に定め直せば、いたるところでの仮定に帰着する。零集合上の値の変更は期待値を変えない。有界収束定理は、定数 <InlineMath math="C" /> が全測度 1 の空間で可積分であることによる（3-3 測度論 の Corollary 3.6-1）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -70,7 +70,7 @@ export default function PropertiesOfExpectation() {
             <ContentBox type="example" title="Example 3.2-2 (期待値が収束しない例)">
                 <p><InlineMath math="\Omega = [0,1]" /> 上の一様な確率で、<InlineMath math="X_n = n1_{(0, 1/n)}" /> とする。各 <InlineMath math="\omega" /> について、<InlineMath math="n > 1/\omega" /> なら <InlineMath math="X_n(\omega) = 0" /> であり（<InlineMath math="\omega = 0" /> ではすべての <InlineMath math="n" /> で 0）、<InlineMath math="X_n \to 0" /> である。しかし</p>
                 <BlockMath math="E[X_n] = n \cdot \frac{1}{n} = 1 \not\to 0 = E[0]" />
-                <p>である。<InlineMath math="\sup_n X_n" /> は <InlineMath math="(1/(k+1), 1/k)" /> で値 <InlineMath math="k" /> をとるので、<InlineMath math="\displaystyle E[\sup_n X_n] \ge \sum_k k(1/k - 1/(k+1)) = \sum_k 1/(k+1) = \infty" /> となり、可積分な支配関数は存在しない。ファトゥの補題の不等式 <InlineMath math="0 \le 1" /> は狭義である。</p>
+                <p>である。<InlineMath math="\displaystyle \sup_n X_n" /> は <InlineMath math="(1/(k+1), 1/k)" /> で値 <InlineMath math="k" /> をとるので、<InlineMath math="\displaystyle E[\sup_n X_n] \ge \sum_k k(1/k - 1/(k+1)) = \sum_k 1/(k+1) = \infty" /> となり、可積分な支配関数は存在しない。ファトゥの補題の不等式 <InlineMath math="0 \le 1" /> は狭義である。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.2-3 (項別の期待値)">
@@ -158,6 +158,11 @@ export default function PropertiesOfExpectation() {
             <ContentBox type="remark" title="マルコフの不等式の最良性と高次モーメント">
                 <p><InlineMath math="P(X = a) = p" />、<InlineMath math="P(X = 0) = 1 - p" /> とすると、<InlineMath math="E[X] = ap" /> なので <InlineMath math="P(X \ge a) = p = E[X]/a" /> となり、マルコフの不等式は等号で成り立ちます。つまり、期待値しか知らなければ、この評価が最良です。より多くの情報があれば評価は改善します。<InlineMath math="E[|X|^p]" /> がわかれば <InlineMath math="P(|X| \ge a) \le E[|X|^p]/a^p" /> となり、<InlineMath math="p" /> が大きいほど <InlineMath math="a" /> について速く減衰します。§8.3 の強大数の法則では、この考え方を 4 次のモーメントで使います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「期待値の基本性質」の内容を、次にまとめます。続く §3.3 では「分散・標準偏差・共分散」に進みます。
+            </p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

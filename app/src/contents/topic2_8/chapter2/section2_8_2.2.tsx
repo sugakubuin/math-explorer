@@ -205,6 +205,11 @@ export default function CyclicGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「巡回群」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「元の位数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>元 <InlineMath math="a" /> の累乗全体 <InlineMath math="\langle a \rangle" /> は、<InlineMath math="a" /> を含む最小の部分群である。<InlineMath math="G = \langle a \rangle" /> となる群を巡回群、<InlineMath math="a" /> を生成元という。</li>

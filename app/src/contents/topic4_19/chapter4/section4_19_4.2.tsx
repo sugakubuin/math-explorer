@@ -89,7 +89,7 @@ export default function ItoFormula() {
 
             <p className="leading-relaxed">2つの伊藤過程の積も、公式から導けます。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.2-1 (積の公式)">
+            <ContentBox type="corollary" title="Corollary 4.2-1 (積の公式)">
                 <p><InlineMath math="dX = a \, dt + H \, dB" />、<InlineMath math="dY = c \, dt + K \, dB" /> ならば、次が成り立つ。</p>
                 <BlockMath math="d(XY) = X \, dY + Y \, dX + H K \, dt" />
             </ContentBox>

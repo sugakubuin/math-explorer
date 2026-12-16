@@ -163,8 +163,13 @@ export default function DiagonalizationProcedureAndApplication() {
 
 
             <ContentBox type="remark" title="行列のべき乗の応用">
-                <p>行列のべき乗は、漸化式の一般項を求める計算や、後続科目の微分方程式における行列指数関数の計算の基礎となる。</p>
+                <p>行列のべき乗は、漸化式の一般項を求める計算に使えます。例えば、フィボナッチ数列のような三項間の線形な漸化式 <InlineMath math="a_{n+2} = pa_{n+1} + qa_n" /> は、2次の正方行列のべき乗で書き直せます。また、微分方程式で使う行列指数関数の計算も、行列のべき乗が基礎になります。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「対角化の手順と応用」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「同時対角化」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.2 のまとめ">

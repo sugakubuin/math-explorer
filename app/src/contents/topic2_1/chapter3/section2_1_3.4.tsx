@@ -143,6 +143,11 @@ export default function RepresentationMatrix() {
                 <p>回転行列 <InlineMath math="A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> は <InlineMath math="\det A=1\neq 0" /> で正則であり、逆行列は <InlineMath math="A^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}" /> である。これは <InlineMath math="-90^\circ" /> 回転（逆回転）を表し、<InlineMath math="A^{-1}A=I" /> が確認できる。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「表現行列」を学びました。大切な点を次に整理します。続く §3.5 では「基底変換と表現行列の変換」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

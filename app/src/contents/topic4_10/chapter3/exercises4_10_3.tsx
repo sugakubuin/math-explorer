@@ -73,7 +73,7 @@ export default function Exercises4_10_Chapter3() {
                     <p>実射影平面 <InlineMath math="\mathbb{R}P^2" /> 上の関数 <InlineMath math="g([x]) = (x_1^2 + 2x_2^2 + 3x_3^2) / |x|^2" /> について、臨界点がすべて非退化で、そのモース指数が <InlineMath math="0, 1, 2" /> であることを示し、<InlineMath math="\chi(\mathbb{R}P^2)" /> を求めよ。（Proposition 3.5-1）</p>
                     <ExerciseSolution>
                         <p><InlineMath math="x_i \ne 0" /> の座標近傍で、<InlineMath math="u_j = x_j / x_i" />（<InlineMath math="j \ne i" />）を座標とすると、次のようになる。</p>
-                        <BlockMath math="g = \frac{i + \sum_{j \ne i} j u_j^2}{1 + \sum_{j \ne i} u_j^2} = i + \sum_{j \ne i} (j - i) u_j^2 + O(|u|^4)" />
+                        <BlockMath math="\begin{aligned} g &= \frac{i + \sum_{j \ne i} j u_j^2}{1 + \sum_{j \ne i} u_j^2} \\ &= i + \sum_{j \ne i} (j - i) u_j^2 + O(|u|^4) \end{aligned}" />
                         <p>したがって、<InlineMath math="[e_i]" /> は臨界点で、ヘッセ行列は <InlineMath math="\mathrm{diag}\,(2(j - i))_{j \ne i}" /> となり、非退化である。モース指数は、<InlineMath math="j < i" /> となる <InlineMath math="j" /> の個数 <InlineMath math="i - 1" /> で、<InlineMath math="i = 1, 2, 3" /> に対し <InlineMath math="0, 1, 2" /> を得る。</p>
                         <p>他に臨界点はない（<InlineMath math="g" /> は <InlineMath math="\mathbb{R}^3 \setminus 0" /> 上のレイリー商で、その臨界点は固有ベクトルである）。したがって、<InlineMath math="\chi(\mathbb{R}P^2) = 1 - 1 + 1 = 1" /> である（Corollary 3.4-1）。</p>
                     </ExerciseSolution>

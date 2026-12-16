@@ -1,6 +1,8 @@
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function ZornsLemma() {
     return (
@@ -62,6 +64,14 @@ export default function ZornsLemma() {
                 <p>を包含関係で考える（<InlineMath math="\{1, 2, 3\}" /> を除いたもの）。有限な空でない半順序集合は帰納的であるから、ツォルンの補題より極大元が存在する。実際、<InlineMath math="\{1, 2\}" />、<InlineMath math="\{1, 3\}" />、<InlineMath math="\{2, 3\}" /> の3つが極大元であり、最大元は存在しない。極大元は一意とは限らない。</p>
             </ContentBox>
 
+            <Figure label="Figure 6.2-1" caption={<>Example 6.2-2 の半順序集合 <InlineMath math="P" />。線は下の集合が上の集合に含まれることを表し、赤で囲んだ3つが極大元である。</>}>
+                <Fig6_2_1 />
+            </Figure>
+
+            <p>
+                図で、どの赤い集合からも上へ伸びる線がないことが、極大元であることにあたります。3つの赤い集合のどれも、ほかの2つを含まないので、最大元にはなりません。
+            </p>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">「存在」を示すための最強の道具</h2>
@@ -107,7 +117,7 @@ export default function ZornsLemma() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="P" /> を、<InlineMath math="\Lambda" /> の部分集合 <InlineMath math="S" /> とその上の選択関数 <InlineMath math="f \colon S \to \bigcup A_\alpha" /> の組 <InlineMath math="(S, f)" /> 全体とし、順序を</p>
                 <BlockMath math="(S_1, f_1) \le (S_2, f_2) \iff S_1 \subset S_2 \text{ かつ } f_2|_{S_1} = f_1" />
-                <p className="mt-2">で定める。<InlineMath math="(\emptyset, \emptyset) \in P" /> であるから <InlineMath math="P" /> は空でない。</p>
+                <p className="mt-2">で定める。ここで <InlineMath math="f_2|_{S_1}" /> は <InlineMath math="f_2" /> の <InlineMath math="S_1" /> への制限（Definition 2.1-5）である。<InlineMath math="(\emptyset, \emptyset) \in P" /> であるから <InlineMath math="P" /> は空でない。</p>
                 <p className="mt-2"><InlineMath math="P" /> は帰納的である。鎖 <InlineMath math="\{(S_i, f_i)\}" /> に対し、<InlineMath math="\hat{S} = \bigcup S_i" /> とし、<InlineMath math="x \in S_i" /> のとき <InlineMath math="\hat{f}(x) = f_i(x)" /> と定める。鎖であるから <InlineMath math="f_i" /> の値は互いに矛盾せず、<InlineMath math="\hat{f}" /> は well-defined な選択関数であり、<InlineMath math="(\hat{S}, \hat{f})" /> は鎖の上界である。</p>
                 <p className="mt-2">ツォルンの補題より極大元 <InlineMath math="(M, \Phi)" /> が存在する。<InlineMath math="M \ne \Lambda" /> とすると、<InlineMath math="\alpha \in \Lambda \setminus M" /> をとり、<InlineMath math="A_\alpha \ne \emptyset" /> より <InlineMath math="a \in A_\alpha" /> を1つ選んで <InlineMath math="\Phi" /> を <InlineMath math="M \cup \{\alpha\}" /> に <InlineMath math="\alpha \mapsto a" /> で延長できる。これは <InlineMath math="(M, \Phi)" /> の極大性に反する。したがって <InlineMath math="M = \Lambda" /> であり、<InlineMath math="\Phi" /> が求める選択関数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -138,6 +148,11 @@ export default function ZornsLemma() {
                     まさに「魔法」のような強力さと、一抹の不透明さを併せ持つ道具なのです。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ツォルンの補題」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「整列定理」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.2 のまとめ">

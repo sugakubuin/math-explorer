@@ -294,6 +294,29 @@ export function Fig5_4_1() {
     );
 }
 
+export function Fig6_2_1() {
+    return (
+        <svg viewBox="0 0 520 260" className="w-full max-w-[520px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="平均値の定理：両端を結ぶ弦と平行な接線をもつ点 c が存在する">
+            <line x1="30" y1="225" x2="500" y2="225" strokeWidth="1.2" className="stroke-slate-400 dark:stroke-slate-500" />
+            <path d="M 50.0 206.4 L 52.3 205.1 L 54.5 203.7 L 56.8 202.4 L 59.0 201.1 L 61.3 199.7 L 63.5 198.4 L 65.8 197.1 L 68.1 195.8 L 70.3 194.4 L 72.6 193.1 L 74.8 191.8 L 77.1 190.5 L 79.3 189.2 L 81.6 187.9 L 83.9 186.6 L 86.1 185.2 L 88.4 184.0 L 90.6 182.7 L 92.9 181.4 L 95.2 180.1 L 97.4 178.8 L 99.7 177.5 L 101.9 176.3 L 104.2 175.0 L 106.4 173.7 L 108.7 172.5 L 111.0 171.3 L 113.2 170.0 L 115.5 168.8 L 117.7 167.6 L 120.0 166.4 L 122.2 165.1 L 124.5 163.9 L 126.8 162.8 L 129.0 161.6 L 131.3 160.4 L 133.5 159.2 L 135.8 158.1 L 138.0 156.9 L 140.3 155.8 L 142.6 154.7 L 144.8 153.6 L 147.1 152.4 L 149.3 151.3 L 151.6 150.3 L 153.8 149.2 L 156.1 148.1 L 158.4 147.1 L 160.6 146.0 L 162.9 145.0 L 165.1 144.0 L 167.4 143.0 L 169.6 142.0 L 171.9 141.0 L 174.2 140.0 L 176.4 139.1 L 178.7 138.1 L 180.9 137.2 L 183.2 136.3 L 185.5 135.3 L 187.7 134.5 L 190.0 133.6 L 192.2 132.7 L 194.5 131.9 L 196.7 131.0 L 199.0 130.2 L 201.3 129.4 L 203.5 128.6 L 205.8 127.8 L 208.0 127.0 L 210.3 126.3 L 212.5 125.5 L 214.8 124.8 L 217.1 124.1 L 219.3 123.4 L 221.6 122.7 L 223.8 122.1 L 226.1 121.4 L 228.3 120.8 L 230.6 120.2 L 232.9 119.6 L 235.1 119.0 L 237.4 118.4 L 239.6 117.9 L 241.9 117.3 L 244.1 116.8 L 246.4 116.3 L 248.7 115.8 L 250.9 115.3 L 253.2 114.9 L 255.4 114.4 L 257.7 114.0 L 259.9 113.6 L 262.2 113.2 L 264.5 112.8 L 266.7 112.4 L 269.0 112.1 L 271.2 111.7 L 273.5 111.4 L 275.8 111.1 L 278.0 110.8 L 280.3 110.6 L 282.5 110.3 L 284.8 110.1 L 287.0 109.9 L 289.3 109.7 L 291.6 109.5 L 293.8 109.3 L 296.1 109.2 L 298.3 109.0 L 300.6 108.9 L 302.8 108.8 L 305.1 108.7 L 307.4 108.6 L 309.6 108.6 L 311.9 108.5 L 314.1 108.5 L 316.4 108.5 L 318.6 108.5 L 320.9 108.5 L 323.2 108.5 L 325.4 108.6 L 327.7 108.6 L 329.9 108.7 L 332.2 108.8 L 334.4 108.9 L 336.7 109.0 L 339.0 109.1 L 341.2 109.3 L 343.5 109.4 L 345.7 109.6 L 348.0 109.8 L 350.2 110.0 L 352.5 110.2 L 354.8 110.5 L 357.0 110.7 L 359.3 111.0 L 361.5 111.2 L 363.8 111.5 L 366.0 111.8 L 368.3 112.1 L 370.6 112.4 L 372.8 112.8 L 375.1 113.1 L 377.3 113.5 L 379.6 113.8 L 381.9 114.2 L 384.1 114.6 L 386.4 115.0 L 388.6 115.4 L 390.9 115.8 L 393.1 116.3 L 395.4 116.7 L 397.7 117.1 L 399.9 117.6 L 402.2 118.1 L 404.4 118.6 L 406.7 119.1 L 408.9 119.6 L 411.2 120.1 L 413.5 120.6 L 415.7 121.1 L 418.0 121.6 L 420.2 122.2 L 422.5 122.7 L 424.7 123.3 L 427.0 123.9 L 429.3 124.4 L 431.5 125.0 L 433.8 125.6 L 436.0 126.2 L 438.3 126.8 L 440.5 127.4 L 442.8 128.0 L 445.1 128.6 L 447.3 129.2 L 449.6 129.8 L 451.8 130.5 L 454.1 131.1 L 456.4 131.7 L 458.6 132.4 L 460.9 133.0 L 463.1 133.7 L 465.4 134.3 L 467.6 135.0 L 469.9 135.6 L 472.2 136.3 L 474.4 136.9 L 476.7 137.6 L 478.9 138.3 L 481.2 138.9 L 483.4 139.6 L 485.7 140.3 L 488.0 140.9 L 490.2 141.6 L 492.5 142.3 L 494.7 142.9 L 497.0 143.6 L 499.2 144.3 L 501.5 144.9" strokeWidth="2" fill="none" className="stroke-slate-700 dark:stroke-slate-200" />
+            <line x1="81.5" y1="187.9" x2="459.5" y2="132.6" strokeWidth="1.6" strokeDasharray="6 4" className="stroke-blue-600 dark:stroke-blue-400" />
+            <line x1="144.3" y1="130.3" x2="396.3" y2="93.4" strokeWidth="1.8" className="stroke-red-600 dark:stroke-red-400" />
+            <line x1="81.5" y1="187.9" x2="81.5" y2="225" strokeWidth="1" strokeDasharray="3 3" className="stroke-slate-400 dark:stroke-slate-500" />
+            <circle cx="81.5" cy="187.9" r="4" className="fill-blue-600 dark:fill-blue-400" />
+            <text x="81.5" y="245" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-slate-700 dark:fill-slate-200">a</text>
+            <line x1="459.5" y1="132.6" x2="459.5" y2="225" strokeWidth="1" strokeDasharray="3 3" className="stroke-slate-400 dark:stroke-slate-500" />
+            <circle cx="459.5" cy="132.6" r="4" className="fill-blue-600 dark:fill-blue-400" />
+            <text x="459.5" y="245" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-slate-700 dark:fill-slate-200">b</text>
+            <line x1="270.3" y1="111.9" x2="270.3" y2="225" strokeWidth="1" strokeDasharray="3 3" className="stroke-slate-400 dark:stroke-slate-500" />
+            <circle cx="270.3" cy="111.9" r="4" className="fill-red-600 dark:fill-red-400" />
+            <text x="270.3" y="245" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-slate-700 dark:fill-slate-200">c</text>
+            <text x="263.0" y="178.6" fontSize="13" textAnchor="start" fontFamily="serif" className="fill-blue-600 dark:fill-blue-400">弦の傾き (f(b) − f(a))/(b − a)</text>
+            <text x="270.3" y="93.9" fontSize="13" textAnchor="middle" fontFamily="serif" className="fill-red-600 dark:fill-red-400">傾き f′(c) の接線（弦と平行）</text>
+            <text x="136.5" y="145.7" fontSize="14" textAnchor="end" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">y = f(x)</text>
+        </svg>
+    );
+}
+
 export function Fig7_1_1() {
     return (
         <svg viewBox="0 0 460 280" className="w-full max-w-[460px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="各点収束：f_n(x) = xⁿ は、[0, 1] 上で段差のある関数に近づく">

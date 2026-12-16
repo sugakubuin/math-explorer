@@ -55,7 +55,7 @@ export default function AttachingCellsAndCWComplexes() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="U" /> の商写像による逆像は <InlineMath math="X \sqcup (D^n \setminus \{0\})" /> で、これは <InlineMath math="X \sqcup D^n" /> の開集合であるから、<InlineMath math="U" /> は <InlineMath math="Y" /> の開集合である。</p>
-                <BlockMath math="\begin{aligned} H(x, t) &= x \ (x \in X), \ H(u, t) &= (1 - t)u + t\,\frac{u}{|u|} \ (u \in D^n \setminus \{0\}) \end{aligned}" />
+                <BlockMath math="\begin{aligned} H(x, t) &= x \ (x \in X), \\ H(u, t) &= (1 - t)u + t\,\frac{u}{|u|} \ (u \in D^n \setminus \{0\}) \end{aligned}" />
                 <p>とおく。<InlineMath math="|u| = 1" /> のとき <InlineMath math="H(u, t) = u" /> であるから、<InlineMath math="H" /> は貼り合わせの同一視と両立して <InlineMath math="U \times I" /> 上の写像を定める。<InlineMath math="I" /> は局所コンパクトハウスドルフ空間であるから、商写像と恒等写像の積も商写像で、<InlineMath math="H" /> は連続である。<InlineMath math="H(\cdot, 0) = \mathrm{id}" />、<InlineMath math="H(\cdot, 1)" /> の像は <InlineMath math="X" />（<InlineMath math="u/|u| \in S^{n-1}" /> は <InlineMath math="\varphi(u/|u|) \in X" /> と同一視される）、<InlineMath math="H(x, t) = x" /> であるから、<InlineMath math="H" /> は変形レトラクションである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -129,6 +129,11 @@ export default function AttachingCellsAndCWComplexes() {
             <ContentBox type="remark" title="CW 複体の位置づけ">
                 <p>CW 複体は、現代の位相幾何学で最も基本的な空間のクラスです。多様体の多くは CW 複体とホモトピー同値で、基本群は、2 次元以下の胞体だけで決まります（3 次元以上の胞体は基本群を変えません。§5.2 を参照）。また、CW 複体では、ホモロジー群や高次ホモトピー群の計算が、胞体の個数と接着の様子から系統的にできます（代数的トポロジー）。なお、胞体が無限個ある場合は、位相の入れ方（弱位相）に注意が必要で、ここでは有限個の場合に限定しました。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「胞体の接着」を学びました。大切な点を次に整理します。次の第5章では「曲面の基本群」を学びます。
+            </p>
 
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

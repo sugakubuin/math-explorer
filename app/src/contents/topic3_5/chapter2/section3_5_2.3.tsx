@@ -115,6 +115,11 @@ export default function FundamentalMatricesAndGeneralSolutions() {
                 <p><InlineMath math="n" /> 階方程式 <InlineMath math="y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = 0" /> を <InlineMath math="x = (y, y', \ldots, y^{(n-1)})^T" /> で連立系に直すと、<InlineMath math="n" /> 個の解から作った基本行列の行列式はロンスキアンそのものです（微分方程式の基礎理論）。係数行列のトレースは <InlineMath math="-a_{n-1}" /> なので、リウヴィルの公式は <InlineMath math="W(t) = W(0)e^{-a_{n-1}t}" /> を与えます。幾何的には、<InlineMath math="\det X" /> は解ベクトルが張る平行体の符号付き体積であり、その変化率が <InlineMath math="\mathrm{tr}A" /> であることを表しています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「基本行列と一般解」の内容を、次にまとめます。続く §2.4 では「非斉次連立ODEの解法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="X' = AX" /> を満たし行列式が 0 にならない行列を基本行列といい、その列は線形独立な解である。</li>

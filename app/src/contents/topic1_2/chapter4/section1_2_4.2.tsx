@@ -17,16 +17,28 @@ export default function ConvergenceTests() {
             ────────────────────────────── */}
             <h2 className="text-2xl font-bold mt-8 mb-6">正項級数の収束判定（比較判定法）</h2>
 
-            <p>
-                各項がすべて <InlineMath math="0" /> 以上の級数を<strong>正項級数</strong>といいます（<InlineMath math="a_n \ge 0" />）。
-                正項級数の場合、部分和 <InlineMath math="S_n" /> は単調増加になるので、「上に有界かどうか」だけで収束が判定できます。
+            <p className="leading-relaxed">
+                まず、項がすべて <InlineMath math="0" /> 以上の級数を考えます。このとき部分和は減ることがないので、扱いがやさしくなります。
             </p>
 
-            <p className="leading-relaxed">部分和が単調に増える数列は、上に有界であれば必ず収束します。これは、第1章で学んだ数列の性質です。したがって、正項級数では、和がいくらになるかを知らなくても、部分和が無限に大きくならないことを示せば、収束が分かります。</p>
+            <ContentBox type="definition" title="Definition 4.2-1 （正項級数）">
+                <p>
+                    すべての <InlineMath math="n" /> について <InlineMath math="a_n \geq 0" /> である級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty a_n" /> を<strong>正項級数</strong>（せいこうきゅうすう）という。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 4.2-1 （正項級数の例）">
+                <p>
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n}" />、<InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{2^n}" />、<InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{2^n}{n!}" /> は正項級数である。
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}" /> は負の項を含むので、正項級数ではない。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">正項級数の部分和 <InlineMath math="S_n" /> は <InlineMath math="S_{n+1} = S_n + a_{n+1} \geq S_n" /> をみたすので、単調増加です。単調増加で上に有界な数列は必ず収束します（Theorem 1.2-2）。したがって、正項級数では、和がいくらになるかを知らなくても、部分和が無限に大きくならないことを示せば、収束が分かります。</p>
 
             <ContentBox type="theorem" title="Theorem 4.2-1 （比較判定法 / Comparison test）">
                 <p>
-                    2つの正項級数 <InlineMath math="\displaystyle \sum a_n" /> と <InlineMath math="\displaystyle \sum b_n" /> について、常にある番号以降で <InlineMath math="0 \le a_n \le b_n" /> が成り立つとする。
+                    2つの正項級数 <InlineMath math="\displaystyle \sum a_n" /> と <InlineMath math="\displaystyle \sum b_n" /> について、ある番号 <InlineMath math="N" /> 以降のすべての <InlineMath math="n" /> で <InlineMath math="0 \le a_n \le b_n" /> が成り立つとする。
                 </p>
                 <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>大きい方 <InlineMath math="\displaystyle \sum b_n" /> が<strong>収束する</strong>ならば、小さい方 <InlineMath math="\displaystyle \sum a_n" /> も<strong>収束する</strong>。</li>
@@ -34,30 +46,59 @@ export default function ConvergenceTests() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （比較判定法の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="\sum b_n" /> が収束してその和が <InlineMath math="M" /> だとします。
-                    <InlineMath math="a_n \le b_n" /> より、<InlineMath math="\sum a_n" /> の部分和も常に <InlineMath math="M" /> 以下となります（上に有界）。
-                    正項級数の部分和は単調増加数列であり、「上に有界な単調増加数列は必ず収束する」という実数の性質（実数の連続性公理）より、小級数 <InlineMath math="\sum a_n" /> の収束が保証されます。
+                    <InlineMath math="\sum b_n" /> が収束し、その和を <InlineMath math="M" /> とする。<InlineMath math="b_n \geq 0" /> なので、<InlineMath math="\sum b_n" /> の部分和はどれも <InlineMath math="M" /> 以下である。
+                    <InlineMath math="n \geq N" /> では <InlineMath math="a_n \le b_n" /> なので、<InlineMath math="n \geq N" /> のとき
                 </p>
-                <p>後半は前半の対偶に相当します。</p>
+                <BlockMath math="\sum_{k=1}^n a_k \leq \sum_{k=1}^{N-1} a_k + \sum_{k=N}^n b_k \leq \sum_{k=1}^{N-1} a_k + M" />
+                <p>
+                    となり、<InlineMath math="\sum a_n" /> の部分和は上に有界である。正項級数の部分和は単調増加なので、Theorem 1.2-2 より収束する。
+                </p>
+                <p>後半は前半の対偶である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="有名な比較対象：調和級数と p-級数">
-                <ul className="list-disc pl-5 space-y-3">
-                    <li>
-                        <strong>調和級数：</strong> <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \dots" /> は <strong><InlineMath math="\infty" /> に発散する</strong>。<br />
-                        （<InlineMath math="\frac{1}{n} \to 0" /> になるのに和は無限大になる代表例です）
-                    </li>
-                    <li>
-                        <strong>p-級数：</strong> <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n^p}" /> は、
-                        <InlineMath math="p > 1" /> のとき<strong>収束</strong>し、<InlineMath math="p \le 1" /> のとき<strong>発散</strong>する。
-                    </li>
-                </ul>
-                <p className="mt-2 text-sm">これらを基準 <InlineMath math="b_n" /> として他の級数を比較します。</p>
+            <p className="leading-relaxed">比較判定法を使うには、収束・発散がわかっている比べる相手が必要です。等比級数のほかに、次の級数がよく使われます。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-1 （調和級数と p 級数）">
+                <p>
+                    (1) <strong>調和級数</strong>（ちょうわきゅうすう）<InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \cdots" /> は発散する（部分和が限りなく大きくなる）。
+                </p>
+                <p>
+                    (2) 実数 <InlineMath math="p" /> に対し、<strong><InlineMath math="p" /> 級数</strong> <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n^p}" /> は、次のようになる。
+                </p>
+                <BlockMath math="\begin{aligned} &p > 1 \text{ のとき収束}, \\ &p \le 1 \text{ のとき発散} \end{aligned}" />
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    (1) 項を <InlineMath math="1" /> 個、<InlineMath math="1" /> 個、<InlineMath math="2" /> 個、<InlineMath math="4" /> 個、… とまとめると、<InlineMath math="2^{k-1}" /> 個の項からなる組 <InlineMath math="\frac{1}{2^{k-1}+1} + \cdots + \frac{1}{2^k}" /> の各項は <InlineMath math="1/2^k" /> 以上なので、組の和は <InlineMath math="1/2" /> 以上である。よって
+                </p>
+                <BlockMath math="S_{2^m} \geq 1 + \frac{m}{2}" />
+                <p>であり、部分和は限りなく大きくなる。</p>
+                <p>
+                    (2) <InlineMath math="p \leq 1" /> のときは <InlineMath math="1/n^p \geq 1/n" /> なので、(1) と比較判定法より発散する。
+                    <InlineMath math="p > 1" /> のとき、<InlineMath math="n \geq 2" /> と <InlineMath math="n - 1 \leq x \leq n" /> に対し <InlineMath math="1/n^p \leq 1/x^p" /> なので、Proposition 3.2-2 より <InlineMath math="\displaystyle \frac{1}{n^p} \leq \int_{n-1}^n \frac{dx}{x^p}" /> である。これを足すと
+                </p>
+                <BlockMath math="\begin{aligned} S_n &\leq 1 + \int_1^n \frac{dx}{x^p} = 1 + \frac{1 - n^{1-p}}{p - 1} \\ &< 1 + \frac{1}{p - 1} \end{aligned}" />
+                <p>となり、部分和は上に有界である。正項級数なので収束する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">調和級数は、項が <InlineMath math="0" /> に近づくのに発散する代表例です。これらを比べる相手にして、他の級数の収束を判定してみます。</p>
+
+            <ContentBox type="example" title="Example 4.2-2 （比較判定法の利用）">
+                <p>
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{n^2 + n + 1}" /> は、<InlineMath math="\dfrac{1}{n^2 + n + 1} \leq \dfrac{1}{n^2}" /> であり、<InlineMath math="\displaystyle \sum \frac{1}{n^2}" /> が収束する（<InlineMath math="p = 2" />）ので、収束する。
+                </p>
+                <p>
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{1}{\sqrt{n}}" /> は、<InlineMath math="\dfrac{1}{\sqrt{n}} \geq \dfrac{1}{n}" /> であり、調和級数が発散するので、発散する。
+                </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -86,19 +127,28 @@ export default function ConvergenceTests() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （比判定法の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="n" /> が十分大きいとき、隣り合う項の比がほぼ <InlineMath math="L" /> で一定になることを意味します。
-                    すなわち、十分大きな <InlineMath math="N" /> 以降の項は、公比 <InlineMath math="L" /> の等比級数 <InlineMath math="\sum L^n" /> のように振る舞います。
-                    等比級数は公比が <InlineMath math="1" /> より小さければ収束し、大きければ発散するため（Theorem 4.1-2）、
-                    比較判定法より元の級数の収束・発散も一致します。
+                    <InlineMath math="L < 1" /> のとき、<InlineMath math="L < r < 1" /> となる <InlineMath math="r" /> を1つとる。比 <InlineMath math="a_{n+1}/a_n" /> は <InlineMath math="L" /> に近づくので、ある番号 <InlineMath math="N" /> 以降は <InlineMath math="a_{n+1}/a_n < r" /> となる。これを繰り返し使うと、<InlineMath math="n \geq N" /> で
+                </p>
+                <BlockMath math="a_n \leq a_N r^{n - N}" />
+                <p>
+                    である。右辺を項とする級数は公比 <InlineMath math="r" /> の等比級数で収束する（Theorem 4.1-2）ので、比較判定法（Theorem 4.2-1）より元の級数も収束する。
+                </p>
+                <p>
+                    <InlineMath math="L > 1" /> のとき、ある番号 <InlineMath math="N" /> 以降は <InlineMath math="a_{n+1}/a_n > 1" />、つまり <InlineMath math="a_{n+1} > a_n" /> となる。よって <InlineMath math="n \geq N" /> で <InlineMath math="a_n \geq a_N > 0" /> であり、<InlineMath math="a_n" /> は <InlineMath math="0" /> に近づかない。Theorem 4.1-1 より級数は発散する。
+                </p>
+                <p>
+                    <InlineMath math="L = 1" /> のときは、<InlineMath math="\sum 1/n" />（発散）と <InlineMath math="\sum 1/n^2" />（収束）がどちらも <InlineMath math="L = 1" /> となるので、判定できない。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="example" title="Example 4.2-1 （比判定法の適用）">
+            <p className="leading-relaxed">比判定法を、階乗を含む級数に使ってみます。</p>
+
+            <ContentBox type="example" title="Example 4.2-3 （比判定法の適用）">
                 <p>
                     無限級数 <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{2^n}{n!}" /> の収束を調べよ。
                 </p>
@@ -125,8 +175,33 @@ export default function ConvergenceTests() {
                     <li><InlineMath math="L > 1" /> ならば、級数は<strong>発散する</strong>。</li>
                     <li><InlineMath math="L = 1" /> のときは、<strong>判定不能</strong>である。</li>
                 </ul>
-                <p className="mt-2 text-sm text-slate-500">
-                    ※ 証明の概略は比判定法と同様で、<InlineMath math="n" /> が大きいときに <InlineMath math="a_n \approx L^n" /> と等比数列に見立てるアイデアです。
+            </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="L < 1" /> のとき、<InlineMath math="L < r < 1" /> となる <InlineMath math="r" /> をとると、ある番号 <InlineMath math="N" /> 以降は <InlineMath math="\sqrt[n]{a_n} < r" />、すなわち <InlineMath math="a_n < r^n" /> となる。公比 <InlineMath math="r" /> の等比級数と比較して（Theorem 4.2-1）、級数は収束する。
+                </p>
+                <p>
+                    <InlineMath math="L > 1" /> のとき、ある番号以降は <InlineMath math="\sqrt[n]{a_n} > 1" />、すなわち <InlineMath math="a_n > 1" /> となり、<InlineMath math="a_n" /> は <InlineMath math="0" /> に近づかない。Theorem 4.1-1 より発散する。
+                </p>
+                <p>
+                    <InlineMath math="L = 1" /> のときは、<InlineMath math="\sum 1/n" />（発散）と <InlineMath math="\sum 1/n^2" />（収束）がどちらも <InlineMath math="L = 1" /> となるので、判定できない。
+                    実際、<InlineMath math="\sqrt[n]{n} = e^{(\log n)/n}" /> であり、ロピタルの定理（Theorem 2.6-1）より <InlineMath math="\displaystyle \lim_{x \to \infty} \frac{\log x}{x} = \lim_{x \to \infty} \frac{1/x}{1} = 0" /> なので <InlineMath math="\sqrt[n]{n} \to 1" />、<InlineMath math="\sqrt[n]{n^2} = (\sqrt[n]{n})^2 \to 1" /> である。
+                </p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">根判定法は、項全体が <InlineMath math="n" /> 乗の形をしているときに便利です。</p>
+
+            <ContentBox type="example" title="Example 4.2-4 （根判定法の適用）">
+                <p>
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \left( \frac{n + 1}{3n} \right)^n" /> について、
+                </p>
+                <BlockMath math="\sqrt[n]{a_n} = \frac{n + 1}{3n} = \frac{1}{3}\left(1 + \frac{1}{n}\right) \to \frac{1}{3}" />
+                <p>
+                    である。<InlineMath math="L = 1/3 < 1" /> なので、根判定法により収束する。
                 </p>
             </ContentBox>
 
@@ -158,29 +233,33 @@ export default function ConvergenceTests() {
                 </ol>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （ライプニッツの定理の概略）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    偶数番目の部分和 <InlineMath math="S_{2m}" /> と奇数番目の部分和 <InlineMath math="S_{2m+1}" /> を分けて考えます。
+                    偶数番目の部分和 <InlineMath math="S_{2m}" /> と奇数番目の部分和 <InlineMath math="S_{2m+1}" /> を分けて考える。
                 </p>
-                <BlockMath math="S_{2m} = (a_1 - a_2) + (a_3 - a_4) + \dots + (a_{2m-1} - a_{2m})" />
+                <BlockMath math="\begin{aligned} S_{2m} &= (a_1 - a_2) + (a_3 - a_4) \\ &\quad + \dots + (a_{2m-1} - a_{2m}) \end{aligned}" />
                 <p>
-                    条件1よりカッコ内はすべて <InlineMath math="\ge 0" /> なので、数列 <InlineMath math="\{S_{2m}\}" /> は単調増加です。しかも <InlineMath math="S_{2m} \le a_1" /> なので上に有界であり、ある値 <InlineMath math="S" /> に収束します。
+                    条件1よりかっこ内はすべて <InlineMath math="0" /> 以上なので、<InlineMath math="\{S_{2m}\}" /> は単調増加である。また
+                </p>
+                <BlockMath math="\begin{aligned} S_{2m} &= a_1 - (a_2 - a_3) - \cdots \\ &\quad - (a_{2m-2} - a_{2m-1}) - a_{2m} \end{aligned}" />
+                <p>
+                    と書くとかっこ内も <InlineMath math="a_{2m}" /> も <InlineMath math="0" /> 以上なので、<InlineMath math="S_{2m} \le a_1" /> である。上に有界な単調増加数列なので、<InlineMath math="S_{2m}" /> はある値 <InlineMath math="S" /> に収束する（Theorem 1.2-2）。
                 </p>
                 <p>
-                    一方、<InlineMath math="S_{2m+1} = S_{2m} + a_{2m+1}" /> ですが、極限をとると条件2より <InlineMath math="a_{2m+1} \to 0" /> なので、
+                    一方、<InlineMath math="S_{2m+1} = S_{2m} + a_{2m+1}" /> であり、条件2より <InlineMath math="a_{2m+1} \to 0" /> なので、
                 </p>
                 <BlockMath math="\lim_{m \to \infty} S_{2m+1} = \lim_{m \to \infty} S_{2m} + 0 = S" />
-                <p>となり、偶数項部分和も奇数項部分和も同じ <InlineMath math="S" /> に収束するため、級数全体が収束します。</p>
+                <p>となる。偶数番目と奇数番目の部分和がともに <InlineMath math="S" /> に収束するので、<InlineMath math="S_n \to S" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">この2種類の収束は、区別する価値があります。絶対収束する級数は、項の順序を入れ替えても和が変わりませんが、条件収束する級数では、入れ替えによって和が変わることがあります。前者はここでは証明しません。後者は、このあと具体例で確かめます。</p>
+            <p className="leading-relaxed">ライプニッツの定理により、交代調和級数 <InlineMath math="\displaystyle 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots" /> は収束します。一方で、各項の絶対値をとった級数は調和級数であり、発散します。このように、正負の打ち消し合いに頼って収束しているかどうかで、収束を2種類に分けます。</p>
 
-            <ContentBox type="definition" title="Definition 4.2-1 （絶対収束と条件収束）">
+            <ContentBox type="definition" title="Definition 4.2-2 （絶対収束と条件収束）">
                 <p>
-                    一般の級数 <InlineMath math="\displaystyle \sum a_n" /> に対して、各項の「絶対値」を取った正項級数 <InlineMath math="\displaystyle \sum |a_n|" /> を考えます。
+                    一般の級数 <InlineMath math="\displaystyle \sum a_n" /> に対して、各項の絶対値をとった正項級数 <InlineMath math="\displaystyle \sum |a_n|" /> を考える。
                 </p>
                 <ul className="list-disc pl-5 mt-2 space-y-2">
                     <li>
@@ -193,24 +272,33 @@ export default function ConvergenceTests() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proposition" title="Proposition 4.2-1 （絶対収束は収束を含意する）">
+            <ContentBox type="example" title="Example 4.2-5 （絶対収束と条件収束の例）">
+                <p>
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2}" /> は、絶対値の級数 <InlineMath math="\displaystyle \sum \frac{1}{n^2}" /> が収束するので、絶対収束する。
+                    <InlineMath math="\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}" /> は、上で見たように収束するが絶対値の級数が発散するので、条件収束する。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">定義では、絶対収束する級数がそもそも収束することを前提にしていません。実際には、絶対収束すれば必ず収束します。</p>
+
+            <ContentBox type="proposition" title="Proposition 4.2-2 （絶対収束は収束を含意する）">
                 <p>
                     級数 <InlineMath math="\displaystyle \sum a_n" /> が<strong>絶対収束</strong>するならば、元の級数 <InlineMath math="\displaystyle \sum a_n" /> も（通常の意味で）<strong>収束する</strong>。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （絶対収束なら収束）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    不等式 <InlineMath math="0 \le a_n + |a_n| \le 2|a_n|" /> を考えます。<br />
-                    仮定より <InlineMath math="\sum |a_n|" /> が収束するため、定数倍の <InlineMath math="\sum 2|a_n|" /> も収束します。
-                    比較判定法（Theorem 4.2-1）より、小さい方の正項級数 <InlineMath math="\sum (a_n + |a_n|)" /> も収束することになります。
+                    <InlineMath math="0 \le a_n + |a_n| \le 2|a_n|" /> である。
+                    仮定より <InlineMath math="\sum |a_n|" /> が収束するので、<InlineMath math="\sum 2|a_n|" /> も収束する（部分和が2倍になるだけである）。
+                    比較判定法（Theorem 4.2-1）より、正項級数 <InlineMath math="\sum (a_n + |a_n|)" /> も収束する。
                 </p>
                 <p>
-                    元の級数 <InlineMath math="\sum a_n" /> は、収束する2つの級数の差として
+                    元の級数の部分和は
                 </p>
-                <BlockMath math="\sum a_n = \sum (a_n + |a_n|) - \sum |a_n|" />
+                <BlockMath math="\sum_{k=1}^n a_k = \sum_{k=1}^n (a_k + |a_k|) - \sum_{k=1}^n |a_k|" />
                 <p>
-                    と書けるため、それぞれの極限が存在することから全体の極限も存在し、収束することが示されました。
+                    と、収束する2つの数列の差に書けるので、収束する。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -219,7 +307,7 @@ export default function ConvergenceTests() {
 
             <p className="leading-relaxed">有限個の和では、足す順序を変えても結果は同じです。しかし、無限級数の和は部分和の極限なので、順序を変えると部分和の列そのものが別のものになります。交代調和級数の項を、正の項を1つ、負の項を2つの順に並べ替えてみます。</p>
 
-            <ContentBox type="example" title="Example 4.2-2 （項の入れ替えで和が変わる級数）">
+            <ContentBox type="example" title="Example 4.2-6 （項の入れ替えで和が変わる級数）">
                 <p>交代調和級数</p>
                 <BlockMath math="S = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots" />
                 <p className="mt-2">は、ライプニッツの定理（Theorem 4.2-4）より収束し、調和級数は発散するので、条件収束する。2項ずつまとめると各組は正で、最初の組は <InlineMath math="\frac{1}{2}" /> だから、<InlineMath math="S \geq \frac{1}{2} > 0" /> である。</p>
@@ -232,18 +320,28 @@ export default function ConvergenceTests() {
                 <p className="mt-2">となる。<InlineMath math="T_{3N+1}" /> と <InlineMath math="T_{3N+2}" /> は、<InlineMath math="T_{3N}" /> との差が <InlineMath math="0" /> に収束するので、同じ極限をもつ。よって、並べ替えた級数の和は <InlineMath math="\frac{S}{2}" /> であり、<InlineMath math="S > 0" /> なので、もとの和 <InlineMath math="S" /> とは異なる。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">足している数の集まりはまったく同じなのに、和は半分になりました。並べ替えた級数では、負の項を正の項の2倍の速さで使っているためです。条件収束する級数の和は、項の集まりだけでは決まらず、足す順序を含めて決まる値だということになります。</p>
+            <p className="leading-relaxed">足している数の集まりはまったく同じなのに、和は半分になりました。並べ替えた級数では、負の項を正の項の2倍の速さで使っているためです。条件収束する級数の和は、項の集まりだけでは決まらず、足す順序を含めて決まる値だということになります。一方、絶対収束する級数は、どのように並べ替えても和が変わらないことが知られています（実解析で扱います）。</p>
+
+            <ContentBox type="remark" title="判定法の使い分け">
+                <p>
+                    級数の収束を調べるときは、まず項が <InlineMath math="0" /> に近づくかを確かめます（近づかなければ発散です）。
+                    次に、階乗や <InlineMath math="r^n" /> を含む項には比判定法、項全体が <InlineMath math="n" /> 乗の形なら根判定法、分数式の項には <InlineMath math="p" /> 級数との比較判定法が向いています。
+                    符号が交互に変わる級数は、絶対収束するかを先に調べ、しなければライプニッツの定理を試します。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>正項級数の収束判定は、大きな収束級数や小さな発散級数と比べる<strong>比較判定法</strong>が基本（Theorem 4.2-1）。</li>
+                    <li>正項級数の収束判定は、大きな収束級数や小さな発散級数と比べる<strong>比較判定法</strong>が基本（Theorem 4.2-1）。比べる相手には等比級数や <InlineMath math="p" /> 級数を使う。</li>
                     <li>部分和を取らずに式の形から収束を判定できる強力な道具が、<strong>ダランベールの比判定法</strong>や<strong>コーシーの根判定法</strong>（<InlineMath math="L<1" />なら収束）。</li>
                     <li>符号が交互に変わる交代級数は、<InlineMath math="a_n \searrow 0" /> ならば収束する（<strong>ライプニッツの定理</strong>）。</li>
-                    <li>絶対値をとって作った級数が収束することを<strong>絶対収束</strong>といい、絶対収束する級数は元の状態でも必ず収束する（Proposition 4.2-1）。</li>
-                    <li>条件収束する級数は、項の順序を入れ替えると和が変わることがある（Example 4.2-2）。</li>
+                    <li>絶対値をとって作った級数が収束することを<strong>絶対収束</strong>といい、絶対収束する級数は元の状態でも必ず収束する（Proposition 4.2-2）。</li>
+                    <li>条件収束する級数は、項の順序を入れ替えると和が変わることがある（Example 4.2-6）。</li>
                 </ul>
             </ContentBox>
         </section>

@@ -52,7 +52,7 @@ export default function AzumaAndMcDiarmid() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.4-2 (経験分布の最大誤差)">
-                <p>標本 <InlineMath math="x_1, \ldots, x_n" /> の経験分布関数を <InlineMath math="F_n" /> とし、<InlineMath math="f = \sup_t |F_n(t) - F(t)|" /> とする。1つの標本を変えると、各 <InlineMath math="t" /> で <InlineMath math="F_n(t)" /> の変化は <InlineMath math="1/n" /> 以下である。よって <InlineMath math="f" /> は <InlineMath math="c_i = 1/n" /> の有界差分性をもつ。</p>
+                <p>標本 <InlineMath math="x_1, \ldots, x_n" /> の経験分布関数を <InlineMath math="F_n" /> とし、<InlineMath math="\displaystyle f = \sup_t |F_n(t) - F(t)|" /> とする。1つの標本を変えると、各 <InlineMath math="t" /> で <InlineMath math="F_n(t)" /> の変化は <InlineMath math="1/n" /> 以下である。よって <InlineMath math="f" /> は <InlineMath math="c_i = 1/n" /> の有界差分性をもつ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">有界差分性があれば、ドゥーブのマルチンゲールの増分の幅が抑えられます。これが次の定理です。</p>
@@ -80,8 +80,8 @@ export default function AzumaAndMcDiarmid() {
 
             <p className="leading-relaxed">定理を使うと、期待値を計算できなくても、値が期待値の近くにあることがわかります。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.4-1 (経験分布の一様誤差)">
-                <p>経験分布関数の最大誤差 <InlineMath math="D_n = \sup_t |F_n(t) - F(t)|" /> について、次が成り立つ。</p>
+            <ContentBox type="corollary" title="Corollary 4.4-1 (経験分布の一様誤差)">
+                <p>経験分布関数の最大誤差 <InlineMath math="\displaystyle D_n = \sup_t |F_n(t) - F(t)|" /> について、次が成り立つ。</p>
                 <BlockMath math="P(D_n - E D_n \geq \varepsilon) \leq e^{-2 n \varepsilon^2}" />
             </ContentBox>
 

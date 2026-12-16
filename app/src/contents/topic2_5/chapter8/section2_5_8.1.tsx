@@ -43,7 +43,7 @@ export default function ConnectednessDefinition() {
                     <li><InlineMath math="U \cup V = X" />, <InlineMath math="U \cap V = \emptyset" /> であり、ともに空でない。</li>
                 </ul>
                 <p className="mt-2 text-slate-600 dark:text-slate-400">
-                    このように、集合が物理的に離れている場合、それらを「開集合」という枠組みで互いに干渉することなく分離できるため、非連結となります。
+                    このように、集合が物理的に離れている場合、それらを「開集合」という枠組みで互いに干渉することなく分離できるため、非連結となる。
                 </p>
             </ContentBox>
 
@@ -146,6 +146,11 @@ export default function ConnectednessDefinition() {
                     有理数全体 <InlineMath math="\mathbb{Q}" /> が非連結であるのは、そこに「無理数という穴」があいているからだと解釈できます。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「連結空間の定義と例」の内容を、次にまとめます。続く §8.2 では「連続写像と連結性」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">

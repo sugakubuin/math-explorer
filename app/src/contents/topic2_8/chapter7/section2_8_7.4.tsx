@@ -134,6 +134,11 @@ export default function SmallGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「小さな群の例（<InlineMath math="Q_8" />・<InlineMath math="V_4" />）」を学びました。大切な点を次に整理します。続く §7.5 では「行列群」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>クラインの四元群 <InlineMath math="V_4" /> は <InlineMath math="\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" /> と同型な群であり、位数 <InlineMath math="4" /> の群は <InlineMath math="\mathbb{Z}/4\mathbb{Z}" /> か <InlineMath math="V_4" /> のどちらかと同型である。</li>

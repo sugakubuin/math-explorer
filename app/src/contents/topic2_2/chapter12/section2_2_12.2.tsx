@@ -147,6 +147,11 @@ export default function Section2_2_12_2() {
                 <p><InlineMath math="\boldsymbol{F} = (P, Q)" /> が <InlineMath math="C^1" /> 級で <InlineMath math="f" /> のポテンシャルをもつならば、<InlineMath math="P = f_x" />、<InlineMath math="Q = f_y" /> であり、<InlineMath math="f" /> が <InlineMath math="C^2" /> 級であれば偏微分の順序が交換できて <InlineMath math="Q_x = f_{yx} = f_{xy} = P_y" /> が成り立ちます。逆に、領域 <InlineMath math="D" /> が単連結であれば、<InlineMath math="Q_x = P_y" /> ならば <InlineMath math="\boldsymbol{F}" /> は保存力場になります。これは、グリーンの定理（Theorem 12.4-1）から閉曲線に沿った線積分が <InlineMath math="0" /> になることが従うためで、ベクトル解析で一般化されます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ベクトル場の線積分（仕事）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §12.3 では「スカラー場・ベクトル場の面積分」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§12.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

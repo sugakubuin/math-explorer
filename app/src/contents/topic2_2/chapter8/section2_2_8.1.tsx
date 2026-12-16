@@ -159,6 +159,11 @@ export default function Section2_2_8_1() {
                 <p>陰関数定理は、あくまで点 <InlineMath math="(a,b)" /> の近傍での局所的な主張です。定義域を広げて、大域的に <InlineMath math="y" /> を <InlineMath math="x" /> の関数として表せるとは限りません（円の例で、全体では <InlineMath math="y" /> が1価の関数になりません）。また、条件 <InlineMath math="F_y(a,b) \neq 0" /> は十分条件であって、必要条件ではありません。たとえば <InlineMath math="F(x,y) = x - y^3" /> は <InlineMath math="F_y(0,0) = 0" /> ですが、<InlineMath math="y = \sqrt[3]{x}" /> という陰関数が存在します。ただしこの関数は <InlineMath math="x = 0" /> で微分可能ではなく、定理の結論の「<InlineMath math="C^1" /> 級」が成り立たなくなります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「1変数版の陰関数定理」の内容を、次にまとめます。続く §8.2 では「多変数版の陰関数定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -44,7 +44,7 @@ export default function MatrixOperations() {
                     </li>
                 </ol>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    ※ 和と差は、2つの行列の型（サイズ）が同じでなければ定義されません。
+                    ※ 和と差は、2つの行列の型（サイズ）が同じでなければ定義されない。
                 </p>
             </ContentBox>
 
@@ -98,29 +98,9 @@ export default function MatrixOperations() {
                 </p>
             </ContentBox>
 
-            <ContentBox type="note" title="Important （積が定義される条件）">
-                <p>
-                    行列の積 <InlineMath math="AB" /> が定義されるためには、
-                    <strong>「<InlineMath math="A" /> の列数」と「<InlineMath math="B" /> の行数」が一致していなければならない</strong>。
-                </p>
-                <div className="flex justify-center items-center gap-4 my-4 font-mono text-lg">
-                    <div className="border border-slate-300 rounded px-2 py-1 bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
-                        <InlineMath math="l \times \mathbf{m}" />
-                    </div>
-                    <span className="text-slate-400">×</span>
-                    <div className="border border-slate-300 rounded px-2 py-1 bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
-                        <InlineMath math="\mathbf{m} \times n" />
-                    </div>
-                    <span>→</span>
-                    <div className="border border-blue-300 rounded px-2 py-1 bg-blue-50 dark:bg-blue-900/30 dark:border-blue-700">
-                        <InlineMath math="l \times n" />
-                    </div>
-                </div>
-            </ContentBox>
-
             {/* Example 2.2-2 */}
             <ContentBox type="example" title="Example 2.2-2">
-                <p>次の等式を計算せよ。</p>
+                <p>次の積を計算せよ。</p>
                 <BlockMath math="\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix}" />
                 <p className="font-bold mt-4">解．</p>
                 <BlockMath math="
@@ -133,7 +113,31 @@ export default function MatrixOperations() {
                 " />
             </ContentBox>
 
-            <p className="leading-relaxed">積の計算では、左の行列の行と、右の行列の列を1組ずつ取り出して内積をとります。結果の行の数は左の行列から、列の数は右の行列から受け継がれます。この規則は一見不思議ですが、1次式の代入を繰り返したときの係数の現れ方を、そのまま写したものです。</p>
+            <p className="leading-relaxed">積の計算では、左の行列の行と、右の行列の列を1組ずつ取り出して内積をとります。結果の行の数は左の行列から、列の数は右の行列から受け継がれます。この規則は一見不思議ですが、1次式の代入を繰り返したときの係数の現れ方を、そのまま写したものです。行と列の内積をとるので、型には次の制約がつきます。</p>
+
+            <ContentBox type="remark" title="積が定義される条件">
+                <p>
+                    行列の積 <InlineMath math="AB" /> が定義されるためには、
+                    <strong>「<InlineMath math="A" /> の列数」と「<InlineMath math="B" /> の行数」が一致していなければなりません</strong>。
+                    内積をとる行ベクトルと列ベクトルの成分の個数が、そろっている必要があるからです。
+                </p>
+                <div className="flex justify-center items-center gap-4 my-4 font-mono text-lg">
+                    <div className="border border-slate-300 rounded px-2 py-1 bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
+                        <InlineMath math="(l \times \mathbf{m})" />
+                    </div>
+                    <InlineMath math="\cdot" />
+                    <div className="border border-slate-300 rounded px-2 py-1 bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
+                        <InlineMath math="(\mathbf{m} \times n)" />
+                    </div>
+                    <InlineMath math="\longrightarrow" />
+                    <div className="border border-blue-300 rounded px-2 py-1 bg-blue-50 dark:bg-blue-900/30 dark:border-blue-700">
+                        <InlineMath math="(l \times n)" />
+                    </div>
+                </div>
+                <p>
+                    たとえば <InlineMath math="2 \times 3" /> 行列と <InlineMath math="3 \times 4" /> 行列の積は <InlineMath math="2 \times 4" /> 行列になりますが、<InlineMath math="2 \times 3" /> 行列どうしの積は定義されません。
+                </p>
+            </ContentBox>
 
             <h3 className="text-xl font-bold mt-10 mb-4">積の性質と非可換性</h3>
 
@@ -142,6 +146,7 @@ export default function MatrixOperations() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 （積の性質）">
+                <p>以下の式に現れる和と積がすべて定義されるような型の行列 <InlineMath math="A, B, C" /> と、実数 <InlineMath math="k" /> に対して、次が成り立つ。</p>
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>結合法則</strong>: <InlineMath math="(AB)C = A(BC)" /></li>
                     <li><strong>分配法則</strong>: <InlineMath math="A(B+C) = AB + AC, \quad (A+B)C = AC + BC" /></li>
@@ -149,9 +154,20 @@ export default function MatrixOperations() {
                 </ul>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （分配法則の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="A(B+C) = AB + AC" /> を示す。
+                    どの等式も、両辺が同じ型であることは型の規則から従うので、<InlineMath math="(i, j)" /> 成分が等しいことを示せばよい。行列 <InlineMath math="X" /> の <InlineMath math="(i, j)" /> 成分を <InlineMath math="(X)_{ij}" /> と書く。
+                </p>
+                <p>
+                    <b>結合法則.</b> <InlineMath math="A" /> を <InlineMath math="l \times m" />、<InlineMath math="B" /> を <InlineMath math="m \times p" />、<InlineMath math="C" /> を <InlineMath math="p \times n" /> 行列とする。積の定義を2回使うと、
+                </p>
+                <BlockMath math="\begin{aligned} ((AB)C)_{ij} &= \sum_{s=1}^{p} (AB)_{is}\, c_{sj} \\ &= \sum_{s=1}^{p} \sum_{k=1}^{m} a_{ik} b_{ks} c_{sj}, \end{aligned}" />
+                <BlockMath math="\begin{aligned} (A(BC))_{ij} &= \sum_{k=1}^{m} a_{ik}\, (BC)_{kj} \\ &= \sum_{k=1}^{m} \sum_{s=1}^{p} a_{ik} b_{ks} c_{sj}. \end{aligned}" />
+                <p>
+                    どちらも、<InlineMath math="k = 1, \ldots, m" /> と <InlineMath math="s = 1, \ldots, p" /> のすべての組について <InlineMath math="a_{ik} b_{ks} c_{sj}" /> を足した有限和であり、足す順序が違うだけなので等しい。
+                </p>
+                <p>
+                    <b>分配法則.</b> まず <InlineMath math="A(B+C) = AB + AC" /> を示す。
                     <InlineMath math="A" /> を <InlineMath math="l \times m" />、<InlineMath math="B, C" /> を <InlineMath math="m \times n" /> 行列とする。
                 </p>
                 <p>
@@ -161,18 +177,33 @@ export default function MatrixOperations() {
                     となる。実数の分配法則より <InlineMath math="a_{ik}(b_{kj} + c_{kj}) = a_{ik}b_{kj} + a_{ik}c_{kj}" /> なので
                     <BlockMath math="\begin{aligned} d_{ij} &= \sum_{k=1}^m (a_{ik}b_{kj} + a_{ik}c_{kj}) \\ &= \sum_{k=1}^m a_{ik}b_{kj} + \sum_{k=1}^m a_{ik}c_{kj} \end{aligned}" />
                     これは <InlineMath math="AB" /> の <InlineMath math="(i, j)" /> 成分と <InlineMath math="AC" /> の <InlineMath math="(i, j)" /> 成分の和に等しい。
-                    すなわち <InlineMath math="A(B+C) = AB + AC" /> が成り立つ。（結合法則も同様に成分計算で示せるが、計算が長くなるため省略する）
+                    すなわち <InlineMath math="A(B+C) = AB + AC" /> が成り立つ。
+                    <InlineMath math="(A+B)C = AC + BC" /> も、<InlineMath math="(a_{ik} + b_{ik})c_{kj} = a_{ik}c_{kj} + b_{ik}c_{kj}" /> を足し合わせれば同様に得られる。
+                </p>
+                <p>
+                    <b>スカラー倍との関係.</b> 3つの行列の <InlineMath math="(i, j)" /> 成分は、それぞれ
+                </p>
+                <BlockMath math="\sum_{t} (k a_{it}) b_{tj}, \quad \sum_{t} a_{it} (k b_{tj}), \quad k \sum_{t} a_{it} b_{tj}" />
+                <p>
+                    であり（和の添字は実数 <InlineMath math="k" /> と区別するため <InlineMath math="t" /> とした）、実数の計算法則によりすべて等しい。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <ContentBox type="remark" title="Caution （非可換性）">
+            <p className="leading-relaxed">
+                結合法則のおかげで、3つ以上の行列の積は括弧を省いて <InlineMath math="ABC" /> と書けます。ところが、数の計算で当たり前だった法則のうち、1つだけ成り立たないものがあります。
+            </p>
+
+            <ContentBox type="remark" title="積の非可換性">
                 <p>
-                    一般に、行列の積は<strong>交換法則が成り立たない</strong>。すなわち、
-                    <BlockMath math="AB \neq BA" />
-                    である場合が多い。そもそも <InlineMath math="AB" /> が定義されても <InlineMath math="BA" /> が定義されるとは限らない。
+                    一般に、行列の積には<strong>交換法則が成り立ちません</strong>。すなわち、
+                </p>
+                <BlockMath math="AB \neq BA" />
+                <p>
+                    となる場合が多くあります。そもそも <InlineMath math="AB" /> が定義されても <InlineMath math="BA" /> が定義されるとは限りません。
+                    たとえば <InlineMath math="A" /> が <InlineMath math="2 \times 3" />、<InlineMath math="B" /> が <InlineMath math="3 \times 1" /> 行列なら、<InlineMath math="AB" /> は定義されますが <InlineMath math="BA" /> は定義されません。
                 </p>
             </ContentBox>
 

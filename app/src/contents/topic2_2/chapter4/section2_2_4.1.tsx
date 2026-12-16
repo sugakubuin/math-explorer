@@ -199,6 +199,11 @@ export default function MultivariableLimitContinuity() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「多変数関数の極限と連続性」の内容を、次にまとめます。続く §4.2 では「偏微分と方向微分」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

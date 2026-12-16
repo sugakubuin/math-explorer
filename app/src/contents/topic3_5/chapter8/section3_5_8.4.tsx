@@ -110,6 +110,11 @@ export default function PoissonEquationAndFundamentalSolution() {
                 <p>重力や静電気力のように距離の 2 乗に反比例する力は、ポテンシャル <InlineMath math="u" /> の勾配で表され、<InlineMath math="u" /> は質量密度や電荷密度を右辺とするポアソン方程式を満たします。基本解はその点源の場合で、一般の分布によるポテンシャルは基本解の重ね合わせ <InlineMath math="\Phi * f" /> として統一的に書けます。この理論はポテンシャル論と呼ばれ、偏微分方程式論の源流の 1 つです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ポアソン方程式と基本解」について見てきました。最後に、要点をまとめておきます。次の §8.5 では「グリーン関数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>基本解 <InlineMath math="\Phi" /> は <InlineMath math="n = 2" /> で <InlineMath math="\frac{1}{2\pi}\log|x|" />、<InlineMath math="n \ge 3" /> で <InlineMath math="-|x|^{2-n}/((n - 2)\omega_n)" /> であり、球面を通る流束は 1 である。</li>

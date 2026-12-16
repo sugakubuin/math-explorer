@@ -65,7 +65,7 @@ export default function NormDefinitionAndExamples() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>正定値性と斉次性は定義から直ちに従う。<InlineMath math="p = \infty" /> の三角不等式は <InlineMath math="|x_n + y_n| \le \|x\|_\infty + \|y\|_\infty" /> の上限をとればよい。<InlineMath math="1 \le p < \infty" /> とする。<InlineMath math="\mathbb{K}^N" /> におけるミンコフスキーの不等式（3-3 測度論 Theorem 4.3-2 を <InlineMath math="\{1, \ldots, N\}" /> 上の個数測度に適用する）より、各 <InlineMath math="N" /> で</p>
+                <p>正定値性と斉次性は定義から直ちに従う。<InlineMath math="p = \infty" /> の三角不等式は <InlineMath math="|x_n + y_n| \le \|x\|_\infty + \|y\|_\infty" /> の上限をとればよい。<InlineMath math="1 \le p < \infty" /> とする。<InlineMath math="\mathbb{K}^N" /> におけるミンコフスキーの不等式（3-3 測度論 の Theorem 4.3-2 を <InlineMath math="\{1, \ldots, N\}" /> 上の個数測度に適用する）より、各 <InlineMath math="N" /> で</p>
                 <BlockMath math="\begin{aligned} &\Bigl(\sum_{n=1}^N |x_n + y_n|^p\Bigr)^{1/p} \\ &\quad \le \Bigl(\sum_{n=1}^N |x_n|^p\Bigr)^{1/p} + \Bigl(\sum_{n=1}^N |y_n|^p\Bigr)^{1/p} \\ &\quad \le \|x\|_p + \|y\|_p \end{aligned}" />
                 <p>が成り立つ。<InlineMath math="N \to \infty" /> とすると、<InlineMath math="x + y \in \ell^p" /> であり <InlineMath math="\|x + y\|_p \le \|x\|_p + \|y\|_p" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

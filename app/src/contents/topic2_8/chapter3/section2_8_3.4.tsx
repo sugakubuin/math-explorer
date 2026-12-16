@@ -127,6 +127,11 @@ export default function IndexOfSubgroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「指数」を学びました。大切な点を次に整理します。次の第4章では「正規部分群と商群」を学びます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="K \leq H \leq G" /> で指数が有限なら <InlineMath math="[G : K] = [G : H][H : K]" /> である。これは無限群でも成り立つ。</li>

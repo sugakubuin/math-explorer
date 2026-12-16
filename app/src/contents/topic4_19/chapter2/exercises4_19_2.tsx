@@ -44,7 +44,7 @@ export default function Exercises4_19_Chapter2() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="2" number={6}>
-                    <p>対称なランダムウォーク <InlineMath math="S_n" /> について、<InlineMath math="\max_{k \leq 100} |S_k| \geq 20" /> となる確率を上から評価せよ。</p>
+                    <p>対称なランダムウォーク <InlineMath math="S_n" /> について、<InlineMath math="\displaystyle \max_{k \leq 100} |S_k| \geq 20" /> となる確率を上から評価せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="S_k^2" /> は非負の劣マルチンゲールである。ドゥーブの最大不等式より</p>
                         <BlockMath math="P(\max_{k \leq 100} S_k^2 \geq 400) \leq \frac{E[S_{100}^2]}{400}" />
@@ -63,9 +63,9 @@ export default function Exercises4_19_Chapter2() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="2" number={8}>
-                    <p>非負の優マルチンゲール <InlineMath math="X_n" /> と <InlineMath math="\lambda > 0" /> について、<InlineMath math="\lambda P(\sup_n X_n \geq \lambda) \leq E[X_0]" /> を証明せよ。</p>
+                    <p>非負の優マルチンゲール <InlineMath math="X_n" /> と <InlineMath math="\lambda > 0" /> について、<InlineMath math="\displaystyle \lambda P(\sup_n X_n \geq \lambda) \leq E[X_0]" /> を証明せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\sigma" /> を <InlineMath math="X_n \geq \lambda" /> となる最初の時刻とし、<InlineMath math="\tau = \min(\sigma, N)" /> とする。<InlineMath math="-X" /> は劣マルチンゲールだから、任意抽出定理より <InlineMath math="E[X_\tau] \leq E[X_0]" /> である。<InlineMath math="\max_{n \leq N} X_n \geq \lambda" /> の上では <InlineMath math="X_\tau \geq \lambda" /> で、<InlineMath math="X" /> は非負だから</p>
+                        <p><InlineMath math="\sigma" /> を <InlineMath math="X_n \geq \lambda" /> となる最初の時刻とし、<InlineMath math="\tau = \min(\sigma, N)" /> とする。<InlineMath math="-X" /> は劣マルチンゲールだから、任意抽出定理より <InlineMath math="E[X_\tau] \leq E[X_0]" /> である。<InlineMath math="\displaystyle \max_{n \leq N} X_n \geq \lambda" /> の上では <InlineMath math="X_\tau \geq \lambda" /> で、<InlineMath math="X" /> は非負だから</p>
                         <BlockMath math="\lambda P(\max_{n \leq N} X_n \geq \lambda) \leq E[X_\tau] \leq E[X_0]" />
                         <p className="mt-2">となる。<InlineMath math="N \to \infty" /> とすると、左辺の事象は増加する。上限が <InlineMath math="\lambda" /> に等しく到達しない場合は、<InlineMath math="\lambda" /> より少し小さい値に上の不等式を使い、極限をとればよい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

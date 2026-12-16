@@ -107,6 +107,10 @@ export default function InterchangeOfIntegralAndLimit() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 11.1-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 11.1-3 (定理の適用)">
                 <p><InlineMath math="f_n(x) = \left(1 + \dfrac{x}{n}\right)^{-n-2}" /> は、各 <InlineMath math="[0, R]" /> 上で <InlineMath math="e^{-x}" /> に一様収束する（<InlineMath math="(n + 2)\ln(1 + x/n) = x + O(1/n)" /> が <InlineMath math="[0, R]" /> で一様）。二項展開により</p>
                 <BlockMath math="\left(1 + \dfrac{x}{n}\right)^{n+2} \ge \dbinom{n + 2}{3}\dfrac{x^3}{n^3} \ge \dfrac{x^3}{6}" />
@@ -115,8 +119,12 @@ export default function InterchangeOfIntegralAndLimit() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 11.1-4 (優関数が存在しない反例)">
-                <p><InlineMath math="f_n = \dfrac{1}{n}\mathbf{1}_{[0, n]}" />（<InlineMath math="[0, n]" /> で <InlineMath math="1/n" />、その外で <InlineMath math="0" />）は、各点で <InlineMath math="0" /> に収束し、<InlineMath math="\sup|f_n| = 1/n \to 0" /> であるから <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束する。しかし <InlineMath math="\displaystyle \int_0^{\infty}f_n = 1" /> であり、極限の積分 <InlineMath math="0" /> と一致しない。実際、<InlineMath math="|f_n| \le g" /> となる <InlineMath math="g" /> は <InlineMath math="g(x) \ge 1/\lceil x \rceil" /> をみたす必要があり、これは <InlineMath math="[0, \infty)" /> で可積分でない。一様収束だけでは、広義積分の極限と積分の交換は保証されない。</p>
+                <p>区間 <InlineMath math="I" /> に対し、<InlineMath math="I" /> 上で <InlineMath math="1" />、その外で <InlineMath math="0" /> をとる関数を <InlineMath math="\mathbf{1}_I" /> と書き、<InlineMath math="I" /> の指示関数という。<InlineMath math="f_n = \dfrac{1}{n}\mathbf{1}_{[0, n]}" />（<InlineMath math="[0, n]" /> で <InlineMath math="1/n" />、その外で <InlineMath math="0" />）は、各点で <InlineMath math="0" /> に収束し、<InlineMath math="\sup|f_n| = 1/n \to 0" /> であるから <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束する。しかし <InlineMath math="\displaystyle \int_0^{\infty}f_n = 1" /> であり、極限の積分 <InlineMath math="0" /> と一致しない。実際、<InlineMath math="|f_n| \le g" /> となる <InlineMath math="g" /> は <InlineMath math="x > 0" /> で <InlineMath math="g(x) \ge 1/\lceil x \rceil" />（<InlineMath math="\lceil x \rceil" /> は <InlineMath math="x" /> 以上の最小の整数で、天井関数という。<InlineMath math="n \ge x" /> をみたす最小の <InlineMath math="n" /> が <InlineMath math="\lceil x \rceil" /> である）をみたす必要があり、これは <InlineMath math="[0, \infty)" /> で可積分でない。一様収束だけでは、広義積分の極限と積分の交換は保証されない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「広義積分での積分順序交換（実解析の限界）」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="広義積分での積分順序交換（実解析の限界）">
                 <p>
@@ -131,6 +139,11 @@ export default function InterchangeOfIntegralAndLimit() {
                     ルベーグ積分論における「ルベーグの優収束定理」は、微積分学における極限操作の最終兵器として、のちの現代解析学を支える強力な定理となります。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「積分と極限の交換条件」について見てきました。最後に、要点をまとめておきます。次の §11.2 では「置換積分と変数変換の厳密な証明」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.1 のまとめ">

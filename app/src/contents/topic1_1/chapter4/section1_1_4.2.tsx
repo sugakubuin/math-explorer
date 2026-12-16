@@ -23,7 +23,7 @@ export default function Determinant3x3() {
             <h2 className="text-2xl font-bold mt-8 mb-6">3次行列式とサラスの方法</h2>
 
             {/* Definition 4.2-1 */}
-            <p className="leading-relaxed">平面では行列式が面積を表しました。空間では、3本のベクトルが作る平行六面体の体積に対応する量があるはずです。前章で学んだスカラー三重積を成分で書き下すと、6つの項の和と差が現れます。これを3次の行列式の定義とします。</p>
+            <p className="leading-relaxed">平面では行列式が面積を表しました。空間では、3本のベクトルが作る平行六面体の体積に対応する量があるはずです。第1章で学んだスカラー三重積を成分で書き下すと、6つの項の和と差が現れます。これを3次の行列式の定義とします。</p>
 
             <ContentBox type="definition" title="Definition 4.2-1 （3次の行列式）">
                 <p>
@@ -34,6 +34,10 @@ export default function Determinant3x3() {
                     この式は項数が6つあり複雑に見えるが、図形的な覚え方（<strong>サラスの方法</strong>）がある。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                6つの項を正しい符号で書き出すのが、この定義を使うときの難所です。そこで、行列の上に斜めの線を引いて覚える方法がよく使われます。
+            </p>
 
             <ContentBox type="remark" title="サラスの方法（Sarrus' rule）">
                 <p className="mb-4">
@@ -87,11 +91,11 @@ export default function Determinant3x3() {
 
             <p className="leading-relaxed">公式の形を丸暗記するより、各行と各列から1つずつ選ぶという規則を意識すると、書き漏らしに気づきやすくなります。</p>
 
-            <ContentBox type="note" title="Note">
+            <ContentBox type="remark" title="行どうしに一次関係があるときの行列式">
                 <p>
-                    この行列は、第2行から第1行を引くと <InlineMath math="(3, 3, 3)" />、第3行から第2行を引くと <InlineMath math="(3, 3, 3)" /> となり、
-                    行同士に従属関係がある（行ベクトルが平行である）ことがわかります。
-                    このような場合、行列式は必ず 0 になります。
+                    Example 4.2-1 の行列は、第2行から第1行を引いても、第3行から第2行を引いても <InlineMath math="(3, 3, 3)" /> になります。
+                    したがって（第1行）<InlineMath math="-\,2" />（第2行）<InlineMath math="+" />（第3行）<InlineMath math="= \mathbf{0}" /> となり、3つの行ベクトルは一次従属です。
+                    このように行どうしが一次従属なとき、行列式は必ず <InlineMath math="0" /> になります。その理由は、§4.5 で行列式の性質を調べると明らかになります。
                 </p>
             </ContentBox>
 
@@ -115,7 +119,6 @@ export default function Determinant3x3() {
                     &= 15
                     \end{aligned}
                 " />
-                <BlockMath math="|B| = 39 - 24 = 15" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

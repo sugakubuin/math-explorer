@@ -48,7 +48,7 @@ export default function MartingaleDefinition() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>凸関数は連続で、各有理点 <InlineMath math="q" /> で支持直線 <InlineMath math="\ell_q(x) = a_q x + b_q" /> をもち、<InlineMath math="\varphi(x) = \sup_q \ell_q(x)" /> である。<InlineMath math="\ell_q(X) \leq \varphi(X)" /> の条件付き期待値をとると、単調性と線形性より <InlineMath math="\ell_q(E[X \mid \mathcal{G}]) \leq E[\varphi(X) \mid \mathcal{G}]" /> がほとんど確実に成り立つ。<InlineMath math="q" /> は可算個だから、上限をとっても成り立つ。</p>
+                <p>凸関数は連続で、各有理点 <InlineMath math="q" /> で支持直線 <InlineMath math="\ell_q(x) = a_q x + b_q" /> をもち、<InlineMath math="\displaystyle \varphi(x) = \sup_q \ell_q(x)" /> である。<InlineMath math="\ell_q(X) \leq \varphi(X)" /> の条件付き期待値をとると、単調性と線形性より <InlineMath math="\ell_q(E[X \mid \mathcal{G}]) \leq E[\varphi(X) \mid \mathcal{G}]" /> がほとんど確実に成り立つ。<InlineMath math="q" /> は可算個だから、上限をとっても成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -56,7 +56,7 @@ export default function MartingaleDefinition() {
 
             <p className="leading-relaxed">不等式の形から、すぐに次の系が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.1-1 (凸関数による劣マルチンゲール)">
+            <ContentBox type="corollary" title="Corollary 2.1-1 (凸関数による劣マルチンゲール)">
                 <p><InlineMath math="M" /> がマルチンゲールで、<InlineMath math="\varphi" /> が凸関数、<InlineMath math="\varphi(M_t)" /> が可積分ならば、<InlineMath math="\varphi(M_t)" /> は劣マルチンゲールである。<InlineMath math="M" /> が劣マルチンゲールで <InlineMath math="\varphi" /> が単調非減少な凸関数の場合も同じである。</p>
             </ContentBox>
 

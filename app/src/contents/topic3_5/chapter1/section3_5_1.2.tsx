@@ -115,6 +115,11 @@ export default function RegularSingularPointsAndIndicialEquations() {
                 <p>フロベニウス級数 <InlineMath math="x^\rho\sum a_nx^n" />（<InlineMath math="a_0 \neq 0" />）は、<InlineMath math="x \to +0" /> で <InlineMath math="a_0x^\rho" /> のように振る舞います。指標が負なら解は原点で発散し、正なら 0 に近づきます。指標が整数でないとき <InlineMath math="x^\rho" /> は <InlineMath math="x < 0" /> に自然には延びないので、ここでは <InlineMath math="x > 0" /> で考えます。<InlineMath math="x < 0" /> では <InlineMath math="|x|^\rho" /> に置き換えれば同様に解が得られます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「確定特異点と指標方程式」を学びました。大切な点を次に整理します。続く §1.3 では「フロベニウス法の解法手順」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>通常点でない点を特異点といい、<InlineMath math="(x - x_0)p" /> と <InlineMath math="(x - x_0)^2q" /> が解析的なものを確定特異点という。</li>

@@ -66,7 +66,7 @@ export default function IntegralDependence() {
 
             <p className="leading-relaxed">この特徴づけから、整な元の和や積がまた整であることが、関係式を具体的に作らずに示せます。代数的な元の和と積が代数的であることを、次数の議論で示したのと同じ発想です。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.1-1 (整な元の全体)">
+            <ContentBox type="corollary" title="Corollary 2.1-1 (整な元の全体)">
                 <p>(1) <InlineMath math="x_1, \ldots, x_n \in B" /> が <InlineMath math="A" /> 上整ならば、<InlineMath math="A[x_1, \ldots, x_n]" /> は <InlineMath math="A" /> 上有限である。</p>
                 <p className="mt-2">(2) <InlineMath math="A" /> 上整な <InlineMath math="B" /> の元の全体は、<InlineMath math="A" /> を含む部分環である。</p>
             </ContentBox>

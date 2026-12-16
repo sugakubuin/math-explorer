@@ -105,7 +105,7 @@ export default function Section2_2_11_3() {
                 <p><InlineMath math="\boldsymbol{a} = (a_1, a_2, a_3)" />、<InlineMath math="\boldsymbol{b} = (b_1, b_2, b_3)" /> とすると、<InlineMath math="\boldsymbol{a} \times \boldsymbol{b}" /> の成分は <InlineMath math="a_ib_j - a_jb_i" />（<InlineMath math="i < j" />、符号を除く）であるから</p>
                 <BlockMath math="\|\boldsymbol{a} \times \boldsymbol{b}\|^2 = \sum_{i<j}(a_ib_j - a_jb_i)^2" />
                 <p className="mt-2">である。一方、右辺は</p>
-                <BlockMath math="\begin{aligned} \sum_{i,j}a_i^2b_j^2 - \sum_{i,j}a_ib_ia_jb_j &= \sum_{i \neq j}\big(a_i^2b_j^2 - a_ib_ia_jb_j\big) \\ &= \sum_{i<j}\big(a_i^2b_j^2 + a_j^2b_i^2 - 2a_ib_ia_jb_j\big) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\sum_{i,j}a_i^2b_j^2 - \sum_{i,j}a_ib_ia_jb_j \\ &= \sum_{i \neq j}\big(a_i^2b_j^2 - a_ib_ia_jb_j\big) \\ &= \sum_{i<j}\big(a_i^2b_j^2 + a_j^2b_i^2 - 2a_ib_ia_jb_j\big) \end{aligned}" />
                 <p className="mt-2">となる（<InlineMath math="i = j" /> の項は <InlineMath math="a_i^2b_i^2 - a_i^2b_i^2 = 0" /> で消える）。これは <InlineMath math="\displaystyle \sum_{i<j}(a_ib_j - a_jb_i)^2" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -149,6 +149,11 @@ export default function Section2_2_11_3() {
             <ContentBox type="remark" title="面積要素の幾何学的な根拠">
                 <p>パラメータ平面の微小な長方形 <InlineMath math="[u, u + \Delta u] \times [v, v + \Delta v]" /> は、<InlineMath math="\boldsymbol{r}" /> によって曲面上の微小な曲面片に写ります。十分小さければ、その曲面片は接ベクトル <InlineMath math="\boldsymbol{r}_u\Delta u" />、<InlineMath math="\boldsymbol{r}_v\Delta v" /> の張る平行四辺形で近似でき、その面積は <InlineMath math="\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,\Delta u\,\Delta v" /> です。これらを足し合わせた極限が曲面積の定義です。この量はパラメータの取り替えに依存しないことが、重積分の変数変換公式（Theorem 10.4-1）から従います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「パラメータ曲面と面積要素」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §11.4 では「曲線の曲率とフルネ＝セレ公式」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.3 のまとめ">

@@ -89,15 +89,15 @@ export default function MappingDefinitionsAndProperties() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
-                        <strong>値域（終域） <InlineMath math="B" /></strong>：写像を定める際に「出力先として用意した集合」全体。<InlineMath math="f" /> の定義の一部であり、<InlineMath math="f" /> の「宣言」に含まれる情報である。
+                        <strong>値域（終域） <InlineMath math="B" /></strong>：写像を定める際に「出力先として用意した集合」全体。<InlineMath math="f" /> の定義の一部であり、<InlineMath math="f" /> の「宣言」に含まれる情報です。
                     </li>
                     <li>
-                        <strong>像 <InlineMath math="f(A)" /></strong>：実際に <InlineMath math="f" /> によって送られた元が作る集合（以下の Definition 2.1-2 で定義）。一般に <InlineMath math="f(A) \subset B" /> であるが、<InlineMath math="f(A) = B" /> とは限らない。
+                        <strong>像 <InlineMath math="f(A)" /></strong>：実際に <InlineMath math="f" /> によって送られた元が作る集合（以下の Definition 2.1-2 で定義）。一般に <InlineMath math="f(A) \subset B" /> ですが、<InlineMath math="f(A) = B" /> とは限りません。
                     </li>
                 </ul>
                 <p className="mt-4">
-                    例えば <InlineMath math="f \colon \mathbb{R} \to \mathbb{R},\ f(x) = x^2" /> では、終域は <InlineMath math="\mathbb{R}" /> 全体だが、実際の像は <InlineMath math="f(\mathbb{R}) = [0, +\infty)" /> にすぎない（負の実数は <InlineMath math="f" /> の出力として現れない）。
-                    この2つを区別しないと、「全射」の定義（§2.2）で混乱が生じるので注意が必要である。
+                    例えば <InlineMath math="f \colon \mathbb{R} \to \mathbb{R},\ f(x) = x^2" /> では、終域は <InlineMath math="\mathbb{R}" /> 全体だが、実際の像は <InlineMath math="f(\mathbb{R}) = [0, +\infty)" /> にすぎません（負の実数は <InlineMath math="f" /> の出力として現れません）。
+                    この2つを区別しないと、「全射」の定義（§2.2）で混乱が生じるので注意してください。
                 </p>
             </ContentBox>
 
@@ -289,32 +289,61 @@ export default function MappingDefinitionsAndProperties() {
                 </p>
             </ContentBox>
 
+            <p className="mt-4">
+                Example 2.1-4 の <InlineMath math="h" /> は、<InlineMath math="f" /> の対応則はそのままにして、定義域だけを小さくしたものです。このように定義域を部分集合に取り替える操作には名前が付いていて、後の章や他の分野でも繰り返し使います。
+            </p>
+
+            <ContentBox type="definition" title="Definition 2.1-5 (写像の制限)">
+                <p>
+                    写像 <InlineMath math="f \colon A \to B" /> と部分集合 <InlineMath math="S \subset A" /> に対して、
+                </p>
+                <BlockMath math="f|_S \colon S \to B, \qquad f|_S(s) = f(s)" />
+                <p>
+                    で定まる写像 <InlineMath math="f|_S" /> を、<InlineMath math="f" /> の <InlineMath math="S" /> への<strong>制限（Restriction）</strong>という。<InlineMath math="f|_S" /> は「<InlineMath math="f" /> の <InlineMath math="S" /> への制限」と読み、<InlineMath math="f|S" /> や <InlineMath math="f\restriction_S" /> とも書く。包含写像 <InlineMath math="\iota \colon S \to A" />（Definition 2.1-3）を用いれば、すべての <InlineMath math="s \in S" /> に対して <InlineMath math="f|_S(s) = f(\iota(s))" /> と書ける（§2.3 の合成写像の記号では <InlineMath math="f|_S = f \circ \iota" />）。逆に、<InlineMath math="g = f|_S" /> となるとき、<InlineMath math="f" /> を <InlineMath math="g" /> の <InlineMath math="A" /> への<strong>拡張（Extension）</strong>という。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 2.1-5 (制限の例)">
+                <p>
+                    <InlineMath math="f \colon \mathbb{R} \to \mathbb{R},\ f(x) = x^2" /> とする。<InlineMath math="S = [0, +\infty)" /> とすると、<InlineMath math="f|_S" /> は Example 2.1-4 の <InlineMath math="h" /> と定義域・値域・対応則がすべて一致するので、<InlineMath math="f|_S = h" /> である。また <InlineMath math="S' = \{-1, 1\}" /> とすると、
+                </p>
+                <BlockMath math="f|_{S'}(-1) = f|_{S'}(1) = 1" />
+                <p>
+                    であり、<InlineMath math="f|_{S'}" /> は定値写像（Definition 2.1-3）になる。<InlineMath math="f" /> 自身は定値写像ではないので、制限によって写像の性質が変わることがわかる。
+                </p>
+            </ContentBox>
+
             <p>
                 写像は、文脈によって「関数」「変換」「作用素」などと呼ばれることもあります。呼び名の違いを、次の備考で整理しておきます。
             </p>
 
             <ContentBox type="remark" title="写像・関数・変換・作用素という用語について">
                 <p>
-                    「写像（Map）」「関数（Function）」「変換（Transformation）」「作用素（Operator）」はいずれも定義上ほぼ同じ概念だが、分野や文脈によって使い分けられることが多い。
+                    「写像（Map）」「関数（Function）」「変換（Transformation）」「作用素（Operator）」はいずれも定義上ほぼ同じ概念ですが、分野や文脈によって使い分けられることが多いです。
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4 ml-4">
                     <li>
-                        <strong>関数</strong>：定義域・値域が <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{C}" /> などの数の集合である場合に多く使われる（解析学）。
+                        <strong>関数</strong>：定義域・値域が <InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{C}" /> などの数の集合である場合に多く使われます（解析学）。
                     </li>
                     <li>
-                        <strong>写像</strong>：定義域・値域が一般の集合である場合の標準的な呼称（集合論・代数学・位相空間論）。
+                        <strong>写像</strong>：定義域・値域が一般の集合である場合の標準的な呼び方です（集合論・代数学・位相空間論）。
                     </li>
                     <li>
-                        <strong>変換</strong>：定義域と値域が同じ集合の場合（例：線形変換 <InlineMath math="T \colon V \to V" />）に好んで使われる（線形代数学）。
+                        <strong>変換</strong>：定義域と値域が同じ集合の場合（例：線形変換 <InlineMath math="T \colon V \to V" />）に好んで使われます（線形代数学）。
                     </li>
                     <li>
-                        <strong>作用素</strong>：関数空間や無限次元空間の間の写像を指すことが多い（関数解析）。
+                        <strong>作用素</strong>：関数空間や無限次元空間の間の写像を指すことが多いです（関数解析）。
                     </li>
                 </ul>
                 <p className="mt-4">
-                    本テキストでは、一般的な文脈では「写像」を使い、実数値・複素数値の対応については「関数」という言葉も自然に用いる。
+                    本テキストでは、一般的な文脈では「写像」を使い、実数値・複素数値の対応については「関数」という言葉も自然に用います。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「写像の定義と基本性質」を学びました。大切な点を次に整理します。続く §2.2 では「全射・単射・全単射の定義と判定」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
@@ -330,6 +359,9 @@ export default function MappingDefinitionsAndProperties() {
                     </li>
                     <li>
                         2つの写像が等しいとは、定義域・値域（終域）・対応則の3つがすべて一致することである。対応則だけが同じでも、定義域や値域が異なれば別の写像とみなされる。
+                    </li>
+                    <li>
+                        定義域を部分集合 <InlineMath math="S" /> に取り替えた写像 <InlineMath math="f|_S" /> を、<InlineMath math="f" /> の <InlineMath math="S" /> への制限という。
                     </li>
                 </ul>
             </ContentBox>

@@ -92,10 +92,17 @@ export default function MatrixFunctions() {
 
 
             <ContentBox type="remark" title="行列関数と線形微分方程式">
-                <p>スカラー関数の恒等式は行列関数に引き継がれる。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\displaystyle \sum_iP_i=I" /> により <InlineMath math="\displaystyle \sin^2A+\cos^2A=\sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i=I" /> が従う。また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を通じて線形微分方程式系の解が表される。詳細は微分方程式で扱う。</p>
+                <p>スカラー関数の恒等式は、行列関数にも引き継がれます。例えば <InlineMath math="\sin^2x+\cos^2x=1" /> から、Proposition 13.3-1 と <InlineMath math="\displaystyle \sum_iP_i=I" /> により、次が従います。</p>
+                <BlockMath math="\begin{aligned} \sin^2A+\cos^2A &= \sum_i(\sin^2\lambda_i+\cos^2\lambda_i)P_i \\ &= I \end{aligned}" />
+                <p>また、<InlineMath math="\sin A" />、<InlineMath math="\cos A" /> や <InlineMath math="e^{tA}" /> を使うと、線形微分方程式系の解を表せます。詳しくは微分方程式で扱います。</p>
             </ContentBox>
 
 
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「行列関数の定義と計算」について見てきました。最後に、要点をまとめておきます。次の §13.4 では「正定値行列と行列の平方根」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§13.3 のまとめ">

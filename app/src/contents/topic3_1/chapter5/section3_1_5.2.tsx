@@ -52,7 +52,7 @@ export default function SurfaceAreaElement() {
                 <p>連鎖律より <InlineMath math="\tilde{\mathbf{r}}_s = u_s\mathbf{r}_u + v_s\mathbf{r}_v" />、<InlineMath math="\tilde{\mathbf{r}}_t = u_t\mathbf{r}_u + v_t\mathbf{r}_v" /> である。外積の双線形性と <InlineMath math="\mathbf{r}_u \times \mathbf{r}_u = \mathbf{r}_v \times \mathbf{r}_v = \mathbf{0}" />、<InlineMath math="\mathbf{r}_v \times \mathbf{r}_u = -\mathbf{r}_u \times \mathbf{r}_v" /> より</p>
                 <BlockMath math="\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t = (u_s v_t - v_s u_t)\,\mathbf{r}_u \times \mathbf{r}_v = (\det J)\,\mathbf{r}_u \times \mathbf{r}_v" />
                 <p className="mt-2">である。よって <InlineMath math="|\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t| = |\det J|\,|\mathbf{r}_u \times \mathbf{r}_v| \circ \Phi" /> であり、重積分の変数変換公式（微分積分学）より</p>
-                <BlockMath math="\begin{aligned} \iint_{D'} |\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t|\,ds\,dt &= \iint_{D'} |\mathbf{r}_u \times \mathbf{r}_v|(\Phi(s, t))\,|\det J|\,ds\,dt \\ &= \iint_D |\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\iint_{D'} |\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t|\,ds\,dt \\ &\quad = \iint_{D'} |\mathbf{r}_u \times \mathbf{r}_v|(\Phi(s, t))\,|\det J|\,ds\,dt \\ &\quad = \iint_D |\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

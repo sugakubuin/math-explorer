@@ -80,6 +80,11 @@ export default function VariationalProblemsOfMultipleVariables() {
                 <p>境界値 <InlineMath math="g" /> をもつ調和関数は、ディリクレ積分の最小点として得られる、という主張を<b>ディリクレ原理</b>といいます。リーマンは 1851 年の学位論文で、ディリクレ積分は 0 以上なので最小点が存在するのは明らかだとみなし、この原理を複素関数論の基礎に使いました。しかしワイエルシュトラスは 1870 年に、下限が最小値として達成されない汎関数の例を示し、この推論を批判しました。ヒルベルトは 1900 年に、適切な条件のもとで最小点が実際に存在することを証明し、ディリクレ原理を正当化しました。この問題意識は、§8.3 の弱定式化と、関数空間を使う現代の直接法につながっています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「多変数の変分問題」の内容を、次にまとめます。続く §8.2 では「多変数オイラー＝ラグランジュ方程式」に進みます。
+            </p>
+
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>多重積分汎関数は <InlineMath math="\displaystyle J[u] = \int_\Omega F(x, u, \nabla u)\,dx" /> の形で、ディリクレ積分や面積汎関数を含む。</li>

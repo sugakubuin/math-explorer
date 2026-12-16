@@ -132,6 +132,11 @@ export default function TopologyExamples() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「位相の具体例」を学びました。大切な点を次に整理します。続く §1.3 では「開基の定義と開基の条件」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

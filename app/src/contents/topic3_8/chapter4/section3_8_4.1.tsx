@@ -132,6 +132,11 @@ export default function DirectProductDecomposition() {
                 <p>有限アーベル群は、素数冪位数の巡回群 <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> の直積に分解され、現れる因子は並べ方を除いて一意的です。Example 4.1-4 (1) より <InlineMath math="\mathbb{Z}/p^k\mathbb{Z}" /> は直既約なので、これは有限アーベル群の直既約分解を与えます。たとえば位数 8 のアーベル群は <InlineMath math="\mathbb{Z}/8\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/2\mathbb{Z})^3" /> の 3 種類です。この定理は単項イデアル整域上の加群の構造定理の特別な場合として、環論で証明します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「直積と直積分解」の内容を、次にまとめます。続く §4.2 では「半直積」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>外部直積 <InlineMath math="H \times K" /> では、<InlineMath math="H \times \{e\}" /> と <InlineMath math="\{e\} \times K" /> が正規部分群で、元の位数は成分の位数の最小公倍数である。</li>

@@ -53,7 +53,7 @@ export default function KillingFields() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">キリング方程式</h2>
-            <p className="leading-relaxed">4-6 多様体論の Theorem 5.4-2 は、共変テンソルのリー微分を、ベクトル場の括弧積で書いた公式でした。これを計量に適用します。</p>
+            <p className="leading-relaxed">4-6 多様体論 の Theorem 5.4-2 は、共変テンソルのリー微分を、ベクトル場の括弧積で書いた公式でした。これを計量に適用します。</p>
 
             <ContentBox type="proposition" title="Proposition 1.4-2 (キリング方程式)">
                 <p>局所座標で <InlineMath math="X = X^k\partial_k" /> とする。<InlineMath math="\mathcal{L}_Xg" /> の成分は次で与えられる。</p>
@@ -62,7 +62,7 @@ export default function KillingFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>4-6 多様体論の Theorem 5.4-2 より、<InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X(g(Y,Z)) - g([X,Y],Z) - g(Y,[X,Z])" /> である。<InlineMath math="Y = \partial_i" />、<InlineMath math="Z = \partial_j" /> を代入する。<InlineMath math="[X,\partial_i]f = X(\partial_if) - \partial_i(Xf) = -(\partial_iX^k)\partial_kf" /> なので <InlineMath math="[X,\partial_i] = -(\partial_iX^k)\partial_k" /> である。よって</p>
+                <p>4-6 多様体論 の Theorem 5.4-2 より、<InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X(g(Y,Z)) - g([X,Y],Z) - g(Y,[X,Z])" /> である。<InlineMath math="Y = \partial_i" />、<InlineMath math="Z = \partial_j" /> を代入する。<InlineMath math="[X,\partial_i]f = X(\partial_if) - \partial_i(Xf) = -(\partial_iX^k)\partial_kf" /> なので <InlineMath math="[X,\partial_i] = -(\partial_iX^k)\partial_k" /> である。よって</p>
                 <BlockMath math="(\mathcal{L}_Xg)_{ij} = X^k\partial_kg_{ij} + (\partial_iX^k)g_{kj} + (\partial_jX^k)g_{ik}" />
                 <p>を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -96,10 +96,10 @@ export default function KillingFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>4-6 多様体論の Theorem 5.4-2 より、<InlineMath math="X" /> がキリング場であることは、任意のベクトル場 <InlineMath math="A,B" /> に対して次が成り立つことと同値である。</p>
+                <p>4-6 多様体論 の Theorem 5.4-2 より、<InlineMath math="X" /> がキリング場であることは、任意のベクトル場 <InlineMath math="A,B" /> に対して次が成り立つことと同値である。</p>
                 <BlockMath math="X\,g(A,B) = g([X,A],B) + g(A,[X,B])" />
                 <p><InlineMath math="Z = [X,Y]" /> とおく。<InlineMath math="Z\,g(A,B) = X(Y\,g(A,B)) - Y(X\,g(A,B))" /> に、<InlineMath math="X" /> と <InlineMath math="Y" /> の条件を2回ずつ使って展開する。</p>
-                <BlockMath math="\begin{aligned} X(Y\,g(A,B)) &= g([X,[Y,A]],B) + g([Y,A],[X,B]) \\ &\quad + g([X,A],[Y,B]) + g(A,[X,[Y,B]]) \end{aligned}" />
+                <BlockMath math="\begin{aligned} X(Y\,g(A,B)) &= g([X,[Y,A]],B) \\ &\quad + g([Y,A],[X,B]) \\ &\quad + g([X,A],[Y,B]) \\ &\quad + g(A,[X,[Y,B]]) \end{aligned}" />
                 <p><InlineMath math="Y(X\,g(A,B))" /> は <InlineMath math="X" /> と <InlineMath math="Y" /> を入れ替えた式である。引くと、<InlineMath math="g([Y,A],[X,B])" /> と <InlineMath math="g([X,A],[Y,B])" /> の項は打ち消し合う。残りにヤコビ恒等式 <InlineMath math="[X,[Y,A]] - [Y,[X,A]] = [[X,Y],A]" /> を使うと</p>
                 <BlockMath math="Z\,g(A,B) = g([Z,A],B) + g(A,[Z,B])" />
                 <p>を得る。</p>
@@ -110,7 +110,7 @@ export default function KillingFields() {
             <p className="leading-relaxed">この結果により、キリング場の全体はリー代数として扱えます。</p>
 
             <ContentBox type="definition" title="Definition 1.4-2 (キリング場のリー代数)">
-                <p><InlineMath math="(M,g)" /> のキリング場全体の集合を、リー括弧積とともに考えたものを、<b>キリング場のリー代数（Lie algebra of Killing fields）</b>といい、<InlineMath math="\mathfrak{kill}(M,g)" /> と書く。これは実線形空間で、括弧積は双線形、反対称で、ヤコビ恒等式（4-6 の Proposition 4.4-2）を満たす。</p>
+                <p><InlineMath math="(M,g)" /> のキリング場全体の集合を、リー括弧積とともに考えたものを、<b>キリング場のリー代数（Lie algebra of Killing fields）</b>といい、<InlineMath math="\mathfrak{kill}(M,g)" /> と書く。これは実線形空間で、括弧積は双線形、反対称で、ヤコビ恒等式（4-6 多様体論 の Proposition 4.4-2）を満たす。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.4-5 (平面のキリング場)">
@@ -120,7 +120,7 @@ export default function KillingFields() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.4-6 (球面のキリング場)">
-                <p><InlineMath math="A" /> を <InlineMath math="(n+1)" /> 次の歪対称行列とし、<InlineMath math="\mathbb{R}^{n+1}" /> 上のベクトル場 <InlineMath math="X_A(x) = Ax" /> を考える。<InlineMath math="\langle Ax,x\rangle = 0" /> なので、<InlineMath math="X_A" /> は <InlineMath math="S^n" /> に接する。フローは <InlineMath math="x \mapsto e^{tA}x" /> で、<InlineMath math="e^{tA} \in O(n+1)" /> である。Example 1.3-5 と Proposition 1.4-1 より、<InlineMath math="X_A|_{S^n}" /> は <InlineMath math="S^n" /> のキリング場である。</p>
+                <p><InlineMath math="A" /> を <InlineMath math="(n+1)" /> 次の歪対称（わいたいしょう）行列とし、<InlineMath math="\mathbb{R}^{n+1}" /> 上のベクトル場 <InlineMath math="X_A(x) = Ax" /> を考える。<InlineMath math="\langle Ax,x\rangle = 0" /> なので、<InlineMath math="X_A" /> は <InlineMath math="S^n" /> に接する。フローは <InlineMath math="x \mapsto e^{tA}x" /> で、<InlineMath math="e^{tA} \in O(n+1)" /> である。Example 1.3-5 と Proposition 1.4-1 より、<InlineMath math="X_A|_{S^n}" /> は <InlineMath math="S^n" /> のキリング場である。</p>
                 <p>成分で書くと <InlineMath math="X_A = \sum A_{ij}x^j\partial_i" /> で、<InlineMath math="x^i\partial_j - x^j\partial_i" /> が基底になる。直接計算すると <InlineMath math="[X_A,X_B] = X_{BA-AB}" /> となり、これらは <InlineMath math="n(n+1)/2" /> 次元のリー代数をなす。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、キリング場と保存量の関係に触れておきます。</p>

@@ -57,7 +57,7 @@ export default function LossRisk() {
 
             <p className="leading-relaxed">この定理により、複雑に見える最小化が、1変数の最小化になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.2-1 (代表的な損失のベイズ推定量)">
+            <ContentBox type="corollary" title="Corollary 4.2-1 (代表的な損失のベイズ推定量)">
                 <p>事後分布について、次が成り立つ。</p>
                 <ul className="list-disc list-inside space-y-1">
                     <li>2乗損失 <InlineMath math="(\theta - a)^2" /> では、2次モーメントが有限ならば事後平均がベイズ推定量である。</li>

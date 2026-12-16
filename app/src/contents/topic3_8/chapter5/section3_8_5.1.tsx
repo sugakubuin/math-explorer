@@ -130,6 +130,11 @@ export default function FreeGroups() {
                 <p>2 つの円を 1 点で貼り合わせた 8 の字形の図形を考えます。貼り合わせた点から出発して戻ってくる道を、連続変形で移り合うものを同一視して集めると、道をつなぐ操作で群（基本群）になります。この群は、2 つの円をそれぞれ 1 周する道 <InlineMath math="a, b" /> で生成される自由群 <InlineMath math="F_2" /> です。簡約語 <InlineMath math="aba^{-1}b^{-1}" /> は、円を順にたどる道に対応します。基本群と被覆空間の理論は位相幾何学で扱い、§5.4 の定理の証明にも使われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「自由群の構成と普遍性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「群の表示」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>集合 <InlineMath math="S" /> 上の自由群 <InlineMath math="F(S)" /> は、簡約語全体に「つないで簡約する」積を入れた群である。簡約の結果は順序によらない。</li>

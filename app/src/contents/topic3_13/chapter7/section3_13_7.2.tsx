@@ -61,7 +61,7 @@ export default function UniversalCoveringSpace() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                次に、これまでの議論を一般の形にまとめます。
+                半局所単連結という条件のもとで、普遍被覆が存在することを示します。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.2-2 (普遍被覆空間の存在)">
@@ -97,6 +97,11 @@ export default function UniversalCoveringSpace() {
             <ContentBox type="remark" title="普遍被覆の役割">
                 <p>普遍被覆空間 <InlineMath math="\tilde{X}" /> は、<InlineMath math="X" /> の「展開図」と思えます。<InlineMath math="X" /> の基本群が、<InlineMath math="\tilde{X}" /> に被覆変換として作用し、<InlineMath math="X = \tilde{X}/\pi_1(X)" /> と復元されます。例えば、トーラスは平面を格子で割った商です。種数 2 以上の閉曲面は、双曲平面を割った商として得られることが知られており、普遍被覆の形（球面、平面、双曲平面）で、曲面を分類する議論もあります。次の §7.3 では、普遍被覆空間を部分群で割った商として、すべての被覆空間を構成します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「普遍被覆空間」の内容を、次にまとめます。続く §7.3 では「被覆空間の基本定理」に進みます。
+            </p>
 
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

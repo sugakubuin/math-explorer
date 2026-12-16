@@ -86,7 +86,7 @@ export default function FormalDerivativeAndMultipleRoots() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="f(\alpha) = 0" /> とし、因数定理で <InlineMath math="f = (x - \alpha)g" />（<InlineMath math="g \in K[x]" />）と書く。ライプニッツ則より <InlineMath math="f' = g + (x - \alpha)g'" /> なので <InlineMath math="f'(\alpha) = g(\alpha)" /> である。<InlineMath math="\alpha" /> が重根 <InlineMath math="\iff (x - \alpha) \mid g \iff g(\alpha) = 0 \iff f'(\alpha) = 0" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\gcd(f, f') = 1" /> とすると、ベズーの等式（3-9 環論 Theorem 6.4-1）より <InlineMath math="uf + vf' = 1" /> となる <InlineMath math="u, v \in F[x]" /> がある。拡大体 <InlineMath math="K" /> の元 <InlineMath math="\alpha" /> が <InlineMath math="f(\alpha) = f'(\alpha) = 0" /> を満たすと、代入して <InlineMath math="0 = 1" /> となり矛盾する。よって (1) より <InlineMath math="f" /> はどの拡大体でも重根をもたない。</p>
+                <p className="mt-2">(2) <InlineMath math="\gcd(f, f') = 1" /> とすると、ベズーの等式（3-9 環論 の Theorem 6.4-1）より <InlineMath math="uf + vf' = 1" /> となる <InlineMath math="u, v \in F[x]" /> がある。拡大体 <InlineMath math="K" /> の元 <InlineMath math="\alpha" /> が <InlineMath math="f(\alpha) = f'(\alpha) = 0" /> を満たすと、代入して <InlineMath math="0 = 1" /> となり矛盾する。よって (1) より <InlineMath math="f" /> はどの拡大体でも重根をもたない。</p>
                 <p className="mt-2">逆に <InlineMath math="d = \gcd(f, f')" /> が定数でないとする。<InlineMath math="d" /> の既約因子 <InlineMath math="p" /> をとり、クロネッカーの構成（Proposition 1.3-1）で <InlineMath math="p" /> の根 <InlineMath math="\alpha" /> をもつ拡大体 <InlineMath math="K" /> を作る。<InlineMath math="p \mid f" /> かつ <InlineMath math="p \mid f'" /> なので <InlineMath math="f(\alpha) = f'(\alpha) = 0" /> であり、(1) より <InlineMath math="\alpha" /> は <InlineMath math="f" /> の重根である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -120,7 +120,7 @@ export default function FormalDerivativeAndMultipleRoots() {
             </p>
 
             <ContentBox type="example" title={<span>Example 2.1-5 (<InlineMath math="\mathbb{F}_p(t)" /> 上の <InlineMath math="x^p - t" />)</span>}>
-                <p><InlineMath math="F = \mathbb{F}_p(t)" /> を有理関数体とし、<InlineMath math="f = x^p - t \in F[x]" /> とする。<InlineMath math="t" /> は <InlineMath math="\mathbb{F}_p[t]" /> の素元で、<InlineMath math="f" /> は素元 <InlineMath math="t" /> についてアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）の条件を満たすので、<InlineMath math="F" /> 上既約である。一方 <InlineMath math="f' = p x^{p-1} = 0" /> なので、Corollary 2.1-1 より <InlineMath math="f" /> は重根をもつ。</p>
+                <p><InlineMath math="F = \mathbb{F}_p(t)" /> を有理関数体とし、<InlineMath math="f = x^p - t \in F[x]" /> とする。<InlineMath math="t" /> は <InlineMath math="\mathbb{F}_p[t]" /> の素元で、<InlineMath math="f" /> は素元 <InlineMath math="t" /> についてアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）の条件を満たすので、<InlineMath math="F" /> 上既約である。一方 <InlineMath math="f' = p x^{p-1} = 0" /> なので、Corollary 2.1-1 より <InlineMath math="f" /> は重根をもつ。</p>
                 <p className="mt-2">具体的には、<InlineMath math="f" /> の根 <InlineMath math="\beta" /> を 1 つとると <InlineMath math="\beta^p = t" /> であり、</p>
                 <BlockMath math="x^p - t = x^p - \beta^p = (x - \beta)^p" />
                 <p>となる（§2.3 の <InlineMath math="(a + b)^p = a^p + b^p" /> による）。<InlineMath math="f" /> は相異なる根を 1 つしかもたない。</p>

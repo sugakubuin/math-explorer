@@ -46,7 +46,7 @@ export default function Normalization() {
             <p className="leading-relaxed">この定理で、特異点をもつのに整閉な環の例が得られます。2 次の錐の頂点は特異点ですが、座標環は整閉です。</p>
 
             <ContentBox type="example" title="Example 2.4-2 (2 次の錐)">
-                <p><InlineMath math="k" /> の標数が <InlineMath math="2" /> でないとき、<InlineMath math="k[u, v]^G = k[u^2, u v, v^2]" />（<InlineMath math="G" /> は符号の反転）は整閉である。これは <InlineMath math="k[x, y, z]/(y^2 - x z)" /> と同型で、原点が特異点の曲面である。曲線と違い、曲面では整閉でも特異点をもつことがあります。</p>
+                <p><InlineMath math="k" /> の標数が <InlineMath math="2" /> でないとき、<InlineMath math="k[u, v]^G = k[u^2, u v, v^2]" />（<InlineMath math="G" /> は符号の反転）は整閉である。これは <InlineMath math="k[x, y, z]/(y^2 - x z)" /> と同型で、原点が特異点の曲面である。曲線と違い、曲面では整閉でも特異点をもつことがある。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

@@ -44,7 +44,7 @@ export default function RealClosedFields() {
 
             <p className="leading-relaxed">特に、実閉体では正の元はちょうど <InlineMath math="0" /> でない平方なので、順序は体の構造だけで決まります。さらに、多項式の性質も実数の場合と同じになります。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (実閉体の多項式)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (実閉体の多項式)">
                 <p><InlineMath math="R" /> を実閉体とする。</p>
                 <p className="mt-2">(1) <InlineMath math="R" /> の順序はただ 1 つで、正の元は <InlineMath math="0" /> でない平方である。</p>
                 <p className="mt-2">(2) <InlineMath math="f \in R[x]" /> が <InlineMath math="a < b" /> で <InlineMath math="f(a) f(b) < 0" /> を満たせば、<InlineMath math="a" /> と <InlineMath math="b" /> の間に根をもつ。</p>

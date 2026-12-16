@@ -27,7 +27,7 @@ export default function Exercises3_9_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={3}>
-                    <p>素因数分解を用いて <InlineMath math="\gcd(360, 84)" /> と <InlineMath math="\mathrm{lcm}(360, 84)" /> を求め、Proposition 7.4-1 の等式を確かめよ。</p>
+                    <p>素因数分解を用いて <InlineMath math="\gcd(360, 84)" /> と <InlineMath math="\mathrm{lcm}(360, 84)" /> を求め、等式 <InlineMath math="\gcd(360, 84)\, \mathrm{lcm}(360, 84) = 360 \cdot 84" /> を確かめよ（Proposition 7.4-1）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="360 = 2^3 \cdot 3^2 \cdot 5" />、<InlineMath math="84 = 2^2 \cdot 3 \cdot 7" /> である。指数の最小値と最大値をとると</p>
                         <BlockMath math="\begin{aligned} \gcd &= 2^2 \cdot 3 = 12 \\ \mathrm{lcm} &= 2^3 \cdot 3^2 \cdot 5 \cdot 7 = 2520 \end{aligned}" />

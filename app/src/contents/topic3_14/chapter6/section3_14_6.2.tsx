@@ -129,6 +129,11 @@ export default function ExamplesOfGeodesics() {
                 <p>クレローの関係式は、回転面が、軸のまわりの回転で不変であることから生じる保存則です。これは、力学で、回転対称なポテンシャルの下の運動で、角運動量が保存されることに対応しています。実際、測地線は、曲面上を、力を受けずに動く質点の軌道で、<InlineMath math="h^2\dot v" /> が、軸まわりの角運動量です。一般の曲面では、測地線の方程式は解けませんが、対称性があれば、保存則によって、積分に帰着できます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「測地線の例」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「測地的完備性の概念」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>球面の測地線は、大円を等速で動く曲線である（Proposition 6.2-1）。</li>

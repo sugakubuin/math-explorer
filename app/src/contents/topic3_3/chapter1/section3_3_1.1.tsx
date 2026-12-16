@@ -233,7 +233,7 @@ export default function SigmaAlgebras() {
                 <p><InlineMath math="\mathcal{D} = \{A \subset X \mid P(A) = Q(A)\}" /> は <InlineMath math="\lambda" /> 系である。実際 <InlineMath math="X \in \mathcal{D}" /> であり、<InlineMath math="A \subset B" />、<InlineMath math="A, B \in \mathcal{D}" /> ならば</p>
                 <BlockMath math="P(B \setminus A) = P(B) - P(A) = Q(B) - Q(A) = Q(B \setminus A)" />
                 <p>である。<InlineMath math="X" /> は有限なので増大列の条件は自動的に満たされる。<InlineMath math="\mathcal{P} \subset \mathcal{D}" /> であるから、Theorem 1.1-1 より <InlineMath math="\sigma(\mathcal{P}) \subset \mathcal{D}" /> である。Example 1.1-4 と同様に <InlineMath math="\sigma(\mathcal{P})" /> は分割 <InlineMath math="\{1\}, \{2\}, \{3\}" /> から作られるので <InlineMath math="\sigma(\mathcal{P}) = 2^X" /> であり、<InlineMath math="P = Q" /> がすべての部分集合で成り立つ。直接計算でも、<InlineMath math="p_1 = q_1" />、<InlineMath math="p_1 + p_2 = q_1 + q_2" />、<InlineMath math="p_1 + p_2 + p_3 = q_1 + q_2 + q_3" /> から <InlineMath math="p_x = q_x" /> が得られる。</p>
-                <p>この議論は、§1.2 の Theorem 1.2-2（測度の一意性）でそのまま使われる。</p>
+                <p>この議論は、Theorem 1.2-2（測度の一意性）でそのまま使われる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -243,6 +243,11 @@ export default function SigmaAlgebras() {
             <ContentBox type="remark" title="なぜ可算和で閉じることが必要か">
                 <p>解析学の基本的な操作は極限です。関数列 <InlineMath math="f_n" /> の極限 <InlineMath math="f" /> について <InlineMath math="\{f > a\}" /> のような集合を調べると、それは <InlineMath math="\{f_n > a\}" /> たちの可算回の和や共通部分で表されます（§2.2）。可算和で閉じていないと、極限関数のレベル集合の「大きさ」を測ることさえできません。一方、非可算個の和まで許すと、1点集合から任意の集合が作れてしまい、可測集合を選別する意味がなくなります（Example 1.1-5 を参照）。「可算」はこの2つの要請のちょうどよい折り合いであり、第3章の単調収束定理や優収束定理は、この条件の上に成り立っています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「集合族と<InlineMath math="\sigma" />-加法族」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「測度の定義と基本的性質」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

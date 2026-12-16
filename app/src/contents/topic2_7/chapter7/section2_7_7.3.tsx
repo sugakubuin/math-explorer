@@ -10,12 +10,12 @@ export default function QuadraticReciprocity() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">相互法則の主張と証明</h2>
-            <p className="leading-relaxed">まず、小さい素数で観察します。</p>
+            <p className="leading-relaxed">まず、小さい素数で観察します。2つの奇素数 <InlineMath math="p, q" /> について、「<InlineMath math="p" /> は <InlineMath math="q" /> を法として平方剰余か」と「<InlineMath math="q" /> は <InlineMath math="p" /> を法として平方剰余か」を並べて比べます。Example 7.2-1 で求めた <InlineMath math="11" /> の平方剰余も使います。</p>
 
             <ContentBox type="example" title="Example 7.3-1 (2つの記号の比較)">
                 <p><InlineMath math="5" /> の平方剰余は <InlineMath math="1, 4" />、<InlineMath math="11" /> の平方剰余は <InlineMath math="1, 3, 4, 5, 9" /> である。<InlineMath math="11 \equiv 1 \pmod 5" /> は平方剰余で、<InlineMath math="5" /> も <InlineMath math="11" /> の平方剰余である。一方 <InlineMath math="3" /> と <InlineMath math="7" /> では、<InlineMath math="7 \equiv 1 \pmod 3" /> は剰余だが、<InlineMath math="3" /> は <InlineMath math="7" /> の非剰余である。</p>
             </ContentBox>
-            <p className="leading-relaxed">違いは、<InlineMath math="p, q" /> を <InlineMath math="4" /> で割った余りで決まります。証明の準備として、ガウスの補題の指数を、格子点の個数に書き換えます。</p>
+            <p className="leading-relaxed"><InlineMath math="5" /> と <InlineMath math="11" /> では答えが一致し、<InlineMath math="3" /> と <InlineMath math="7" /> では食い違いました。<InlineMath math="5 \equiv 1 \pmod 4" /> である一方、<InlineMath math="3" /> と <InlineMath math="7" /> はどちらも <InlineMath math="4" /> で割って <InlineMath math="3" /> 余ります。実は、一致するか食い違うかは、<InlineMath math="p, q" /> を <InlineMath math="4" /> で割った余りだけで決まります。これを証明するために、まずガウスの補題の指数 <InlineMath math="\nu" /> の偶奇を、床関数（<InlineMath math="x" /> 以下の最大の整数 <InlineMath math="\lfloor x \rfloor" />）の和 <InlineMath math="M" /> の偶奇で表します。この和は、あとで格子点の個数として解釈できます。</p>
 
             <ContentBox type="lemma" title="Lemma 7.3-1 (アイゼンシュタインの補題)">
                 <p><InlineMath math="a" /> を <InlineMath math="p" /> で割れない奇数とし、<InlineMath math="P = (p-1)/2" /> とする。次が成り立つ。</p>
@@ -30,7 +30,7 @@ export default function QuadraticReciprocity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed"><InlineMath math="M" /> は、長方形の中で直線の下にある格子点の個数です。ここに対称性が現れます。</p>
+            <p className="leading-relaxed">補題の <InlineMath math="M" /> には、図形的な意味があります。<InlineMath math="\lfloor ka/p \rfloor" /> は、<InlineMath math="x = k" /> の縦線上で、直線 <InlineMath math="y = ax/p" /> より下にある正の整数 <InlineMath math="y" /> の個数です。したがって <InlineMath math="M" /> は、<InlineMath math="1 \leq x \leq P" /> の範囲で直線の下にある格子点（座標がともに整数の点）の個数です。<InlineMath math="a = q" /> を素数にとると、<InlineMath math="p" /> と <InlineMath math="q" /> の役割を入れ替えた同じ数え上げが、直線の上側の格子点を数えることになります。ここに対称性が現れ、相互法則が得られます。</p>
 
             <ContentBox type="theorem" title="Theorem 7.3-1 (平方剰余の相互法則)">
                 <p>相異なる奇素数 <InlineMath math="p, q" /> に対し、次が成り立つ。</p>
@@ -44,19 +44,19 @@ export default function QuadraticReciprocity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">言い換えると、<InlineMath math="p, q" /> の少なくとも一方が <InlineMath math="4" /> で割って <InlineMath math="1" /> 余れば2つの記号は等しく、両方が <InlineMath math="3" /> 余れば符号が逆になります。</p>
+            <p className="leading-relaxed">右辺の指数 <InlineMath math="\frac{p-1}{2} \cdot \frac{q-1}{2}" /> は、<InlineMath math="p, q" /> の両方が <InlineMath math="4" /> で割って <InlineMath math="3" /> 余るときだけ奇数になります。言い換えると、<InlineMath math="p, q" /> の少なくとも一方が <InlineMath math="4" /> で割って <InlineMath math="1" /> 余れば2つの記号は等しく、両方が <InlineMath math="3" /> 余れば符号が逆になります。Example 7.3-1 の観察は、この法則の特別な場合でした。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">記号の計算</h2>
-            <p className="leading-relaxed">相互法則と補充法則を使うと、大きな数の記号も、互除法のように小さくしていけます。</p>
+            <p className="leading-relaxed">記号の計算は、次の順に進めます。まず、乗法性で分子を素因数に分け、<InlineMath math="-1" /> と <InlineMath math="2" /> は補充法則で処理します。残った奇素数 <InlineMath math="q" /> の記号だけに相互法則を使って、分子と分母を入れ替えます（合成数のまま入れ替えるには、ヤコビ記号という別の道具が必要になりますが、ここでは扱いません）。入れ替えたあとは、分子を分母で割った余りに置き換えて小さくできます（<InlineMath math="a \equiv b \pmod{p}" /> ならば記号の値は等しいからです）。この手順を繰り返すと、大きな数の記号も、互除法のように小さくしていけます。<InlineMath math="x^2 \equiv a" /> の解を探さずに、解があるかどうかだけを判定できる点が重要です。</p>
 
             <ContentBox type="example" title="Example 7.3-2 (記号の計算)">
                 <p><InlineMath math="\left( \dfrac{31}{103} \right)" /> を計算する。<InlineMath math="31" /> と <InlineMath math="103" /> はともに <InlineMath math="4" /> で割って <InlineMath math="3" /> 余るので符号が反転し、<InlineMath math="103 \equiv 10 \pmod{31}" /> より次を得る。</p>
                 <BlockMath math="\left( \frac{31}{103} \right) = - \left( \frac{10}{31} \right) = - \left( \frac{2}{31} \right) \left( \frac{5}{31} \right)" />
                 <p><InlineMath math="31 \equiv -1 \pmod 8" /> より <InlineMath math="2" /> の記号は <InlineMath math="1" /> である。<InlineMath math="5 \equiv 1 \pmod 4" /> より <InlineMath math="\left( \dfrac{5}{31} \right) = \left( \dfrac{31}{5} \right) = \left( \dfrac{1}{5} \right) = 1" /> である。よって値は <InlineMath math="-1" /> で、<InlineMath math="x^2 \equiv 31 \pmod{103}" /> に解はない。</p>
             </ContentBox>
-            <p className="leading-relaxed">素数の分布についての主張も導けます。</p>
+            <p className="leading-relaxed">相互法則からは、個々の計算だけでなく、「<InlineMath math="a" /> を固定したとき、<InlineMath math="a" /> を平方剰余にもつ素数 <InlineMath math="p" /> はどれか」という問いへの答えも導けます。オイラーの規準のままでは <InlineMath math="p" /> ごとに計算が必要ですが、相互法則で <InlineMath math="\left( \frac{a}{p} \right)" /> を <InlineMath math="\left( \frac{p}{a} \right)" /> に直すと、<InlineMath math="p" /> を <InlineMath math="4a" /> で割った余り（<InlineMath math="a = 3" /> なら <InlineMath math="12" /> で割った余り）だけで判定できるようになります。<InlineMath math="a = 3" /> で確かめます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.3-1 (3が平方剰余となる素数)">
                 <p><InlineMath math="p > 3" /> に対し、<InlineMath math="3" /> が <InlineMath math="p" /> の平方剰余であることは <InlineMath math="p \equiv \pm 1 \pmod{12}" /> と同値である。</p>
@@ -68,7 +68,7 @@ export default function QuadraticReciprocity() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">法を固定して数を動かす問題が、法を動かす問題に変わりました。</p>
+            <p className="leading-relaxed">たとえば <InlineMath math="p = 11 \equiv -1 \pmod{12}" /> では、<InlineMath math="5^2 = 25 \equiv 3" /> なので、確かに <InlineMath math="3" /> は平方剰余です。<InlineMath math="p = 7" />（<InlineMath math="12" /> で割った余りは <InlineMath math="7" />）では、Example 7.3-1 のとおり非剰余です。「<InlineMath math="p" /> を法として <InlineMath math="3" /> が平方数か」という、法を動かす問題が、「<InlineMath math="p" /> を <InlineMath math="12" /> で割った余りは何か」という、法を固定した問題に変わりました。</p>
 
             <ContentBox type="remark" title="高次の相互法則へ">
                 <p>ガウスは相互法則に何通りもの証明を与えました。ここで示した格子点の証明は、アイゼンシュタインによるものです。3次・4次の相互法則を経て、この法則は代数体の類体論へと発展しました（発展的な整数論）。分母が合成数の場合に記号を拡張したヤコビ記号を使うと、素因数分解せずに計算を進められます。</p>

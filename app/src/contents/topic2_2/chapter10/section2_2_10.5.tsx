@@ -164,6 +164,11 @@ export default function Section2_2_10_5() {
             <ContentBox type="remark" title="ガンマ関数の拡張としての意味">
                 <p>ガンマ関数は階乗の実数・複素数への拡張であり、<InlineMath math="\Gamma(n) = (n-1)!" /> をみたします。複素解析や確率論でも再び現れます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「広義重積分と収束条件」を学びました。大切な点を次に整理します。次の第11章では「曲線と曲面」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

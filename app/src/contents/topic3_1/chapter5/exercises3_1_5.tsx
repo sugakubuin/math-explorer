@@ -103,7 +103,7 @@ export default function Exercises3_1_Chapter5() {
 
                 <ExerciseProblem chapterId="5" number={9}>
                     <p><InlineMath math="\mathbf{r} : D \to \mathbb{R}^3" /> を正則曲面とし、<InlineMath math="\Phi : D' \to D" /> を <InlineMath math="C^1" /> 級の全単射で、<InlineMath math="D'" /> の内部でヤコビ行列式 <InlineMath math="\det J" /> が常に正であるものとする。<InlineMath math="\tilde{\mathbf{r}} = \mathbf{r} \circ \Phi" /> とし、<InlineMath math="S" /> を <InlineMath math="\mathbf{r}_u \times \mathbf{r}_v" /> の向きで向きづける。連続なベクトル場 <InlineMath math="\mathbf{F}" /> について</p>
-                    <BlockMath math="\iint_{D'} \mathbf{F}(\tilde{\mathbf{r}}) \cdot (\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)\,ds\,dt = \iint_D \mathbf{F}(\mathbf{r}) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv" />
+                    <BlockMath math="\begin{aligned} &\iint_{D'} \mathbf{F}(\tilde{\mathbf{r}}) \cdot (\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t)\,ds\,dt \\ &\quad = \iint_D \mathbf{F}(\mathbf{r}) \cdot (\mathbf{r}_u \times \mathbf{r}_v)\,du\,dv \end{aligned}" />
                     <p className="mt-2">が成り立つことを示せ。また、<InlineMath math="\det J" /> が常に負の場合は左辺が右辺の <InlineMath math="-1" /> 倍になることを示せ。</p>
                     <ExerciseSolution>
                         <p>Proposition 5.2-1 より <InlineMath math="\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t = (\det J)\,(\mathbf{r}_u \times \mathbf{r}_v) \circ \Phi" /> である。よって左辺の被積分関数は</p>

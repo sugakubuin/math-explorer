@@ -109,7 +109,7 @@ export default function VectorLineIntegrals() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.3-2 (線積分の評価)">
-                <p><InlineMath math="C" /> を区分的に滑らかな曲線、<InlineMath math="L(C)" /> をその弧長、<InlineMath math="\mathbf{F}" /> を <InlineMath math="C" /> 上で連続なベクトル場とする。このとき <InlineMath math="\max_C |\mathbf{F}|" /> が存在し</p>
+                <p><InlineMath math="C" /> を区分的に滑らかな曲線、<InlineMath math="L(C)" /> をその弧長、<InlineMath math="\mathbf{F}" /> を <InlineMath math="C" /> 上で連続なベクトル場とする。このとき <InlineMath math="\displaystyle \max_C |\mathbf{F}|" /> が存在し</p>
                 <BlockMath math="\left|\int_C \mathbf{F} \cdot d\mathbf{r}\right| \le \left(\max_C |\mathbf{F}|\right) L(C)" />
                 <p className="mt-2">が成り立つ。</p>
 
@@ -117,7 +117,7 @@ export default function VectorLineIntegrals() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="C" /> は閉区間の連続像なのでコンパクトであり、<InlineMath math="|\mathbf{F}|" /> は <InlineMath math="C" /> 上で最大値 <InlineMath math="M" /> をとる。積分の絶対値の評価とコーシー＝シュワルツの不等式より</p>
-                <BlockMath math="\begin{aligned} \left|\int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt\right| &\le \int_a^b |\mathbf{F}(\mathbf{r}(t))|\,|\mathbf{r}'(t)|\,dt \\ &\le M\int_a^b |\mathbf{r}'(t)|\,dt = M\,L(C) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\left|\int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt\right| \\ &\quad \le \int_a^b |\mathbf{F}(\mathbf{r}(t))|\,|\mathbf{r}'(t)|\,dt \\ &\quad \le M\int_a^b |\mathbf{r}'(t)|\,dt = M\,L(C) \end{aligned}" />
                 <p className="mt-2">である。区分的に滑らかな場合は各区間で同じ評価をして加えればよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -53,14 +53,14 @@ export default function QRDecomposition() {
                     直交化のプロセスを振り返ると、元のベクトル <InlineMath math="\boldsymbol{a}_k" /> は「それまでに作られた <InlineMath math="k-1" /> 個の正規直交ベクトルと、自分自身の正規直交ベクトル <InlineMath math="\boldsymbol{q}_k" /> の線形結合」として書くことができる。
                 </p>
                 <BlockMath math="\boldsymbol{a}_1 = \langle \boldsymbol{a}_1, \boldsymbol{q}_1 \rangle \boldsymbol{q}_1 = r_{11} \boldsymbol{q}_1" />
-                <BlockMath math="\boldsymbol{a}_2 = \langle \boldsymbol{a}_2, \boldsymbol{q}_1 \rangle \boldsymbol{q}_1 + \langle \boldsymbol{a}_2, \boldsymbol{q}_2 \rangle \boldsymbol{q}_2 = r_{12}\boldsymbol{q}_1 + r_{22}\boldsymbol{q}_2" />
+                <BlockMath math="\begin{aligned} \boldsymbol{a}_2 &= \langle \boldsymbol{a}_2, \boldsymbol{q}_1 \rangle \boldsymbol{q}_1 + \langle \boldsymbol{a}_2, \boldsymbol{q}_2 \rangle \boldsymbol{q}_2 \\ &= r_{12}\boldsymbol{q}_1 + r_{22}\boldsymbol{q}_2 \end{aligned}" />
                 <BlockMath math="\vdots" />
-                <BlockMath math="\boldsymbol{a}_n = \sum_{i=1}^n \langle \boldsymbol{a}_n, \boldsymbol{q}_i \rangle \boldsymbol{q}_i = r_{1n}\boldsymbol{q}_1 + r_{2n}\boldsymbol{q}_2 + \dots + r_{nn}\boldsymbol{q}_n" />
+                <BlockMath math="\begin{aligned} \boldsymbol{a}_n &= \sum_{i=1}^n \langle \boldsymbol{a}_n, \boldsymbol{q}_i \rangle \boldsymbol{q}_i \\ &= r_{1n}\boldsymbol{q}_1 + r_{2n}\boldsymbol{q}_2 + \dots + r_{nn}\boldsymbol{q}_n \end{aligned}" />
                 <p>
                     これを行列の積の形で一つにまとめると、
                 </p>
                 <div className="overflow-x-auto">
-                    <BlockMath math="(\boldsymbol{a}_1, \boldsymbol{a}_2, \dots, \boldsymbol{a}_n) = (\boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n) \begin{pmatrix} r_{11} & r_{12} & \dots & r_{1n} \\ 0 & r_{22} & \dots & r_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & r_{nn} \end{pmatrix}" />
+                    <BlockMath math="\begin{aligned} &(\boldsymbol{a}_1, \boldsymbol{a}_2, \dots, \boldsymbol{a}_n) \\ &= (\boldsymbol{q}_1, \boldsymbol{q}_2, \dots, \boldsymbol{q}_n) \begin{pmatrix} r_{11} & r_{12} & \dots & r_{1n} \\ 0 & r_{22} & \dots & r_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & r_{nn} \end{pmatrix} \end{aligned}" />
                 </div>
                 <p>
                     右側の行列を <InlineMath math="R" /> とすると、まさに <InlineMath math="A = QR" /> となっている。<br />
@@ -178,6 +178,11 @@ export default function QRDecomposition() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節で扱った「QR分解」の内容を、次にまとめます。次の第10章では「随伴作用素」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">

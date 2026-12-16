@@ -145,6 +145,11 @@ export default function CharacteristicEquation() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「特性方程式と実数単根の場合」の内容を、次にまとめます。続く §4.2 では「重根の場合」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>定数係数の方程式は微分作用素の多項式を用いて <InlineMath math="p(D)y = 0" /> と書け、解は <InlineMath math="\mathbb{R}" /> 全体で存在する。</li>

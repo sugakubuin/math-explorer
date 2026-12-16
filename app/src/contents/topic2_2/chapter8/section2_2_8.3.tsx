@@ -21,7 +21,8 @@ export default function Section2_2_8_3() {
 
             <ContentBox type="proposition" title="Proposition 8.3-1 (陰関数の偏微分の計算公式)">
                 <p><InlineMath math="D \subset \mathbb{R}^{n+1}" /> を開集合とし、<InlineMath math="F(x_1, \dots, x_n, y): D \to \mathbb{R}" /> は <InlineMath math="C^1" /> 級とする。点 <InlineMath math="(\mathbf{a}, b) \in D" /> において <InlineMath math="F(\mathbf{a}, b) = 0" /> かつ <InlineMath math="F_y(\mathbf{a}, b) \neq 0" /> が成り立つとする。このとき、陰関数定理によって <InlineMath math="\mathbf{a}" /> の近傍で定まる陰関数 <InlineMath math="y = f(x_1, \dots, x_n)" /> は <InlineMath math="C^1" /> 級であり、その偏導関数は次で与えられる：</p>
-                <BlockMath math="\frac{\partial y}{\partial x_i} = - \frac{F_{x_i}(x_1, \dots, x_n, y)}{F_y(x_1, \dots, x_n, y)} \quad (i = 1, \dots, n)" />
+                <BlockMath math="\frac{\partial y}{\partial x_i} = - \frac{F_{x_i}(x_1, \dots, x_n, y)}{F_y(x_1, \dots, x_n, y)}" />
+                <p>が <InlineMath math="i = 1, \dots, n" /> について成り立つ。</p>
                 <p className="mt-2">（右辺の <InlineMath math="y" /> には <InlineMath math="f(x_1, \dots, x_n)" /> が代入されているものとする。）</p>
                 <p className="mt-2">より一般に、<InlineMath math="\mathbf{F}(\mathbf{x}, \mathbf{y}) = \mathbf{0}" />（<InlineMath math="\mathbf{F}: \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}^m" />）から Theorem 8.2-1 により <InlineMath math="\mathbf{y} = \mathbf{f}(\mathbf{x})" /> が定まるとき、そのヤコビ行列は次で与えられる：</p>
                 <BlockMath math="J_{\mathbf{f}} = -\left(\frac{\partial \mathbf{F}}{\partial \mathbf{y}}\right)^{-1}\frac{\partial \mathbf{F}}{\partial \mathbf{x}}" />
@@ -106,6 +107,11 @@ export default function Section2_2_8_3() {
             <ContentBox type="remark" title="両辺を直接微分する方法">
                 <p>偏導関数の公式を暗記して当てはめるよりも、方程式の両辺を直接偏微分して、連鎖律に注意しながら目的の導関数について解く方が、計算の間違いが少なくなります。とくに2階以上の導関数では、公式を何度も微分するよりも、得られた式をさらに微分する方が見通しがよくなります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「陰関数の微分の計算」を学びました。大切な点を次に整理します。続く §8.4 では「曲線・曲面の接線・法線への応用」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -77,7 +77,7 @@ export default function WeakAndStrongConvergence() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\{x_n, x_{n+1}, \ldots\}" /> の凸結合全体の閉包を <InlineMath math="C_n" /> とする。<InlineMath math="C_n" /> は閉凸集合である。<InlineMath math="x \notin C_n" /> と仮定すると、分離定理（Theorem 4.2-2 (2)、複素の場合は実部で考える）より <InlineMath math="f \in X^*" /> で</p>
                 <BlockMath math="\mathrm{Re}\, f(x) < \inf_{y \in C_n} \mathrm{Re}\, f(y)" />
-                <p>となるものがある。右辺は <InlineMath math="\inf_{k \ge n}\mathrm{Re}\,f(x_k)" /> 以下なので、<InlineMath math="\mathrm{Re}\,f(x_k)" /> は <InlineMath math="\mathrm{Re}\,f(x)" /> に収束できず矛盾する。よって <InlineMath math="x \in C_n" /> がすべての <InlineMath math="n" /> で成り立ち、<InlineMath math="\|y_n - x\| < 1/n" /> となる凸結合 <InlineMath math="y_n" /> がとれる。後半は、<InlineMath math="C" /> に属する点の凸結合が <InlineMath math="C" /> に属し、<InlineMath math="C" /> が閉であることから従う。</p>
+                <p>となるものがある。右辺は <InlineMath math="\displaystyle \inf_{k \ge n}\mathrm{Re}\,f(x_k)" /> 以下なので、<InlineMath math="\mathrm{Re}\,f(x_k)" /> は <InlineMath math="\mathrm{Re}\,f(x)" /> に収束できず矛盾する。よって <InlineMath math="x \in C_n" /> がすべての <InlineMath math="n" /> で成り立ち、<InlineMath math="\|y_n - x\| < 1/n" /> となる凸結合 <InlineMath math="y_n" /> がとれる。後半は、<InlineMath math="C" /> に属する点の凸結合が <InlineMath math="C" /> に属し、<InlineMath math="C" /> が閉であることから従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -52,7 +52,7 @@ export default function Content4_14_2_6() {
                 <p>第1：<InlineMath math="E_{ij} \otimes a \mapsto a E_{ij}" /> は積を保ち、基底を基底に移す。<InlineMath math="M_m(M_n(\mathbb{R})) = M_{mn}(\mathbb{R})" /> である。</p>
                 <p className="mt-2">第2：<InlineMath math="a \otimes b \mapsto (ab, a \bar{b})" /> は準同型である。<InlineMath math="1 \otimes 1, i \otimes 1, 1 \otimes i, i \otimes i" /> の像 <InlineMath math="(1,1), (i,i), (i,-i), (-1,1)" /> は一次独立なので、同型である。</p>
                 <p className="mt-2">第3：<InlineMath math="\mathbb{H}" /> を <InlineMath math="i \mapsto i \sigma_3" />、<InlineMath math="j \mapsto i \sigma_2" /> で <InlineMath math="M_2(\mathbb{C})" /> に埋め込み、<InlineMath math="\mathbb{C}" /> はスカラー行列とする。両者は可換なので準同型が得られる。像は <InlineMath math="\mathbb{C}" /> 上で <InlineMath math="M_2(\mathbb{C})" /> の基底を含むから全射で、実次元はともに <InlineMath math="8" /> である。</p>
-                <p className="mt-2">第4：共役 <InlineMath math="x \mapsto \bar{x}" /> により <InlineMath math="\mathbb{H} \cong \mathbb{H}^{\mathrm{op}}" /> である。中心的単純環について <InlineMath math="A \otimes A^{\mathrm{op}} \cong M_d(\mathbb{R})" />、<InlineMath math="d = \dim A" /> が成り立つ（3-9 環論の Theorem 12.4-1）。</p>
+                <p className="mt-2">第4：共役 <InlineMath math="x \mapsto \bar{x}" /> により <InlineMath math="\mathbb{H} \cong \mathbb{H}^{\mathrm{op}}" /> である。中心的単純環について <InlineMath math="A \otimes A^{\mathrm{op}} \cong M_d(\mathbb{R})" />、<InlineMath math="d = \dim A" /> が成り立つ（3-9 環論 の Theorem 12.4-1）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

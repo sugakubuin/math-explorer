@@ -82,7 +82,7 @@ export default function ArgumentPrincipleAndRouche() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ルーシェの定理</h2>
 
             <p>
-                偏角の原理から、零点の個数が関数の小さな摂動で変わらないことがわかります。
+                偏角の原理から、零点の個数が関数の小さな摂動（せつどう）で変わらないことがわかります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-2 (ルーシェの定理)">
@@ -91,11 +91,11 @@ export default function ArgumentPrincipleAndRouche() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="0 \le t \le 1" /> と <InlineMath math="z \in C^*" /> について <InlineMath math="|f(z) + tg(z)| \ge |f(z)| - |g(z)| > 0" /> である。<InlineMath math="C^*" /> はコンパクトなので <InlineMath math="m = \min_{C^*}(|f| - |g|) > 0" /> である。<InlineMath math="f + tg" /> は円周上に零点をもたないので、偏角の原理より、<InlineMath math="D(a, r)" /> 内の <InlineMath math="f + tg" /> の零点の個数は</p>
+                <p><InlineMath math="0 \le t \le 1" /> と <InlineMath math="z \in C^*" /> について <InlineMath math="|f(z) + tg(z)| \ge |f(z)| - |g(z)| > 0" /> である。<InlineMath math="C^*" /> はコンパクトなので <InlineMath math="\displaystyle m = \min_{C^*}(|f| - |g|) > 0" /> である。<InlineMath math="f + tg" /> は円周上に零点をもたないので、偏角の原理より、<InlineMath math="D(a, r)" /> 内の <InlineMath math="f + tg" /> の零点の個数は</p>
                 <BlockMath math="N(t) = \frac{1}{2\pi i}\oint_C \frac{f'(z) + tg'(z)}{f(z) + tg(z)}\,dz" />
                 <p className="mt-2">であり、これは整数である。<InlineMath math="0 \le s, t \le 1" /> に対し、被積分関数の差は</p>
                 <BlockMath math="\frac{f' + tg'}{f + tg} - \frac{f' + sg'}{f + sg} = \frac{(t - s)(fg' - f'g)}{(f + tg)(f + sg)}" />
-                <p className="mt-2">であり、<InlineMath math="K = \max_{C^*}|fg' - f'g|" /> とすると絶対値は <InlineMath math="|t - s|K/m^2" /> 以下である。ML 不等式より <InlineMath math="|N(t) - N(s)| \le |t - s|K L(C)/(2\pi m^2)" /> なので、<InlineMath math="N" /> は <InlineMath math="[0, 1]" /> 上で連続である。連続な整数値関数は中間値の定理により定数なので、<InlineMath math="N(0) = N(1)" />、すなわち <InlineMath math="f" /> と <InlineMath math="f + g" /> の零点の個数は等しい。</p>
+                <p className="mt-2">であり、<InlineMath math="\displaystyle K = \max_{C^*}|fg' - f'g|" /> とすると絶対値は <InlineMath math="|t - s|K/m^2" /> 以下である。ML 不等式より <InlineMath math="|N(t) - N(s)| \le |t - s|K L(C)/(2\pi m^2)" /> なので、<InlineMath math="N" /> は <InlineMath math="[0, 1]" /> 上で連続である。連続な整数値関数は中間値の定理により定数なので、<InlineMath math="N(0) = N(1)" />、すなわち <InlineMath math="f" /> と <InlineMath math="f + g" /> の零点の個数は等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

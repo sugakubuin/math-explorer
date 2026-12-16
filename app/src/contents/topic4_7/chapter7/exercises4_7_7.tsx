@@ -96,7 +96,7 @@ export default function Exercises4_7_Chapter7() {
                 <ExerciseProblem chapterId="7" number={10}>
                     <p>平坦な接続をもつ主束 <InlineMath math="P \to M" /> が、<InlineMath math="M" /> の単連結な開集合 <InlineMath math="U" /> 上で自明であることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="P|_U" /> は、<InlineMath math="U" /> 上の主束で、接続形式 <InlineMath math="\omega" /> の制限は、平坦である。<InlineMath math="p \in P|_U" /> を通る、水平分布 <InlineMath math="H" /> の極大積分多様体を <InlineMath math="L" /> とする。曲率が <InlineMath math="0" /> なので、Theorem 7.3-1 により <InlineMath math="H" /> は括弧積で閉じ、フロベニウスの定理（4-6 多様体論の Theorem 4.5-1）が適用できる。</p>
+                        <p><InlineMath math="P|_U" /> は、<InlineMath math="U" /> 上の主束で、接続形式 <InlineMath math="\omega" /> の制限は、平坦である。<InlineMath math="p \in P|_U" /> を通る、水平分布 <InlineMath math="H" /> の極大積分多様体を <InlineMath math="L" /> とする。曲率が <InlineMath math="0" /> なので、Theorem 7.3-1 により <InlineMath math="H" /> は括弧積で閉じ、フロベニウスの定理（4-6 多様体論 の Theorem 4.5-1）が適用できる。</p>
                         <p><InlineMath math="d\pi : H_q \to T_{\pi(q)}M" /> は同型なので、<InlineMath math="\pi|_L : L \to U" /> は局所微分同相である。<InlineMath math="U" /> の任意の曲線は、Proposition 7.4-1 により、水平に持ち上げられ、持ち上げは <InlineMath math="L" /> にある。よって <InlineMath math="\pi|_L" /> は被覆写像である。<InlineMath math="U" /> は単連結で、<InlineMath math="L" /> は連結なので、<InlineMath math="\pi|_L" /> は微分同相で、<InlineMath math="\sigma = (\pi|_L)^{-1}" /> は、<InlineMath math="U" /> 上の切断である。Proposition 7.2-3 により、<InlineMath math="P|_U" /> は自明である。</p>
                         <div className="text-right text-slate-500 dark:text-slate-400">
                             <InlineMath math="\square" />

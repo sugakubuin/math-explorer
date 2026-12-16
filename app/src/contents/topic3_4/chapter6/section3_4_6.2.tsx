@@ -158,6 +158,11 @@ export default function LaplacePropertiesSection() {
                 <p>この節の法則は、時間 <InlineMath math="t" /> の側の操作と変数 <InlineMath math="s" /> の側の操作の対応表として読めます。微分は <InlineMath math="s" /> 倍（初期値の補正つき）、積分は <InlineMath math="1/s" /> 倍、<InlineMath math="e^{at}" /> 倍は <InlineMath math="s" /> の平行移動、時間の遅れは <InlineMath math="e^{-as}" /> 倍、畳み込みは積、<InlineMath math="-t" /> 倍は微分に対応します。フーリエ変換の場合（§3.1 の Remark）とほぼ同じ構造ですが、片側の関数を扱うため初期値の項が現れる点が異なります。この項のおかげで、初期値問題が直接扱えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ラプラス変換の性質」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「逆ラプラス変換」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>微分法則 <InlineMath math="\mathcal{L}[f'] = sF - f(0)" /> と積分法則 <InlineMath math="\displaystyle \mathcal{L}[\int_0^tf] = F/s" /> により、微分と積分が代数的な操作に変わる。</li>

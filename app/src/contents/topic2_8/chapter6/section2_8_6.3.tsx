@@ -104,6 +104,11 @@ export default function ThirdIsomorphismTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「第三同型定理」の内容を、次にまとめます。続く §6.4 では「対応定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第三同型定理：<InlineMath math="N \subset H" /> がともに <InlineMath math="G" /> の正規部分群なら、<InlineMath math="H/N \trianglelefteq G/N" /> かつ <InlineMath math="(G/N)/(H/N) \cong G/H" /> である。</li>

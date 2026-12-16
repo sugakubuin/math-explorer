@@ -110,6 +110,10 @@ export default function RiemannIntegrability() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 9.2-3 (条件の適用)">
                 <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f(x) = 0" /> (<InlineMath math="x \neq 1/2" />)、<InlineMath math="f(1/2) = 1" /> とする。<InlineMath math="0 < \eta < 1/4" /> に対して分割 <InlineMath math="\Delta = \{0, 1/2 - \eta, 1/2 + \eta, 1\}" /> をとると、<InlineMath math="L(f, \Delta) = 0" />、<InlineMath math="U(f, \Delta) = 2\eta" /> であるから、<InlineMath math="U - L = 2\eta" /> は <InlineMath math="\eta" /> をいくらでも小さくとれば <InlineMath math="\varepsilon" /> 未満にできる。したがって <InlineMath math="f" /> は可積分であり、下和が <InlineMath math="0" /> であるから積分は <InlineMath math="0" /> である。</p>
             </ContentBox>
@@ -177,9 +181,17 @@ export default function RiemannIntegrability() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.2-3 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 9.2-4 (不連続な可積分関数)">
                 <p>Example 4.5-2 の関数は、有理数全体で不連続であるが単調増加であるから、可積分である。このように、不連続点が稠密であっても、可積分な関数がある。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「リーマン和による特徴づけ」についての定理を述べます。
+            </p>
 
             <ContentBox type="theorem" title="Theorem 9.2-4 (リーマン和による特徴づけ)">
                 <p>有界関数 <InlineMath math="f" /> について、次は同値である。</p>
@@ -203,14 +215,27 @@ export default function RiemannIntegrability() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.2-4 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 9.2-5 (リーマン和の極限)">
                 <BlockMath math="\sum_{k=1}^{n}\frac{1}{n + k} = \sum_{k=1}^{n}\frac{1}{1 + k/n}\cdot\frac{1}{n}" />
                 <p>は、連続関数 <InlineMath math="f(x) = \dfrac{1}{1 + x}" /> の <InlineMath math="[0, 1]" /> 上での <InlineMath math="n" /> 等分割のリーマン和（<InlineMath math="\xi_k = k/n" />）である。したがって、<InlineMath math="n \to \infty" /> で <InlineMath math="\displaystyle \int_0^1\frac{dx}{1 + x} = \ln 2" /> に収束する（Theorem 9.4-2）。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「ルベーグの可積分条件」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="ルベーグの可積分条件">
                 <p>有界関数がリーマン可積分であることは、その不連続点の集合が零集合であることと同値であることが知られています（ルベーグの可積分条件）。これを用いると、Example 4.5-2 の関数や、有限個の点で値を変えた関数が可積分であることを、まとめて理解できます。詳しくは測度論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「リーマン可積分性の定義と条件」を学びました。大切な点を次に整理します。続く §9.3 では「リーマン積分の基本性質」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§9.2 のまとめ">

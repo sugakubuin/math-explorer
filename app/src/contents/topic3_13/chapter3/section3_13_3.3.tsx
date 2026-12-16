@@ -102,6 +102,11 @@ export default function BrouwerFixedPointTheorem() {
                 <p><InlineMath math="n" /> 次元の閉円板 <InlineMath math="D^n" /> についても、同じ定理が成り立ちます。証明には、基本群のかわりに高次のホモロジー群が必要になります（代数的トポロジー）。1 次元の場合は、中間値の定理から直接従います。2 次元は、基本群だけで証明できる特別な場合です。また、この定理は不動点の存在だけを主張し、その位置を求める方法は与えません。たとえば、コーヒーカップをかき混ぜたとき、液面のどこかの 1 点は元の位置に戻っている、という状況に対応します（かき混ぜる前後の位置の対応を、円板から円板への連続写像とみなします）。ブラウワーの定理は、ゲーム理論のナッシュ均衡の存在証明や、経済学の一般均衡の存在証明にも使われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ブラウワーの不動点定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「ボルスク＝ウラムの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>円板から境界の円周へのレトラクションは存在しない。これは <InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" /> と <InlineMath math="\pi_1(D^2) = 0" /> から従う（Lemma 3.3-1）。</li>

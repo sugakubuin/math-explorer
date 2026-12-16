@@ -159,6 +159,11 @@ export default function ConnectednessProperties() {
             <ContentBox type="remark" title="部分集合の連結性">
                 <p>部分集合が連結であるかどうかは、その部分集合に相対位相を入れた空間の連結性として定義されます。したがって、<InlineMath math="\mathbb{R}^2" /> の部分集合が連結であるかどうかは、<InlineMath math="\mathbb{R}^2" /> の開集合ではなく、その部分集合自身の位相だけで決まります。連結像の保存定理により、連続写像による像の連結性は、もとの空間の連結性から制御できます。これは、図形を連続的に動かしても「ひと塊であること」が保たれるという、直観的な事実の厳密な表現です。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「連続写像と連結性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「弧状連結と連結の関係」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

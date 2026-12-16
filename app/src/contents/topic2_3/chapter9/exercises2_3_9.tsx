@@ -10,7 +10,7 @@ export default function Exercises2_3_Chapter9() {
                 <ExerciseProblem chapterId="9" number={1}>
                     <p>有界関数 <InlineMath math="f" /> と <InlineMath math="[a, b]" /> の分割 <InlineMath math="\Delta = \{x_0, \ldots, x_n\}" /> に対する上リーマン和 <InlineMath math="U(f, \Delta)" /> と下リーマン和 <InlineMath math="L(f, \Delta)" /> の定義を述べよ。また、分割を細かくしたときの変化と、異なる分割の間の大小関係を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="M_i = \sup_{[x_{i-1}, x_i]} f" />、<InlineMath math="m_i = \inf_{[x_{i-1}, x_i]} f" /> とおき</p>
+                        <p><InlineMath math="\displaystyle M_i = \sup_{[x_{i-1}, x_i]} f" />、<InlineMath math="\displaystyle m_i = \inf_{[x_{i-1}, x_i]} f" /> とおき</p>
                         <BlockMath math="\begin{aligned} U(f, \Delta) &= \sum_{i=1}^n M_i(x_i - x_{i-1}), \\ L(f, \Delta) &= \sum_{i=1}^n m_i(x_i - x_{i-1}) \end{aligned}" />
                         <p className="mt-2">と定める（Definition 9.1-2）。</p>
                         <p className="mt-2"><InlineMath math="\Delta_2" /> が <InlineMath math="\Delta_1" /> の細分ならば、<InlineMath math="L(f, \Delta_1) \leq L(f, \Delta_2) \leq U(f, \Delta_2) \leq U(f, \Delta_1)" /> である（Proposition 9.1-1）。任意の 2 つの分割 <InlineMath math="\Delta" />、<InlineMath math="\Delta'" /> について <InlineMath math="L(f, \Delta) \leq U(f, \Delta')" /> である（Proposition 9.1-2）。</p>

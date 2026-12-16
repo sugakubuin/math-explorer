@@ -215,6 +215,11 @@ export default function LHopitalRule() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                以上で「ロピタルの定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「テイラーの定理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

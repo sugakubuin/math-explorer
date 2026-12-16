@@ -176,6 +176,11 @@ export default function NormalSubgroups() {
                 </div>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「正規部分群」の内容を、次にまとめます。続く §4.2 では「商群（因子群）」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>すべての <InlineMath math="g" /> で <InlineMath math="gN = Ng" /> となる部分群を正規部分群といい <InlineMath math="N \trianglelefteq G" /> と書く。<InlineMath math="N \trianglelefteq G" /> は、すべての <InlineMath math="g \in G" />、<InlineMath math="n \in N" /> で <InlineMath math="gng^{-1} \in N" /> となることと同値である。</li>

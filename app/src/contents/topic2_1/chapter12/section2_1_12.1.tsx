@@ -73,15 +73,15 @@ export default function QuadraticFormsDefinition() {
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
                     <li>
                         <InlineMath math="\boldsymbol{x} = (x_1, \dots, x_n)^T" />、<InlineMath math="A = (a_{ij})" /> に対して <InlineMath math="\boldsymbol{x}^T A \boldsymbol{x}" /> を計算する。
-                        <BlockMath math="\boldsymbol{x}^T A \boldsymbol{x} = \sum_{i=1}^n x_i \left( \sum_{j=1}^n a_{ij} x_j \right) = \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j" />
+                        <BlockMath math="\begin{aligned} \boldsymbol{x}^T A \boldsymbol{x} &= \sum_{i=1}^n x_i \left( \sum_{j=1}^n a_{ij} x_j \right) \\ &= \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j \end{aligned}" />
                     </li>
                     <li>
                         ここで、<InlineMath math="A" /> は対称行列（<InlineMath math="a_{ij} = a_{ji}" />）であるとする。上の式を対角成分（<InlineMath math="i=j" />）と非対角成分（<InlineMath math="i \neq j" />）に分ける。
-                        <BlockMath math="\sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j = \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i \neq j} a_{ij} x_i x_j" />
+                        <BlockMath math="\begin{aligned} \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j &= \sum_{i=1}^n a_{ii} x_i^2 \\ &\quad + \sum_{i \neq j} a_{ij} x_i x_j \end{aligned}" />
                     </li>
                     <li>
                         非対角成分の和において、<InlineMath math="i < j" /> の項と <InlineMath math="i > j" /> の項をまとめる。<InlineMath math="x_i x_j = x_j x_i" /> であり、<InlineMath math="a_{ij} = a_{ji}" /> であるため、同じ係数が2つ現れる。
-                        <BlockMath math="\begin{aligned} \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i \neq j} a_{ij} x_i x_j &= \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i < j} (a_{ij} + a_{ji}) x_i x_j \\ &= \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i < j} 2a_{ij} x_i x_j \end{aligned}" />
+                        <BlockMath math="\begin{aligned} &\sum_{i=1}^n a_{ii} x_i^2 + \sum_{i \neq j} a_{ij} x_i x_j \\ &= \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i < j} (a_{ij} + a_{ji}) x_i x_j \\ &= \sum_{i=1}^n a_{ii} x_i^2 + \sum_{i < j} 2a_{ij} x_i x_j \end{aligned}" />
                     </li>
                     <li>
                         これが元の二次形式の係数 <InlineMath math="c_{ii} x_i^2 + c_{ij} x_i x_j" /> （ただし <InlineMath math="i < j" />）と一致すればよい。<br />
@@ -153,6 +153,11 @@ export default function QuadraticFormsDefinition() {
             <ContentBox type="remark" title="二次形式が現れる場面">
                 <p>二次形式は、多変数の関数を2次の項まで近似したときの主要部として自然に現れます。たとえば関数の極値の判定では、2階偏導関数を並べたヘッセ行列が定める二次形式の符号が決め手になります。また、データの分散や力学系のエネルギーも二次形式で表されます。対称行列で表せるという事実のおかげで、Chapter 11 のスペクトル定理をこれらの問題に直接適用できるようになります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「二次形式と行列表現」の内容を、次にまとめます。続く §12.2 では「定値性の分類」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§12.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

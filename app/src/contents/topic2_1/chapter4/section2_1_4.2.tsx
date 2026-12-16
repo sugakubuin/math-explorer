@@ -103,7 +103,7 @@ export default function DualBasis() {
                 <p>
                     この等式（関数の等式）の両辺の関数に、ベクトル <InlineMath math="\boldsymbol{e}_j" /> を入力してみる。右辺はゼロ関数なのでもちろん0になる。
                 </p>
-                <BlockMath math="(a_1\boldsymbol{e}_1^* + \dots + a_n\boldsymbol{e}_n^*)(\boldsymbol{e}_j) = \sum_{i=1}^n a_i \boldsymbol{e}_i^*(\boldsymbol{e}_j) = a_j" />
+                <BlockMath math="\begin{aligned} (a_1\boldsymbol{e}_1^* + \dots + a_n\boldsymbol{e}_n^*)(\boldsymbol{e}_j) &= \sum_{i=1}^n a_i \boldsymbol{e}_i^*(\boldsymbol{e}_j) \\ &= a_j \end{aligned}" />
                 <p>
                     したがって <InlineMath math="a_j = 0" /> が導かれる。これがすべての <InlineMath math="j = 1, \dots, n" /> について成り立つため、係数はすべて0でなければならない。<br />
                     よって <InlineMath math="E^*" /> は線形独立である。
@@ -143,6 +143,11 @@ export default function DualBasis() {
             <ContentBox type="example" title="Example 4.2-3 （多項式空間の双対基底）">
                 <p><InlineMath math="\mathbb{R}[x]_{\leq 2}" /> の基底 <InlineMath math="1,x,x^2" /> の双対基底は、<InlineMath math="p=a_0+a_1x+a_2x^2" /> の係数を取り出す汎関数であり、<InlineMath math="p\mapsto a_0=p(0)" />、<InlineMath math="p\mapsto a_1=p'(0)" />、<InlineMath math="p\mapsto a_2=p''(0)/2" /> である。たとえば <InlineMath math="x^2" /> に対しては順に <InlineMath math="0,0,1" /> を返し、<InlineMath math="\delta_{ij}" /> の条件を満たす。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「双対基底」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「双対写像（転置写像）」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

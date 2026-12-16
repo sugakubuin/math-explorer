@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function LagrangianDuality() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">前節の乗数は、微積分で学んだラグランジュの未定乗数と同じものです。ラグランジュ関数を使う双対性と、フェンシェル双対性が、同じ内容の2つの書き方であることを確かめます。</p>
+            <p className="leading-relaxed">前節の乗数は、微分積分学で学んだラグランジュの未定乗数と同じものです。ラグランジュ関数を使う双対性と、フェンシェル双対性が、同じ内容の2つの書き方であることを確かめます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -17,7 +17,7 @@ export default function LagrangianDuality() {
             <ContentBox type="definition" title="Definition 6.3-1 (ラグランジュ関数と双対関数)">
                 <p><InlineMath math="\lambda \in \mathbb{R}^m_+" />、<InlineMath math="\nu \in \mathbb{R}^k" /> に対し</p>
                 <BlockMath math="\begin{aligned} L(x, \lambda, \nu) &= f_0(x) + \sum_{i=1}^m\lambda_if_i(x) \\ &\quad + \langle\nu, Bx - c\rangle \end{aligned}" />
-                <p>を<b>ラグランジュ関数（Lagrangian）</b>という。<InlineMath math="q(\lambda, \nu) = \inf_x L(x,\lambda,\nu)" /> を双対関数といい、<InlineMath math="\lambda \ge 0" /> で <InlineMath math="q" /> を最大にする問題を<b>ラグランジュ双対問題</b>という。</p>
+                <p>を<b>ラグランジュ関数（Lagrangian）</b>という。<InlineMath math="\displaystyle q(\lambda, \nu) = \inf_x L(x,\lambda,\nu)" /> を双対関数といい、<InlineMath math="\lambda \ge 0" /> で <InlineMath math="q" /> を最大にする問題を<b>ラグランジュ双対問題</b>という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 6.3-1 (線形計画)">

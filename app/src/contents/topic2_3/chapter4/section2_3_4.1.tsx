@@ -58,6 +58,10 @@ export default function ContinuityAndDiscontinuity() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 4.1-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 4.1-2 (数列による不連続性の証明)">
                 <p><InlineMath math="f(x) = \sin(1/x)" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> が <InlineMath math="x = 0" /> で連続でないことを示す。<InlineMath math="x_n = \dfrac{1}{2n\pi + \pi/2}" /> とおくと、<InlineMath math="x_n \to 0" /> であるが、<InlineMath math="f(x_n) = \sin(2n\pi + \pi/2) = 1" /> であるから <InlineMath math="f(x_n) \to 1 \neq 0 = f(0)" /> となる。Proposition 4.1-1 により、<InlineMath math="f" /> は <InlineMath math="0" /> で連続でない。</p>
             </ContentBox>
@@ -92,7 +96,7 @@ export default function ContinuityAndDiscontinuity() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-3 (不連続点の分類の確認)">
-                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> (<InlineMath math="x \neq 1" />)、<InlineMath math="f(1) = 0" /> は、<InlineMath math="x \neq 1" /> で <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\displaystyle \lim_{x \to 1} f(x) = 2 \neq f(1)" /> となり、<InlineMath math="x = 1" /> は除去可能不連続点である。符号関数 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="x = 0" /> で右側極限 <InlineMath math="1" />、左側極限 <InlineMath math="-1" /> をもつので跳躍不連続点である。<InlineMath math="\sin(1/x)" /> は <InlineMath math="x \to 0" /> で、<InlineMath math="x_n = 1/(2n\pi)" /> では <InlineMath math="0" />、<InlineMath math="x_n' = 1/(2n\pi + \pi/2)" /> では <InlineMath math="1" /> に近づくので極限が存在せず、本質的不連続点である。</p>
+                <p><InlineMath math="f(x) = \dfrac{x^2 - 1}{x - 1}" /> (<InlineMath math="x \neq 1" />)、<InlineMath math="f(1) = 0" /> は、<InlineMath math="x \neq 1" /> で <InlineMath math="f(x) = x + 1" /> であるから <InlineMath math="\displaystyle \lim_{x \to 1} f(x) = 2 \neq f(1)" /> となり、<InlineMath math="x = 1" /> は除去可能不連続点である。符号関数 <InlineMath math="\mathrm{sgn}(x)" />（<InlineMath math="x > 0" /> で <InlineMath math="1" />、<InlineMath math="x = 0" /> で <InlineMath math="0" />、<InlineMath math="x < 0" /> で <InlineMath math="-1" /> をとる関数）は <InlineMath math="x = 0" /> で右側極限 <InlineMath math="1" />、左側極限 <InlineMath math="-1" /> をもつので跳躍不連続点である。<InlineMath math="\sin(1/x)" /> は <InlineMath math="x \to 0" /> で、<InlineMath math="x_n = 1/(2n\pi)" /> では <InlineMath math="0" />、<InlineMath math="x_n' = 1/(2n\pi + \pi/2)" /> では <InlineMath math="1" /> に近づくので極限が存在せず、本質的不連続点である。</p>
             </ContentBox>
 
             <Figure label="Figure 4.1-1" caption={<>不連続点の型。<InlineMath math="(x^2-1)/(x-1)" /> の除去可能な不連続点、符号関数の跳躍不連続点、<InlineMath math="\sin(1/x)" /> の第2種（振動）の不連続点。</>}>
@@ -149,6 +153,11 @@ export default function ContinuityAndDiscontinuity() {
             <ContentBox type="remark" title="連続点の集合の複雑さ">
                 <p>トマエ関数は、連続点が無理数全体、不連続点が有理数全体となる関数です。一方、「連続点が有理数全体で不連続点が無理数全体」となる関数は存在しません（その証明は測度論やベールのカテゴリー定理を用いて与えられます）。このように、連続性という素朴な性質の裏には、実数の構造に関する深い事実が隠れています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「連続性と不連続点の分類」の内容を、次にまとめます。続く §4.2 では「連続関数の代数的性質と合成」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§4.1 のまとめ">

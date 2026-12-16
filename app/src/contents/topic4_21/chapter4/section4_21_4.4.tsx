@@ -85,7 +85,7 @@ export default function Ultraproducts() {
 
             <p className="leading-relaxed">超積は、コンパクト性定理の直接の証明を与えます。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.4-1 (コンパクト性の超積による証明)">
+            <ContentBox type="corollary" title="Corollary 4.4-1 (コンパクト性の超積による証明)">
                 <p>理論 <InlineMath math="T" /> のすべての有限部分がモデルをもつならば、<InlineMath math="T" /> はモデルをもつ。</p>
             </ContentBox>
 
@@ -99,7 +99,7 @@ export default function Ultraproducts() {
             <p className="leading-relaxed">体の超積では、標数の情報が超フィルターで混ざります。</p>
 
             <ContentBox type="example" title="Example 4.4-5 (標数の超積)">
-                <p><InlineMath math="\mathcal{M}_p" /> を素数 <InlineMath math="p" /> 元の体とし、<InlineMath math="\mathcal{U}" /> を素数の上の単項でない超フィルターとする。超積は体である。<InlineMath math="1 + \dots + 1 = 0" />（<InlineMath math="q" /> 個）が成り立つ添字は <InlineMath math="p = q" /> だけなので、超積の標数は <InlineMath math="0" /> になる。このような有限体の超積は疑有限体と呼ばれ、モデル理論で詳しく研究されています。</p>
+                <p><InlineMath math="\mathcal{M}_p" /> を素数 <InlineMath math="p" /> 元の体とし、<InlineMath math="\mathcal{U}" /> を素数の上の単項でない超フィルターとする。超積は体である。<InlineMath math="1 + \dots + 1 = 0" />（<InlineMath math="q" /> 個）が成り立つ添字は <InlineMath math="p = q" /> だけなので、超積の標数は <InlineMath math="0" /> になる。このような有限体の超積は疑有限体と呼ばれ、モデル理論で詳しく研究されている。</p>
             </ContentBox>
 
             <p className="leading-relaxed">超冪は、解析学にも使えます。</p>

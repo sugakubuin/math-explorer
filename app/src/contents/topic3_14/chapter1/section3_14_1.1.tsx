@@ -6,7 +6,7 @@ export default function RegularCurvesAndArcLength() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
             <p className="leading-relaxed">
-                空間内を動く点の軌跡として曲線を考え、その「曲がり方」や「捩れ方」を微積分で測るのが、微分幾何学の出発点です。そのためには、まず曲線を、微分できて、止まったり折れ曲がったりしない形で表す必要があります。この節では、正則曲線を定義し、曲線の長さを測る弧長を導入して、どんな正則曲線も、弧長を変数とする標準的なパラメータで表せることを示します。以下、曲線は <InlineMath math="\mathbb{R}^3" /> の中で考え、内積を <InlineMath math="\langle a, b \rangle" />、ノルムを <InlineMath math="|a|" />、外積を <InlineMath math="a \times b" /> と書きます。関数は、断りがなければ何回でも微分できる（<InlineMath math="C^\infty" /> 級）ものとします。
+                空間内を動く点の軌跡として曲線を考え、その「曲がり方」や「捩れ（ねじれ）方」を微積分で測るのが、微分幾何学の出発点です。そのためには、まず曲線を、微分できて、止まったり折れ曲がったりしない形で表す必要があります。この節では、正則曲線を定義し、曲線の長さを測る弧長を導入して、どんな正則曲線も、弧長を変数とする標準的なパラメータで表せることを示します。以下、曲線は <InlineMath math="\mathbb{R}^3" /> の中で考え、内積を <InlineMath math="\langle a, b \rangle" />、ノルムを <InlineMath math="|a|" />、外積を <InlineMath math="a \times b" /> と書きます。関数は、断りがなければ何回でも微分できる（<InlineMath math="C^\infty" /> 級）ものとします。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -58,7 +58,7 @@ export default function RegularCurvesAndArcLength() {
             <ContentBox type="example" title="Example 1.1-3 (弧長の計算)">
                 <p>常螺旋では <InlineMath math="|\alpha'(u)| = \sqrt{a^2 + b^2}" /> であるから、<InlineMath math="t_0 = 0" /> として、</p>
                 <BlockMath math="s(t) = \sqrt{a^2 + b^2}\; t" />
-                <p>である。1 周分（<InlineMath math="0 \leqq t \leqq 2\pi" />）の長さは <InlineMath math="2\pi\sqrt{a^2 + b^2}" /> で、<InlineMath math="b = 0" /> のとき、半径 <InlineMath math="a" /> の円周の長さ <InlineMath math="2\pi a" /> に一致する。また、懸垂線 <InlineMath math="\gamma(t) = (t, \cosh t, 0)" /> では、<InlineMath math="|\gamma'(t)| = \sqrt{1 + \sinh^2 t} = \cosh t" /> で、<InlineMath math="s(t) = \sinh t" /> である。</p>
+                <p>である。1 周分（<InlineMath math="0 \leqq t \leqq 2\pi" />）の長さは <InlineMath math="2\pi\sqrt{a^2 + b^2}" /> で、<InlineMath math="b = 0" /> のとき、半径 <InlineMath math="a" /> の円周の長さ <InlineMath math="2\pi a" /> に一致する。また、懸垂線（けんすいせん） <InlineMath math="\gamma(t) = (t, \cosh t, 0)" /> では、<InlineMath math="|\gamma'(t)| = \sqrt{1 + \sinh^2 t} = \cosh t" /> で、<InlineMath math="s(t) = \sinh t" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -123,8 +123,13 @@ export default function RegularCurvesAndArcLength() {
             </p>
 
             <ContentBox type="remark" title="弧長パラメータと物理的な意味">
-                <p>弧長パラメータ表示は、曲線の上を、一定の速さ 1 で動く点の運動に対応します。物理では、質点の運動の軌跡（曲線という幾何学的対象）と、その軌跡上での時間の進み方（パラメータの取り方）を分けて考えることが重要で、弧長はその前者だけを取り出すための標準的な時計の役割を果たします。以後、曲率や捩率は、この弧長パラメータ表示を用いて定義します（§1.2、§1.3）。弧長パラメータ表示は、開区間上の正則曲線であれば存在しますが、具体的に積分を実行できて、逆関数が初等関数で書けるのは、常螺旋のような特別な場合に限られます。</p>
+                <p>弧長パラメータ表示は、曲線の上を、一定の速さ 1 で動く点の運動に対応します。物理では、質点の運動の軌跡（曲線という幾何学的対象）と、その軌跡上での時間の進み方（パラメータの取り方）を分けて考えることが重要で、弧長はその前者だけを取り出すための標準的な時計の役割を果たします。以後、曲率や捩率（れいりつ）は、この弧長パラメータ表示を用いて定義します（§1.2、§1.3）。弧長パラメータ表示は、開区間上の正則曲線であれば存在しますが、具体的に積分を実行できて、逆関数が初等関数で書けるのは、常螺旋のような特別な場合に限られます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「正則曲線と弧長パラメータ」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「曲率と主法線ベクトル」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

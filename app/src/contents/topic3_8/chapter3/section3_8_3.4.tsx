@@ -89,7 +89,7 @@ export default function FiniteGroupClassification() {
 
             <ContentBox type="example" title="Example 3.4-4 (位数 15、33、35、21)">
                 <p>(1) <InlineMath math="15 = 3 \times 5" /> で <InlineMath math="3 \nmid 4" />、<InlineMath math="33 = 3 \times 11" /> で <InlineMath math="3 \nmid 10" />、<InlineMath math="35 = 5 \times 7" /> で <InlineMath math="5 \nmid 6" /> なので、Theorem 3.4-1 より位数 15、33、35 の群はすべて巡回群である。</p>
-                <p>(2) <InlineMath math="21 = 3 \times 7" /> では <InlineMath math="3 \mid 6" /> なので、定理は使えない。実際、位数 21 の非可換群が存在する（§4.2 の Example 4.2-2）。同様に <InlineMath math="6 = 2 \times 3" /> では <InlineMath math="2 \mid 2" /> であり、非可換な <InlineMath math="S_3" /> が存在する。<InlineMath math="p \mid q - 1" /> の場合の分類は、半直積を使って §4.3 で行う。</p>
+                <p>(2) <InlineMath math="21 = 3 \times 7" /> では <InlineMath math="3 \mid 6" /> なので、定理は使えない。実際、位数 21 の非可換群が存在する（Example 4.2-2）。同様に <InlineMath math="6 = 2 \times 3" /> では <InlineMath math="2 \mid 2" /> であり、非可換な <InlineMath math="S_3" /> が存在する。<InlineMath math="p \mid q - 1" /> の場合の分類は、半直積を使って §4.3 で行う。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -99,6 +99,11 @@ export default function FiniteGroupClassification() {
             <ContentBox type="remark" title="小さい単純群と有限単純群の分類">
                 <p>この節のような議論を積み重ねると、位数 60 未満の群で単純群になるのは素数位数の巡回群だけであることが示せます。最小の非可換単純群は位数 60 の交代群 <InlineMath math="A_5" />（2-8 群論I の Theorem 7.2-1）です。有限単純群は、素数位数の巡回群、交代群 <InlineMath math="A_n" />（<InlineMath math="n \geq 5" />）、リー型の群と呼ばれる行列群の系列、および 26 個の散在型単純群に分類されることが知られています。この分類定理は 20 世紀後半の多くの数学者の共同作業による、数万ページにわたる証明の成果です。第 6 章で見るように、有限群は単純群を「組み立てた」ものなので、単純群は有限群の素数のような存在です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「有限群の分類への応用」を学びました。大切な点を次に整理します。続く §3.5 では「移送写像」に進みます。
+            </p>
 
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

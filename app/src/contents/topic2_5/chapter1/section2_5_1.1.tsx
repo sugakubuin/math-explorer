@@ -139,6 +139,11 @@ export default function TopologyDefinition() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「位相の公理と定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「位相の具体例」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

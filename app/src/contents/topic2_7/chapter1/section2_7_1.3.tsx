@@ -148,6 +148,11 @@ export default function EuclideanAlgorithm() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ユークリッドの互除法」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「互除法の計算量と応用」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>整数 <InlineMath math="a" /> と正の整数 <InlineMath math="b" /> について、<InlineMath math="a = bq + r" />、<InlineMath math="0 \leq r < b" /> をみたす商 <InlineMath math="q" /> と余り <InlineMath math="r" /> がただ一組存在する（Theorem 1.3-1）。</li>

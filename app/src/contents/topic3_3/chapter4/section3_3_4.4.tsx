@@ -133,6 +133,11 @@ export default function LpCompleteness() {
                 <p>完備なノルム空間をバナッハ空間といいます。<InlineMath math="L^p" /> がバナッハ空間であることにより、関数方程式の解を逐次近似の極限として構成したり（縮小写像の原理）、作用素の性質を調べたりすることが可能になります。また、<InlineMath math="1 \le p < \infty" /> のとき、<InlineMath math="L^p" /> 上の有界線形汎関数は共役指数 <InlineMath math="q" /> の <InlineMath math="L^q" /> の元で表されること（双対性 <InlineMath math="(L^p)^* \cong L^q" />、<InlineMath math="\sigma" />-有限の仮定のもとで <InlineMath math="p = 1" /> も含む）が知られています。これらは関数解析で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「<InlineMath math="L^p" />空間の完備性」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「稠密性」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ノルム空間が完備であることは、絶対収束級数がすべて収束することと同値である。</li>

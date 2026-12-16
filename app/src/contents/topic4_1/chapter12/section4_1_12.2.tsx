@@ -10,7 +10,7 @@ export default function HilleYosidaTheorem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">吉田近似</h2>
-            <p className="leading-relaxed">非有界な <InlineMath math="A" /> を、有界な作用素で近似します。閉作用素 <InlineMath math="A" /> が <InlineMath math="(0,\infty) \subset \rho(A)" /> を満たすとき、<InlineMath math="R_\lambda = (\lambda - A)^{-1}" /> が定まります。</p>
+            <p className="leading-relaxed">非有界な <InlineMath math="A" /> を、有界な作用素で近似します。有界な作用素なら、指数関数を級数で定義できます。<InlineMath math="\lambda \to \infty" /> で近似がもとの作用素に近づくことを示し、近似の指数関数の極限として半群を作るのが、この節の証明の方針です。閉作用素 <InlineMath math="A" /> が <InlineMath math="(0,\infty) \subset \rho(A)" /> を満たすとき、<InlineMath math="R_\lambda = (\lambda - A)^{-1}" /> が定まります。</p>
 
             <ContentBox type="definition" title="Definition 12.2-1 (吉田近似)">
                 <p><InlineMath math="\lambda > 0" /> に対し、次の有界作用素を <InlineMath math="A" /> の<b>吉田近似（Yosida approximation）</b>という。</p>
@@ -40,7 +40,7 @@ export default function HilleYosidaTheorem() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ヒレ＝吉田の定理</h2>
-            <p className="leading-relaxed">縮小半群を生成する条件を述べます。</p>
+            <p className="leading-relaxed">縮小半群を生成する条件を述べます。縮小とは、すべての <InlineMath math="t \geq 0" /> で作用素ノルムが <InlineMath math="1" /> 以下になることで、解のノルムが時間とともに増えない時間発展を表します。</p>
 
             <ContentBox type="theorem" title="Theorem 12.2-1 (ヒレ＝吉田の定理（縮小半群）)">
                 <p>バナッハ空間の作用素 <InlineMath math="A" /> が縮小 <InlineMath math="C_0" />半群を生成することは、次の3条件がすべて成り立つことと同値である。</p>
@@ -64,7 +64,7 @@ export default function HilleYosidaTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">定理の使い方を、1つの例で見ます。</p>
+            <p className="leading-relaxed">定理の使い方を、1つの例で見ます。応用では、条件 (2)(3) を確かめるために、方程式 <InlineMath math="(\lambda - A)u = f" /> を実際に解き、解のノルムを評価します。</p>
 
             <ContentBox type="example" title="Example 12.2-2 (ディリクレ・ラプラシアン)">
                 <p><InlineMath math="L^2(0,1)" /> で <InlineMath math="A = d^2/dx^2" />、<InlineMath math="D(A) = \{u \in H^2 \mid u(0) = u(1) = 0\}" /> とする。<InlineMath math="(\lambda - A)u = f" /> はグリーン関数で一意に解け（Theorem 9.7-2、<InlineMath math="q = \lambda" />）、<InlineMath math="u" /> との内積をとると <InlineMath math="\lambda\|u\|^2 + \|u'\|^2 = \mathrm{Re}\,\langle f,u\rangle" /> なので <InlineMath math="\|u\| \le \|f\|/\lambda" /> である。よって <InlineMath math="A" /> は縮小半群（熱半群）を生成する。</p>
@@ -81,7 +81,7 @@ export default function HilleYosidaTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">応用として、有界な作用素を加える摂動を扱います。</p>
+            <p className="leading-relaxed">応用として、有界な作用素を加える摂動を扱います。生成作用素に有界な作用素を加えても、レゾルベントの評価が少し悪くなるだけで、半群を生成する性質は保たれます。</p>
 
             <ContentBox type="example" title="Example 12.2-3 (有界摂動)">
                 <p><InlineMath math="A" /> が縮小半群を生成し、<InlineMath math="B" /> が有界ならば、<InlineMath math="\lambda > \|B\|" /> で <InlineMath math="\lambda - A - B = (I - BR_\lambda)(\lambda - A)" /> は可逆で、逆のノルムは <InlineMath math="1/(\lambda - \|B\|)" /> 以下である。よって <InlineMath math="A + B" /> は <InlineMath math="\|T(t)\| \le e^{\|B\|t}" /> の半群を生成する。</p>

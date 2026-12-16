@@ -20,7 +20,7 @@ export default function ModularTransformationOfTheta() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\displaystyle F(z) = \sum_n f(n + z)" /> は仮定より帯の中で広義一様収束し、周期 <InlineMath math="1" /> の正則関数になる。よって <InlineMath math="F(z) = G(e^{2\pi iz})" /> となる、円環の上の正則関数 <InlineMath math="G" /> がある。<InlineMath math="G" /> のローラン展開（3-2 複素解析I Theorem 6.1-1）より、<InlineMath math="F" /> は実軸上で一様収束する級数 <InlineMath math="\displaystyle \sum c_ke^{2\pi ikx}" /> に展開され、係数は次で与えられる。</p>
+                <p><InlineMath math="\displaystyle F(z) = \sum_n f(n + z)" /> は仮定より帯の中で広義一様収束し、周期 <InlineMath math="1" /> の正則関数になる。よって <InlineMath math="F(z) = G(e^{2\pi iz})" /> となる、円環の上の正則関数 <InlineMath math="G" /> がある。<InlineMath math="G" /> のローラン展開（3-2 複素解析I の Theorem 6.1-1）より、<InlineMath math="F" /> は実軸上で一様収束する級数 <InlineMath math="\displaystyle \sum c_ke^{2\pi ikx}" /> に展開され、係数は次で与えられる。</p>
                 <BlockMath math="\begin{aligned} c_k &= \int_0^1F(x)e^{-2\pi ikx}dx \\ &= \int_{-\infty}^\infty f(x)e^{-2\pi ikx}dx \end{aligned}" />
                 <p>2行目では項別に積分し、<InlineMath math="n" /> ごとの区間をつなげた。よって <InlineMath math="c_k = \hat{f}(k)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

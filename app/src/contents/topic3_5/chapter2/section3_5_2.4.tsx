@@ -72,7 +72,7 @@ export default function NonHomogeneousLinearSystems() {
             <ContentBox type="proposition" title="Proposition 2.4-1 (漸近安定な系の有界性)">
                 <p><InlineMath math="A" /> のすべての固有値の実部が負ならば、ある <InlineMath math="K \ge 1" />、<InlineMath math="\alpha > 0" /> が存在して、<InlineMath math="t \ge 0" /> で</p>
                 <BlockMath math="\|e^{At}\| \le Ke^{-\alpha t}" />
-                <p>が成り立つ。このとき、<InlineMath math="\sup_{t\ge 0}|f(t)| = F < \infty" /> ならば、<InlineMath math="x' = Ax + f" /> の解は</p>
+                <p>が成り立つ。このとき、<InlineMath math="\displaystyle \sup_{t\ge 0}|f(t)| = F < \infty" /> ならば、<InlineMath math="x' = Ax + f" /> の解は</p>
                 <BlockMath math="|x(t)| \le K|x_0| + \frac{KF}{\alpha}" />
                 <p>を満たし、有界である。</p>
             </ContentBox>
@@ -105,6 +105,11 @@ export default function NonHomogeneousLinearSystems() {
             <ContentBox type="remark" title="工学的意味">
                 <p>共鳴は、橋や建物が外力の周期と固有振動数の一致によって大きく揺れる現象や、楽器の共鳴胴が音を増幅する仕組みに関わります。現実の系には減衰があるので振幅は無限大にはなりませんが、固有振動数の近くで大きくなります。線形系の入出力の関係は、Theorem 2.4-1 の積分核 <InlineMath math="e^{A(t-s)}" /> による畳み込みであり、ラプラス変換すると伝達関数 <InlineMath math="(sI - A)^{-1}" /> の積になります。正弦波入力への応答（周波数応答）はフーリエ解析の主題です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「非斉次連立ODEの解法」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「安定性理論」を学びます。
+            </p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

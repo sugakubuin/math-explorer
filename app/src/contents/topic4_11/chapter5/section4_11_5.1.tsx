@@ -118,7 +118,7 @@ export default function CountingIrreducibles() {
             <p className="leading-relaxed">このようにして作る最大周期の数列は、M系列とよばれます。短い規則から長い周期が得られるので、実用にも使われています。</p>
 
             <ContentBox type="remark" title="擬似乱数への利用">
-                <p>次数 <InlineMath math="n" /> の原始多項式からは周期 <InlineMath math="2^n - 1" /> の列が得られ、<InlineMath math="0" /> と <InlineMath math="1" /> がほぼ同数現れます。通信や擬似乱数の生成に使われますが、線形な構造をもつので、そのまま暗号に使うことはできません。</p>
+                <p>次数 <InlineMath math="n" /> の原始多項式からは周期 <InlineMath math="2^n - 1" /> の列が得られ、<InlineMath math="0" /> と <InlineMath math="1" /> がほぼ同数現れます。通信や擬似乱数（ぎじらんすう）の生成に使われますが、線形な構造をもつので、そのまま暗号に使うことはできません。</p>
             </ContentBox>
 
             <p className="leading-relaxed">この節では、既約多項式の個数と位数を調べました。次の節では、すべての有限体を含む代数閉包と、そのガロア群を調べます。</p>

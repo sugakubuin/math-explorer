@@ -21,7 +21,7 @@ export default function EdgeworthExpansion() {
             <ContentBox type="definition" title="Definition 2.4-1 (エッジワース近似)">
                 <p><InlineMath math="E[X] = 0" />、<InlineMath math="E[X^2] = 1" />、<InlineMath math="\mu_3 = E[X^3]" /> とする。<InlineMath math="\Phi" /> と <InlineMath math="\phi" /> を標準正規分布の分布関数と密度として、次の関数を<b>第1次エッジワース近似</b>（first order Edgeworth approximation）という。</p>
                 <BlockMath math="G_n(x) = \Phi(x) - \frac{\mu_3}{6 \sqrt{n}} (x^2 - 1) \phi(x)" />
-                <p className="mt-2"><InlineMath math="\mu_3" /> を<b>歪度</b>（skewness）という。</p>
+                <p className="mt-2"><InlineMath math="\mu_3" /> を<b>歪度</b>（わいど、skewness）という。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-1 (指数分布の補正)">
@@ -90,7 +90,7 @@ export default function EdgeworthExpansion() {
 
             <p className="leading-relaxed">正規分布の分位点を使う統計の手法も、この展開で補正できます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.4-1 (分位点の補正)">
+            <ContentBox type="corollary" title="Corollary 2.4-1 (分位点の補正)">
                 <p>定理の仮定のもとで、<InlineMath math="z" /> を固定し <InlineMath math="x_n = z + \mu_3 (z^2 - 1)/(6\sqrt{n})" /> とおくと、次が成り立つ。</p>
                 <BlockMath math="F_n(x_n) = \Phi(z) + o(n^{-1/2})" />
             </ContentBox>

@@ -253,17 +253,25 @@ export default function SumsAndDirectSums() {
                 <p>Example 1.5-1 の <InlineMath math="U" />（<InlineMath math="xy" /> 平面）と <InlineMath math="W" />（<InlineMath math="yz" /> 平面）は <InlineMath math="U\cap W" /> が <InlineMath math="y" /> 軸であり、零ベクトルのみではない。実際、<InlineMath math="(0,1,0)=(0,1,0)+\boldsymbol{0}=\boldsymbol{0}+(0,1,0)" /> と2通りに分解でき、分解が一意でないので <InlineMath math="U+W" /> は直和ではない。</p>
             </ContentBox>
 
-            <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-lg mt-6">
-                <h3 className="font-bold text-lg mb-2">直和における次元定理</h3>
+            <p className="leading-relaxed">
+                2つの例を比べると、直和かどうかは共通部分の大きさで決まっていました。このことを、Theorem 1.5-1 の次元の式と結び付けておきます。
+            </p>
+
+            <ContentBox type="remark" title="直和と次元の足し算">
                 <p>
-                    直和のとき、共通部分は零ベクトルのみ、つまり次元としては「0次元」になります（<InlineMath math="\dim(W_1 \cap W_2) = 0" />）。
-                    したがって和の次元定理は以下のようにきれいな足し算となります：
+                    直和のとき、共通部分は零ベクトルだけなので、その次元は <InlineMath math="0" /> です（<InlineMath math="\dim(W_1 \cap W_2) = 0" />）。したがって、和空間の次元定理（Theorem 1.5-1）は、次のような単純な足し算になります。
                 </p>
                 <BlockMath math="\dim(W_1 \oplus W_2) = \dim W_1 + \dim W_2" />
-                <p className="text-sm">これを満たすかどうかで直和判定をすることも多くあります。</p>
-            </div>
+                <p>
+                    逆に、有限次元のとき <InlineMath math="\dim(W_1 + W_2) = \dim W_1 + \dim W_2" /> が成り立てば、Theorem 1.5-1 から <InlineMath math="\dim(W_1 \cap W_2) = 0" />、つまり <InlineMath math="W_1 \cap W_2 = \{\boldsymbol{0}\}" /> となり、和は直和です。次元を数えるだけで直和かどうかを判定できるので、この形で使うことがよくあります。
+                </p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <p className="leading-relaxed">
+                この節では、2つの部分空間から共通部分と和空間を作り、その次元の関係と、直和という特別な場合を調べました。要点を次にまとめます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§1.5 のまとめ">

@@ -72,6 +72,10 @@ export default function FundamentalTheoremOfCalculus() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.4-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 9.4-1 (合成関数の積分の微分)">
                 <p><InlineMath math="\displaystyle F(x) = \int_0^{x^2}\sin(t^2)\,dt" /> は、<InlineMath math="\displaystyle G(u) = \int_0^u\sin(t^2)\,dt" /> と <InlineMath math="u = x^2" /> の合成 <InlineMath math="F(x) = G(x^2)" /> である。第1基本定理により <InlineMath math="G'(u) = \sin(u^2)" /> であるから、連鎖律により <InlineMath math="F'(x) = G'(x^2)\cdot 2x = 2x\sin(x^4)" /> である。</p>
             </ContentBox>
@@ -107,6 +111,10 @@ export default function FundamentalTheoremOfCalculus() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.4-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 9.4-3 (定積分の計算)">
                 <p><InlineMath math="G(x) = \dfrac{x^{n+1}}{n + 1}" /> は <InlineMath math="G'(x) = x^n" /> をみたすので、<InlineMath math="\displaystyle \int_0^1x^n\,dx = \dfrac{1}{n + 1}" /> である。また <InlineMath math="G(x) = -\cos x" /> は <InlineMath math="G'(x) = \sin x" /> をみたすので、</p>
                 <BlockMath math="\int_0^{\pi}\sin x\,dx = -\cos\pi + \cos 0 = 2" />
@@ -125,6 +133,11 @@ export default function FundamentalTheoremOfCalculus() {
             <ContentBox type="remark" title="導関数に対する基本定理とルベーグ積分">
                 <p>導関数が有界でない場合も含めて、微分積分学の基本定理を完全に扱うには、ルベーグ積分の理論が必要です。この点は測度論で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「微分積分学の基本定理の証明」の内容を、次にまとめます。次の第10章では「広義積分」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

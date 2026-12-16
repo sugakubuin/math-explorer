@@ -177,6 +177,11 @@ export default function QuotientGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「商群（因子群）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「単純群」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="N \trianglelefteq G" /> なら、剰余類の積 <InlineMath math="(aN)(bN) = abN" /> は代表元の選び方によらない。正規でない部分群ではこの積は定まらない。</li>

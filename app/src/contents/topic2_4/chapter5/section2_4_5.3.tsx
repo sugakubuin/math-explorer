@@ -27,6 +27,20 @@ export default function DiagonalArgument() {
                 </p>
             </ContentBox>
 
+            <ContentBox type="example" title="Example 5.3-1 (非可算集合の例と、そうでない例)">
+                <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li>
+                        実数全体 <InlineMath math="\mathbb{R}" /> と開区間 <InlineMath math="(0, 1)" /> は非可算集合である。このことは、直後の Theorem 5.3-1 で証明する。
+                    </li>
+                    <li>
+                        自然数全体の冪集合 <InlineMath math="2^{\mathbb{N}}" /> も非可算集合である。これは §5.4 のカントールの定理から従う。
+                    </li>
+                    <li>
+                        一方、<InlineMath math="\mathbb{Z}" /> や <InlineMath math="\mathbb{Q}" /> は §5.2 で見たように可算集合なので、非可算集合ではない。無限集合であっても、非可算とは限らない。
+                    </li>
+                </ul>
+            </ContentBox>
+
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">実数の非可算性：対角線論法</h2>
@@ -56,7 +70,7 @@ export default function DiagonalArgument() {
                 対角線論法で作られる数がどのようなものか、数字を並べた具体例で見てみましょう。
             </p>
 
-            <ContentBox type="example" title="Example 5.3-1 (対角線の数の構成)">
+            <ContentBox type="example" title="Example 5.3-2 (対角線の数の構成)">
                 <p><InlineMath math="r_1 = 0.5000\dots" />、<InlineMath math="r_2 = 0.3333\dots" />、<InlineMath math="r_3 = 0.1111\dots" /> の先頭3項を考える。対角成分は <InlineMath math="d_{11} = 5" />、<InlineMath math="d_{22} = 3" />、<InlineMath math="d_{33} = 1" /> であるから、<InlineMath math="x_1 = 1" />、<InlineMath math="x_2 = 1" />、<InlineMath math="x_3 = 2" /> となり、<InlineMath math="x = 0.112\dots" /> である。この <InlineMath math="x" /> は <InlineMath math="r_1" /> とは第1位、<InlineMath math="r_2" /> とは第2位、<InlineMath math="r_3" /> とは第3位で異なる。</p>
             </ContentBox>
 
@@ -66,7 +80,7 @@ export default function DiagonalArgument() {
 
             <p className="leading-relaxed">具体的な集合に、この論法を適用します。</p>
 
-            <ContentBox type="example" title="Example 5.3-2 (無理数全体の非可算性)">
+            <ContentBox type="example" title="Example 5.3-3 (無理数全体の非可算性)">
                 <p><InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> は非可算である。実際、<InlineMath math="\mathbb{R} \setminus \mathbb{Q}" /> が可算ならば、</p>
                 <BlockMath math="\mathbb{R} = \mathbb{Q} \cup (\mathbb{R} \setminus \mathbb{Q})" />
                 <p className="mt-2">は2つの可算集合の和集合として可算になる（Proposition 5.2-2）。これは Theorem 5.3-1 に反する。</p>
@@ -95,7 +109,7 @@ export default function DiagonalArgument() {
                 0 と 1 の列でも同じ手順が働くことを、具体的な列で確認します。
             </p>
 
-            <ContentBox type="example" title="Example 5.3-3 (列の対角線の確認)">
+            <ContentBox type="example" title="Example 5.3-4 (列の対角線の確認)">
                 <p><InlineMath math="s_0 = (0, 0, 0, \dots)" />、<InlineMath math="s_1 = (1, 1, 1, \dots)" />、<InlineMath math="s_2 = (0, 1, 0, 1, \dots)" /> の先頭3つについて、<InlineMath math="t(0) = 1 - s_0(0) = 1" />、<InlineMath math="t(1) = 1 - s_1(1) = 0" />、<InlineMath math="t(2) = 1 - s_2(2) = 1" /> である。したがって <InlineMath math="t = (1, 0, 1, \dots)" /> は、<InlineMath math="s_0" /> と第0項、<InlineMath math="s_1" /> と第1項、<InlineMath math="s_2" /> と第2項で異なる。</p>
             </ContentBox>
 
@@ -112,6 +126,11 @@ export default function DiagonalArgument() {
                     「無限は一つだけではない」というこの事実は、現代数学のあらゆる場所で「存在証明」を行う際の強力な武器となっています。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「カントールの対角線論法」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「カントールの定理」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.3 のまとめ">

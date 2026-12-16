@@ -42,6 +42,10 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 4.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 4.2-1 (連続関数の例)">
                 <p>定数関数と <InlineMath math="f(x) = x" /> は連続であるから、積と和により多項式はすべて連続であり、商により有理関数は分母が零でない点で連続である。また、<InlineMath math="||x| - |a|| \le |x - a|" /> であるから <InlineMath math="|x|" /> は連続であり、<InlineMath math="\sin(x^2 + 1)" /> は連続関数 <InlineMath math="x^2 + 1" /> と <InlineMath math="\sin" /> の合成として連続である。</p>
             </ContentBox>
@@ -63,6 +67,10 @@ export default function AlgebraicPropertiesOfContinuousFunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 4.2-2 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 4.2-2 (符号の保存の確認)">
                 <p><InlineMath math="f(x) = x^2 - 2" /> は <InlineMath math="f(2) = 2 > 0" /> である。<InlineMath math="|x - 2| < 1/5" /> のとき <InlineMath math="|x + 2| < 21/5" /> であるから</p>

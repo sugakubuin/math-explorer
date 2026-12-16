@@ -140,6 +140,11 @@ export default function PoincareBendixsonTheorem() {
                 <p>証明でジョルダン曲線定理を使ったように、この定理は平面の位相的な性質に依存しています。3 次元以上では軌道が閉曲線の内外を自由に行き来できるので、定理は成り立ちません。実際、ローレンツ系のように、有界な領域に留まりながら平衡点にも周期軌道にも近づかない複雑な解（カオス）が現れます（§3.6）。また、ファン・デル・ポール方程式 <InlineMath math="x'' - \mu(1 - x^2)x' + x = 0" />（<InlineMath math="\mu > 0" />）がただ一つのリミットサイクルを持つことなど、周期軌道の個数の問題は力学系理論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ポアンカレ＝ベンディクソンの定理」を学びました。大切な点を次に整理します。続く §3.5 では「大域的安定性と応用」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\omega" /> 極限集合は解が長時間後に集まる点の集合で、コンパクト集合に留まる解では空でなく、コンパクトかつ不変である。</li>

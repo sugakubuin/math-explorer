@@ -45,7 +45,7 @@ export default function ConcreteDualSpaces() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ルベーグ空間の双対</h2>
-            <p className="leading-relaxed">測度空間の場合は、測度論のリースの表現定理が対応します。<InlineMath math="\mu" /> が <InlineMath math="\sigma" /> 有限で <InlineMath math="1 \le p < \infty" /> ならば、<InlineMath math="g \in L^q(\mu)" /> に <InlineMath math="f \mapsto \int fg\,d\mu" /> を対応させる写像は <InlineMath math="L^q(\mu)" /> から <InlineMath math="L^p(\mu)^*" /> への等長同型です（3-3 測度論 Theorem 7.5-1）。</p>
+            <p className="leading-relaxed">測度空間の場合は、測度論のリースの表現定理が対応します。<InlineMath math="\mu" /> が <InlineMath math="\sigma" /> 有限で <InlineMath math="1 \le p < \infty" /> ならば、<InlineMath math="g \in L^q(\mu)" /> に <InlineMath math="f \mapsto \int fg\,d\mu" /> を対応させる写像は <InlineMath math="L^q(\mu)" /> から <InlineMath math="L^p(\mu)^*" /> への等長同型です（3-3 測度論 の Theorem 7.5-1）。</p>
 
             <ContentBox type="example" title="Example 5.2-2 (汎関数のノルムの計算)">
                 <p><InlineMath math="L^2(0,1)" /> 上の <InlineMath math="\displaystyle \varphi(f) = \int_0^1 t f(t)\,dt" /> は、<InlineMath math="g(t) = t" /> に対応する。よって <InlineMath math="\|\varphi\| = \|g\|_2 = 1/\sqrt{3}" /> である。同じ式を <InlineMath math="L^1(0,1)" /> 上の汎関数とみると、<InlineMath math="\|\varphi\| = \|g\|_\infty = 1" /> になる。</p>
@@ -105,15 +105,15 @@ export default function ConcreteDualSpaces() {
 
             <ContentBox type="proof" title="Proof">
                 <p>以下、開集合は <InlineMath math="K" /> の相対位相で考える。開集合 <InlineMath math="U" /> に対し、<InlineMath math="0 \le f \le 1" /> で台が <InlineMath math="U" /> に含まれる <InlineMath math="f" /> にわたる <InlineMath math="\varphi(f)" /> の上限を <InlineMath math="\mu(U)" /> とする。一般の <InlineMath math="E" /> には、<InlineMath math="E" /> を含む開集合の <InlineMath math="\mu(U)" /> の下限 <InlineMath math="\mu^{\ast}(E)" /> を対応させる。</p>
-                <p>外測度であること：<InlineMath math="f" /> の台が <InlineMath math="\bigcup U_i" /> に含まれるとき、台はコンパクトなので有限個の <InlineMath math="U_i" /> で覆える。1の分割（2-5 位相空間論 Theorem 7.9-3）により <InlineMath math="f = \sum f h_i" />（<InlineMath math="f h_i" /> の台は <InlineMath math="U_i" /> に含まれる）と分けると、<InlineMath math="\varphi(f) \le \sum \mu(U_i)" /> となる。これから可算劣加法性が従う。</p>
+                <p>外測度であること：<InlineMath math="f" /> の台が <InlineMath math="\bigcup U_i" /> に含まれるとき、台はコンパクトなので有限個の <InlineMath math="U_i" /> で覆える。1の分割（2-5 位相空間論 の Theorem 7.9-3）により <InlineMath math="f = \sum f h_i" />（<InlineMath math="f h_i" /> の台は <InlineMath math="U_i" /> に含まれる）と分けると、<InlineMath math="\varphi(f) \le \sum \mu(U_i)" /> となる。これから可算劣加法性が従う。</p>
                 <p>開集合の可測性：開集合 <InlineMath math="U, V" /> をとる。<InlineMath math="f" /> の台が <InlineMath math="V \cap U" />、<InlineMath math="g" /> の台が <InlineMath math="V" /> から <InlineMath math="f" /> の台を除いた集合に含まれれば、<InlineMath math="\mu(V) \ge \varphi(f) + \varphi(g)" /> である。<InlineMath math="g" />、<InlineMath math="f" /> の順に上限をとると</p>
                 <BlockMath math="\mu(V) \ge \mu(V \cap U) + \mu^{\ast}(V \setminus U)" />
-                <p>を得る。カラテオドリの定理（3-3 測度論 Theorem 1.3-1）より、ボレル集合は可測で、<InlineMath math="\mu^{\ast}" /> はボレル集合上の測度である。以下これも <InlineMath math="\mu" /> と書く。<InlineMath math="\mu(K) = \varphi(1)" /> である。</p>
+                <p>を得る。カラテオドリの定理（3-3 測度論 の Theorem 1.3-1）より、ボレル集合は可測で、<InlineMath math="\mu^{\ast}" /> はボレル集合上の測度である。以下これも <InlineMath math="\mu" /> と書く。<InlineMath math="\mu(K) = \varphi(1)" /> である。</p>
                 <p>積分表示：<InlineMath math="0 \le g \le 1" /> とする。コンパクト集合 <InlineMath math="C" /> 上で <InlineMath math="g = 1" /> ならば、<InlineMath math="0 < c < 1" /> に対して <InlineMath math="\{g > c\}" /> に台をもつ <InlineMath math="h" /> は <InlineMath math="ch \le g" /> を満たすので、<InlineMath math="\mu(C) \le \varphi(g)" /> である。開集合 <InlineMath math="U" /> の外で <InlineMath math="g = 0" /> ならば、<InlineMath math="\max(g - \varepsilon, 0)" /> の台は <InlineMath math="U" /> に含まれるので、<InlineMath math="\varphi(g) \le \mu(U)" /> である。</p>
                 <p><InlineMath math="0 \le f \le 1" /> と自然数 <InlineMath math="N" /> に対し、<InlineMath math="f_k = \min(\max(Nf - k + 1, 0), 1)" /> とすると <InlineMath math="f = (f_1 + \cdots + f_N)/N" /> である。<InlineMath math="C_k = \{f \ge k/N\}" /> とおけば</p>
                 <BlockMath math="\begin{aligned} \varphi(f_k) &\le \mu(C_{k-1}), \\ \int f_k\,d\mu &\ge \mu(C_k) \end{aligned}" />
                 <p>となる。差を <InlineMath math="k" /> について足して <InlineMath math="N" /> で割ると、<InlineMath math="\varphi(f) - \int f\,d\mu \le \mu(K)/N" /> である。<InlineMath math="1 - f" /> にも同じ評価を使えば等号を得る。線形性により、すべての <InlineMath math="f" /> で成り立つ。</p>
-                <p>一意性：開集合 <InlineMath math="U \ne K" /> の指示関数は、連続関数 <InlineMath math="g_m(x) = \min(1, m\,d(x, K \setminus U))" /> の増加極限である。単調収束定理より、2つの測度は開集合上で一致し、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）よりすべてのボレル集合で一致する。</p>
+                <p>一意性：開集合 <InlineMath math="U \ne K" /> の指示関数は、連続関数 <InlineMath math="g_m(x) = \min(1, m\,d(x, K \setminus U))" /> の増加極限である。単調収束定理より、2つの測度は開集合上で一致し、<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 の Theorem 1.1-1）よりすべてのボレル集合で一致する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

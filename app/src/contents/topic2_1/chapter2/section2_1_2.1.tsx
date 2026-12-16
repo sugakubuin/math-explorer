@@ -177,6 +177,11 @@ export default function LinearIndependenceAndDependence() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                この節では「線形独立・従属の定義」を学びました。大切な点を次に整理します。続く §2.2 では「線形独立の判定法」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -127,6 +127,11 @@ export default function HeatInitialValueProblem() {
                 <p>線形系 <InlineMath math="x' = Ax + b(t)" /> の解の公式 <InlineMath math="\displaystyle x(t) = \int_0^te^{A(t-s)}b(s)\,ds" />（初期値 0、Theorem 2.4-1）では、時刻 <InlineMath math="s" /> の入力 <InlineMath math="b(s)" /> が斉次方程式の流れ <InlineMath math="e^{A(t-s)}" /> で運ばれます。デュアメルの原理はその偏微分方程式版で、<InlineMath math="e^{A(t-s)}" /> の役割を熱核との畳み込みが果たしています。同じ原理は波動方程式など他の線形発展方程式にも使えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「初期値問題と畳み込みによる解」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「境界値問題と分離変数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>有界な初期値 <InlineMath math="f" /> に対し、<InlineMath math="u = K(\cdot, t) * f" /> は <InlineMath math="t > 0" /> で滑らかな解であり、<InlineMath math="f" /> の連続点で初期値をとる。</li>

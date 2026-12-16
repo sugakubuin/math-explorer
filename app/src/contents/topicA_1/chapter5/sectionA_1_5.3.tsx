@@ -41,7 +41,7 @@ export default function DirectedEulerTrails() {
 
             <p className="leading-relaxed">閉じていないオイラー路の条件は、端点でつり合いが1だけずれることです。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.3-1 (有向オイラー路)">
+            <ContentBox type="corollary" title="Corollary 5.3-1 (有向オイラー路)">
                 <p>弧を持つ弱連結な有向多重グラフが、閉じていない有向オイラー路を持つことと、次の条件は同値である。ある頂点 <InlineMath math="s" /> で <InlineMath math="\deg^+ = \deg^- + 1" />、別の頂点 <InlineMath math="t" /> で <InlineMath math="\deg^- = \deg^+ + 1" />、他の頂点で <InlineMath math="\deg^+ = \deg^-" /> である。</p>
             </ContentBox>
 

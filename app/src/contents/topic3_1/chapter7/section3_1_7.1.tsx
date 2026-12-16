@@ -117,6 +117,11 @@ export default function StokesTheoremStatement() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ストークスの定理の主張」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「ストークスの定理の証明」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲面の境界の正の向きは、パラメータ領域の境界の正の向きを写したものであり、法線に対して右ねじの向きである。</li>

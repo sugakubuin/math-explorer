@@ -39,7 +39,7 @@ export default function ReflectionPrinciple() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">最大値の分布</h2>
 
-            <p className="leading-relaxed"><InlineMath math="M_t = \max_{s \leq t} B_s" /> とし、<InlineMath math="a > 0" /> に初めて達する時刻を <InlineMath math="\tau_a" /> とします。</p>
+            <p className="leading-relaxed"><InlineMath math="\displaystyle M_t = \max_{s \leq t} B_s" /> とし、<InlineMath math="a > 0" /> に初めて達する時刻を <InlineMath math="\tau_a" /> とします。</p>
 
             <ContentBox type="theorem" title="Theorem 3.4-2 (最大値と終点の同時分布)">
                 <p><InlineMath math="a > 0" />、<InlineMath math="b \leq a" /> ならば次が成り立つ。</p>
@@ -71,7 +71,7 @@ export default function ReflectionPrinciple() {
 
             <p className="leading-relaxed">最大値の分布を時間の関数と見れば、到達時刻の分布になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.4-1 (到達時刻の密度)">
+            <ContentBox type="corollary" title="Corollary 3.4-1 (到達時刻の密度)">
                 <p><InlineMath math="a > 0" /> に対して <InlineMath math="\tau_a" /> は確率 <InlineMath math="1" /> で有限で、密度は次の式で与えられる。</p>
                 <BlockMath math="f_a(t) = \frac{a}{\sqrt{2 \pi t^3}} e^{-a^2 / (2t)}" />
                 <p className="mt-2">また <InlineMath math="E[\tau_a] = \infty" /> である。</p>

@@ -27,7 +27,7 @@ export default function GartnerEllisTheorem() {
                 <p className="mt-2">成分はすべて正で固有値は実数の2つに分かれるので、<InlineMath math="\Lambda(\lambda)" /> は大きいほうの固有値 <InlineMath math="\rho(\lambda)" /> の対数である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed"><InlineMath math="\Lambda" /> は、ヘルダーの不等式より凸関数の極限なので、凸です。<InlineMath math="I(x) = \sup_{\lambda} (\lambda x - \Lambda(\lambda))" /> とします。<InlineMath math="\Lambda(0) = 0" /> より <InlineMath math="I \geq 0" /> です。</p>
+            <p className="leading-relaxed"><InlineMath math="\Lambda" /> は、ヘルダーの不等式より凸関数の極限なので、凸です。<InlineMath math="\displaystyle I(x) = \sup_{\lambda} (\lambda x - \Lambda(\lambda))" /> とします。<InlineMath math="\Lambda(0) = 0" /> より <InlineMath math="I \geq 0" /> です。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -42,7 +42,7 @@ export default function GartnerEllisTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\Lambda" /> は凸だから <InlineMath math="\Lambda(\lambda) \geq \lambda m" /> である。よって <InlineMath math="I(m) = 0" /> で、<InlineMath math="x \geq m" /> では <InlineMath math="I(x) = \sup_{\lambda \geq 0} (\lambda x - \Lambda(\lambda))" /> である。<InlineMath math="\lambda \geq 0" /> について <InlineMath math="P(Z_n \geq x) \leq e^{-n \lambda x} E e^{n \lambda Z_n}" /> だから、上極限は <InlineMath math="-I(x)" /> 以下である。<InlineMath math="x \leq m" /> も同様で、あとは Theorem 5.1-1 と同じ論法により上界を得る。</p>
+                <p><InlineMath math="\Lambda" /> は凸だから <InlineMath math="\Lambda(\lambda) \geq \lambda m" /> である。よって <InlineMath math="I(m) = 0" /> で、<InlineMath math="x \geq m" /> では <InlineMath math="\displaystyle I(x) = \sup_{\lambda \geq 0} (\lambda x - \Lambda(\lambda))" /> である。<InlineMath math="\lambda \geq 0" /> について <InlineMath math="P(Z_n \geq x) \leq e^{-n \lambda x} E e^{n \lambda Z_n}" /> だから、上極限は <InlineMath math="-I(x)" /> 以下である。<InlineMath math="x \leq m" /> も同様で、あとは Theorem 5.1-1 と同じ論法により上界を得る。</p>
                 <p className="mt-2">後半を示す。<InlineMath math="I(x) = 0" /> はすべての <InlineMath math="\lambda" /> で <InlineMath math="\Lambda(\lambda) \geq \lambda x" /> となることと同値で、原点での微分可能性より <InlineMath math="x = m" /> に限る。<InlineMath math="I" /> は凸なので、<InlineMath math="I(m \pm \delta) > 0" /> であり、上界より結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -66,7 +66,7 @@ export default function GartnerEllisTheorem() {
                 <p><InlineMath math="x = \Lambda'(\lambda_0)" /> と書ける点をまず考える。密度が <InlineMath math="e^{n \lambda_0 z}" /> に比例するように重みを変えた <InlineMath math="Z_n" /> の分布を <InlineMath math="Q_n" /> とする。<InlineMath math="Q_n" /> の極限の関数は <InlineMath math="\Lambda(\lambda_0 + \mu) - \Lambda(\lambda_0)" /> で、原点の微分は <InlineMath math="x" /> である。Theorem 5.4-1 より <InlineMath math="Q_n(|z - x| < \delta) \to 1" /> である。重みを戻すと</p>
                 <BlockMath math="\begin{aligned} &\liminf_n \frac1n \log P(|Z_n - x| < \delta) \\ &\quad \geq \Lambda(\lambda_0) - \lambda_0 x - |\lambda_0| \delta \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\Lambda" /> は凸だから、<InlineMath math="\lambda x - \Lambda(\lambda)" /> は <InlineMath math="\lambda_0" /> で最大で、<InlineMath math="I(x) = \lambda_0 x - \Lambda(\lambda_0)" /> である。</p>
-                <p className="mt-2"><InlineMath math="J = \Lambda'(\mathbb{R})" /> は、<InlineMath math="\Lambda'" /> が連続で非減少なので区間である。<InlineMath math="J" /> の閉包の外の点では <InlineMath math="I = \infty" /> である。たとえば <InlineMath math="x > \sup J = b" /> ならば、<InlineMath math="\Lambda(\lambda) \leq \lambda b" />（<InlineMath math="\lambda > 0" />）より <InlineMath math="\lambda x - \Lambda(\lambda) \to \infty" /> となる。<InlineMath math="J" /> の端点では、下半連続な凸関数の値は内側からの極限に等しい。よって <InlineMath math="\inf_G I = \inf_{G \cap J} I" /> であり、結論を得る。</p>
+                <p className="mt-2"><InlineMath math="J = \Lambda'(\mathbb{R})" /> は、<InlineMath math="\Lambda'" /> が連続で非減少なので区間である。<InlineMath math="J" /> の閉包の外の点では <InlineMath math="I = \infty" /> である。たとえば <InlineMath math="x > \sup J = b" /> ならば、<InlineMath math="\Lambda(\lambda) \leq \lambda b" />（<InlineMath math="\lambda > 0" />）より <InlineMath math="\lambda x - \Lambda(\lambda) \to \infty" /> となる。<InlineMath math="J" /> の端点では、下半連続な凸関数の値は内側からの極限に等しい。よって <InlineMath math="\displaystyle \inf_G I = \inf_{G \cap J} I" /> であり、結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

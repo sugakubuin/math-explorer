@@ -229,7 +229,7 @@
   - Theorem 3.1-1 (1階の条件：$C$ を開凸集合、$f$ を $C$ で微分可能とする。次は同値である。 (1) $f$ は凸である。 (2) すべての $x, y \in C$ で次が成り立つ。 $f(y) \ge f(x) + \langle\nabla f(x), y - x\rangle$ (3) すべての $x, y \in C$ で次が成り立つ。 $\langle \nabla f(x) - \nabla f(y), x - y\rangle \ge 0$)
   - Proof ((1)$\Rightarrow$(2): 凸性より $f(x + t(y-x)) - f(x) \le t(f(y) - f(x))$ である。$t$ で割って $t \to 0$ とする。 (2)$\Rightarrow$(3): (2) と、$x, y$ を入れ替えた式を足す)
   - Theorem 3.1-2 (2階の条件：$C$ を開凸集合、$f \in C^2(C)$ とする。$f$ が凸であることは、ヘッセ行列 $\nabla^2 f(x)$ がすべての $x \in C$ で半正定値であることと同値である)
-  - Proof (凸性は、$C$ に含まれる各直線上の制限が凸であることと同じである。$g(t) = f(x + td)$ の2階導関数は $g''(t) = \langle\nabla^2 f(x + td)d, d\rangle$ である。1変数では、凸性は $g'' \ge 0$ と同値である（2-3 実解析 Proposition 6.2-3）)
+  - Proof (凸性は、$C$ に含まれる各直線上の制限が凸であることと同じである。$g(t) = f(x + td)$ の2階導関数は $g''(t) = \langle\nabla^2 f(x + td)d, d\rangle$ である。1変数では、凸性は $g'' \ge 0$ と同値である（2-3 実解析 の Proposition 6.2-3）)
   - Example 3.1-3 (2次形式と log-sum-exp：対称行列 $Q$ に対し $f(x) = \langle Qx, x\rangle/2$ のヘッセ行列は $Q$ なので、$f$ が凸であることは $Q$ が半正定値であることと同値である。また $\displaystyle f(x) = \log\sum e^{x_i}$ では、$\displaystyle p_i = e^{x_i}/\sum_j e^{x_j}$ とすると $\langle\nabla^2 f(x)d, d\rangle = \sum p_i d_i^2 - \Bigl(\sum p_i d_i\Bigr)^2$ である。右辺はコーシー＝シュワルツの不等式より非負なので、$f$ は凸である)
 
 - **3. 凸性を保つ操作**

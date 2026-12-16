@@ -114,7 +114,7 @@ export default function Section2_2_11_1() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\|\boldsymbol{r}'\|" /> は連続であるから、微分積分学の基本定理より <InlineMath math="s'(t) = \|\boldsymbol{r}'(t)\|" /> であり、これは連続で、正則性より <InlineMath math="s'(t) > 0" /> である。したがって <InlineMath math="s" /> は <InlineMath math="C^1" /> 級の狭義単調増加関数であり、<InlineMath math="[a,b]" /> から <InlineMath math="[0,L]" /> への全単射である。逆関数の微分法則により、逆関数 <InlineMath math="t(s)" /> は微分可能で <InlineMath math="t'(s) = \dfrac{1}{s'(t(s))} = \dfrac{1}{\|\boldsymbol{r}'(t(s))\|}" /> であり、これは連続であるから <InlineMath math="t(s)" /> は <InlineMath math="C^1" /> 級である。連鎖律より</p>
-                <BlockMath math="\frac{d\tilde{\boldsymbol{r}}}{ds} = \boldsymbol{r}'(t(s))\,t'(s) = \frac{\boldsymbol{r}'(t(s))}{\|\boldsymbol{r}'(t(s))\|}" />
+                <BlockMath math="\begin{aligned} \frac{d\tilde{\boldsymbol{r}}}{ds} &= \boldsymbol{r}'(t(s))\,t'(s) \\ &= \frac{\boldsymbol{r}'(t(s))}{\|\boldsymbol{r}'(t(s))\|} \end{aligned}" />
                 <p className="mt-2">であり、この大きさは <InlineMath math="1" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -128,6 +128,11 @@ export default function Section2_2_11_1() {
             <ContentBox type="remark" title="弧長パラメータの最大の特徴">
                 <p>弧長パラメータ表示は、曲線上を常に速さ <InlineMath math="1" /> で動く等速運動の表示です。パラメータの取り方による「速さ」の違いが消えるので、曲線の形そのものがもつ性質（曲がり具合を表す曲率など）を、パラメータの取り方に依存せずに調べるための標準的な道具になります。次節以降で扱う弧長の計算や、曲率・フルネ＝セレ標構の定義は、この表示を用いると簡潔に表せます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「パラメータ曲線と正則性」について見てきました。最後に、要点をまとめておきます。次の §11.2 では「曲線の弧長の計算」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§11.1 のまとめ">

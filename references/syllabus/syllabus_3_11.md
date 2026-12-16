@@ -11,7 +11,7 @@
 **内容:** 双対空間と双対基底を復習し、基底変換のもとでの双対基底の変わり方を調べる
 
 - **1. 双対空間と線形形式**
-  - Definition 1.1-1 (双対空間：体 $K$ 上の有限次元ベクトル空間 $V$ から $K$ への線形写像の全体 $V^* = \mathrm{Hom}(V, K)$ を双対空間（dual space）といい、その元を線形形式（linear form）、線形汎関数（linear functional）、余ベクトル（covector）、$1$ 形式（$1$-form）という；2-1 Definition 4.1-2 の復習)
+  - Definition 1.1-1 (双対空間：体 $K$ 上の有限次元ベクトル空間 $V$ から $K$ への線形写像の全体 $V^* = \mathrm{Hom}(V, K)$ を双対空間（dual space）といい、その元を線形形式（linear form）、線形汎関数（linear functional）、余ベクトル（covector）、$1$ 形式（$1$-form）という；2-1 線形代数学II の Definition 4.1-2 の復習)
   - Example 1.1-1 (線形形式の例：$\mathbb{R}^3$ 上の $\varphi(x, y, z) = 2x - y + 3z$；$2$ 次以下の多項式の空間上の $p \mapsto p(1)$ と $p \mapsto \int_0^1 p(t)\,dt$；$p(t) = t^2$ での値 $1$ と $1/3$ を計算)
   - Remark (線形形式の幾何的な見方：$\varphi \neq 0$ の等高面 $\varphi = c$ は平行な超平面の族であり、ベクトルの「目盛り」を読む道具とみなせる)
 
@@ -32,7 +32,7 @@
 **内容:** 評価写像による $V$ から $V^{**}$ への自然な同型と、「自然」の意味
 
 - **1. 評価写像**
-  - Definition 1.2-1 (二重双対空間と評価写像：$V^{**} = (V^*)^*$ を二重双対空間（double dual space）という；$v \in V$ に対し $\mathrm{ev}_v(\varphi) = \varphi(v)$ で $\mathrm{ev}_v \in V^{**}$ を定め、$\iota_V : V \to V^{**}$、$v \mapsto \mathrm{ev}_v$ を評価写像（evaluation map）または自然な埋め込みという；2-1 Definition 4.4-2 の復習)
+  - Definition 1.2-1 (二重双対空間と評価写像：$V^{**} = (V^*)^*$ を二重双対空間（double dual space）という；$v \in V$ に対し $\mathrm{ev}_v(\varphi) = \varphi(v)$ で $\mathrm{ev}_v \in V^{**}$ を定め、$\iota_V : V \to V^{**}$、$v \mapsto \mathrm{ev}_v$ を評価写像（evaluation map）または自然な埋め込みという；2-1 線形代数学II の Definition 4.4-2 の復習)
   - Example 1.2-1 (評価写像の値：$v = (3, -1) \in \mathbb{R}^2$ に対し $\mathrm{ev}_v(e^1) = 3$、$\mathrm{ev}_v(e^2) = -1$、$\mathrm{ev}_v(2e^1 + 5e^2) = 1$ を計算)
   - Proposition 1.2-1 (評価写像は単射線形写像：$\iota_V$ は線形で、$v \neq 0$ なら $\varphi(v) \neq 0$ となる $\varphi \in V^*$ が存在する)
   - Proof (線形性は定義から；$v \neq 0$ を基底 $v = e_1, e_2, \ldots$ に延長し、$\varphi = e^1$ をとる)
@@ -50,7 +50,7 @@
 **内容:** 線形写像の双対写像と転置行列、零化空間を通した階数の関係
 
 - **1. 双対写像の定義と性質**
-  - Definition 1.3-1 (双対写像：線形写像 $f : V \to W$ に対し $f^* : W^* \to V^*$ を $f^*(\psi) = \psi \circ f$ で定め、双対写像（dual map）、転置写像（transpose）という；記号 $f^*$、${}^t f$、$f^{\mathsf{T}}$；引き戻し（pullback）とも呼ぶ；2-1 Definition 4.3-1 の復習)
+  - Definition 1.3-1 (双対写像：線形写像 $f : V \to W$ に対し $f^* : W^* \to V^*$ を $f^*(\psi) = \psi \circ f$ で定め、双対写像（dual map）、転置写像（transpose）という；記号 $f^*$、${}^t f$、$f^{\mathsf{T}}$；引き戻し（pullback）とも呼ぶ；2-1 線形代数学II の Definition 4.3-1 の復習)
   - Example 1.3-1 (双対写像の計算：$f(x, y) = (x + 2y, 3x + 4y, 5x + 6y)$、$\psi = 2e^1 + e^2 + 3e^3$ のとき $f^*\psi(x, y) = 20x + 26y$ を計算)
   - Proposition 1.3-1 (双対写像の性質：$(af + bg)^* = af^* + bg^*$、$(g \circ f)^* = f^* \circ g^*$、$(\mathrm{id}_V)^* = \mathrm{id}_{V^*}$；$f$ が同型なら $f^*$ も同型で $(f^*)^{-1} = (f^{-1})^*$)
   - Proof (いずれも $\psi$ と $v$ で評価して定義から確かめる；同型の主張は合成の式に $f^{-1}$ を代入する)
@@ -90,7 +90,7 @@
 
 - **2. $n$ 重線形写像と成分表示**
   - Definition 2.1-2 ($n$ 重線形写像：$f : V_1 \times \cdots \times V_n \to U$ が各変数について線形なとき $n$ 重線形写像（多重線形写像、multilinear map）という；その全体を $L(V_1, \ldots, V_n; U)$ と書く)
-  - Example 2.1-4 ($n$ 重線形写像の例：$n$ 次正方行列の列についての行列式（1-1 Theorem 4.4-2）；スカラー三重積 $u \cdot (v \times w)$ が $3$ 重線形であることを確認)
+  - Example 2.1-4 ($n$ 重線形写像の例：$n$ 次正方行列の列についての行列式（1-1 線形代数学I の Theorem 4.4-2）；スカラー三重積 $u \cdot (v \times w)$ が $3$ 重線形であることを確認)
   - Theorem 2.1-1 (基底での値による決定：各 $V_i$ の基底を固定すると、$n$ 重線形写像は基底の組での値で一意に決まり、その値は任意に指定できる；$\dim L(V_1, \ldots, V_n; U) = \dim V_1 \cdots \dim V_n \cdot \dim U$)
   - Proof (各変数を基底で展開すると値が基底での値の多重線形結合で書ける；逆にその式で定めた写像が多重線形であることを確かめる)
   - Example 2.1-5 ($2$ 次の行列式の復元：$D(e_1, e_1) = D(e_2, e_2) = 0$、$D(e_1, e_2) = 1$、$D(e_2, e_1) = -1$ を満たす双線形形式が $D(v, w) = v_1 w_2 - v_2 w_1$ になることを計算)
@@ -130,7 +130,7 @@
   - Definition 2.3-2 (テンソル積の構成：$F(V \times W)$ の中で $\delta_{(v + v', w)} - \delta_{(v, w)} - \delta_{(v', w)}$、$\delta_{(av, w)} - a\delta_{(v, w)}$ と第 2 変数についての同様の元で張られる部分空間を $R$ とし、$V \otimes W = F(V \times W)/R$、$v \otimes w = \delta_{(v, w)} + R$ と定める)
   - Example 2.3-2 (関係式からの計算：$(2v) \otimes w = v \otimes (2w) = 2(v \otimes w)$、$v \otimes 0 = 0$ を $R$ の元を用いて導く)
   - Theorem 2.3-1 (構成の正当性：Definition 2.3-2 の $(V \otimes W, \otimes)$ は Definition 2.2-1 の普遍性を満たす)
-  - Proof ($\otimes$ の双線形性は $R$ の定義そのもの；双線形写像 $f$ から Proposition 2.3-1 で $F(V \times W) \to U$ を作り、$R$ 上で $0$ になることから商空間に降ろす（3-9 Theorem 10.2-1）；一意性は純粋テンソルが生成することから)
+  - Proof ($\otimes$ の双線形性は $R$ の定義そのもの；双線形写像 $f$ から Proposition 2.3-1 で $F(V \times W) \to U$ を作り、$R$ 上で $0$ になることから商空間に降ろす（3-9 環論 の Theorem 10.2-1）；一意性は純粋テンソルが生成することから)
   - Remark (多重テンソル積の存在：$F(V_1 \times \cdots \times V_n)$ を各変数の線形性の関係式で割れば同様に構成でき、$n$ 重のテンソル積も存在する)
 
 - **3. 基底と次元**
@@ -203,7 +203,7 @@
 **内容:** テンソル空間の直和による結合代数の構造と、その普遍性
 
 - **1. テンソル代数の定義**
-  - Definition 3.2-1 (テンソル代数：$V^{\otimes 0} = K$ として $T(V) = \bigoplus_{k \geq 0} V^{\otimes k}$ に、$V^{\otimes k} \times V^{\otimes l} \to V^{\otimes (k + l)}$ のテンソル積を双線形に拡張した乗法を入れたものをテンソル代数（tensor algebra）という；3-9 Definition 12.3-1 の多元環（代数）であり、$V^{\otimes k}$ の元を $k$ 次の斉次元という)
+  - Definition 3.2-1 (テンソル代数：$V^{\otimes 0} = K$ として $T(V) = \bigoplus_{k \geq 0} V^{\otimes k}$ に、$V^{\otimes k} \times V^{\otimes l} \to V^{\otimes (k + l)}$ のテンソル積を双線形に拡張した乗法を入れたものをテンソル代数（tensor algebra）という；3-9 環論 の Definition 12.3-1 の多元環（代数）であり、$V^{\otimes k}$ の元を $k$ 次の斉次元という)
   - Example 3.2-1 ($1$ 次元の場合：$V = Ke$ なら $V^{\otimes k} = K e^{\otimes k}$ で $T(V) \cong K[x]$；$(1 + e) \otimes (2 - e \otimes e) = 2 + 2e - e^{\otimes 2} - e^{\otimes 3}$ を計算)
   - Proposition 3.2-1 (テンソル代数の構造：$T(V)$ は単位元 $1 \in K$ をもつ結合的な $K$ 上の代数で、次数について $V^{\otimes k} \otimes V^{\otimes l} \subset V^{\otimes (k + l)}$；$\dim V \geq 2$ なら非可換)
   - Proof (乗法の well-defined 性と結合律は Proposition 2.3-3 の結合律から；非可換性は $e_1 \otimes e_2 \neq e_2 \otimes e_1$（Theorem 2.3-2）から)
@@ -232,10 +232,10 @@
   - Proof ($\tau \cdot \mathrm{Sym}(T)$ で $\sigma \mapsto \tau\sigma$ が $S_k$ の全単射であることを使う)
 
 - **3. 交代テンソルと交代化**
-  - Definition 3.3-3 (交代テンソルと交代化作用素：すべての $\sigma$ で $\sigma \cdot T = \mathrm{sgn}(\sigma) T$ となる $T$ を交代テンソル（alternating tensor、反対称テンソル）といい、その全体を $A^k(V)$ と書く；$\mathrm{Alt}(T) = \frac{1}{k!}\sum_{\sigma} \mathrm{sgn}(\sigma)\, \sigma \cdot T$ を交代化作用素（alternator）という；符号は 2-8 Definition 7.1-2)
+  - Definition 3.3-3 (交代テンソルと交代化作用素：すべての $\sigma$ で $\sigma \cdot T = \mathrm{sgn}(\sigma) T$ となる $T$ を交代テンソル（alternating tensor、反対称テンソル）といい、その全体を $A^k(V)$ と書く；$\mathrm{Alt}(T) = \frac{1}{k!}\sum_{\sigma} \mathrm{sgn}(\sigma)\, \sigma \cdot T$ を交代化作用素（alternator）という；符号は 2-8 群論I の Definition 7.1-2)
   - Example 3.3-3 (交代化の計算：$\mathrm{Alt}(e_1 \otimes e_2) = \frac{1}{2}(e_1 \otimes e_2 - e_2 \otimes e_1)$、$\mathrm{Alt}(v \otimes v) = 0$；$2$ 階の交代テンソルの成分行列は交代行列)
   - Proposition 3.3-3 (交代化は射影：$\mathrm{Alt}$ の像は $A^k(V)$ で、$T \in A^k(V)$ なら $\mathrm{Alt}(T) = T$；$v_i = v_j$（$i \neq j$）なら $\mathrm{Alt}(v_1 \otimes \cdots \otimes v_k) = 0$)
-  - Proof (符号が準同型であること（2-8 Theorem 7.1-2）を使い対称化と同様に計算；後半は互換 $(i\,j)$ を掛けて $\mathrm{Alt}(T) = -\mathrm{Alt}(T)$ を導く)
+  - Proof (符号が準同型であること（2-8 群論I の Theorem 7.1-2）を使い対称化と同様に計算；後半は互換 $(i\,j)$ を掛けて $\mathrm{Alt}(T) = -\mathrm{Alt}(T)$ を導く)
 
 - **4. 次元と分解**
   - Theorem 3.3-1 (対称テンソル・交代テンソルの次元：$\dim V = n$ のとき $\dim S^k(V) = \binom{n + k - 1}{k}$、$\dim A^k(V) = \binom{n}{k}$；単調増加・狭義単調増加な添字の基底テンソルを対称化・交代化したものが基底)
@@ -256,7 +256,7 @@
   - Definition 4.1-1 (交代多重線形写像：$k$ 重線形写像 $f : V^k \to U$ が、ある $i \neq j$ で $v_i = v_j$ ならば $f(v_1, \ldots, v_k) = 0$ を満たすとき交代的（alternating）という)
   - Example 4.1-1 (交代写像の例：$K^n$ の $n$ 個の列ベクトルの行列式；$\mathbb{R}^3$ のクロス積 $v \times v = 0$；スカラー三重積)
   - Proposition 4.1-1 (交代写像の性質：$2$ つの変数の入れ替えで符号が変わり、$f(v_{\sigma(1)}, \ldots, v_{\sigma(k)}) = \mathrm{sgn}(\sigma) f(v_1, \ldots, v_k)$；$v_1, \ldots, v_k$ が一次従属なら値は $0$)
-  - Proof ($f(\ldots, v + w, \ldots, v + w, \ldots) = 0$ を展開する；置換は互換の積（2-8 Proposition 7.1-3）；一次従属なら $1$ つを他の一次結合で書いて展開する)
+  - Proof ($f(\ldots, v + w, \ldots, v + w, \ldots) = 0$ を展開する；置換は互換の積（2-8 群論I の Proposition 7.1-3）；一次従属なら $1$ つを他の一次結合で書いて展開する)
 
 - **2. $k$ 次外積空間とウェッジ積**
   - Definition 4.1-2 ($k$ 次外積空間とウェッジ積：$V^{\otimes k}$ の中で、ある $i \neq j$ で $v_i = v_j$ となる純粋テンソル $v_1 \otimes \cdots \otimes v_k$ で張られる部分空間を $I^k$ とし、$\Lambda^k V = V^{\otimes k}/I^k$ を $k$ 次外積空間（$k$-th exterior power、$\bigwedge^k V$ とも書く）という；$v_1 \otimes \cdots \otimes v_k$ の剰余類を $v_1 \wedge \cdots \wedge v_k$ と書きウェッジ積（wedge product、外積）という；$\Lambda^0 V = K$、$\Lambda^1 V = V$)
@@ -274,7 +274,7 @@
 **内容:** グラスマン代数の構成、基底と次元、次数付き可換性
 
 - **1. 外積代数の構成**
-  - Definition 4.2-1 (外積代数：$v \otimes v$ $(v \in V)$ で生成される $T(V)$ の両側イデアルを $I$ とし、剰余環 $\Lambda(V) = T(V)/I$（3-9 Definition 2.3-1）を外積代数（exterior algebra、グラスマン代数）という；$\bigwedge V$、$\Lambda^{\bullet} V$ とも書き、乗法を $\wedge$ で表す)
+  - Definition 4.2-1 (外積代数：$v \otimes v$ $(v \in V)$ で生成される $T(V)$ の両側イデアルを $I$ とし、剰余環 $\Lambda(V) = T(V)/I$（3-9 環論 の Definition 2.3-1）を外積代数（exterior algebra、グラスマン代数）という；$\bigwedge V$、$\Lambda^{\bullet} V$ とも書き、乗法を $\wedge$ で表す)
   - Example 4.2-1 ($2$ 次元の外積代数での計算：$\Lambda(K^2)$ の元 $1 + e_1$ と $e_2 + e_1 \wedge e_2$ の積が $e_2 + 2e_1 \wedge e_2$ になることを計算)
   - Proposition 4.2-1 (次数への分解：$I = \bigoplus_k I^k$ であり、$\Lambda(V) = \bigoplus_k \Lambda^k V$；乗法は $(v_1 \wedge \cdots \wedge v_k) \wedge (w_1 \wedge \cdots \wedge w_l) = v_1 \wedge \cdots \wedge v_k \wedge w_1 \wedge \cdots \wedge w_l$ を満たす)
   - Proof ($I$ の生成元は斉次なので $I$ は斉次成分に分かれる；$v \otimes w + w \otimes v \in I$ を使って等しい因子を隣に移し、$I^k \subset I$ を示す)
@@ -310,7 +310,7 @@
   - Theorem 4.3-2 (ライプニッツの公式：$f$ の表現行列を $A = (a_{ij})$ とすると $\det f = \sum_{\sigma \in S_n} \mathrm{sgn}(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n}$；これは基底によらず、$\det A^{\mathsf{T}} = \det A$)
   - Proof ($f(e_1) \wedge \cdots \wedge f(e_n)$ を展開し、同じ基底が $2$ 度現れる項を除いて並べ替える；基底によらないことは定義から；転置は $\sigma \mapsto \sigma^{-1}$ の置き換え)
   - Example 4.3-3 (サラスの方法との一致：$n = 3$ でライプニッツの公式の $6$ 項がサラスの方法の $6$ 項と一致；$A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 3 \\ 1 & 0 & 1 \end{pmatrix}$ で $\det A = 5$ を計算)
-  - Remark (外積による定義の利点：乗法性が $\Lambda^n$ の関手性から一行で従い、余因子展開による証明（1-1 Theorem 4.4-4）より見通しがよい)
+  - Remark (外積による定義の利点：乗法性が $\Lambda^n$ の関手性から一行で従い、余因子展開による証明（1-1 線形代数学I の Theorem 4.4-4）より見通しがよい)
 
 - **3. 小行列式と階数**
   - Proposition 4.3-2 ($\Lambda^k f$ の表現行列：基底 $e_I$（$I$ は $k$ 個の添字の増加列）に関する $\Lambda^k f$ の行列成分は、$A$ の行 $I$・列 $J$ からなる $k$ 次小行列式 $\det A_{I, J}$)

@@ -26,7 +26,7 @@ export default function Section2_2_9_2() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\boldsymbol{x}_0 \in X" /> を任意に取り、<InlineMath math="\boldsymbol{x}_{m+1} = T(\boldsymbol{x}_m)" /> とおく。縮小性より <InlineMath math="\|\boldsymbol{x}_{m+1} - \boldsymbol{x}_m\| \le k\|\boldsymbol{x}_m - \boldsymbol{x}_{m-1}\|" /> であるから、<InlineMath math="\|\boldsymbol{x}_{m+1} - \boldsymbol{x}_m\| \le k^m\|\boldsymbol{x}_1 - \boldsymbol{x}_0\|" /> が成り立つ。<InlineMath math="m < m'" /> のとき、三角不等式と等比級数の和より</p>
-                <BlockMath math="\|\boldsymbol{x}_{m'} - \boldsymbol{x}_m\| \le \sum_{j=m}^{m'-1}k^j\|\boldsymbol{x}_1 - \boldsymbol{x}_0\| \le \frac{k^m}{1 - k}\|\boldsymbol{x}_1 - \boldsymbol{x}_0\|" />
+                <BlockMath math="\begin{aligned} \|\boldsymbol{x}_{m'} - \boldsymbol{x}_m\| &\le \sum_{j=m}^{m'-1}k^j\|\boldsymbol{x}_1 - \boldsymbol{x}_0\| \\ &\le \frac{k^m}{1 - k}\|\boldsymbol{x}_1 - \boldsymbol{x}_0\| \end{aligned}" />
                 <p className="mt-2">を得る。右辺は <InlineMath math="m \to \infty" /> で <InlineMath math="0" /> に収束するので、<InlineMath math="\{\boldsymbol{x}_m\}" /> はコーシー列である。<InlineMath math="\mathbb{R}^n" /> は完備であるから、<InlineMath math="\{\boldsymbol{x}_m\}" /> はある点 <InlineMath math="\boldsymbol{x}^*" /> に収束し、<InlineMath math="X" /> は閉集合であるから <InlineMath math="\boldsymbol{x}^* \in X" /> である。<InlineMath math="T" /> は（リプシッツ連続なので）連続であるから、<InlineMath math="\boldsymbol{x}_{m+1} = T(\boldsymbol{x}_m)" /> の両辺で <InlineMath math="m \to \infty" /> とすると <InlineMath math="\boldsymbol{x}^* = T(\boldsymbol{x}^*)" /> を得る。</p>
                 <p className="mt-2">一意性を示す。<InlineMath math="\boldsymbol{x}^*, \boldsymbol{y}^*" /> がともに不動点ならば、<InlineMath math="\|\boldsymbol{x}^* - \boldsymbol{y}^*\| = \|T(\boldsymbol{x}^*) - T(\boldsymbol{y}^*)\| \le k\|\boldsymbol{x}^* - \boldsymbol{y}^*\|" /> であり、<InlineMath math="k < 1" /> より <InlineMath math="\|\boldsymbol{x}^* - \boldsymbol{y}^*\| = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -39,7 +39,7 @@ export default function Section2_2_9_2() {
             </p>
 
             <ContentBox type="example" title={<span>Example 9.2-1 (方程式 <InlineMath math="x = \cos x" /> の解)</span>}>
-                <p><InlineMath math="T(x) = \cos x" /> は、<InlineMath math="[0,1]" /> から <InlineMath math="[\cos 1, 1] \subset [0,1]" /> への写像である。平均値の定理より、<InlineMath math="x, y \in [0,1]" /> に対して <InlineMath math="|T(x) - T(y)| \le \sup_{[0,1]}|\sin t|\,|x - y| = \sin 1\,|x - y|" /> であり、<InlineMath math="\sin 1 \approx 0.841 < 1" /> であるから、<InlineMath math="T" /> は縮小写像である。よって縮小写像の原理より、<InlineMath math="x = \cos x" /> は <InlineMath math="[0,1]" /> にただ1つの解をもつ。<InlineMath math="x_0 = 1" /> から反復すると <InlineMath math="x_1 \approx 0.5403" />、<InlineMath math="x_2 \approx 0.8576" />、<InlineMath math="x_3 \approx 0.6543" />、<InlineMath math="x_4 \approx 0.7935" />、<InlineMath math="x_5 \approx 0.7014" />、<InlineMath math="\dots" /> と振動しながら、解 <InlineMath math="0.7390\cdots" /> に収束していく。</p>
+                <p><InlineMath math="T(x) = \cos x" /> は、<InlineMath math="[0,1]" /> から <InlineMath math="[\cos 1, 1] \subset [0,1]" /> への写像である。平均値の定理より、<InlineMath math="x, y \in [0,1]" /> に対して <InlineMath math="\displaystyle |T(x) - T(y)| \le \sup_{[0,1]}|\sin t|\,|x - y| = \sin 1\,|x - y|" /> であり、<InlineMath math="\sin 1 \approx 0.841 < 1" /> であるから、<InlineMath math="T" /> は縮小写像である。よって縮小写像の原理より、<InlineMath math="x = \cos x" /> は <InlineMath math="[0,1]" /> にただ1つの解をもつ。<InlineMath math="x_0 = 1" /> から反復すると <InlineMath math="x_1 \approx 0.5403" />、<InlineMath math="x_2 \approx 0.8576" />、<InlineMath math="x_3 \approx 0.6543" />、<InlineMath math="x_4 \approx 0.7935" />、<InlineMath math="x_5 \approx 0.7014" />、<InlineMath math="\dots" /> と振動しながら、解 <InlineMath math="0.7390\cdots" /> に収束していく。</p>
             </ContentBox>
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -112,7 +112,7 @@ export default function Section2_2_9_2() {
                 <p className="mt-2"><InlineMath math="\boldsymbol{g}" /> の微分可能性。<InlineMath math="\boldsymbol{y} \in V" />、<InlineMath math="\boldsymbol{x} = \boldsymbol{g}(\boldsymbol{y})" /> とし、<InlineMath math="\boldsymbol{k} \neq \boldsymbol{0}" /> を <InlineMath math="\boldsymbol{y} + \boldsymbol{k} \in V" /> となるように取る。<InlineMath math="\boldsymbol{\ell} = \boldsymbol{g}(\boldsymbol{y} + \boldsymbol{k}) - \boldsymbol{g}(\boldsymbol{y})" /> とおくと、式 (2) より <InlineMath math="\boldsymbol{\ell} \neq \boldsymbol{0}" /> かつ <InlineMath math="\|\boldsymbol{\ell}\| \le 2\|\boldsymbol{k}\|" /> であり、<InlineMath math="\boldsymbol{k} \to \boldsymbol{0}" /> のとき <InlineMath math="\boldsymbol{\ell} \to \boldsymbol{0}" /> である。<InlineMath math="\boldsymbol{f}" /> の <InlineMath math="\boldsymbol{x}" /> での全微分可能性より</p>
                 <BlockMath math="\begin{aligned} \boldsymbol{k} &= \boldsymbol{f}(\boldsymbol{x} + \boldsymbol{\ell}) - \boldsymbol{f}(\boldsymbol{x}) \\ &= J_{\boldsymbol{f}}(\boldsymbol{x})\boldsymbol{\ell} + \boldsymbol{\rho}(\boldsymbol{\ell}), \\ &\frac{\|\boldsymbol{\rho}(\boldsymbol{\ell})\|}{\|\boldsymbol{\ell}\|} \to 0 \quad (\boldsymbol{\ell} \to \boldsymbol{0}) \end{aligned}" />
                 <p className="mt-2">と書ける。<InlineMath math="J_{\boldsymbol{f}}(\boldsymbol{x})" /> は正則であるから、<InlineMath math="\boldsymbol{\ell} = J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\boldsymbol{k} - J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\boldsymbol{\rho}(\boldsymbol{\ell})" /> であり、<InlineMath math="\|\boldsymbol{\ell}\| \le 2\|\boldsymbol{k}\|" /> より</p>
-                <BlockMath math="\begin{aligned} \frac{\|J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\boldsymbol{\rho}(\boldsymbol{\ell})\|}{\|\boldsymbol{k}\|} &\le 2\,\|J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\|\,\frac{\|\boldsymbol{\rho}(\boldsymbol{\ell})\|}{\|\boldsymbol{\ell}\|} \to 0 \\ &\quad (\boldsymbol{k} \to \boldsymbol{0}) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\frac{\|J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\boldsymbol{\rho}(\boldsymbol{\ell})\|}{\|\boldsymbol{k}\|} \\ &\le 2\,\|J_{\boldsymbol{f}}(\boldsymbol{x})^{-1}\|\,\frac{\|\boldsymbol{\rho}(\boldsymbol{\ell})\|}{\|\boldsymbol{\ell}\|} \\ &\to 0 \quad (\boldsymbol{k} \to \boldsymbol{0}) \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="\boldsymbol{g}" /> は <InlineMath math="\boldsymbol{y}" /> で微分可能であり、<InlineMath math="J_{\boldsymbol{g}}(\boldsymbol{y}) = J_{\boldsymbol{f}}(\boldsymbol{g}(\boldsymbol{y}))^{-1}" /> が成り立つ。</p>
                 <p className="mt-2"><InlineMath math="\boldsymbol{g}" /> の連続微分可能性。<InlineMath math="\boldsymbol{y} \mapsto J_{\boldsymbol{f}}(\boldsymbol{g}(\boldsymbol{y}))" /> は連続な合成であり、逆行列の各成分は（余因子行列と行列式による表示から）行列の成分の連続関数であるから、<InlineMath math="\boldsymbol{y} \mapsto J_{\boldsymbol{g}}(\boldsymbol{y})" /> は連続である。したがって <InlineMath math="\boldsymbol{g}" /> は <InlineMath math="C^1" /> 級である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -154,6 +154,11 @@ export default function Section2_2_9_2() {
                     ヤコビアンが非零であるという線形的な条件が、この反復が必ず真の解に収束すること（縮小性）を保証してくれています。つまり、局所的には非線形な写像も線形写像と「同じくらい行儀が良い」ため、線形代数の結果（正則行列の逆行列の存在）がそのまま非線形写像の局所的な逆写像の存在へと引き継がれるのです。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「逆写像定理の証明の概略」を学びました。大切な点を次に整理します。続く §9.3 では「陰関数定理との関係」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§9.2 のまとめ">

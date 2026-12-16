@@ -69,7 +69,7 @@ export default function InferenceRulesAndFormalProofs() {
             <p className="leading-relaxed">この結果を具体例で確かめます。</p>
 
             <ContentBox type="example" title="Example 1.3-3 (三段論法)">
-                <p><InlineMath math="\{\varphi \to \psi,\ \psi \to \chi,\ \varphi\}" /> からは MP を2回使って <InlineMath math="\chi" /> が得られる。演繹定理により、次がわかる。</p>
+                <p><InlineMath math="\{\varphi \to \psi,\ \psi \to \chi,\ \varphi\}" /> からは MP を2回使って <InlineMath math="\chi" /> が得られる。演繹定理（えんえきていり）により、次がわかる。</p>
                 <BlockMath math="\{\varphi \to \psi,\ \psi \to \chi\} \vdash \varphi \to \chi" />
             </ContentBox>
             <p className="leading-relaxed">否定に関する基本的な推論は、(H3) から導かれます。次の3つは、完全性定理の証明の土台になります。</p>

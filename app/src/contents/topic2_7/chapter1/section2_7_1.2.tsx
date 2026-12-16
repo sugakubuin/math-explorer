@@ -152,6 +152,11 @@ export default function GCDandLCM() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「最大公約数の定義と性質」を学びました。大切な点を次に整理します。続く §1.3 では「ユークリッドの互除法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>公約数のうち最大のものを最大公約数 <InlineMath math="\gcd(a, b)" />、正の公倍数のうち最小のものを最小公倍数 <InlineMath math="\mathrm{lcm}(a, b)" /> という。</li>

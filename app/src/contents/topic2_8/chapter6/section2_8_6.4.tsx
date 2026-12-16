@@ -103,6 +103,11 @@ export default function CorrespondenceTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「対応定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第7章では「群の具体例」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>対応定理：<InlineMath math="N \trianglelefteq G" /> のとき、<InlineMath math="N" /> を含む <InlineMath math="G" /> の部分群 <InlineMath math="H" /> と <InlineMath math="G/N" /> の部分群 <InlineMath math="H/N" /> は 1 対 1 に対応し、包含関係・正規性・指数が保たれる。</li>

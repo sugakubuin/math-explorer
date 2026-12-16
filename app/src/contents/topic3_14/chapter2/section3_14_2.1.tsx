@@ -157,6 +157,11 @@ export default function RegularSurfaceDefinition() {
                 <p>正則性の条件 <InlineMath math="\sigma_u \times \sigma_v \ne 0" /> は、像が接平面を、きちんと 2 次元的に定めるために必要です。たとえば、円錐の頂点や、<InlineMath math="(u^2, u^3, v)" /> のような尖った曲面では、接平面が定まりません。また、同相条件（Definition 2.1-3 (2)）は、曲面が自分自身と交差したり、不自然につながったりすることを排除します。たとえば、「8 の字」を延ばした曲面は、交差点の近くで、パラメータ表示の逆写像が連続になりません。この 2 つの条件により、曲面上で、微分や積分が矛盾なく行えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「正則曲面の定義」を学びました。大切な点を次に整理します。続く §2.2 では「接平面と法ベクトル」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲面片 <InlineMath math="\sigma: U \to \mathbb{R}^3" /> が正則であるとは <InlineMath math="\sigma_u \times \sigma_v \ne 0" />（偏微分が 1 次独立）であることである（Definition 2.1-2、Proposition 2.1-1）。</li>

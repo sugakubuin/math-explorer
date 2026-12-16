@@ -53,7 +53,7 @@ export default function Morphisms() {
 
             <p className="leading-relaxed">射と準同型が 1 対 1 に対応し、合成も保たれるので、2 つの代数的集合が同型かどうかは、座標環が <InlineMath math="k" /> 代数として同型かどうかと同じ問題になります。図形の形を、環の不変量で区別できるわけです。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.4-1 (同型の判定)">
+            <ContentBox type="corollary" title="Corollary 1.4-1 (同型の判定)">
                 <p><InlineMath math="X" /> と <InlineMath math="Y" /> が同型であることと、<InlineMath math="k[X] \cong k[Y]" /> であることは同値である。</p>
             </ContentBox>
 

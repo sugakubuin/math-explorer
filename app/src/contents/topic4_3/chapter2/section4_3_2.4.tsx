@@ -39,7 +39,7 @@ export default function LiouvilleTheorems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>留数定理より、留数の和は <InlineMath math="\frac{1}{2\pi i}\oint_{\partial P}f\,dz" /> である。向かい合う辺では <InlineMath math="f" /> の値が等しく、積分の向きが逆なので、積分は打ち消し合う。</p>
+                <p>留数定理より、留数の和は <InlineMath math="\displaystyle \frac{1}{2\pi i}\oint_{\partial P}f\,dz" /> である。向かい合う辺では <InlineMath math="f" /> の値が等しく、積分の向きが逆なので、積分は打ち消し合う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -91,7 +91,7 @@ export default function LiouvilleTheorems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>留数定理より、両辺の差は <InlineMath math="I = \frac{1}{2\pi i}\oint_{\partial P}zf'/f\,dz" /> である。辺 <InlineMath math="[a, a + \omega_1]" /> と向かい合う辺をまとめると、<InlineMath math="z" /> の値が <InlineMath math="\omega_2" /> だけ異なるので</p>
+                <p>留数定理より、両辺の差は <InlineMath math="\displaystyle I = \frac{1}{2\pi i}\oint_{\partial P}zf'/f\,dz" /> である。辺 <InlineMath math="[a, a + \omega_1]" /> と向かい合う辺をまとめると、<InlineMath math="z" /> の値が <InlineMath math="\omega_2" /> だけ異なるので</p>
                 <BlockMath math="-\frac{\omega_2}{2\pi i}\int_a^{a + \omega_1}\frac{f'(z)}{f(z)}\,dz" />
                 <p>となる。<InlineMath math="f(a + \omega_1) = f(a)" /> より、この積分は <InlineMath math="2\pi i" /> の整数倍である。残りの2辺からは <InlineMath math="\omega_1" /> の整数倍が現れる。よって <InlineMath math="I \in \Lambda" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

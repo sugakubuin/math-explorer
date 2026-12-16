@@ -57,7 +57,7 @@ export default function DominatedConvergence() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.6-3 (優関数がない例)">
-                <p><InlineMath math="f_n = n \mathbf{1}_{(0, 1/n)}" /> は各点で <InlineMath math="0" /> に収束するが、<InlineMath math="\int f_n = 1" /> なので、極限と積分は交換できない。優関数 <InlineMath math="g" /> があれば <InlineMath math="g \ge \sup_n f_n" /> a.e. である。<InlineMath math="0 < x < 1" /> について <InlineMath math="f_n(x) = n" /> となるのは <InlineMath math="n < 1/x" /> のときなので、<InlineMath math="\sup_n f_n(x) \ge 1/x - 1" /> である。</p>
+                <p><InlineMath math="f_n = n \mathbf{1}_{(0, 1/n)}" /> は各点で <InlineMath math="0" /> に収束するが、<InlineMath math="\int f_n = 1" /> なので、極限と積分は交換できない。優関数 <InlineMath math="g" /> があれば <InlineMath math="\displaystyle g \ge \sup_n f_n" /> a.e. である。<InlineMath math="0 < x < 1" /> について <InlineMath math="f_n(x) = n" /> となるのは <InlineMath math="n < 1/x" /> のときなので、<InlineMath math="\displaystyle \sup_n f_n(x) \ge 1/x - 1" /> である。</p>
                 <BlockMath math="\int_{(0, 1)} \Bigl(\frac{1}{x} - 1\Bigr) dx = \infty" />
                 <p>なので（Example 3.5-1 (2) と同様）、可積分な優関数は存在しない。</p>
             </ContentBox>
@@ -135,6 +135,11 @@ export default function DominatedConvergence() {
             <ContentBox type="remark" title="優関数の存在が本質的であること">
                 <p>Example 3.6-3 が示すように、各点収束だけでは積分の収束は保証されません。優関数の存在は、「質量が逃げない」ことを保証する条件です。ただし、優関数は必要条件ではありません。確率論では、より弱い<b>一様可積分性</b> <InlineMath math="\displaystyle \lim_{M \to \infty} \sup_n \int_{\{|f_n| > M\}} |f_n| = 0" /> を仮定すれば、有限測度空間で概収束（あるいは測度収束）から <InlineMath math="L^1" /> 収束が従うことが示されます（ヴィタリの収束定理、確率論）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「ルベーグの優収束定理（DCT）」の内容を、次にまとめます。次の第4章では「<InlineMath math="L^p" />空間」を学びます。
+            </p>
 
             <ContentBox type="note" title="§3.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

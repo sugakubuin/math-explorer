@@ -159,6 +159,11 @@ export default function Cosets() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「剰余類（Coset）」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「ラグランジュの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="H \leq G" /> について、左剰余類 <InlineMath math="aH" /> と右剰余類 <InlineMath math="Ha" /> を定める。非可換群では <InlineMath math="aH \neq Ha" /> となることがある。</li>

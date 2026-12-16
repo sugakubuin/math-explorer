@@ -122,6 +122,11 @@ export default function SecondIsomorphismTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「第二同型定理」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「第三同型定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="H \leq G" />、<InlineMath math="N \trianglelefteq G" /> なら、<InlineMath math="HN = NH" /> は部分群で、<InlineMath math="N \trianglelefteq HN" />、<InlineMath math="H \cap N \trianglelefteq H" /> である。</li>

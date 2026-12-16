@@ -81,7 +81,7 @@ export default function ExactEquations() {
                 <BlockMath math="F(x, y) = \int_{x_0}^{x} M(s, y_0)\,ds + \int_{y_0}^{y} N(x, t)\,dt" />
                 <p className="mt-2">と定める。<InlineMath math="D" /> は長方形なので、積分路の線分はすべて <InlineMath math="D" /> に含まれる。第1項は <InlineMath math="y" /> によらず、第2項は微分積分学の基本定理により <InlineMath math="y" /> で偏微分すると <InlineMath math="N(x, y)" /> になるので、<InlineMath math="F_y = N" /> である。</p>
                 <p className="mt-2">次に <InlineMath math="x" /> で偏微分する。第1項の偏導関数は <InlineMath math="M(x, y_0)" /> である。第2項を <InlineMath math="\displaystyle \Phi(x) = \int_{y_0}^{y} N(x, t)\,dt" />（<InlineMath math="y" /> は固定）とおく。<InlineMath math="N_x" /> は連続なので、長方形上の重積分の累次積分の順序を交換でき（2-2 微分積分学II 第10章）、</p>
-                <BlockMath math="\begin{aligned} \int_{x_0}^{x}\left(\int_{y_0}^{y} N_x(s, t)\,dt\right)ds &= \int_{y_0}^{y}\bigl(N(x, t) - N(x_0, t)\bigr)\,dt \\ &= \Phi(x) - \Phi(x_0) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\int_{x_0}^{x}\left(\int_{y_0}^{y} N_x(s, t)\,dt\right)ds \\ &\quad = \int_{y_0}^{y}\bigl(N(x, t) - N(x_0, t)\bigr)\,dt \\ &\quad = \Phi(x) - \Phi(x_0) \end{aligned}" />
                 <p className="mt-2">が成り立つ。左辺の内側の積分は <InlineMath math="s" /> の連続関数なので、微分積分学の基本定理により <InlineMath math="\displaystyle \Phi'(x) = \int_{y_0}^{y} N_x(x, t)\,dt" /> である。仮定 <InlineMath math="N_x = M_y" /> を使うと</p>
                 <BlockMath math="\Phi'(x) = \int_{y_0}^{y} M_y(x, t)\,dt = M(x, y) - M(x, y_0)" />
                 <p className="mt-2">となる。したがって <InlineMath math="F_x = M(x, y_0) + M(x, y) - M(x, y_0) = M(x, y)" /> である。<InlineMath math="F_x = M" />、<InlineMath math="F_y = N" /> は連続なので <InlineMath math="F" /> は <InlineMath math="C^1" /> 級であり、<InlineMath math="F" /> はポテンシャル関数である。</p>
@@ -186,9 +186,14 @@ export default function ExactEquations() {
             <ContentBox type="remark" title="線形方程式の積分因子との関係">
                 <p>1階線形方程式 <InlineMath math="y' + P(x)y = Q(x)" /> は <InlineMath math="(P(x)y - Q(x))\,dx + dy = 0" /> と書けます。<InlineMath math="M = Py - Q" />、<InlineMath math="N = 1" /> とすると</p>
                 <BlockMath math="\frac{1}{N}(M_y - N_x) = P(x)" />
-                <p className="mt-2">は <InlineMath math="x" /> だけの関数なので、Proposition 1.3-2 の積分因子は <InlineMath math="e^{\int P\,dx}" /> となり、§1.2 の Theorem 1.2-1 の積分因子と一致します。線形方程式の解法は、完全微分方程式の理論の特別な場合として理解できます。</p>
+                <p className="mt-2">は <InlineMath math="x" /> だけの関数なので、Proposition 1.3-2 の積分因子は <InlineMath math="e^{\int P\,dx}" /> となり、Theorem 1.2-1 の積分因子と一致します。線形方程式の解法は、完全微分方程式の理論の特別な場合として理解できます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「完全微分方程式」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「ベルヌーイ型とリッカティ型」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

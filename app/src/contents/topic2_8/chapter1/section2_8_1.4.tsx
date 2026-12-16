@@ -284,6 +284,11 @@ export default function BasicPropertiesOfGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「群の基本的な性質」の内容を、次にまとめます。次の第2章では「部分群」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>群の単位元と各元の逆元はただ一つであり、<InlineMath math="(a^{-1})^{-1} = a" />、<InlineMath math="(ab)^{-1} = b^{-1}a^{-1}" /> が成り立つ。</li>

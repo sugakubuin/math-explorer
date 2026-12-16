@@ -37,7 +37,7 @@ export default function CramerTheorem() {
             <p className="leading-relaxed">グラフから読み取れる性質は、一般の分布でも成り立ちます。</p>
 
             <ContentBox type="proposition" title="Proposition 5.1-1 (レート関数の基本性質)">
-                <p><InlineMath math="I" /> は非負の下半連続な凸関数で、<InlineMath math="I(m) = 0" /> である。すべての <InlineMath math="a" /> で <InlineMath math="\{ I \leq a \}" /> はコンパクトである。また <InlineMath math="x \geq m" /> では <InlineMath math="I(x) = \sup_{\lambda \geq 0} (\lambda x - \Lambda(\lambda))" /> で、<InlineMath math="I" /> は <InlineMath math="[m, \infty)" /> 上で非減少である。</p>
+                <p><InlineMath math="I" /> は非負の下半連続な凸関数で、<InlineMath math="I(m) = 0" /> である。すべての <InlineMath math="a" /> で <InlineMath math="\{ I \leq a \}" /> はコンパクトである。また <InlineMath math="x \geq m" /> では <InlineMath math="\displaystyle I(x) = \sup_{\lambda \geq 0} (\lambda x - \Lambda(\lambda))" /> で、<InlineMath math="I" /> は <InlineMath math="[m, \infty)" /> 上で非減少である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

@@ -105,6 +105,11 @@ export default function HigherDerivativesAndSystems() {
                 <p>弧長 <InlineMath math="\int|\dot{r}|\,dt" /> は、パラメータ <InlineMath math="t" /> を単調な変換 <InlineMath math="t = t(s)" /> で取り替えても値が変わりません。そのため、同じ曲線を別のパラメータで表したものもすべて極値曲線になり、E-L 方程式は解を一意に決められません。実際、3 本の方程式に <InlineMath math="\dot{r}" /> を掛けて足すと恒等的に 0 になり、独立な方程式は 2 本しかありません。弧長をパラメータにとる（<InlineMath math="|\dot{r}| = 1" />）と、方程式は <InlineMath math="\ddot{r} = 0" /> という扱いやすい形になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「高階導関数を含む場合」の内容を、次にまとめます。次の第3章では「境界条件と横断性条件」を学びます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>2 階導関数を含む汎関数の停留関数は、オイラー＝ポアソン方程式 <InlineMath math="F_u - (F_{u'})' + (F_{u''})'' = 0" /> を満たす。</li>

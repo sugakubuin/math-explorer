@@ -36,27 +36,26 @@ export default function FundamentalTheorem() {
                 <BlockMath math="\frac{d}{dx} \left( \int_a^x f(t) \, dt \right) = f(x)" />
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （第1基本定理の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    微分の定義に従って <InlineMath math="S'(x)" /> を計算します。
+                    <InlineMath math="a < x < b" /> とし、<InlineMath math="x + h" /> も <InlineMath math="[a, b]" /> に入る <InlineMath math="h \neq 0" /> を考える。積分の加法性（Proposition 3.2-3）より
                 </p>
-                <BlockMath math="\begin{aligned} S'(x) &= \lim_{h \to 0} \frac{S(x+h) - S(x)}{h} \\ &= \lim_{h \to 0} \frac{1}{h} \left( \int_a^{x+h} f(t) \, dt - \int_a^x f(t) \, dt \right) \end{aligned}" />
+                <BlockMath math="S(x+h) - S(x) = \int_x^{x+h} f(t) \, dt" />
                 <p>
-                    積分の加法性より区間を引き算すると、
+                    である。まず <InlineMath math="h > 0" /> とする。<InlineMath math="f" /> は閉区間 <InlineMath math="[x, x+h]" /> で連続なので、そこで最小値 <InlineMath math="m_h" /> と最大値 <InlineMath math="M_h" /> をとる（Theorem 1.4-1）。
+                    <InlineMath math="m_h \leq f(t) \leq M_h" /> を積分すると、Proposition 3.2-2 より
                 </p>
-                <BlockMath math="\int_a^{x+h} f(t) \, dt - \int_a^x f(t) \, dt = \int_x^{x+h} f(t) \, dt" />
+                <BlockMath math="m_h h \leq \int_x^{x+h} f(t) \, dt \leq M_h h" />
                 <p>
-                    積分の平均値の定理（または直感的には、微小幅 <InlineMath math="h" /> において連続関数はほぼ一定 <InlineMath math="f(x)" /> であること）から、
-                    ある代表点 <InlineMath math="c" /> (<InlineMath math="x \le c \le x+h" />) が存在して、面積が長方形と等しくなります：
+                    となり、<InlineMath math="h" /> で割って
                 </p>
-                <BlockMath math="\int_x^{x+h} f(t) \, dt = h \cdot f(c)" />
+                <BlockMath math="m_h \leq \frac{S(x+h) - S(x)}{h} \leq M_h" />
                 <p>
-                    ゆえに、差分商は
+                    を得る。<InlineMath math="m_h, M_h" /> は <InlineMath math="[x, x+h]" /> の点での <InlineMath math="f" /> の値なので、<InlineMath math="h \to +0" /> のとき、<InlineMath math="f" /> の連続性によりともに <InlineMath math="f(x)" /> に近づく。はさみうちの原理（Theorem 1.2-1）より、差分商も <InlineMath math="f(x)" /> に近づく。
                 </p>
-                <BlockMath math="\frac{1}{h} \Big( h \cdot f(c) \Big) = f(c)" />
                 <p>
-                    ここで <InlineMath math="h \to 0" /> とすると、<InlineMath math="c" /> は <InlineMath math="x" /> と <InlineMath math="x+h" /> の間にあるため <InlineMath math="c \to x" /> となります。
-                    <InlineMath math="f" /> は連続関数なので <InlineMath math="f(c) \to f(x)" /> となり、証明されました。
+                    <InlineMath math="h < 0" /> のときは、<InlineMath math="\displaystyle \int_x^{x+h} f(t)\,dt = -\int_{x+h}^{x} f(t)\,dt" /> として区間 <InlineMath math="[x+h, x]" /> で同じ議論をすれば、同じ不等式が成り立つ。
+                    よって <InlineMath math="h \to 0" /> の両側から差分商が <InlineMath math="f(x)" /> に近づき、<InlineMath math="S'(x) = f(x)" /> である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -67,7 +66,19 @@ export default function FundamentalTheorem() {
                 <Fig3_3_1 />
             </Figure>
 
-            <p className="leading-relaxed">面積を表す関数の変化率が、なぜ元の関数の値になるのかは、図で考えると明快です。右端を <InlineMath math="h" /> だけ動かすと、面積は、幅 <InlineMath math="h" /> で高さがほぼ <InlineMath math="f(x)" /> の細い帯の分だけ増えます。増加分を <InlineMath math="h" /> で割れば、帯の高さが残ります。</p>
+            <p className="leading-relaxed">面積を表す関数の変化率が、なぜ元の関数の値になるのかは、図で考えると明快です。右端を <InlineMath math="h" /> だけ動かすと、面積は、幅 <InlineMath math="h" /> で高さがほぼ <InlineMath math="f(x)" /> の細い帯の分だけ増えます。増加分を <InlineMath math="h" /> で割れば、帯の高さが残ります。上の証明の <InlineMath math="m_h" /> と <InlineMath math="M_h" /> は、この帯を下と上から長方形ではさんだものです。</p>
+
+            <p className="leading-relaxed">第1基本定理は、原始関数を具体的に書けない関数にも使えます。</p>
+
+            <ContentBox type="example" title="Example 3.3-1 （積分で定義された関数の微分）">
+                <p>
+                    <InlineMath math="\displaystyle G(x) = \int_0^x \cos(t^2) \, dt" /> とおく。<InlineMath math="\cos(t^2)" /> の原始関数は、これまでに学んだ関数の組み合わせでは書けないが、Theorem 3.3-1 により
+                </p>
+                <BlockMath math="G'(x) = \cos(x^2)" />
+                <p>
+                    である。<InlineMath math="|x| < \sqrt{\pi/2}" /> では <InlineMath math="G'(x) = \cos(x^2) > 0" /> なので、Proposition 2.7-1 より、この範囲で <InlineMath math="G" /> は増加している。
+                </p>
+            </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -83,30 +94,31 @@ export default function FundamentalTheorem() {
 
             <ContentBox type="theorem" title="Theorem 3.3-2 （微積分の第2基本定理）">
                 <p>
-                    連続関数 <InlineMath math="f(x)" /> の<strong>任意の</strong>原始関数を <InlineMath math="F(x)" /> （すなわち <InlineMath math="F'(x) = f(x)" />）とするとき、次が成り立つ：
+                    <InlineMath math="f(x)" /> を <InlineMath math="[a, b]" /> で連続な関数とし、<InlineMath math="F(x)" /> を <InlineMath math="[a, b]" /> で連続、<InlineMath math="(a, b)" /> で <InlineMath math="F'(x) = f(x)" /> をみたす関数（<InlineMath math="f" /> の原始関数）とする。原始関数はどれを選んでもよい。このとき、次が成り立つ。
                 </p>
                 <BlockMath math="\int_a^b f(x) \, dx = F(b) - F(a)" />
-                <p className="mt-2 text-sm">
-                    計算の過程で、差 <InlineMath math="F(b) - F(a)" /> を <InlineMath math="\left[ F(x) \right]_a^b" /> と書き表すのが一般的です。
+                <p className="mt-2">
+                    右辺の差 <InlineMath math="F(b) - F(a)" /> を <InlineMath math="\left[ F(x) \right]_a^b" /> と書く。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （第2基本定理の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    第1基本定理より、積分関数 <InlineMath math="\displaystyle S(x) = \int_a^x f(t)\,dt" /> は <InlineMath math="f(x)" /> の原始関数の一つです。<br />
-                    したがって、任意の原始関数 <InlineMath math="F(x)" /> とは定数 <InlineMath math="C" /> の違いしかありません。
+                    <InlineMath math="\displaystyle S(x) = \int_a^x f(t)\,dt" /> とおく。第1基本定理より、<InlineMath math="(a, b)" /> で <InlineMath math="(S - F)' = f - f = 0" /> なので、原始関数の一意性（§3.1）により、<InlineMath math="(a, b)" /> で <InlineMath math="S(x) = F(x) + C" />（<InlineMath math="C" /> は定数）となる。
                 </p>
-                <BlockMath math="S(x) = F(x) + C" />
                 <p>
-                    まず <InlineMath math="x = a" /> を代入すると、積分区間が長さ <InlineMath math="0" /> となるので <InlineMath math="\displaystyle S(a) = \int_a^a f(t)\,dt = 0" /> です。よって、
+                    <InlineMath math="S" /> は <InlineMath math="[a, b]" /> で連続である。実際、<InlineMath math="|f| \leq M" />（Theorem 1.4-1）とすると、Proposition 3.2-2 より <InlineMath math="|S(y) - S(x)| \leq M|y - x|" /> となる。
+                    <InlineMath math="F" /> も連続なので、<InlineMath math="x \to a + 0" />、<InlineMath math="x \to b - 0" /> として、等式 <InlineMath math="S(x) = F(x) + C" /> は端点 <InlineMath math="a, b" /> でも成り立つ。
                 </p>
-                <BlockMath math="0 = F(a) + C \implies C = -F(a)" />
                 <p>
-                    ゆえに <InlineMath math="S(x) = F(x) - F(a)" /> と確定します。<br />
-                    最後に <InlineMath math="x = b" /> を代入すれば、
+                    <InlineMath math="x = a" /> を代入すると <InlineMath math="\displaystyle S(a) = \int_a^a f(t)\,dt = 0" /> なので
+                </p>
+                <BlockMath math="0 = F(a) + C, \quad C = -F(a)" />
+                <p>
+                    であり、<InlineMath math="S(x) = F(x) - F(a)" /> となる。<InlineMath math="x = b" /> を代入すれば
                 </p>
                 <BlockMath math="S(b) = \int_a^b f(t) \, dt = F(b) - F(a)" />
-                <p>となり、証明されました。</p>
+                <p>を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -114,7 +126,7 @@ export default function FundamentalTheorem() {
 
             <p className="leading-relaxed">定理が働くためには、原始関数が1つあれば十分です。どの原始関数を選んでも、定数の差は、端点の値を引き算するときに打ち消し合います。そのため、定積分の計算では、積分定数を書く必要がありません。</p>
 
-            <ContentBox type="example" title="Example 3.3-1 （定積分の計算）">
+            <ContentBox type="example" title="Example 3.3-2 （定積分の計算）">
                 <p>
                     次の定積分を計算せよ。
                 </p>
@@ -128,6 +140,16 @@ export default function FundamentalTheorem() {
             </ContentBox>
 
             <p className="leading-relaxed">リーマン和の定義に戻って同じ値を計算するには、分割の和を求めてから極限をとる必要があります。それに比べて、原始関数を使う方法は、端点の値を2つ代入するだけです。ただし、原始関数が、知っている関数の組み合わせで書けない場合もあります。</p>
+
+            <ContentBox type="remark" title="原始関数が具体的に書けない関数">
+                <p>
+                    連続関数には必ず原始関数があります（Theorem 3.3-1 の <InlineMath math="S(x)" /> がその1つです）。しかし、それが多項式・指数関数・対数関数・三角関数などの組み合わせで書けるとは限りません。
+                    例えば <InlineMath math="e^{-x^2}" />、<InlineMath math="e^{x^2}" /> や <InlineMath math="\cos(x^2)" />、<InlineMath math="\dfrac{\sin x}{x}" /> の原始関数は、そのような式では書けないことが知られています。
+                    このような関数の定積分は、第2基本定理では計算できず、リーマン和による近似や、第4章で学ぶテイラー展開などを使って数値的に求めます。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

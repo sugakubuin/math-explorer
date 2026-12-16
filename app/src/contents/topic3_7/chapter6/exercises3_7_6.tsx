@@ -107,7 +107,7 @@ export default function Exercises3_7_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={11}>
-                    <p><InlineMath math="X_n \xrightarrow{d} X" /> かつ <InlineMath math="\sup_n E[X_n^2] < \infty" /> なら、<InlineMath math="X" /> は可積分で <InlineMath math="E[X_n] \to E[X]" /> であることを示せ。ただし、スコロホッドの表現定理（Theorem 6.4-2）とヴィタリの収束定理（Theorem 6.3-2）を用いてよい。</p>
+                    <p><InlineMath math="X_n \xrightarrow{d} X" /> かつ <InlineMath math="\displaystyle \sup_n E[X_n^2] < \infty" /> なら、<InlineMath math="X" /> は可積分で <InlineMath math="E[X_n] \to E[X]" /> であることを示せ。ただし、スコロホッドの表現定理（Theorem 6.4-2）とヴィタリの収束定理（Theorem 6.3-2）を用いてよい。</p>
                     <ExerciseSolution>
                         <p>スコロホッドの表現定理より、<InlineMath math="(0, 1)" /> 上に <InlineMath math="Y_n \overset{d}{=} X_n" />、<InlineMath math="Y \overset{d}{=} X" />（同じ分布をもつ）で <InlineMath math="Y_n \to Y" /> a.s. となる確率変数がある。期待値は分布だけで決まるので（Theorem 3.1-1）、<InlineMath math="E[Y_n^2] = E[X_n^2]" /> は <InlineMath math="n" /> について有界である。Proposition 6.3-1 (1)（<InlineMath math="p = 2" />）より <InlineMath math="\{Y_n\}" /> は一様可積分である。</p>
                         <p>また Theorem 6.2-1 より <InlineMath math="Y_n \xrightarrow{P} Y" /> なので、ヴィタリの収束定理より <InlineMath math="Y" /> は可積分で <InlineMath math="E[Y_n] \to E[Y]" /> である。<InlineMath math="E|X| = E|Y| < \infty" />、<InlineMath math="E[X_n] = E[Y_n]" />、<InlineMath math="E[X] = E[Y]" /> なので、主張が従う。</p>

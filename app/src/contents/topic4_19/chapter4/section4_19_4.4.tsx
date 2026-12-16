@@ -10,7 +10,7 @@ export default function GirsanovTheorem() {
 
             <p className="leading-relaxed">ドリフトのあるブラウン運動は、そのままではマルチンゲールではありません。しかし確率の重みづけを変えれば、ドリフトのない過程として扱えます。道は同じままで、どの道が起こりやすいかという測度だけを取り替えるのです。</p>
 
-            <p className="leading-relaxed">この操作は、金融における価格づけ、統計における尤度の計算、まれな事象の効率的な模擬実験などで中心的な役割をもちます。問題は、重みにあたる過程の期待値が本当に <InlineMath math="1" /> になるかどうかです。この節ではその判定条件を与え、定理を証明します。</p>
+            <p className="leading-relaxed">この操作は、金融における価格づけ、統計における尤度（ゆうど）の計算、まれな事象の効率的な模擬実験などで中心的な役割をもちます。問題は、重みにあたる過程の期待値が本当に <InlineMath math="1" /> になるかどうかです。この節ではその判定条件を与え、定理を証明します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

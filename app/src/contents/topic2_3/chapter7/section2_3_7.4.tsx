@@ -89,6 +89,10 @@ export default function PreservationOfDifferentiability() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 7.4-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 7.4-2 (項別微分の例)">
                 <BlockMath math="f_n(x) = \sum_{k=1}^{n}\frac{\sin(kx)}{k^3}" />
                 <p>の導関数は</p>
@@ -114,6 +118,11 @@ export default function PreservationOfDifferentiability() {
             <ContentBox type="remark" title="微分と一様収束の関係">
                 <p>微分と極限の交換では、<InlineMath math="f_n" /> の収束ではなく、<b><InlineMath math="f_n'" /> の一様収束</b>が本質的な条件になります。この考え方は、関数項級数の項別微分（§8.3）で用いられます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「一様収束と微分の交換」を学びました。大切な点を次に整理します。続く §7.5 では「アスコリ＝アルツェラの定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

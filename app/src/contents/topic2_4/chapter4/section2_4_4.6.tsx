@@ -68,7 +68,7 @@ export default function TransfiniteInductionAndOrdinals() {
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    §4.4 の数学的帰納法の証明と全く同様の手順で行えます。
+                    §4.4 の数学的帰納法の証明と全く同様の手順で行える。
                 </p>
                 <p className="mt-4">
                     <InlineMath math="P(x)" /> が偽となる元の集合を <InlineMath math="F" /> とする。<InlineMath math="F" /> が空でないと仮定すると、<InlineMath math="W" /> の整列性により <InlineMath math="F" /> には最小元 <InlineMath math="m" /> が存在する。<br />

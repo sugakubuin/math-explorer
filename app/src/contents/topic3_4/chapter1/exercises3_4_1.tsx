@@ -118,7 +118,7 @@ export default function Exercises3_4_Chapter1() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p><InlineMath math="f" /> を周期 <InlineMath math="2\pi" /> の <InlineMath math="C^2" /> 級関数とし、<InlineMath math="M = \sup_x|f''(x)|" /> とする。すべての <InlineMath math="N \ge 1" /> について次が成り立つことを証明せよ。</p>
+                    <p><InlineMath math="f" /> を周期 <InlineMath math="2\pi" /> の <InlineMath math="C^2" /> 級関数とし、<InlineMath math="\displaystyle M = \sup_x|f''(x)|" /> とする。すべての <InlineMath math="N \ge 1" /> について次が成り立つことを証明せよ。</p>
                     <BlockMath math="\sup_{x\in\mathbb{R}}|f(x) - S_N f(x)| \le \frac{2M}{N}" />
                     <ExerciseSolution>
                         <p><b>Step 1（係数の評価）</b>：<InlineMath math="f" /> と <InlineMath math="f'" /> は連続な周期関数で <InlineMath math="C^1" /> 級なので、フーリエ係数の微分公式（Proposition 1.1-3 (3)）を2回使うと <InlineMath math="c_n(f'') = (in)^2c_n(f) = -n^2c_n(f)" /> である。Proposition 1.1-3 (1) より <InlineMath math="|c_n(f'')| \le M" /> なので、<InlineMath math="n \neq 0" /> で <InlineMath math="|c_n(f)| \le M/n^2" /> である。</p>

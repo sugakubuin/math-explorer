@@ -134,6 +134,11 @@ export default function QuotientMapsAndUniversality() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「商写像と普遍性」を学びました。大切な点を次に整理します。次の第4章では「順序と帰納的定義」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

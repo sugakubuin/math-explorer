@@ -61,7 +61,7 @@ export default function ErgodicTheorem() {
 
             <p className="leading-relaxed">定理の右辺は、状態についての平均です。左辺は時刻についての平均です。物理学では、長時間の観測値と、多数の系の集団の平均が一致するという形で使われてきました。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.3-1 (訪問頻度の収束)">
+            <ContentBox type="corollary" title="Corollary 3.3-1 (訪問頻度の収束)">
                 <p>既約で正再帰的な連鎖では、確率1で次が成り立つ。</p>
                 <BlockMath math="\lim_{n \to \infty} \frac{\#\lbrace k < n \mid X_k = y \rbrace}{n} = \pi(y)" />
                 <p className="mt-2">また <InlineMath math="\displaystyle \frac{1}{n} \sum_{k=0}^{n-1} p^{(k)}(x,y) \to \pi(y)" /> である。</p>

@@ -77,6 +77,11 @@ export default function LegendreCondition() {
                 <p><InlineMath math="[a, b]" /> 全体で <InlineMath math="F_{u'u'} > 0" /> となる条件を<b>強化されたルジャンドル条件</b>と呼びます。これは、各点で <InlineMath math="F" /> が <InlineMath math="u'" /> の関数として狭義凸であることを意味します。凸性は、折れ点が生じないこと（Corollary 3.4-1）や、Chapter 5 のルジャンドル変換が可逆であることの鍵にもなります。凸関数とその双対（凸共役）の理論は、凸解析で体系的に扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ルジャンドル条件」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「ヤコビ方程式と共役点」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>弱極小では <InlineMath math="F_{u'u'} \ge 0" /> が成り立つ（ルジャンドル条件）。</li>

@@ -61,6 +61,10 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.4-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title={<span>Example 2.4-1 (具体的な <InlineMath math="n" /> の選択)</span>}>
                 <p><InlineMath math="\varepsilon = 0.003" /> に対して <InlineMath math="1/n < \varepsilon" /> となる自然数 <InlineMath math="n" /> を求める。<InlineMath math="n > 1/\varepsilon = 333.33\dots" /> であればよいので、<InlineMath math="n = 334" /> をとれば <InlineMath math="1/334 < 0.003" /> となる。</p>
             </ContentBox>
@@ -141,6 +145,10 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.4-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 2.4-2 (稠密性の確認)">
                 <p><InlineMath math="\sqrt{2} \approx 1.4142" /> と <InlineMath math="\sqrt{3} \approx 1.7320" /> の間には、<InlineMath math="3/2 = 1.5" /> が入っている。<InlineMath math="a = 0" />、<InlineMath math="b = 10^{-6}" /> の場合は、<InlineMath math="n = 2 \times 10^6" /> とすると <InlineMath math="n(b - a) = 2 > 1" /> であり、<InlineMath math="m = 1" /> ととると <InlineMath math="a < 1/n = 5 \times 10^{-7} < b" /> となる有理数が得られる。</p>
             </ContentBox>
@@ -188,6 +196,10 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 2.4-2 が実際にどう働くかを、次の例で確認します。
+            </p>
+
             <ContentBox type="example" title="Example 2.4-3 (小数展開による無理数)">
                 <p><InlineMath math="x = 0.1010010001\dots" />（<InlineMath math="1" /> の間の <InlineMath math="0" /> の個数が <InlineMath math="1, 2, 3, \dots" /> と増える）は、小数展開が循環しないので無理数である。循環小数は分数で表せることから、この小数展開が有理数でないことが分かり、区間 <InlineMath math="(0.1, 0.11)" /> の中に無理数が存在する例となる。</p>
             </ContentBox>
@@ -216,6 +228,10 @@ export default function Section2_3_2_4() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.4-3 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title={<span>Example 2.4-4 (<InlineMath math="\sqrt{2}" /> の存在)</span>}>
                 <p><InlineMath math="S = \{x > 0 \mid x^2 < 2\}" /> は <InlineMath math="1 \in S" /> で、<InlineMath math="2" /> を上界にもつ。その上限 <InlineMath math="s" /> について、Theorem 2.4-3 により <InlineMath math="s^2 = 2" /> である。実際、<InlineMath math="1.41^2 = 1.9881 < 2" /> より <InlineMath math="1.41 \in S" /> であり、<InlineMath math="1.42^2 = 2.0164 > 2" /> より <InlineMath math="1.42" /> は <InlineMath math="S" /> の上界であるから、<InlineMath math="1.41 \le s \le 1.42" /> である。</p>
             </ContentBox>
@@ -227,12 +243,17 @@ export default function Section2_3_2_4() {
             <ContentBox type="remark" title="実数で代数方程式が解を持つ最初の例">
                 <p>有理数の範囲では解を持たなかった方程式 <InlineMath math="x^2 = 2" /> が、実数の範囲では上限公理によって解を持ちます。この事実は、Chapter 1 で構成した実数が「穴のない」数直線であることの、最も基本的な表れです。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「アルキメデスの原理と有理数の稠密性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「数列と無限級数」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><strong>アルキメデスの原理</strong>：<InlineMath math="\varepsilon" /> がどれほど小さくとも、<InlineMath math="n" />倍すればどんな実数 <InlineMath math="x" /> も超えられる。自然数列に上界はない。</li>
                     <li><strong>稠密（ちゅうみつ）性</strong>：実数直線のどんな狭い区間 <InlineMath math="(a, b)" /> をとっても、その中には無限の有理数と無理数が入り乱れて存在する。</li>
-                    <li>アルキメデスの原理や稠密性もまた、実数の完備性（上限公理）という揺るぎない土台から論理的に演繹される重要な性質である。</li>
+                    <li>アルキメデスの原理や稠密性もまた、実数の完備性（上限公理）という揺るぎない土台から論理的に演繹（えんえき）される重要な性質である。</li>
                 </ul>
             </ContentBox>
         </section>

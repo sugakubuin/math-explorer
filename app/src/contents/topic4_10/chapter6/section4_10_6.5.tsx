@@ -92,7 +92,7 @@ export default function HCobordismTheoremAndHigherPoincare() {
             <p className="leading-relaxed">最後に、ポアンカレ予想の各次元の状況をまとめます。</p>
 
             <ContentBox type="remark" title="ポアンカレ予想の各次元">
-                <p>ポアンカレ予想は、次元ごとに、まったく異なる方法で解かれました。<InlineMath math="n \ge 5" /> は、スメールが、h同境定理（1960年）で証明しました（Corollary 6.5-1 の <InlineMath math="n = 5" /> には、追加の議論が要ります）。<InlineMath math="n = 4" /> は、フリードマンが、位相的な意味で（1982年）、<InlineMath math="n = 3" /> は、ペレルマンが、リッチフロー（2003年）で証明しました。h同境定理は、<InlineMath math="n + 1 = 5" /> で、滑らかな意味では成り立たず（ドナルドソンの反例）、位相的な意味では成り立つ（フリードマン）、という性質も知られています。単連結でない場合は、ホワイトヘッド捩れという代数的な障害を考える必要があります（s同境定理）。本節の Theorem 6.5-1 の証明は概略のみです。</p>
+                <p>ポアンカレ予想は、次元ごとに、まったく異なる方法で解かれました。<InlineMath math="n \ge 5" /> は、スメールが、h同境定理（1960年）で証明しました（Corollary 6.5-1 の <InlineMath math="n = 5" /> には、追加の議論が要ります）。<InlineMath math="n = 4" /> は、フリードマンが、位相的な意味で（1982年）、<InlineMath math="n = 3" /> は、ペレルマンが、リッチフロー（2003年）で証明しました。h同境定理は、<InlineMath math="n + 1 = 5" /> で、滑らかな意味では成り立たず（ドナルドソンの反例）、位相的な意味では成り立つ（フリードマン）、という性質も知られています。単連結でない場合は、ホワイトヘッド捩れ（ねじれ）という代数的な障害を考える必要があります（s同境定理）。本節の Theorem 6.5-1 の証明は概略のみです。</p>
             </ContentBox>
 
             <p className="leading-relaxed">本節の内容をまとめます。</p>

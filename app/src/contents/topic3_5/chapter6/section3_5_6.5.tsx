@@ -79,6 +79,11 @@ export default function HigherDimensionWave() {
                 <p>点 <InlineMath math="x" /> での解が、初期値の球面 <InlineMath math="|y - x| = ct" /> 上の値だけで決まり、内部の値によらないことをホイヘンスの原理（強い意味）といいます。この原理は 3 以上の奇数次元で成り立ち、1 次元と偶数次元では成り立ちません。3 次元で音声が明瞭に伝わるのは、各瞬間の音がその時刻にだけ届き、残響が重ならないからです。一般の次元での解の公式（キルヒホッフの公式など）とその証明は、偏微分方程式で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「高次元への拡張」を学びました。大切な点を次に整理します。次の第7章では「熱方程式」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>3 次元の球対称な解 <InlineMath math="u(r, t)" /> では <InlineMath math="ru" /> が 1 次元波動方程式を満たし、ダランベール型の公式で解ける。</li>

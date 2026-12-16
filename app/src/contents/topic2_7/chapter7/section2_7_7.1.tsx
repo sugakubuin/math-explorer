@@ -12,7 +12,7 @@ export default function OrderAndPrimitiveRoots() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">法に関する位数</h2>
-            <p className="leading-relaxed">同じ法でも、<InlineMath math="1" /> に戻るまでの回数は数ごとに違います。</p>
+            <p className="leading-relaxed">同じ法でも、<InlineMath math="1" /> に戻るまでの回数は数ごとに違います。たとえば <InlineMath math="7" /> を法とすると、<InlineMath math="2" /> は3回掛けると <InlineMath math="1" /> に戻りますが、<InlineMath math="3" /> は6回掛けて初めて <InlineMath math="1" /> に戻ります。この「初めて戻るまでの回数」に名前を付けます。法と互いに素な数だけを考えるのは、そうでない数はいくら掛けても <InlineMath math="1" /> に戻らないからです。</p>
 
             <ContentBox type="definition" title="Definition 7.1-1 (位数)">
                 <p><InlineMath math="n \geq 2" />、<InlineMath math="\gcd(a, n) = 1" /> とする。<InlineMath math="a^k \equiv 1 \pmod{n}" /> を満たす最小の正の整数 <InlineMath math="k" /> を、<InlineMath math="n" /> を法とする <InlineMath math="a" /> の<b>位数（multiplicative order）</b>といい、<InlineMath math="\mathrm{ord}_n(a)" /> と書く。</p>
@@ -21,7 +21,7 @@ export default function OrderAndPrimitiveRoots() {
             <ContentBox type="example" title="Example 7.1-1 (7を法とする位数)">
                 <p><InlineMath math="7" /> を法として、<InlineMath math="2" /> のべきは <InlineMath math="2, 4, 1" /> なので <InlineMath math="\mathrm{ord}_7(2) = 3" /> である。<InlineMath math="3" /> のべきは <InlineMath math="3, 2, 6, 4, 5, 1" /> なので <InlineMath math="\mathrm{ord}_7(3) = 6" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">位数は、べきが <InlineMath math="1" /> になる指数をすべて支配します。</p>
+            <p className="leading-relaxed">Example 7.1-1 で <InlineMath math="2" /> のべきを続けると、<InlineMath math="2, 4, 1, 2, 4, 1, \ldots" /> と周期 <InlineMath math="3" /> で繰り返します。したがって <InlineMath math="2^k \equiv 1" /> となるのは、<InlineMath math="k" /> が <InlineMath math="3" /> の倍数のときに限ります。この観察を一般にしたのが次の命題で、位数はべきが <InlineMath math="1" /> になる指数をすべて決めてしまいます。</p>
 
             <ContentBox type="proposition" title="Proposition 7.1-1 (位数の性質)">
                 <p><InlineMath math="h = \mathrm{ord}_n(a)" /> とする。</p>
@@ -37,12 +37,12 @@ export default function OrderAndPrimitiveRoots() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">位数が可能な最大値 <InlineMath math="\phi(n)" /> をとる数は、特別な役割をもちます。</p>
+            <p className="leading-relaxed">命題の (1) から、位数は必ず <InlineMath math="\phi(n)" /> の約数になります。つまり位数の候補は限られていて、最大でも <InlineMath math="\phi(n)" /> です。位数がちょうどこの最大値 <InlineMath math="\phi(n)" /> をとる数は、特別な役割をもちます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">原始根の存在</h2>
-            <p className="leading-relaxed">べき乗だけで、互いに素な剰余類をすべて作れる数を考えます。</p>
+            <p className="leading-relaxed">位数が <InlineMath math="h" /> の数 <InlineMath math="a" /> では、<InlineMath math="1, a, a^2, \ldots, a^{h-1}" /> は互いに異なる剰余類です（もし <InlineMath math="a^i \equiv a^j" />、<InlineMath math="0 \leq i < j < h" /> なら、<InlineMath math="a^{j-i} \equiv 1" /> となり位数の最小性に反します）。したがって <InlineMath math="h = \phi(n)" /> ならば、<InlineMath math="a" /> のべき乗だけで、<InlineMath math="n" /> と互いに素な剰余類がすべて現れます。そのような数を考えます。</p>
 
             <ContentBox type="definition" title="Definition 7.1-2 (原始根)">
                 <p><InlineMath math="\mathrm{ord}_n(g) = \phi(n)" /> となる整数 <InlineMath math="g" /> を、<InlineMath math="n" /> を法とする<b>原始根（primitive root）</b>という。</p>
@@ -55,7 +55,7 @@ export default function OrderAndPrimitiveRoots() {
             <Figure label="Figure 7.1-1" caption={<><InlineMath math="7" /> を法とする <InlineMath math="3" /> の冪。<InlineMath math="3^0,3^1,\ldots,3^5" /> が、すべての非零剰余を巡るので、<InlineMath math="3" /> は原始根である。</>}>
                 <Fig7_1_1 />
             </Figure>
-            <p className="leading-relaxed">素数を法とする場合には必ず存在します。鍵は、多項式の根の個数の制限です。</p>
+            <p className="leading-relaxed">このように、原始根は法によって存在したりしなかったりします。しかし、素数を法とする場合には必ず存在します。証明の鍵は、実数の範囲でよく知られた「<InlineMath math="d" /> 次多項式の根は高々 <InlineMath math="d" /> 個」という事実が、素数を法とする合同式でも成り立つことです。</p>
 
             <ContentBox type="lemma" title="Lemma 7.1-1 (合同方程式の解の個数)">
                 <p><InlineMath math="p" /> を素数とする。最高次の係数が <InlineMath math="p" /> で割れない <InlineMath math="d" /> 次の整数係数多項式 <InlineMath math="f" /> について、<InlineMath math="f(x) \equiv 0 \pmod{p}" /> の解は、法 <InlineMath math="p" /> で高々 <InlineMath math="d" /> 個である。</p>
@@ -67,7 +67,8 @@ export default function OrderAndPrimitiveRoots() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">法が合成数だとこの補題は成り立ちません。<InlineMath math="x^2 \equiv 1 \pmod{8}" /> は4個の解をもちます。</p>
+            <p className="leading-relaxed">証明で <InlineMath math="p" /> が素数であることを使ったのは、「<InlineMath math="(\beta - \alpha) g(\beta) \equiv 0" /> で <InlineMath math="\beta - \alpha \not\equiv 0" /> ならば <InlineMath math="g(\beta) \equiv 0" />」という部分です。法が合成数だと、<InlineMath math="2 \cdot 4 \equiv 0 \pmod{8}" /> のように、どちらも <InlineMath math="0" /> でない数の積が <InlineMath math="0" /> になることがあり、この議論が崩れます。実際、<InlineMath math="x^2 \equiv 1 \pmod{8}" /> は2次式なのに <InlineMath math="x \equiv 1, 3, 5, 7" /> の4個の解をもちます。</p>
+            <p className="leading-relaxed">補題を使うと、位数ごとに剰余類が何個あるかを数えられます。その結果、原始根の存在がわかります。</p>
 
             <ContentBox type="theorem" title="Theorem 7.1-1 (原始根の存在)">
                 <p>素数 <InlineMath math="p" /> と、<InlineMath math="p - 1" /> の正の約数 <InlineMath math="d" /> に対し、位数 <InlineMath math="d" /> の剰余類はちょうど <InlineMath math="\phi(d)" /> 個ある。特に <InlineMath math="p" /> を法とする原始根は <InlineMath math="\phi(p - 1)" /> 個存在する。</p>
@@ -80,12 +81,12 @@ export default function OrderAndPrimitiveRoots() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">原始根 <InlineMath math="g" /> を使うと、掛け算を指数の足し算に直せます。</p>
+            <p className="leading-relaxed">原始根 <InlineMath math="g" /> があると、<InlineMath math="p" /> と互いに素な剰余類はすべて <InlineMath math="g^k" />（<InlineMath math="0 \leq k < p - 1" />）の形にただ1通りに書けます。この指数 <InlineMath math="k" /> は、実数の対数 <InlineMath math="\log" /> に似た働きをします。<InlineMath math="g^i g^j = g^{i+j}" /> なので、掛け算が指数の足し算（法 <InlineMath math="p - 1" />）に直るからです。</p>
 
             <ContentBox type="example" title="Example 7.1-3 (指数の表)">
                 <p><InlineMath math="p = 7" />、<InlineMath math="g = 3" /> では、<InlineMath math="a = 1, 2, 3, 4, 5, 6" /> に対し <InlineMath math="a \equiv 3^k" /> となる <InlineMath math="k" /> は <InlineMath math="0, 2, 1, 4, 5, 3" /> である。<InlineMath math="x^5 \equiv 4" /> を解くには、<InlineMath math="x = 3^j" /> とおいて <InlineMath math="5j \equiv 4 \pmod{6}" /> を解く。<InlineMath math="j = 2" /> なので <InlineMath math="x \equiv 2" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
+            <p className="leading-relaxed">指数を使うと、<InlineMath math="x^5 \equiv 4" /> のような高次の合同方程式が、1次の合同方程式に変わりました。逆向きに、<InlineMath math="g^k" /> から <InlineMath math="k" /> を求める問題は、法が大きいと難しくなります。この難しさは、暗号に利用されています。</p>
 
             <ContentBox type="remark" title="原始根をもつ法と暗号">
                 <p>原始根をもつ法は、<InlineMath math="2" />、<InlineMath math="4" />、<InlineMath math="p^k" />、<InlineMath math="2p^k" />（<InlineMath math="p" /> は奇素数）に限ることが知られています。<InlineMath math="g^k" /> から指数 <InlineMath math="k" /> を求める離散対数問題は、大きな素数では計算が難しいと考えられており、鍵共有などの暗号に使われます。群の言葉では、定理は有限体の乗法群が巡回群であることを述べています（環論）。</p>

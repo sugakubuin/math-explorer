@@ -35,7 +35,7 @@ export default function Content4_15_2_4() {
                 <BlockMath math="\alpha m_j = \sum_{l} a_{jl} m_l" />
                 <p className="mt-2">と書く。<InlineMath math="(m_1, \ldots, m_k)" /> は <InlineMath math="0" /> でないので、<InlineMath math="\alpha" /> は整数行列 <InlineMath math="(a_{jl})" /> の固有値である。固有多項式は最高次の係数が <InlineMath math="1" /> の整数係数多項式である。</p>
                 <p className="mt-2">(2) <InlineMath math="\alpha, \beta" /> に対する加法群を <InlineMath math="M, N" /> とする。積 <InlineMath math="m n" />（<InlineMath math="m \in M" />、<InlineMath math="n \in N" />）で生成される加法群は有限生成で、<InlineMath math="\alpha \pm \beta" /> 倍と <InlineMath math="\alpha \beta" /> 倍で保たれる。</p>
-                <p className="mt-2">(3) 有理根定理（3-9 環論の Proposition 8.2-1）により、最高次の係数が <InlineMath math="1" /> の整数係数多項式の有理数の根は整数である。</p>
+                <p className="mt-2">(3) 有理根定理（3-9 環論 の Proposition 8.2-1）により、最高次の係数が <InlineMath math="1" /> の整数係数多項式の有理数の根は整数である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

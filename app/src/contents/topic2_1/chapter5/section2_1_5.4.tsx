@@ -201,6 +201,11 @@ export default function EigenspaceAndMultiplicity() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「固有空間と重複度」の内容を、次にまとめます。続く §5.5 では「異なる固有値の固有ベクトルの独立性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

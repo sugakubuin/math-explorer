@@ -116,7 +116,7 @@ export default function EulerClassAndGaussBonnetChern() {
             <p className="leading-relaxed">具体例として、毛玉の定理とトーラスを見ます。</p>
 
             <ContentBox type="example" title="Example 8.4-3 (毛玉の定理とトーラス)">
-                <p><InlineMath math="\chi(S^{2m}) = 2 \ne 0" /> なので、偶数次元球面には、消えないベクトル場がない（毛玉の定理。4-6 多様体論の Theorem 8.4-2）。向き付けられた閉曲面では、種数 <InlineMath math="g \ne 1" /> ならば <InlineMath math="\chi = 2 - 2g \ne 0" /> で、消えないベクトル場がなく、トーラス（<InlineMath math="\chi = 0" />）には存在する（座標ベクトル場 <InlineMath math="\partial_x" />）。</p>
+                <p><InlineMath math="\chi(S^{2m}) = 2 \ne 0" /> なので、偶数次元球面には、消えないベクトル場がない（毛玉の定理。4-6 多様体論 の Theorem 8.4-2）。向き付けられた閉曲面では、種数 <InlineMath math="g \ne 1" /> ならば <InlineMath math="\chi = 2 - 2g \ne 0" /> で、消えないベクトル場がなく、トーラス（<InlineMath math="\chi = 0" />）には存在する（座標ベクトル場 <InlineMath math="\partial_x" />）。</p>
             </ContentBox>
 
             <Figure label="Figure 8.4-1" caption={<>平坦トーラスの消えないベクトル場。</>}>

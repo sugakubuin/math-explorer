@@ -80,6 +80,10 @@ export default function LeibnizIntegralRule() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 10.4-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 10.4-1 (ライプニッツ則の適用)">
                 <BlockMath math="F(t) = \int_0^1\frac{x^t - 1}{\ln x}\,dx" />
                 <p>(<InlineMath math="t \ge 0" />) を考える。被積分関数は、<InlineMath math="f(0, t) = 0" /> (<InlineMath math="t > 0" />)、<InlineMath math="f(1, t) = t" />、<InlineMath math="f(x, 0) = 0" /> と定めると <InlineMath math="[0, 1] \times [0, T]" /> 上で連続であり、<InlineMath math="F" /> は <InlineMath math="t = 0" /> でも連続で <InlineMath math="F(0) = 0" /> である。<InlineMath math="t > 0" /> では <InlineMath math="\dfrac{\partial f}{\partial t} = x^t" /> も連続であるから、ライプニッツ則により</p>
@@ -91,7 +95,7 @@ export default function LeibnizIntegralRule() {
                 <BlockMath math="F(t) = \left(\int_0^te^{-x^2}\,dx\right)^2" />
                 <BlockMath math="G(t) = \int_0^1\frac{e^{-t^2(1 + x^2)}}{1 + x^2}\,dx" />
                 <p>とおく。<InlineMath math="\displaystyle F'(t) = 2e^{-t^2}\int_0^te^{-x^2}\,dx" /> である。ライプニッツ則により</p>
-                <BlockMath math="G'(t) = -2te^{-t^2}\int_0^1e^{-t^2x^2}\,dx = -2e^{-t^2}\int_0^te^{-u^2}\,du" />
+                <BlockMath math="\begin{aligned} G'(t) &= -2te^{-t^2}\int_0^1e^{-t^2x^2}\,dx \\ &= -2e^{-t^2}\int_0^te^{-u^2}\,du \end{aligned}" />
                 <p className="mt-2">（<InlineMath math="u = tx" />）であるから、<InlineMath math="F' + G' = 0" /> であり、<InlineMath math="F + G" /> は定数である。</p>
                 <BlockMath math="F(0) + G(0) = 0 + \int_0^1\frac{dx}{1 + x^2} = \frac{\pi}{4}" />
                 <p className="mt-2">であるから、<InlineMath math="F + G \equiv \dfrac{\pi}{4}" /> である。<InlineMath math="0 \le G(t) \le \dfrac{\pi}{4}e^{-t^2} \to 0" /> であるから、<InlineMath math="t \to \infty" /> で <InlineMath math="F(t) \to \dfrac{\pi}{4}" /> となり、</p>
@@ -213,10 +217,18 @@ export default function LeibnizIntegralRule() {
                 <BlockMath math="\int_0^{\infty}\frac{\sin x}{x}\,dx = F(0) = \lim_{t \to 0+}F(t) = \frac{\pi}{2}" />
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「優関数と優収束定理」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="優関数と優収束定理">
                 <p>積分と微分の交換には、被積分関数の偏導関数を積分可能な関数（優関数）で抑える条件がよく用いられます。この条件は、ルベーグ積分における優収束定理の特別な場合にあたります（測度論）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「パラメータ依存積分の微分」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第11章では「積分の厳密化と極限の交換」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

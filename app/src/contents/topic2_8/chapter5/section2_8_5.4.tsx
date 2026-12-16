@@ -187,6 +187,11 @@ export default function AutomorphismGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「自己同型群」の内容を、次にまとめます。次の第6章では「準同型定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>群 <InlineMath math="G" /> の自己同型全体 <InlineMath math="\mathrm{Aut}(G)" /> は合成について群をなす。<InlineMath math="\mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong (\mathbb{Z}/n\mathbb{Z})^{\times}" />、<InlineMath math="\mathrm{Aut}(\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}) \cong S_3" /> である。</li>

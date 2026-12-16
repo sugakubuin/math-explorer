@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig6_2_1 } from '../figures/Figures';
 
 export default function ProofOfMeanValueTheorem() {
     return (
@@ -30,6 +32,10 @@ export default function ProofOfMeanValueTheorem() {
             <ContentBox type="example" title="Example 6.2-1 (極値の例)">
                 <p><InlineMath math="f(x) = x^3 - 3x" /> は <InlineMath math="f'(x) = 3(x - 1)(x + 1)" /> であり、<InlineMath math="x < -1" /> で <InlineMath math="f' > 0" />、<InlineMath math="-1 < x < 1" /> で <InlineMath math="f' < 0" />、<InlineMath math="x > 1" /> で <InlineMath math="f' > 0" /> である（Corollary 6.2-1）。よって <InlineMath math="x = -1" /> で極大（値 <InlineMath math="2" />）、<InlineMath math="x = 1" /> で極小（値 <InlineMath math="-2" />）をとる。一方、<InlineMath math="g(x) = x^3" /> は <InlineMath math="g'(0) = 0" /> であるが、<InlineMath math="g" /> は狭義単調増加であるから <InlineMath math="x = 0" /> で極値をとらない。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「極値における導関数の消滅（フェルマーの定理）」についての命題を述べます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 6.2-1 (極値における導関数の消滅（フェルマーの定理）)">
                 <p>関数 <InlineMath math="f" /> が点 <InlineMath math="a" /> の近くで定義され、<InlineMath math="a" /> で極値をとり、<InlineMath math="a" /> で微分可能ならば <InlineMath math="f'(a) = 0" /> である。</p>
@@ -93,6 +99,10 @@ export default function ProofOfMeanValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 6.2-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 6.2-2 (ロルの定理の適用)">
                 <p><InlineMath math="f(x) = x(x - 1)(x - 2)" /> は多項式であるから連続かつ微分可能であり、<InlineMath math="f(0) = f(1) = f(2) = 0" /> である。ロルの定理を <InlineMath math="[0, 1]" /> と <InlineMath math="[1, 2]" /> に適用すると、<InlineMath math="f'(x) = 3x^2 - 6x + 2" /> の零点が <InlineMath math="(0, 1)" /> と <InlineMath math="(1, 2)" /> に1つずつ存在することが分かる。実際、零点は <InlineMath math="1 \pm \dfrac{1}{\sqrt{3}}" /> である。</p>
             </ContentBox>
@@ -146,6 +156,18 @@ export default function ProofOfMeanValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                図で見ると、平均値の定理の意味ははっきりします。左辺 <InlineMath math="\dfrac{f(b) - f(a)}{b - a}" /> は、グラフ上の2点 <InlineMath math="(a, f(a))" />、<InlineMath math="(b, f(b))" /> を結ぶ弦の傾きです。定理は、この弦と平行な接線を引ける点 <InlineMath math="c" /> が、<InlineMath math="a" /> と <InlineMath math="b" /> の間に必ずあることを述べています。証明で使った関数 <InlineMath math="F" /> は、グラフと弦との縦の差です。証明では、この差が区間の内部で最大または最小になる点を <InlineMath math="c" /> として選びました。
+            </p>
+
+            <Figure label="Figure 6.2-1" caption={<>平均値の定理。弦（青の点線）と平行な接線（赤）を、<InlineMath math="a" /> と <InlineMath math="b" /> の間の点 <InlineMath math="c" /> で引ける。</>}>
+                <Fig6_2_1 />
+            </Figure>
+
+            <p className="leading-relaxed">
+                Theorem 6.2-2 が実際にどう働くかを、次の例で確認します。
+            </p>
+
             <ContentBox type="example" title="Example 6.2-3 (不等式の証明)">
                 <p>任意の <InlineMath math="a, b" /> に対して、平均値定理により <InlineMath math="\sin a - \sin b = \cos c\,(a - b)" /> となる <InlineMath math="c" /> が存在するので、<InlineMath math="|\sin a - \sin b| \le |a - b|" /> が成り立つ。また、<InlineMath math="x > 0" /> のとき <InlineMath math="e^x - 1 = e^c x" /> (<InlineMath math="0 < c < x" />) であり <InlineMath math="e^c > 1" /> であるから <InlineMath math="e^x > 1 + x" /> である。<InlineMath math="x < 0" /> のときも <InlineMath math="e^x - 1 = e^c x" /> (<InlineMath math="x < c < 0" />) であり、<InlineMath math="e^c < 1" />、<InlineMath math="x < 0" /> より <InlineMath math="e^x - 1 > x" /> となる。したがってすべての <InlineMath math="x" /> で <InlineMath math="e^x \ge 1 + x" /> が成り立つ。</p>
             </ContentBox>
@@ -165,11 +187,19 @@ export default function ProofOfMeanValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Corollary 6.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 6.2-4 (恒等式の証明)">
                 <p><InlineMath math="x > 0" /> のとき <InlineMath math="\arctan x + \arctan(1/x) = \pi/2" /> が成り立つ。実際、<InlineMath math="F(x) = \arctan x + \arctan(1/x)" /> とおくと、</p>
                 <BlockMath math="F'(x) = \dfrac{1}{1 + x^2} + \dfrac{1}{1 + 1/x^2}\cdot\left(-\dfrac{1}{x^2}\right) = 0" />
                 <p className="mt-2">であるから、<InlineMath math="F" /> は <InlineMath math="(0, \infty)" /> 上で定数であり、<InlineMath math="F(1) = \pi/4 + \pi/4 = \pi/2" /> より結論を得る。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「導関数の有界性とリプシッツ連続性」についての命題を述べます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 6.2-2 (導関数の有界性とリプシッツ連続性)">
                 <p>区間 <InlineMath math="I" /> 上で微分可能な関数 <InlineMath math="f" /> について、<InlineMath math="I" /> 上で <InlineMath math="|f'| \le L" /> であることと、<InlineMath math="f" /> が <InlineMath math="I" /> 上でリプシッツ定数 <InlineMath math="L" /> のリプシッツ連続であることは同値である。</p>
@@ -182,9 +212,17 @@ export default function ProofOfMeanValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 6.2-2 が実際にどう働くかを、次の例で確認します。
+            </p>
+
             <ContentBox type="example" title="Example 6.2-5 (リプシッツ定数の決定)">
                 <p><InlineMath math="f(x) = \sin x" /> は <InlineMath math="|f'(x)| = |\cos x| \le 1" /> であるから <InlineMath math="L = 1" /> のリプシッツ連続である。<InlineMath math="x = 0" /> で <InlineMath math="|f'(0)| = 1" /> であるから、<InlineMath math="1" /> より小さい定数ではリプシッツ連続とならない。また、<InlineMath math="f(x) = \sqrt{x}" /> は <InlineMath math="[1, \infty)" /> 上で <InlineMath math="0 < f'(x) = \dfrac{1}{2\sqrt{x}} \le \dfrac{1}{2}" /> であるから、<InlineMath math="L = 1/2" /> のリプシッツ連続である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                例に関連して、「平均値定理の仮定の必要性」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="平均値定理の仮定の必要性">
                 <p>平均値定理の仮定は、どれも欠かせません。たとえば <InlineMath math="f(x) = |x|" /> は <InlineMath math="[-1, 1]" /> 上で連続ですが、<InlineMath math="x = 0" /> で微分可能でなく、<InlineMath math="\dfrac{f(1) - f(-1)}{2} = 0" /> となる点で <InlineMath math="f'(c) = 0" /> とはなりません。また、<InlineMath math="f" /> が <InlineMath math="[a, b]" /> で連続でなければ、端点での値と区間内部の導関数が結びつかず、結論は成り立ちません。</p>
@@ -212,6 +250,10 @@ export default function ProofOfMeanValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 6.2-3 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 6.2-6 (コーシーの平均値定理の適用)">
                 <p><InlineMath math="f(x) = x^3" />、<InlineMath math="g(x) = x^2" /> を <InlineMath math="[1, 2]" /> で考える。<InlineMath math="g'(x) = 2x \neq 0" /> であり、<InlineMath math="\dfrac{f(2) - f(1)}{g(2) - g(1)} = \dfrac{7}{3}" /> である。一方</p>
                 <BlockMath math="\dfrac{f'(c)}{g'(c)} = \dfrac{3c^2}{2c} = \dfrac{3c}{2}" />
@@ -236,6 +278,10 @@ export default function ProofOfMeanValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Theorem 6.2-4 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 6.2-7 (導関数になり得ない関数)">
                 <p>符号関数 <InlineMath math="\mathrm{sgn}(x)" /> は <InlineMath math="[-1, 1]" /> 上で値 <InlineMath math="-1, 0, 1" /> のみをとり、<InlineMath math="-1" /> と <InlineMath math="1" /> の間の値 <InlineMath math="1/2" /> をとらないので、ダルブーの定理により導関数になり得ない。一方、<InlineMath math="x^2\sin(1/x)" /> の導関数 <InlineMath math="f'" /> は <InlineMath math="x = 0" /> で不連続であるが、ダルブーの定理により、中間値の性質は保たれている。</p>
@@ -263,6 +309,10 @@ export default function ProofOfMeanValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 6.2-3 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 6.2-8 (凸性の判定)">
                 <p><InlineMath math="f(x) = e^x" /> は <InlineMath math="f''(x) = e^x > 0" /> より凸である。<InlineMath math="f(x) = x^4" /> は <InlineMath math="f''(x) = 12x^2 \ge 0" /> より凸である。<InlineMath math="f(x) = \sin x" /> は <InlineMath math="[0, \pi]" /> 上で <InlineMath math="f''(x) = -\sin x \le 0" /> であり、<InlineMath math="-f" /> が凸となるので <InlineMath math="f" /> は凹である。</p>

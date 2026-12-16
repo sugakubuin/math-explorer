@@ -137,8 +137,13 @@ export default function JordanBasisConstruction() {
 
 
             <ContentBox type="remark" title="ジョルダン標準形の応用">
-                <p>ジョルダン標準形は、対角化できない行列のべき乗、行列指数関数、線形微分方程式系の解の構造の解析に応用される（詳細は微分方程式を参照）。</p>
+                <p>ジョルダン標準形は、対角化できない行列のべき乗や行列指数関数の計算に使えます。これらは、線形微分方程式系の解の構造を調べるときに現れます（詳しくは微分方程式で扱います）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「ジョルダン基底の構成」を学びました。大切な点を次に整理します。次の第8章では「内積空間」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">

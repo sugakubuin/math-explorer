@@ -166,7 +166,8 @@ A problem statement MUST be answerable from mathematical knowledge alone. The le
 - This does NOT forbid problems about the claim of a theorem or definition. Asking the learner to state or prove that claim is allowed. 確認問題 should prefer questions that ask for a definition or a basic property (§3.3).
 - A parenthetical citation at the **end** of the problem is allowed, for example 「…を示せ。（Theorem 3.4-1）」. The sentence before the parenthesis must already contain the claim.
 - Citations inside `ExerciseSolution` are unchanged: solutions still name the definition or theorem they use (§3.2, §3.4).
-- Name other subjects without topic ID or course numeral (「測度論の優収束定理」, not 「3-3 測度論の優収束定理」), and do not assume the reader studied them on this site. A topic ID is used only when citing a specific label, chapter, or section of another topic (`3-3 測度論の Theorem 3.4-1`). See `AGENT_CONTENT_GUIDE.md` §5.
+- When the problem needs a fact, state the fact in the problem itself (for example 「〜が成り立つことを用いて」 followed by the statement), then cite the label in parentheses. Do not write 「Proposition 4.5-2 から〜を求めよ」 or 「Theorem 5.4-1 を用いて〜を示せ」.
+- Name other subjects without topic ID or course numeral (「測度論の優収束定理」, not 「3-3 測度論の優収束定理」). 「〜で学んだ」 is allowed only with the plain official subject name. A topic ID is used only when citing a specific label, chapter, or section of another topic, in the form `3-3 測度論 の Theorem 3.4-1` (subject name and 「の」 are required). See `AGENT_CONTENT_GUIDE.md` §5.
 
 避けるべき例：
 ```tsx
@@ -185,12 +186,14 @@ A problem statement MUST be answerable from mathematical knowledge alone. The le
 - **Labels (No Bolding)**: Do NOT use `<b>` or `<strong>` tags for theorem, definition, or example labels (e.g., use "Theorem 1.1-1" or "Definition 2.1-2", NOT "<b>Theorem 1.1-1</b>"). These should be in regular font to maintain consistency with the section files.
 - **Remark Numbering (Prohibited)**: Never assign numeric labels to Remarks (e.g., do NOT use "Remark 1.1-1"). In exercise files, always refer to them as "§x.x 備考" or "§x.x 備考 (Title)" to match the section files.
 - **Math rendering (Strict)**: Use `<InlineMath>` and `<BlockMath>` exclusively. Never use raw `$...$` or `$$...$$`. Even a single symbol must be wrapped in `<InlineMath>`.
+- **`\displaystyle`**: As in `AGENT_CONTENT_GUIDE.md` §2.2, an `<InlineMath>` with `\lim`, `\sum`, `\int`, a big operator, or `\max`, `\min`, `\sup`, `\inf` with a subscript starts with `\displaystyle`.
 - **Layout & Aligned formulas**: For multi-step calculations or long proofs, use the `\begin{aligned}...\end{aligned}` environment to align equal signs or logical steps. This improves readability significantly on both desktop and mobile. Follow the same concrete rules as `AGENT_CONTENT_GUIDE.md` §2.2 (Mobile-Friendly Formulas):
   - Break a `<BlockMath>` formula longer than about 40 rendered characters. Keep each row of an `aligned` block within about 40 characters.
   - Break chains before relation symbols and align on them: `A &= B \\ &= C`.
   - Put comma-separated parallel formulas (`X = \ldots, \qquad Y = \ldots`) on separate rows when the line is longer than about 35 characters: `X &= \ldots, \\ Y &= \ldots`.
   - Put a long left-hand side alone on the first row, then `&\quad = \ldots`. Continue a long sum with `&\quad + \ldots`.
   - Move a long trailing qualifier such as `(k = 0, 1, 2)` to its own row as `&\qquad (k = 0, 1, 2)`.
+  - A row may stay longer only when it has no place to break (a large fraction, a matrix). The row separator is `\\`, never `\ `.
 - **Problem text tone**: Use the imperative form (常体) for problem statements — "〜を求めよ", "〜を証明せよ", "〜を示せ".
 - **Solution text tone**: Use the standard "da/dearu" tone (常体) — "〜である", "〜が成り立つ", "〜を得る".
 - **Natural Japanese wording**: Prefer the expression most commonly and naturally used in Japanese. Do not use a rare synonym as the running term. Write 長方形, not 矩形, because 矩形 is almost never used.
@@ -259,6 +262,7 @@ After creating exercise content, the agent MUST verify the following.
 
 ### 6.1 Technical Checks
 - [ ] **Build check**: Run `npx tsc -b` in `app/` — no type or syntax errors.
+- [ ] **Automated audit**: Run `npx tsx scripts/audit-content.ts <topic ID>` in `app/`. It must report 0 errors. For exercises it checks KaTeX parsing, raw `$`, `**`, Unicode symbols, `\displaystyle`, the 40-character rule, citation forms, and problem statements that depend on a label (`exerciseRef`).
 - [ ] **Math components**: All math uses `<InlineMath>` / `<BlockMath>` — no raw `$` or `$$`.
 - [ ] **Unused imports**: Remove any unused imports.
 - [ ] **Function name**: Uses the pattern `Exercises{TopicId}_Chapter{N}`, not a generic name.

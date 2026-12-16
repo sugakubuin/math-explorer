@@ -78,7 +78,7 @@ export default function NaturalNumbersConstruction() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="n \ne m" /> と仮定する。<InlineMath math="n \in n \cup \{n\} = m \cup \{m\}" /> かつ <InlineMath math="n \ne m" /> より <InlineMath math="n \in m" /> である。同様に <InlineMath math="m \in n" /> である。このとき集合 <InlineMath math="\{n, m\}" /> の元 <InlineMath math="n" /> は <InlineMath math="m \in n" /> により <InlineMath math="\{n, m\}" /> と交わり、元 <InlineMath math="m" /> も <InlineMath math="n \in m" /> により <InlineMath math="\{n, m\}" /> と交わる。これは正則性公理（Axiom 1.5-7）に反する。したがって <InlineMath math="n = m" /> である。</p>
+                <p><InlineMath math="n \ne m" /> と仮定する。<InlineMath math="n \in n \cup \{n\} = m \cup \{m\}" /> かつ <InlineMath math="n \ne m" /> より <InlineMath math="n \in m" /> である。同様に <InlineMath math="m \in n" /> である。このとき集合 <InlineMath math="\{n, m\}" /> の元 <InlineMath math="n" /> は <InlineMath math="m \in n" /> により <InlineMath math="\{n, m\}" /> と交わり、元 <InlineMath math="m" /> も <InlineMath math="n \in m" /> により <InlineMath math="\{n, m\}" /> と交わる。これは正則性公理（Axiom 1.6-7）に反する。したがって <InlineMath math="n = m" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

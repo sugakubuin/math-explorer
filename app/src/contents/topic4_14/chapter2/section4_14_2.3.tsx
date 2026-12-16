@@ -73,7 +73,7 @@ export default function Content4_14_2_3() {
 
             <p className="leading-relaxed">証明から、次の二つの事実が取り出せます。一つは、前の節で保留にした単射性です。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.3-1 (ベクトルの埋め込みと偶部分の次元)">
+            <ContentBox type="corollary" title="Corollary 2.3-1 (ベクトルの埋め込みと偶部分の次元)">
                 <p>自然な写像 <InlineMath math="V \to \mathrm{Cl}(V, q)" /> は単射である。また <InlineMath math="n \geq 1" /> ならば <InlineMath math="\dim \mathrm{Cl}^0 = \dim \mathrm{Cl}^1 = 2^{n-1}" /> である。</p>
             </ContentBox>
 

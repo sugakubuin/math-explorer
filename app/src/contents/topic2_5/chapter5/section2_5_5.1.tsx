@@ -168,6 +168,11 @@ export default function SubspaceTopology() {
             <ContentBox type="remark" title="開集合・閉集合の相対性">
                 <p>部分空間 <InlineMath math="A" /> において開集合であることは、必ずしも全体の空間 <InlineMath math="X" /> で開集合であることを意味しません。同じ集合でも、どの空間の中で考えるかによって、開集合であったり閉集合であったりします。たとえば <InlineMath math="[0, 1/2)" /> は <InlineMath math="[0, 1]" /> の中では開集合ですが、<InlineMath math="\mathbb{R}" /> の中では開集合でも閉集合でもありません。<InlineMath math="A" /> が開集合（あるいは閉集合）であるとき、この区別が消えることを示したのが Proposition 5.1-3 です。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「部分空間（相対位相）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「有限積位相の定義と普遍性」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

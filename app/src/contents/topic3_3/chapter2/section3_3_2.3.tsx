@@ -141,6 +141,11 @@ export default function SimpleFunctionApproximation() {
                 <p>リーマン積分は定義域 <InlineMath math="[a, b]" /> を小区間に分割し、各小区間での関数値で近似します。関数が激しく振動すると、どれだけ細かく分割しても近似がうまくいきません。ルベーグ積分は値域を分割し、「値がほぼ <InlineMath math="y" /> になる点の集合」の測度を測ります。ルベーグ自身はこれを、硬貨を数えるときに「手に取った順に足す」のではなく「額面ごとに分けて枚数を数える」方法にたとえました。Theorem 2.3-1 の <InlineMath math="E_{n,k}" /> は区間とは限らない複雑な集合ですが、測度が定義されているので問題になりません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「単関数による近似」の内容を、次にまとめます。続く §2.4 では「概収束と測度収束」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>有限個の値しかとらない可測関数を単関数といい、標準形 <InlineMath math="s = \sum a_i \mathbf{1}_{A_i}" />（<InlineMath math="a_i" /> は相異なり <InlineMath math="A_i = \{s = a_i\}" />）で表す。</li>

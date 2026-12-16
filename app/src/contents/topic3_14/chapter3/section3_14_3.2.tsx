@@ -120,6 +120,11 @@ export default function ArcLengthAndAreaComputation() {
                 <p>この節で扱った長さ、角度、面積は、いずれも第一基本形式 <InlineMath math="E, F, G" /> だけから計算できます。曲面が空間内でどう曲がっているかを使いません。したがって、曲面を、伸び縮みさせずに変形したとき、これらの量は変わりません。たとえば、平面から円柱を作る（紙を丸める）とき、紙の上の図形の長さ・角度・面積は、すべて保たれます。この考えを一般化したものが、次の節の等長写像です。複数の局所座標にまたがる領域の面積は、領域を、局所座標ごとの小領域に分割して、各部分の面積の和として定めます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「弧長と面積の計算」の内容を、次にまとめます。続く §3.3 では「等長写像と内的幾何」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>曲線の長さは <InlineMath math="\displaystyle\int\sqrt{Eu'^2 + 2Fu'v' + Gv'^2}\,dt" /> で、曲線のなす角も <InlineMath math="E, F, G" /> で表される（Theorem 3.2-1、Proposition 3.2-1）。</li>

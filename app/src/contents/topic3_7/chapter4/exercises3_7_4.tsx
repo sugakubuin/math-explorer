@@ -127,7 +127,7 @@ export default function Exercises3_7_Chapter4() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="4" number={11}>
-                    <p><InlineMath math="X, Y" /> を独立な <InlineMath math="\mathcal{N}(0, 1)" /> とする。<InlineMath math="U = X + Y" /> と <InlineMath math="V = X - Y" /> が独立で、ともに <InlineMath math="\mathcal{N}(0, 2)" /> に従うことを示せ。ただし、2 次元の変数変換公式（3-3 Theorem 5.5-2）を用いてよい。</p>
+                    <p><InlineMath math="X, Y" /> を独立な <InlineMath math="\mathcal{N}(0, 1)" /> とする。<InlineMath math="U = X + Y" /> と <InlineMath math="V = X - Y" /> が独立で、ともに <InlineMath math="\mathcal{N}(0, 2)" /> に従うことを示せ。ただし、2 次元の変数変換公式（3-3 測度論 の Theorem 5.5-2）を用いてよい。</p>
                     <ExerciseSolution>
                         <p>Corollary 4.2-2 (2) より <InlineMath math="(X, Y)" /> は結合密度 <InlineMath math="\frac{1}{2\pi}e^{-(x^2 + y^2)/2}" /> をもつ。線形写像 <InlineMath math="(x, y) \mapsto (u, v) = (x + y, x - y)" /> は全単射で、逆写像は <InlineMath math="x = (u + v)/2" />、<InlineMath math="y = (u - v)/2" /> である。逆写像のヤコビ行列式の絶対値は <InlineMath math="1/2" /> である。また</p>
                         <BlockMath math="x^2 + y^2 = \frac{(u + v)^2 + (u - v)^2}{4} = \frac{u^2 + v^2}{2}" />

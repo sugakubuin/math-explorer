@@ -98,7 +98,7 @@ export default function LaskerNoether() {
 
             <p className="leading-relaxed">どんな準素分解からも、この操作で最短のものが作れます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.2-1 (最短分解の存在)">
+            <ContentBox type="corollary" title="Corollary 3.2-1 (最短分解の存在)">
                 <p>ネーター環の <InlineMath math="A" /> でないイデアルは、最短準素分解をもつ。</p>
             </ContentBox>
 

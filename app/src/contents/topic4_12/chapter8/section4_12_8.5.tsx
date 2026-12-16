@@ -54,7 +54,7 @@ export default function CohenMacaulay() {
 
             <p className="leading-relaxed">正則な元で割ると、深さは正確に <InlineMath math="1" /> 下がります。次元と同じように、帰納法で扱えます。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.5-1 (正則な元による剰余)">
+            <ContentBox type="corollary" title="Corollary 8.5-1 (正則な元による剰余)">
                 <p><InlineMath math="x \in \mathfrak{m}" /> が <InlineMath math="M" /> の零因子でなければ、次が成り立つ。</p>
                 <BlockMath math="\mathrm{depth} \, M/xM = \mathrm{depth} \, M - 1" />
             </ContentBox>

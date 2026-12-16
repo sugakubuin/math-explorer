@@ -82,6 +82,11 @@ export default function InitialValueProblems() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「初期値問題の設定」を学びました。大切な点を次に整理します。続く §2.2 では「リプシッツ条件」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>初期値問題は <InlineMath math="y' = f(x, y)" /> と <InlineMath math="y(x_0) = y_0" /> の組であり、解は <InlineMath math="x_0" /> を含む区間上の微分可能な関数である。</li>

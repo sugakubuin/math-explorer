@@ -155,6 +155,11 @@ export default function QuotientTopology() {
             <ContentBox type="remark" title="商空間を調べるときの考え方">
                 <p>商空間の開集合は、「貼り合わせる前の空間 <InlineMath math="X" /> に戻したときに開集合であるもの」として定まります。この判定法のおかげで、貼り合わせた空間の上の議論を、元の空間の上の議論に引き戻して扱えます（Theorem 5.3-1）。また、具体的な空間が商空間と同相であることを示すには、連続な全射が閉写像または開写像であることを確かめれば十分です（Proposition 5.3-1、Proposition 5.3-2）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「商位相と商空間」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「商空間の例」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

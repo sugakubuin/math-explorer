@@ -31,8 +31,8 @@ export default function HausdorffSpaces() {
 
             <ContentBox type="example" title="Example 6.2-1 (ハウスドルフ空間の例)">
                 <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
-                    <li><strong>距離空間</strong>：任意の相異なる2点 <InlineMath math="x, y" /> に対し、距離を <InlineMath math="d = d(x, y) > 0" /> とすれば、半径 <InlineMath math="d/2" /> の開球体どうしは交わりません。</li>
-                    <li><strong>離散位相空間</strong>：各点が単独で開集合なので、当然分離可能です。</li>
+                    <li><strong>距離空間</strong>：任意の相異なる2点 <InlineMath math="x, y" /> に対し、距離を <InlineMath math="d = d(x, y) > 0" /> とすれば、半径 <InlineMath math="d/2" /> の開球体どうしは交わらない。</li>
+                    <li><strong>離散位相空間</strong>：各点が単独で開集合なので、当然分離可能である。</li>
                 </ul>
             </ContentBox>
 
@@ -44,14 +44,14 @@ export default function HausdorffSpaces() {
 
             <ContentBox type="example" title="Example 6.2-2 (ハウスドルフでない例：T1 との境界)">
                 <p>
-                    実数全体 <InlineMath math="\mathbb{R}" /> に <strong>余有限位相</strong> を入れた空間を考えます。
+                    実数全体 <InlineMath math="\mathbb{R}" /> に <strong>余有限位相</strong> を入れた空間を考える。
                 </p>
                 <ul className="list-disc list-inside mt-2 ml-4">
-                    <li>任意の1点は閉集合なので <strong>T1</strong> です。</li>
-                    <li>しかし、前セクションで見た通り、どんなに点を引き離そうとしても「開集合の共通部分が必ず無限集合になる」ため、交わらない開集合はとれません。</li>
+                    <li>任意の1点は閉集合なので <strong>T1</strong> である。</li>
+                    <li>しかし、前セクションで見た通り、どんなに点を引き離そうとしても「開集合の共通部分が必ず無限集合になる」ため、交わらない開集合はとれない。</li>
                 </ul>
                 <p className="mt-2 text-sm">
-                    このように、T1（1点が閉じている）だけでは、点どうしを「独立した近傍」で包み込むには不十分なのです。
+                    このように、T1（1点が閉じている）だけでは、点どうしを「独立した近傍」で包み込むには不十分なのである。
                 </p>
             </ContentBox>
 
@@ -155,6 +155,11 @@ export default function HausdorffSpaces() {
             <ContentBox type="remark" title="反例の重要性">
                 <p>Proposition 6.2-2 では、値域 <InlineMath math="Y" /> のハウスドルフ性を外すことはできません。2点集合 <InlineMath math="Y = \{a, b\}" /> に密着位相を入れると、開集合は <InlineMath math="\emptyset" /> と <InlineMath math="Y" /> だけですから、<InlineMath math="\mathbb{R}" /> から <InlineMath math="Y" /> への写像はすべて連続です。そこで、<InlineMath math="f" /> を恒等的に <InlineMath math="a" /> をとる写像とし、<InlineMath math="g" /> を有理数で <InlineMath math="a" />、無理数で <InlineMath math="b" /> をとる写像とします。<InlineMath math="f" /> と <InlineMath math="g" /> は稠密な <InlineMath math="\mathbb{Q}" /> 上で一致しますが、<InlineMath math="f \neq g" /> です。一致集合 <InlineMath math="\mathbb{Q}" /> も閉集合ではありません。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ハウスドルフ空間（<InlineMath math="T_2" />）」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「正則空間（<InlineMath math="T_3" />）と完全正則空間」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.2 のまとめ">

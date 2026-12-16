@@ -70,7 +70,7 @@ export default function PontryaginThomTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>球面 <InlineMath math="S^k" />（<InlineMath math="k \ge 2" />）は単連結なので、基点つきホモトピー類の集合 <InlineMath math="\pi_m(S^k)" /> は、自由ホモトピー類の集合 <InlineMath math="[S^m, S^k]" /> と一致する（4-9 代数的トポロジー の、基本群の議論）。(2) は、Theorem 6.4-1 を <InlineMath math="Y = S^{n+k}" /> に適用して得られる。(1) は、<InlineMath math="n \ge 2" /> では、Theorem 6.4-2 を <InlineMath math="M = S^n" /> に適用して、<InlineMath math="n = 1" /> では、<InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" />（4-9 代数的トポロジー）と、Example 5.1-1 による。</p>
+                <p>球面 <InlineMath math="S^k" />（<InlineMath math="k \ge 2" />）は単連結なので、基点つきホモトピー類の集合 <InlineMath math="\pi_m(S^k)" /> は、自由ホモトピー類の集合 <InlineMath math="[S^m, S^k]" /> と一致する（代数的トポロジーで扱う、基本群の作用についての議論による）。(2) は、Theorem 6.4-1 を <InlineMath math="Y = S^{n+k}" /> に適用して得られる。(1) は、<InlineMath math="n \ge 2" /> では、Theorem 6.4-2 を <InlineMath math="M = S^n" /> に適用して、<InlineMath math="n = 1" /> では、<InlineMath math="\pi_1(S^1) \cong \mathbb{Z}" />（4-9 代数的トポロジー）と、Example 5.1-1 による。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

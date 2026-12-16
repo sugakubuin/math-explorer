@@ -171,6 +171,11 @@ export default function Section2_2_7_2() {
             <ContentBox type="remark" title="ラグランジュ乗数の意味">
                 <p>乗数 <InlineMath math="\lambda" /> は、単に方程式を解くための補助的な数ではなく、制約を <InlineMath math="g = c" /> と少し緩めたときの最適値の変化率（感度）を表します。たとえば Example 7.2-3 では <InlineMath math="\lambda = 1" /> であり、制約 <InlineMath math="x + y = 2" /> を <InlineMath math="x + y = 2 + \varepsilon" /> に緩めると最大値は約 <InlineMath math="\varepsilon" /> だけ増えます（実際、最大値は <InlineMath math="\left(1 + \frac{\varepsilon}{2}\right)^2" /> です）。この解釈は経済学における「潜在価格」の概念に対応し、最適化の理論でより一般的に扱われます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「ラグランジュ条件の導出」の内容を、次にまとめます。続く §7.3 では「複数制約への拡張」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -23,7 +23,7 @@ export default function OrthonormalSystems() {
             <ContentBox type="example" title="Example 7.3-1 (標準的な正規直交系)">
                 <p><InlineMath math="\ell^2" /> の標準ベクトル <InlineMath math="(e_n)" />、<InlineMath math="L^2(0,2\pi)" /> の <InlineMath math="e^{int}/\sqrt{2\pi}" />（<InlineMath math="n \in \mathbb{Z}" />）は正規直交系である。実の三角関数系 <InlineMath math="1/\sqrt{2\pi}" />、<InlineMath math="\cos nt/\sqrt{\pi}" />、<InlineMath math="\sin nt/\sqrt{\pi}" /> も同様である。</p>
             </ContentBox>
-            <p className="leading-relaxed">線形独立な列からは、グラム＝シュミットの方法で正規直交系を作れます。</p>
+            <p className="leading-relaxed">線形独立な列からは、グラム＝シュミットの方法で正規直交系を作れます。この方法では、<InlineMath math="x_n" /> から、それまでに作った <InlineMath math="e_1, \ldots, e_{n-1}" /> の方向の成分を引き、残りを長さ <InlineMath math="1" /> に正規化します。</p>
 
             <ContentBox type="proposition" title="Proposition 7.3-1 (グラム＝シュミットの直交化)">
                 <p><InlineMath math="(x_n)" /> を内積空間の1次独立な列とする。正規直交系 <InlineMath math="(e_n)" /> で、すべての <InlineMath math="n" /> について <InlineMath math="e_1, \ldots, e_n" /> と <InlineMath math="x_1, \ldots, x_n" /> が同じ部分空間を張るものが存在する。</p>
@@ -50,7 +50,7 @@ export default function OrthonormalSystems() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ベッセルの不等式</h2>
-            <p className="leading-relaxed">正規直交系で <InlineMath math="x" /> を近似するとき、最良の係数はフーリエ係数です。</p>
+            <p className="leading-relaxed">正規直交系で <InlineMath math="x" /> を近似するとき、最良の係数はフーリエ係数です。有限次元でいえば、<InlineMath math="x" /> をいくつかの直交する方向に正射影して足し合わせたものが、それらの方向で作れる点のうち <InlineMath math="x" /> に最も近い点になる、ということです。</p>
 
             <ContentBox type="theorem" title="Theorem 7.3-1 (最良近似とベッセルの不等式)">
                 <p><InlineMath math="e_1, \ldots, e_n" /> を正規直交系とする。任意の <InlineMath math="x" /> とスカラー <InlineMath math="c_k" /> に対して</p>

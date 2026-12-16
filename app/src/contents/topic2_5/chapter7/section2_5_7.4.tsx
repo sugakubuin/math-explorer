@@ -153,6 +153,11 @@ export default function CompactnessOfProductsAndTychonoff() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「積空間のコンパクト性とチコノフの定理」を学びました。大切な点を次に整理します。続く §7.5 では「ハイネ＝ボレルの定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -139,6 +139,11 @@ export default function PellEquationFormulation() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ペル方程式の定式化」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「連分数による基本解の構成」を扱います。
+            </p>
+
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>平方数でない正の整数 <InlineMath math="d" /> について <InlineMath math="x^2 - dy^2 = 1" /> の整数解を求める問題をペル方程式という。<InlineMath math="(\pm 1, 0)" /> が自明な解である。</li>

@@ -27,7 +27,7 @@ export default function Exercises2_1_Chapter9() {
                     <p>グラム＝シュミットの直交化の手順を、線形独立なベクトル <InlineMath math="\boldsymbol{v}_1, \boldsymbol{v}_2, \ldots" /> について式で述べよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\boldsymbol{u}_1 = \frac{\boldsymbol{v}_1}{\|\boldsymbol{v}_1\|}" /> とし、<InlineMath math="k \geq 2" /> について順に</p>
-                        <BlockMath math="\boldsymbol{w}_k = \boldsymbol{v}_k - \sum_{i=1}^{k-1} \langle \boldsymbol{v}_k, \boldsymbol{u}_i \rangle\boldsymbol{u}_i, \qquad \boldsymbol{u}_k = \frac{\boldsymbol{w}_k}{\|\boldsymbol{w}_k\|}" />
+                        <BlockMath math="\begin{aligned} \boldsymbol{w}_k &= \boldsymbol{v}_k - \sum_{i=1}^{k-1} \langle \boldsymbol{v}_k, \boldsymbol{u}_i \rangle\boldsymbol{u}_i, \\ \boldsymbol{u}_k &= \frac{\boldsymbol{w}_k}{\|\boldsymbol{w}_k\|} \end{aligned}" />
                         <p className="mt-2">とおく。<InlineMath math="\boldsymbol{w}_k" /> は、<InlineMath math="\boldsymbol{v}_k" /> からそれまでの <InlineMath math="\boldsymbol{u}_i" /> 方向の成分を引いたものである。得られる <InlineMath math="\boldsymbol{u}_1, \boldsymbol{u}_2, \ldots" /> は正規直交系で、各 <InlineMath math="k" /> について <InlineMath math="\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k" /> と同じ部分空間を張る（Theorem 9.2-1、§9.2 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

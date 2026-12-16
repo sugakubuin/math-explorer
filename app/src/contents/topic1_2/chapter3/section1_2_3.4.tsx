@@ -26,30 +26,32 @@ export default function SubstitutionIntegration() {
 
             <ContentBox type="theorem" title="Theorem 3.4-1 （置換積分の公式）">
                 <p>
-                    関数 <InlineMath math="x = g(t)" /> が微分可能であるとき、次が成り立つ：
+                    <InlineMath math="f(x)" /> を区間 <InlineMath math="I" /> で連続な関数とし、<InlineMath math="x = g(t)" /> を、値が <InlineMath math="I" /> に入る微分可能な関数とする。このとき、次が成り立つ。
                 </p>
                 <BlockMath math="\int f(x) \, dx = \int f(g(t)) g'(t) \, dt" />
                 <p>
-                    （逆に、<InlineMath math="t = g(x)" /> と置換して <InlineMath math="\displaystyle \int f(g(x))g'(x)\,dx = \int f(t)\,dt" /> と計算することも多い。）
+                    ここで等式は、左辺の原始関数に <InlineMath math="x = g(t)" /> を代入したものが、右辺の原始関数になるという意味である。
+                    逆向きに読めば、<InlineMath math="t = g(x)" /> とおいて
                 </p>
+                <BlockMath math="\int f(g(x))g'(x)\,dx = \int f(t)\,dt" />
+                <p>と計算できる（右辺の原始関数に <InlineMath math="t = g(x)" /> を代入する）。</p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof （置換積分の証明）">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    右辺を <InlineMath math="t" /> について微分し、それが左辺の被積分関数（を <InlineMath math="t" /> で表したもの）と一致することを示せばよいです。
-                    <InlineMath math="F(x) = \int f(x)\,dx" /> とおくと、<InlineMath math="F'(x) = f(x)" />。
-                </p>
-                <p>
-                    合成関数 <InlineMath math="F(g(t))" /> を連鎖律で <InlineMath math="t" /> について微分すると：
+                    <InlineMath math="f" /> の原始関数の1つを <InlineMath math="F" /> とする（<InlineMath math="F' = f" />）。
+                    合成関数 <InlineMath math="F(g(t))" /> を連鎖律（Theorem 2.3-1）で <InlineMath math="t" /> について微分すると
                 </p>
                 <BlockMath math="\begin{aligned} \frac{d}{dt} \Big[ F(g(t)) \Big] &= F'(g(t)) \cdot g'(t) \\ &= f(g(t)) g'(t) \end{aligned}" />
                 <p>
-                    ゆえに、<InlineMath math="F(g(t))" /> は <InlineMath math="f(g(t))g'(t)" /> の（<InlineMath math="t" /> に関する）原始関数であり、公式が得られます。
+                    となる。よって、<InlineMath math="F(g(t))" /> は <InlineMath math="f(g(t))g'(t)" /> の（<InlineMath math="t" /> に関する）原始関数であり、公式が成り立つ。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">公式をそのまま使うのは、慣れないうちは間違えやすいものです。実際の計算では、次のような覚え方が便利です。</p>
 
             <ContentBox type="remark" title="形式的な dx, dt の扱い">
                 <p>
@@ -59,8 +61,11 @@ export default function SubstitutionIntegration() {
                 <BlockMath math="dt = g'(x) \, dx" />
                 <p>
                     と考えて、積分記号の中の <InlineMath math="dx" /> と <InlineMath math="g'(x)" /> をまとめて <InlineMath math="dt" /> に置き換えると機械的に計算できます。
+                    これは Theorem 3.4-1 を覚えやすく書き直したもので、<InlineMath math="dt" /> や <InlineMath math="dx" /> 自体に数としての意味を与えているわけではありません。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この書き方で、実際に不定積分を求めてみます。</p>
 
             <ContentBox type="example" title="Example 3.4-1 （不定積分の計算）">
                 <p>
@@ -73,7 +78,7 @@ export default function SubstitutionIntegration() {
                     両辺を <InlineMath math="x" /> で微分すると <InlineMath math="\displaystyle \frac{dt}{dx} = 2x" />。<br />
                     形式的に <InlineMath math="dt = 2x \, dx" /> と書けるので、与式は次のように置き換わる。
                 </p>
-                <BlockMath math="\begin{aligned} \int \cos(\underbrace{x^2 + 1}_{t}) \underbrace{2x \, dx}_{dt} &= \int \cos(t) \, dt \\ &= \sin t + C \\ &= \sin(x^2 + 1) + C \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\int \cos(\underbrace{x^2 + 1}_{t}) \underbrace{2x \, dx}_{dt} \\ &= \int \cos t \, dt = \sin t + C \\ &= \sin(x^2 + 1) + C \end{aligned}" />
                 <p className="mt-2 text-sm">
                     （最後に <InlineMath math="t" /> を元の <InlineMath math="x" /> の式に戻すのを忘れないこと！）
                 </p>
@@ -97,11 +102,25 @@ export default function SubstitutionIntegration() {
 
             <ContentBox type="proposition" title="Proposition 3.4-1 （定積分の置換積分）">
                 <p>
-                    関数 <InlineMath math="x = g(t)" /> が <InlineMath math="[\alpha, \beta]" /> 上で <InlineMath math="g' (t)" /> を持ち連続であり、
-                    値域が <InlineMath math="[a, b]" /> に含まれ、<InlineMath math="g(\alpha) = a, \quad g(\beta) = b" /> であるとき、次が成り立つ：
+                    <InlineMath math="f(x)" /> を区間 <InlineMath math="I" /> で連続な関数とする。関数 <InlineMath math="x = g(t)" /> が <InlineMath math="[\alpha, \beta]" /> で微分可能で導関数 <InlineMath math="g'(t)" /> が連続であり、
+                    <InlineMath math="g(t)" /> の値が <InlineMath math="I" /> に入り、<InlineMath math="g(\alpha) = a" />、<InlineMath math="g(\beta) = b" /> であるとき、次が成り立つ。
                 </p>
                 <BlockMath math="\int_a^b f(x) \, dx = \int_\alpha^\beta f(g(t)) g'(t) \, dt" />
             </ContentBox>
+
+            <ContentBox type="proof" title="Proof">
+                <p>
+                    <InlineMath math="f" /> は連続なので、第1基本定理（Theorem 3.3-1）により原始関数 <InlineMath math="F" /> をもつ。Theorem 3.4-1 の証明と同様に、<InlineMath math="F(g(t))" /> は連続関数 <InlineMath math="f(g(t))g'(t)" /> の原始関数である。
+                    第2基本定理（Theorem 3.3-2）を両辺に使うと（積分の向きの約束により、<InlineMath math="a \ge b" /> や <InlineMath math="\alpha \ge \beta" /> の場合でも <InlineMath math="\displaystyle \int_a^b = F(b) - F(a)" /> が成り立つ）
+                </p>
+                <BlockMath math="\begin{aligned} \int_\alpha^\beta f(g(t)) g'(t) \, dt &= F(g(\beta)) - F(g(\alpha)) \\ &= F(b) - F(a) \\ &= \int_a^b f(x) \, dx \end{aligned}" />
+                <p>となる。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">証明からわかるように、<InlineMath math="g" /> が単調である必要はなく、端点の対応 <InlineMath math="g(\alpha) = a" />、<InlineMath math="g(\beta) = b" /> だけが効いています。具体例で、端点の置き換え方を確かめます。</p>
 
             <ContentBox type="example" title="Example 3.4-2 （定積分の計算）">
                 <p>
@@ -133,7 +152,8 @@ export default function SubstitutionIntegration() {
                 <p>
                     これらを代入して計算する：
                 </p>
-                <BlockMath math="\begin{aligned} \int_0^2 \sqrt{4 - x^2} \cdot x \, dx &= \int_4^0 \sqrt{t} \left( -\frac{1}{2} dt \right) \\ &= -\frac{1}{2} \int_4^0 t^{1/2} \, dt \\ &= \frac{1}{2} \int_0^4 t^{1/2} \, dt \quad \text{（区間を反転させて符号を戻す）} \\ &= \frac{1}{2} \left[ \frac{t^{3/2}}{3/2} \right]_0^4 \\ &= \frac{1}{2} \cdot \frac{2}{3} \left[ 4^{3/2} - 0 \right] = \frac{1}{3} \times 8 = \frac{8}{3} \end{aligned}" />
+                <BlockMath math="\begin{aligned} \int_0^2 \sqrt{4 - x^2} \cdot x \, dx &= \int_4^0 \sqrt{t} \left( -\frac{1}{2} \right) dt \\ &= \frac{1}{2} \int_0^4 t^{1/2} \, dt \\ &= \frac{1}{2} \left[ \frac{2}{3} t^{3/2} \right]_0^4 \\ &= \frac{1}{3} \cdot 4^{3/2} = \frac{8}{3} \end{aligned}" />
+                <p>2行目では、上端と下端を入れ替えて符号を戻した（§3.2 の約束）。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -149,7 +169,7 @@ export default function SubstitutionIntegration() {
 
             <p className="leading-relaxed">置換には、被積分関数の一部を新しい文字と置く向きと、元の変数を別の関数で表す向きの2つがあります。次に扱う三角置換は後者の例で、恒等式 <InlineMath math="\sin^2 \theta + \cos^2 \theta = 1" /> などを使って、根号を外すことが目的です。</p>
 
-            <ContentBox type="remark" title="Remark （三角置換のパターンと使い分け）">
+            <ContentBox type="remark" title="三角置換のパターンと使い分け">
                 <p>
                     以下の3つのパターンが頻出します（<InlineMath math="a > 0" />）：
                 </p>
@@ -166,10 +186,25 @@ export default function SubstitutionIntegration() {
                     </li>
                     <li>
                         <strong><InlineMath math="\sqrt{x^2 - a^2}" /> を含む形：</strong><br />
-                        <InlineMath math="x = \frac{a}{\cos \theta}" /> なとでおく。（出題頻度は低めです）
+                        <InlineMath math="x = \dfrac{a}{\cos \theta}" /> などとおきます。<InlineMath math="1/\cos^2\theta - 1 = \tan^2\theta" /> を利用します。
                     </li>
                 </ul>
             </ContentBox>
+
+            <p className="leading-relaxed">1つ目のパターンを使って、円の面積に関係する定積分を計算してみます。</p>
+
+            <ContentBox type="example" title="Example 3.4-3 （三角置換による計算）">
+                <p>
+                    <InlineMath math="\displaystyle \int_0^1 \sqrt{1 - x^2} \, dx" /> を求める。<InlineMath math="x = \sin \theta" />（<InlineMath math="0 \leq \theta \leq \pi/2" />）とおくと、<InlineMath math="dx = \cos \theta \, d\theta" />、<InlineMath math="\theta" /> は <InlineMath math="0" /> から <InlineMath math="\pi/2" /> まで動く。
+                    この範囲で <InlineMath math="\cos \theta \geq 0" /> なので <InlineMath math="\sqrt{1 - \sin^2 \theta} = \cos \theta" /> であり、
+                </p>
+                <BlockMath math="\begin{aligned} \int_0^1 \sqrt{1 - x^2} \, dx &= \int_0^{\pi/2} \cos^2 \theta \, d\theta \\ &= \int_0^{\pi/2} \frac{1 + \cos 2\theta}{2} \, d\theta \\ &= \left[ \frac{\theta}{2} + \frac{\sin 2\theta}{4} \right]_0^{\pi/2} = \frac{\pi}{4} \end{aligned}" />
+                <p>
+                    となる。これは半径 <InlineMath math="1" /> の円の面積 <InlineMath math="\pi" /> の4分の1に一致する。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

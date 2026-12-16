@@ -15,7 +15,7 @@ export default function InverseFunctionTheorem() {
             <p className="leading-relaxed">まずユークリッド空間の場合の事実を整え、それを座標を通して多様体に移します。次に、その帰結をまとめます。</p>
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ユークリッド空間での準備</h2>
-            <p className="leading-relaxed">微分積分学の逆写像定理（2-2 微分積分学II Theorem 9.2-2）は、<InlineMath math="C^1" /> 級の写像に対して <InlineMath math="C^1" /> 級の局所逆写像を与えます。滑らかな写像では、逆も滑らかになることを確かめます。</p>
+            <p className="leading-relaxed">微分積分学の逆写像定理（2-2 微分積分学II の Theorem 9.2-2）は、<InlineMath math="C^1" /> 級の写像に対して <InlineMath math="C^1" /> 級の局所逆写像を与えます。滑らかな写像では、逆も滑らかになることを確かめます。</p>
 
             <ContentBox type="lemma" title="Lemma 3.1-1 (逆写像の滑らかさ)">
                 <p>開集合の間の <InlineMath math="C^1" /> 級の全単射 <InlineMath math="f" /> で、逆写像 <InlineMath math="g" /> も <InlineMath math="C^1" /> 級のものがある。<InlineMath math="f" /> が <InlineMath math="C^\infty" /> 級ならば、<InlineMath math="g" /> も <InlineMath math="C^\infty" /> 級である。</p>
@@ -52,7 +52,7 @@ export default function InverseFunctionTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="p" /> と <InlineMath math="F(p)" /> のチャートで表した写像を <InlineMath math="f" /> とする。<InlineMath math="dF_p" /> が同型なので次元は等しく、Proposition 2.3-2 より <InlineMath math="f" /> のヤコビ行列は正則である。2-2 微分積分学II Theorem 9.2-2 より <InlineMath math="f" /> は局所的に <InlineMath math="C^1" /> 級の逆をもち、Lemma 3.1-1 よりその逆は滑らかである。チャートで戻せばよい。</p>
+                <p><InlineMath math="p" /> と <InlineMath math="F(p)" /> のチャートで表した写像を <InlineMath math="f" /> とする。<InlineMath math="dF_p" /> が同型なので次元は等しく、Proposition 2.3-2 より <InlineMath math="f" /> のヤコビ行列は正則である。2-2 微分積分学II の Theorem 9.2-2 より <InlineMath math="f" /> は局所的に <InlineMath math="C^1" /> 級の逆をもち、Lemma 3.1-1 よりその逆は滑らかである。チャートで戻せばよい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

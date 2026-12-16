@@ -75,7 +75,7 @@ export default function ConsistencyStrengths() {
 
             <p className="leading-relaxed">不完全性定理の結論を、無矛盾性だけで得る方法がロッサーの工夫でした。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.7-1 (無矛盾性だけによる不完全性)">
+            <ContentBox type="corollary" title="Corollary 3.7-1 (無矛盾性だけによる不完全性)">
                 <p><InlineMath math="\mathrm{Q}" /> を含む再帰的に公理化された無矛盾な理論は不完全である。</p>
             </ContentBox>
 

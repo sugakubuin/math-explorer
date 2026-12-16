@@ -50,7 +50,7 @@ export default function ZeroProblemsAndOptimization() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="B" /> のリプシッツ定数を <InlineMath math="L" /> とし、<InlineMath math="\gamma L < 1" /> となる <InlineMath math="\gamma > 0" /> をとる。<InlineMath math="x + \gamma(Ax + Bx) \ni w" /> は</p>
                 <BlockMath math="x = J_{\gamma A}(w - \gamma Bx)" />
-                <p>と同値である。Corollary 7.3-1 より <InlineMath math="J_{\gamma A}" /> は非拡大なので、右辺は定数 <InlineMath math="\gamma L" /> の縮小写像で、不動点がある（2-5 位相空間論 Theorem 10.4-1）。よって <InlineMath math="\mathrm{ran}(I + \gamma(A+B)) = \mathbb{R}^n" /> で、Theorem 7.3-1 より <InlineMath math="\gamma(A+B)" />、したがって <InlineMath math="A+B" /> は極大単調である。</p>
+                <p>と同値である。Corollary 7.3-1 より <InlineMath math="J_{\gamma A}" /> は非拡大なので、右辺は定数 <InlineMath math="\gamma L" /> の縮小写像で、不動点がある（2-5 位相空間論 の Theorem 10.4-1）。よって <InlineMath math="\mathrm{ran}(I + \gamma(A+B)) = \mathbb{R}^n" /> で、Theorem 7.3-1 より <InlineMath math="\gamma(A+B)" />、したがって <InlineMath math="A+B" /> は極大単調である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -60,7 +60,7 @@ export default function ZeroProblemsAndOptimization() {
             <ContentBox type="example" title="Example 7.4-2 (鞍点作用素)">
                 <p><InlineMath math="f \in \Gamma_0(\mathbb{R}^n)" /> とし、<InlineMath math="Bx = c" /> のもとでの <InlineMath math="f" /> の最小化を考える。</p>
                 <BlockMath math="T(x,\nu) = (\partial f(x) + B^\top\nu,\ c - Bx)" />
-                <p>は、<InlineMath math="\partial f \times 0" /> と、歪対称な行列をもつアフィン写像の和なので、Theorem 7.4-1 より極大単調である。<InlineMath math="T" /> の零点は、停留性 <InlineMath math="0 \in \partial f(x) + B^\top\nu" /> と実行可能性 <InlineMath math="Bx = c" />、すなわちKKT条件の解である。</p>
+                <p>は、<InlineMath math="\partial f \times 0" /> と、歪対称（わいたいしょう）な行列をもつアフィン写像の和なので、Theorem 7.4-1 より極大単調である。<InlineMath math="T" /> の零点は、停留性 <InlineMath math="0 \in \partial f(x) + B^\top\nu" /> と実行可能性 <InlineMath math="Bx = c" />、すなわちKKT条件の解である。</p>
             </ContentBox>
             <p className="leading-relaxed">零点問題は、不動点問題に書き換えられます。</p>
 

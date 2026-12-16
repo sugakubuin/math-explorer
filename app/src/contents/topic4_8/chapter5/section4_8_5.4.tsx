@@ -10,7 +10,7 @@ export default function UniversalUnfolding() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">開折と普遍開折</h2>
-            <p className="leading-relaxed">1次元の系 <InlineMath math="\dot x = f(x)" /> を、パラメータ <InlineMath math="\mu\in\mathbb{R}^m" /> によって変形した族を考えます。</p>
+            <p className="leading-relaxed">1次元の系 <InlineMath math="\dot x = f(x)" /> を、パラメータ <InlineMath math="\mu\in\mathbb{R}^m" /> によって変形した族を考えます。パラメータを少し動かしたときに、平衡点の個数や安定性がどう変わるかを、まとめて調べるのが目的です。</p>
 
             <ContentBox type="definition" title="Definition 5.4-1 (開折)">
                 <p>系 <InlineMath math="\dot x = f(x)" /> の<b>開折（unfolding）</b>とは、<InlineMath math="F(x,0) = f(x)" /> を満たす族 <InlineMath math="\dot x = F(x,\mu)" /> のことである。2つの開折 <InlineMath math="F(x,\mu)" /> と <InlineMath math="G(x,\lambda)" /> について、<InlineMath math="F" /> が <InlineMath math="G" /> から<b>誘導される</b>とは、パラメータの変換 <InlineMath math="\lambda = \phi(\mu)" />（<InlineMath math="\phi(0) = 0" />）と、<InlineMath math="\mu" /> に連続に依存する、位相同値を与える同相写像 <InlineMath math="h_\mu" /> があって、各 <InlineMath math="\mu" /> で <InlineMath math="F(\cdot,\mu)" /> と <InlineMath math="G(\cdot,\phi(\mu))" /> が、位相同値であることをいう。</p>
@@ -32,7 +32,7 @@ export default function UniversalUnfolding() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">1次元の普遍開折</h2>
-            <p className="leading-relaxed"><InlineMath math="f(x) = x^k" /> の普遍開折は、次の多項式の族です。</p>
+            <p className="leading-relaxed"><InlineMath math="f(x) = x^k" /> の普遍開折は、次の多項式の族です。パラメータは、<InlineMath math="x^{k-1}" /> の項を除いた、次数の低い項の係数です。<InlineMath math="x^{k-1}" /> の項は、<InlineMath math="x" /> を平行移動すれば消せるので、含める必要がありません。</p>
 
             <ContentBox type="theorem" title="Theorem 5.4-1 (x^k の普遍開折)">
                 <p><InlineMath math="k\ge2" /> とする。<InlineMath math="f(x) = x^k" /> の開折として、次の <InlineMath math="(k-1)" /> パラメータ族が普遍開折をなし、最小である。</p>

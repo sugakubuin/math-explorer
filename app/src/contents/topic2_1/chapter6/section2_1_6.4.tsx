@@ -57,7 +57,7 @@ export default function NonDiagonalizableExamples() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                Example 6.4-1 の行列は、重解の固有値をもつ特別な行列でした。同じ現象が起きる行列の典型として、冪零行列があります。
+                Example 6.4-1 の行列は、重解の固有値をもつ特別な行列でした。同じ現象が起きる行列の典型として、冪零（べきれい）行列があります。
             </p>
 
 
@@ -121,6 +121,11 @@ export default function NonDiagonalizableExamples() {
             <ContentBox type="example" title="Example 6.4-3 （広義固有ベクトルの必要性）">
                 <p>Example 6.4-1 の <InlineMath math="A" /> について、<InlineMath math="A-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}" /> は <InlineMath math="(A-2I)^2=O" /> を満たす。独立な固有ベクトルは <InlineMath math="\boldsymbol{e}_1" /> だけであるが、<InlineMath math="(A-2I)\boldsymbol{e}_2=\boldsymbol{e}_1\neq\boldsymbol{0}" /> かつ <InlineMath math="(A-2I)^2\boldsymbol{e}_2=\boldsymbol{0}" /> となる <InlineMath math="\boldsymbol{e}_2" /> を加えると、<InlineMath math="\{\boldsymbol{e}_1,\boldsymbol{e}_2\}" /> は <InlineMath math="\mathbb{R}^2" /> の基底をなす。このように固有ベクトルを補うベクトル（広義固有ベクトル）が必要になる。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「対角化不可能な例とジョルダン形の必要性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第7章では「ジョルダン標準形」を学びます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§6.4 のまとめ">

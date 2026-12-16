@@ -116,7 +116,7 @@ export default function TopologicalClassification() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="g = 0" /> は Example 3.4-1 である。<InlineMath math="g \ge 1" /> では <InlineMath math="4g" /> 角形の表示で、頂点はすべて1点に、辺は2本ずつ貼られて <InlineMath math="2g" /> 本に、面は1枚になる。この胞体分割を細分して三角形分割にしても <InlineMath math="V - E + F" /> は変わらないので、<InlineMath math="\chi = 1 - 2g + 1 = 2 - 2g" /> である。後半は、<InlineMath math="\pi_1(\Sigma_g)" /> の可換化が <InlineMath math="\mathbb{Z}^{2g}" /> であることから従う（3-13 位相幾何学 Theorem 5.3-1）。</p>
+                <p><InlineMath math="g = 0" /> は Example 3.4-1 である。<InlineMath math="g \ge 1" /> では <InlineMath math="4g" /> 角形の表示で、頂点はすべて1点に、辺は2本ずつ貼られて <InlineMath math="2g" /> 本に、面は1枚になる。この胞体分割を細分して三角形分割にしても <InlineMath math="V - E + F" /> は変わらないので、<InlineMath math="\chi = 1 - 2g + 1 = 2 - 2g" /> である。後半は、<InlineMath math="\pi_1(\Sigma_g)" /> の可換化が <InlineMath math="\mathbb{Z}^{2g}" /> であることから従う（3-13 位相幾何学 の Theorem 5.3-1）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -106,6 +106,11 @@ export default function DirichletAndNeumannProblems() {
                 <p>定常な熱伝導で、<InlineMath math="-f" /> を単位体積あたりの熱源の強さ、<InlineMath math="-g" /> を境界から流れ込む熱流束と考えます。適合条件は、領域内で発生する熱の総量と境界を通って出入りする熱の総量が釣り合うことを表します。釣り合わなければ温度は上がり続けるか下がり続け、定常状態は存在しません。また、温度の基準点を変えても熱の流れは変わらないので、定数の不定性が残ります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ディリクレ問題とノイマン問題」を学びました。大切な点を次に整理します。続く §8.4 では「ポアソン方程式と基本解」に進みます。
+            </p>
+
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ディリクレ問題は境界で値を、ノイマン問題は境界で法線微分を指定する。</li>

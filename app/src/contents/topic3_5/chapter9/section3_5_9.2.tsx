@@ -90,6 +90,11 @@ export default function EllipticRegularity() {
                 <p>一般に、境界とデータが滑らかなら、解は境界まで滑らかになります。一方、角度 <InlineMath math="\alpha" /> の角では <InlineMath math="r^{\pi/\alpha}\sin(\pi\theta/\alpha)" /> 型の解が現れ、<InlineMath math="\alpha > \pi" />（凹んだ角）なら勾配が発散します。<InlineMath math="\alpha \to 2\pi" /> の極限は亀裂で、勾配は <InlineMath math="r^{-1/2}" /> のように発散します。これは破壊力学で亀裂の先端に応力が集中する現象に対応し、構造物の角を丸める設計の理由になっています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「楕円型方程式の正則性」を学びました。大切な点を次に整理します。続く §9.3 では「コーシー＝コワレフスカヤの定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>弱い意味で調和な局所可積分関数は、ほとんど至るところ調和関数に等しい（ワイルの補題）。</li>

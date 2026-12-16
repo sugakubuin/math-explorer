@@ -38,7 +38,7 @@ export default function TangentPlaneAndNormalVector() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\gamma(t) = \sigma(u(t), v(t))" />（<InlineMath math="(u(0), v(0)) = (u_0, v_0)" />）とすると、連鎖律により、</p>
                 <BlockMath math="\gamma'(0) = u'(0)\,\sigma_u + v'(0)\,\sigma_v" />
-                <p>であるから、<InlineMath math="\gamma'(0) \in \mathrm{span}\{\sigma_u, \sigma_v\}" /> である。ただし、<InlineMath math="S" /> 上の任意の曲線は、<InlineMath math="\sigma" /> が同相写像であるから、この形に書ける（<InlineMath math="\sigma^{-1} \circ \gamma" /> が滑らかであることは、§2.3 の Theorem 2.3-1 と同様に示される）。</p>
+                <p>であるから、<InlineMath math="\gamma'(0) \in \mathrm{span}\{\sigma_u, \sigma_v\}" /> である。ただし、<InlineMath math="S" /> 上の任意の曲線は、<InlineMath math="\sigma" /> が同相写像であるから、この形に書ける（<InlineMath math="\sigma^{-1} \circ \gamma" /> が滑らかであることは、Theorem 2.3-1 と同様に示される）。</p>
                 <p className="mt-4">逆に、<InlineMath math="a\sigma_u + b\sigma_v" /> が与えられたとき、<InlineMath math="\gamma(t) = \sigma(u_0 + at, v_0 + bt)" /> は <InlineMath math="S" /> 上の曲線で、<InlineMath math="\gamma'(0) = a\sigma_u + b\sigma_v" /> である。<InlineMath math="\sigma_u, \sigma_v" /> は 1 次独立であるから、次元は <InlineMath math="2" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -109,6 +109,11 @@ export default function TangentPlaneAndNormalVector() {
             <ContentBox type="remark" title="法ベクトルの向きと向き付け可能性">
                 <p>単位法ベクトル <InlineMath math="N" /> は、局所座標のとり方で、符号が変わる場合があります（§2.3 で調べます）。曲面全体にわたって、連続な単位法ベクトル場がとれるとき、曲面は<b>向き付け可能</b>であるといいます。球面、トーラス、グラフ、等位面は向き付け可能ですが、メビウスの帯は、1 周すると法ベクトルが逆向きになるため、向き付け不可能です。第 4 章以降の第二基本形式や、第 7 章のガウス＝ボンネの定理では、向きを 1 つ選んで議論します（ガウス曲率は、向きの選び方によりません）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「接平面と法ベクトル」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「パラメータ変換と構造の不変性」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

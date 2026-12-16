@@ -26,7 +26,7 @@ export default function LevysContinuityTheorem() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.4-1 (タイトな族とタイトでない族)">
-                <p>(1) <InlineMath math="X_n \sim \mathcal{N}(0, 1/n)" /> なら、チェビシェフの不等式より <InlineMath math="P(|X_n| > M) \le 1/(nM^2) \le 1/M^2" /> なので、<InlineMath math="M" /> を大きくとればすべての <InlineMath math="n" /> について一様に小さくでき、タイトである。一般に、<InlineMath math="\sup_n E[X_n^2] < \infty" /> ならタイトである。</p>
+                <p>(1) <InlineMath math="X_n \sim \mathcal{N}(0, 1/n)" /> なら、チェビシェフの不等式より <InlineMath math="P(|X_n| > M) \le 1/(nM^2) \le 1/M^2" /> なので、<InlineMath math="M" /> を大きくとればすべての <InlineMath math="n" /> について一様に小さくでき、タイトである。一般に、<InlineMath math="\displaystyle \sup_n E[X_n^2] < \infty" /> ならタイトである。</p>
                 <p>(2) <InlineMath math="X_n = n" />（定数）なら、どんな <InlineMath math="M" /> に対しても <InlineMath math="n > M" /> で <InlineMath math="P(|X_n| > M) = 1" /> なので、タイトでない。</p>
             </ContentBox>
 
@@ -140,6 +140,11 @@ export default function LevysContinuityTheorem() {
             <ContentBox type="remark" title="連続性定理の役割と多次元への拡張">
                 <p>連続性定理は、この後の 2 つの極限定理の証明の道具になります。§8.2 のヒンチンの弱大数の法則では標本平均の特性関数が <InlineMath math="e^{i\mu t}" /> に収束することを、§9.1 の中心極限定理では標準化した和の特性関数が <InlineMath math="e^{-t^2/2}" /> に収束することを示し、連続性定理で分布収束に翻訳します。確率ベクトルについても、特性関数 <InlineMath math="E[e^{i\langle t, X\rangle}]" /> について同じ定理が成り立ち、すべての 1 次結合 <InlineMath math="\langle t, X_n\rangle" /> の分布収束に帰着させるクラメール＝ウォルドの方法とあわせて、より進んだ確率論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「連続性定理（レヴィの定理）」を学びました。大切な点を次に整理します。続く §7.5 では「確率母関数」に進みます。
+            </p>
 
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

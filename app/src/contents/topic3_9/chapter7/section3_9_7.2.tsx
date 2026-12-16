@@ -14,7 +14,7 @@ export default function DefinitionOfUFD() {
             <h2 className="text-2xl font-bold mt-8 mb-6">一意分解整域</h2>
 
             <p className="leading-relaxed">
-                分解の存在と、同伴と並べ替えを除いた一意性の 2 つを要求します。
+                分解の存在と、同伴と並べ替えを除いた一意性の 2 つを要求します。整数の <InlineMath math="6 = 2 \cdot 3 = (-3) \cdot (-2)" /> のように、因子の順序を入れ替えたり、単元 <InlineMath math="-1" /> を因子に振り分けたりしても、本質的に同じ分解とみなします。
             </p>
 
             <ContentBox type="definition" title="Definition 7.2-1 (一意分解整域)">
@@ -62,7 +62,7 @@ export default function DefinitionOfUFD() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                一意分解の破綻は、数学史上の重要な問題と関わっています。
+                Example 7.2-2 の <InlineMath math="6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})" /> では、既約元 <InlineMath math="2" /> が積 <InlineMath math="(1 + \sqrt{-5})(1 - \sqrt{-5})" /> を割り切るのに、どちらの因子も割り切りません。一意分解が壊れるのは、まさにこの「既約だが素でない」元があるためです。一意分解の破綻は、数学史上の重要な問題と関わっています。
             </p>
 
             <ContentBox type="remark" title="クンマーとフェルマーの最終定理">

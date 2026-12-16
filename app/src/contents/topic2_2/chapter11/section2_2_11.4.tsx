@@ -124,7 +124,7 @@ export default function Section2_2_11_4() {
             </p>
 
             <p>
-                公式には、曲線のねじれを表す量が現れます。これを捩率として定義します。
+                公式には、曲線のねじれを表す量が現れます。これを捩率（れいりつ）として定義します。「ねじれ率」とも呼ばれます。
             </p>
 
             <ContentBox type="definition" title="Definition 11.4-3 (捩率)">
@@ -237,6 +237,11 @@ export default function Section2_2_11_4() {
             <ContentBox type="remark" title="曲率と捩率による曲線の決定">
                 <p>曲率 <InlineMath math="\kappa(s)" /> と捩率 <InlineMath math="\tau(s)" /> は、曲線を合同変換（平行移動と回転）を除いて決定します。これを曲線論の基本定理といい、詳細は微分幾何で扱います。フルネ＝セレ標構は、曲線に沿って動く直交座標系であり、その回転の速さが <InlineMath math="\kappa" /> と <InlineMath math="\tau" /> で与えられるのです。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「曲線の曲率とフルネ＝セレ公式」を学びました。大切な点を次に整理します。次の第12章では「曲線積分・面積分」を学びます。
+            </p>
 
             <ContentBox type="note" title="§11.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -129,7 +129,7 @@ export default function CanonicalFormsOfLinearMaps() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                線形代数で学んだジョルダン標準形と比べてみましょう。
+                線形代数学で学んだジョルダン標準形と比べてみましょう。
             </p>
 
             <ContentBox type="remark" title="線形代数のジョルダン標準形との比較">

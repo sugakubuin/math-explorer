@@ -57,7 +57,7 @@ export default function FunctionFields() {
 
             <p className="leading-relaxed">延長定理を両方向に使うと、非特異射影曲線については、双有理という粗い分類と、同型という細かい分類が一致することがわかります。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.3-1 (双有理同値と同型)">
+            <ContentBox type="corollary" title="Corollary 5.3-1 (双有理同値と同型)">
                 <p>非特異射影曲線 <InlineMath math="C" />、<InlineMath math="C'" /> が双有理同値ならば、同型である。</p>
             </ContentBox>
 
@@ -92,7 +92,7 @@ export default function FunctionFields() {
 
             <p className="leading-relaxed">一意性と存在がそろいました。射についても対応が成り立つので、曲線の分類は、超越次数 <InlineMath math="1" /> の体の分類とまったく同じ問題になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.3-2 (曲線と関数体の対応)">
+            <ContentBox type="corollary" title="Corollary 5.3-2 (曲線と関数体の対応)">
                 <p>非特異射影曲線の間の非定数射 <InlineMath math="C \to C'" /> と、<InlineMath math="k" /> 上の体の埋め込み <InlineMath math="k(C') \to k(C)" /> は 1 対 1 に対応する。</p>
             </ContentBox>
 

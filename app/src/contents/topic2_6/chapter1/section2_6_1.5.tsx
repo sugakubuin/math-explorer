@@ -144,6 +144,11 @@ export default function ClairautEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「クレロー方程式と包絡線」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.6 では「直交曲線族」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>クレロー方程式 <InlineMath math="y = xp + f(p)" /> は、直線族 <InlineMath math="y = Cx + f(C)" /> を一般解にもつ（Theorem 1.5-1）。</li>

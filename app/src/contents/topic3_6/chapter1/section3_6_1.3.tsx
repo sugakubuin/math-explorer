@@ -118,6 +118,11 @@ export default function FirstVariation() {
                 <p>1 変数関数 <InlineMath math="x^3" /> は <InlineMath math="x = 0" /> で微分係数が 0 ですが、極値ではありません。汎関数でも同様で、停留関数が極小とは限りません。たとえば Example 4.1-3 では、停留関数 <InlineMath math="u = 0" /> の近くに値がより小さい関数があります。極小かどうかを判定するには、2 次の項である第二変分を調べる必要があります（Chapter 4）。まずは Chapter 2 で、停留関数を具体的に求める方法を導きます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「変分と第一変分」について見てきました。最後に、要点をまとめておきます。次の第2章では「オイラー＝ラグランジュ方程式」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第一変分 <InlineMath math="\delta J[u; \eta]" /> は、<InlineMath math="J[u + \varepsilon\eta]" /> の <InlineMath math="\varepsilon = 0" /> での微分係数である。</li>

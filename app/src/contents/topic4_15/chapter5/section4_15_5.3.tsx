@@ -89,7 +89,7 @@ export default function Content4_15_5_3() {
 
             <p className="leading-relaxed">指数は、元の平方根の個数の数え上げにも現れます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.3-1 (平方根の個数)">
+            <ContentBox type="corollary" title="Corollary 5.3-1 (平方根の個数)">
                 <p><InlineMath math="g \in G" /> に対して次が成り立つ。</p>
                 <BlockMath math="\# \{ x \in G \mid x^2 = g \} = \sum_{\chi} \nu(\chi) \, \chi(g)" />
             </ContentBox>

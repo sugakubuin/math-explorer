@@ -59,7 +59,7 @@ export default function Exercises3_7_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p><InlineMath math="f(x) = x^2" /> のベルンシュタイン多項式 <InlineMath math="B_nf(x) = E[(S_n/n)^2]" />（<InlineMath math="S_n \sim \mathrm{Bin}(n, x)" />）を求め、<InlineMath math="\sup_{0 \le x \le 1}|B_nf(x) - f(x)|" /> を計算せよ。</p>
+                    <p><InlineMath math="f(x) = x^2" /> のベルンシュタイン多項式 <InlineMath math="B_nf(x) = E[(S_n/n)^2]" />（<InlineMath math="S_n \sim \mathrm{Bin}(n, x)" />）を求め、<InlineMath math="\displaystyle \sup_{0 \le x \le 1}|B_nf(x) - f(x)|" /> を計算せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="E[S_n/n] = x" />、<InlineMath math="\mathrm{Var}(S_n/n) = x(1 - x)/n" /> なので</p>
                         <BlockMath math="B_nf(x) = \mathrm{Var}(S_n/n) + (E[S_n/n])^2 = x^2 + \frac{x(1 - x)}{n}" />
@@ -89,11 +89,11 @@ export default function Exercises3_7_Chapter8() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="8" number={9}>
-                    <p><InlineMath math="X_1, X_2, \ldots" /> を i.i.d. で <InlineMath math="E|X_1| < \infty" /> とする。<InlineMath math="\frac{1}{n}\max_{1 \le k \le n}|X_k| \to 0" /> a.s. を示せ。</p>
+                    <p><InlineMath math="X_1, X_2, \ldots" /> を i.i.d. で <InlineMath math="E|X_1| < \infty" /> とする。<InlineMath math="\displaystyle \frac{1}{n}\max_{1 \le k \le n}|X_k| \to 0" /> a.s. を示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="P(|X_1| > t)" /> は単調非増加なので、裾の公式（Theorem 3.1-2）より</p>
                         <BlockMath math="\begin{aligned} \sum_{n=1}^\infty P(|X_n| > \varepsilon n) &= \sum_{n=1}^\infty P\Big(\frac{|X_1|}{\varepsilon} > n\Big) \\ &\le \frac{E|X_1|}{\varepsilon} < \infty \end{aligned}" />
-                        <p>である。第 1 補題より、ほとんどすべての <InlineMath math="\omega" /> について、ある <InlineMath math="N(\omega)" /> があって <InlineMath math="n > N(\omega)" /> なら <InlineMath math="|X_n(\omega)| \le \varepsilon n" /> となる。このような <InlineMath math="\omega" /> を固定し、<InlineMath math="C(\omega) = \max_{k \le N(\omega)}|X_k(\omega)|" /> とおくと、<InlineMath math="n > N(\omega)" /> で</p>
+                        <p>である。第 1 補題より、ほとんどすべての <InlineMath math="\omega" /> について、ある <InlineMath math="N(\omega)" /> があって <InlineMath math="n > N(\omega)" /> なら <InlineMath math="|X_n(\omega)| \le \varepsilon n" /> となる。このような <InlineMath math="\omega" /> を固定し、<InlineMath math="\displaystyle C(\omega) = \max_{k \le N(\omega)}|X_k(\omega)|" /> とおくと、<InlineMath math="n > N(\omega)" /> で</p>
                         <BlockMath math="\frac{1}{n}\max_{k \le n}|X_k(\omega)| \le \frac{1}{n}\max\big(C(\omega),\ \varepsilon n\big) \le \frac{C(\omega)}{n} + \varepsilon" />
                         <p>である。よって上極限は <InlineMath math="\varepsilon" /> 以下であり、<InlineMath math="\varepsilon = 1/k" /> について確率 1 の事象の共通部分をとれば主張が従う。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -107,7 +107,7 @@ export default function Exercises3_7_Chapter8() {
                         <p>(1) 無相関性より <InlineMath math="E[T_n^2] \le nC" /> なので、チェビシェフの不等式より</p>
                         <BlockMath math="\sum_{m=1}^\infty P(|T_{m^2}| > \varepsilon m^2) \le \sum_{m=1}^\infty \frac{m^2C}{\varepsilon^2m^4} < \infty" />
                         <p>であり、Theorem 6.1-2 より <InlineMath math="T_{m^2}/m^2 \to 0" /> a.s. である。</p>
-                        <p className="mt-4">(2) <InlineMath math="D_m = \max_{m^2 \le k < (m+1)^2}|T_k - T_{m^2}|" /> とおくと、<InlineMath math="\displaystyle D_m \le \sum_{j = m^2 + 1}^{(m+1)^2 - 1}|Y_j|" /> で、右辺の項数は <InlineMath math="2m" /> である。コーシー＝シュワルツの不等式より</p>
+                        <p className="mt-4">(2) <InlineMath math="\displaystyle D_m = \max_{m^2 \le k < (m+1)^2}|T_k - T_{m^2}|" /> とおくと、<InlineMath math="\displaystyle D_m \le \sum_{j = m^2 + 1}^{(m+1)^2 - 1}|Y_j|" /> で、右辺の項数は <InlineMath math="2m" /> である。コーシー＝シュワルツの不等式より</p>
                         <BlockMath math="E[D_m^2] \le 2m\sum_{j}E[Y_j^2] \le 2m \cdot 2m \cdot C = 4m^2C" />
                         <p>なので、<InlineMath math="P(D_m > \varepsilon m^2) \le 4C/(\varepsilon^2m^2)" /> は総和可能であり、<InlineMath math="D_m/m^2 \to 0" /> a.s. である。<InlineMath math="m^2 \le k < (m+1)^2" /> なら</p>
                         <BlockMath math="\frac{|T_k|}{k} \le \frac{|T_{m^2}| + D_m}{m^2}" />

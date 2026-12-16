@@ -62,7 +62,7 @@ export default function DifferentialFields() {
 
             <p className="leading-relaxed">指数関数は微分しても消えません。この事実を使うと、定理は指数型の積分についての簡単な判定条件になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.3-1 (指数型の積分の判定)">
+            <ContentBox type="corollary" title="Corollary 7.3-1 (指数型の積分の判定)">
                 <p><InlineMath math="f, g \in \mathbb{C}(x)" />、<InlineMath math="g" /> は定数でないとする。<InlineMath math="f e^g" /> が定数体を <InlineMath math="\mathbb{C}" /> とする初等拡大で原始関数をもてば、<InlineMath math="f = a' + a g'" /> となる <InlineMath math="a \in \mathbb{C}(x)" /> がある。</p>
             </ContentBox>
 

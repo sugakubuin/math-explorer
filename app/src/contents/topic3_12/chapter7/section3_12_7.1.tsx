@@ -121,7 +121,7 @@ export default function SphericalGeometry() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                直前の結果を、具体例で確かめます。
+                Theorem 7.1-1 の球面余弦定理を、八分球面の三角形と、辺が小さい場合で確かめます。
             </p>
 
             <ContentBox type="example" title="Example 7.1-3 (余弦定理の確認)">

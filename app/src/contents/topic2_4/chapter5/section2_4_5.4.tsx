@@ -169,6 +169,11 @@ export default function CantorsTheorem() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「カントールの定理」の内容を、次にまとめます。続く §5.5 では「ベルンシュタインの定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

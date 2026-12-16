@@ -104,6 +104,11 @@ export default function SubbaseOfTopology() {
                 <p>位相を指定するとき、すべての開集合を列挙するのは現実的ではありません。開基を与えれば和集合で十分ですが、準開基はさらに少ない情報で位相を指定できます。たとえば有限個の元からなる準開基が、無限個の開集合をもつ位相を生成することもあります。</p>
                 <p className="mt-2">この「条件を与えて、それを含む最小の位相を作る」という構成は、§3.4 の始位相・終位相や、§5.2 の積位相でも中心的な役割を果たします。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「準開基から位相を生成する」の内容を、次にまとめます。次の第2章では「開集合・閉集合・近傍」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

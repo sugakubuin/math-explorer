@@ -116,6 +116,11 @@ export default function FubiniTheorem() {
                 <p>符号の変わる関数 <InlineMath math="f" /> の反復積分の順序を交換するときは、次の順に進めます。まず <InlineMath math="f" /> の可測性（連続関数ならばボレル可測）を確かめます。次に <InlineMath math="|f|" /> の反復積分を、計算しやすい順序で求めます。トネリの定理により、どちらの順序で計算してもよく、その値が有限ならば <InlineMath math="f" /> は可積分です。最後にフビニの定理を適用して順序を交換します。Example 5.4-2 と Example 5.4-3 は、2番目の確認を省くと誤った結論に至ることを示しています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「フビニの定理」の内容を、次にまとめます。続く §5.5 では「<InlineMath math="n" />次元ルベーグ測度」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>直積測度について可積分な関数は、a.e. の <InlineMath math="x" /> で切り口が可積分であり、反復積分はどちらの順序でも直積測度による積分に等しい（フビニの定理）。</li>

@@ -143,6 +143,11 @@ export default function SectionTraceInvariance() {
                 <p>Proposition 6.2-1 (2) より、交換子 <InlineMath math="AB - BA" /> のトレースは常に <InlineMath math="0" /> です。逆に、トレースが <InlineMath math="0" /> の行列は交換子の和として書けることが知られており、その全体 <InlineMath math="\mathfrak{sl}_n" /> は交換子を積とするリー代数の基本的な例です。また、群 <InlineMath math="G" /> の表現 <InlineMath math="\rho : G \to GL(V)" /> に対して <InlineMath math="\chi(g) = \mathrm{tr}\, \rho(g)" /> を<b>指標</b>といいます。トレースは基底によらないので、指標は表現の同型類だけで決まり、表現の分類の強力な道具になります（表現論）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「トレースの不変性」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「縮約（コントラクション）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>トレースは <InlineMath math="\mathrm{End}(V) \cong V^* \otimes V" /> と縮約の合成として基底によらずに定義され、<InlineMath math="\mathrm{tr}(v \mapsto \varphi(v) w) = \varphi(w)" /> を満たす。</li>

@@ -59,7 +59,7 @@ export default function ContinuityStability() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 3.3-2 (制限の連続性)">
-                <p>連続写像 <InlineMath math="f: X \to Y" /> と、部分空間 <InlineMath math="A \subset X" /> に対して、<InlineMath math="f" /> の <InlineMath math="A" /> への制限 <InlineMath math="f|_A: A \to Y" /> は連続である。ただし、<InlineMath math="A" /> には相対位相 <InlineMath math="\{ U \cap A \mid U \text{ は } X \text{ の開集合} \}" /> を入れる（相対位相は §5.1 で詳しく扱う）。</p>
+                <p>連続写像 <InlineMath math="f: X \to Y" /> と、部分空間 <InlineMath math="A \subset X" /> に対して、<InlineMath math="f" /> の <InlineMath math="A" /> への制限 <InlineMath math="f|_A: A \to Y" />（<InlineMath math="f|_A(a) = f(a)" /> で定まる写像。2-4 素朴集合論 の Definition 2.1-5）は連続である。ただし、<InlineMath math="A" /> には相対位相 <InlineMath math="\{ U \cap A \mid U \text{ は } X \text{ の開集合} \}" /> を入れる（相対位相は §5.1 で詳しく扱う）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -76,7 +76,7 @@ export default function ContinuityStability() {
                 定義域を制限すると、連続でなかった写像が連続になることがあります。
             </p>
             <ContentBox type="example" title="Example 3.3-2 (制限による連続性の回復)">
-                <p>床関数 <InlineMath math="f(x) = \lfloor x \rfloor" /> は <InlineMath math="x = 1" /> などで連続でない。しかし区間 <InlineMath math="A = [0, 1)" /> に制限すると、<InlineMath math="f|_A" /> は定数 <InlineMath math="0" /> をとる写像であり、Example 3.1-4 より連続である。このように、全体で不連続な写像も、部分空間に制限すると連続になることがある。ただし、制限が連続であっても元の写像が連続とは限らない。</p>
+                <p>実数 <InlineMath math="x" /> 以下の最大の整数を <InlineMath math="\lfloor x \rfloor" /> と書き、<InlineMath math="x" /> の<strong>床関数（Floor Function）</strong>またはガウス記号 <InlineMath math="[x]" /> とよぶ。たとえば <InlineMath math="\lfloor 1.5 \rfloor = 1" />、<InlineMath math="\lfloor 1 \rfloor = 1" />、<InlineMath math="\lfloor -0.5 \rfloor = -1" /> である。<InlineMath math="\mathbb{R}" /> から <InlineMath math="\mathbb{R}" /> への写像 <InlineMath math="f(x) = \lfloor x \rfloor" /> は <InlineMath math="x = 1" /> などで連続でない。しかし区間 <InlineMath math="A = [0, 1)" /> に制限すると、<InlineMath math="f|_A" /> は定数 <InlineMath math="0" /> をとる写像であり、Example 3.1-4 より連続である。このように、全体で不連続な写像も、部分空間に制限すると連続になることがある。ただし、制限が連続であっても元の写像が連続とは限らない。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -127,6 +127,11 @@ export default function ContinuityStability() {
             <ContentBox type="remark" title="貼り合わせ補題の使いどころ">
                 <p>貼り合わせ補題は、区分的に定義された関数の連続性を確かめるときの標準的な道具です。各区間上での連続性は個別に確かめ、あとは区間の境目で値が一致するかどうかだけを調べればよくなります。閉被覆の代わりに開被覆であっても、有限個の条件を外して任意個の開集合で貼り合わせることができます（開被覆では「連続性が局所的な性質である」ことが本質です）。いずれの場合も、写像が各部分でうまく定まっていることと、全体で連続であることの間の橋渡しが、この補題の役割です。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「連続写像の合成と制限」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「始位相・終位相」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

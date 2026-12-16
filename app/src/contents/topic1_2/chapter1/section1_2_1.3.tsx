@@ -51,16 +51,16 @@ export default function FunctionLimits() {
                     <div>
                         <p><strong>(2)</strong> <InlineMath math="\displaystyle\lim_{x \to 1}\frac{x^2 - 1}{x - 1}" /></p>
                         <p className="mt-2">
-                            <strong>解．</strong> <InlineMath math="x = 1" /> では分母が <InlineMath math="0" /> になるので直接代入できません。
-                            しかし <InlineMath math="x \neq 1" /> のとき因数分解できます：
+                            <strong>解．</strong> <InlineMath math="x = 1" /> では分母が <InlineMath math="0" /> になるので直接代入できない。
+                            しかし <InlineMath math="x \neq 1" /> のとき、因数分解して約分できる。
                         </p>
                         <BlockMath math="\frac{x^2 - 1}{x - 1} = \frac{(x-1)(x+1)}{x-1} = x + 1" />
                         <p>
-                            <InlineMath math="x \neq 1" /> において <InlineMath math="f(x) = x + 1" /> ですから、
+                            <InlineMath math="x \neq 1" /> において <InlineMath math="f(x) = x + 1" /> なので、
                         </p>
                         <BlockMath math="\lim_{x \to 1}\frac{x^2 - 1}{x - 1} = \lim_{x \to 1}(x+1) = 2" />
                         <p>
-                            <InlineMath math="x = 1" /> における関数値は定義されていませんが、極限値は <InlineMath math="2" /> と決まります。
+                            <InlineMath math="x = 1" /> における関数値は定義されていないが、極限値は <InlineMath math="2" /> と決まる。
                         </p>
                     </div>
                 </div>
@@ -95,27 +95,44 @@ export default function FunctionLimits() {
             <ContentBox type="definition" title="Definition 1.3-2 （片側極限）">
                 <ul className="list-none pl-0 space-y-3">
                     <li>
-                        <strong>右側極限</strong>：<InlineMath math="x" /> が <InlineMath math="a" /> より大きい側から近づくとき（<InlineMath math="x \to a{+}" />）の極限
-                        <BlockMath math="\lim_{x \to a+} f(x) = \lim_{x \searrow a} f(x)" />
+                        <InlineMath math="x" /> が <InlineMath math="a" /> より大きい値をとりながら <InlineMath math="a" /> に限りなく近づくこと（<InlineMath math="x \to a{+}" /> と書く）に伴って、<InlineMath math="f(x)" /> が一定値 <InlineMath math="L" /> に限りなく近づくとき、<InlineMath math="L" /> を <InlineMath math="x = a" /> における<strong>右側極限</strong>といい、次のように書く。
+                        <BlockMath math="\lim_{x \to a+} f(x) = L" />
                     </li>
                     <li>
-                        <strong>左側極限</strong>：<InlineMath math="x" /> が <InlineMath math="a" /> より小さい側から近づくとき（<InlineMath math="x \to a{-}" />）の極限
-                        <BlockMath math="\lim_{x \to a-} f(x) = \lim_{x \nearrow a} f(x)" />
+                        <InlineMath math="x" /> が <InlineMath math="a" /> より小さい値をとりながら <InlineMath math="a" /> に限りなく近づくこと（<InlineMath math="x \to a{-}" /> と書く）に伴って、<InlineMath math="f(x)" /> が一定値 <InlineMath math="L" /> に限りなく近づくとき、<InlineMath math="L" /> を<strong>左側極限</strong>といい、次のように書く。
+                        <BlockMath math="\lim_{x \to a-} f(x) = L" />
                     </li>
                 </ul>
+                <p className="mt-2">
+                    右側極限と左側極限をまとめて<strong>片側極限</strong>という。<InlineMath math="x \to a+0" />、<InlineMath math="x \searrow a" />（右側）や <InlineMath math="x \to a-0" />、<InlineMath math="x \nearrow a" />（左側）と書くこともある。
+                </p>
+            </ContentBox>
+
+            <ContentBox type="example" title="Example 1.3-2 （片側極限）">
+                <p>
+                    <InlineMath math="x > 0" /> で <InlineMath math="f(x) = x + 1" />、<InlineMath math="x < 0" /> で <InlineMath math="f(x) = x - 1" /> とする。
+                    <InlineMath math="x" /> が正の側から <InlineMath math="0" /> に近づくと <InlineMath math="f(x) = x + 1" /> は <InlineMath math="1" /> に近づき、負の側から近づくと <InlineMath math="f(x) = x - 1" /> は <InlineMath math="-1" /> に近づく。よって
+                </p>
+                <BlockMath math="\lim_{x \to 0+} f(x) = 1, \qquad \lim_{x \to 0-} f(x) = -1" />
+                <p>である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                左右から別々の高さに近づくなら、1 つの極限値は決められません。
+                この例のように左右から別々の高さに近づくなら、1 つの極限値は決められません。
                 両側の極限が一致することと、極限が存在することは同じです。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 （極限の存在条件）">
                 <p>
-                    <InlineMath math="\displaystyle\lim_{x \to a} f(x) = L" /> が存在するための必要十分条件は、
-                    左側極限と右側極限がともに存在して等しいことである：
+                    <InlineMath math="\displaystyle\lim_{x \to a} f(x) = L" /> が成り立つための必要十分条件は、
+                    左側極限と右側極限がともに存在して <InlineMath math="L" /> に等しいことである。すなわち次が成り立つ。
                 </p>
-                <BlockMath math="\lim_{x \to a} f(x) = L \iff \lim_{x \to a-} f(x) = \lim_{x \to a+} f(x) = L" />
+                <BlockMath math="
+                    \begin{aligned}
+                    &\lim_{x \to a} f(x) = L \\
+                    &\iff \lim_{x \to a-} f(x) = \lim_{x \to a+} f(x) = L
+                    \end{aligned}
+                " />
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -131,8 +148,9 @@ export default function FunctionLimits() {
                 </p>
                 <p className="mt-2">
                     （<InlineMath math="\Leftarrow" />）左右の片側極限がともに <InlineMath math="L" /> であるとする。
-                    <InlineMath math="x" /> が <InlineMath math="a" /> に近づく任意の仕方は、最終的には右側・左側のいずれか（または両方）に属する。
-                    どちらでも値は <InlineMath math="L" /> に近づくので、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" />。
+                    小さい正の数 <InlineMath math="\varepsilon" /> を1つ決める。右側極限が <InlineMath math="L" /> なので、<InlineMath math="x > a" /> で <InlineMath math="x" /> が <InlineMath math="a" /> に十分近ければ <InlineMath math="|f(x) - L| < \varepsilon" /> である。
+                    左側についても同様である。両方の「十分近い」範囲のうち狭い方をとれば、<InlineMath math="x" /> が <InlineMath math="a" /> の左右どちらにあっても <InlineMath math="|f(x) - L| < \varepsilon" /> となる。
+                    よって <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" /> である。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -144,10 +162,10 @@ export default function FunctionLimits() {
             </Figure>
 
             <p className="leading-relaxed">
-                Figure 1.3-1 のように左右の高さが食い違う典型例が、符号関数や絶対値を割った商です。
+                Figure 1.3-1 のように左右の高さが食い違う典型例が、絶対値をその変数で割った商です。
             </p>
 
-            <ContentBox type="example" title="Example 1.3-2 （片側極限の計算）">
+            <ContentBox type="example" title="Example 1.3-3 （片側極限の計算）">
                 <p>
                     <InlineMath math="f(x) = |x|" /> について、<InlineMath math="\displaystyle\lim_{x \to 0} \frac{|x|}{x}" /> を調べよ。
                 </p>
@@ -162,7 +180,10 @@ export default function FunctionLimits() {
                 <BlockMath math="\lim_{x \to 0-} \frac{|x|}{x} = \lim_{x \to 0-} \frac{-x}{x} = -1" />
                 <p>
                     左側極限 (<InlineMath math="-1" />) と右側極限 (<InlineMath math="1" />) が一致しないため、
-                    <InlineMath math="\displaystyle\lim_{x \to 0} \frac{|x|}{x}" /> は<strong>存在しない</strong>。
+                    <InlineMath math="\displaystyle\lim_{x \to 0} \frac{|x|}{x}" /> は<strong>存在しない</strong>（Theorem 1.3-1）。
+                </p>
+                <p className="mt-2">
+                    なお、<InlineMath math="x > 0" /> で <InlineMath math="1" />、<InlineMath math="x < 0" /> で <InlineMath math="-1" />、<InlineMath math="x = 0" /> で <InlineMath math="0" /> をとる関数を<strong>符号関数</strong>（sign function）といい、<InlineMath math="\operatorname{sgn} x" /> と書く。<InlineMath math="x \neq 0" /> では <InlineMath math="|x|/x = \operatorname{sgn} x" /> である。
                 </p>
             </ContentBox>
 
@@ -191,7 +212,9 @@ export default function FunctionLimits() {
                     </li>
                 </ul>
                 <p className="mt-2">
-                    また、<InlineMath math="x \to a" /> のとき <InlineMath math="f(x) \to +\infty" /> または <InlineMath math="f(x) \to -\infty" /> になることも<strong>発散（無限大への発散）</strong>という。
+                    また、<InlineMath math="x \to a" /> のとき <InlineMath math="f(x)" /> が限りなく大きくなることを<strong>正の無限大に発散する</strong>といい、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = +\infty" /> と書く。
+                    負で絶対値が限りなく大きくなる場合も同様に<strong>負の無限大に発散する</strong>といい、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = -\infty" /> と書く。
+                    <InlineMath math="a" /> が <InlineMath math="\pm\infty" /> の場合や片側極限の場合も同様である。
                 </p>
             </ContentBox>
 
@@ -200,7 +223,7 @@ export default function FunctionLimits() {
                 有理式なら、再び最高次で割るのが基本です。
             </p>
 
-            <ContentBox type="example" title="Example 1.3-3 （無限大の極限）">
+            <ContentBox type="example" title="Example 1.3-4 （無限大の極限）">
                 <div className="space-y-4">
                     <div>
                         <p><strong>(1)</strong> <InlineMath math="\displaystyle\lim_{x \to +\infty} \frac{1}{x}" /></p>
@@ -215,7 +238,13 @@ export default function FunctionLimits() {
                     <div>
                         <p><strong>(3)</strong> <InlineMath math="\displaystyle\lim_{x \to +\infty} \frac{3x^2 + 2}{x^2 - 1}" /></p>
                         <p className="mt-1"><strong>解．</strong> 最高次 <InlineMath math="x^2" /> で分子分母を割る（数列の有理式と同じ戦略）：</p>
-                        <BlockMath math="\frac{3x^2 + 2}{x^2 - 1} = \frac{3 + 2/x^2}{1 - 1/x^2} \to \frac{3 + 0}{1 - 0} = 3 \quad (x \to +\infty)" />
+                        <BlockMath math="
+                            \begin{aligned}
+                            \frac{3x^2 + 2}{x^2 - 1}
+                            &= \frac{3 + 2/x^2}{1 - 1/x^2} \\
+                            &\to \frac{3 + 0}{1 - 0} = 3 \quad (x \to +\infty)
+                            \end{aligned}
+                        " />
                     </div>
                 </div>
             </ContentBox>
@@ -234,32 +263,37 @@ export default function FunctionLimits() {
 
             <ContentBox type="proposition" title="Proposition 1.3-1 （極限の算術）">
                 <p>
-                    <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L,\quad \lim_{x \to a} g(x) = M" /> とする
-                    （<InlineMath math="a" /> は実数または <InlineMath math="\pm\infty" />）。このとき：
+                    <InlineMath math="\displaystyle \lim_{x \to a} f(x) = L" />、<InlineMath math="\displaystyle \lim_{x \to a} g(x) = M" />（<InlineMath math="L, M" /> は実数）とし、<InlineMath math="c" /> を定数とする
+                    （<InlineMath math="a" /> は実数または <InlineMath math="\pm\infty" />）。このとき次が成り立つ。
                 </p>
                 <ol className="list-decimal pl-5 mt-2 space-y-2">
-                    <li><strong>和・差の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} [f(x) \pm g(x)] = L \pm M" /></li>
-                    <li><strong>積の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M" /></li>
-                    <li><strong>商の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}" />&nbsp;&nbsp;（<InlineMath math="M \neq 0" /> のとき）</li>
-                    <li><strong>定数倍の法則：</strong> <InlineMath math="\displaystyle \lim_{x \to a} c\,f(x) = cL" />&nbsp;&nbsp;（<InlineMath math="c" /> は定数）</li>
+                    <li><strong>和・差の法則</strong>
+                        <BlockMath math="\lim_{x \to a} \bigl(f(x) \pm g(x)\bigr) = L \pm M" /></li>
+                    <li><strong>積の法則</strong>
+                        <BlockMath math="\lim_{x \to a} f(x)\, g(x) = L M" /></li>
+                    <li><strong>商の法則</strong>（<InlineMath math="M \neq 0" /> のとき）
+                        <BlockMath math="\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}" /></li>
+                    <li><strong>定数倍の法則</strong>
+                        <BlockMath math="\lim_{x \to a} c\,f(x) = cL" /></li>
                 </ol>
             </ContentBox>
 
             <p className="leading-relaxed">
-                証明は数列の Proposition 1.1-1 と並行です。関数の極限が <InlineMath math="L" /> であることは、
-                <InlineMath math="a" /> に収束する任意の点列 <InlineMath math="\{x_n\}" />（ただし <InlineMath math="x_n \neq a" />）に対して
-                <InlineMath math="f(x_n) \to L" /> が成り立つことと同値であり、その数列に四則演算を適用すればよい、というのが方針です。
-                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> による証明は実解析に譲ります。
+                証明は数列の Proposition 1.1-1 と同じ考え方です。番号 <InlineMath math="n" /> を大きくする代わりに、<InlineMath math="x" /> を <InlineMath math="a" /> に近づけます。
+                厳密な <InlineMath math="\varepsilon\text{-}\delta" /> 論法による証明は微分積分学IIで扱います。
             </p>
 
             <ContentBox type="proof" title="Proof">
                 <p>
-                    <InlineMath math="x_n \to a" />、<InlineMath math="x_n \neq a" /> となる任意の数列を取る。
-                    仮定より <InlineMath math="f(x_n) \to L" />、<InlineMath math="g(x_n) \to M" />。
-                    Proposition 1.1-1 をこの 2 数列に適用すれば、
-                    <InlineMath math="f(x_n) \pm g(x_n) \to L \pm M" /> などが成り立つ。
-                    近づき方（点列）は任意だったので、関数の極限としても同じ等式が成り立つ。
-                    商については <InlineMath math="M \neq 0" /> のとき、十分先の項で <InlineMath math="g(x_n) \neq 0" /> となる。
+                    誤差を <InlineMath math="e(x) = f(x) - L" />、<InlineMath math="d(x) = g(x) - M" /> とおくと、仮定は <InlineMath math="x \to a" /> のとき <InlineMath math="e(x) \to 0" />、<InlineMath math="d(x) \to 0" /> である。
+                    和・差と定数倍は、<InlineMath math="(f \pm g) - (L \pm M) = e \pm d" />、<InlineMath math="cf - cL = c\,e" /> がどちらも <InlineMath math="0" /> に近づくことからわかる。
+                    積は
+                </p>
+                <BlockMath math="f(x)g(x) - LM = L\,d(x) + M\,e(x) + e(x)d(x)" />
+                <p>
+                    の右辺の各項が <InlineMath math="0" /> に近づくことからわかる（<InlineMath math="0" /> に近づく数どうしの積 <InlineMath math="e(x)d(x)" /> も <InlineMath math="0" /> に近づく。<InlineMath math="x" /> が <InlineMath math="a" /> に十分近ければ <InlineMath math="|e(x)| \le 1" /> なので、<InlineMath math="|e(x)d(x)| \le |d(x)|" /> である）。
+                    商は、<InlineMath math="M \neq 0" /> なので <InlineMath math="x" /> が <InlineMath math="a" /> に十分近ければ <InlineMath math="|g(x)| \geq |M|/2" /> であり、
+                    <InlineMath math="\left| 1/g(x) - 1/M \right| = |d(x)| / (|g(x)|\,|M|) \leq 2|d(x)|/|M|^2 \to 0" /> となる。あとは積の法則を <InlineMath math="f(x) \cdot (1/g(x))" /> に使えばよい。
                 </p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -285,7 +319,7 @@ export default function FunctionLimits() {
                 それでも残る場合は §2.6 のロピタルの定理へ回します。
             </p>
 
-            <ContentBox type="example" title="Example 1.3-4">
+            <ContentBox type="example" title="Example 1.3-5">
                 <p>
                     <InlineMath math="\displaystyle\lim_{x \to 1} \dfrac{x^2 + 3x}{x + 2}" /> を求めよ。
                 </p>
@@ -298,6 +332,8 @@ export default function FunctionLimits() {
                     その根拠——連続性——は §1.4 で定義する。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">この節の内容を整理しておきます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

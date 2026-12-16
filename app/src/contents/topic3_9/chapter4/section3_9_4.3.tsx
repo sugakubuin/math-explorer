@@ -14,7 +14,7 @@ export default function FieldOfFractions() {
             <h2 className="text-2xl font-bold mt-8 mb-6">商体の構成</h2>
 
             <p className="leading-relaxed">
-                分数 <InlineMath math="a/b" /> を組 <InlineMath math="(a, b)" /> で表し、<InlineMath math="a/b = c/d" /> となる条件 <InlineMath math="ad = bc" /> で組を同一視します。
+                分数 <InlineMath math="a/b" /> を組 <InlineMath math="(a, b)" /> で表し、<InlineMath math="a/b = c/d" /> となる条件 <InlineMath math="ad = bc" /> で組を同一視します。たとえば <InlineMath math="(1, 2)" /> と <InlineMath math="(2, 4)" /> は組としては異なりますが、<InlineMath math="1 \cdot 4 = 2 \cdot 2" /> なので同じ分数 <InlineMath math="1/2" /> を表します。分母が <InlineMath math="0" /> の組を除くのは、割り算ができないからです。この同一視が同値関係になること、特に推移律が成り立つことは自明ではなく、そこで整域であること（消去法則）が効いてきます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 4.3-1 (商体の構成)">
@@ -38,7 +38,7 @@ export default function FieldOfFractions() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                この構成で得られた体に名前を付けます。
+                この構成で得られた体に名前を付けます。整数環から有理数体を作る手続きを、そのまま一般の整域に広げたものなので、「分数の体」という意味の名前が付いています。
             </p>
 
             <ContentBox type="definition" title="Definition 4.3-1 (商体)">
@@ -71,7 +71,7 @@ export default function FieldOfFractions() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                普遍性を使うと、商体を具体的な体の中に実現できます。
+                普遍性を使うと、商体を具体的な体の中に実現できます。商体は同値類という抽象的な対象として作りましたが、<InlineMath math="D" /> がすでに大きな体（<InlineMath math="\mathbb{R}" /> や <InlineMath math="\mathbb{C}" /> など）の中にあれば、その体の中の分数全体と同一視できます。
             </p>
 
             <ContentBox type="example" title={<span>Example 4.3-2 (<InlineMath math="\mathrm{Frac}(\mathbb{Z}[\sqrt{2}])" />)</span>}>
@@ -81,7 +81,7 @@ export default function FieldOfFractions() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                普遍性から、商体は整域を含む体の中で最小であることが分かります。
+                普遍性から、商体は整域を含む体の中で最小であることが分かります。体は割り算について閉じているので、<InlineMath math="D" /> を含む体は、<InlineMath math="D" /> の元どうしの分数をすべて含まなければなりません。商体は、その分数だけでできた体です。
             </p>
 
             <ContentBox type="corollary" title="Corollary 4.3-1 (商体の最小性)">
@@ -102,7 +102,7 @@ export default function FieldOfFractions() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                商体の構成には整域であることが必要です。
+                商体の構成には整域であることが必要です。たとえば <InlineMath math="\mathbb{Z}/6\mathbb{Z}" /> では <InlineMath math="2 \cdot 3 = 0" /> なので、もし <InlineMath math="2" /> と <InlineMath math="3" /> の逆元があれば、<InlineMath math="1 = 2^{-1} \cdot 2 \cdot 3 \cdot 3^{-1} = 0" /> となって矛盾します。
             </p>
 
             <ContentBox type="remark" title="零因子をもつ環は体に埋め込めない">

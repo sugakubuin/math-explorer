@@ -103,6 +103,10 @@ export default function Section2_3_2_2() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Corollary 2.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 2.2-2 (下限の計算)">
                 <p><InlineMath math="A = \{ 1/n + 1/m \mid n, m \in \mathbb{N} \}" /> は <InlineMath math="0" /> を下界にもち、下に有界である。下限公理（Corollary 2.2-1）により <InlineMath math="\inf A" /> が存在する。任意の <InlineMath math="\varepsilon > 0" /> に対し、<InlineMath math="1/n < \varepsilon/2" /> となる <InlineMath math="n" /> をアルキメデスの原理（Theorem 2.4-1）で選び <InlineMath math="m = n" /> とすれば <InlineMath math="1/n + 1/m < \varepsilon" /> となるので、<InlineMath math="\inf A = 0" /> である。<InlineMath math="0 \notin A" /> より、下限は最小元でない。</p>
             </ContentBox>

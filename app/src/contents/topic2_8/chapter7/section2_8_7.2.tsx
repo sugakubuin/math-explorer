@@ -237,6 +237,11 @@ export default function AlternatingGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「交代群<InlineMath math="A_n" />」の内容を、次にまとめます。続く §7.3 では「二面体群<InlineMath math="D_n" />」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>交代群 <InlineMath math="A_n = \mathrm{Ker}\, \mathrm{sgn}" /> は偶置換全体で、<InlineMath math="A_n \trianglelefteq S_n" />、<InlineMath math="|A_n| = n!/2" /> である。<InlineMath math="n \geq 3" /> では 3-巡回置換で生成される。</li>

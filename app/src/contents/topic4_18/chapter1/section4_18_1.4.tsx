@@ -91,7 +91,7 @@ export default function SkorokhodRepresentation() {
 
             <p className="leading-relaxed">表現定理を使うと、分布についての主張を、各点収束の議論に置き換えられます。前の節の距離への応用を述べます。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.4-1 (有界な空間のワッサーシュタイン距離)">
+            <ContentBox type="corollary" title="Corollary 1.4-1 (有界な空間のワッサーシュタイン距離)">
                 <p><InlineMath math="S" /> を有界な完備可分距離空間とする。このとき <InlineMath math="\mu_n \Rightarrow \mu" /> と <InlineMath math="W_p(\mu_n, \mu) \to 0" /> は同値である。</p>
             </ContentBox>
 

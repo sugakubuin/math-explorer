@@ -20,7 +20,7 @@ export default function DoubleDualSpace() {
             <ContentBox type="definition" title="Definition 1.2-1 (二重双対空間と評価写像)">
                 <p><InlineMath math="V^{**} = (V^*)^*" /> を <InlineMath math="V" /> の<b>二重双対空間（double dual space）</b>という。<InlineMath math="v \in V" /> に対し、<InlineMath math="\mathrm{ev}_v \in V^{**}" /> を</p>
                 <BlockMath math="\mathrm{ev}_v(\varphi) = \varphi(v) \qquad (\varphi \in V^*)" />
-                <p>で定める。写像 <InlineMath math="\iota_V : V \to V^{**}" />、<InlineMath math="v \mapsto \mathrm{ev}_v" /> を<b>評価写像（evaluation map）</b>または<b>自然な埋め込み（natural embedding）</b>という。2-1 Definition 4.4-2 では <InlineMath math="\mathrm{ev}_v" /> を <InlineMath math="\Phi_{\boldsymbol{x}}" />、<InlineMath math="\iota_V" /> を <InlineMath math="J" /> と書いた。</p>
+                <p>で定める。写像 <InlineMath math="\iota_V : V \to V^{**}" />、<InlineMath math="v \mapsto \mathrm{ev}_v" /> を<b>評価写像（evaluation map）</b>または<b>自然な埋め込み（natural embedding）</b>という。2-1 線形代数学II の Definition 4.4-2 では <InlineMath math="\mathrm{ev}_v" /> を <InlineMath math="\Phi_{\boldsymbol{x}}" />、<InlineMath math="\iota_V" /> を <InlineMath math="J" /> と書いた。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.2-1 (評価写像の値)">
@@ -112,6 +112,11 @@ export default function DoubleDualSpace() {
             <ContentBox type="remark" title="無限次元の場合と「自然」の意味">
                 <p>Proposition 1.2-1 の単射性は無限次元でも成り立ちます（基底の延長には選択公理を用います）が、全射性は成り立ちません。たとえば多項式の空間 <InlineMath math="V = K[x]" /> は可算次元ですが、線形形式は基底 <InlineMath math="1, x, x^2, \ldots" /> での値を自由に選べるので <InlineMath math="V^*" /> は数列全体 <InlineMath math="K^{\mathbb{N}}" /> と同一視でき、<InlineMath math="V^{**}" /> はさらに大きくなります。関数解析では位相を考えた双対空間で同じ問題を扱い、<InlineMath math="\iota_V" /> が全射になる空間を回帰的（reflexive）と呼びます。また、Proposition 1.2-2 のような「すべての線形写像と両立する」という意味の自然性は、圏論で自然変換として定式化されます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「二重双対空間<InlineMath math="V^{**}" />」を学びました。大切な点を次に整理します。続く §1.3 では「転置写像」に進みます。
+            </p>
 
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

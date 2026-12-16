@@ -84,7 +84,7 @@ export default function PresentationMatrices() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                表示行列の考え方は、線形代数で学んだ行列表示を拡張したものです。
+                表示行列の考え方は、線形代数学で学んだ行列表示を拡張したものです。
             </p>
 
             <ContentBox type="remark" title="線形写像の行列表示との関係">

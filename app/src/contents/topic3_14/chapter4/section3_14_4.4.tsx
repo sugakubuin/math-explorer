@@ -118,6 +118,11 @@ export default function NormalCurvatureAndEulerFormula() {
                 <p>オイラーの公式は、点 <InlineMath math="p" /> での曲面の形が、主曲率と主方向（直交する 2 方向）だけで決まることを表します。接平面上で、方向 <InlineMath math="w" /> に長さ <InlineMath math="1/\sqrt{|\kappa_n(w)|}" /> をとった点の軌跡は、<InlineMath math="\kappa_1\kappa_2 > 0" /> なら楕円、<InlineMath math="\kappa_1\kappa_2 < 0" /> なら 2 つの双曲線になり、デュパンの指示曲線と呼ばれます。これは、Proposition 4.3-2 の分類を、図形的に表したものです。法曲率が <InlineMath math="0" /> になる方向（漸近方向）は、双曲点にだけ存在します。第 5 章では、ガウス曲率 <InlineMath math="K = \kappa_1\kappa_2" /> が、実は曲面の内的な量であることを示します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「法曲率とオイラーの公式」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「漸近曲線と曲率線」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>法曲率 <InlineMath math="\kappa_n(w) = \mathrm{II}(w)" /> は、曲線の曲率と <InlineMath math="\kappa_n = \kappa\cos\theta" /> で結ばれる（Definition 4.4-1、Theorem 4.4-1）。</li>

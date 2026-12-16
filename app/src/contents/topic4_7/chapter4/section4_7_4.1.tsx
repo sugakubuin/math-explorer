@@ -33,7 +33,7 @@ export default function CurvatureTensor() {
                 <BlockMath math="\begin{aligned} R(fX,Y)Z &= f\nabla_X\nabla_YZ - \bigl((Yf)\nabla_XZ + f\nabla_Y\nabla_XZ\bigr) \\ &\quad - f\nabla_{[X,Y]}Z + (Yf)\nabla_XZ = f\,R(X,Y)Z \end{aligned}" />
                 <p>である。<InlineMath math="R(X,Y) = -R(Y,X)" /> なので、<InlineMath math="Y" /> についても同じである。<InlineMath math="Z" /> について、積の法則 <InlineMath math="\nabla_X(fZ) = (Xf)Z + f\nabla_XZ" /> を使うと</p>
                 <BlockMath math="\begin{aligned} R(X,Y)(fZ) &= \bigl(X(Yf) - Y(Xf) - [X,Y]f\bigr)Z \\ &\quad + f\,R(X,Y)Z \end{aligned}" />
-                <p>である（<InlineMath math="(Yf)\nabla_XZ" /> と <InlineMath math="(Xf)\nabla_YZ" /> は打ち消し合う）。<InlineMath math="[X,Y]f = X(Yf) - Y(Xf)" /> なので、第1項は <InlineMath math="0" /> である。<InlineMath math="C^\infty(M)" /> 線形な写像は、点ごとの写像を定めるので、後半を得る（4-6 多様体論の Theorem 5.3-1）。</p>
+                <p>である（<InlineMath math="(Yf)\nabla_XZ" /> と <InlineMath math="(Xf)\nabla_YZ" /> は打ち消し合う）。<InlineMath math="[X,Y]f = X(Yf) - Y(Xf)" /> なので、第1項は <InlineMath math="0" /> である。<InlineMath math="C^\infty(M)" /> 線形な写像は、点ごとの写像を定めるので、後半を得る（4-6 多様体論 の Theorem 5.3-1）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -42,9 +42,9 @@ export default function CurvatureTensor() {
 
             <ContentBox type="definition" title="Definition 4.1-2 (曲率の成分)">
                 <p>局所座標 <InlineMath math="(x^i)" /> で、次のように成分 <InlineMath math="R^l{}_{kij}" />（添字の位置は下の注意に従う）と共変成分 <InlineMath math="R_{ijkl}" /> を定める。</p>
-                <BlockMath math="R(\partial_i,\partial_j)\partial_k = \sum_lR^l{}_{kij}\,\partial_l, \qquad R_{ijkl} = g\bigl(R(\partial_i,\partial_j)\partial_k,\partial_l\bigr)" />
+                <BlockMath math="\begin{aligned} R(\partial_i,\partial_j)\partial_k &= \sum_lR^l{}_{kij}\,\partial_l, \\ R_{ijkl} &= g\bigl(R(\partial_i,\partial_j)\partial_k,\partial_l\bigr) \end{aligned}" />
                 <p>このとき、クリストッフェル記号を使って次のように書ける。</p>
-                <BlockMath math="R^l{}_{kij} = \partial_i\Gamma^l_{jk} - \partial_j\Gamma^l_{ik} + \sum_m\Gamma^m_{jk}\Gamma^l_{im} - \sum_m\Gamma^m_{ik}\Gamma^l_{jm}" />
+                <BlockMath math="\begin{aligned} R^l{}_{kij} &= \partial_i\Gamma^l_{jk} - \partial_j\Gamma^l_{ik} + \sum_m\Gamma^m_{jk}\Gamma^l_{im} \\ &\quad - \sum_m\Gamma^m_{ik}\Gamma^l_{jm} \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.1-2 (球面)">
@@ -70,12 +70,12 @@ export default function CurvatureTensor() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) は定義から明らかである。</p>
                 <p>(2) 計量的の条件を2回使うと</p>
-                <BlockMath math="XY\,g(Z,W) = g(\nabla_X\nabla_YZ,W) + g(\nabla_YZ,\nabla_XW) + g(\nabla_XZ,\nabla_YW) + g(Z,\nabla_X\nabla_YW)" />
+                <BlockMath math="\begin{aligned} XY\,g(Z,W) &= g(\nabla_X\nabla_YZ,W) + g(\nabla_YZ,\nabla_XW) \\ &\quad + g(\nabla_XZ,\nabla_YW) + g(Z,\nabla_X\nabla_YW) \end{aligned}" />
                 <p>である。<InlineMath math="X,Y" /> を入れ替えて引くと、中央の2項は打ち消し合う。また、<InlineMath math="[X,Y]g(Z,W) = g(\nabla_{[X,Y]}Z,W) + g(Z,\nabla_{[X,Y]}W)" /> である。<InlineMath math="XY - YX - [X,Y] = 0" /> なので、<InlineMath math="g(R(X,Y)Z,W) + g(Z,R(X,Y)W) = 0" /> を得る。</p>
                 <p>(3) ねじれなしの条件 <InlineMath math="\nabla_YZ - \nabla_ZY = [Y,Z]" /> を使う。<InlineMath math="X,Y,Z" /> の巡回和を <InlineMath math="\mathfrak{S}" /> と書く。</p>
                 <BlockMath math="\mathfrak{S}\bigl(\nabla_X\nabla_YZ - \nabla_Y\nabla_XZ\bigr) = \mathfrak{S}\,\nabla_X(\nabla_YZ - \nabla_ZY) = \mathfrak{S}\,\nabla_X[Y,Z]" />
                 <p>である（<InlineMath math="\mathfrak{S}\nabla_Y\nabla_XZ = \mathfrak{S}\nabla_X\nabla_ZY" /> と巡回的に置き換えた）。また <InlineMath math="\mathfrak{S}\nabla_{[X,Y]}Z = \mathfrak{S}\nabla_{[Y,Z]}X" /> である。よって</p>
-                <BlockMath math="\mathfrak{S}\,R(X,Y)Z = \mathfrak{S}\bigl(\nabla_X[Y,Z] - \nabla_{[Y,Z]}X\bigr) = \mathfrak{S}\,[X,[Y,Z]] = 0" />
+                <BlockMath math="\begin{aligned} \mathfrak{S}\,R(X,Y)Z &= \mathfrak{S}\bigl(\nabla_X[Y,Z] - \nabla_{[Y,Z]}X\bigr) \\ &= \mathfrak{S}\,[X,[Y,Z]] = 0 \end{aligned}" />
                 <p>で、最後はヤコビ恒等式である。</p>
                 <p>(4) <InlineMath math="(XYZW)" /> で <InlineMath math="R(X,Y,Z,W)" /> を表す。(3) に <InlineMath math="W" /> を内積した <InlineMath math="(XYZW) + (YZXW) + (ZXYW) = 0" /> の、文字を巡回的に <InlineMath math="(X,Y,Z,W)\to(Y,Z,W,X)\to(Z,W,X,Y)\to(W,X,Y,Z)" /> と置き換えた4つの式を足す。(1)、(2) を使うと、12個の項のうち8個は打ち消し合い、残るのは次の式である。</p>
                 <BlockMath math="2(ZXYW) + 2(YWXZ) = 0" />

@@ -91,12 +91,12 @@ export default function BinaryRelationsDefinition() {
                         <InlineMath math="a \leq a" />（反射）、<InlineMath math="a \leq b" /> かつ <InlineMath math="b \leq c \implies a \leq c" />（推移）、<InlineMath math="a \leq b" /> かつ <InlineMath math="b \leq a \implies a = b" />（反対称）を満たす。ただし対称律は満たさない。
                     </li>
                     <li>
-                        <strong>整除関係 <InlineMath math="a \mid b" /></strong>（<InlineMath math="b" /> が <InlineMath math="a" /> で割り切れる）：<br />
+                        <strong>整除関係 <InlineMath math="a \mid b" /></strong>（<InlineMath math="b" /> が <InlineMath math="a" /> で割り切れる。割り切れないことは <InlineMath math="a \nmid b" /> と書く）：<br />
                         自然数の範囲では、反射律・推移律・反対称律を満たす。
                     </li>
                     <li>
                         <strong>整数の合同 <InlineMath math="a \equiv b \pmod{n}" /></strong>：<br />
-                        反射律・対称律・推移律を満たす。（これは §3.2 で学ぶ「同値関係」の典型例です）。
+                        正の整数 <InlineMath math="n" /> を1つ固定し、<InlineMath math="a - b" /> が <InlineMath math="n" /> で割り切れるとき <InlineMath math="a \equiv b \pmod{n}" /> と書き、「<InlineMath math="a" /> と <InlineMath math="b" /> は <InlineMath math="n" /> を法として合同」と読む。たとえば <InlineMath math="7 - 1 = 6" /> は <InlineMath math="3" /> で割り切れるので <InlineMath math="7 \equiv 1 \pmod{3}" /> である。この関係は反射律・対称律・推移律を満たす。これは §3.2 で扱う「同値関係」の典型例である。
                     </li>
                 </ul>
             </ContentBox>
@@ -124,6 +124,11 @@ export default function BinaryRelationsDefinition() {
                     このように、写像を「特定の条件を満たす直積の部分集合（グラフ）」と同一視することで、数学全体が集合論の言葉だけで記述できるようになります。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「2項関係の定義と分類」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「同値関係の定義と例」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.1 のまとめ">

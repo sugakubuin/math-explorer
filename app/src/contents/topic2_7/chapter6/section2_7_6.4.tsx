@@ -184,6 +184,11 @@ export default function EulerPhiSumFormula() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「<InlineMath math="\phi" />の約数和公式と素因数分解への応用」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §6.5 では「約数関数と完全数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="n" /> の正の約数 <InlineMath math="d" /> にわたる和について <InlineMath math="\displaystyle \sum_{d \mid n} \phi(d) = n" /> が成り立つ（ガウスの公式、Theorem 6.4-1）。</li>

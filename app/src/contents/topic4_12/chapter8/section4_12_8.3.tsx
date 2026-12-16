@@ -42,7 +42,7 @@ export default function HilbertFunction() {
 
             <p className="leading-relaxed">この有理関数の極の位数を使って、増え方を測ります。次数が大きいところでは、関数は多項式に一致します。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.3-1 (ヒルベルト多項式)">
+            <ContentBox type="corollary" title="Corollary 8.3-1 (ヒルベルト多項式)">
                 <p><InlineMath math="P_M(t)" /> の <InlineMath math="t = 1" /> での極の位数を <InlineMath math="d" /> とすると、十分大きい <InlineMath math="n" /> で <InlineMath math="\ell (M_n)" /> は <InlineMath math="d - 1" /> 次の多項式の値である。</p>
             </ContentBox>
 

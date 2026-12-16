@@ -45,7 +45,7 @@ export default function Content4_14_3_5() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\varepsilon_w^2 = 0" />、<InlineMath math="\iota_{w'}^2 = 0" /> で、第2.3節と同じ計算により <InlineMath math="\iota_{w'} \varepsilon_w + \varepsilon_w \iota_{w'} = 2 B(w', w)" /> である。したがって</p>
                 <BlockMath math="c(w + w')^2 = 2 B(w, w') = q(w + w')" />
-                <p className="mt-2">となり、普遍性から <InlineMath math="c" /> は代数準同型に延長される。<InlineMath math="\mathrm{Cl}_{2m}(\mathbb{C}) \cong M_{2^m}(\mathbb{C})" /> は単純環（3-9 環論の Example 12.3-1）で、<InlineMath math="c \neq 0" /> だから単射である。両辺の次元は <InlineMath math="4^m" /> なので同型になる。</p>
+                <p className="mt-2">となり、普遍性から <InlineMath math="c" /> は代数準同型に延長される。<InlineMath math="\mathrm{Cl}_{2m}(\mathbb{C}) \cong M_{2^m}(\mathbb{C})" /> は単純環（3-9 環論 の Example 12.3-1）で、<InlineMath math="c \neq 0" /> だから単射である。両辺の次元は <InlineMath math="4^m" /> なので同型になる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

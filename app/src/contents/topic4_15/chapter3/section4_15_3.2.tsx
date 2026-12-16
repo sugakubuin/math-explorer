@@ -35,7 +35,7 @@ export default function Content4_15_3_2() {
 
             <p className="leading-relaxed">指標の言葉に直すと、次の形になります。実際の計算には、この形を使います。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.2-1 (指標の相互律)">
+            <ContentBox type="corollary" title="Corollary 3.2-1 (指標の相互律)">
                 <p><InlineMath math="\psi" /> を <InlineMath math="H" /> の表現の指標、<InlineMath math="\chi" /> を <InlineMath math="G" /> の表現の指標とし、誘導表現の指標を <InlineMath math="\mathrm{Ind}\, \psi" /> と書くと、次が成り立つ。</p>
                 <BlockMath math="\langle \mathrm{Ind}\, \psi, \chi \rangle_G = \langle \psi, \mathrm{Res}\, \chi \rangle_H" />
             </ContentBox>

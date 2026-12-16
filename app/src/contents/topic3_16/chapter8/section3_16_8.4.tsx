@@ -17,7 +17,7 @@ export default function TowardHomologicalAlgebra() {
             <ContentBox type="definition" title="Definition 8.4-1 (鎖複体とホモロジー)">
                 <p>アーベル圏の<b>鎖複体（chain complex）</b> <InlineMath math="C = (C_n, d_n)" /> とは、射の列 <InlineMath math="d_n \colon C_n \to C_{n-1}" />（<InlineMath math="n \in \mathbb{Z}" />）で、すべての <InlineMath math="n" /> について次を満たすものである。</p>
                 <BlockMath math="d_n \circ d_{n+1} = 0" />
-                <p><InlineMath math="d_n" /> を<b>境界作用素（boundary operator、微分 differential）</b>という。<InlineMath math="Z_n = \mathrm{Ker}\, d_n" /> の元を<b>輪体（cycle、サイクル）</b>、<InlineMath math="B_n = \mathrm{Im}\, d_{n+1}" /> の元を<b>境界（boundary）</b>といい、次を<b><InlineMath math="n" /> 次ホモロジー（homology）</b>という。</p>
+                <p><InlineMath math="d_n" /> を<b>境界作用素（boundary operator、微分 differential）</b>という。<InlineMath math="Z_n = \mathrm{Ker}\, d_n" /> の元を<b>輪体（りんたい、cycle、サイクル）</b>、<InlineMath math="B_n = \mathrm{Im}\, d_{n+1}" /> の元を<b>境界（boundary）</b>といい、次を<b><InlineMath math="n" /> 次ホモロジー（homology）</b>という。</p>
                 <BlockMath math="H_n(C) = Z_n / B_n" />
                 <p>添字を上げる向き <InlineMath math="d^n \colon C^n \to C^{n+1}" /> の場合は<b>余鎖複体（cochain complex）</b>といい、<InlineMath math="H^n" /> を<b>コホモロジー（cohomology）</b>という。</p>
             </ContentBox>

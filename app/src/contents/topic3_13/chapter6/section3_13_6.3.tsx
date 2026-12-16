@@ -91,6 +91,11 @@ export default function SectionGeneralLiftingCriterion() {
                 <p>Theorem 6.3-1 は、基本群が被覆空間の「形」を完全に決定するという見方を与えます。2 つの被覆 <InlineMath math="p : E \to X" />、<InlineMath math="p' : E' \to X" /> が、<InlineMath math="p_*\pi_1(E, e_0) = p'_*\pi_1(E', e_0')" /> を満たし、<InlineMath math="E, E'" /> が弧状連結かつ局所弧状連結であるとき、<InlineMath math="p" /> を <InlineMath math="E'" /> に持ち上げる写像と、その逆向きの写像が得られ、これらが互いに逆写像となるため、<InlineMath math="E \cong E'" /> であることが導かれます。これが、Chapter 7 で扱う、被覆空間の分類定理（部分群と被覆空間の対応）の証明の核心です。体論のガロア対応と同様に、被覆空間の中間被覆と基本群の部分群が、対応します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「一般の持ち上げ判定条件」の内容を、次にまとめます。次の第7章では「被覆空間の分類」を学びます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>弧状連結かつ局所弧状連結な空間 <InlineMath math="Y" /> からの写像 <InlineMath math="f" /> は、<InlineMath math="f_*\pi_1(Y) \subset p_*\pi_1(E)" /> であるときに限り、持ち上がる（Theorem 6.3-1）。</li>

@@ -74,7 +74,7 @@ export default function DefinitionOfDifferentiability() {
                 <p>
                     が成り立つ。両辺について <InlineMath math="x \to a" /> の極限をとる。極限の積の性質より、それぞれの極限が存在していれば分配できるので、
                 </p>
-                <BlockMath math="\begin{aligned} \lim_{x \to a} \{ f(x) - f(a) \} &= \left( \lim_{x \to a} \frac{f(x) - f(a)}{x - a} \right) \cdot \left( \lim_{x \to a} (x - a) \right) \\ &= f'(a) \cdot 0 \\ &= 0 \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\lim_{x \to a} \{ f(x) - f(a) \} \\ &= \left( \lim_{x \to a} \frac{f(x) - f(a)}{x - a} \right) \cdot \left( \lim_{x \to a} (x - a) \right) \\ &= f'(a) \cdot 0 = 0 \end{aligned}" />
                 <p>
                     となり、<InlineMath math="\displaystyle \lim_{x \to a} f(x) = f(a)" /> が導かれた。よって <InlineMath math="f" /> は <InlineMath math="a" /> で連続である。
                 </p>
@@ -121,11 +121,19 @@ export default function DefinitionOfDifferentiability() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 6.1-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 6.1-4 (連鎖律の確認)">
                 <p><InlineMath math="f(x) = \sin(x^2)" /> は、<InlineMath math="u(x) = x^2" /> と <InlineMath math="s(y) = \sin y" /> の合成 <InlineMath math="s \circ u" /> である。点 <InlineMath math="a" /> で <InlineMath math="b = a^2" /> とおくと、補助関数 <InlineMath math="\varphi(y) = \dfrac{\sin y - \sin b}{y - b}" /> (<InlineMath math="y \neq b" />)、<InlineMath math="\varphi(b) = \cos b" /> は <InlineMath math="b" /> で連続であり、</p>
                 <BlockMath math="\begin{aligned} \dfrac{f(a + h) - f(a)}{h} &= \varphi((a + h)^2)\cdot\dfrac{(a + h)^2 - a^2}{h} \\ &\to \cos(a^2)\cdot 2a \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="f'(x) = 2x\cos(x^2)" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                続いて、命題「逆関数の微分」に進みます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 6.1-2 (逆関数の微分)">
                 <p><InlineMath math="f" /> が区間 <InlineMath math="I" /> 上で連続かつ狭義単調で、<InlineMath math="a \in I" /> で微分可能かつ <InlineMath math="f'(a) \neq 0" /> ならば、逆関数 <InlineMath math="f^{-1}" /> は <InlineMath math="b = f(a)" /> で微分可能であり、<InlineMath math="(f^{-1})'(b) = \dfrac{1}{f'(a)}" /> である。</p>
@@ -139,6 +147,10 @@ export default function DefinitionOfDifferentiability() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 6.1-2 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 6.1-5 (逆関数の微分の適用)">
                 <p><InlineMath math="f(x) = x^n" /> は <InlineMath math="(0, \infty)" /> 上で連続かつ狭義単調増加であり、<InlineMath math="f'(a) = na^{n-1} \neq 0" /> である。逆関数 <InlineMath math="x \mapsto x^{1/n}" /> の導関数は、<InlineMath math="a = x^{1/n}" /> として</p>
@@ -155,18 +167,22 @@ export default function DefinitionOfDifferentiability() {
 
             <ContentBox type="remark" title="ワイエルシュトラス関数">
                 <p>
-                    次のように定義される級数（関数項級数）は、実数全体で一様連続であるが、<strong>いかなる点においても微分不可能</strong>である。
+                    次の級数（関数項級数）で定義される関数は、実数全体で一様連続ですが、<strong>どの点でも微分できません</strong>。
                 </p>
                 <BlockMath math="W(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x)" />
                 <p>
-                    （ただし、<InlineMath math="0 < a < 1" /> であり、<InlineMath math="b" /> は奇数の整数で、<InlineMath math="ab > 1 + \frac{3}{2}\pi" /> を満たすものとする）
+                    ここで、<InlineMath math="0 < a < 1" /> とし、<InlineMath math="b" /> は <InlineMath math="ab > 1 + \frac{3}{2}\pi" /> をみたす奇数とします。
                 </p>
                 <div className="mt-4 font-semibold">関数の性質の直感的な説明:</div>
                 <p className="mt-2">
-                    この関数は、大きな波（低周波）に小さな波（高周波）を無限に足し合わせることで構成される。係数 <InlineMath math="a^n" /> が 0 に収束するため、各項の振幅はどんどん小さくなり、結果として連続な（繋がった）グラフを描くことができる（ワイエルシュトラスのM判定法による一様収束）。<br />
-                    しかし、周波数を表す <InlineMath math="b^n" /> が非常に速く増大する（<InlineMath math="ab > 1" /> という条件が重要）ため、どれだけグラフを拡大しても、次から次へとより細かな「ギザギザ」が現れ続ける構造になっている。そのため、どんな点においてもグラフが平坦にならず、接線を引くための「一定の傾き」に収束することがない。
+                    この関数は、大きな波（低周波）に小さな波（高周波）を無限に足し合わせて作られています。係数 <InlineMath math="a^n" /> が <InlineMath math="0" /> に収束するので、各項の振幅はどんどん小さくなり、和は連続な（つながった）グラフになります（ワイエルシュトラスの M 判定法による一様収束。第8章で扱います）。<br />
+                    しかし、周波数を表す <InlineMath math="b^n" /> が非常に速く増大する（<InlineMath math="ab > 1" /> という条件が重要です）ため、どれだけグラフを拡大しても、より細かな「ギザギザ」が次々に現れます。そのため、どの点でもグラフは平らにならず、差分商が一定の傾きに収束することがありません。
                 </p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                もう1つ、注意しておくことがあります。
+            </p>
 
             <ContentBox type="remark" title="フラクタルとの関係">
                 <p>

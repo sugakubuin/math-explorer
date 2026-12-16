@@ -213,6 +213,11 @@ export default function OrderProperties() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「上限・下限・最大元・極大元」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「束とブール代数」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

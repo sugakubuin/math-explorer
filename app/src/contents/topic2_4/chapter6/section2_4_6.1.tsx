@@ -72,6 +72,9 @@ export default function AxiomOfChoice() {
                     「無限足の靴があるとき、それぞれのペアから左足の靴を選ぶことは（左という規則があるため）公理なしで可能である。
                     しかし、無限足の靴下があるとき、左右の区別がないため、それぞれのペアから一つを選ぶには<strong>選択公理</strong>が必要になる。」
                 </p>
+                <p className="mt-4">
+                    靴のように選び方の規則を書き下せるときは、選択公理は要りません。規則が書けない無限個の選択をまとめて行うときに、はじめて選択公理が必要になります。
+                </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -84,15 +87,20 @@ export default function AxiomOfChoice() {
 
             <ContentBox type="example" title="Example 6.1-3 (可算個の可算和)">
                 <p>
-                    「可算個の可算集合の和集合は可算である」という §5.2 の命題の証明を思い出してください。
+                    「可算個の可算集合の和集合は可算である」という §5.2 の命題の証明を思い出す。
                     各 <InlineMath math="A_n" /> を <InlineMath math="\{a_{n,0}, a_{n,1}, \dots\}" /> と「並べる」ためには、
                     「<InlineMath math="A_n" /> と <InlineMath math="\mathbb{N}" /> の間の全単射の集合」の中から、
-                    各 <InlineMath math="n" /> について一つずつ具体的な対応則を<strong>選ぶ</strong>必要があります。
-                    この「選び出す」操作そのものに、選択公理が使われています。
+                    各 <InlineMath math="n" /> について一つずつ具体的な対応則を<strong>選ぶ</strong>必要がある。
+                    この「選び出す」操作そのものに、選択公理が使われている。
                 </p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+
+            <p className="leading-relaxed">
+                この節では「選択公理の主張と直感」を学びました。大切な点を次に整理します。続く §6.2 では「ツォルンの補題」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

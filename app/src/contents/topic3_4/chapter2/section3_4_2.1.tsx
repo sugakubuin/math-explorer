@@ -111,6 +111,11 @@ export default function FourierSeriesGeneralPeriod() {
                 <p>区間上の関数 <InlineMath math="f" /> がどれほど滑らかでも、<InlineMath math="\displaystyle f(-L) \neq \lim_{x\to L-0}f(x)" /> なら周期延長には跳びが生じ、係数は <InlineMath math="1/|n|" /> 程度でしか減衰せず、ギブス現象（§1.4）も現れます。端点の値がそろっていれば延長は連続になり、係数の減衰が速くなります（§2.3）。区間 <InlineMath math="[0, L]" /> 上の境界値問題では、延長の仕方を問題の境界条件に合わせて選ぶことができ、それが次節の正弦展開と余弦展開です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「一般周期2Lのフーリエ級数」を学びました。大切な点を次に整理します。続く §2.2 では「フーリエ正弦展開とフーリエ余弦展開」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>周期 <InlineMath math="2L" /> の関数は基底 <InlineMath math="e^{in\pi x/L}" /> で展開し、係数は <InlineMath math="\displaystyle c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx" /> で与えられる。</li>

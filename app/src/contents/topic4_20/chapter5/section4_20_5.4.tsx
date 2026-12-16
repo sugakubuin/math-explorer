@@ -67,7 +67,7 @@ export default function Bootstrap() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="Y_i = X_i - \bar{X}" /> とおく。<InlineMath math="P^*" /> のもとの特性関数は <InlineMath math="\psi_n(t/\sqrt{n})^n" />、<InlineMath math="\displaystyle \psi_n(u) = \sum_i e^{i u Y_i}/n" /> である。<InlineMath math="\displaystyle \sum Y_i = 0" /> より、<InlineMath math="\psi_n(u)" /> は <InlineMath math="1 - u^2 \hat{\sigma}^2 / 2" /> に剰余を加えた値である。剰余の評価（3-7 確率論I の Lemma 7.2-1）より、<InlineMath math="n" /> 倍した剰余は次の量以下である。</p>
                 <BlockMath math="\frac{t^2}{n} \sum_i Y_i^2 \min \left( 1, \frac{|t \, Y_i|}{\sqrt{n}} \right)" />
-                <p className="mt-2"><InlineMath math="E X^2 < \infty" /> とボレル＝カンテリの補題より、確率 <InlineMath math="1" /> で <InlineMath math="\max_{i \leq n} |X_i| / \sqrt{n} \to 0" /> である。また <InlineMath math="\hat{\sigma}^2 \to \sigma^2" /> だから、剰余は消え、特性関数は <InlineMath math="e^{-\sigma^2 t^2 / 2}" /> に収束する。レヴィの連続性定理とポリアの定理（3-7 確率論I の Proposition 9.1-1）から、一様収束を得る。</p>
+                <p className="mt-2"><InlineMath math="E X^2 < \infty" /> とボレル＝カンテリの補題より、確率 <InlineMath math="1" /> で <InlineMath math="\displaystyle \max_{i \leq n} |X_i| / \sqrt{n} \to 0" /> である。また <InlineMath math="\hat{\sigma}^2 \to \sigma^2" /> だから、剰余は消え、特性関数は <InlineMath math="e^{-\sigma^2 t^2 / 2}" /> に収束する。レヴィの連続性定理とポリアの定理（3-7 確率論I の Proposition 9.1-1）から、一様収束を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -75,7 +75,7 @@ export default function Bootstrap() {
 
             <p className="leading-relaxed"><InlineMath math="\sqrt{n} (\bar{X} - \mu)" /> も同じ極限をもちます。したがって再抽出で得た分位点は、正しい分位点を近似します。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.4-1 (ブートストラップ信頼区間)">
+            <ContentBox type="corollary" title="Corollary 5.4-1 (ブートストラップ信頼区間)">
                 <p><InlineMath math="q^*(\beta)" /> を <InlineMath math="\bar{X}^* - \bar{X}" /> の <InlineMath math="\beta" /> 分位点とする。次の区間は <InlineMath math="\mu" /> の信頼係数 <InlineMath math="1 - \alpha" /> の漸近信頼区間である。</p>
                 <BlockMath math="[\bar{X} - q^*(1 - \alpha/2), \; \bar{X} - q^*(\alpha/2)]" />
             </ContentBox>

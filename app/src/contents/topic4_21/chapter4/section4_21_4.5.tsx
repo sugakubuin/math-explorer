@@ -97,7 +97,7 @@ export default function QuantifierElimination() {
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">範疇性を使うと、複素数体の特徴づけが得られます。</p>
+            <p className="leading-relaxed">範疇性（はんちゅうせい）を使うと、複素数体の特徴づけが得られます。</p>
 
             <ContentBox type="example" title="Example 4.5-4 (複素数の特徴づけ)">
                 <p>標数 <InlineMath math="0" /> で濃度が連続体の代数閉体は、すべて <InlineMath math="\mathbb{C}" /> と同型である。一方、可算な代数閉体は超越次数が <InlineMath math="0, 1, 2, \dots, \aleph_0" /> と異なるので、同型とは限らない。</p>

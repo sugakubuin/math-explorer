@@ -72,7 +72,7 @@ export default function CompletionOfNormedSpaces() {
             <p className="leading-relaxed">一意性のおかげで、完備化は「どう作ったか」を気にせず、使いやすい具体的な形で扱えます。</p>
 
             <ContentBox type="example" title="Example 2.3-2 (積分ノルムの完備化)">
-                <p><InlineMath math="C[a,b]" /> にノルム <InlineMath math="\|\cdot\|_p" />（<InlineMath math="1 \le p < \infty" />）を与える。<InlineMath math="C[a,b]" /> は <InlineMath math="L^p(a,b)" /> で稠密であり（3-3 測度論 Theorem 4.5-2）、<InlineMath math="L^p(a,b)" /> は完備である。したがって <InlineMath math="L^p(a,b)" /> がこのノルム空間の完備化である。</p>
+                <p><InlineMath math="C[a,b]" /> にノルム <InlineMath math="\|\cdot\|_p" />（<InlineMath math="1 \le p < \infty" />）を与える。<InlineMath math="C[a,b]" /> は <InlineMath math="L^p(a,b)" /> で稠密であり（3-3 測度論 の Theorem 4.5-2）、<InlineMath math="L^p(a,b)" /> は完備である。したがって <InlineMath math="L^p(a,b)" /> がこのノルム空間の完備化である。</p>
             </ContentBox>
             <p className="leading-relaxed">延長定理の応用として、積分の定義の拡張を挙げます。</p>
 

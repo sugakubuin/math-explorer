@@ -90,7 +90,7 @@ export default function Exercises3_3_Chapter3() {
                     <p><InlineMath math="[0, 1]" /> 上で <InlineMath math="f_n(x) = n^2 x e^{-nx}" /> とする。</p>
                     <p>(1) <InlineMath math="f_n" /> は各点で <InlineMath math="0" /> に収束することを示し、<InlineMath math="\displaystyle \lim_n \int_0^1 f_n \, dx" /> を求めよ。</p>
                     <p>(2) この列に対して、ファトゥの補題の不等式が等号にならないことを確かめよ。</p>
-                    <p>(3) <InlineMath math="0 < x \le 1" /> について <InlineMath math="\sup_n f_n(x) \ge e^{-2}/x" /> を示し、可積分な優関数が存在しないことを確かめよ。</p>
+                    <p>(3) <InlineMath math="0 < x \le 1" /> について <InlineMath math="\displaystyle \sup_n f_n(x) \ge e^{-2}/x" /> を示し、可積分な優関数が存在しないことを確かめよ。</p>
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> ならば、指数関数は多項式より速く増大するので <InlineMath math="n^2 e^{-nx} \to 0" /> であり、<InlineMath math="f_n(x) \to 0" /> である。<InlineMath math="t = nx" /> と置換すると、Theorem 3.2-1 と部分積分より</p>
                         <BlockMath math="\int_0^1 n^2 x e^{-nx} \, dx = \int_0^n te^{-t} \, dt = 1 - (n + 1)e^{-n}" />
@@ -98,7 +98,7 @@ export default function Exercises3_3_Chapter3() {
                         <p className="mt-4">(2) <InlineMath math="\liminf f_n = 0" /> なので左辺は <InlineMath math="\int 0 = 0" />、右辺は <InlineMath math="\liminf \int f_n = 1" /> である。ファトゥの補題（Lemma 3.4-1）の不等式 <InlineMath math="0 \le 1" /> は成り立つが、等号ではない。</p>
                         <p className="mt-4">(3) <InlineMath math="0 < x \le 1" /> とし、<InlineMath math="n = \lceil 1/x \rceil" /> とすると、<InlineMath math="1 \le nx < 1 + x \le 2" /> である。よって</p>
                         <BlockMath math="f_n(x) = n \cdot (nx) e^{-nx} \ge n \cdot 1 \cdot e^{-2} \ge \frac{e^{-2}}{x}" />
-                        <p>である。優関数 <InlineMath math="g" /> があれば <InlineMath math="g \ge \sup_n f_n \ge e^{-2}/x" /> a.e. であるが、Example 3.5-1 (2)（<InlineMath math="\alpha = 1" />）より <InlineMath math="\displaystyle \int_{(0, 1]} x^{-1} \, dx = \infty" /> なので、<InlineMath math="g" /> は可積分でない。したがって優収束定理（Theorem 3.6-1）の仮定は満たされず、(1) の結果と矛盾しない。</p>
+                        <p>である。優関数 <InlineMath math="g" /> があれば <InlineMath math="\displaystyle g \ge \sup_n f_n \ge e^{-2}/x" /> a.e. であるが、Example 3.5-1 (2)（<InlineMath math="\alpha = 1" />）より <InlineMath math="\displaystyle \int_{(0, 1]} x^{-1} \, dx = \infty" /> なので、<InlineMath math="g" /> は可積分でない。したがって優収束定理（Theorem 3.6-1）の仮定は満たされず、(1) の結果と矛盾しない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

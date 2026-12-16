@@ -34,6 +34,10 @@ export default function WeierstrassApproximationTheorem() {
                 <p className="mt-2"><InlineMath math="x = 1/2" /> では <InlineMath math="B_2(f; 1/2) = 1/4" /> であり、<InlineMath math="f(1/2) = 0" /> との誤差は <InlineMath math="1/4" /> である。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「ベルンシュタイン多項式の恒等式」についての補題を述べます。
+            </p>
+
             <ContentBox type="lemma" title="Lemma 8.4-1 (ベルンシュタイン多項式の恒等式)">
                 <p><InlineMath math="q_k(x) = \dbinom{n}{k}x^k(1 - x)^{n-k}" /> とおくと、次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} \sum_{k=0}^{n}q_k(x) &= 1, \quad \sum_{k=0}^{n}\frac{k}{n}q_k(x) = x, \\ \sum_{k=0}^{n}\left(\frac{k}{n} - x\right)^2q_k(x) &= \frac{x(1 - x)}{n} \end{aligned}" />
@@ -82,11 +86,19 @@ export default function WeierstrassApproximationTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 8.4-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 8.4-2 (多項式近似の誤差評価)">
                 <p><InlineMath math="f(x) = |x - 1/2|" /> は <InlineMath math="|f(s) - f(t)| \le |s - t|" /> をみたすので、</p>
                 <BlockMath math="\begin{aligned} |f(x) - B_n(f; x)| &\le \sum_k\left|x - \frac{k}{n}\right|q_k \\ &\le \sqrt{\sum_k\left(x - \frac{k}{n}\right)^2q_k} = \sqrt{\frac{x(1 - x)}{n}} \le \frac{1}{2\sqrt{n}} \end{aligned}" />
                 <p className="mt-2">である（コーシー＝シュワルツの不等式と Lemma 8.4-1 による）。したがって <InlineMath math="B_n(f; x)" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="f" /> に一様収束し、<InlineMath math="n = 2" /> の誤差が <InlineMath math="1/4" /> であることと整合する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「モーメントが零ならば関数は零」についての系を述べます。
+            </p>
 
             <ContentBox type="corollary" title="Corollary 8.4-1 (モーメントが零ならば関数は零)">
                 <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上の連続関数で、すべての <InlineMath math="n = 0, 1, 2, \dots" /> について <InlineMath math="\displaystyle \int_a^bf(x)x^n\,dx = 0" /> ならば、<InlineMath math="f \equiv 0" /> である。</p>
@@ -100,6 +112,10 @@ export default function WeierstrassApproximationTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Corollary 8.4-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 8.4-3 (系の適用)">
                 <p><InlineMath math="[0, 1]" /> 上の連続関数 <InlineMath math="f, g" /> が、すべての <InlineMath math="n \ge 0" /> について</p>
@@ -127,6 +143,11 @@ export default function WeierstrassApproximationTheorem() {
             <ContentBox type="remark" title="ストーン＝ワイエルシュトラスの定理と確率論的解釈">
                 <p>ワイエルシュトラスの近似定理は、コンパクト空間上の連続関数に対するストーン＝ワイエルシュトラスの定理に一般化されます（関数解析）。また、<InlineMath math="B_n(f; x)" /> は、成功確率 <InlineMath math="x" /> のコインを <InlineMath math="n" /> 回投げたときの表の割合 <InlineMath math="S_n/n" /> に対する <InlineMath math="f(S_n/n)" /> の期待値であり、本節の証明は大数の法則（チェビシェフの不等式）の議論に対応しています（確率論）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ワイエルシュトラスの近似定理」について見てきました。最後に、要点をまとめておきます。次の第9章では「リーマン積分」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -50,7 +50,7 @@ export default function ScalarSurfaceIntegrals() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) Proposition 5.2-1 の証明より <InlineMath math="|\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t| = |\det J|\,|\mathbf{r}_u \times \mathbf{r}_v| \circ \Phi" /> であり、<InlineMath math="f(\tilde{\mathbf{r}}(s, t)) = f(\mathbf{r}(\Phi(s, t)))" /> である。変数変換公式を <InlineMath math="f(\mathbf{r}(u, v))|\mathbf{r}_u \times \mathbf{r}_v|" /> に適用すればよい。</p>
                 <p className="mt-2">(2) <InlineMath math="S" /> はコンパクト集合 <InlineMath math="D" /> の連続像なのでコンパクトであり、<InlineMath math="|f|" /> は最大値 <InlineMath math="M" /> をとる。積分の単調性より</p>
-                <BlockMath math="\begin{aligned} \left|\iint_D f(\mathbf{r})\,|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv\right| &\le \iint_D |f(\mathbf{r})|\,|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv \\ &\le M\iint_D |\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv = M \cdot A(S) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\left|\iint_D f(\mathbf{r})\,|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv\right| \\ &\quad \le \iint_D |f(\mathbf{r})|\,|\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv \\ &\quad \le M\iint_D |\mathbf{r}_u \times \mathbf{r}_v|\,du\,dv = M \cdot A(S) \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

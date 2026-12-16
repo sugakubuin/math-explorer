@@ -33,7 +33,7 @@ export default function Exercises4_9_Chapter5() {
             <ExerciseCategory type="basic">
 
                 <ExerciseProblem chapterId="5" number={4}>
-                    <p>実射影空間 <InlineMath math="\mathbb{R}P^3" /> は、各次元 <InlineMath math="0, 1, 2, 3" /> に1個ずつの胞体をもち、胞体境界写像は <InlineMath math="d_k = 1 + (-1)^k" /> 倍であるとして（Theorem 5.4-1 の証明）、そのホモロジー群を計算せよ。</p>
+                    <p>実射影空間 <InlineMath math="\mathbb{R}P^3" /> は、各次元 <InlineMath math="0, 1, 2, 3" /> に1個ずつの胞体をもち、胞体境界写像は <InlineMath math="d_k = 1 + (-1)^k" /> 倍であるとして、そのホモロジー群を計算せよ（Theorem 5.4-1 の証明）。</p>
                     <ExerciseSolution>
                         <p>胞体チェイン複体は、<InlineMath math="\mathbb{Z} \xrightarrow{d_3 = 0} \mathbb{Z} \xrightarrow{d_2 = 2} \mathbb{Z} \xrightarrow{d_1 = 0} \mathbb{Z}" /> である。したがって、次を得る。</p>
                         <BlockMath math="\begin{aligned} H_0 &= \mathbb{Z}, \\ H_1 &= \ker d_1 / \mathrm{im}\, d_2 = \mathbb{Z} / 2\mathbb{Z}, \\ H_2 &= \ker d_2 / \mathrm{im}\, d_3 = 0, \\ H_3 &= \ker d_3 = \mathbb{Z} \end{aligned}" />

@@ -153,6 +153,11 @@ export default function StabilityApplications() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「応用例」を学びました。大切な点を次に整理します。
+            </p>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>摩擦のない振り子の下方の平衡点は、エネルギーをリャプノフ関数として安定であり、エネルギー保存により漸近安定でない。</li>

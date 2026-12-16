@@ -118,6 +118,11 @@ export default function LinearCombinationsAndSpan() {
             <ContentBox type="remark" title="「生成する」という言葉の意味">
                 <p>スパンは、与えられたベクトルから和とスカラー倍だけで到達できるベクトルの全体です。たとえば <InlineMath math="\mathbb{R}^3" /> の1本の非零ベクトルのスパンは原点を通る直線、線形独立な2本のスパンは原点を通る平面、線形独立な3本のスパンは空間全体になります。ベクトルの本数を増やしてもスパンが大きくならない場合は、追加したベクトルが既存のベクトルの線形結合で表せていることを意味し、この観察が次章の線形独立性と基底の考え方につながります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「線形結合と生成系」の内容を、次にまとめます。続く §1.5 では「部分空間の和と直和」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -120,6 +120,11 @@ export default function CauchyMeanValueTheorem() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「コーシーの平均値定理」の内容を、次にまとめます。続く §2.4 では「ロピタルの定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

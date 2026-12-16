@@ -71,7 +71,7 @@ export default function MengerTheorem() {
 
             <p className="leading-relaxed">この定義と定理を組み合わせると、連結度と道の本数の関係が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 9.5-1 (ホイットニーの定理)">
+            <ContentBox type="corollary" title="Corollary 9.5-1 (ホイットニーの定理)">
                 <p><InlineMath math="k" /> 連結グラフの任意の異なる2頂点の間には、<InlineMath math="k" /> 本の内素な道がある。</p>
             </ContentBox>
 

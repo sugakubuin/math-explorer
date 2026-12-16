@@ -78,7 +78,7 @@ export default function SpectralProperties() {
 
             <p className="leading-relaxed">独立数の上界は、彩色数の下界を与えます。彩色の各色は独立集合だからです。</p>
 
-            <ContentBox type="theorem" title="Corollary 10.3-1 (彩色数の下界)">
+            <ContentBox type="corollary" title="Corollary 10.3-1 (彩色数の下界)">
                 <p>辺を持つ <InlineMath math="k" /> 正則グラフについて、次が成り立つ。</p>
                 <BlockMath math="\chi(G) \geq 1 - \frac{k}{\lambda_n}" />
             </ContentBox>

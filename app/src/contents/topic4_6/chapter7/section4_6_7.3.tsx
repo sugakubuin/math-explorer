@@ -40,7 +40,7 @@ export default function IntegrationOfForms() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\omega = g\,dy^1 \wedge \cdots \wedge dy^n" /> とする。<InlineMath math="F^{-1}(\mathrm{supp}\,g)" /> はコンパクトなので、これを内部に含む有限個の閉立方体の和 <InlineMath math="E \subset U" /> がとれ、<InlineMath math="E" /> の境界の体積は <InlineMath math="0" /> である。微分積分学の変数変換公式（2-2 微分積分学II Theorem 10.4-1）より</p>
+                <p><InlineMath math="\omega = g\,dy^1 \wedge \cdots \wedge dy^n" /> とする。<InlineMath math="F^{-1}(\mathrm{supp}\,g)" /> はコンパクトなので、これを内部に含む有限個の閉立方体の和 <InlineMath math="E \subset U" /> がとれ、<InlineMath math="E" /> の境界の体積は <InlineMath math="0" /> である。微分積分学の変数変換公式（2-2 微分積分学II の Theorem 10.4-1）より</p>
                 <BlockMath math="\int_{F(E)}g = \int_E(g \circ F)\,|\det DF|" />
                 <p>である。<InlineMath math="\det DF > 0" /> なので、右辺は Proposition 6.4-1 より <InlineMath math="\int F^*\omega" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

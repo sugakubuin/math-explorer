@@ -225,6 +225,11 @@ export default function OrderOfElements() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「元の位数」の内容を、次にまとめます。続く §2.4 では「部分群の共通部分と生成」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="a^n = e" /> となる最小の正の整数 <InlineMath math="n" /> を元 <InlineMath math="a" /> の位数 <InlineMath math="\mathrm{ord}(a)" /> といい、<InlineMath math="|\langle a \rangle| = \mathrm{ord}(a)" /> である。<InlineMath math="\mathrm{ord}(a) = n" /> なら <InlineMath math="a^m = e \Leftrightarrow n \mid m" /> である。</li>

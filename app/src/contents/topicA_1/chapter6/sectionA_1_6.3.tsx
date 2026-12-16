@@ -40,7 +40,7 @@ export default function EdgeBoundsForPlanarGraphs() {
 
             <p className="leading-relaxed">この上界をみたさないグラフは、平面に描けません。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.3-1 (5頂点の完全グラフ)">
+            <ContentBox type="corollary" title="Corollary 6.3-1 (5頂点の完全グラフ)">
                 <p><InlineMath math="K_5" /> は平面的でない。</p>
             </ContentBox>
 
@@ -53,7 +53,7 @@ export default function EdgeBoundsForPlanarGraphs() {
 
             <p className="leading-relaxed">系として、次の事実も得られます。これは彩色の章で重要な役割を持ちます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.3-2 (次数の小さい頂点の存在)">
+            <ContentBox type="corollary" title="Corollary 6.3-2 (次数の小さい頂点の存在)">
                 <p>単純平面グラフには、次数が <InlineMath math="5" /> 以下の頂点がある。</p>
             </ContentBox>
 
@@ -92,7 +92,7 @@ export default function EdgeBoundsForPlanarGraphs() {
                 <FigA1z />
             </Figure>
 
-            <ContentBox type="theorem" title="Corollary 6.3-3 (完全二部グラフ)">
+            <ContentBox type="corollary" title="Corollary 6.3-3 (完全二部グラフ)">
                 <p><InlineMath math="K_{3,3}" /> は平面的でない。</p>
             </ContentBox>
 

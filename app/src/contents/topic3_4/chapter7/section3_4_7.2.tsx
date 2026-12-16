@@ -129,6 +129,11 @@ export default function ZTransformPropertiesSection() {
                 <p>連続時間の信号 <InlineMath math="f(t)" /> を間隔 <InlineMath math="T" /> で標本化した列 <InlineMath math="x_n = f(nT)" /> を考えると、<InlineMath math="z = e^{sT}" /> と置くことで <InlineMath math="z^{-n} = e^{-snT}" /> となり、<InlineMath math="z" /> 変換はラプラス変換の積分を和に置き換えたものになります。たとえば <InlineMath math="f(t) = e^{at}" /> では <InlineMath math="\mathcal{Z}[e^{anT}] = z/(z - e^{aT})" /> であり、ラプラス変換の極 <InlineMath math="a" /> が <InlineMath math="z" /> 平面の極 <InlineMath math="e^{aT}" /> に写ります。写像 <InlineMath math="z = e^{sT}" /> は左半平面 <InlineMath math="\mathrm{Re}\,s < 0" /> を単位円の内部に、虚軸を単位円に写すので、連続時間の安定条件「極が左半平面」は離散時間では「極が単位円の内部」に対応します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「<InlineMath math="z" />変換の性質」の内容を、次にまとめます。続く §7.3 では「逆<InlineMath math="z" />変換」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="x_{n-k} \mapsto z^{-k}X(z)" />、<InlineMath math="a^nx_n \mapsto X(z/a)" />、<InlineMath math="nx_n \mapsto -zX'(z)" /> である。</li>

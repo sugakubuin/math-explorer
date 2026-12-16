@@ -108,6 +108,11 @@ export default function Subspaces() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「部分空間の定義と判定」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「線形結合と生成系」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

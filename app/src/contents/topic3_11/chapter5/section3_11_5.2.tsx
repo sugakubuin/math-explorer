@@ -143,6 +143,11 @@ export default function SectionVolumeForms() {
                 <p>に現れる <InlineMath math="|\det J_\Phi|" /> は、Theorem 5.2-1 の局所版です。滑らかな写像 <InlineMath math="\Phi" /> は各点の近くでヤコビ行列 <InlineMath math="J_\Phi(x)" /> による線形写像で近似され、微小な平行体の体積は <InlineMath math="|\det J_\Phi(x)|" /> 倍されます。また、ルベーグ測度 <InlineMath math="\mu" /> が可逆な線形変換 <InlineMath math="T" /> で <InlineMath math="\mu(T(E)) = |\det T|\, \mu(E)" /> と変化すること（測度論）も、同じ事実を測度論の言葉で述べたものです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「体積形式」を学びました。大切な点を次に整理します。続く §5.3 では「内積空間の体積」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>体積形式は <InlineMath math="0" /> でない交代 <InlineMath math="n" /> 形式であり、<InlineMath math="\Lambda^n V^*" /> が <InlineMath math="1" /> 次元なので、<InlineMath math="2" /> つの体積形式は <InlineMath math="0" /> でない定数倍の違いしかない。</li>

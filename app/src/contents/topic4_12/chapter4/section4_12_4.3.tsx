@@ -42,7 +42,7 @@ export default function LocalRings() {
 
             <p className="leading-relaxed">この定理は、生成元についての条件として使うと、便利な形になります。<InlineMath math="\mathfrak{m} M" /> を法として生成していれば、実際に生成しているのです。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.3-1 (剰余による生成の判定)">
+            <ContentBox type="corollary" title="Corollary 4.3-1 (剰余による生成の判定)">
                 <p><InlineMath math="M" /> を有限生成 <InlineMath math="A" /> 加群、<InlineMath math="N" /> をその部分加群、<InlineMath math="I" /> を定理の条件を満たすイデアルとする。<InlineMath math="M = N + I M" /> ならば、<InlineMath math="M = N" /> である。</p>
             </ContentBox>
 

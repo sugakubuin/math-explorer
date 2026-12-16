@@ -91,7 +91,7 @@ export default function OmegaStableTheories() {
 
             <p className="leading-relaxed">式と型の対応を数えるだけで、次の系が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.4-1 (すべての基数での安定性)">
+            <ContentBox type="corollary" title="Corollary 5.4-1 (すべての基数での安定性)">
                 <p><InlineMath math="\omega" /> 安定な理論は、すべての無限基数 <InlineMath math="\lambda" /> で安定である。</p>
             </ContentBox>
 

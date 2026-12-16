@@ -109,6 +109,11 @@ export default function RetractionsAndDeformationRetracts() {
                 <p>変形レトラクトに帰着すると、空間を小さく単純にでき、基本群の計算は大幅に楽になります。たとえば Example 1.3-3 の <InlineMath math="\mathbb{R}^2 \setminus \{0\}" /> の基本群は、§3.1 で求める <InlineMath math="S^1" /> の基本群と同じになります（Corollary 2.3-1）。また、§4.3 以降の胞体複体の理論でも、辺や面を「つぶす」操作として系統的に使われます。ただし、Example 1.3-4 のように、レトラクトであるだけではホモトピー同値は従わない点に注意が必要です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「レトラクション」について見てきました。最後に、要点をまとめておきます。次の第2章では「基本群」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>レトラクションは <InlineMath math="A \subset X" /> への連続写像で <InlineMath math="A" /> 上では恒等的なものである（Definition 1.3-1）。レトラクトからは写像の拡張が従う（Proposition 1.3-1）。</li>

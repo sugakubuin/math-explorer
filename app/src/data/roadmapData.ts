@@ -941,7 +941,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-4","2-7"]
+                prerequisites: ["1-1","2-4","2-7"]
             }
         ]
     },
@@ -1179,7 +1179,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-3","2-5"]
+                prerequisites: ["1-1","2-3","2-5"]
             },
             {
                 id: "3-4",
@@ -1903,7 +1903,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-1"]
+                prerequisites: ["1-2","2-1"]
             },
             {
                 id: "3-13",
@@ -1969,7 +1969,7 @@ export const roadmapData: Stage[] = [
                         ]
                     }
                 ],
-                prerequisites: ["2-5","3-8"]
+                prerequisites: ["1-2","2-5","3-8"]
             },
             {
                 id: "3-14",
@@ -6039,7 +6039,7 @@ export const roadmapData: Stage[] = [
                         id: "1", title: "数え上げの基礎", description: "順列・組合せ・二項係数・多項係数・スターリング数",
                         sections: [
                             { id: "1.1", title: "積の法則・和の法則と基本的な数え上げ", description: "順列・組合せの復習、全射・単射の個数の公式" },
-                            { id: "1.2", title: "二項係数の性質", description: "パスカルの三角形・対称性・ヴァンデルモンドの恒等式・上限和の公式の証明" },
+                            { id: "1.2", title: "二項係数の性質", description: "パスカルの三角形・対称性・ヴァンデルモンドの恒等式・ホッケースティック恒等式の証明" },
                             { id: "1.3", title: "多項係数と多項定理", description: "多項係数の定義、多項定理の証明と計算例" },
                             { id: "1.4", title: "第1種・第2種スターリング数", description: "符号付き・符号なしスターリング数の定義、順列の巡回分解・集合の分割との対応" },
                             { id: "1.5", title: "分割数と分割の母関数", description: "整数の分割の定義、ヤング図形による可視化、母関数との接続の準備" }
@@ -6051,7 +6051,7 @@ export const roadmapData: Stage[] = [
                             { id: "2.1", title: "通常型母関数の定義と演算", description: "数列の母関数の定義、和・積・シフトの母関数への変換、部分分数分解による閉形式の導出" },
                             { id: "2.2", title: "母関数による漸化式の解法", description: "フィボナッチ数列・カタラン数の漸化式の母関数による解法" },
                             { id: "2.3", title: "カタラン数の諸解釈", description: "$C_n$の定義、括弧の対応・二分木・単調格子路・三角形分割など複数の組合せ論的解釈" },
-                            { id: "2.4", title: "指数型母関数とEGF乗法", description: "指数型母関数の定義、有標構造の積へのEGFの乗法の適用" },
+                            { id: "2.4", title: "指数型母関数と積の公式", description: "指数型母関数の定義、ラベル付き構造の積と指数型母関数の積の対応" },
                             { id: "2.5", title: "ベル数と指数型母関数", description: "集合分割の個数としてのベル数、EGFが$e^{e^x - 1}$で与えられることの証明" },
                             { id: "2.6", title: "オイラー数と交互順列", description: "交互順列の数え上げ、正接・正割のEGFとの関係" }
                         ]
@@ -6061,7 +6061,7 @@ export const roadmapData: Stage[] = [
                         sections: [
                             { id: "3.1", title: "包除原理の定義と証明", description: "有限集合の和集合の個数公式の証明、論理的な定式化" },
                             { id: "3.2", title: "包除原理の応用", description: "完全順列の個数・オイラーの$\\phi$関数・指定の禁止パターンを避ける配置の数え上げ" },
-                            { id: "3.3", title: "半順序集合（ポセット）とゼータ関数", description: "ポセットの定義、ゼータ関数$\\zeta(x,y)$の定義、区間代数上での積" },
+                            { id: "3.3", title: "半順序集合（ポセット）とゼータ関数", description: "ポセットの定義、ゼータ関数$\\zeta(x,y)$の定義、接続代数での積" },
                             { id: "3.4", title: "ポセットのメビウス関数", description: "メビウス関数$\\mu(x,y)$の帰納的定義、ゼータ関数の逆元としての特徴づけ" },
                             { id: "3.5", title: "メビウス反転公式の一般形", description: "$f(x) = \\sum_{y\\le x} g(y)$から$g$の回収、整数論のメビウス関数との対応" },
                             { id: "3.6", title: "格子・分割ポセットでの計算", description: "部分集合格子・整除ポセット・分割ポセットでのメビウス関数の計算例" }
@@ -6074,7 +6074,7 @@ export const roadmapData: Stage[] = [
                             { id: "4.2", title: "バーンサイドの補題", description: "軌道の個数が各群元の固定点数の平均に等しいことの証明" },
                             { id: "4.3", title: "巡回指標（サイクル指標多項式）", description: "置換の巡回分解に基づく巡回指標の定義と計算例" },
                             { id: "4.4", title: "ポリアの計数定理の主張と証明", description: "巡回指標への色の代入による着色の同値類の数え上げ" },
-                            { id: "4.5", title: "ポリア計数の応用", description: "ネックレス・回転する盤の彩色・化学的同型体の数え上げなどの具体例" }
+                            { id: "4.5", title: "ポリア計数の応用", description: "ネックレス・回転する盤の彩色・化学の異性体の数え上げなどの具体例" }
                         ]
                     },
                     {
@@ -6092,8 +6092,8 @@ export const roadmapData: Stage[] = [
                         id: "6", title: "組合せ論の展望", description: "代数的組合せ論・極値グラフ理論・位相的組合せ論との接続",
                         sections: [
                             { id: "6.1", title: "極値グラフ理論の概観", description: "トゥラーンの定理の主張、禁止部分グラフと辺数の上界、グラフ理論との接続" },
-                            { id: "6.2", title: "代数的組合せ論への展望", description: "対称関数・ヤング盆地・RSK対応の概観、表現論との接続" },
-                            { id: "6.3", title: "位相的組合せ論への展望", description: "ボルスク＝ウラムの定理の組合せ論的応用、クロモマティックホモロジーの概観" }
+                            { id: "6.2", title: "代数的組合せ論への展望", description: "対称関数・ヤング盤・RSK対応の概観、表現論との接続" },
+                            { id: "6.3", title: "位相的組合せ論への展望", description: "ボルスク＝ウラムの定理の主張、クネーザーグラフの彩色数（クネーザー予想）の決定" }
                         ]
                     }
                 ],

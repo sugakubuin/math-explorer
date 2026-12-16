@@ -232,8 +232,13 @@ export default function FourierCoefficientsAndComplexSeries() {
             </p>
 
             <ContentBox type="remark" title="係数の減衰と関数の情報">
-                <p>フーリエ係数は関数を「周波数ごとの成分」に分解したものです。Theorem 1.1-1 は、可積分関数であれば高い周波数の成分は小さいことを述べています。一方で、係数の列から関数を復元できるか（一意性）、どの意味で級数が関数に戻るか（収束）は、まだ示していません。これらは §1.3 の Corollary 1.3-1 と §1.4 の Corollary 1.4-1 で答えます。</p>
+                <p>フーリエ係数は関数を「周波数ごとの成分」に分解したものです。Theorem 1.1-1 は、可積分関数であれば高い周波数の成分は小さいことを述べています。一方で、係数の列から関数を復元できるか（一意性）、どの意味で級数が関数に戻るか（収束）は、まだ示していません。これらは Corollary 1.3-1 と Corollary 1.4-1 で答えます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「フーリエ係数と複素フーリエ級数」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「フーリエ級数の各点収束（ディリクレの定理）」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

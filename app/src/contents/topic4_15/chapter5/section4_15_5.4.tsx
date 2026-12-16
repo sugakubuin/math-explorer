@@ -36,7 +36,7 @@ export default function Content4_15_5_4() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1)(2) は、可換群の共役類がすべて1元であることと、2つの直交関係による。</p>
-                <p className="mt-2">(3) 有限可換群は巡回群の直積である（3-9 環論の Theorem 11.4-1）。直積の指標は、各因子の指標の組と1対1に対応するので <InlineMath math="\widehat{A_1 \times A_2} \cong \hat{A_1} \times \hat{A_2}" /> であり、巡回群の場合に帰着する。</p>
+                <p className="mt-2">(3) 有限可換群は巡回群の直積である（3-9 環論 の Theorem 11.4-1）。直積の指標は、各因子の指標の組と1対1に対応するので <InlineMath math="\widehat{A_1 \times A_2} \cong \hat{A_1} \times \hat{A_2}" /> であり、巡回群の場合に帰着する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

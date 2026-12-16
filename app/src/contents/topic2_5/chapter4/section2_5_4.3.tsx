@@ -104,6 +104,11 @@ export default function TopologicalInvariants() {
                 <p className="mt-2">トポロジーの目標の一つは、それらが等しければ同相であると言えるような「完全な不変量」を見つけることですが、それは一般には非常に困難です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「位相的不変量」を学びました。大切な点を次に整理します。続く §4.4 では「埋め込みと位相的不変量の応用」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

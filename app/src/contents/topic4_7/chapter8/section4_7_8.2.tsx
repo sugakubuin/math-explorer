@@ -92,7 +92,7 @@ export default function ChernWeilTheory() {
                 <p>よって <InlineMath math="\dfrac{d}{dt}\mathrm{tr}(F_t^j) = j\,\mathrm{tr}(\dot F_tF_t^{j-1})" /> である。一方、<InlineMath math="\alpha" /> は1次形式、<InlineMath math="F" /> は偶数次なので、次が成り立つ。</p>
                 <BlockMath math="d\,\mathrm{tr}(\alpha F^{j-1}) = \mathrm{tr}(d\alpha\,F^{j-1}) - \mathrm{tr}(\alpha\,d(F^{j-1}))" />
                 <p>ビアンキ恒等式から <InlineMath math="d(F^{j-1}) = F^{j-1}A - AF^{j-1}" />（和が望遠鏡状に打ち消し合う）で、奇数次形式どうしのトレースの交換には符号 <InlineMath math="-1" /> がつくので、<InlineMath math="\mathrm{tr}(\alpha F^{j-1}A) = -\mathrm{tr}(A\alpha F^{j-1})" /> である。したがって、次を得る。</p>
-                <BlockMath math="d\,\mathrm{tr}(\alpha F^{j-1}) = \mathrm{tr}\big((d\alpha + A\alpha + \alpha A)F^{j-1}\big) = \mathrm{tr}(\dot F F^{j-1})" />
+                <BlockMath math="\begin{aligned} d\,\mathrm{tr}(\alpha F^{j-1}) &= \mathrm{tr}\big((d\alpha + A\alpha + \alpha A)F^{j-1}\big) \\ &= \mathrm{tr}(\dot F F^{j-1}) \end{aligned}" />
                 <p><InlineMath math="\mathrm{tr}(\alpha F_t^{j-1})" /> は、標構によらず定まる <InlineMath math="M" /> 上の大域的な形式で、<InlineMath math="t" /> で積分して、次を得る。</p>
                 <BlockMath math="\mathrm{tr}(F_1^j) - \mathrm{tr}(F_0^j) = d\Big(j\int_0^1\mathrm{tr}(\alpha F_t^{j-1})\,dt\Big)" />
                 <p>右辺は完全形式なので、コホモロジー類は等しい。</p>

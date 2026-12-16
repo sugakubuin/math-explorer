@@ -49,7 +49,7 @@ export default function Exercises4_8_Chapter8() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="8" number={6}>
-                    <p>流れ <InlineMath math="\dot x = -x,\ \dot y = -y" /> が、<InlineMath math="\mathbb{R}^2\setminus\{0\}" /> 上で、密度 <InlineMath math="\rho = 1/(x^2+y^2)" /> の測度を保存することを、Proposition 8.1-2 を用いて示せ。</p>
+                    <p>流れ <InlineMath math="\dot x = -x,\ \dot y = -y" /> が、<InlineMath math="\mathbb{R}^2\setminus\{0\}" /> 上で、密度 <InlineMath math="\rho = 1/(x^2+y^2)" /> の測度を保存することを示せ。ただし、測度 <InlineMath math="\rho\, dx" />（<InlineMath math="\rho > 0" /> は <InlineMath math="C^1" /> 級）が流れの不変測度であることは、<InlineMath math="\operatorname{div}(\rho f) = 0" /> と同値であることを用いてよい（Proposition 8.1-2）。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="f = (-x,-y)" /> で、<InlineMath math="\operatorname{div}f = -2" /> である。<InlineMath math="\rho = r^{-2}" /> として、<InlineMath math="\nabla\rho\cdot f = -r\partial_r\rho = 2r^{-2}" /> なので、<InlineMath math="\operatorname{div}(\rho f) = \rho\operatorname{div}f+\nabla\rho\cdot f = -2r^{-2}+2r^{-2} = 0" /> である。よって、Proposition 8.1-2 により、<InlineMath math="\rho\,dx\,dy" /> は不変である。ルベーグ測度は、原点へ縮む流れで保存されないが、この測度は保存される。</p>
                     </ExerciseSolution>

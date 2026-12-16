@@ -147,6 +147,11 @@ export default function ProofOfTheoremaEgregium() {
                 <p>驚異の定理は、「曲面の内側に住む存在が、外の空間を見ずに、自分の世界の曲がり具合を知ることができる」ことを意味します。たとえば、地上で三角形を測量して、角の和が <InlineMath math="\pi" /> を超えれば、地球が丸いことがわかります（第 7 章のガウス＝ボンネの定理）。この考えは、リーマンによって、任意次元の多様体に一般化されました。そこでは、ガウス曲率の代わりに、曲率テンソル <InlineMath math="R^m_{ijl}" /> が、内的な曲がり具合を表します。一般相対性理論では、時空の曲率が重力を表します。なお、主曲率 <InlineMath math="\kappa_1, \kappa_2" /> や、平均曲率 <InlineMath math="H" /> は、単独では内的な量ではありません。内的なのは、その積 <InlineMath math="K" /> だけです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「驚異の定理の証明」について見てきました。最後に、要点をまとめておきます。次の第6章では「測地線」を学びます。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ガウス曲率は、<InlineMath math="E, F, G" /> とその 2 階までの微分だけで決まる内的な量である（Theorem 5.3-1）。</li>

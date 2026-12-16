@@ -81,7 +81,7 @@ export default function Section2_2_12_3() {
 
             <ContentBox type="proof" title="Proof">
                 <p>単位法線は <InlineMath math="\boldsymbol{n} = \dfrac{\boldsymbol{r}_u \times \boldsymbol{r}_v}{\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|}" /> であり、面積要素は <InlineMath math="dS = \|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,du\,dv" /> である。これらを <InlineMath math="\displaystyle\iint_S\boldsymbol{F} \cdot d\boldsymbol{S} = \iint_S(\boldsymbol{F} \cdot \boldsymbol{n})\,dS" /> に代入すると、スカラー場の面積分の定義（Definition 12.3-1）より</p>
-                <BlockMath math="\begin{aligned} &\iint_D\left(\boldsymbol{F}(\boldsymbol{r}) \cdot \frac{\boldsymbol{r}_u \times \boldsymbol{r}_v}{\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|}\right)\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,du\,dv \\ &\quad = \iint_D\boldsymbol{F}(\boldsymbol{r}) \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\iint_D\bigg(\boldsymbol{F}(\boldsymbol{r}) \cdot \frac{\boldsymbol{r}_u \times \boldsymbol{r}_v}{\|\boldsymbol{r}_u \times \boldsymbol{r}_v\|}\bigg) \\ &\qquad \times \|\boldsymbol{r}_u \times \boldsymbol{r}_v\|\,du\,dv \\ &= \iint_D\boldsymbol{F}(\boldsymbol{r}) \cdot (\boldsymbol{r}_u \times \boldsymbol{r}_v)\,du\,dv \end{aligned}" />
                 <p className="mt-2">となる。向きが逆のときは <InlineMath math="\boldsymbol{n}" /> の符号が反転するので、右辺の符号が反転する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -103,6 +103,11 @@ export default function Section2_2_12_3() {
             <ContentBox type="remark" title="曲面の向き付け">
                 <p>流束は、曲面の向き（どちらを「表」とするか）の選び方で符号が変わります。法線ベクトルが曲面全体で連続的に選べる曲面を向き付け可能といい、球面や円柱面、グラフ状の曲面は向き付け可能です。一方、メビウスの帯は、1周すると法線ベクトルの向きが逆になってしまうので向き付け不可能であり、表と裏の区別がつかない曲面の例です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「スカラー場・ベクトル場の面積分」を学びました。大切な点を次に整理します。続く §12.4 では「グリーンの定理」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§12.3 のまとめ">

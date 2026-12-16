@@ -136,6 +136,11 @@ export default function SectionLinearMapsAsTensors() {
                 <p>という「括弧を閉じる」規則として表されます。正規直交基底 <InlineMath math="|i\rangle" /> について恒等写像を <InlineMath math="\displaystyle \sum_i |i\rangle\langle i| = \mathrm{id}" /> と書く「完全性関係」は、Corollary 6.1-1 の <InlineMath math="\displaystyle \sum_i e_i \otimes e^i" /> にあたります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「線形写像と(1,1)型テンソルの同一視」を学びました。大切な点を次に整理します。続く §6.2 では「トレースの不変性」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\Phi(\varphi \otimes w)(v) = \varphi(v) w" /> により、基底によらない同型 <InlineMath math="V^* \otimes W \cong \mathrm{Hom}(V, W)" /> が得られ、<InlineMath math="e^j \otimes f_i" /> は行列単位 <InlineMath math="E_{ij}" /> に対応する。</li>

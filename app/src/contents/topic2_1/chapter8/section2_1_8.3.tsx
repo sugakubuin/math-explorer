@@ -32,7 +32,7 @@ export default function CauchySchwarzInequality() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\boldsymbol{y}=\boldsymbol{0}" /> のときは両辺とも <InlineMath math="0" /> で等号が成り立ち、<InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> は線形従属である。以下 <InlineMath math="\boldsymbol{y}\neq\boldsymbol{0}" /> とし、<InlineMath math="a=\langle\boldsymbol{x},\boldsymbol{y}\rangle/\|\boldsymbol{y}\|^2" />、<InlineMath math="\boldsymbol{z}=\boldsymbol{x}-a\boldsymbol{y}" /> とおく。第1引数に関する線形性より <InlineMath math="\langle\boldsymbol{z},\boldsymbol{y}\rangle=\langle\boldsymbol{x},\boldsymbol{y}\rangle-a\|\boldsymbol{y}\|^2=0" /> であり、<InlineMath math="\langle\boldsymbol{y},\boldsymbol{z}\rangle=\overline{\langle\boldsymbol{z},\boldsymbol{y}\rangle}=0" /> でもある。したがって <InlineMath math="\boldsymbol{x}=\boldsymbol{z}+a\boldsymbol{y}" /> の展開で交差項は消え</p>
-                <BlockMath math="\|\boldsymbol{x}\|^2=\|\boldsymbol{z}\|^2+|a|^2\|\boldsymbol{y}\|^2=\|\boldsymbol{z}\|^2+\frac{|\langle\boldsymbol{x},\boldsymbol{y}\rangle|^2}{\|\boldsymbol{y}\|^2}" />
+                <BlockMath math="\begin{aligned} \|\boldsymbol{x}\|^2 &= \|\boldsymbol{z}\|^2+|a|^2\|\boldsymbol{y}\|^2 \\ &= \|\boldsymbol{z}\|^2+\frac{|\langle\boldsymbol{x},\boldsymbol{y}\rangle|^2}{\|\boldsymbol{y}\|^2} \end{aligned}" />
                 <p className="mt-2">となる。<InlineMath math="\|\boldsymbol{z}\|^2\geq 0" /> より <InlineMath math="\|\boldsymbol{x}\|^2\|\boldsymbol{y}\|^2\geq|\langle\boldsymbol{x},\boldsymbol{y}\rangle|^2" /> であり、平方根をとって不等式を得る（実内積でも複素内積でも同じ議論が成り立つ）。</p>
                 <p className="mt-2">等号成立は <InlineMath math="\|\boldsymbol{z}\|=0" />、すなわち <InlineMath math="\boldsymbol{x}=a\boldsymbol{y}" /> のときに限る。逆に <InlineMath math="\boldsymbol{x}=c\boldsymbol{y}" /> ならば <InlineMath math="|\langle\boldsymbol{x},\boldsymbol{y}\rangle|=|c|\|\boldsymbol{y}\|^2=\|\boldsymbol{x}\|\|\boldsymbol{y}\|" /> であるから等号が成り立つ。したがって等号成立は <InlineMath math="\boldsymbol{x},\boldsymbol{y}" /> が線形従属であることと同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -107,6 +107,11 @@ export default function CauchySchwarzInequality() {
                 
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                この節では「コーシー＝シュワルツの不等式」を学びました。大切な点を次に整理します。続く §8.4 では「直交性と直交補空間」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">

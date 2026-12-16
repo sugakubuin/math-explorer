@@ -125,6 +125,11 @@ export default function UncertaintyPrincipleSection() {
                 <p>音声などの信号で「どの時刻にどの周波数が含まれるか」を調べるには、信号に窓関数 <InlineMath math="w" /> を掛けてからフーリエ変換する<b>短時間フーリエ変換</b>を使います。窓を狭くすると時刻は正確に分かりますが、窓の変換が広がるので周波数がぼやけます。窓を広くするとその逆になります。不確定性原理により両方を同時に良くすることはできず、窓の時間幅と周波数幅の積の最小値はガウス窓で達成されます（ガボール変換）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「不確定性原理」について見てきました。最後に、要点をまとめておきます。次の第5章では「離散フーリエ変換と高速フーリエ変換」を学びます。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="f \in \mathcal{S}" /> について <InlineMath math="\|f\|_2^2 \le 2\|xf\|_2\|f'\|_2" /> であり、<InlineMath math="\|f\|_2 = 1" /> のとき <InlineMath math="\sigma_x\sigma_\xi \ge 1/2" /> が成り立つ。</li>

@@ -108,6 +108,11 @@ export default function NaturalBoundaryConditions() {
                 <p>値を直接指定する固定端条件は<b>本質的境界条件（essential boundary condition）</b>と呼ばれ、許容関数のクラスに組み込まなければなりません。一方、自然境界条件は、端点を自由にしておけば最小点が自動的に満たします。有限要素法では、本質的境界条件だけを近似関数に課し、自然境界条件は弱形式（§8.3）の中で自動的に近似されます。梁の例では、変位とたわみ角の指定が本質的境界条件、モーメントとせん断力が 0 という条件が自然境界条件です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「固定端・自由端の自然境界条件」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「横断性条件」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>端点の値を指定しない自由端の問題では、変分方向も端点で 0 である必要がない。</li>

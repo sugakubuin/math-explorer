@@ -64,7 +64,7 @@ export default function AffineConnection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="Y = \sum Y^j\partial_j" /> に公理 (1)、(2)、(3) を順に適用すると、<InlineMath math="\displaystyle \nabla_XY = \sum_jX(Y^j)\partial_j + \sum_jY^j\nabla_X\partial_j" /> である。さらに <InlineMath math="\displaystyle \nabla_X\partial_j = \sum_iX^i\Gamma^k_{ij}\partial_k" /> を代入する。局所性（Proposition 2.1-1）により、座標近傍の中で計算してよい。</p>
-                <p>(2) 公理 (3) の項 <InlineMath math="(Xf)Y" /> が打ち消し合うので、<InlineMath math="D(X,fY) = fD(X,Y)" /> であり、<InlineMath math="X" /> についても関数係数で線形である。したがって <InlineMath math="D" /> は <InlineMath math="C^\infty(M)" /> 双線形で、テンソル判定定理（4-6 の Theorem 5.3-1）によりテンソル場である。</p>
+                <p>(2) 公理 (3) の項 <InlineMath math="(Xf)Y" /> が打ち消し合うので、<InlineMath math="D(X,fY) = fD(X,Y)" /> であり、<InlineMath math="X" /> についても関数係数で線形である。したがって <InlineMath math="D" /> は <InlineMath math="C^\infty(M)" /> 双線形で、テンソル判定定理（4-6 多様体論 の Theorem 5.3-1）によりテンソル場である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

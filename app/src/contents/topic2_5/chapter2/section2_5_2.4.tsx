@@ -184,6 +184,11 @@ export default function Neighborhoods() {
                 <p className="mt-2">近傍系による位相の定義は、フィルターの理論や一様空間の理論へ自然に拡張されます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「近傍と近傍系の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §2.5 では「近傍基と第一可算公理」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

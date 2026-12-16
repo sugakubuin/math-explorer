@@ -109,6 +109,11 @@ export default function SequentialCompactness() {
                 <p><InlineMath math="\displaystyle X = [0, 1]^{[0, 1]} = \prod_{t \in [0, 1]} [0, 1]" />（積位相）は、チコノフの定理（Theorem 7.4-1）よりコンパクトである。<InlineMath math="d_n: [0, 1] \to [0, 1]" /> を、<InlineMath math="t" /> の二進展開（<InlineMath math="1" /> が無限に続かないもの）の第 <InlineMath math="n" /> 桁とすると、<InlineMath math="\{d_n\}" /> は <InlineMath math="X" /> の点列である。任意の部分列 <InlineMath math="\{d_{n_k}\}" /> について、第 <InlineMath math="n_k" /> 桁が（<InlineMath math="k" /> が偶数のとき）<InlineMath math="1" />、それ以外の桁がすべて <InlineMath math="0" /> である <InlineMath math="t" /> をとる。このとき <InlineMath math="d_{n_k}(t)" /> は <InlineMath math="k" /> について <InlineMath math="0, 1" /> を交互にとるから収束しない。積位相での収束は各成分での収束であるから（射影 <InlineMath math="p_t" /> は連続）、<InlineMath math="\{d_{n_k}\}" /> は <InlineMath math="X" /> で収束しない。よって <InlineMath math="X" /> は逐次コンパクトでない。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「逐次コンパクト性」の内容を、次にまとめます。続く §7.7 では「ネットとフィルター」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

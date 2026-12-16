@@ -112,6 +112,11 @@ export default function HomeomorphismDefinition() {
             <ContentBox type="remark" title="なぜ逆写像の連続性が必要か？">
                 <p>同相写像の定義で、全単射かつ連続であることに加えて、逆写像の連続性まで要求する理由を考えてみましょう。連続な全単射は、一方の空間を他方の空間に重ねる写像ですが、円周を「ちぎって」線分にするような、切り貼りを伴う対応も含んでしまいます（Example 4.1-3）。逆写像の連続性は、こうした切り貼りを排除する条件であり、同相写像は「切ったり貼ったり」を許さない、真に可逆な連続変形を表しています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「同相写像の定義」の内容を、次にまとめます。続く §4.2 では「同相の例」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

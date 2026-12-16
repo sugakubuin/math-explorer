@@ -112,7 +112,7 @@ export default function VectorSpaces() {
 
 
             <ContentBox type="example" title="Example 1.1-4 （多項式空間での確認）">
-                <p>多項式空間 <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> の元 <InlineMath math="p(x)=x^2+3x-2" /> を考える。<InlineMath math="(-1)p(x)=-x^2-3x+2" /> であり、<InlineMath math="p(x)+(-1)p(x)=0" />（零多項式）となるので、<InlineMath math="(-1)p(x)" /> が <InlineMath math="p(x)" /> の逆元である（Proposition 1.1-1 の性質 4）。また <InlineMath math="0\cdot p(x)=0\cdot x^2+0\cdot x+0=0" /> であり、零スカラーと <InlineMath math="p" /> の積が零多項式になること（性質 3）が確認できる。</p>
+                <p>2次以下の実数係数多項式全体の集合を <InlineMath math="\mathbb{R}[x]_{\leq 2}" /> と書く（多項式の和と実数倍でベクトル空間になることは、§1.2 で改めて扱う）。その元 <InlineMath math="p(x)=x^2+3x-2" /> を考える。<InlineMath math="(-1)p(x)=-x^2-3x+2" /> であり、<InlineMath math="p(x)+(-1)p(x)=0" />（零多項式）となるので、<InlineMath math="(-1)p(x)" /> が <InlineMath math="p(x)" /> の逆元である（Proposition 1.1-1 の性質 4）。また <InlineMath math="0\cdot p(x)=0\cdot x^2+0\cdot x+0=0" /> であり、零スカラーと <InlineMath math="p" /> の積が零多項式になること（性質 3）が確認できる。</p>
             </ContentBox>
 
 
@@ -136,6 +136,11 @@ export default function VectorSpaces() {
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+
+            <p className="leading-relaxed">
+                以上で「ベクトル空間の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「ベクトル空間の例」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§1.1 のまとめ">

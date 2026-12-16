@@ -107,6 +107,11 @@ export default function FrenetSerretFormulas() {
                 <p>フルネ＝セレの公式は、フルネ標構が、曲線に沿って動くにつれ、剛体のように回転することを表しています。実際、<InlineMath math="\omega = \tau T + \kappa B" />（ダルブーベクトル）とおくと、<InlineMath math="T' = \omega \times T" />、<InlineMath math="N' = \omega \times N" />、<InlineMath math="B' = \omega \times B" /> が成り立ちます。曲率 <InlineMath math="\kappa" /> は <InlineMath math="B" /> 軸のまわりの回転（曲がる速さ）を、捩率 <InlineMath math="\tau" /> は <InlineMath math="T" /> 軸のまわりの回転（ねじれる速さ）を表します。係数行列が反対称であることは、正規直交性が保たれることの現れです。曲面論でも、似た構造方程式が現れます（第 5 章）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「フルネ＝セレの公式」の内容を、次にまとめます。続く §1.5 では「曲線の基本定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>フルネ＝セレの公式 <InlineMath math="T' = \kappa N" />、<InlineMath math="N' = -\kappa T + \tau B" />、<InlineMath math="B' = -\tau N" /> が成り立つ（Theorem 1.4-1）。</li>

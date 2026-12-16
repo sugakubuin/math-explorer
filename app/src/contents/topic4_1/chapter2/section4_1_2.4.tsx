@@ -47,7 +47,7 @@ export default function SchauderBases() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>可算なハメル基底 <InlineMath math="\{b_1, b_2, \ldots\}" /> があると仮定し、<InlineMath math="F_n = \mathrm{span}\{b_1, \ldots, b_n\}" /> とおく。<InlineMath math="F_n" /> は有限次元なので閉であり（Corollary 1.4-1 (2)）、<InlineMath math="X" /> は無限次元なので <InlineMath math="F_n \ne X" />、したがって内点をもたない（Proposition 1.3-3 (2)）。基底の性質から <InlineMath math="\displaystyle X = \bigcup_n F_n" /> となる。これは、完備距離空間が内点をもたない閉集合の可算和では表せないというベールの定理（2-5 位相空間論 Theorem 10.6-1）に反する。</p>
+                <p>可算なハメル基底 <InlineMath math="\{b_1, b_2, \ldots\}" /> があると仮定し、<InlineMath math="F_n = \mathrm{span}\{b_1, \ldots, b_n\}" /> とおく。<InlineMath math="F_n" /> は有限次元なので閉であり（Corollary 1.4-1 (2)）、<InlineMath math="X" /> は無限次元なので <InlineMath math="F_n \ne X" />、したがって内点をもたない（Proposition 1.3-3 (2)）。基底の性質から <InlineMath math="\displaystyle X = \bigcup_n F_n" /> となる。これは、完備距離空間が内点をもたない閉集合の可算和では表せないというベールの定理（2-5 位相空間論 の Theorem 10.6-1）に反する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -77,7 +77,7 @@ export default function SchauderBases() {
             <p className="leading-relaxed">一般のシャウダー基底でも、部分和の作用素は一様に評価できます。証明には Chapter 4 の逆作用素定理を使うので、そこで扱います（Proposition 4.5-1）。</p>
 
             <ContentBox type="example" title="Example 2.4-3 (単項式は基底でない)">
-                <p><InlineMath math="C[0,1]" /> で多項式は稠密だが（2-3 実解析 Theorem 8.4-1）、<InlineMath math="1, t, t^2, \ldots" /> はシャウダー基底ではない。もし基底なら、すべての <InlineMath math="f" /> が <InlineMath math="\displaystyle \sum \alpha_n t^n" /> と一様収束する級数で書けるので、<InlineMath math="f" /> は <InlineMath math="[0,1)" /> でべき級数となり無限回微分可能になる。<InlineMath math="f(t) = |t - 1/2|" /> はそうでない。稠密であることと基底であることは異なる。</p>
+                <p><InlineMath math="C[0,1]" /> で多項式は稠密だが（2-3 実解析 の Theorem 8.4-1）、<InlineMath math="1, t, t^2, \ldots" /> はシャウダー基底ではない。もし基底なら、すべての <InlineMath math="f" /> が <InlineMath math="\displaystyle \sum \alpha_n t^n" /> と一様収束する級数で書けるので、<InlineMath math="f" /> は <InlineMath math="[0,1)" /> でべき級数となり無限回微分可能になる。<InlineMath math="f(t) = |t - 1/2|" /> はそうでない。稠密であることと基底であることは異なる。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

@@ -60,7 +60,7 @@ export default function Exercises4_19_Chapter1() {
 
             <ExerciseCategory type="advanced">
                 <ExerciseProblem chapterId="1" number={8}>
-                    <p><InlineMath math="[0,1]" /> を添字とする過程 <InlineMath math="X, Y" /> の道がすべて右連続で、有限次元分布が一致するとする。任意の実数 <InlineMath math="c" /> について、<InlineMath math="\sup_t X_t \leq c" /> となる確率と <InlineMath math="\sup_t Y_t \leq c" /> となる確率が等しいことを証明せよ。</p>
+                    <p><InlineMath math="[0,1]" /> を添字とする過程 <InlineMath math="X, Y" /> の道がすべて右連続で、有限次元分布が一致するとする。任意の実数 <InlineMath math="c" /> について、<InlineMath math="\displaystyle \sup_t X_t \leq c" /> となる確率と <InlineMath math="\displaystyle \sup_t Y_t \leq c" /> となる確率が等しいことを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="D" /> を <InlineMath math="[0,1]" /> の有理数と <InlineMath math="1" /> からなる集合とする。右連続性より、道の上限は <InlineMath math="D" /> 上の上限に等しい。<InlineMath math="D = \{ d_1, d_2, \ldots \}" /> と並べると</p>
                         <BlockMath math="\{ \sup_t X_t \leq c \} = \bigcap_{n} \{ X_{d_1} \leq c, \ldots, X_{d_n} \leq c \}" />
@@ -69,7 +69,7 @@ export default function Exercises4_19_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="1" number={9}>
-                    <p>停止時刻の列 <InlineMath math="\tau_n" /> について、<InlineMath math="\sup_n \tau_n" /> は停止時刻であることを示せ。さらにフィルトレーションが右連続ならば、<InlineMath math="\inf_n \tau_n" /> も停止時刻であることを示せ。</p>
+                    <p>停止時刻の列 <InlineMath math="\tau_n" /> について、<InlineMath math="\displaystyle \sup_n \tau_n" /> は停止時刻であることを示せ。さらにフィルトレーションが右連続ならば、<InlineMath math="\displaystyle \inf_n \tau_n" /> も停止時刻であることを示せ。</p>
                     <ExerciseSolution>
                         <p>上限については</p>
                         <BlockMath math="\{ \sup_n \tau_n \leq t \} = \bigcap_n \{ \tau_n \leq t \}" />

@@ -25,8 +25,8 @@ export default function EigenvectorCalculation() {
             </p>
             <BlockMath math="(A - \lambda I)\mathbf{x} = \mathbf{0}" />
             <p>
-                この方程式を、Chapter 3 で学んだガウスの消去法などを用いて解きます。
-                ただし、非自明な解（<InlineMath math="\mathbf{x} \neq \mathbf{0}" />）が必ず存在するため、解は一意には定まらず、パラメータ（自由度）を含む形になります。
+                この方程式を、第3章で学んだ掃き出し法（ガウスの消去法）で解きます。
+                ただし、<InlineMath math="\lambda" /> が固有値なら <InlineMath math="\mathbf{0}" /> 以外の解（非自明な解）が必ず存在するため、解は一意には定まらず、パラメータ（自由度）を含む形になります。
             </p>
 
             {/* Example 6.3-1 */}
@@ -43,7 +43,13 @@ export default function EigenvectorCalculation() {
                 <p>
                     <InlineMath math="(A - 2I)\mathbf{x} = \mathbf{0}" /> を解く。
                 </p>
-                <BlockMath math="A - 2I = \begin{pmatrix} 4-2 & 1 \\ 2 & 3-2 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}" />
+                <BlockMath math="
+                    \begin{aligned}
+                    A - 2I
+                    &= \begin{pmatrix} 4-2 & 1 \\ 2 & 3-2 \end{pmatrix} \\
+                    &= \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}
+                    \end{aligned}
+                " />
                 <p>
                     方程式は <InlineMath math="\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" />。<br />
                     整理すると <InlineMath math="2x + y = 0" /> となる（2つの式は同じ）。
@@ -62,7 +68,13 @@ export default function EigenvectorCalculation() {
                 <p>
                     <InlineMath math="(A - 5I)\mathbf{x} = \mathbf{0}" /> を解く。
                 </p>
-                <BlockMath math="A - 5I = \begin{pmatrix} 4-5 & 1 \\ 2 & 3-5 \end{pmatrix} = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}" />
+                <BlockMath math="
+                    \begin{aligned}
+                    A - 5I
+                    &= \begin{pmatrix} 4-5 & 1 \\ 2 & 3-5 \end{pmatrix} \\
+                    &= \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}
+                    \end{aligned}
+                " />
                 <p>
                     方程式は <InlineMath math="\begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" />。<br />
                     整理すると <InlineMath math="-x + y = 0 \iff x = y" /> となる（第2式は第1式の <InlineMath math="-2" /> 倍）。
@@ -89,7 +101,13 @@ export default function EigenvectorCalculation() {
                 <p>
                     <InlineMath math="(B - 2I)\mathbf{x} = \mathbf{0}" /> を解く。
                 </p>
-                <BlockMath math="B - 2I = \begin{pmatrix} 3-2 & -1 \\ 1 & 1-2 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}" />
+                <BlockMath math="
+                    \begin{aligned}
+                    B - 2I
+                    &= \begin{pmatrix} 3-2 & -1 \\ 1 & 1-2 \end{pmatrix} \\
+                    &= \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}
+                    \end{aligned}
+                " />
                 <p>
                     方程式は <InlineMath math="\begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" />。<br />
                     整理すると <InlineMath math="x - y = 0 \iff x = y" /> となる。
@@ -102,8 +120,8 @@ export default function EigenvectorCalculation() {
                     よって固有ベクトルは <InlineMath math="\mathbf{p} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}" /> の定数倍のみである。
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                    この例のように、固有値が重解であっても、独立な固有ベクトルが1つしか見つからない場合があります。
-                    （このような場合、行列は対角化できません。詳しくは次節で扱います。）
+                    この例のように、固有値が重解であっても、一次独立な固有ベクトルが1本しか取れない場合がある。
+                    このとき行列は対角化できない（Theorem 6.4-1）。
                 </p>
             </ContentBox>
 
@@ -113,7 +131,7 @@ export default function EigenvectorCalculation() {
                 <BlockMath math="C = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" />
                 <p className="font-bold mt-4">解．</p>
                 <p>
-                    この行列は対角行列なので、対角成分がそのまま固有値になる。
+                    この行列は対角行列なので、対角成分がそのまま固有値になる（§6.2 の備考「三角行列の固有値」）。
                     固有値は <InlineMath math="\lambda = 2" /> （重解）、<InlineMath math="3" />。
                 </p>
                 <p className="font-bold text-blue-600 mt-4">(i) <InlineMath math="\lambda = 2" /> のとき</p>
@@ -128,14 +146,21 @@ export default function EigenvectorCalculation() {
                 <p>
                     <InlineMath math="x = c_1, y = c_2" />（定数）とおくと、
                 </p>
-                <BlockMath math="\mathbf{x} = \begin{pmatrix} c_1 \\ c_2 \\ 0 \end{pmatrix} = c_1 \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + c_2 \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \quad ((c_1, c_2) \neq (0, 0))" />
+                <BlockMath math="
+                    \begin{aligned}
+                    \mathbf{x}
+                    &= \begin{pmatrix} c_1 \\ c_2 \\ 0 \end{pmatrix} \\
+                    &= c_1 \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + c_2 \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
+                    \end{aligned}
+                " />
+                <p>ただし <InlineMath math="(c_1, c_2) \neq (0, 0)" /> である。</p>
                 <p>
-                    よって、独立な固有ベクトルとして以下の2つがとれる。
+                    よって、一次独立な固有ベクトルとして以下の2つがとれる。
                 </p>
                 <BlockMath math="\mathbf{p}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad \mathbf{p}_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}" />
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                    このように、重解であっても独立な固有ベクトルが複数（重解の数だけ）見つかる場合もあります。
-                    この場合は対角化可能です。
+                    このように、重解であっても一次独立な固有ベクトルが重複度と同じ本数だけ取れる場合もある。
+                    この行列はもともと対角行列であり、もちろん対角化可能である。
                 </p>
 
                 <p className="font-bold text-blue-600 mt-4">(ii) <InlineMath math="\lambda = 3" /> のとき</p>
@@ -146,10 +171,11 @@ export default function EigenvectorCalculation() {
 
             <p className="leading-relaxed">3つの例から、固有ベクトルの求め方は固有値が単純か重解かによらず同じであることがわかります。違いが出るのは、得られる独立な解の本数だけです。</p>
 
-            <ContentBox type="note" title="Note">
+            <ContentBox type="remark" title="解が零ベクトルだけになったときは計算ミス">
                 <p>
-                    固有ベクトルを求める際、もし方程式の解がまた「<InlineMath math="\mathbf{x} = \mathbf{0}" /> のみ」になってしまったら計算ミスです。
-                    固有値 <InlineMath math="\lambda" /> が正しく求められていれば、必ず無限個の解（パラメータを含む解）が見つかるはずです。
+                    固有ベクトルを求める際、もし方程式の解が「<InlineMath math="\mathbf{x} = \mathbf{0}" /> のみ」になってしまったら計算ミスです。
+                    固有値 <InlineMath math="\lambda" /> が正しく求められていれば <InlineMath math="\det(A - \lambda I) = 0" /> なので、必ず無限個の解（パラメータを含む解）が見つかるはずです。
+                    固有値の計算か、掃き出しの計算のどちらかを見直してください。
                 </p>
             </ContentBox>
 

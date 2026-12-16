@@ -29,7 +29,7 @@ export default function Correspondence() {
 
             <p className="leading-relaxed">多項式環の代わりに座標環を使っても、同じ対応が成り立ちます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.3-1 (座標環のイデアル)">
+            <ContentBox type="corollary" title="Corollary 2.3-1 (座標環のイデアル)">
                 <p>代数的集合 <InlineMath math="X" /> の閉部分集合は、<InlineMath math="k[X]" /> の根基イデアルに対応する。既約な閉部分集合は素イデアル、点は極大イデアル、既約成分は極小素イデアルに対応する。</p>
             </ContentBox>
 

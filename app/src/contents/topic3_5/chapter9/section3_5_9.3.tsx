@@ -88,6 +88,11 @@ export default function CauchyKovalevskayaTheorem() {
                 <p>定理は実解析的なデータに対して解の存在を保証しますが、データが <InlineMath math="C^\infty" /> 級なだけの場合には、方程式の型によって状況がまったく異なります。レヴィは、<InlineMath math="C^\infty" /> 級の右辺に対して解がまったく存在しない線形方程式の例を作りました。また、ラプラス方程式のコーシー問題は定理の仮定を満たしますが、解がデータに連続に依存しません（§9.4）。どのような問題設定が「正しい」かは、適切性の概念で判断します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「コーシー＝コワレフスカヤの定理」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「適切問題の概念」を扱います。
+            </p>
+
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>時間方向の最高階について解けた正規形のコーシー問題では、実解析的なデータに対して実解析的な局所解がただ一つ存在する。</li>

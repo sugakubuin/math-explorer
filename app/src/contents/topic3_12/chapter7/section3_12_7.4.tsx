@@ -14,7 +14,7 @@ export default function ConstantCurvatureGeometries() {
             <h2 className="text-2xl font-bold mt-8 mb-6">3 つの幾何の比較</h2>
 
             <p className="leading-relaxed">
-                まず、比較の対象となる空間を定めます。
+                まず、比較の対象となる空間を定めます。曲率は、空間の曲がり具合を表す数で、平面は <InlineMath math="0" />、球面は正、双曲平面は負の値をとります。曲率の厳密な定義は微分幾何学で扱います。ここでは、3 つの空間につけた目印と考えて構いません。
             </p>
 
             <ContentBox type="definition" title="Definition 7.4-1 (定曲率空間)">
@@ -61,7 +61,7 @@ export default function ConstantCurvatureGeometries() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                円の周長も、曲率 <InlineMath math="\pm 1" /> の空間で具体的に計算できます。
+                円の周長も、曲率 <InlineMath math="\pm 1" /> の空間で具体的に計算できます。ユークリッド平面では、半径 <InlineMath math="r" /> の円の周長は <InlineMath math="2\pi r" /> でした。球面ではこれより短く、双曲平面ではこれより長くなります。
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.4-1 (測地円の周長)">
@@ -83,7 +83,7 @@ export default function ConstantCurvatureGeometries() {
             <h2 className="text-2xl font-bold mt-8 mb-6">ガウス・ボネの公式と曲率</h2>
 
             <p className="leading-relaxed">
-                三角形の面積の公式も、曲率を使って 1 つの式にまとめられます。
+                三角形の面積の公式も、曲率を使って 1 つの式にまとめられます。球面では内角の和が <InlineMath math="\pi" /> を超え、双曲平面では <InlineMath math="\pi" /> に足りませんでした。内角の和から <InlineMath math="\pi" /> を引いた値（双曲平面では負）を面積で割ると、曲率に等しくなります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.4-2 (三角形の内角の和と面積)">

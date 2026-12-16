@@ -13,6 +13,8 @@ export default function SmaleHorseshoe() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">馬蹄写像</h2>
 
+            <p className="leading-relaxed">まず、正方形を引き延ばして折り曲げる操作を、計算しやすい区分線形の写像として定めます。水平な 2 本の帯を、それぞれ縦に 3 倍、横に <InlineMath math="1/3" /> 倍して、垂直な 2 本の帯に写します。上の帯は、上下と左右を反転させて写します。これが「折り曲げ」にあたります。</p>
+
             <ContentBox type="definition" title="Definition 7.3-1 (馬蹄写像)">
                 <p>正方形 <InlineMath math="S = [0,1]^2" /> 内の水平な帯を <InlineMath math="H_0 = [0,1]\times[0,\tfrac13]" />、<InlineMath math="H_1 = [0,1]\times[\tfrac23,1]" /> とし、垂直な帯を <InlineMath math="V_0 = [0,\tfrac13]\times[0,1]" />、<InlineMath math="V_1 = [\tfrac23,1]\times[0,1]" /> とする。<b>馬蹄写像（horseshoe map）</b> <InlineMath math="F:H_0\cup H_1\to V_0\cup V_1" /> を、次で定める。</p>
                 <BlockMath math="F(x,y) = \Bigl(\frac x3,\,3y\Bigr)\quad((x,y)\in H_0)" />

@@ -112,7 +112,7 @@ export default function ConstructibleNumbers() {
             <ContentBox type="example" title="Example 1.4-4 (角の三等分問題)">
                 <p><InlineMath math="60^\circ" /> の角は作図できる（<InlineMath math="e^{\pi i/3} = (1 + \sqrt{3}\,i)/2 \in \mathcal{C}" />）。これが三等分できたとすると <InlineMath math="e^{\pi i/9} \in \mathcal{C}" /> となり、Proposition 1.4-1 (1) より <InlineMath math="x = \cos 20^\circ \in \mathcal{C}" /> である。三倍角の公式 <InlineMath math="\cos 3\theta = 4\cos^3\theta - 3\cos\theta" /> に <InlineMath math="\theta = 20^\circ" /> を代入すると <InlineMath math="4x^3 - 3x = 1/2" />、すなわち</p>
                 <BlockMath math="8x^3 - 6x - 1 = 0" />
-                <p>である。<InlineMath math="y = 2x" /> とおくと <InlineMath math="y^3 - 3y - 1 = 0" /> となる。有理根定理（3-9 環論 Proposition 8.2-1）より有理根の候補は <InlineMath math="\pm 1" /> だが、<InlineMath math="1 - 3 - 1 = -3" />、<InlineMath math="-1 + 3 - 1 = 1" /> なので有理根はない。3 次式は有理根をもたなければ既約なので、<InlineMath math="[\mathbb{Q}(y) : \mathbb{Q}] = 3" /> であり、<InlineMath math="\mathbb{Q}(x) = \mathbb{Q}(y)" /> も次数 3 である。Theorem 1.4-1 に反するので、<InlineMath math="60^\circ" /> は三等分できない。</p>
+                <p>である。<InlineMath math="y = 2x" /> とおくと <InlineMath math="y^3 - 3y - 1 = 0" /> となる。有理根定理（3-9 環論 の Proposition 8.2-1）より有理根の候補は <InlineMath math="\pm 1" /> だが、<InlineMath math="1 - 3 - 1 = -3" />、<InlineMath math="-1 + 3 - 1 = 1" /> なので有理根はない。3 次式は有理根をもたなければ既約なので、<InlineMath math="[\mathbb{Q}(y) : \mathbb{Q}] = 3" /> であり、<InlineMath math="\mathbb{Q}(x) = \mathbb{Q}(y)" /> も次数 3 である。Theorem 1.4-1 に反するので、<InlineMath math="60^\circ" /> は三等分できない。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

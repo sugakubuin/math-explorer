@@ -66,7 +66,7 @@ export default function ExamplesOfBoundedOperators() {
                 <p>となる。<InlineMath math="|k|^2/(|k|+\varepsilon) \ge |k| - \varepsilon" /> なので右辺は <InlineMath math="M - \varepsilon(b-a)" /> 以上であり、<InlineMath math="\|T_K\| \ge M" /> を得る。</p>
                 <p>(2) コーシー＝シュワルツの不等式より、ほとんどすべての <InlineMath math="s" /> で</p>
                 <BlockMath math="|T_K f(s)|^2 \le \int_a^b |K(s,t)|^2 dt \cdot \|f\|_2^2" />
-                <p>である。<InlineMath math="s" /> で積分し、トネリの定理（3-3 測度論 Theorem 5.3-1）を使うと <InlineMath math="\|T_K f\|_2^2 \le \|K\|_{L^2}^2 \|f\|_2^2" /> となる。</p>
+                <p>である。<InlineMath math="s" /> で積分し、トネリの定理（3-3 測度論 の Theorem 5.3-1）を使うと <InlineMath math="\|T_K f\|_2^2 \le \|K\|_{L^2}^2 \|f\|_2^2" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

@@ -108,7 +108,7 @@ export default function CentralLimitTheoremStatement() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="k" /> を自然数とする。<InlineMath math="F" /> は連続なので、中間値の定理より <InlineMath math="F(x_j) = j/k" />（<InlineMath math="j = 1, \ldots, k - 1" />）となる点 <InlineMath math="x_1 < \cdots < x_{k-1}" /> がとれる。<InlineMath math="x_0 = -\infty" />、<InlineMath math="x_k = +\infty" /> とし、そこでの値を極限で解釈する（<InlineMath math="F_n" /> も <InlineMath math="F" /> も <InlineMath math="-\infty" /> で 0、<InlineMath math="+\infty" /> で 1）。<InlineMath math="x_{j-1} \le x \le x_j" /> なら、単調性より</p>
                 <BlockMath math="\begin{aligned} F_n(x) - F(x) &\le F_n(x_j) - F(x_{j-1}) \\ &= F_n(x_j) - F(x_j) + \frac{1}{k}, \\ F_n(x) - F(x) &\ge F_n(x_{j-1}) - F(x_j) \\ &= F_n(x_{j-1}) - F(x_{j-1}) - \frac{1}{k} \end{aligned}" />
-                <p>である。よって <InlineMath math="\sup_x |F_n(x) - F(x)| \le \max_j |F_n(x_j) - F(x_j)| + 1/k" /> であり、有限個の点 <InlineMath math="x_j" /> での収束から右辺の第 1 項は 0 に収束する。<InlineMath math="k" /> は任意なので主張が従う。</p>
+                <p>である。よって <InlineMath math="\displaystyle \sup_x |F_n(x) - F(x)| \le \max_j |F_n(x_j) - F(x_j)| + 1/k" /> であり、有限個の点 <InlineMath math="x_j" /> での収束から右辺の第 1 項は 0 に収束する。<InlineMath math="k" /> は任意なので主張が従う。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -129,6 +129,11 @@ export default function CentralLimitTheoremStatement() {
             <ContentBox type="remark" title="中心極限定理の普遍性と歴史">
                 <p>ド・モアブル（1733 年）は、公正なコインの場合に二項係数をスターリングの公式で評価し、正規曲線による近似を発見しました。ラプラス（1812 年）はこれを一般の <InlineMath math="p" /> に拡張し、さらに一般の和についての近似を論じました。厳密な証明は、リアプノフ（1901 年）が特性関数を用いて与え、リンデベルグ（1922 年）が同分布を仮定しない最も一般的な十分条件を得ました（§9.2）。「中心極限定理」という名前は、ポリア（1920 年）が確率論における中心的な役割をもつ定理として名づけたものです。もとの分布の形によらず正規分布が現れるという普遍性が、正規分布が自然界や統計学で特別な地位を占める理由です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「中心極限定理の主張」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「特性関数を用いた証明」を扱います。
+            </p>
 
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

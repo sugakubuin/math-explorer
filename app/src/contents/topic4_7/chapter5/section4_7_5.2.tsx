@@ -20,9 +20,9 @@ export default function BonnetMyersSynge() {
 
             <ContentBox type="proof" title="Proof">
                 <p>任意の2点 <InlineMath math="p,q" /> を、最短測地線 <InlineMath math="\gamma : [0,L] \to M" />（単位速さ、<InlineMath math="L = d(p,q)" />）で結ぶ（Theorem 3.4-1）。<InlineMath math="L > \pi/\sqrt\kappa" /> と仮定する。<InlineMath math="\gamma'" /> に直交する平行な正規直交ベクトル場 <InlineMath math="E_1,\ldots,E_{n-1}" /> と、<InlineMath math="V_i = \sin(\pi t/L)\,E_i \in \mathcal{V}_0" /> をとる。Proposition 5.1-2 より、各 <InlineMath math="I(V_i,V_i) \ge 0" /> である。一方、<InlineMath math="V_i' = (\pi/L)\cos(\pi t/L)\,E_i" /> なので</p>
-                <BlockMath math="\sum_{i=1}^{n-1}I(V_i,V_i) = \int_0^L\Bigl((n-1)\frac{\pi^2}{L^2}\cos^2\frac{\pi t}{L} - \sin^2\frac{\pi t}{L}\,\mathrm{Ric}(\gamma',\gamma')\Bigr)dt" />
+                <BlockMath math="\begin{aligned} &\sum_{i=1}^{n-1}I(V_i,V_i) \\ &\quad = \int_0^L\Bigl((n-1)\frac{\pi^2}{L^2}\cos^2\frac{\pi t}{L} \\ &\qquad\qquad - \sin^2\frac{\pi t}{L}\,\mathrm{Ric}(\gamma',\gamma')\Bigr)dt \end{aligned}" />
                 <p>である（<InlineMath math="\displaystyle \sum_ig(R(E_i,\gamma')\gamma',E_i) = \mathrm{Ric}(\gamma',\gamma')" />）。<InlineMath math="\mathrm{Ric} \ge (n-1)\kappa" /> より、右辺は次の値以下である。</p>
-                <BlockMath math="(n-1)\int_0^L\Bigl(\frac{\pi^2}{L^2}\cos^2\frac{\pi t}{L} - \kappa\sin^2\frac{\pi t}{L}\Bigr)dt = (n-1)\,\frac L2\Bigl(\frac{\pi^2}{L^2} - \kappa\Bigr) < 0" />
+                <BlockMath math="\begin{aligned} &(n-1)\int_0^L\Bigl(\frac{\pi^2}{L^2}\cos^2\frac{\pi t}{L} - \kappa\sin^2\frac{\pi t}{L}\Bigr)dt \\ &\quad = (n-1)\,\frac L2\Bigl(\frac{\pi^2}{L^2} - \kappa\Bigr) < 0 \end{aligned}" />
                 <p>これは、各 <InlineMath math="I(V_i,V_i) \ge 0" /> に反する。よって <InlineMath math="d(p,q) \le \pi/\sqrt\kappa" /> で、直径は <InlineMath math="\pi/\sqrt\kappa" /> 以下である。<InlineMath math="M" /> は完備で有界なので、Theorem 3.4-1 により、コンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -138,6 +138,10 @@ export default function WeierstrassMTest() {
                 <p className="mt-2">であり、<InlineMath math="\sum M_k" /> は比判定法により収束する。したがって <InlineMath math="M" /> 判定法により、<InlineMath math="[-R, R]" /> 上で一様収束する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「関数項級数の連続性・項別積分・項別微分」についての命題を述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 8.1-1 (関数項級数の連続性・項別積分・項別微分)">
                 <p>区間 <InlineMath math="I" /> 上の関数項級数 <InlineMath math="\sum u_k" /> について、次が成り立つ。</p>
                 <p className="mt-2">(1) 各 <InlineMath math="u_k" /> が連続で、<InlineMath math="\sum u_k" /> が <InlineMath math="I" /> 上で一様収束するならば、和 <InlineMath math="S = \sum u_k" /> は連続である。</p>
@@ -152,6 +156,10 @@ export default function WeierstrassMTest() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 8.1-1 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 8.1-4 (リーマンのゼータ関数の連続性)">
                 <BlockMath math="\zeta(s) = \sum_{n=1}^{\infty}\frac{1}{n^s}" />
@@ -175,9 +183,18 @@ export default function WeierstrassMTest() {
                 <p className="mt-2">である。<InlineMath math="[x_{n+1}, y_{n+1}] \subseteq [x_n, y_n]" /> であり、<InlineMath math="k \le n - 1" /> の傾き <InlineMath math="s_k" /> は共通であるから、<InlineMath math="n" /> と <InlineMath math="n + 1" /> の差分商の差は <InlineMath math="s_n = \pm 1" /> である。一方、<InlineMath math="T" /> が <InlineMath math="x" /> で微分可能ならば、<InlineMath math="x_n \le x \le y_n" /> をみたす2点での差分商は、<InlineMath math="|y_n - x|, |x - x_n| \le y_n - x_n" /> に注意すると <InlineMath math="T'(x)" /> に収束する。すると隣り合う差分商の差は <InlineMath math="0" /> に収束するはずであり、これは <InlineMath math="|s_n| = 1" /> に矛盾する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「ワイエルシュトラス関数」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="ワイエルシュトラス関数">
                 <p>ワイエルシュトラス関数 <InlineMath math="\displaystyle \sum_{n=0}^{\infty}a^n\cos(b^n\pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数、<InlineMath math="ab > 1 + 3\pi/2" />）も同様の構成で、<InlineMath math="M" /> 判定法により連続性が示されます。連続だが至る所微分不可能な関数が、<InlineMath math="M" /> 判定法という簡単な道具で構成できる点は、直感に反する事実として知られています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「ワイエルシュトラスの<InlineMath math="M" />判定法」の内容を、次にまとめます。続く §8.2 では「べき級数の収束と収束半径」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

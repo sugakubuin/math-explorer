@@ -192,6 +192,11 @@ export default function LimitUniquenessAndRules() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節では「極限の一意性と極限の計算規則」を学びました。大切な点を次に整理します。続く §1.3 では「<InlineMath math="\varepsilon" />-<InlineMath math="\delta" />による連続性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

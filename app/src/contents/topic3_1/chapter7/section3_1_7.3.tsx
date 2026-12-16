@@ -128,6 +128,11 @@ export default function PhysicalApplicationsOfStokes() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「物理学的応用」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §7.4 では「ヘルムホルツの分解定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連続なベクトル場のすべての小円板を通る流束が <InlineMath math="0" /> ならば、そのベクトル場は <InlineMath math="\mathbf{0}" /> である（局所化の補題）。</li>

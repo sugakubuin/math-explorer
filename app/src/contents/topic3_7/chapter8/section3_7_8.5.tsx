@@ -135,6 +135,11 @@ export default function MonteCarloApplications() {
                 <p>重点サンプリングは、積分への寄与が大きい領域に多くの点を打つように別の分布から乱数を生成し、密度の比で重みを付けて補正する方法です。稀な事象の確率の計算で威力を発揮します。制御変量法は、期待値が既知の量との相関を利用します。準モンテカルロ法は、乱数の代わりに空間を一様に埋める決定的な点列（低食い違い量列）を使い、滑らかな関数では誤差を <InlineMath math="O(n^{-1/2})" /> からほぼ <InlineMath math="O(n^{-1})" /> に改善します。マルコフ連鎖を使って複雑な分布から乱数を生成するマルコフ連鎖モンテカルロ法（MCMC）は、ベイズ統計の計算の中心的な道具です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「応用：モンテカルロ法と数値積分」の内容を、次にまとめます。次の第9章では「中心極限定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>モンテカルロ推定量 <InlineMath math="\hat{I}_n = \frac{1}{n}\sum f(U_i)" /> は不偏で、強大数の法則により積分に概収束し、分散は <InlineMath math="\sigma_f^2/n" /> である。</li>

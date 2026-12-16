@@ -184,6 +184,11 @@ export default function WronskianAndFundamentalSystems() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ロンスキアンと基本解系」の内容を、次にまとめます。続く §3.3 では「非斉次方程式と定数変化法」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ロンスキアン <InlineMath math="W[\phi_1, \ldots, \phi_n]" /> は、関数とその <InlineMath math="n - 1" /> 階までの導関数を並べた行列の行列式である。</li>

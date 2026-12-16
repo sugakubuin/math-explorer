@@ -70,7 +70,7 @@ export default function GeodesicEquation() {
                 <p>チャート <InlineMath math="U" /> に対し、<InlineMath math="TU" /> の座標を <InlineMath math="(x^k,\xi^k)" /> とし、次のベクトル場 <InlineMath math="G_U" /> を定める。</p>
                 <BlockMath math="G_U = \sum_k\xi^k\frac{\partial}{\partial x^k} - \sum_{i,j,k}\Gamma^k_{ij}(x)\,\xi^i\xi^j\frac{\partial}{\partial\xi^k}" />
                 <p>曲線 <InlineMath math="\gamma" /> が <InlineMath math="U" /> の中で測地線であることと、<InlineMath math="t \mapsto (\gamma(t),\gamma'(t))" /> が <InlineMath math="G_U" /> の積分曲線であることは同値である。測地線の条件 <InlineMath math="D\gamma'/dt = 0" /> は座標によらない（Proposition 2.1-3）ので、2つのチャートの重なりの上で、<InlineMath math="G_U" /> と <InlineMath math="G_V" /> は同じ積分曲線をもつ。各点 <InlineMath math="(p,v)" /> を通る積分曲線は、その点での接ベクトルを決めるので、<InlineMath math="G_U = G_V" /> である。したがって、<InlineMath math="TM" /> 全体の滑らかなベクトル場 <InlineMath math="G" /> が定まる。</p>
-                <p>4-6 の Theorem 4.3-2（フローの基本定理）より、<InlineMath math="G" /> の最大積分曲線は一意的で、フローの定義域は開集合で、フローは滑らかである。<InlineMath math="v \in TM" /> を通る積分曲線を <InlineMath math="t \mapsto (\gamma_v(t),\dot\gamma_v(t))" /> と書き、<InlineMath math="TM \to M" /> への射影をとったものが <InlineMath math="\gamma_v" /> である。積分曲線の第2成分が第1成分の速度になるので、積分曲線の一意性は測地線の一意性を与える。</p>
+                <p>4-6 多様体論 の Theorem 4.3-2（フローの基本定理）より、<InlineMath math="G" /> の最大積分曲線は一意的で、フローの定義域は開集合で、フローは滑らかである。<InlineMath math="v \in TM" /> を通る積分曲線を <InlineMath math="t \mapsto (\gamma_v(t),\dot\gamma_v(t))" /> と書き、<InlineMath math="TM \to M" /> への射影をとったものが <InlineMath math="\gamma_v" /> である。積分曲線の第2成分が第1成分の速度になるので、積分曲線の一意性は測地線の一意性を与える。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -105,7 +105,7 @@ export default function GeodesicEquation() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\sigma = f\circ\gamma" /> とおく。<InlineMath math="\gamma" /> に沿うベクトル場 <InlineMath math="V" /> に対し、<InlineMath math="D_t(df\,V) = df(D_tV)" /> を示す。<InlineMath math="V = Y\circ\gamma" /> と書ける局所的な場合、<InlineMath math="df\,V = (f_*Y)\circ\sigma" /> なので、Proposition 2.1-3 (3) と Corollary 2.2-1 より</p>
-                <BlockMath math="D_t(df\,V) = \nabla^h_{\sigma'}(f_*Y) = \nabla^h_{df\,\gamma'}(f_*Y) = df(\nabla^g_{\gamma'}Y) = df(D_tV)" />
+                <BlockMath math="\begin{aligned} D_t(df\,V) &= \nabla^h_{\sigma'}(f_*Y) = \nabla^h_{df\,\gamma'}(f_*Y) \\ &= df(\nabla^g_{\gamma'}Y) = df(D_tV) \end{aligned}" />
                 <p>である。一般の <InlineMath math="V" /> は、座標ベクトル場の線形結合で書けるので、Proposition 2.1-3 (1)、(2) から従う。<InlineMath math="V = \gamma'" /> とすると <InlineMath math="\sigma' = df\,\gamma'" /> なので、<InlineMath math="D\sigma'/dt = df(D\gamma'/dt) = 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

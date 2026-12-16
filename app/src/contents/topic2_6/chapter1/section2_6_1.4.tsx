@@ -139,6 +139,11 @@ export default function BernoulliAndRiccatiEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ベルヌーイ型とリッカティ型」の内容を、次にまとめます。続く §1.5 では「クレロー方程式と包絡線」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ベルヌーイ方程式 <InlineMath math="y' + Py = Qy^n" /> は、<InlineMath math="v = y^{1-n}" /> とおくと線形方程式 <InlineMath math="v' + (1 - n)Pv = (1 - n)Q" /> になる（Theorem 1.4-1）。</li>

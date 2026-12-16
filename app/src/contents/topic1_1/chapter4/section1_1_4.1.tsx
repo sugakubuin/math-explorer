@@ -44,14 +44,10 @@ export default function Determinant2x2() {
                     (2) <InlineMath math="B = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}" />
                 </p>
                 <p className="font-bold mt-4">解．</p>
-                <p>
-                    <strong>(1)</strong>
-                    <BlockMath math="\det(A) = 3 \cdot 2 - 1 \cdot 5 = 6 - 5 = 1" />
-                </p>
-                <p>
-                    <strong>(2)</strong>
-                    <BlockMath math="\det(B) = 1 \cdot 4 - 2 \cdot 2 = 4 - 4 = 0" />
-                </p>
+                <p><strong>(1)</strong></p>
+                <BlockMath math="\det(A) = 3 \cdot 2 - 1 \cdot 5 = 6 - 5 = 1" />
+                <p><strong>(2)</strong></p>
+                <BlockMath math="\det(B) = 1 \cdot 4 - 2 \cdot 2 = 4 - 4 = 0" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -76,21 +72,20 @@ export default function Determinant2x2() {
                 </p>
                 <BlockMath math="S = |\det(A)| = |ad - bc|" />
                 <p>
-                    行列式の符号（プラス・マイナス）は、ベクトル <InlineMath math="\mathbf{a}" /> から <InlineMath math="\mathbf{b}" /> への回転の向きに関係しており、
-                    「符号付き面積」とも呼ばれる。
+                    ただし、<InlineMath math="\mathbf{a}, \mathbf{b}" /> が同じ直線上にあって平行四辺形がつぶれるときは、<InlineMath math="S = 0" /> とみなす。
                 </p>
             </ContentBox>
 
-            <ContentBox type="proof" title="Proof Outline">
+            <ContentBox type="proof" title="Proof">
                 <p>
-                    簡単のため、<InlineMath math="\mathbf{a}" /> が <InlineMath math="x" /> 軸上にあるように座標を回転させても面積は変わらない。
-                    あるいは、ベクトルを極座標表示して計算することで、<InlineMath math="S = |\mathbf{a}||\mathbf{b}|\sin\theta" /> が <InlineMath math="|ad-bc|" /> と一致することを確認できる。
+                    <InlineMath math="\mathbf{a}" /> または <InlineMath math="\mathbf{b}" /> が零ベクトルのときは、両辺とも <InlineMath math="0" /> である。
+                    そうでないとき、<InlineMath math="\mathbf{a}, \mathbf{b}" /> のなす角を <InlineMath math="\theta" /> とする。平行四辺形の面積は、底辺 <InlineMath math="\|\mathbf{a}\|" /> と高さ <InlineMath math="\|\mathbf{b}\|\sin\theta" /> の積なので（つぶれる場合は <InlineMath math="\sin\theta = 0" />）、
+                    Proposition 1.3-3 を使うと次のようになる。
                 </p>
-                <p className="mt-2">
-                    また、図形的に長方形から余分な三角形や台形を引くことで
-                    <BlockMath math="(a+b)(c+d) - 2 \cdot \frac{1}{2}bd - 2 \cdot \frac{1}{2}ac - 2 \cdot \frac{1}{2}bc - \dots" />
-                    のように計算しても導出できる（<InlineMath math="a,b,c,d > 0" /> の場合などで図を描いてみるとよい）。
-                </p>
+                <BlockMath math="\begin{aligned} S^2 &= \|\mathbf{a}\|^2 \|\mathbf{b}\|^2 (1 - \cos^2\theta) \\ &= \|\mathbf{a}\|^2 \|\mathbf{b}\|^2 - (\mathbf{a} \cdot \mathbf{b})^2 \end{aligned}" />
+                <p>成分で書くと、</p>
+                <BlockMath math="\begin{aligned} S^2 &= (a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 \\ &= a^2 d^2 + b^2 c^2 - 2abcd \\ &= (ad - bc)^2. \end{aligned}" />
+                <p><InlineMath math="S \geq 0" /> なので、両辺の <InlineMath math="0" /> 以上の平方根をとって <InlineMath math="S = |ad - bc|" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -100,9 +95,17 @@ export default function Determinant2x2() {
                 <Fig4_1_1 />
             </Figure>
 
-            <p className="leading-relaxed">この定理の要点は、面積が絶対値として得られ、符号は2本のベクトルの並ぶ向きを表すことです。<InlineMath math="\mathbf{a}" /> から <InlineMath math="\mathbf{b}" /> へ反時計回りに回る配置なら正、時計回りなら負になります。</p>
+            <p className="leading-relaxed">この定理の要点は、面積が絶対値として得られることです。では、絶対値をとる前の符号には意味があるのでしょうか。</p>
 
-            <p className="leading-relaxed">具体的な行列で、確かめます。</p>
+            <ContentBox type="remark" title="行列式の符号と向き（符号付き面積）">
+                <p>
+                    行列式の符号は、<InlineMath math="\mathbf{a}" /> から <InlineMath math="\mathbf{b}" /> へ、なす角 <InlineMath math="\theta" /> だけ回る向きを表します。
+                    反時計回りなら正、時計回りなら負です。このため <InlineMath math="\det(A)" /> は<strong>符号付き面積</strong>とも呼ばれます。
+                    たとえば <InlineMath math="\mathbf{a} = (1, 0)" />、<InlineMath math="\mathbf{b} = (0, 1)" /> は反時計回りの配置で <InlineMath math="\det = 1" /> ですが、2本を入れ替えると時計回りになり、<InlineMath math="\det = 0 \cdot 0 - 1 \cdot 1 = -1" /> になります。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">具体的な図形の面積を、行列式で求めてみます。</p>
 
             {/* Example 4.1-2 */}
             <ContentBox type="example" title="Example 4.1-2">
@@ -114,8 +117,8 @@ export default function Determinant2x2() {
                     三角形 <InlineMath math="OAB" /> の面積は、<InlineMath math="\overrightarrow{OA}, \overrightarrow{OB}" /> が張る平行四辺形の面積の半分である。
                 </p>
                 <BlockMath math="\overrightarrow{OA} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}, \quad \overrightarrow{OB} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}" />
-                <p>より、</p>
-                <BlockMath math="\begin{aligned}\text{Area} &= \frac{1}{2} \left| \det \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} \right| = \frac{1}{2} |3 \cdot 2 - 1 \cdot 1| \\ &= \frac{1}{2} |6 - 1| = \frac{5}{2}. \end{aligned}" />
+                <p>より、三角形の面積は次のようになる。</p>
+                <BlockMath math="\begin{aligned} \frac{1}{2} \left| \det \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} \right| &= \frac{1}{2} |3 \cdot 2 - 1 \cdot 1| \\ &= \frac{1}{2} |6 - 1| = \frac{5}{2}. \end{aligned}" />
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />

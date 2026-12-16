@@ -220,6 +220,11 @@ export default function SphericalCoordinates() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「極座標系（球座標）」の内容を、次にまとめます。続く §2.4 では「一般直交曲線座標系での公式」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>球座標 <InlineMath math="(r, \phi, \theta)" /> のラメ係数は <InlineMath math="1, r, r\sin\phi" />、体積要素は <InlineMath math="r^2\sin\phi\,dr\,d\phi\,d\theta" /> である。</li>

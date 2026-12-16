@@ -87,7 +87,7 @@ export default function SuccessiveApproximation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>各 <InlineMath math="x \in I" /> について <InlineMath math="|\phi_m(x) - \phi_n(x)| \leq \|\phi_m - \phi_n\|_\infty" /> であるから、<InlineMath math="\{\phi_n(x)\}" /> は実数のコーシー列であり、実数の完備性により極限 <InlineMath math="\phi(x)" /> をもつ。</p>
-                <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対し上の <InlineMath math="N" /> をとる。<InlineMath math="m, n \geq N" /> ならばすべての <InlineMath math="x" /> で <InlineMath math="|\phi_n(x) - \phi_m(x)| < \varepsilon" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|\phi_n(x) - \phi(x)| \leq \varepsilon" /> となる。よって <InlineMath math="n \geq N" /> で <InlineMath math="\sup_x|\phi_n(x) - \phi(x)| \leq \varepsilon" /> であり、<InlineMath math="\phi_n" /> は <InlineMath math="\phi" /> に一様収束する。</p>
+                <p className="mt-2"><InlineMath math="\varepsilon > 0" /> に対し上の <InlineMath math="N" /> をとる。<InlineMath math="m, n \geq N" /> ならばすべての <InlineMath math="x" /> で <InlineMath math="|\phi_n(x) - \phi_m(x)| < \varepsilon" /> であり、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|\phi_n(x) - \phi(x)| \leq \varepsilon" /> となる。よって <InlineMath math="n \geq N" /> で <InlineMath math="\displaystyle \sup_x|\phi_n(x) - \phi(x)| \leq \varepsilon" /> であり、<InlineMath math="\phi_n" /> は <InlineMath math="\phi" /> に一様収束する。</p>
                 <p className="mt-2"><InlineMath math="\phi" /> の連続性を示す。<InlineMath math="x \in I" /> と <InlineMath math="\varepsilon > 0" /> をとり、<InlineMath math="n" /> を <InlineMath math="\sup|\phi_n - \phi| \leq \varepsilon/3" /> となるように固定する。<InlineMath math="\phi_n" /> は連続なので、<InlineMath math="|z - x| < \delta" /> ならば <InlineMath math="|\phi_n(z) - \phi_n(x)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
                 <BlockMath math="\begin{aligned} |\phi(z) - \phi(x)| &\leq |\phi(z) - \phi_n(z)| \\ &\quad + |\phi_n(z) - \phi_n(x)| + |\phi_n(x) - \phi(x)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">である。よって <InlineMath math="\phi \in C(I)" /> であり、<InlineMath math="\|\phi_n - \phi\|_\infty \to 0" /> である。</p>
@@ -166,9 +166,14 @@ export default function SuccessiveApproximation() {
             </p>
 
             <ContentBox type="remark" title="区間の制限と一般化">
-                <p>一様ノルムの代わりに重み付きのノルム <InlineMath math="\max_{x \in I}e^{-2L|x - x_0|}|\phi(x)|" /> を使うと、<InlineMath math="T" /> は区間 <InlineMath math="[x_0 - h, x_0 + h]" /> 全体で縮小率 <InlineMath math="1/2" /> の縮小写像になり、条件 <InlineMath math="Lh_1 < 1" /> を外せます（ビエレツキのノルム）。また縮小写像の原理は、<InlineMath math="C(I)" /> に限らず一般の完備距離空間で成り立ちます。その形は位相空間論で扱い、関数解析では偏微分方程式や積分方程式の解の存在を示す基本的な道具として使われます。</p>
+                <p>一様ノルムの代わりに重み付きのノルム <InlineMath math="\displaystyle \max_{x \in I}e^{-2L|x - x_0|}|\phi(x)|" /> を使うと、<InlineMath math="T" /> は区間 <InlineMath math="[x_0 - h, x_0 + h]" /> 全体で縮小率 <InlineMath math="1/2" /> の縮小写像になり、条件 <InlineMath math="Lh_1 < 1" /> を外せます（ビエレツキのノルム）。また縮小写像の原理は、<InlineMath math="C(I)" /> に限らず一般の完備距離空間で成り立ちます。その形は位相空間論で扱い、関数解析では偏微分方程式や積分方程式の解の存在を示す基本的な道具として使われます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「逐次近似による証明」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §2.5 では「ペアノの存在定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

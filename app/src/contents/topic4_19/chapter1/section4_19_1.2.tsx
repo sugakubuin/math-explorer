@@ -63,7 +63,7 @@ export default function KolmogorovExtension() {
 
             <p className="leading-relaxed">この定理により、確率空間を自分で用意しなくても、分布の指定だけで議論を始められます。最初の応用は独立な確率変数列です。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.2-1 (独立な確率変数の族の存在)">
+            <ContentBox type="corollary" title="Corollary 1.2-1 (独立な確率変数の族の存在)">
                 <p>任意の集合 <InlineMath math="T" /> と <InlineMath math="\mathbb{R}" /> 上の確率測度の族 <InlineMath math="(\nu_t)" /> に対して、独立で <InlineMath math="X_t" /> の分布が <InlineMath math="\nu_t" /> となる確率変数の族が存在する。</p>
             </ContentBox>
 

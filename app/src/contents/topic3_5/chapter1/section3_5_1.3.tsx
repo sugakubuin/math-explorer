@@ -112,6 +112,11 @@ export default function FrobeniusMethodProcedures() {
                 <p>対数項や負べきを含む第 2 の解は、原点で有界ではありません。円板や球の中心を含む領域の物理的な問題では、解が中心で有界であることを要請するので、こうした解は除外されます。ベッセル方程式では第 1 種ベッセル関数 <InlineMath math="J_\nu" /> だけが残り、太鼓の振動の固有関数になります（§1.4）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「フロベニウス法の解法手順」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「ベッセル方程式とベッセル関数」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>大きいほうの指標 <InlineMath math="\rho_1" /> には、常にフロベニウス級数解が存在し、収束半径は係数の展開の収束半径以上である。</li>

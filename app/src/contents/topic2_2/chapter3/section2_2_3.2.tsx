@@ -150,6 +150,11 @@ export default function RemainderEstimation() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「剰余項の評価と精度」の内容を、次にまとめます。続く §3.3 では「マクローリン展開と収束半径」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

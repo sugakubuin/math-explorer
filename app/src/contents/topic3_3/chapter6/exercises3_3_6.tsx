@@ -12,7 +12,7 @@ export default function Exercises3_3_Chapter6() {
                     <p>(1) 全変動 <InlineMath math="V_a^b(f)" /> と有界変動関数</p>
                     <p>(2) 絶対連続関数</p>
                     <ExerciseSolution>
-                        <p>(1) 分割 <InlineMath math="P : a = x_0 < \dots < x_n = b" /> について <InlineMath math="\displaystyle V(f, P) = \sum_{i=1}^n |f(x_i) - f(x_{i-1})|" /> とし、すべての分割についての上限 <InlineMath math="V_a^b(f) = \sup_P V(f, P)" /> を全変動という。<InlineMath math="V_a^b(f) < \infty" /> のとき <InlineMath math="f" /> を有界変動関数という（Definition 6.1-1）。</p>
+                        <p>(1) 分割 <InlineMath math="P : a = x_0 < \dots < x_n = b" /> について <InlineMath math="\displaystyle V(f, P) = \sum_{i=1}^n |f(x_i) - f(x_{i-1})|" /> とし、すべての分割についての上限 <InlineMath math="\displaystyle V_a^b(f) = \sup_P V(f, P)" /> を全変動という。<InlineMath math="V_a^b(f) < \infty" /> のとき <InlineMath math="f" /> を有界変動関数という（Definition 6.1-1）。</p>
                         <p className="mt-4">(2) 任意の <InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="\delta > 0" /> が存在し、<InlineMath math="[a, b]" /> 内の互いに素な有限個の開区間 <InlineMath math="(a_i, b_i)" /> が <InlineMath math="\sum (b_i - a_i) < \delta" /> をみたすならば <InlineMath math="\sum |f(b_i) - f(a_i)| < \varepsilon" /> となるとき、<InlineMath math="f" /> を絶対連続という（Definition 6.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

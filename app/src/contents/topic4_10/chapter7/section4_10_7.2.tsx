@@ -83,7 +83,7 @@ export default function SpecialFeaturesOfThreeManifolds() {
             <p className="leading-relaxed">球面と区別される最も簡単な例を見ます。</p>
 
             <ContentBox type="example" title={<span>Example 7.2-4 (<InlineMath math="S^2 \times S^1" />)</span>}>
-                <p><InlineMath math="S^2 \times S^1" /> は、向き付けられた閉3次元多様体で、<InlineMath math="b_0 = b_3 = 1" />、<InlineMath math="b_1 = b_2 = 1" /> である（4-9 代数的トポロジー の キュネットの公式）。これは、<InlineMath math="S^3" /> と区別される最も簡単な例で、種数 <InlineMath math="1" /> のヘーガード分解 <InlineMath math="S^1 \times D^2 \cup_{\mathrm{id}} S^1 \times D^2" /> をもつ。基本群は <InlineMath math="\mathbb{Z}" /> である。</p>
+                <p><InlineMath math="S^2 \times S^1" /> は、向き付けられた閉3次元多様体で、<InlineMath math="b_0 = b_3 = 1" />、<InlineMath math="b_1 = b_2 = 1" /> である（キュネットの公式、4-9 代数的トポロジー の Theorem 7.4-3）。これは、<InlineMath math="S^3" /> と区別される最も簡単な例で、種数 <InlineMath math="1" /> のヘーガード分解 <InlineMath math="S^1 \times D^2 \cup_{\mathrm{id}} S^1 \times D^2" /> をもつ。基本群は <InlineMath math="\mathbb{Z}" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">手術（Definition 6.1-2）は、3次元では、デーン手術とよばれ、多様体を構成する基本的な方法になります。</p>

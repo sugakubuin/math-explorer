@@ -38,7 +38,7 @@ export default function PadicIntegers() {
 
             <p className="leading-relaxed">同じことが、体上の形式的べき級数環でも成り立ちます。係数の体が、剰余の代表の役割をします。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.3-1 (形式的べき級数環)">
+            <ContentBox type="corollary" title="Corollary 7.3-1 (形式的べき級数環)">
                 <p><InlineMath math="k[[x]]" /> は、<InlineMath math="k[x]" /> の <InlineMath math="(x)" /> 進完備化で、<InlineMath math="x" /> を一意化元とする完備な DVR である。</p>
             </ContentBox>
 

@@ -140,6 +140,11 @@ export default function LagrangeTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ラグランジュの定理」の内容を、次にまとめます。続く §3.3 では「ラグランジュの定理の応用」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>部分群 <InlineMath math="H" /> の左剰余類の個数を指数 <InlineMath math="[G : H]" /> という。</li>

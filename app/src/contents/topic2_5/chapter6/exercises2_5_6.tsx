@@ -102,7 +102,7 @@ export default function Exercises2_5_Chapter6() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="6" number={11}>
-                    <p>距離空間 <InlineMath math="(X, d)" /> は正規空間であることを証明せよ。ただし、<InlineMath math="X" /> の位相は距離から定まる位相とし、閉集合 <InlineMath math="F \neq \emptyset" /> に対して <InlineMath math="d(x, F) = \inf_{a \in F} d(x, a)" /> と定める。（Definition 6.4-1）</p>
+                    <p>距離空間 <InlineMath math="(X, d)" /> は正規空間であることを証明せよ。ただし、<InlineMath math="X" /> の位相は距離から定まる位相とし、閉集合 <InlineMath math="F \neq \emptyset" /> に対して <InlineMath math="\displaystyle d(x, F) = \inf_{a \in F} d(x, a)" /> と定める。（Definition 6.4-1）</p>
                     <ExerciseSolution>
                         <p>準備：(a) <InlineMath math="x \mapsto d(x, F)" /> は連続である。実際、<InlineMath math="a \in F" /> に対し <InlineMath math="d(x, a) \leq d(x, y) + d(y, a)" /> であるから、<InlineMath math="d(x, F) \leq d(x, y) + d(y, F)" /> であり、対称性より <InlineMath math="|d(x, F) - d(y, F)| \leq d(x, y)" /> である。(b) <InlineMath math="F" /> が閉集合で <InlineMath math="x \notin F" /> ならば、<InlineMath math="d(x, F) > 0" /> である。実際、<InlineMath math="X \setminus F" /> は開集合であるから、<InlineMath math="B(x; \varepsilon) \subset X \setminus F" /> となる <InlineMath math="\varepsilon > 0" /> があり、すべての <InlineMath math="a \in F" /> に対して <InlineMath math="d(x, a) \geq \varepsilon" /> となる。</p>
                         <p className="mt-2"><InlineMath math="F_1, F_2" /> を互いに交わらない閉集合とする。どちらかが空集合のときは、<InlineMath math="U = X" />（または <InlineMath math="\emptyset" />）などとして自明に分離できる。以下、<InlineMath math="F_1, F_2" /> を空でないとし、</p>

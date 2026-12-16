@@ -91,7 +91,7 @@ export default function KrullDimension() {
 
             <p className="leading-relaxed">この上界と、変数を 1 つずつ加える具体的な鎖を組み合わせると、多項式環の次元が決まります。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.1-1 (多項式環の次元)">
+            <ContentBox type="corollary" title="Corollary 8.1-1 (多項式環の次元)">
                 <p>体 <InlineMath math="k" /> 上の多項式環について、次が成り立つ。</p>
                 <BlockMath math="\dim k[x_1, \ldots, x_n] = n" />
             </ContentBox>

@@ -33,7 +33,7 @@ export default function CutElimination() {
 
             <p className="leading-relaxed">健全性と合わせると、古典論理のカット除去がすぐに従います。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (LKのカット除去)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (LKのカット除去)">
                 <p>LK で証明できるシーケントは、カットを使わない LK で証明できる。</p>
             </ContentBox>
 
@@ -94,7 +94,7 @@ export default function CutElimination() {
 
             <p className="leading-relaxed">カットがないことから、無矛盾性と直観主義の特徴が読み取れます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-2 (無矛盾性と選言性質)">
+            <ContentBox type="corollary" title="Corollary 6.2-2 (無矛盾性と選言性質)">
                 <p>(1) LK と LJ では、空のシーケント <InlineMath math="\Rightarrow" /> は証明できない。</p>
                 <p className="mt-2">(2) LJ で <InlineMath math="\Rightarrow A \lor B" /> が証明できるならば、<InlineMath math="\Rightarrow A" /> か <InlineMath math="\Rightarrow B" /> が証明できる。</p>
             </ContentBox>

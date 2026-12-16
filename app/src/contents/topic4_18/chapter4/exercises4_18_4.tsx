@@ -20,7 +20,7 @@ export default function Exercises4_18_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="4" number={3}>
-                    <p><InlineMath math="[0,1]" /> に値をとる <InlineMath math="n" /> 変数の関数 <InlineMath math="\max_i x_i" /> と <InlineMath math="\displaystyle \frac1n \sum x_i" /> について、有界差分の定数 <InlineMath math="c_i" /> を求めよ。</p>
+                    <p><InlineMath math="[0,1]" /> に値をとる <InlineMath math="n" /> 変数の関数 <InlineMath math="\displaystyle \max_i x_i" /> と <InlineMath math="\displaystyle \frac1n \sum x_i" /> について、有界差分の定数 <InlineMath math="c_i" /> を求めよ。</p>
                     <ExerciseSolution>
                         <p>最大値は、1つの座標を変えると最大 <InlineMath math="1" /> 変わるので <InlineMath math="c_i = 1" /> である。平均は最大 <InlineMath math="1/n" /> 変わるので <InlineMath math="c_i = 1/n" /> である（Definition 4.4-1）。</p>
                     </ExerciseSolution>
@@ -72,7 +72,7 @@ export default function Exercises4_18_Chapter4() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="4" number={9}>
-                    <p>非負の劣マルチンゲール <InlineMath math="(M_k)" /> が <InlineMath math="E[M_n^2] < \infty" /> を満たすとする。<InlineMath math="M^* = \max_{k \leq n} M_k" /> について <InlineMath math="E[(M^*)^2] \leq 4 E[M_n^2]" /> を示せ。</p>
+                    <p>非負の劣マルチンゲール <InlineMath math="(M_k)" /> が <InlineMath math="E[M_n^2] < \infty" /> を満たすとする。<InlineMath math="\displaystyle M^* = \max_{k \leq n} M_k" /> について <InlineMath math="E[(M^*)^2] \leq 4 E[M_n^2]" /> を示せ。</p>
                     <ExerciseSolution>
                         <p>ドゥーブの不等式の証明より、<InlineMath math="x > 0" /> で <InlineMath math="x P(M^* \geq x) \leq E[M_n ; M^* \geq x]" /> が成り立つ（Theorem 4.3-2 の Proof）。凸性より各 <InlineMath math="M_k" /> は2乗可積分で、<InlineMath math="E[(M^*)^2]" /> は有限である。裾の公式とフビニの定理より</p>
                         <BlockMath math="\begin{aligned} E[(M^*)^2] &= \int_0^{\infty} 2x P(M^* \geq x) \, dx \\ &\leq 2 E[M_n M^*] \end{aligned}" />

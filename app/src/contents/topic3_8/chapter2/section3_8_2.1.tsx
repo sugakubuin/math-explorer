@@ -95,6 +95,11 @@ export default function FixedPointSet() {
                 <p>関数 <InlineMath math="\chi(g) = |X^g|" /> は、置換表現 <InlineMath math="\rho : G \to S_X" /> を置換行列の表現とみたときの行列のトレース（対角成分の和）に等しくなります。置換行列の対角成分は、点が固定されるところだけ 1 になるからです。Proposition 2.1-1 は、この関数が共役類の上で一定であること（類関数であること）を述べています。表現のトレースを並べたものを<b>指標</b>といい、群の表現を調べる最も強力な道具です。指標の理論は表現論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「不動点集合」を学びました。大切な点を次に整理します。続く §2.2 では「バーンサイドの補題」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>元 <InlineMath math="g" /> が固定する点全体 <InlineMath math="X^g" /> を不動点集合という。</li>

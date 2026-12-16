@@ -160,6 +160,11 @@ export default function FermatsLittleTheoremStatementAndProof() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「定理の主張と証明」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「ウィルソンの定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>素数 <InlineMath math="p" /> と <InlineMath math="p \nmid a" /> について <InlineMath math="a^{p-1} \equiv 1 \pmod{p}" />、すべての <InlineMath math="a" /> について <InlineMath math="a^p \equiv a \pmod{p}" /> が成り立つ（フェルマーの小定理、Theorem 5.1-1）。</li>

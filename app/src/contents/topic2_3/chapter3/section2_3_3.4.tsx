@@ -44,7 +44,7 @@ export default function Section2_3_3_4() {
             <p className="leading-relaxed">有界でない場合も見ます。</p>
 
             <ContentBox type="example" title="Example 3.4-2 (有界でない数列)">
-                <p><InlineMath math="a_n = n(1 + (-1)^n)" />（偶数 <InlineMath math="n" /> で <InlineMath math="2n" />、奇数 <InlineMath math="n" /> で <InlineMath math="0" />）は上に有界でない。有界でない場合には、<InlineMath math="\sup_{n \ge k} a_n = \infty" /> であるから <InlineMath math="\limsup a_n = \infty" /> と約束する（同様に下に有界でないときは <InlineMath math="\liminf a_n = -\infty" />）。この数列では、すべての <InlineMath math="k" /> で <InlineMath math="\inf_{n \ge k} a_n = 0" /> であるから <InlineMath math="\liminf a_n = 0" /> となる。</p>
+                <p><InlineMath math="a_n = n(1 + (-1)^n)" />（偶数 <InlineMath math="n" /> で <InlineMath math="2n" />、奇数 <InlineMath math="n" /> で <InlineMath math="0" />）は上に有界でない。有界でない場合には、<InlineMath math="\displaystyle \sup_{n \ge k} a_n = \infty" /> であるから <InlineMath math="\limsup a_n = \infty" /> と約束する（同様に下に有界でないときは <InlineMath math="\liminf a_n = -\infty" />）。この数列では、すべての <InlineMath math="k" /> で <InlineMath math="\displaystyle \inf_{n \ge k} a_n = 0" /> であるから <InlineMath math="\liminf a_n = 0" /> となる。</p>
             </ContentBox>
 
             <p>
@@ -70,7 +70,7 @@ export default function Section2_3_3_4() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) 任意の <InlineMath math="k" /> について <InlineMath math="m_k \le a_k \le M_k" /> であるから <InlineMath math="m_k \le M_k" /> であり、極限をとって <InlineMath math="\liminf a_n \le \limsup a_n" /> を得る。</p>
-                <p className="mt-2">(2) <InlineMath math="\sup_{n \ge k}(-a_n) = -\inf_{n \ge k} a_n" /> であるから、<InlineMath math="k \to \infty" /> の極限をとれば <InlineMath math="\limsup(-a_n) = -\liminf a_n" /> となる。<InlineMath math="a_n" /> を <InlineMath math="-a_n" /> に置き換えて整理すれば (2) が従う。</p>
+                <p className="mt-2">(2) <InlineMath math="\displaystyle \sup_{n \ge k}(-a_n) = -\inf_{n \ge k} a_n" /> であるから、<InlineMath math="k \to \infty" /> の極限をとれば <InlineMath math="\limsup(-a_n) = -\liminf a_n" /> となる。<InlineMath math="a_n" /> を <InlineMath math="-a_n" /> に置き換えて整理すれば (2) が従う。</p>
                 <p className="mt-2">(3) 任意の <InlineMath math="n \ge k" /> について</p>
                 <BlockMath math="a_n + b_n \le \sup_{j \ge k} a_j + \sup_{j \ge k} b_j" />
                 <p className="mt-2">であるから、</p>
@@ -80,6 +80,10 @@ export default function Section2_3_3_4() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 3.4-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 3.4-3 (不等号が真に成り立つ例)">
                 <p><InlineMath math="a_n = (-1)^n" />、<InlineMath math="b_n = -(-1)^n" /> とすると、<InlineMath math="\limsup a_n = \limsup b_n = 1" /> である。一方 <InlineMath math="a_n + b_n = 0" /> であるから</p>
@@ -156,8 +160,12 @@ export default function Section2_3_3_4() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 3.4-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 3.4-4 (集積点との対応)">
-                <p><InlineMath math="a_n = \sin(n\pi/2)" /> は、すべての <InlineMath math="k" /> について <InlineMath math="\sup_{n \ge k} a_n = 1" />、<InlineMath math="\inf_{n \ge k} a_n = -1" /> であるから、<InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> である。これは Example 3.2-2 で求めた集積点 <InlineMath math="-1, 0, 1" /> のうち最大のものと最小のものに一致する。</p>
+                <p><InlineMath math="a_n = \sin(n\pi/2)" /> は、すべての <InlineMath math="k" /> について <InlineMath math="\displaystyle \sup_{n \ge k} a_n = 1" />、<InlineMath math="\displaystyle \inf_{n \ge k} a_n = -1" /> であるから、<InlineMath math="\limsup a_n = 1" />、<InlineMath math="\liminf a_n = -1" /> である。これは Example 3.2-2 で求めた集積点 <InlineMath math="-1, 0, 1" /> のうち最大のものと最小のものに一致する。</p>
             </ContentBox>
 
             <p>
@@ -167,6 +175,11 @@ export default function Section2_3_3_4() {
             <ContentBox type="remark" title="上極限の応用">
                 <p>上極限・下極限は、数列が収束するかどうかにかかわらず、有界な数列に対して常に定まる量です。この性質は、べき級数の収束半径を与えるコーシー＝アダマールの公式（8.2 節）や、フーリエ解析 における級数の挙動の評価で活躍します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「上極限・下極限」を学びました。大切な点を次に整理します。続く §3.5 では「無限級数の収束と絶対収束」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.4 のまとめ">

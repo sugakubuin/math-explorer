@@ -223,6 +223,11 @@ export default function CylindricalCoordinates() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「円柱座標系」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「極座標系（球座標）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>円柱座標 <InlineMath math="(r, \theta, z)" /> のラメ係数は <InlineMath math="1, r, 1" /> であり、体積要素は <InlineMath math="r\,dr\,d\theta\,dz" /> である。</li>

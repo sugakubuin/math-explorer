@@ -30,7 +30,7 @@ export default function ExamplesOfCompleteMetricSpaces() {
                 <p className="mt-2">(Step 2: 一般の <InlineMath math="n" />) <InlineMath math="\mathbb{R}^n" /> のコーシー列 <InlineMath math="\{\mathbf{x}_k\}" />、<InlineMath math="\mathbf{x}_k = (x_{k,1}, \dots, x_{k,n})" /> をとる。各成分について</p>
                 <BlockMath math="|x_{k,i} - x_{m,i}| \leq \sqrt{\sum_{j=1}^{n} (x_{k,j} - x_{m,j})^2} = d(\mathbf{x}_k, \mathbf{x}_m)" />
                 <p className="mt-2">が成り立つから、各成分の列 <InlineMath math="\{x_{k,i}\}_{k}" /> は <InlineMath math="\mathbb{R}" /> のコーシー列であり、Step 1 より <InlineMath math="\displaystyle a_i = \lim_{k \to \infty} x_{k,i}" /> が存在する。<InlineMath math="\mathbf{a} = (a_1, \dots, a_n)" /> とおく。</p>
-                <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとる。各 <InlineMath math="i" /> について、<InlineMath math="k > N_i" /> ならば <InlineMath math="|x_{k,i} - a_i| < \varepsilon/\sqrt{n}" /> となる <InlineMath math="N_i" /> がある。<InlineMath math="N = \max_i N_i" /> とすると、<InlineMath math="k > N" /> のとき</p>
+                <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとる。各 <InlineMath math="i" /> について、<InlineMath math="k > N_i" /> ならば <InlineMath math="|x_{k,i} - a_i| < \varepsilon/\sqrt{n}" /> となる <InlineMath math="N_i" /> がある。<InlineMath math="\displaystyle N = \max_i N_i" /> とすると、<InlineMath math="k > N" /> のとき</p>
                 <BlockMath math="d(\mathbf{x}_k, \mathbf{a})^2 = \sum_{i=1}^{n} (x_{k,i} - a_i)^2 < n \cdot \frac{\varepsilon^2}{n} = \varepsilon^2" />
                 <p className="mt-2">となる。よって <InlineMath math="\mathbf{x}_k \to \mathbf{a}" /> であり、<InlineMath math="\mathbb{R}^n" /> は完備である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -58,7 +58,7 @@ export default function ExamplesOfCompleteMetricSpaces() {
                 <p className="mt-2">各 <InlineMath math="x \in [a, b]" /> について、<InlineMath math="|f_n(x) - f_m(x)| \leq d_\infty(f_n, f_m)" /> であるから、<InlineMath math="\{f_n(x)\}" /> は <InlineMath math="\mathbb{R}" /> のコーシー列であり、Theorem 10.2-1 より収束する。その極限を <InlineMath math="f(x)" /> と定める。</p>
                 <p className="mt-2"><InlineMath math="\varepsilon > 0" /> を任意にとり、<InlineMath math="n, m > N" /> ならば <InlineMath math="d_\infty(f_n, f_m) < \varepsilon" /> となる <InlineMath math="N" /> をとる。各 <InlineMath math="x" /> について</p>
                 <BlockMath math="|f_n(x) - f_m(x)| < \varepsilon \quad (n, m > N)" />
-                <p className="mt-2">であるから、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon" /> <InlineMath math="(n > N)" /> を得る。<InlineMath math="x" /> は任意なので、<InlineMath math="n > N" /> ならば <InlineMath math="\sup_x |f_n(x) - f(x)| \leq \varepsilon" /> である。すなわち <InlineMath math="f_n" /> は <InlineMath math="f" /> に一様収束する。</p>
+                <p className="mt-2">であるから、<InlineMath math="m \to \infty" /> とすると <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon" /> <InlineMath math="(n > N)" /> を得る。<InlineMath math="x" /> は任意なので、<InlineMath math="n > N" /> ならば <InlineMath math="\displaystyle \sup_x |f_n(x) - f(x)| \leq \varepsilon" /> である。すなわち <InlineMath math="f_n" /> は <InlineMath math="f" /> に一様収束する。</p>
                 <p className="mt-2"><InlineMath math="f" /> が連続であることを示す。<InlineMath math="x_0 \in [a, b]" /> と <InlineMath math="\varepsilon > 0" /> をとる。上の結果より、すべての <InlineMath math="x" /> について <InlineMath math="|f_n(x) - f(x)| \leq \varepsilon/3" /> となる <InlineMath math="n" /> がある。<InlineMath math="f_n" /> は連続なので、<InlineMath math="|x - x_0| < \delta" /> ならば <InlineMath math="|f_n(x) - f_n(x_0)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
                 <BlockMath math="\begin{aligned} |f(x) - f(x_0)| &\leq |f(x) - f_n(x)| \\ &\quad + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">となるから、<InlineMath math="f" /> は <InlineMath math="x_0" /> で連続である。よって <InlineMath math="f \in C[a, b]" /> であり、<InlineMath math="d_\infty(f_n, f) \leq \varepsilon" /> <InlineMath math="(n > N)" /> より <InlineMath math="f_n \to f" /> である。</p>
@@ -112,6 +112,11 @@ export default function ExamplesOfCompleteMetricSpaces() {
                 <p>ベクトル空間 <InlineMath math="V" /> に、距離 <InlineMath math="d(x, y) = \|x - y\|" /> を定める <b>ノルム</b> <InlineMath math="\|\cdot\|" /> が与えられたものを <b>ノルム空間（normed space）</b> といいます。<InlineMath math="\mathbb{R}^n" /> のユークリッドノルム、<InlineMath math="C[a, b]" /> の一様ノルム <InlineMath math="\|f\|_\infty = \max |f|" /> はその例です。</p>
                 <p className="mt-2">完備なノルム空間を <b>バナッハ空間（Banach space）</b>、完備な内積空間（内積から定まるノルムに関するもの）を <b>ヒルベルト空間（Hilbert space）</b> といいます。<InlineMath math="\mathbb{R}^n" /> と <InlineMath math="\ell^2" /> はヒルベルト空間、<InlineMath math="C[a, b]" /> はバナッハ空間です。これらは現代解析学の主役であり、距離空間における完備性の議論がその土台となっています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「完備な距離空間の例」について見てきました。最後に、要点をまとめておきます。次の §10.3 では「完備化の構成」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§10.2 のまとめ">

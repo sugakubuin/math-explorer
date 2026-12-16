@@ -162,6 +162,11 @@ export default function FirstIsomorphismTheorem() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「群の準同型定理（第一同型定理）」を学びました。大切な点を次に整理します。続く §6.2 では「第二同型定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第一同型定理：準同型 <InlineMath math="f : G \to G'" /> について <InlineMath math="G/\mathrm{Ker}\, f \cong \mathrm{Im}\, f" /> であり、同型写像は <InlineMath math="a\,\mathrm{Ker}\, f \mapsto f(a)" /> で与えられる。</li>

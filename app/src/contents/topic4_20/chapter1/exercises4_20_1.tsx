@@ -13,9 +13,9 @@ export default function Exercises4_20_Chapter1() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="1" number={2}>
-                    <p><InlineMath math="X_1, \dots, X_n" /> を <InlineMath math="N(\mu, \sigma^2)" />（<InlineMath math="\mu, \sigma^2" /> は未知）からの無作為標本とする。<InlineMath math="\bar{X}" />、<InlineMath math="\bar{X} - \mu" />、<InlineMath math="\max_i X_i" />、<InlineMath math="\bar{X}/S" /> のうち、統計量はどれか。理由も述べよ。</p>
+                    <p><InlineMath math="X_1, \dots, X_n" /> を <InlineMath math="N(\mu, \sigma^2)" />（<InlineMath math="\mu, \sigma^2" /> は未知）からの無作為標本とする。<InlineMath math="\bar{X}" />、<InlineMath math="\bar{X} - \mu" />、<InlineMath math="\displaystyle \max_i X_i" />、<InlineMath math="\bar{X}/S" /> のうち、統計量はどれか。理由も述べよ。</p>
                     <ExerciseSolution>
-                        <p>統計量は、未知のパラメータに依存しない標本の関数である。<InlineMath math="\bar{X}" />、<InlineMath math="\max_i X_i" />、<InlineMath math="\bar{X}/S" /> は観測値だけから計算できるので統計量である。<InlineMath math="\bar{X} - \mu" /> は未知の <InlineMath math="\mu" /> を含むので統計量ではない。</p>
+                        <p>統計量は、未知のパラメータに依存しない標本の関数である。<InlineMath math="\bar{X}" />、<InlineMath math="\displaystyle \max_i X_i" />、<InlineMath math="\bar{X}/S" /> は観測値だけから計算できるので統計量である。<InlineMath math="\bar{X} - \mu" /> は未知の <InlineMath math="\mu" /> を含むので統計量ではない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="1" number={3}>

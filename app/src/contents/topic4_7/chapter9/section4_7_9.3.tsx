@@ -19,7 +19,7 @@ export default function IndexTheoremStatement() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\lambda \ge 0" /> に対し、<InlineMath math="E_\lambda = \ker(P^*P - \lambda)" />、<InlineMath math="F_\lambda = \ker(PP^* - \lambda)" /> とおく。<InlineMath math="\lambda > 0" /> のとき、<InlineMath math="P : E_\lambda \to F_\lambda" /> は、<InlineMath math="PP^*(Ps) = P(P^*Ps) = \lambda Ps" /> により、<InlineMath math="F_\lambda" /> に入り、<InlineMath math="P^*/\lambda : F_\lambda \to E_\lambda" /> が逆写像なので、同型である。したがって、<InlineMath math="\dim E_\lambda = \dim F_\lambda" /> である。<InlineMath math="\lambda = 0" /> では、<InlineMath math="E_0 = \ker P^*P = \ker P" /> （<InlineMath math="\langle P^*Ps,s\rangle = \|Ps\|^2" /> による）で、<InlineMath math="F_0 = \ker P^*" /> である。よって、次を得る。</p>
-                <BlockMath math="\mathrm{Tr}(e^{-tP^*P}) - \mathrm{Tr}(e^{-tPP^*}) = \sum_{\lambda>0}e^{-t\lambda}(\dim E_\lambda - \dim F_\lambda) + (\dim E_0 - \dim F_0)" />
+                <BlockMath math="\begin{aligned} &\mathrm{Tr}(e^{-tP^*P}) - \mathrm{Tr}(e^{-tPP^*}) \\ &\quad = \sum_{\lambda>0}e^{-t\lambda}(\dim E_\lambda - \dim F_\lambda) \\ &\qquad + (\dim E_0 - \dim F_0) \end{aligned}" />
                 <p>右辺の第1項は <InlineMath math="0" /> で、第2項が <InlineMath math="\mathrm{ind}(P)" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -165,6 +165,11 @@ export default function PairingAndContractionIntro() {
                 <p><InlineMath math="\mathbb{R}^n" /> の標準内積では <InlineMath math="g_{ij} = \delta_{ij}" /> なので、<InlineMath math="v^\flat" /> の成分は <InlineMath math="v" /> の成分と同じです。つまり <InlineMath math="\flat" /> は列ベクトル <InlineMath math="v" /> を行ベクトル <InlineMath math="v^{\mathsf{T}}" /> に移す転置にほかならず、「ベクトルと線形形式を区別しなくてよい」と感じられるのは、標準内積と正規直交基底を暗黙に使っているからです。特殊相対性理論のミンコフスキー計量 <InlineMath math="\eta = \mathrm{diag}(-1, 1, 1, 1)" /> は Example 2.4-5 と同じく非退化だが内積ではない形式で、物理学では <InlineMath math="g_{\mu\nu}" /> と <InlineMath math="g^{\mu\nu}" /> を使った添字の上げ下げが日常的に行われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「内積と縮約（導入）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「テンソル代数」を学びます。
+            </p>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>自然なペアリング <InlineMath math="\langle \varphi, v \rangle = \varphi(v)" /> は基底によらない双線形形式で、成分では <InlineMath math="\displaystyle \sum_i \varphi_i v^i" />。</li>

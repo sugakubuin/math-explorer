@@ -49,7 +49,7 @@ export default function VaradhanLemma() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>閉集合 <InlineMath math="C" /> に対して、Theorem 5.3-1 の上界の証明を <InlineMath math="C" /> の上だけで行うと、分子の上極限は <InlineMath math="\sup_C (F - I)" /> 以下になる。開集合 <InlineMath math="G" /> の下界は、<InlineMath math="x \in G" /> の近傍を <InlineMath math="G" /> の中にとれば同じである。分母の極限を引けば結論を得る。<InlineMath math="F" /> は有界連続なので、<InlineMath math="I_F" /> の下位集合はコンパクトである。</p>
+                <p>閉集合 <InlineMath math="C" /> に対して、Theorem 5.3-1 の上界の証明を <InlineMath math="C" /> の上だけで行うと、分子の上極限は <InlineMath math="\displaystyle \sup_C (F - I)" /> 以下になる。開集合 <InlineMath math="G" /> の下界は、<InlineMath math="x \in G" /> の近傍を <InlineMath math="G" /> の中にとれば同じである。分母の極限を引けば結論を得る。<InlineMath math="F" /> は有界連続なので、<InlineMath math="I_F" /> の下位集合はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

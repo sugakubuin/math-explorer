@@ -41,7 +41,7 @@ export default function PartitionsAndDarbouxSums() {
             </ContentBox>
 
             <p>
-                分割の荒さを測る指標として、小区間の幅の最大値 <InlineMath math="|\Delta| = \max_i \Delta x_i" /> を分割の「大きさ（メッシュ）」と呼び、積分を考える際は <InlineMath math="|\Delta| \to 0" /> となる極限を考えます。
+                分割の荒さを測る指標として、小区間の幅の最大値 <InlineMath math="\displaystyle |\Delta| = \max_i \Delta x_i" /> を分割の「大きさ（メッシュ）」と呼び、積分を考える際は <InlineMath math="|\Delta| \to 0" /> となる極限を考えます。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -158,6 +158,10 @@ export default function PartitionsAndDarbouxSums() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 9.1-2 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title={<span>Example 9.1-4 (<InlineMath math="x^2" /> のダルブー和)</span>}>
                 <p><InlineMath math="f(x) = x^2" /> を <InlineMath math="[0, 1]" /> の <InlineMath math="n" /> 等分割で考えると、<InlineMath math="M_i = (i/n)^2" />、<InlineMath math="m_i = ((i - 1)/n)^2" /> であるから、</p>
                 <BlockMath math="\begin{aligned} U(f, \Delta_n) &= \frac{1}{n^3}\sum_{i=1}^{n}i^2 \\ &= \frac{(n + 1)(2n + 1)}{6n^2}, \\ L(f, \Delta_n) &= \frac{1}{n^3}\sum_{i=1}^{n}(i - 1)^2 \\ &= \frac{(n - 1)(2n - 1)}{6n^2} \end{aligned}" />
@@ -171,6 +175,11 @@ export default function PartitionsAndDarbouxSums() {
             <ContentBox type="remark" title="分割の細分と上和・下和">
                 <p>分割を細分すると、上和は減少し、下和は増加します。したがって、分割を細かくするほど、上和と下和の間に挟まれた区間が狭まります。リーマン可積分性は、この区間がいくらでも小さくなるかどうかとして表されます（§9.2）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「分割・上和・下和の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §9.2 では「リーマン可積分性の定義と条件」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

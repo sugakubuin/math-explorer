@@ -58,14 +58,18 @@ export default function UniformConvergence() {
                 </p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                本筋に戻り、次の命題を述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 7.2-1 (一様収束の言い換えと各点収束との関係)">
                 <p>区間 <InlineMath math="I" /> 上の関数列 <InlineMath math="\{f_n\}" /> と関数 <InlineMath math="f" /> について、次が成り立つ。</p>
-                <p className="mt-2">(1) <InlineMath math="f_n" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束することは、<InlineMath math="\sup_{x \in I}|f_n(x) - f(x)| \to 0" /> (<InlineMath math="n \to \infty" />) と同値である。</p>
+                <p className="mt-2">(1) <InlineMath math="f_n" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束することは、<InlineMath math="\displaystyle \sup_{x \in I}|f_n(x) - f(x)| \to 0" /> (<InlineMath math="n \to \infty" />) と同値である。</p>
                 <p className="mt-2">(2) <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するならば、<InlineMath math="f_n" /> は <InlineMath math="f" /> に各点収束する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するとする。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならばすべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> となる。したがって <InlineMath math="n \ge N" /> のとき <InlineMath math="\sup_{x \in I}|f_n(x) - f(x)| \le \varepsilon" /> であり、上限は <InlineMath math="0" /> に収束する。逆に上限が <InlineMath math="0" /> に収束するとする。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならば <InlineMath math="\sup_{x \in I}|f_n(x) - f(x)| < \varepsilon" /> となる。このとき、すべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> である。</p>
+                <p>(1) <InlineMath math="f_n" /> が <InlineMath math="f" /> に一様収束するとする。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならばすべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> となる。したがって <InlineMath math="n \ge N" /> のとき <InlineMath math="\displaystyle \sup_{x \in I}|f_n(x) - f(x)| \le \varepsilon" /> であり、上限は <InlineMath math="0" /> に収束する。逆に上限が <InlineMath math="0" /> に収束するとする。<InlineMath math="\varepsilon > 0" /> に対して <InlineMath math="N" /> が存在し、<InlineMath math="n \ge N" /> ならば <InlineMath math="\displaystyle \sup_{x \in I}|f_n(x) - f(x)| < \varepsilon" /> となる。このとき、すべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> である。</p>
                 <p className="mt-2">(2) 点 <InlineMath math="x_0 \in I" /> をとると、</p>
                 <BlockMath math="|f_n(x_0) - f(x_0)| \le \sup_{x \in I}|f_n(x) - f(x)| \to 0" />
                 <p className="mt-2">であるから、<InlineMath math="f_n(x_0) \to f(x_0)" /> である。</p>
@@ -108,7 +112,7 @@ export default function UniformConvergence() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.2-3 (一様収束する区間としない区間)">
-                <p><InlineMath math="f_n(x) = x^n" /> は <InlineMath math="[0, 1)" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\sup_{0 \le x < 1}x^n = 1" />（<InlineMath math="x \to 1" /> で <InlineMath math="x^n \to 1" />）であるから一様収束しない。一方、<InlineMath math="0 < a < 1" /> のとき <InlineMath math="[0, a]" /> 上では <InlineMath math="\sup_{0 \le x \le a}x^n = a^n \to 0" /> であるから、<InlineMath math="0" /> に一様収束する。このように、一様収束するかどうかは区間の取り方に依存する。</p>
+                <p><InlineMath math="f_n(x) = x^n" /> は <InlineMath math="[0, 1)" /> 上で <InlineMath math="0" /> に各点収束するが、<InlineMath math="\displaystyle \sup_{0 \le x < 1}x^n = 1" />（<InlineMath math="x \to 1" /> で <InlineMath math="x^n \to 1" />）であるから一様収束しない。一方、<InlineMath math="0 < a < 1" /> のとき <InlineMath math="[0, a]" /> 上では <InlineMath math="\displaystyle \sup_{0 \le x \le a}x^n = a^n \to 0" /> であるから、<InlineMath math="0" /> に一様収束する。このように、一様収束するかどうかは区間の取り方に依存する。</p>
             </ContentBox>
 
             <p>
@@ -152,19 +156,28 @@ export default function UniformConvergence() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 7.2-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 7.2-5 (一様コーシー列の確認)">
                 <BlockMath math="f_n(x) = \sum_{k=1}^{n}\frac{\sin(kx)}{k^3}" />
                 <p>について、<InlineMath math="m > n" /> のとき</p>
                 <BlockMath math="\begin{aligned} |f_m(x) - f_n(x)| &\le \sum_{k=n+1}^{m}\frac{1}{k^3} \\ &\le \sum_{k=n+1}^{\infty}\frac{1}{k^3} \le \int_n^{\infty}\frac{dt}{t^3} = \frac{1}{2n^2} \end{aligned}" />
                 <p className="mt-2">がすべての <InlineMath math="x \in \mathbb{R}" /> で成り立つ。右辺は <InlineMath math="0" /> に収束するので、<InlineMath math="\{f_n\}" /> は <InlineMath math="\mathbb{R}" /> 上で一様コーシー列であり、一様収束する。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「一様収束の定義と各点収束との比較」の内容を、次にまとめます。続く §7.3 では「一様収束と連続性・積分の保存」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>一様収束とは、区間内のどんな点に対しても「共通の番号 <InlineMath math="N" />」から先で誤差が <InlineMath math="\varepsilon" /> 未満で抑え込まれるという強力な収束である。</li>
                     <li>量化子で言えば、<InlineMath math="\forall x" /> と <InlineMath math="\exists N" /> の順序が各点収束と入れ替わっている（大域的な性質）。</li>
                     <li><InlineMath math="f_n(x) = x^n" /> のように、収束の遅い部分がはみ出し続ける関数列は、各点収束するが一様収束しない。</li>
-                    <li>一様収束は <InlineMath math="\sup_x |f_n(x) - f(x)| \to 0" /> と言い換えられ、極限関数を知らなくても一様コーシー条件で判定できる (Proposition 7.2-1, Theorem 7.2-1)。</li>
+                    <li>一様収束は <InlineMath math="\displaystyle \sup_x |f_n(x) - f(x)| \to 0" /> と言い換えられ、極限関数を知らなくても一様コーシー条件で判定できる (Proposition 7.2-1, Theorem 7.2-1)。</li>
                 </ul>
             </ContentBox>
         </section>

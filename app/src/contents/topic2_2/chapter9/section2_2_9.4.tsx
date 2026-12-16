@@ -21,7 +21,7 @@ export default function Section2_2_9_4() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="J = J_{\boldsymbol{f}}(\boldsymbol{u})" /> とおき、<InlineMath math="\boldsymbol{\rho}(\boldsymbol{z}) = \boldsymbol{f}(\boldsymbol{u} + \boldsymbol{z}) - \boldsymbol{f}(\boldsymbol{u}) - J\boldsymbol{z}" /> とする。<InlineMath math="\omega(\varepsilon) = \sup_{\|\boldsymbol{z}\| \le \sqrt{n}\varepsilon}\|J_{\boldsymbol{f}}(\boldsymbol{u} + \boldsymbol{z}) - J\|" /> とおくと、<InlineMath math="J_{\boldsymbol{f}}" /> の連続性より <InlineMath math="\omega(\varepsilon) \to 0" />（<InlineMath math="\varepsilon \to 0" />）である。<InlineMath math="Q_\varepsilon - \boldsymbol{u} = [0,\varepsilon]^n" /> は凸で、その点は <InlineMath math="\|\boldsymbol{z}\| \le \sqrt{n}\varepsilon" /> をみたすので、平均値の不等式より、<InlineMath math="\boldsymbol{z}, \boldsymbol{z}' \in [0,\varepsilon]^n" /> に対して</p>
+                <p><InlineMath math="J = J_{\boldsymbol{f}}(\boldsymbol{u})" /> とおき、<InlineMath math="\boldsymbol{\rho}(\boldsymbol{z}) = \boldsymbol{f}(\boldsymbol{u} + \boldsymbol{z}) - \boldsymbol{f}(\boldsymbol{u}) - J\boldsymbol{z}" /> とする。<InlineMath math="\displaystyle \omega(\varepsilon) = \sup_{\|\boldsymbol{z}\| \le \sqrt{n}\varepsilon}\|J_{\boldsymbol{f}}(\boldsymbol{u} + \boldsymbol{z}) - J\|" /> とおくと、<InlineMath math="J_{\boldsymbol{f}}" /> の連続性より <InlineMath math="\omega(\varepsilon) \to 0" />（<InlineMath math="\varepsilon \to 0" />）である。<InlineMath math="Q_\varepsilon - \boldsymbol{u} = [0,\varepsilon]^n" /> は凸で、その点は <InlineMath math="\|\boldsymbol{z}\| \le \sqrt{n}\varepsilon" /> をみたすので、平均値の不等式より、<InlineMath math="\boldsymbol{z}, \boldsymbol{z}' \in [0,\varepsilon]^n" /> に対して</p>
                 <BlockMath math="\begin{aligned} \|\boldsymbol{\rho}(\boldsymbol{z}) - \boldsymbol{\rho}(\boldsymbol{z}')\| &\le \omega(\varepsilon)\|\boldsymbol{z} - \boldsymbol{z}'\|, \\ \|\boldsymbol{\rho}(\boldsymbol{z})\| &\le \omega(\varepsilon)\sqrt{n}\,\varepsilon \end{aligned}" />
                 <p className="mt-2">が成り立つ。<InlineMath math="\gamma = \sqrt{n}\,\|J^{-1}\|\,\omega(\varepsilon)" /> とおくと、<InlineMath math="\gamma \to 0" /> であり、<InlineMath math="\|J^{-1}\boldsymbol{\rho}(\boldsymbol{z})\| \le \gamma\varepsilon" /> である。以下 <InlineMath math="\varepsilon" /> は十分小さく、<InlineMath math="\|J^{-1}\|\omega(\varepsilon) < 1" /> かつ <InlineMath math="\gamma < \dfrac{1}{2}" /> であるとする。</p>
                 <p className="mt-2"><InlineMath math="\boldsymbol{f}(\boldsymbol{u} + \boldsymbol{z}) = \boldsymbol{f}(\boldsymbol{u}) + J\big(\boldsymbol{z} + J^{-1}\boldsymbol{\rho}(\boldsymbol{z})\big)" /> であるから、<InlineMath math="\boldsymbol{g}(\boldsymbol{z}) = \boldsymbol{z} + J^{-1}\boldsymbol{\rho}(\boldsymbol{z})" /> とおくと <InlineMath math="\boldsymbol{f}(Q_\varepsilon) = \boldsymbol{f}(\boldsymbol{u}) + J\big(\boldsymbol{g}([0,\varepsilon]^n)\big)" /> と書ける。</p>
@@ -106,6 +106,11 @@ export default function Section2_2_9_4() {
             <ContentBox type="remark" title="変数変換公式との関係">
                 <p>面積素・体積素の変換則は、重積分の変数変換公式（Theorem 10.4-1）の核心です。変数変換公式では、この局所的な拡大率 <InlineMath math="|\det J_{\boldsymbol{f}}|" /> を小さな立方体にわたって足し合わせることで、積分 <InlineMath math="\displaystyle \int_{\boldsymbol{f}(U)} g\,d\boldsymbol{x} = \int_U g(\boldsymbol{f}(\boldsymbol{u}))\,|\det J_{\boldsymbol{f}}(\boldsymbol{u})|\,d\boldsymbol{u}" /> が得られます。微分形式の言葉（微分幾何）では、<InlineMath math="dx^1 \wedge \cdots \wedge dx^n" /> の変換則として定式化されます。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「座標変換への応用」の内容を、次にまとめます。次の第10章では「重積分」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

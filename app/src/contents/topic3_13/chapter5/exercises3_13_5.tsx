@@ -43,7 +43,7 @@ export default function Exercises3_13_Chapter5() {
                     <p>種数 2 の向き付け可能な閉曲面 <InlineMath math="\Sigma_2" /> と、向き付け不可能な閉曲面 <InlineMath math="N_3" /> の基本群の表示と、アーベル化を求めよ。</p>
                     <ExerciseSolution>
                         <p>Theorem 5.3-1 により、</p>
-                        <BlockMath math="\begin{aligned} \pi_1(\Sigma_2) &\cong \langle a_1, b_1, a_2, b_2 \mid [a_1, b_1][a_2, b_2] \rangle, \ \pi_1(N_3) &\cong \langle a_1, a_2, a_3 \mid a_1^2 a_2^2 a_3^2 \rangle \end{aligned}" />
+                        <BlockMath math="\begin{aligned} \pi_1(\Sigma_2) &\cong \langle a_1, b_1, a_2, b_2 \mid [a_1, b_1][a_2, b_2] \rangle, \\ \pi_1(N_3) &\cong \langle a_1, a_2, a_3 \mid a_1^2 a_2^2 a_3^2 \rangle \end{aligned}" />
                         <p>である。<InlineMath math="\Sigma_2" /> の関係式は、各生成元の指数の和が <InlineMath math="0" /> であるから、アーベル化は <InlineMath math="\mathbb{Z}^4" /> である。<InlineMath math="N_3" /> の関係式の指数の和は <InlineMath math="(2, 2, 2)" /> で、<InlineMath math="\mathbb{Z}^3/\langle (2, 2, 2) \rangle \cong \mathbb{Z}^2 \oplus \mathbb{Z}/2\mathbb{Z}" /> である（Theorem 5.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>

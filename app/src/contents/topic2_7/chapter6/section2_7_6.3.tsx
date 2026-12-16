@@ -120,13 +120,18 @@ export default function EulersTheorem() {
             </ContentBox>
 
             <p>
-                この系は <InlineMath math="n" /> が二つの素数の積でなくても使えますが、<InlineMath math="\gcd(M, n) = 1" /> という仮定が必要です。§5.3 の Theorem 5.3-1 は、<InlineMath math="n = pq" /> に限る代わりにこの仮定なしで成り立つことを示していました。オイラーの定理の背後には、より一般的な原理が潜んでいます。
+                この系は <InlineMath math="n" /> が二つの素数の積でなくても使えますが、<InlineMath math="\gcd(M, n) = 1" /> という仮定が必要です。Theorem 5.3-1 は、<InlineMath math="n = pq" /> に限る代わりにこの仮定なしで成り立つことを示していました。オイラーの定理の背後には、より一般的な原理が潜んでいます。
             </p>
 
             <ContentBox type="remark" title="オイラーの定理と群論">
                 <p><InlineMath math="(\mathbb{Z}/m\mathbb{Z})^\times" /> は掛け算について閉じており、各元が逆元をもちます。このような構造を群といい、元の個数 <InlineMath math="\phi(m)" /> をその群の位数といいます。群論には「有限群の元 <InlineMath math="g" /> について、<InlineMath math="g^k" /> が単位元となる最小の正の整数 <InlineMath math="k" />（元の位数）は群の位数を割り切る」というラグランジュの定理があり、オイラーの定理はその特別な場合です。Example 6.3-2 で <InlineMath math="5^2 \equiv 1" /> となったのは、<InlineMath math="\overline{5}" /> の位数が <InlineMath math="2" /> で、これが <InlineMath math="4" /> を割り切るからです。この一般論は群論で学びます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「オイラーの定理」の内容を、次にまとめます。続く §6.4 では「<InlineMath math="\phi" />の約数和公式と素因数分解への応用」に進みます。
+            </p>
 
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

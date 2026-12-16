@@ -100,7 +100,7 @@ export default function ClassicalExamples() {
             <ContentBox type="example" title="Example 2.2-5 (懸垂面)">
                 <p><InlineMath math="F = y\sqrt{1 + y'^2}" />（定数 <InlineMath math="2\pi" /> を除く）は <InlineMath math="x" /> を含まないので、ベルトラミの公式から</p>
                 <BlockMath math="F - y'F_{y'} = \frac{y(1 + y'^2) - yy'^2}{\sqrt{1 + y'^2}} = \frac{y}{\sqrt{1 + y'^2}} = c" />
-                <p>である。<InlineMath math="y = c\cosh((x - x_0)/c)" /> とおくと <InlineMath math="y' = \sinh((x - x_0)/c)" />、<InlineMath math="\sqrt{1 + y'^2} = \cosh((x - x_0)/c)" /> なので、確かに <InlineMath math="y/\sqrt{1 + y'^2} = c" /> を満たす。この曲線を<b>懸垂線（カテナリー）</b>、回転してできる曲面を<b>懸垂面（カテノイド）</b>という。半径 1 の輪を <InlineMath math="x = \pm a" /> に置くと、対称性から <InlineMath math="x_0 = 0" /> で、条件は <InlineMath math="c\cosh(a/c) = 1" /> である。<InlineMath math="c\cosh(a/c) = 1" /> を満たす <InlineMath math="c" /> は <InlineMath math="a \le 0.6627\ldots" /> のときにしか存在しない。輪を離しすぎると、石鹸膜は懸垂面を保てずに 2 枚の円板に分かれる。</p>
+                <p>である。<InlineMath math="y = c\cosh((x - x_0)/c)" /> とおくと <InlineMath math="y' = \sinh((x - x_0)/c)" />、<InlineMath math="\sqrt{1 + y'^2} = \cosh((x - x_0)/c)" /> なので、確かに <InlineMath math="y/\sqrt{1 + y'^2} = c" /> を満たす。この曲線を<b>懸垂線（けんすいせん、カテナリー）</b>、回転してできる曲面を<b>懸垂面（カテノイド）</b>という。半径 1 の輪を <InlineMath math="x = \pm a" /> に置くと、対称性から <InlineMath math="x_0 = 0" /> で、条件は <InlineMath math="c\cosh(a/c) = 1" /> である。<InlineMath math="c\cosh(a/c) = 1" /> を満たす <InlineMath math="c" /> は <InlineMath math="a \le 0.6627\ldots" /> のときにしか存在しない。輪を離しすぎると、石鹸膜は懸垂面を保てずに 2 枚の円板に分かれる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">

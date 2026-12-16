@@ -28,7 +28,7 @@ export default function WeakTopologyAndReflexivity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>各 <InlineMath math="x \in X" /> に対し <InlineMath math="D_x = \{ \lambda \in \mathbb{K} \mid |\lambda| \le \|x\| \}" /> はコンパクトである。直積 <InlineMath math="\displaystyle P = \prod_{x \in X} D_x" /> はチコノフの定理（2-5 位相空間論 Theorem 7.4-1）によりコンパクトである。<InlineMath math="f \in B_{X^*}" /> を <InlineMath math="(f(x))_{x} \in P" /> とみなすと、弱*位相は直積位相の相対位相に一致する。<InlineMath math="B_{X^*}" /> の像は、<InlineMath math="P" /> の点のうち</p>
+                <p>各 <InlineMath math="x \in X" /> に対し <InlineMath math="D_x = \{ \lambda \in \mathbb{K} \mid |\lambda| \le \|x\| \}" /> はコンパクトである。直積 <InlineMath math="\displaystyle P = \prod_{x \in X} D_x" /> はチコノフの定理（2-5 位相空間論 の Theorem 7.4-1）によりコンパクトである。<InlineMath math="f \in B_{X^*}" /> を <InlineMath math="(f(x))_{x} \in P" /> とみなすと、弱*位相は直積位相の相対位相に一致する。<InlineMath math="B_{X^*}" /> の像は、<InlineMath math="P" /> の点のうち</p>
                 <BlockMath math="\omega(\alpha x + \beta y) = \alpha\,\omega(x) + \beta\,\omega(y)" />
                 <p>をすべての <InlineMath math="x, y, \alpha, \beta" /> で満たすもの全体である。各条件は座標の連続性により閉条件なので、像は閉集合である。コンパクト空間の閉部分集合はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -67,7 +67,7 @@ export default function WeakTopologyAndReflexivity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="q" /> を共役指数とし、<InlineMath math="U : L^q \to (L^p)^*" />、<InlineMath math="(Ug)(f) = \int fg" /> と <InlineMath math="V : L^p \to (L^q)^*" />、<InlineMath math="(Vf)(g) = \int fg" /> は、ともに等長同型である（3-3 測度論 Theorem 7.5-1）。<InlineMath math="\Phi \in (L^p)^{\ast\ast}" /> に対し <InlineMath math="\Phi \circ U \in (L^q)^*" /> なので、<InlineMath math="\Phi \circ U = Vf" /> となる <InlineMath math="f \in L^p" /> がある。任意の <InlineMath math="\psi = Ug \in (L^p)^*" /> に対して</p>
+                <p><InlineMath math="q" /> を共役指数とし、<InlineMath math="U : L^q \to (L^p)^*" />、<InlineMath math="(Ug)(f) = \int fg" /> と <InlineMath math="V : L^p \to (L^q)^*" />、<InlineMath math="(Vf)(g) = \int fg" /> は、ともに等長同型である（3-3 測度論 の Theorem 7.5-1）。<InlineMath math="\Phi \in (L^p)^{\ast\ast}" /> に対し <InlineMath math="\Phi \circ U \in (L^q)^*" /> なので、<InlineMath math="\Phi \circ U = Vf" /> となる <InlineMath math="f \in L^p" /> がある。任意の <InlineMath math="\psi = Ug \in (L^p)^*" /> に対して</p>
                 <BlockMath math="\Phi(\psi) = (Vf)(g) = \int fg\,d\mu = \psi(f)" />
                 <p>なので <InlineMath math="\Phi = Jf" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -114,7 +114,7 @@ export default function WeakTopologyAndReflexivity() {
             <p className="leading-relaxed">この定理は、最小化問題の解の存在証明に直接使えます。</p>
 
             <ContentBox type="example" title="Example 5.4-3 (閉凸集合への最近点)">
-                <p><InlineMath math="X" /> を反射的バナッハ空間、<InlineMath math="C" /> を空でない閉凸集合、<InlineMath math="x \in X" /> とする。<InlineMath math="\|x - c_n\| \to d = \inf_{c \in C}\|x - c\|" /> となる <InlineMath math="c_n \in C" /> は有界なので、部分列が <InlineMath math="c" /> に弱収束する。Theorem 5.3-2 より <InlineMath math="c \in C" /> であり、Theorem 5.3-1 (3) より <InlineMath math="\|x - c\| \le d" /> となる。よって最近点が存在する。</p>
+                <p><InlineMath math="X" /> を反射的バナッハ空間、<InlineMath math="C" /> を空でない閉凸集合、<InlineMath math="x \in X" /> とする。<InlineMath math="\displaystyle \|x - c_n\| \to d = \inf_{c \in C}\|x - c\|" /> となる <InlineMath math="c_n \in C" /> は有界なので、部分列が <InlineMath math="c" /> に弱収束する。Theorem 5.3-2 より <InlineMath math="c \in C" /> であり、Theorem 5.3-1 (3) より <InlineMath math="\|x - c\| \le d" /> となる。よって最近点が存在する。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

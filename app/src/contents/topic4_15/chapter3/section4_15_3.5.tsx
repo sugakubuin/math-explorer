@@ -148,7 +148,7 @@ export default function Content4_15_3_5() {
 
             <p className="leading-relaxed">定理の意味は、指標の問題を、初等群の 1 次の指標という最も単純なものに帰着できることです。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.5-1 (仮想指標の判定)">
+            <ContentBox type="corollary" title="Corollary 3.5-1 (仮想指標の判定)">
                 <p>類関数 <InlineMath math="\alpha" /> が仮想指標であるためには、すべての初等部分群への制限が仮想指標であることが必要十分である。</p>
             </ContentBox>
 

@@ -97,6 +97,11 @@ export default function SymmetricMatrixEigenvalues() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「実対称行列の固有値」について見てきました。最後に、要点をまとめておきます。次の §11.2 では「実対称行列の固有ベクトルの直交性」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§11.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

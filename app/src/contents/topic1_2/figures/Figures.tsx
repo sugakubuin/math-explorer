@@ -665,13 +665,13 @@ export function Fig4_4_1() {
             <line x1="470" y1="60" x2="494" y2="60" strokeWidth="3" className="stroke-slate-700 dark:stroke-slate-300" />
             <text x="500" y="64" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-slate-700 dark:fill-slate-200">sin x</text>
             <line x1="470" y1="80" x2="494" y2="80" strokeWidth="1.8" className="stroke-red-600 dark:stroke-red-400" />
-            <text x="500" y="84" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-red-600 dark:fill-red-400">P1</text>
+            <text x="500" y="84" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-red-600 dark:fill-red-400">T1</text>
             <line x1="470" y1="100" x2="494" y2="100" strokeWidth="1.8" className="stroke-amber-600 dark:stroke-amber-400" />
-            <text x="500" y="104" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-amber-600 dark:fill-amber-400">P3</text>
+            <text x="500" y="104" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-amber-600 dark:fill-amber-400">T3</text>
             <line x1="470" y1="120" x2="494" y2="120" strokeWidth="1.8" className="stroke-green-600 dark:stroke-green-400" />
-            <text x="500" y="124" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-green-600 dark:fill-green-400">P5</text>
+            <text x="500" y="124" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-green-600 dark:fill-green-400">T5</text>
             <line x1="470" y1="140" x2="494" y2="140" strokeWidth="1.8" className="stroke-violet-600 dark:stroke-violet-400" />
-            <text x="500" y="144" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-violet-600 dark:fill-violet-400">P7</text>
+            <text x="500" y="144" fontSize="13" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-violet-600 dark:fill-violet-400">T7</text>
             <line x1="325.2" y1="154.5" x2="325.2" y2="160.5" strokeWidth="1" className="stroke-slate-700 dark:stroke-slate-300" />
             <text x="325.2" y="149.5" fontSize="12" textAnchor="middle" fontFamily="serif" className="fill-slate-500 dark:fill-slate-400">π</text>
             <line x1="134.8" y1="154.5" x2="134.8" y2="160.5" strokeWidth="1" className="stroke-slate-700 dark:stroke-slate-300" />
@@ -924,7 +924,7 @@ export function Fig6_4_1() {
 
 export function Fig6_4_2() {
     return (
-        <svg viewBox="0 0 580 330" className="w-full max-w-[580px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="円柱座標 (r, θ, z) と球座標 (ρ, φ, θ)">
+        <svg viewBox="0 0 580 330" className="w-full max-w-[580px] h-auto rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" role="img" aria-label="円柱座標 (r, θ, z) と球座標 (r, θ, φ)">
             <defs>
                 <marker id="F642-arrK" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" className="fill-slate-700 dark:fill-slate-200" /></marker>
             </defs>
@@ -958,10 +958,10 @@ export function Fig6_4_2() {
             <path d="M 400 205 L 400.7 205.4 L 401.3 205.8 L 402 206.2 L 402.6 206.7 L 403.3 207.3 L 404 207.9 L 404.6 208.5 L 405.2 209.2 L 405.9 210 L 406.5 210.7 L 407.1 211.6 L 407.8 212.4 L 408.4 213.3 L 409 214.3 L 409.5 215.3 L 410.1 216.3 L 410.7 217.4 L 411.2 218.5 L 411.8 219.6 L 412.3 220.8" strokeWidth="1.6" fill="none" className="stroke-green-600 dark:stroke-green-400" />
             <circle cx="435.6" cy="165.6" r="4.5" className="fill-slate-700 dark:fill-slate-200" />
             <text x="443.6" y="159.6" fontSize="14" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-slate-700 dark:fill-slate-200">P</text>
-            <text x="429.8" y="213.8" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-blue-600 dark:fill-blue-400">ρ</text>
+            <text x="429.8" y="213.8" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-blue-600 dark:fill-blue-400">r</text>
             <text x="424" y="270" fontSize="15" textAnchor="middle" fontFamily="serif" fontStyle="italic" className="fill-red-600 dark:fill-red-400">θ</text>
             <text x="406" y="194" fontSize="15" textAnchor="start" fontFamily="serif" fontStyle="italic" className="fill-green-600 dark:fill-green-400">φ</text>
-            <text x="450" y="318" fontSize="13" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">球座標 (ρ, φ, θ)</text>
+            <text x="450" y="318" fontSize="13" textAnchor="middle" fontFamily="serif" className="fill-slate-700 dark:fill-slate-200">球座標 (r, θ, φ)</text>
         </svg>
     );
 }

@@ -179,6 +179,11 @@ export default function GroupActionOrbitStabilizer() {
                 <p>Proposition 1.4-1 と Theorem 1.4-3 は、<InlineMath math="p" />-群を調べる基本的な道具です。第 3 章では、これを使って任意の有限群の中に <InlineMath math="p" />-群（シロー部分群）が存在することを示します。また、中心が自明でないことを商群にくり返し適用すると、<InlineMath math="p" />-群が「冪零群」と呼ばれる可換群に近いクラスに属することがわかります（第 6 章）。軌道・固定部分群定理と <InlineMath math="p" /> を法とした数え上げを組み合わせる方法は、ガロア理論や整数論でも広く使われています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「軌道・固定部分群定理」の内容を、次にまとめます。続く §1.5 では「原始的な作用」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>軌道・固定部分群定理：<InlineMath math="|G \cdot x| = [G : G_x]" />、有限群では <InlineMath math="|G| = |G \cdot x|\,|G_x|" /> である。</li>

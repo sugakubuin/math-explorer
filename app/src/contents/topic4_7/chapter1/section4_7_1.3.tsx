@@ -104,7 +104,7 @@ export default function PullbackMetricAndIsometries() {
                 <p><InlineMath math="(az+b)(c\bar z+d)" /> の虚部は <InlineMath math="(ad-bc)\,\mathrm{Im}\,z" /> なので</p>
                 <BlockMath math="\mathrm{Im}\,f(z) = \frac{\mathrm{Im}\,z}{|cz+d|^2}" />
                 <p>である。<InlineMath math="\mathrm{Im}\,z > 0" /> のとき <InlineMath math="cz+d \ne 0" /> なので、<InlineMath math="f" /> は <InlineMath math="\mathbb{H}^2" /> を <InlineMath math="\mathbb{H}^2" /> に写す。逆写像は係数を <InlineMath math="(d,-b,-c,a)" /> にしたもので、同じ形である。<InlineMath math="f'(z) = (cz+d)^{-2}" /> より <InlineMath math="df" /> は <InlineMath math="(cz+d)^{-2}" /> 倍なので、</p>
-                <BlockMath math="\frac{|f'(z)|^2|v|^2}{(\mathrm{Im}\,f(z))^2} = \frac{|cz+d|^{-4}|v|^2}{|cz+d|^{-4}y^2} = \frac{|v|^2}{y^2}" />
+                <BlockMath math="\begin{aligned} \frac{|f'(z)|^2|v|^2}{(\mathrm{Im}\,f(z))^2} &= \frac{|cz+d|^{-4}|v|^2}{|cz+d|^{-4}y^2} \\ &= \frac{|v|^2}{y^2} \end{aligned}" />
                 <p>が成り立ち、<InlineMath math="f^*g = g" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

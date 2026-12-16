@@ -114,7 +114,7 @@ export default function Exercises3_14_Chapter3() {
                         <p>円柱では <InlineMath math="E = G = 1" />、<InlineMath math="F = 0" /> であるから、Theorem 3.2-1 により、</p>
                         <BlockMath math="\begin{aligned} L(\gamma) &= \int_0^1\sqrt{u'(t)^2 + v'(t)^2}\,dt \\ &= \int_0^1\bigl|(u'(t), v'(t))\bigr|\,dt \end{aligned}" />
                         <p>である。ベクトル値関数の積分について、<InlineMath math="\Bigl|\displaystyle\int_0^1 c(t)\,dt\Bigr| \le \int_0^1|c(t)|\,dt" /> が成り立つ（積分の三角不等式）から、<InlineMath math="c(t) = (u'(t), v'(t))" /> に適用して、</p>
-                        <BlockMath math="L(\gamma) \ge \Bigl|\Bigl(\int_0^1 u'\,dt,\ \int_0^1 v'\,dt\Bigr)\Bigr| = |(a, b)| = \sqrt{a^2 + b^2}" />
+                        <BlockMath math="\begin{aligned} L(\gamma) &\ge \Bigl|\Bigl(\int_0^1 u'\,dt,\ \int_0^1 v'\,dt\Bigr)\Bigr| \\ &= |(a, b)| = \sqrt{a^2 + b^2} \end{aligned}" />
                         <p>を得る。等号は、直線 <InlineMath math="u = at" />、<InlineMath math="v = bt" /> で成り立つ（このとき <InlineMath math="L = \displaystyle\int_0^1\sqrt{a^2 + b^2}\,dt = \sqrt{a^2 + b^2}" />）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

@@ -77,13 +77,13 @@ export default function DeckTransformationGroup() {
             </p>
 
             <ContentBox type="theorem" title="Theorem 7.1-1 (被覆変換の存在条件)">
-                <p><InlineMath math="p : E \to X" /> を被覆写像とし、<InlineMath math="e_0, e_1 \in p^{-1}(x_0)" /> とする。このとき、<InlineMath math="\varphi(e_0) = e_1" /> を満たす被覆変換 <InlineMath math="\varphi" /> が存在するための必要十分条件は、次が成り立つことである。</p>
+                <p><InlineMath math="p : E \to X" /> を被覆写像とし、<InlineMath math="E" /> は弧状連結かつ局所弧状連結であるとする。<InlineMath math="e_0, e_1 \in p^{-1}(x_0)" /> とする。このとき、<InlineMath math="\varphi(e_0) = e_1" /> を満たす被覆変換 <InlineMath math="\varphi" /> が存在するための必要十分条件は、次が成り立つことである。</p>
                 <BlockMath math="p_*\pi_1(E, e_0) = p_*\pi_1(E, e_1)" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
                 <p><b>必要性。</b> <InlineMath math="\varphi" /> は同相写像であるから、<InlineMath math="\varphi_*\pi_1(E, e_0) = \pi_1(E, e_1)" /> である（Corollary 2.3-1）。<InlineMath math="p \circ \varphi = p" /> であるから、<InlineMath math="p_*\pi_1(E, e_1) = p_*\varphi_*\pi_1(E, e_0) = p_*\pi_1(E, e_0)" /> である。</p>
-                <p className="mt-4"><b>十分性。</b> <InlineMath math="E" /> は弧状連結かつ局所弧状連結であるから、Theorem 6.3-1 を、<InlineMath math="Y = E" />、<InlineMath math="f = p" /> に適用できる。条件より <InlineMath math="p_*\pi_1(E, e_0) \subset p_*\pi_1(E, e_1)" /> であるから、<InlineMath math="p \circ \varphi = p" />、<InlineMath math="\varphi(e_0) = e_1" /> を満たす連続写像 <InlineMath math="\varphi : E \to E" /> が存在する。同様に、<InlineMath math="p \circ \psi = p" />、<InlineMath math="\psi(e_1) = e_0" /> を満たす <InlineMath math="\psi" /> が存在する。<InlineMath math="\psi \circ \varphi" /> と <InlineMath math="\mathrm{id}_E" /> は、ともに <InlineMath math="p" /> の持ち上げで、<InlineMath math="e_0" /> で値が等しいから、Proposition 7.1-1 の証明と同様に <InlineMath math="\psi \circ \varphi = \mathrm{id}" /> である。同様に <InlineMath math="\varphi \circ \psi = \mathrm{id}" /> で、<InlineMath math="\varphi" /> は同相写像で、被覆変換である。</p>
+                <p className="mt-4"><b>十分性。</b> 仮定より <InlineMath math="E" /> は弧状連結かつ局所弧状連結であるから、Theorem 6.3-1 を、<InlineMath math="Y = E" />、<InlineMath math="f = p" /> に適用できる。条件より <InlineMath math="p_*\pi_1(E, e_0) \subset p_*\pi_1(E, e_1)" /> であるから、<InlineMath math="p \circ \varphi = p" />、<InlineMath math="\varphi(e_0) = e_1" /> を満たす連続写像 <InlineMath math="\varphi : E \to E" /> が存在する。同様に、<InlineMath math="p \circ \psi = p" />、<InlineMath math="\psi(e_1) = e_0" /> を満たす <InlineMath math="\psi" /> が存在する。<InlineMath math="\psi \circ \varphi" /> と <InlineMath math="\mathrm{id}_E" /> は、ともに <InlineMath math="p" /> の持ち上げで、<InlineMath math="e_0" /> で値が等しいから、Proposition 7.1-1 の証明と同様に <InlineMath math="\psi \circ \varphi = \mathrm{id}" /> である。同様に <InlineMath math="\varphi \circ \psi = \mathrm{id}" /> で、<InlineMath math="\varphi" /> は同相写像で、被覆変換である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -129,6 +129,11 @@ export default function DeckTransformationGroup() {
                 <p>基本群が非可換な空間では、正規でない被覆が現れます。例えば、8 の字（<InlineMath math="\pi_1 = F_2" />）の 3 重被覆に対応する指数 3 の部分群 <InlineMath math="H \subset F_2" /> は、正規とは限りません。<InlineMath math="H" /> が正規でなければ、<InlineMath math="N(H) 
 e F_2" /> で、Theorem 7.1-2 により、ファイバーのすべての点を入れ替える被覆変換はありません。被覆変換群の位数は、一般に葉の数以下で、等しくなるのが正規被覆です。体論で、ガロア拡大の自己同型群の位数が拡大次数に等しいことと、並行しています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「被覆変換群」について見てきました。最後に、要点をまとめておきます。次の §7.2 では「普遍被覆空間」を扱います。
+            </p>
 
             <ContentBox type="note" title="§7.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

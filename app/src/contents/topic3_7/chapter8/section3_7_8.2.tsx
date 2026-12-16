@@ -106,6 +106,11 @@ export default function WeakLawOfLargeNumbers() {
                 <p>ヤコブ・ベルヌーイは、遺著『推測術』（1713 年）で、ベルヌーイ試行の相対頻度が確率に近づくことを、二項係数の直接評価で証明しました。これが最初の極限定理です。チェビシェフ（1867 年）は、自身の名を冠する不等式によって、分散が有界な独立列への一般化を数行で与えました。ヒンチン（1929 年）は、i.i.d. 列では平均の存在だけで十分であることを示しました。コルモゴロフ（1930 年代）は、測度論に基づく公理系のもとで強大数の法則を確立しました（§8.3）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「弱大数の法則」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「強大数の法則」を扱います。
+            </p>
+
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>対ごとに無相関で分散が一様に有界なら、標本平均は平均に <InlineMath math="L^2" /> 収束・確率収束し、<InlineMath math="P(|\bar{X}_n - \mu| \ge \varepsilon) \le C/(n\varepsilon^2)" /> である。</li>

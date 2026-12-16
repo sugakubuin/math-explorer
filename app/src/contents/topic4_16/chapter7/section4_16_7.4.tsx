@@ -40,7 +40,7 @@ export default function LindemannWeierstrass() {
 
             <p className="leading-relaxed">定理を特別な場合に適用すると、円周率の超越性が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.4-1 (指数と円周率の超越性)">
+            <ContentBox type="corollary" title="Corollary 7.4-1 (指数と円周率の超越性)">
                 <p>(1) <InlineMath math="\alpha \neq 0" /> が代数的数ならば、<InlineMath math="e^{\alpha}" /> は超越数である。</p>
                 <p className="mt-2">(2) <InlineMath math="\pi" /> は超越数である。</p>
             </ContentBox>

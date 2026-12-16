@@ -36,7 +36,7 @@ export default function PropertiesOfFiniteFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) 環準同型 <InlineMath math="\iota : \mathbb{Z} \to F" />、<InlineMath math="k \mapsto k \cdot 1" /> を考える。<InlineMath math="F" /> は整域なので、標数は 0 か素数 <InlineMath math="p" /> である（3-9 環論 Proposition 2.4-2）。標数 <InlineMath math="p" /> なら <InlineMath math="\ker \iota = p\mathbb{Z}" /> で、像は <InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> と同型な体である。標数 0 なら <InlineMath math="\iota" /> は単射で、商体の普遍性（3-9 環論 Theorem 4.3-2）により単射 <InlineMath math="\mathbb{Q} \to F" /> に延長される。どちらの場合も、像は <InlineMath math="1" /> を含むすべての部分体に含まれ、それ自身が部分体なので、素体に等しい。</p>
+                <p>(1) 環準同型 <InlineMath math="\iota : \mathbb{Z} \to F" />、<InlineMath math="k \mapsto k \cdot 1" /> を考える。<InlineMath math="F" /> は整域なので、標数は 0 か素数 <InlineMath math="p" /> である（3-9 環論 の Proposition 2.4-2）。標数 <InlineMath math="p" /> なら <InlineMath math="\ker \iota = p\mathbb{Z}" /> で、像は <InlineMath math="\mathbb{Z}/p\mathbb{Z}" /> と同型な体である。標数 0 なら <InlineMath math="\iota" /> は単射で、商体の普遍性（3-9 環論 の Theorem 4.3-2）により単射 <InlineMath math="\mathbb{Q} \to F" /> に延長される。どちらの場合も、像は <InlineMath math="1" /> を含むすべての部分体に含まれ、それ自身が部分体なので、素体に等しい。</p>
                 <p className="mt-2">(2) 標数 0 なら (1) より <InlineMath math="F" /> は <InlineMath math="\mathbb{Q}" /> と同型な無限部分体を含むので、有限体の標数は素数 <InlineMath math="p" /> である。<InlineMath math="F" /> は素体 <InlineMath math="\mathbb{F}_p" /> 上の有限次元ベクトル空間なので、基底 <InlineMath math="e_1, \ldots, e_n" /> をとると、元は <InlineMath math="\sum c_i e_i" />（<InlineMath math="c_i \in \mathbb{F}_p" />）と一意に書ける。よって <InlineMath math="|F| = p^n" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -69,7 +69,7 @@ export default function PropertiesOfFiniteFields() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) は 3-9 環論 Corollary 11.4-2（体の乗法群の有限部分群は巡回群）による。</p>
+                <p>(1) は 3-9 環論 の Corollary 11.4-2（体の乗法群の有限部分群は巡回群）による。</p>
                 <p className="mt-2">(2) <InlineMath math="a \neq 0" /> なら、ラグランジュの定理より <InlineMath math="a" /> の位数は <InlineMath math="q - 1" /> を割り切るので <InlineMath math="a^{q-1} = 1" />、両辺に <InlineMath math="a" /> を掛けて <InlineMath math="a^q = a" /> である。<InlineMath math="a = 0" /> でも成り立つ。</p>
                 <p className="mt-2">(3) (2) より <InlineMath math="F" /> の <InlineMath math="q" /> 個の元はすべて <InlineMath math="x^q - x" /> の根である。因数定理を繰り返し使うと、<InlineMath math="\displaystyle \prod_{a \in F}(x - a)" /> は <InlineMath math="x^q - x" /> を割り切る。両辺はともに次数 <InlineMath math="q" /> のモニック多項式なので、等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>

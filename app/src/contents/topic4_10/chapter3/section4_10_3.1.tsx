@@ -29,7 +29,7 @@ export default function MorseFunctionsAndNondegenerateCriticalPoints() {
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">Lemma 3.1-1 により、ヘッシアン行列の退化・非退化と、負の固有値の個数（2-1 線形代数 のシルベスターの慣性法則）は、座標のとり方によりません。これを使って、次の定義をおきます。</p>
+            <p className="leading-relaxed">Lemma 3.1-1 により、ヘッシアン行列の退化・非退化と、負の固有値の個数（シルベスターの慣性法則、2-1 線形代数学II の Theorem 12.4-1）は、座標のとり方によりません。これを使って、次の定義をおきます。</p>
 
             <ContentBox type="definition" title="Definition 3.1-1 (非退化臨界点とモース指数)">
                 <p>滑らかな関数 <InlineMath math="f : M \to \mathbb{R}" /> の臨界点 <InlineMath math="p" /> が<b>非退化</b>であるとは、局所座標でのヘッシアン行列が正則であることをいう。</p>

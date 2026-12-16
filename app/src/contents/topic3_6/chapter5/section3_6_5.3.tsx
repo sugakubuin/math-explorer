@@ -92,6 +92,11 @@ export default function PhysicalApplications() {
                 <p>が得られます。これを<b>ハミルトン＝ヤコビ方程式</b>といいます。光線と波面の関係（幾何光学）や、量子力学の波動関数 <InlineMath math="e^{iS/\hbar}" /> の半古典近似は、この方程式に基づきます。相空間の幾何構造は、シンプレクティック幾何学として整理され、物理への応用は数理物理学で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「物理への応用」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「正準変換とハミルトン＝ヤコビ方程式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>ハミルトンの原理: 運動は作用 <InlineMath math="S = \int(T - V)\,dt" /> の停留曲線である。</li>

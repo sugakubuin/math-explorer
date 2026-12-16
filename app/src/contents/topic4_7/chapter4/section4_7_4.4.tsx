@@ -21,7 +21,7 @@ export default function CurvatureLocalGeometry() {
 
             <ContentBox type="proof" title="Proof">
                 <p>局所座標で <InlineMath math="\displaystyle V = \sum_kv^k\,\partial_k\circ H" /> と書く。<InlineMath math="v^k" /> の微分を含む項は、<InlineMath math="\partial_s\partial_tv^k = \partial_t\partial_sv^k" /> により、<InlineMath math="D_sD_t - D_tD_s" /> で打ち消し合う。残る項は <InlineMath math="v^k" /> 倍の <InlineMath math="(D_sD_t - D_tD_s)(\partial_k\circ H)" /> である。<InlineMath math="\displaystyle D_t(\partial_k\circ H) = \sum_j\partial_tH^j\,(\nabla_j\partial_k)\circ H" /> を、もう一度 <InlineMath math="s" /> で微分すると</p>
-                <BlockMath math="D_sD_t(\partial_k\circ H) = \sum_j\partial_s\partial_tH^j\,\nabla_j\partial_k + \sum_{i,j}\partial_sH^i\,\partial_tH^j\,\nabla_i\nabla_j\partial_k" />
+                <BlockMath math="\begin{aligned} D_sD_t(\partial_k\circ H) &= \sum_j\partial_s\partial_tH^j\,\nabla_j\partial_k \\ &\quad + \sum_{i,j}\partial_sH^i\,\partial_tH^j\,\nabla_i\nabla_j\partial_k \end{aligned}" />
                 <p>である。<InlineMath math="s,t" /> を入れ替えて引くと、第1項は消え、<InlineMath math="[\partial_i,\partial_j] = 0" /> より <InlineMath math="\sum\partial_sH^i\,\partial_tH^j\,R(\partial_i,\partial_j)\partial_k = R(\partial_sH,\partial_tH)\partial_k" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -47,7 +47,7 @@ export default function CurvatureLocalGeometry() {
 
             <ContentBox type="proof" title="Proof">
                 <p>測地線の方程式より <InlineMath math="D_t\partial_tH = 0" /> である。Lemma 3.2-1 より <InlineMath math="D_s\partial_tH = D_t\partial_sH" /> である。Lemma 4.4-1 を <InlineMath math="V = \partial_tH" /> に適用すると</p>
-                <BlockMath math="0 = D_sD_t\partial_tH = D_tD_s\partial_tH + R(\partial_sH,\partial_tH)\partial_tH = D_t^2\partial_sH + R(\partial_sH,\partial_tH)\partial_tH" />
+                <BlockMath math="\begin{aligned} 0 &= D_sD_t\partial_tH \\ &= D_tD_s\partial_tH + R(\partial_sH,\partial_tH)\partial_tH \\ &= D_t^2\partial_sH + R(\partial_sH,\partial_tH)\partial_tH \end{aligned}" />
                 <p>である。<InlineMath math="s = 0" /> とおくと、ヤコビ方程式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

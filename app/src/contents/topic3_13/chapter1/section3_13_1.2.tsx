@@ -91,6 +91,11 @@ export default function ContractibleSpaces() {
                 <p>可縮ならば弧状連結ですが、逆は成り立ちません。<InlineMath math="S^1" /> は弧状連結ですが可縮でなく、その理由は「円を 1 周するループが 1 点につぶれない」ことにあります。これは、Corollary 3.1-1 で基本群を用いて厳密に示します。一方、<InlineMath math="S^n" />（<InlineMath math="n \geqq 2" />）も可縮ではありませんが、その証明には基本群では不十分で、高次ホモトピー群やホモロジー群（代数的トポロジー）が必要になります。このように、可縮でない空間の「形」を検出する道具を段階的に作ることが、位相幾何学の中心課題の 1 つです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「可縮空間」を学びました。大切な点を次に整理します。続く §1.3 では「レトラクション」に進みます。
+            </p>
+
             <ContentBox type="note" title="§1.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>1 点とホモトピー同値な空間を可縮空間という（Definition 1.2-1）。</li>

@@ -11,6 +11,8 @@ export default function FatouAndJuliaSets() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">正規族とファトゥ集合</h2>
 
+            <p className="leading-relaxed">反復の振る舞いが「安定」であるとは、近くの点から出発した軌道が、似た振る舞いをすることです。これを、反復の列から、収束する部分列が取り出せるという形で定式化したものが、正規族です。</p>
+
             <ContentBox type="definition" title="Definition 9.2-1 (正規族)">
                 <p>リーマン球面の開集合 <InlineMath math="U" /> 上の、<InlineMath math="\hat{\mathbb{C}}" /> に値をとる写像の族 <InlineMath math="\mathcal{F}" /> が<b>正規（normal）</b>であるとは、<InlineMath math="\mathcal{F}" /> の任意の列が、<InlineMath math="U" /> 上で、球面距離に関して広義一様収束する部分列をもつことをいう。極限は、<InlineMath math="\infty" /> に値をとる定数でもよい。</p>
             </ContentBox>
@@ -47,6 +49,8 @@ export default function FatouAndJuliaSets() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">周期点とジュリア集合</h2>
+
+            <p className="leading-relaxed">周期点の種類と、2 つの集合の関係を調べます。吸引的な不動点の近くでは、近くの点がすべて不動点に引き寄せられるので、振る舞いは安定です。反発的な不動点の近くでは、わずかな違いが拡大されます。</p>
 
             <ContentBox type="proposition" title="Proposition 9.2-2 (吸引的・反発的な不動点)">
                 <p><InlineMath math="p\in\mathbb{C}" /> を、<InlineMath math="R" /> の不動点とする。</p>

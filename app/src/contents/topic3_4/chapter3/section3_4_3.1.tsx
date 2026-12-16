@@ -156,6 +156,11 @@ export default function FourierTransformDefinitionAndProperties() {
                 <p>フーリエ変換は、平行移動を位相因子の掛け算に、拡大を縮小に、微分 <InlineMath math="d/dx" /> を <InlineMath math="i\xi" /> の掛け算に移します。逆に、<InlineMath math="x" /> の掛け算は <InlineMath math="i\,d/d\xi" /> に対応します。この「微分と掛け算の交換」が、定数係数の線形微分方程式をフーリエ変換で代数方程式に変えられる理由であり、Chapter 8 で偏微分方程式を解くときの基本原理になります。また、関数が滑らかであるほど変換は速く減衰し、関数が速く減衰するほど変換は滑らかになる、という双対性も (1)、(2) から読み取れます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「フーリエ変換の定義と基本性質」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「逆フーリエ変換と反転公式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>可積分関数のフーリエ変換を <InlineMath math="\hat{f}(\xi) = \int f(x)e^{-ix\xi}dx" /> で定める。</li>

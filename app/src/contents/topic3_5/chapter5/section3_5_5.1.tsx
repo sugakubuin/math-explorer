@@ -96,6 +96,11 @@ export default function SeparationOfVariablesProcedures() {
                 <p>区間 <InlineMath math="(0, L)" /> の正弦展開は、<InlineMath math="f" /> を奇関数として周期 <InlineMath math="2L" /> に延長したもののフーリエ級数です。フーリエ解析でよく知られているように、<InlineMath math="f" /> が連続で区分的に <InlineMath math="C^1" /> 級で <InlineMath math="f(0) = f(L) = 0" /> なら係数は絶対総和可能で、級数解は厳密な解を与えます。分離変数法で現れる固有関数が三角関数以外になる場合の一般論が、次節以降のシュトゥルム＝リウヴィル理論です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「分離変数法の手順と適用条件」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「シュトゥルム＝リウヴィル問題の設定」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>分離変数法では解を積の形に仮定し、分離定数を介して PDE を ODE に分ける。</li>

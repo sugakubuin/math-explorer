@@ -98,6 +98,11 @@ export default function SylowSubgroups() {
                 <p>位数 <InlineMath math="p" /> と <InlineMath math="p^2" /> の群はすべてアーベル群（Corollary 1.4-2）ですが、位数が <InlineMath math="p^3" /> 以上になると非可換な群が現れ、その種類は急速に増えます。たとえば位数 <InlineMath math="2^n" /> の群（同型を除く）の個数は、<InlineMath math="n = 1, 2, \ldots, 8" /> に対して 1, 2, 5, 14, 51, 267, 2328, 56092 です。位数 2000 以下の群のうち、圧倒的大多数は位数 1024 の 2-群であることも知られています。有限群の分類が難しいのは、主にこの <InlineMath math="p" />-群の多様さのためです。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「シロー部分群」の内容を、次にまとめます。続く §3.3 では「シローの定理（第一・第二・第三）」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="|G| = p^km" />（<InlineMath math="p \nmid m" />）のとき、位数 <InlineMath math="p^k" /> の部分群をシロー <InlineMath math="p" />-部分群といい、その全体を <InlineMath math="\mathrm{Syl}_p(G)" />、個数を <InlineMath math="n_p" /> と書く。</li>

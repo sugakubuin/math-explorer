@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function PrincipalBundles() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">ベクトル束のファイバーには、座標のとり方の自由度（<InlineMath math="GL(r)" /> の作用）があります。この自由度を、ファイバー自体として取り出したものが、主ファイバー束です。主束の上でなら、接続や曲率を、すっきりした形で定式化できます。本節では、そのために必要なリー群のリー代数と随伴表現を導入し、主束の定義、フレーム束、および主束に付随するベクトル束を調べます。リー群は、行列群として扱います（リー群の定義は、4-6 多様体論の Definition 1.4-2）。</p>
+            <p className="leading-relaxed">ベクトル束のファイバーには、座標のとり方の自由度（<InlineMath math="GL(r)" /> の作用）があります。この自由度を、ファイバー自体として取り出したものが、主ファイバー束です。主束の上でなら、接続や曲率を、すっきりした形で定式化できます。本節では、そのために必要なリー群のリー代数と随伴表現を導入し、主束の定義、フレーム束、および主束に付随するベクトル束を調べます。リー群は、行列群として扱います（リー群の定義は、4-6 多様体論 の Definition 1.4-2）。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 

@@ -98,6 +98,11 @@ export default function ProductMeasure() {
                 <p>確率空間 <InlineMath math="(\Omega, \mathcal{F}, P)" /> 上の確率変数 <InlineMath math="Z_1, Z_2" /> が<b>独立</b>であるとは、すべてのボレル集合 <InlineMath math="A, B" /> について <InlineMath math="P(Z_1 \in A, \ Z_2 \in B) = P(Z_1 \in A) \, P(Z_2 \in B)" /> が成り立つことです。これは、同時分布 <InlineMath math="P_{(Z_1, Z_2)}" />（写像 <InlineMath math="(Z_1, Z_2)" /> による像測度、Definition 2.1-3）が長方形上で <InlineMath math="P_{Z_1} \otimes P_{Z_2}" /> と一致することを意味し、Theorem 5.2-1 の一意性から <InlineMath math="P_{(Z_1, Z_2)} = P_{Z_1} \otimes P_{Z_2}" /> と同値です。逆に、確率測度 <InlineMath math="P_1, P_2" /> の直積空間上の座標関数は、分布がそれぞれ <InlineMath math="P_1, P_2" /> の独立な確率変数になります。こうして、独立な確率変数の存在が直積測度によって保証されます（確率論）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「直積測度」を学びました。大切な点を次に整理します。続く §5.3 では「トネリの定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\sigma" />-有限な測度空間では、直積可測集合の切り口の測度 <InlineMath math="\nu(E_x)" /> は <InlineMath math="x" /> の可測関数である。証明には <InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理を使う。</li>

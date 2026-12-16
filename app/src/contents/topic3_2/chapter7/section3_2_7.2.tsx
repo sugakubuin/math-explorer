@@ -91,7 +91,7 @@ export default function ResidueTheorem() {
             </p>
 
             <ContentBox type="proposition" title="Proposition 7.2-1 (留数の総和)">
-                <p><InlineMath math="f" /> が <InlineMath math="\mathbb{C}" /> 上で有限個の点 <InlineMath math="c_1, \ldots, c_k" /> を除いて正則であるとし、<InlineMath math="R > \max_j |c_j|" /> とする。このとき</p>
+                <p><InlineMath math="f" /> が <InlineMath math="\mathbb{C}" /> 上で有限個の点 <InlineMath math="c_1, \ldots, c_k" /> を除いて正則であるとし、<InlineMath math="\displaystyle R > \max_j |c_j|" /> とする。このとき</p>
                 <BlockMath math="\begin{aligned} \oint_{|z| = R} f(z)\,dz &= 2\pi i\sum_{j=1}^{k}\mathrm{Res}(f; c_j) \\ &= 2\pi i\,\mathrm{Res}\left(\frac{1}{w^2}f\left(\frac{1}{w}\right); 0\right) \end{aligned}" />
                 <p className="mt-2">が成り立つ。</p>
 
@@ -100,7 +100,7 @@ export default function ResidueTheorem() {
             <ContentBox type="proof" title="Proof">
                 <p>最初の等号は Corollary 7.2-1（<InlineMath math="V = \mathbb{C}" />）による。2つ目の等号を示す。<InlineMath math="z = Re^{it}" /> に <InlineMath math="w(t) = 1/z = R^{-1}e^{-it}" /> を対応させると、<InlineMath math="w" /> は円周 <InlineMath math="|w| = 1/R" /> を時計回りに1周する。<InlineMath math="z = 1/w" /> より <InlineMath math="z'(t) = -w'(t)/w(t)^2" /> なので</p>
                 <BlockMath math="\begin{aligned} \oint_{|z| = R} f(z)\,dz &= \int_0^{2\pi} f\left(\frac{1}{w(t)}\right)\left(-\frac{w'(t)}{w(t)^2}\right)dt \\ &= \oint_{|w| = 1/R} \frac{1}{w^2}f\left(\frac{1}{w}\right)dw \end{aligned}" />
-                <p className="mt-2">である。ここで最後の積分は正の向きの円周上の積分であり、時計回りを反時計回りに直したことで符号が変わった（Proposition 4.1-1 (3)）。<InlineMath math="R_0 = \max_j |c_j|" /> とすると、<InlineMath math="f(1/w)/w^2" /> は <InlineMath math="0 < |w| < 1/R_0" /> で正則であり、この集合は <InlineMath math="\overline{D}(0, 1/R)" /> から <InlineMath math="0" /> を除いたものを含む。Corollary 7.2-1 より右辺は <InlineMath math="2\pi i\,\mathrm{Res}(f(1/w)/w^2; 0)" /> に等しい。</p>
+                <p className="mt-2">である。ここで最後の積分は正の向きの円周上の積分であり、時計回りを反時計回りに直したことで符号が変わった（Proposition 4.1-1 (3)）。<InlineMath math="\displaystyle R_0 = \max_j |c_j|" /> とすると、<InlineMath math="f(1/w)/w^2" /> は <InlineMath math="0 < |w| < 1/R_0" /> で正則であり、この集合は <InlineMath math="\overline{D}(0, 1/R)" /> から <InlineMath math="0" /> を除いたものを含む。Corollary 7.2-1 より右辺は <InlineMath math="2\pi i\,\mathrm{Res}(f(1/w)/w^2; 0)" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

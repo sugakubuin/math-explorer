@@ -8,6 +8,7 @@ import SectionPage from './pages/SectionPage.tsx';
 import ExercisePage from './pages/ExercisePage.tsx';
 import PrerequisiteFlowPage from './pages/PrerequisiteFlowPage.tsx';
 import AboutPage from './pages/AboutPage.tsx';
+import BasicsPage from './pages/BasicsPage.tsx';
 import DefinitionListPage from './pages/DefinitionListPage.tsx';
 import PropositionListPage from './pages/PropositionListPage.tsx';
 import ContentQuizPage from './pages/ContentQuizPage.tsx';
@@ -35,6 +36,7 @@ function App() {
           <Route path="roadmap/:topicId/:chapterId/exercises" element={<ExercisePage />} />
           <Route path="roadmap/:topicId/:chapterId/:sectionId" element={<SectionPage />} />
           <Route path="mathematician-timeline" element={<MathematicianTimelinePage />} />
+          <Route path="basics" element={<BasicsPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
           <Route path="contact" element={<ContactPage />} />

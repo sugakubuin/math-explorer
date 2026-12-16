@@ -47,7 +47,7 @@ export default function HeatMaximumPrinciple() {
                 <BlockMath math="v_t - \kappa v_{xx} = u_t - \kappa u_{xx} - 2\kappa\varepsilon < 0" />
                 <p>である。Step 1 から</p>
                 <BlockMath math="\max_{\bar{Q}_T}u \le \max_{\bar{Q}_T}v = \max_{\Gamma_T}v \le \max_{\Gamma_T}u + \varepsilon L^2" />
-                <p>であり、<InlineMath math="\varepsilon \to 0" /> とすると <InlineMath math="\max_{\bar{Q}_T}u \le \max_{\Gamma_T}u" /> を得る。逆の不等式は明らかである。</p>
+                <p>であり、<InlineMath math="\varepsilon \to 0" /> とすると <InlineMath math="\displaystyle \max_{\bar{Q}_T}u \le \max_{\Gamma_T}u" /> を得る。逆の不等式は明らかである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -92,7 +92,7 @@ export default function HeatMaximumPrinciple() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="w = u_1 - u_2" /> と <InlineMath math="-w" /> は熱方程式を満たす。<InlineMath math="m = \max_{\Gamma_T}|w|" /> とすると、Theorem 7.5-1 から <InlineMath math="w \le \max_{\Gamma_T}w \le m" />、<InlineMath math="-w \le m" /> である。よって <InlineMath math="|w| \le m" /> であり、逆の不等式は明らかである。</p>
+                <p><InlineMath math="w = u_1 - u_2" /> と <InlineMath math="-w" /> は熱方程式を満たす。<InlineMath math="\displaystyle m = \max_{\Gamma_T}|w|" /> とすると、Theorem 7.5-1 から <InlineMath math="\displaystyle w \le \max_{\Gamma_T}w \le m" />、<InlineMath math="-w \le m" /> である。よって <InlineMath math="|w| \le m" /> であり、逆の不等式は明らかである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -114,6 +114,11 @@ export default function HeatMaximumPrinciple() {
             <ContentBox type="remark" title="最大値原理の広がり">
                 <p>ラプラス方程式の解（調和関数）にも、最大値が境界でとられるという同様の原理があります（§8.2）。また全直線上の初期値問題では、境界がないため一意性に追加の条件が必要です。実際、<InlineMath math="e^{x^2}" /> よりも速く増大する解を許すと、初期値が 0 でも 0 でない解が存在します（チホノフの例）。<InlineMath math="|u| \le Ae^{Bx^2}" /> の増大度条件のもとでは一意性が成り立ちます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「最大値原理と一意性」について見てきました。最後に、要点をまとめておきます。次の第8章では「ラプラス方程式とポアソン方程式」を学びます。
+            </p>
 
             <ContentBox type="note" title="§7.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

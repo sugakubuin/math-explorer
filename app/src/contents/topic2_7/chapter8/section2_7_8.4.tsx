@@ -178,11 +178,11 @@ export default function PeriodicContinuedFractions() {
                 <p className="mt-2">で定める。<InlineMath math="k" /> についての帰納法で、<InlineMath math="Q_k" /> が <InlineMath math="0" /> でない整数で <InlineMath math="Q_k \mid d - P_k^2" /> をみたし、完全商が <InlineMath math="x_k = (P_k + \sqrt{d})/Q_k" /> であることを示す。<InlineMath math="k = 0" /> では第1段のとおりである。<InlineMath math="k" /> で成り立つとすると</p>
                 <BlockMath math="x_k - a_k = \frac{P_k - a_k Q_k + \sqrt{d}}{Q_k} = \frac{\sqrt{d} - P_{k+1}}{Q_k}" />
                 <p className="mt-2">なので</p>
-                <BlockMath math="x_{k+1} = \frac{Q_k}{\sqrt{d} - P_{k+1}} = \frac{Q_k(\sqrt{d} + P_{k+1})}{d - P_{k+1}^2} = \frac{P_{k+1} + \sqrt{d}}{Q_{k+1}}" />
+                <BlockMath math="\begin{aligned} x_{k+1} &= \frac{Q_k}{\sqrt{d} - P_{k+1}} = \frac{Q_k(\sqrt{d} + P_{k+1})}{d - P_{k+1}^2} \\ &= \frac{P_{k+1} + \sqrt{d}}{Q_{k+1}} \end{aligned}" />
                 <p className="mt-2">である。<InlineMath math="d - P_{k+1}^2 = d - (a_k Q_k - P_k)^2 \equiv d - P_k^2 \equiv 0 \pmod{Q_k}" /> なので <InlineMath math="Q_{k+1}" /> は整数であり、<InlineMath math="d" /> は平方数でないので <InlineMath math="Q_{k+1} \neq 0" /> である。また <InlineMath math="Q_k Q_{k+1} = d - P_{k+1}^2" /> より <InlineMath math="Q_{k+1} \mid d - P_{k+1}^2" /> である。</p>
                 <p className="mt-2"><b>第3段：共役が十分先で負になること。</b><InlineMath math="x = (x_k p_{k-1} + p_{k-2})/(x_k q_{k-1} + q_{k-2})" />（<InlineMath math="k \geq 1" />、Proposition 8.2-1 と Theorem 8.1-2）の分母を払った式 <InlineMath math="x(x_k q_{k-1} + q_{k-2}) = x_k p_{k-1} + p_{k-2}" /> の両辺の共役をとると、Lemma 8.4-2 (2) より <InlineMath math="x'(x'_k q_{k-1} + q_{k-2}) = x'_k p_{k-1} + p_{k-2}" /> である。<InlineMath math="x'" /> は無理数なので <InlineMath math="x' q_{k-1} - p_{k-1} \neq 0" /> であり、<InlineMath math="x'_k" /> について解くと</p>
-                <BlockMath math="x'_k = -\frac{q_{k-2}}{q_{k-1}} \cdot \frac{x' - p_{k-2}/q_{k-2}}{x' - p_{k-1}/q_{k-1}} \quad (k \geq 2)" />
-                <p className="mt-2">である。<InlineMath math="k \to \infty" /> で <InlineMath math="p_k/q_k \to x" />（Theorem 8.2-1）であり、<InlineMath math="x - x' = 2\beta\sqrt{d} \neq 0" /> なので、右辺の二つ目の分数は <InlineMath math="1" /> に収束する。よって十分大きな <InlineMath math="k" /> ではこの分数は正であり、<InlineMath math="q_{k-2}, q_{k-1} > 0" /> なので <InlineMath math="x'_k < 0" /> である。</p>
+                <BlockMath math="x'_k = -\frac{q_{k-2}}{q_{k-1}} \cdot \frac{x' - p_{k-2}/q_{k-2}}{x' - p_{k-1}/q_{k-1}}" />
+                <p className="mt-2">である（<InlineMath math="k \geq 2" />）。<InlineMath math="k \to \infty" /> で <InlineMath math="p_k/q_k \to x" />（Theorem 8.2-1）であり、<InlineMath math="x - x' = 2\beta\sqrt{d} \neq 0" /> なので、右辺の二つ目の分数は <InlineMath math="1" /> に収束する。よって十分大きな <InlineMath math="k" /> ではこの分数は正であり、<InlineMath math="q_{k-2}, q_{k-1} > 0" /> なので <InlineMath math="x'_k < 0" /> である。</p>
                 <p className="mt-2"><b>第4段：有限性と周期性。</b>ある <InlineMath math="K" /> 以上のすべての <InlineMath math="k" /> で <InlineMath math="x'_k < 0" /> とする。<InlineMath math="k \geq K" />（<InlineMath math="K \geq 1" /> としてよい）では <InlineMath math="x_k > 1 > 0 > x'_k" /> なので</p>
                 <BlockMath math="x_k - x'_k = \frac{2\sqrt{d}}{Q_k} > 0" />
                 <p className="mt-2">より <InlineMath math="Q_k > 0" /> である。すると <InlineMath math="k \geq K" /> で <InlineMath math="Q_k Q_{k+1} = d - P_{k+1}^2 > 0" /> なので <InlineMath math="P_{k+1}^2 < d" />、また <InlineMath math="Q_k \leq Q_k Q_{k+1} \leq d" /> である。したがって <InlineMath math="k \geq K + 1" /> では <InlineMath math="|P_k| < \sqrt{d}" />、<InlineMath math="1 \leq Q_k \leq d" /> であり、組 <InlineMath math="(P_k, Q_k)" /> は有限個の値しかとらない。鳩の巣原理により、ある <InlineMath math="i < j" /> で <InlineMath math="(P_i, Q_i) = (P_j, Q_j)" />、すなわち <InlineMath math="x_i = x_j" /> となる。完全商は直前の完全商だけで決まるので、以後 <InlineMath math="x_{i+n} = x_{j+n}" />、<InlineMath math="a_{i+n} = a_{j+n}" /> がすべての <InlineMath math="n \geq 0" /> で成り立つ。よって展開は周期 <InlineMath math="j - i" /> の周期連分数である。</p>
@@ -218,6 +218,11 @@ export default function PeriodicContinuedFractions() {
                 <p className="mt-2">の形になり、周期の最後が <InlineMath math="2a_0" /> で、その手前の <InlineMath math="a_1, \ldots, a_{l-1}" /> は左右対称に並ぶことが知られています。これは、純周期になる二次無理数を特徴づけたガロアの定理から導かれます。また Example 8.4-5 で <InlineMath math="Q_k = 1" /> となるのは周期の区切り目 <InlineMath math="k = 4" /> だけでした。この <InlineMath math="Q_k" /> と周期の長さが、Chapter 9 でペル方程式の解を求める鍵になります。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「周期連分数と二次無理数」について見てきました。最後に、要点をまとめておきます。次の第9章では「ペル方程式」を学びます。
+            </p>
 
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

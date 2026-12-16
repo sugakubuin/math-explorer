@@ -91,6 +91,11 @@ export default function GreensTheoremStatement() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「グリーンの定理の主張」の内容を、次にまとめます。続く §4.2 では「グリーンの定理の証明」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>有界閉領域の境界の正の向きは、領域を左手に見ながら進む向きである。</li>

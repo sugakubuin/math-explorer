@@ -148,6 +148,11 @@ export default function NeighborhoodBaseFirstCountability() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「近傍基と第一可算公理」を学びました。大切な点を次に整理します。続く §2.6 では「第二可算公理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

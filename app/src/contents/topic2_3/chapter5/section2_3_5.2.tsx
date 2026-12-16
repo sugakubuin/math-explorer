@@ -73,6 +73,10 @@ export default function HeineCantorTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 5.2-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 5.2-1 (定理の適用)">
                 <p><InlineMath math="f(x) = x\sin(1/x)" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> は <InlineMath math="[0, 1]" /> 上で連続である。実際、<InlineMath math="x \neq 0" /> では連続関数の積であり、<InlineMath math="x = 0" /> では <InlineMath math="|f(x)| \le |x| \to 0" /> であるから <InlineMath math="f" /> は <InlineMath math="0" /> で連続である。ハイネ＝カントールの定理により、<InlineMath math="f" /> は <InlineMath math="[0, 1]" /> 上で一様連続である。<InlineMath math="f" /> は <InlineMath math="x = 0" /> の近くで激しく振動するが、振幅が <InlineMath math="|x|" /> で抑えられているため、定理の結論が成り立つ。</p>
             </ContentBox>
@@ -113,6 +117,10 @@ export default function HeineCantorTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 5.2-1 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 5.2-3 (階段関数近似の誤差)">
                 <p><InlineMath math="f(x) = x^2" /> を <InlineMath math="[0, 1]" /> 上で <InlineMath math="n" /> 等分割し、各小区間 <InlineMath math="[(k-1)/n, k/n)" /> で左端の値 <InlineMath math="((k-1)/n)^2" /> をとる階段関数を <InlineMath math="g" /> とする。この区間上で</p>

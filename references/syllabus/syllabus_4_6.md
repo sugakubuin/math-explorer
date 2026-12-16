@@ -173,7 +173,7 @@
   - Definition 3.1-1 (局所微分同相写像：滑らかな $F : M \to N$ が、各点 $p$ の開近傍 $U$ を開集合 $F(U)$ に微分同相に移すとき、局所微分同相写像（local diffeomorphism）という)
   - Example 3.1-1 (直線を円周に巻く：$F : \mathbb{R} \to S^1$、$F(t) = (\cos t, \sin t)$ は、長さ $2\pi$ 未満の開区間を開弧に微分同相に移すので、局所微分同相写像である。$F(0) = F(2\pi)$ なので、微分同相写像ではない)
   - Theorem 3.1-1 (逆関数定理：滑らかな $F : M \to N$ の点 $p$ で $dF_p$ が線形同型ならば、$p$ の開近傍 $U$ で、$F : U \to F(U)$ が開集合への微分同相写像となるものがある)
-  - Proof ($p$ と $F(p)$ のチャートで表した写像を $f$ とする。$dF_p$ が同型なので次元は等しく、Proposition 2.3-2 より $f$ のヤコビ行列は正則である。2-2 微分積分学II Theorem 9.2-2 より $f$ は局所的に $C^1$ 級の逆をもち、Lemma 3.1-1 よりその逆は滑らかである)
+  - Proof ($p$ と $F(p)$ のチャートで表した写像を $f$ とする。$dF_p$ が同型なので次元は等しく、Proposition 2.3-2 より $f$ のヤコビ行列は正則である。2-2 微分積分学II の Theorem 9.2-2 より $f$ は局所的に $C^1$ 級の逆をもち、Lemma 3.1-1 よりその逆は滑らかである)
   - Corollary 3.1-1 (大域化：すべての点で $dF_p$ が同型ならば、$F$ は局所微分同相写像で、開写像である。さらに全単射ならば、微分同相写像である)
   - Proof (前半は Theorem 3.1-1 による。全単射の場合、逆写像は各点の近くで局所的な逆と一致するので滑らかである)
   - Corollary 3.1-2 (座標の判定：$n$ 次元多様体の点 $p$ の近くの滑らかな関数 $f^1, \ldots, f^n$ について、$F = (f^1, \ldots, f^n)$ の微分 $dF_p$ が同型ならば、$f^1, \ldots, f^n$ は $p$ の近くの局所座標である)
@@ -207,7 +207,7 @@
   - Definition 3.3-1 (埋め込み：はめ込み $F : N \to M$ が、像 $F(N)$（部分空間の位相）への同相写像であるとき、埋め込み（embedding）という)
   - Example 3.3-1 (8の字曲線：$\beta : (-\pi,\pi) \to \mathbb{R}^2$、$\beta(t) = (\sin 2t, \sin t)$ は単射なはめ込みである。しかし像は8の字の形のコンパクト集合で、定義域はコンパクトでない。よって像への同相写像ではなく、埋め込みではない)
   - Proposition 3.3-1 (コンパクトな場合：$N$ がコンパクトならば、単射なはめ込み $F : N \to M$ は埋め込みである)
-  - Proof ($F : N \to F(N)$ はコンパクト空間からハウスドルフ空間への連続な全単射なので、同相写像である（2-5 位相空間論 Theorem 7.3-2）)
+  - Proof ($F : N \to F(N)$ はコンパクト空間からハウスドルフ空間への連続な全単射なので、同相写像である（2-5 位相空間論 の Theorem 7.3-2）)
 
 - **2. 部分多様体**
   - Definition 3.3-2 (部分多様体：$M$ を $n$ 次元とする。部分集合 $S$ の各点 $p$ に、$M$ のチャート $(U,\varphi)$ で $\varphi(U \cap S) = \varphi(U) \cap (\mathbb{R}^k \times \{0\})$ となるものがとれるとき、$S$ を $k$ 次元の部分多様体（submanifold）、または埋め込まれた部分多様体という。このチャートを $S$ に適合したチャートという)
@@ -288,7 +288,7 @@
 
 - **1. 解の初期値への依存**
   - Lemma 4.3-1 (パラメータをもつ線形方程式：行列値の $A(t,x)$、$B(t,x)$ と $C(x)$ が $C^k$ 級（$k \ge 0$）で、$J \times W$ 上 $\|A\| \le L$、$L\varepsilon < 1$ とする。このとき $\partial_tK = AK + B, \qquad K(0,x) = C(x)$ の解 $K$ がただ1つあり、$J \times \mathrm{int}\,W$ で $C^k$ 級である)
-  - Proof (写像 $\displaystyle K \mapsto C + \int_0^t(AK + B)\,ds$ は、$J \times W$ 上の連続関数の空間で定数 $L\varepsilon$ の縮小写像なので、連続な解がただ1つある（2-5 位相空間論 Theorem 10.4-1）。$k$ に関する帰納法を行う)
+  - Proof (写像 $\displaystyle K \mapsto C + \int_0^t(AK + B)\,ds$ は、$J \times W$ 上の連続関数の空間で定数 $L\varepsilon$ の縮小写像なので、連続な解がただ1つある（2-5 位相空間論 の Theorem 10.4-1）。$k$ に関する帰納法を行う)
   - Theorem 4.3-1 (解の存在と滑らかな依存：$V \subset \mathbb{R}^n$ を開集合、$f : V \to \mathbb{R}^n$ を滑らかとする。各 $x_0 \in V$ に、近傍 $W_0$、$\varepsilon > 0$、滑らかな $\theta : (-\varepsilon,\varepsilon) \times W_0 \to V$ で $\partial_t\theta = f(\theta), \qquad \theta(0,x) = x$ を満たすものがある。初期値が同じ2つの解は、共通の定義区間で一致する)
   - Proof (閉球 $\overline{B}(x_0, 2r) \subset V$ 上で $|f| \le m$、$\|Df\| \le L$ とし、$m\varepsilon \le r$、$L\varepsilon < 1$ となる $\varepsilon$ をとる。$W = \overline{B}(x_0, r)$ とする)
 

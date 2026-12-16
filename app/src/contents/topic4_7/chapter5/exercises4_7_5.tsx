@@ -45,16 +45,16 @@ export default function Exercises4_7_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={5}>
-                    <p>積 <InlineMath math="S^2\times\mathbb{R}" />（積計量）は完備で、<InlineMath math="\mathrm{Ric} \ge 0" /> であるが、コンパクトでないことを確かめ、これが Theorem 5.2-1 の仮定を、どの <InlineMath math="\kappa > 0" /> でも満たさない理由を説明せよ。</p>
+                    <p>積 <InlineMath math="S^2\times\mathbb{R}" />（積計量）は完備で、<InlineMath math="\mathrm{Ric} \ge 0" /> であるが、コンパクトでないことを確かめよ。また、ボンネ＝マイヤーの定理「<InlineMath math="n \ge 2" /> 次元の完備で連結なリーマン多様体が、定数 <InlineMath math="\kappa > 0" /> に対してすべての単位ベクトル <InlineMath math="v" /> で <InlineMath math="\mathrm{Ric}(v,v) \ge (n-1)\kappa" /> を満たすならば、コンパクトである」（Theorem 5.2-1）の仮定を、<InlineMath math="S^2\times\mathbb{R}" /> がどの <InlineMath math="\kappa > 0" /> でも満たさない理由を説明せよ。</p>
                     <ExerciseSolution>
-                        <p>積多様体は、各因子が完備なので完備で、<InlineMath math="\mathbb{R}" /> の因子のため、コンパクトでない。Ric は <InlineMath math="g_{S^2} \oplus 0" /> なので <InlineMath math="\mathrm{Ric} \ge 0" /> である（問題 4.5）。<InlineMath math="\mathbb{R}" /> 方向の単位ベクトル <InlineMath math="\partial_t" /> に対して <InlineMath math="\mathrm{Ric}(\partial_t,\partial_t) = 0" /> で、これは <InlineMath math="(n-1)\kappa = 2\kappa > 0" /> 以上ではない。したがって、仮定は成り立たず、結論（コンパクト性）も成り立たない。</p>
+                        <p>積多様体は、各因子が完備なので完備で、<InlineMath math="\mathbb{R}" /> の因子のため、コンパクトでない。Ric は <InlineMath math="g_{S^2} \oplus 0" /> なので <InlineMath math="\mathrm{Ric} \ge 0" /> である（問題 4.5）。<InlineMath math="\mathbb{R}" /> 方向の単位ベクトル <InlineMath math="\partial_t" /> に対して <InlineMath math="\mathrm{Ric}(\partial_t,\partial_t) = 0" /> で、これは <InlineMath math="(n-1)\kappa = 2\kappa > 0" /> 以上ではない。したがって、定理の仮定は成り立たず、定理は適用できない。実際、<InlineMath math="S^2\times\mathbb{R}" /> はコンパクトでない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={6}>
-                    <p>単位球面 <InlineMath math="S^2" /> の赤道 <InlineMath math="\gamma(t) = (\pi/2,t)" />（<InlineMath math="0 \le t \le 2\pi" />）に沿って、閉曲線の変分 <InlineMath math="H(s,t) = \exp_{\gamma(t)}(sE)" />（<InlineMath math="E = \partial_\theta" />）のエネルギーの2階微分を、Theorem 5.1-1 の公式（閉曲線版）で計算し、Example 3.2-3 と比較せよ。</p>
+                    <p>単位球面 <InlineMath math="S^2" /> の赤道 <InlineMath math="\gamma(t) = (\pi/2,t)" />（<InlineMath math="0 \le t \le 2\pi" />）に沿って、閉曲線の変分 <InlineMath math="H(s,t) = \exp_{\gamma(t)}(sN)" />（<InlineMath math="N = \partial_\theta" />）のエネルギーの2階微分を、第2変分公式 <InlineMath math="\displaystyle \frac{d^2}{ds^2}\Big|_{s=0}E = \int_0^{2\pi}\bigl(|V'|^2 - g(R(V,\gamma')\gamma',V)\bigr)dt" />（閉曲線では境界項が消える。Theorem 5.1-1）で計算せよ。さらに、赤道を緯線 <InlineMath math="c_s(t) = (\pi/2 - s,\ t)" /> に変形すると <InlineMath math="E(c_s) = \pi\cos^2 s" /> となること（Example 3.2-3）と比較せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="E = \partial_\theta" /> は、赤道に沿って平行な単位ベクトル場である（<InlineMath math="\nabla_{\partial_\phi}\partial_\theta = \cot\theta\,\partial_\phi = 0" />）。<InlineMath math="V' = 0" />、<InlineMath math="g(R(V,\gamma')\gamma',V) = K = 1" /> なので、閉曲線では境界項が打ち消し合い、次を得る。</p>
+                        <p><InlineMath math="N = \partial_\theta" /> は、赤道に沿って平行な単位ベクトル場である（<InlineMath math="\nabla_{\partial_\phi}\partial_\theta = \cot\theta\,\partial_\phi = 0" />）。変分ベクトル場は <InlineMath math="V = N" /> で、<InlineMath math="V' = 0" />、<InlineMath math="g(R(V,\gamma')\gamma',V) = K = 1" /> である。閉曲線の場合も、境界項が端点で打ち消し合うので、Theorem 5.1-1 と同じ議論で第2変分公式が成り立ち、次を得る。</p>
                         <BlockMath math="E''(0) = \int_0^{2\pi}(0 - 1)\,dt = -2\pi" />
                         <p>これは、Example 3.2-3 の <InlineMath math="E(c_s) = \pi\cos^2s" /> の2階微分 <InlineMath math="-2\pi" /> と一致する。</p>
                     </ExerciseSolution>

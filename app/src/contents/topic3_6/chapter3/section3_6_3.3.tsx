@@ -90,6 +90,11 @@ export default function MovingEndpointExamples() {
                 <p>ロケットをできるだけ短い時間で目標の軌道に乗せる、といった最適制御問題では、終端の時刻や状態が自由であることがよくあります。ポントリャーギンの最大原理では、このとき随伴変数（Chapter 5 の一般化運動量に当たる量）の終端値に、ここで導いた横断性条件と同じ形の条件が課されます。変分法の端点条件は、最適制御理論にそのまま受け継がれています。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「端点が動く問題の例」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「折れ角をもつ極値曲線」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>両端が曲線上を動く場合、両端で同じ形の横断性条件が成り立つ。</li>

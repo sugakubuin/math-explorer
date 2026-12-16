@@ -147,6 +147,11 @@ export default function SimpleFunctionIntegral() {
                 <p>リーマン積分では、区間 <InlineMath math="I_i" /> の上で一定値 <InlineMath math="c_i" /> をとる階段関数の積分を <InlineMath math="\sum c_i |I_i|" /> と定めます。単関数の積分は、区間 <InlineMath math="I_i" /> を任意の可測集合 <InlineMath math="A_i" /> に、長さ <InlineMath math="|I_i|" /> を測度 <InlineMath math="\mu(A_i)" /> に置き換えたものです。この一般化により、<InlineMath math="\mathbf{1}_{\mathbb{Q}}" /> のような関数も単関数として積分でき、さらに数え上げ測度や確率測度など、長さ以外の測度に対しても同じ枠組みで積分を扱えます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「単関数の積分」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「非負値可測関数の積分」を扱います。
+            </p>
+
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>非負値単関数の積分を、標準形を用いて <InlineMath math="\int s = \sum a_i \mu(A_i)" /> と定める。約束 <InlineMath math="0 \cdot \infty = 0" /> を使う。</li>

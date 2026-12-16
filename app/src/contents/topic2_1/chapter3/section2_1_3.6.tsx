@@ -98,7 +98,7 @@ export default function QuotientVectorSpace() {
             <p className="leading-relaxed">この形の行列式を考えると、固有多項式が <InlineMath math="\Phi_f = \Phi_A \Phi_D" /> と分解することがわかります。次元についての帰納法で定理を示すときに、よく使う分解です。</p>
 
             <ContentBox type="remark" title="直交補空間との違い">
-                <p>内積があれば、<InlineMath math="V/W" /> は直交補空間 <InlineMath math="W^{\perp}" /> と同型です。しかし直交補空間は内積の取り方に依存します。商空間は内積を使わずに定まり、どんな体の上でも作れます。同じ構成は、群論の剰余群、環論の剰余環や剰余加群にも現れます。</p>
+                <p>第8章で扱う内積を先取りして使うと、有限次元の <InlineMath math="V" /> では、<InlineMath math="V/W" /> は <InlineMath math="W" /> の直交補空間 <InlineMath math="W^{\perp}" />（<InlineMath math="W" /> のすべての元と直交するベクトル全体。第8章で定義します）と同型です。しかし直交補空間は内積の取り方に依存します。商空間は内積を使わずに定まり、どんな体の上でも作れます。同じ構成は、群論の剰余群、環論の剰余環や剰余加群にも現れます。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

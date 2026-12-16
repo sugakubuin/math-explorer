@@ -136,6 +136,11 @@ export default function SymmetricMatrixEigenvectors() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「実対称行列の固有ベクトルの直交性」の内容を、次にまとめます。続く §11.3 では「スペクトル定理（実対称行列版）」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§11.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

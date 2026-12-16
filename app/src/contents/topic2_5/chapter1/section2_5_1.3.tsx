@@ -180,6 +180,11 @@ export default function BaseOfTopology() {
                 <p>開基は「基底」あるいは「開基底」とも呼ばれ、英語では base または basis といいます。ベクトル空間の基底との類似はありますが、開基の表し方は一意ではなく、また和集合は重なりを許す点が異なります。</p>
                 <p className="mt-2">可算個の元からなる開基が存在するかどうかは、後で第二可算公理（§2.6）として扱う重要な性質です。ユークリッド空間はこの条件を満たします。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「開基の定義と開基の条件」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「準開基から位相を生成する」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

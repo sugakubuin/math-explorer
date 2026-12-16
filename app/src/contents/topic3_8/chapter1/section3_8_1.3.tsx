@@ -124,6 +124,11 @@ export default function GroupActionStabilizer() {
                 <p><InlineMath math="G" /> は、部分群全体の集合に共役 <InlineMath math="g \cdot H = gHg^{-1}" /> で作用します。このとき <InlineMath math="H" /> の固定部分群は <InlineMath math="\{g \in G \mid gHg^{-1} = H\}" /> であり、2-8 群論I の Definition 4.1-3 の正規化群 <InlineMath math="N_G(H)" /> に一致します。<InlineMath math="H" /> が正規部分群であることは、この作用で <InlineMath math="H" /> が固定点になること、すなわち軌道の大きさが 1 であることと言い換えられます。中心化群 <InlineMath math="C_G(a)" /> と正規化群 <InlineMath math="N_G(H)" /> は、どちらも共役作用の固定部分群なのです。この見方は、§1.4 で共役類や共役な部分群の個数を数えるときに役立ちます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「固定部分群（Stabilizer）」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「軌道・固定部分群定理」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>点 <InlineMath math="x" /> を固定する元全体 <InlineMath math="G_x" /> は部分群であり、固定部分群という。</li>

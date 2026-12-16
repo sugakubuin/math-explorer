@@ -54,6 +54,10 @@ export default function Section2_3_2_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 2.3-1 (漸化式の収束)">
                 <p><InlineMath math="a_1 = \sqrt{2}" />、<InlineMath math="a_{n+1} = \sqrt{2 + a_n}" /> で定まる数列を考える。<InlineMath math="a_n < 2" /> を帰納法で示す。<InlineMath math="a_1 < 2" /> であり、<InlineMath math="a_n < 2" /> ならば <InlineMath math="a_{n+1} = \sqrt{2 + a_n} < \sqrt{4} = 2" /> である。また</p>
                 <BlockMath math="a_{n+1}^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) > 0" />
@@ -121,6 +125,10 @@ export default function Section2_3_2_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.3-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 2.3-3 (閉区間でなければ成り立たない例)">
                 <p>開区間の列 <InlineMath math="(0, 1/n)" /> は縮小し、幅は <InlineMath math="0" /> に収束するが、共通部分は空である。実際、<InlineMath math="x > 0" /> ならばアルキメデスの原理（Theorem 2.4-1）により <InlineMath math="1/n < x" /> となる <InlineMath math="n" /> があり、<InlineMath math="x \notin (0, 1/n)" /> である。閉区間であるという仮定が必要であることが分かる。</p>
             </ContentBox>
@@ -176,6 +184,10 @@ export default function Section2_3_2_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.3-3 が実際にどう働くかを、次の例で確認します。
+            </p>
+
             <ContentBox type="example" title="Example 2.3-5 (部分列の取り出し)">
                 <p><InlineMath math="a_n = (-1)^n + 1/n" /> は有界である。偶数番目の項からなる部分列 <InlineMath math="a_{2k} = 1 + 1/(2k)" /> は <InlineMath math="1" /> に、奇数番目の項からなる部分列 <InlineMath math="a_{2k-1} = -1 + 1/(2k-1)" /> は <InlineMath math="-1" /> に収束する。数列自体は収束しないが、有界であるから収束する部分列が存在することが確認できる。</p>
             </ContentBox>
@@ -228,6 +240,10 @@ export default function Section2_3_2_3() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                続いて、次の命題を示します。
+            </p>
 
             <ContentBox type="proposition" title={<span>Proposition 2.3-1 (コーシー列の収束 <InlineMath math="\Rightarrow" /> 単調収束定理)</span>}>
                 <p>
@@ -333,6 +349,10 @@ export default function Section2_3_2_3() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 2.3-5 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 2.3-6 (有理数との対比)">
                 <p><InlineMath math="[0, 1]" /> の有理数は、<InlineMath math="0, 1, 1/2, 1/3, 2/3, 1/4, 3/4, \dots" /> のように分母の小さい順に並べると、数列 <InlineMath math="(q_n)" /> として並べ尽くせる。Theorem 2.3-5 をこの数列に適用すると、どの <InlineMath math="q_n" /> とも異なる <InlineMath math="[0, 1]" /> の点、すなわち無理数が存在することが分かる。</p>
             </ContentBox>
@@ -344,6 +364,11 @@ export default function Section2_3_2_3() {
             <ContentBox type="remark" title="非可算性の意味">
                 <p>有理数全体は数列として並べられるのに対し、実数全体は並べられないという事実は、無理数が有理数よりも「はるかに多く」存在することを意味します。一般の濃度の議論は素朴集合論で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「完備性の同値命題」の内容を、次にまとめます。続く §2.4 では「アルキメデスの原理と有理数の稠密性」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

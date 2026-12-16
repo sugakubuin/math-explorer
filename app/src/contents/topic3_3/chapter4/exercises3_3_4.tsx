@@ -92,13 +92,13 @@ export default function Exercises3_3_Chapter4() {
             <ExerciseCategory type="advanced">
 
                 <ExerciseProblem chapterId="4" number={8}>
-                    <p><InlineMath math="\mu(X) < \infty" />、<InlineMath math="1 \le p < r < \infty" /> とする。可測関数列 <InlineMath math="f_n" /> が <InlineMath math="f" /> に概収束し、<InlineMath math="\sup_n \|f_n\|_r \le C < \infty" /> を満たすならば、<InlineMath math="\|f_n - f\|_p \to 0" /> であることを証明せよ。</p>
+                    <p><InlineMath math="\mu(X) < \infty" />、<InlineMath math="1 \le p < r < \infty" /> とする。可測関数列 <InlineMath math="f_n" /> が <InlineMath math="f" /> に概収束し、<InlineMath math="\displaystyle \sup_n \|f_n\|_r \le C < \infty" /> を満たすならば、<InlineMath math="\|f_n - f\|_p \to 0" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p><b>Step 1（極限の評価）</b>：<InlineMath math="|f_n|^r \to |f|^r" /> a.e. なので、ファトゥの補題（Corollary 3.4-1）より <InlineMath math="\int |f|^r \le C^r" />、すなわち <InlineMath math="\|f\|_r \le C" /> である。ミンコフスキーの不等式より <InlineMath math="\|f_n - f\|_r \le 2C" /> である。</p>
                         <p className="mt-4"><b>Step 2（小さい集合上の評価）</b>：可測集合 <InlineMath math="E" /> について、<InlineMath math="|f_n - f|^p" /> と <InlineMath math="\mathbf{1}_E" /> にヘルダーの不等式を指数 <InlineMath math="r/p" /> とその共役指数で使うと（Proposition 4.3-1 の証明と同様）</p>
                         <BlockMath math="\begin{aligned} \int_E |f_n - f|^p &\le \|f_n - f\|_r^p \, \mu(E)^{1 - p/r} \\ &\le (2C)^p \mu(E)^{1 - p/r} \end{aligned}" />
                         <p>である。</p>
-                        <p className="mt-4"><b>Step 3（エゴロフの定理）</b>：<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="(2C)^p \delta^{1 - p/r} < \varepsilon/2" /> となる <InlineMath math="\delta > 0" /> をとる。エゴロフの定理（Theorem 2.5-1）より、<InlineMath math="\mu(E) < \delta" /> で <InlineMath math="X \setminus E" /> 上で <InlineMath math="f_n \to f" /> が一様収束するような <InlineMath math="E" /> がある。十分大きい <InlineMath math="n" /> で <InlineMath math="\sup_{X \setminus E} |f_n - f|^p \, \mu(X) < \varepsilon/2" /> となるので、</p>
+                        <p className="mt-4"><b>Step 3（エゴロフの定理）</b>：<InlineMath math="\varepsilon > 0" /> とする。<InlineMath math="(2C)^p \delta^{1 - p/r} < \varepsilon/2" /> となる <InlineMath math="\delta > 0" /> をとる。エゴロフの定理（Theorem 2.5-1）より、<InlineMath math="\mu(E) < \delta" /> で <InlineMath math="X \setminus E" /> 上で <InlineMath math="f_n \to f" /> が一様収束するような <InlineMath math="E" /> がある。十分大きい <InlineMath math="n" /> で <InlineMath math="\displaystyle \sup_{X \setminus E} |f_n - f|^p \, \mu(X) < \varepsilon/2" /> となるので、</p>
                         <BlockMath math="\begin{aligned} \|f_n - f\|_p^p &= \int_{X \setminus E} |f_n - f|^p + \int_E |f_n - f|^p \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \end{aligned}" />
                         <p>である。よって <InlineMath math="\|f_n - f\|_p \to 0" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

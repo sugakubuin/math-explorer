@@ -42,7 +42,7 @@ export default function ClassificationOfPlaneIsometries() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(<InlineMath math="\Leftarrow" />) <InlineMath math="A" /> が直交行列ならば 2-1 Proposition 10.2-2 より <InlineMath math="|Au| = |u|" /> であるから <InlineMath math="|f(x) - f(y)| = |A(x - y)| = |x - y|" />。</p>
+                <p>(<InlineMath math="\Leftarrow" />) <InlineMath math="A" /> が直交行列ならば 2-1 線形代数学II の Proposition 10.2-2 より <InlineMath math="|Au| = |u|" /> であるから <InlineMath math="|f(x) - f(y)| = |A(x - y)| = |x - y|" />。</p>
                 <p>(<InlineMath math="\Rightarrow" />) <InlineMath math="g(x) = f(x) - f(0)" /> とおくと、<InlineMath math="g" /> も合同変換で <InlineMath math="g(0) = 0" /> である。このとき <InlineMath math="|g(x)| = |g(x) - g(0)| = |x|" /> であり、</p>
                 <BlockMath math="|g(x) - g(y)|^2 = |x - y|^2" />
                 <p>を展開して <InlineMath math="|g(x)|^2 = |x|^2" />、<InlineMath math="|g(y)|^2 = |y|^2" /> を代入すると、<InlineMath math="g(x) \cdot g(y) = x \cdot y" /> を得る。すなわち <InlineMath math="g" /> は内積を保つ。次に <InlineMath math="g" /> が線形であることを示す。<InlineMath math="w = g(x + y) - g(x) - g(y)" /> とおくと、内積の保存から</p>

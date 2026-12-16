@@ -135,6 +135,11 @@ export default function HelmholtzDecomposition() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「ヘルムホルツの分解定理」を学びました。大切な点を次に整理します。
+            </p>
+
             <ContentBox type="note" title="§7.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>回転が <InlineMath math="\mathbf{0}" /> の場を渦なし場、発散が <InlineMath math="0" /> の場を湧き出しなし場といい、<InlineMath math="\mathrm{rot}\,\mathbf{A} = \mathbf{F}" /> となる <InlineMath math="\mathbf{A}" /> をベクトルポテンシャルという。</li>

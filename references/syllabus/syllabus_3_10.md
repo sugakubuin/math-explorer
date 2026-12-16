@@ -34,7 +34,7 @@
   - Definition 1.2-1 (代数的元と超越的元：$\alpha \in K$ が $0$ でない $f \in F[x]$ の根であるとき $F$ 上代数的（algebraic）、そうでないとき超越的（transcendental）という；$\mathbb{Q}$ 上代数的な複素数を代数的数、超越的な複素数を超越数という)
   - Example 1.2-1 (代数的数と超越数：$\sqrt{2}$、$i$、$\sqrt[3]{2}$、$\sqrt{2} + \sqrt{3}$（$x^4 - 10x^2 + 1$ の根になる計算）は代数的数；$\pi$ と $e$ は超越数であることが知られている)
   - Proposition 1.2-1 (超越的元が生成する体：$\alpha$ が $F$ 上超越的なら、代入写像 $F[x] \to F[\alpha]$ は同型で、$F(\alpha)$ は有理関数体 $F(x)$ と同型；特に $[F(\alpha) : F] = \infty$)
-  - Proof (核が $0$ であることから単射；商体の普遍性（3-9 環論 Theorem 4.3-2）で $F(x)$ に延長する)
+  - Proof (核が $0$ であることから単射；商体の普遍性（3-9 環論 の Theorem 4.3-2）で $F(x)$ に延長する)
   - Example 1.2-2 ($\mathbb{Q}(\pi)$ の構造：$\mathbb{Q}(\pi) \cong \mathbb{Q}(x)$；$1, \pi, \pi^2, \ldots$ が $\mathbb{Q}$ 上一次独立であること)
   - Proposition 1.2-2 (代数的数の可算性：代数的数全体は可算集合であり、特に超越数が存在する)
   - Proof (整数係数多項式の集合が可算で、各多項式の根は有限個；$\mathbb{C}$ は非可算)
@@ -106,7 +106,7 @@
   - Definition 2.1-2 (重根と重複度：$f \in F[x]$ の根 $\alpha \in K$ について、$(x - \alpha)^2 \mid f$ となる $\alpha$ を重根（multiple root）、そうでない根を単根という；$(x - \alpha)^m \mid f$ となる最大の $m$ を重複度という)
   - Example 2.1-3 (重複度の計算：$x^3 - 3x + 2 = (x - 1)^2(x + 2)$ で $1$ は重複度 2 の重根、$-2$ は単根であることの確認)
   - Theorem 2.1-1 (重根の判定：(1) $\alpha$ が $f$ の重根 $\iff f(\alpha) = f'(\alpha) = 0$；(2) $f$ がどの拡大体でも重根をもたない $\iff \gcd(f, f') = 1$)
-  - Proof ((1) は Example 2.1-2 の計算；(2) は gcd がベズーの等式で表されて拡大体でも変わらないこと（3-9 環論 Theorem 6.4-1）と、クロネッカーの構成（Proposition 1.3-1）による)
+  - Proof ((1) は Example 2.1-2 の計算；(2) は gcd がベズーの等式で表されて拡大体でも変わらないこと（3-9 環論 の Theorem 6.4-1）と、クロネッカーの構成（Proposition 1.3-1）による)
   - Example 2.1-4 ($x^n - 1$ の重根：$\mathrm{char}\,F \nmid n$ なら $x^n - 1$ は重根をもたない（$\gcd(x^n - 1, nx^{n-1}) = 1$）；$\mathbb{F}_p$ 上では $x^p - 1 = (x - 1)^p$)
   - Corollary 2.1-1 (既約多項式の重根：既約な $f \in F[x]$ が重根をもつ $\iff f' = 0$)
   - Proof ($\gcd(f, f')$ は $f$ の約数なので、既約性から $1$ か $f$；$\deg f' < \deg f$ より $f \mid f'$ は $f' = 0$ を意味する)
@@ -162,7 +162,7 @@
   - Proof ($\gamma = \alpha + c\beta$ について、$g(x) = f(\gamma - cx)$ と $\beta$ の最小多項式 $h$ の共通根が $\beta$ だけになるように $c$ を選ぶ；$\gcd$ は $F(\gamma)$ 上で計算でき $x - \beta$ に等しい)
   - Example 2.4-2 ($\mathbb{Q}(\sqrt{2}, i)$ の原始元：$\mathbb{Q}(\sqrt{2}, i) = \mathbb{Q}(\sqrt{2} + i)$；$\sqrt{2} + i$ の最小多項式 $x^4 - 2x^2 + 9$ の計算)
   - Corollary 2.4-1 (有限次分離拡大は単拡大：有限次分離拡大 $K/F$ は原始元をもつ)
-  - Proof ($F$ が無限体なら定理を繰り返し使う；有限体なら $K^\times$ が巡回群（3-9 環論 Corollary 11.4-2）なので生成元が原始元)
+  - Proof ($F$ が無限体なら定理を繰り返し使う；有限体なら $K^\times$ が巡回群（3-9 環論 の Corollary 11.4-2）なので生成元が原始元)
   - Example 2.4-3 (原始元の選び方：$\mathbb{Q}(\sqrt[3]{2}, \omega) = \mathbb{Q}(\sqrt[3]{2} + \omega)$（$\omega = e^{2\pi i/3}$）；$\mathbb{F}_8 = \mathbb{F}_2(\alpha)$（$\alpha^3 = \alpha + 1$）)
 
 - **2. 中間体の個数と原始元**
@@ -225,7 +225,7 @@
   - Definition 3.3-2 (代数閉包：$F$ の代数拡大 $\overline{F}$ で代数閉体であるものを $F$ の代数閉包（algebraic closure）という)
   - Example 3.3-3 (代数閉包の例：$\mathbb{C}$ は $\mathbb{R}$ の代数閉包；$\overline{\mathbb{Q}}$ は $\mathbb{Q}$ の代数閉包；$\mathbb{C}$ は $\mathbb{Q}$ 上代数的でないので $\mathbb{Q}$ の代数閉包ではない)
   - Theorem 3.3-1 (代数閉包の存在と一意性：任意の体 $F$ は代数閉包をもち、2 つの代数閉包は $F$ 上同型)
-  - Proof (概略：存在はすべての多項式の根を添加する多変数多項式環を極大イデアル（3-9 環論 Corollary 3.3-1）で割る構成を可算回繰り返す；一意性は部分的な埋め込みの族にツォルンの補題（3-9 環論 Theorem 3.3-1）を適用する)
+  - Proof (概略：存在はすべての多項式の根を添加する多変数多項式環を極大イデアル（3-9 環論 の Corollary 3.3-1）で割る構成を可算回繰り返す；一意性は部分的な埋め込みの族にツォルンの補題（3-9 環論 の Theorem 3.3-1）を適用する)
   - Example 3.3-4 ($\mathbb{F}_p$ の代数閉包：$\overline{\mathbb{F}_p} = \bigcup_{n} \mathbb{F}_{p^{n!}}$ という記述（有限体の部分体構造は第 4 章）)
   - Remark (代数閉包と選択公理：存在と一意性の証明にはツォルンの補題が必要；同型は一意でなく、その自由度は無限次ガロア理論（発展的な体論）で扱う)
 
@@ -246,7 +246,7 @@
 
 - **2. 乗法群とフロベニウス自己同型**
   - Proposition 4.1-2 (有限体の乗法群：$|F| = q$ なら $F^\times$ は位数 $q - 1$ の巡回群で、すべての $a \in F$ が $a^q = a$ を満たす；$x^q - x = \prod_{a \in F}(x - a)$)
-  - Proof (巡回性は 3-9 環論 Corollary 11.4-2；ラグランジュの定理で $a^{q-1} = 1$；$q$ 個の根をもつので因数定理で積に分解)
+  - Proof (巡回性は 3-9 環論 の Corollary 11.4-2；ラグランジュの定理で $a^{q-1} = 1$；$q$ 個の根をもつので因数定理で積に分解)
   - Example 4.1-3 (乗法群の生成元：$\mathbb{F}_7^\times$ の生成元 $3$ の冪の計算；$\mathbb{F}_4^\times = \{1, \omega, \omega^2\}$)
   - Proposition 4.1-3 (フロベニウス自己同型：$|F| = p^n$ のとき、フロベニウス写像 $\mathrm{Frob}$ は $F$ の自己同型で、位数は $n$)
   - Proof (Corollary 2.3-1 で全単射；$\mathrm{Frob}^k = \mathrm{id}$ なら $F$ の全元が $x^{p^k} - x$ の根なので $p^n \leq p^k$)
@@ -433,7 +433,7 @@
   - Definition 6.1-1 (1 の冪根と原始冪根：$\zeta^n = 1$ を満たす元を 1 の $n$ 乗根といい、その全体を $\mu_n$ と書く；位数がちょうど $n$ のものを 1 の原始 $n$ 乗根（primitive $n$-th root of unity）という)
   - Example 6.1-1 (複素数の 1 の冪根：$\mathbb{C}$ で $\mu_4 = \{\pm 1, \pm i\}$、原始 4 乗根は $\pm i$；$\zeta_n = e^{2\pi i/n}$ は原始 $n$ 乗根で、$\zeta_n^k$ が原始的 $\iff \gcd(k, n) = 1$)
   - Proposition 6.1-1 (1 の冪根の群：$\mathrm{char}\,F \nmid n$ なら、$x^n - 1$ の分解体の中で $\mu_n$ は位数 $n$ の巡回群で、原始 $n$ 乗根はちょうど $\varphi(n)$ 個)
-  - Proof ($x^n - 1$ は分離的（Example 2.1-4）なので根は $n$ 個；体の乗法群の有限部分群は巡回群（3-9 環論 Corollary 11.4-2）；巡回群の生成元の個数)
+  - Proof ($x^n - 1$ は分離的（Example 2.1-4）なので根は $n$ 個；体の乗法群の有限部分群は巡回群（3-9 環論 の Corollary 11.4-2）；巡回群の生成元の個数)
   - Example 6.1-2 (有限体の 1 の冪根：$\mathbb{F}_7$ では $\mu_3 = \{1, 2, 4\}$ で原始 3 乗根は $2, 4$；$\mathbb{F}_2$ 上の $x^2 - 1 = (x - 1)^2$ では $\mathrm{char} \mid n$ で $\mu_2 = \{1\}$)
 
 - **2. 円分多項式**
@@ -443,8 +443,8 @@
   - Proof (各根の位数 $d$ で分類する；$n$ についての帰納法で、モニック多項式による $\mathbb{Z}[x]$ での割り算)
   - Example 6.1-4 ($\Phi_{12}$ の計算：$x^{12} - 1 = \Phi_1\Phi_2\Phi_3\Phi_4\Phi_6\Phi_{12}$ から $\Phi_{12} = x^4 - x^2 + 1$ を求める計算)
   - Theorem 6.1-1 (円分多項式の既約性：$\Phi_n(x)$ は $\mathbb{Q}$ 上既約)
-  - Proof ($\zeta$ の最小多項式 $f$ と $p \nmid n$ について $f(\zeta^p) = 0$ を示す；$\Phi_n = fg$ で $g(\zeta^p) = 0$ と仮定し、法 $p$ の還元で $\bar{f}$ と $\bar{g}$ が共通因子をもち $x^n - 1$ が $\mathbb{F}_p$ 上で重根をもつ矛盾を導く；ガウスの補題（3-9 環論 Theorem 8.2-1）を使う)
-  - Example 6.1-5 ($\Phi_p$ の既約性の別証明：$\Phi_p(x + 1)$ にアイゼンシュタインの判定法を適用した素数の場合の別証明（3-9 環論 Proposition 8.4-1）)
+  - Proof ($\zeta$ の最小多項式 $f$ と $p \nmid n$ について $f(\zeta^p) = 0$ を示す；$\Phi_n = fg$ で $g(\zeta^p) = 0$ と仮定し、法 $p$ の還元で $\bar{f}$ と $\bar{g}$ が共通因子をもち $x^n - 1$ が $\mathbb{F}_p$ 上で重根をもつ矛盾を導く；ガウスの補題（3-9 環論 の Theorem 8.2-1）を使う)
+  - Example 6.1-5 ($\Phi_p$ の既約性の別証明：$\Phi_p(x + 1)$ にアイゼンシュタインの判定法を適用した素数の場合の別証明（3-9 環論 の Proposition 8.4-1）)
   - Remark (円分多項式の係数：$n < 105$ では係数は $0, \pm 1$ のみだが、$\Phi_{105}$ には係数 $-2$ が現れる)
 
 ### §6.2 円分体のガロア群
@@ -470,7 +470,7 @@
 
 - **1. 作図可能性とガロア群**
   - Theorem 6.3-1 (2 冪次のガロア拡大と作図：$K/\mathbb{Q}$ が $K \subset \mathbb{C}$ のガロア拡大で $[K : \mathbb{Q}]$ が $2$ の冪なら、$K$ の元はすべて作図可能)
-  - Proof (2 群は指数 2 の部分群の列をもつ（3-8 群論II Theorem 3.2-1）；基本定理で 2 次拡大の塔を得て、各段は平方根の添加；Proposition 1.4-1)
+  - Proof (2 群は指数 2 の部分群の列をもつ（3-8 群論II の Theorem 3.2-1）；基本定理で 2 次拡大の塔を得て、各段は平方根の添加；Proposition 1.4-1)
   - Example 6.3-1 (正五角形：$[\mathbb{Q}(\zeta_5) : \mathbb{Q}] = 4$ なので $\zeta_5$ は作図可能；$\mathbb{Q} \subset \mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)$ の塔)
   - Theorem 6.3-2 (ガウス＝ヴァンツェルの定理：正 $n$ 角形が作図可能 $\iff$ $\varphi(n)$ が $2$ の冪 $\iff$ $n = 2^k p_1 \cdots p_r$（$p_i$ は相異なるフェルマー素数 $2^{2^m} + 1$）)
   - Proof (正 $n$ 角形の作図可能性は $\zeta_n \in \mathcal{C}$ と同値；Theorem 1.4-1 と Theorem 6.3-1 と Theorem 6.2-1；$2^a + 1$ が素数なら $a$ は 2 の冪)
@@ -490,10 +490,10 @@
 **内容:** 可解群の定義と性質の復習、$S_n$（$n \geq 5$）が可解でないことの交換子による証明
 
 - **1. 可解群の定義と基本性質**
-  - Definition 7.1-1 (可解群：部分群の列 $G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}$ で、$G_{i+1} \trianglelefteq G_i$ かつ $G_i/G_{i+1}$ がアーベル群となるものがあるとき、$G$ を可解群（solvable group）という；2-8 群論I Theorem 4.4-1 により導来列による定義と同値)
+  - Definition 7.1-1 (可解群：部分群の列 $G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}$ で、$G_{i+1} \trianglelefteq G_i$ かつ $G_i/G_{i+1}$ がアーベル群となるものがあるとき、$G$ を可解群（solvable group）という；2-8 群論I の Theorem 4.4-1 により導来列による定義と同値)
   - Example 7.1-1 (可解群の例：アーベル群は可解；$S_3 \supset A_3 \supset \{e\}$、$S_4 \supset A_4 \supset V_4 \supset \{e\}$ により $S_3$、$S_4$ は可解)
   - Proposition 7.1-1 (可解群の閉性：(1) 可解群の部分群と商群は可解；(2) $N \trianglelefteq G$ で $N$ と $G/N$ が可解なら $G$ は可解；(3) 有限可解群は、各因子が素数位数の巡回群である正規列をもつ)
-  - Proof ((1)(2) は 3-8 群論II Theorem 6.3-2 と 2-8 群論I Proposition 4.4-3；(3) は組成列の存在（3-8 群論II Theorem 6.1-1）と 3-8 群論II Theorem 6.3-1)
+  - Proof ((1)(2) は 3-8 群論II の Theorem 6.3-2 と 2-8 群論I の Proposition 4.4-3；(3) は組成列の存在（3-8 群論II の Theorem 6.1-1）と 3-8 群論II の Theorem 6.3-1)
   - Example 7.1-2 (位数 20 のアフィン群：位数 20 のフロベニウス群 $\{x \mapsto ax + b\}$（$a \in \mathbb{F}_5^\times$、$b \in \mathbb{F}_5$）が可解で、因子が $\mathbb{Z}/5\mathbb{Z}$、$\mathbb{Z}/2\mathbb{Z}$、$\mathbb{Z}/2\mathbb{Z}$ の正規列をもつこと)
 
 - **2. 5 次以上の対称群は可解でない**
@@ -501,7 +501,7 @@
   - Proof (相異なる $i, j, k, l, m$ について $(i\,j\,k) = (i\,j\,l)(i\,k\,m)(i\,j\,l)^{-1}(i\,k\,m)^{-1}$ であり、交換子は $N$ に属する)
   - Example 7.1-3 (交換子の検算：$(1\,2\,3) = (1\,2\,4)(1\,3\,5)(1\,2\,4)^{-1}(1\,3\,5)^{-1}$ を各点の行き先で検算する)
   - Theorem 7.1-1 ($S_n$ の非可解性：$n \geq 5$ なら $S_n$ は可解でない)
-  - Proof (可解列があれば Lemma 7.1-1 を繰り返し適用して $\{e\}$ が 3-巡回置換を含むことになり矛盾；別証明は 2-8 群論I Corollary 7.2-1)
+  - Proof (可解列があれば Lemma 7.1-1 を繰り返し適用して $\{e\}$ が 3-巡回置換を含むことになり矛盾；別証明は 2-8 群論I の Corollary 7.2-1)
   - Example 7.1-4 ($S_4$ では議論が使えない：$S_4$ では Lemma 7.1-1 の議論が使えず（5 文字が必要）、実際に $S_4$ は可解であること)
   - Remark (可解という名前の由来：「可解」は方程式が冪根で解けることに由来する；有限単純群の分類との関係)
 
@@ -557,6 +557,6 @@
   - Proof ($p$-巡回置換の冪を取り替えて互換を $(1\,2)$、巡回置換を $(1\,2\,\cdots\,p)$ にでき、共役で隣接互換がすべて得られる)
   - Example 7.4-2 ($S_5$ の生成：$S_5$ で $(1\,2\,3\,4\,5)$ と $(1\,2)$ から $(2\,3)$、$(3\,4)$、$(4\,5)$ を作る計算)
   - Proposition 7.4-1 (ガロア群が $S_p$ となる条件：素数 $p$ と既約な $f \in \mathbb{Q}[x]$（$\deg f = p$）が、ちょうど 2 個の虚根をもつなら $\mathrm{Gal}(f) \cong S_p$)
-  - Proof (根の 1 つを添加すると次数 $p$ なので $p \mid |\mathrm{Gal}(f)|$ で、コーシーの定理（3-8 群論II Theorem 3.1-1）から $p$-巡回置換をもつ；複素共役が互換；Lemma 7.4-1)
+  - Proof (根の 1 つを添加すると次数 $p$ なので $p \mid |\mathrm{Gal}(f)|$ で、コーシーの定理（3-8 群論II の Theorem 3.1-1）から $p$-巡回置換をもつ；複素共役が互換；Lemma 7.4-1)
   - Example 7.4-3 ($x^5 - 4x + 2$ は冪根で解けない：$x^5 - 4x + 2$：アイゼンシュタインで既約、微分と符号の変化から実根がちょうど 3 個なので、ガロア群は $S_5$ で冪根で解けない)
   - Remark (歴史と展望：アーベル（1824）とガロア（1832）の仕事；ガロア群の計算や逆ガロア問題はより進んだ体論や代数的整数論へ続く)

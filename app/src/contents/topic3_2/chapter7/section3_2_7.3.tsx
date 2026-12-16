@@ -107,7 +107,7 @@ export default function ResidueApplicationsDetailed() {
             </p>
 
             <ContentBox type="lemma" title="Lemma 7.3-1 (ジョルダンの補題)">
-                <p><InlineMath math="a > 0" /> とし、<InlineMath math="g" /> を各 <InlineMath math="\Gamma_R" /> 上で連続な関数として、<InlineMath math="M_R = \max_{\Gamma_R}|g|" /> とおく。<InlineMath math="R \to \infty" /> で <InlineMath math="M_R \to 0" /> ならば</p>
+                <p><InlineMath math="a > 0" /> とし、<InlineMath math="g" /> を各 <InlineMath math="\Gamma_R" /> 上で連続な関数として、<InlineMath math="\displaystyle M_R = \max_{\Gamma_R}|g|" /> とおく。<InlineMath math="R \to \infty" /> で <InlineMath math="M_R \to 0" /> ならば</p>
                 <BlockMath math="\lim_{R \to \infty}\int_{\Gamma_R} g(z)e^{iaz}\,dz = 0" />
                 <p className="mt-2">が成り立つ。これを<b>ジョルダンの補題（Jordan's lemma）</b>という。</p>
 
@@ -138,7 +138,7 @@ export default function ResidueApplicationsDetailed() {
             <ContentBox type="proof" title="Proof">
                 <p>Theorem 7.3-1 の証明と同じ閉曲線 <InlineMath math="\gamma_R" /> と回転数の計算を用いると、留数定理より</p>
                 <BlockMath math="\begin{aligned} &\int_{-R}^{R} \frac{P(x)}{Q(x)}e^{iax}\,dx + \int_{\Gamma_R} \frac{P(z)}{Q(z)}e^{iaz}\,dz \\ &\quad = 2\pi i\sum_{\mathrm{Im}\, c > 0}\mathrm{Res}\left(\frac{P(z)e^{iaz}}{Q(z)}; c\right) \end{aligned}" />
-                <p className="mt-2">である。次数の条件より、十分大きな <InlineMath math="R" /> で <InlineMath math="\max_{\Gamma_R}|P/Q| \le A/(BR) \to 0" /> なので、ジョルダンの補題より左辺第2項は <InlineMath math="0" /> に近づく。</p>
+                <p className="mt-2">である。次数の条件より、十分大きな <InlineMath math="R" /> で <InlineMath math="\displaystyle \max_{\Gamma_R}|P/Q| \le A/(BR) \to 0" /> なので、ジョルダンの補題より左辺第2項は <InlineMath math="0" /> に近づく。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

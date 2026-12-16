@@ -70,7 +70,7 @@ export default function ChiSquareTests() {
 
             <p className="leading-relaxed">2つの分類の独立性は、この定理の重要な応用です。</p>
 
-            <ContentBox type="theorem" title="Corollary 7.2-1 (分割表の独立性の検定)">
+            <ContentBox type="corollary" title="Corollary 7.2-1 (分割表の独立性の検定)">
                 <p><InlineMath math="a \times b" /> の分割表で、期待度数を <InlineMath math="\hat{E}_{ij} = N_{i \cdot} N_{\cdot j} / n" /> とする。独立性が成り立つならば、次の統計量は <InlineMath math="\chi^2_{(a-1)(b-1)}" /> に分布収束する。</p>
                 <BlockMath math="X^2 = \sum_{i,j} \frac{(N_{ij} - \hat{E}_{ij})^2}{\hat{E}_{ij}}" />
             </ContentBox>

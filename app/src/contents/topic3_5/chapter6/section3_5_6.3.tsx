@@ -104,6 +104,11 @@ export default function SeparationOfVariablesWave() {
                 <p>第 <InlineMath math="n" /> モードの振動数は <InlineMath math="\omega_n/(2\pi) = nc/(2L)" /> で、基本振動数 <InlineMath math="c/(2L)" /> の整数倍です。これらを倍音といいます。同じ高さの音でも、楽器や弾き方によって各倍音の振幅 <InlineMath math="A_n, B_n" /> の比が異なり、それが音色の違いになります。たとえば弦の中央を弾くと、中央が節になる偶数番目のモードは励起されません（Example 6.3-2 で偶数の <InlineMath math="n" /> の係数が 0）。太鼓の固有振動数はベッセル関数の零点の比（§1.4）で整数倍にならず、そのため音の高さがはっきりしません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「分離変数による境界値問題」の内容を、次にまとめます。続く §6.4 では「エネルギー保存則と一意性」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>両端固定の弦の固有モードは <InlineMath math="\sin(n\pi x/L)(A_n\cos\omega_nt + B_n\sin\omega_nt)" />、<InlineMath math="\omega_n = n\pi c/L" /> である。</li>

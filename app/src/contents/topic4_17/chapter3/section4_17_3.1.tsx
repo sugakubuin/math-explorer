@@ -93,7 +93,7 @@ export default function InvariantMeasures() {
 
             <p className="leading-relaxed">有限状態の場合は、これまでの結果から直ちに結論が出ます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.1-1 (有限な既約連鎖の定常分布)">
+            <ContentBox type="corollary" title="Corollary 3.1-1 (有限な既約連鎖の定常分布)">
                 <p>有限状態の既約な連鎖には、定常分布がただ一つ存在し、すべての状態で正である。</p>
             </ContentBox>
 

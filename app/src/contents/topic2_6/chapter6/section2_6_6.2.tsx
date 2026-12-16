@@ -47,7 +47,7 @@ export default function DiagonalizableSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1) <InlineMath math="a = \max_{i,j}|a_{ij}|" /> とおく。<InlineMath math="k \geq 1" /> について <InlineMath math="|(A^k)_{ij}| \leq n^{k-1}a^k" /> であることを帰納法で示す。<InlineMath math="k = 1" /> では明らかであり、<InlineMath math="k" /> で成り立てば</p>
+                <p>(1) <InlineMath math="\displaystyle a = \max_{i,j}|a_{ij}|" /> とおく。<InlineMath math="k \geq 1" /> について <InlineMath math="|(A^k)_{ij}| \leq n^{k-1}a^k" /> であることを帰納法で示す。<InlineMath math="k = 1" /> では明らかであり、<InlineMath math="k" /> で成り立てば</p>
                 <BlockMath math="\begin{aligned} |(A^{k+1})_{ij}| &= \left|\sum_{l=1}^{n}(A^k)_{il}a_{lj}\right| \\ &\leq n \cdot n^{k-1}a^k \cdot a = n^ka^{k+1} \end{aligned}" />
                 <p className="mt-2">となる。よって <InlineMath math="e^{Ax}" /> の <InlineMath math="(i, j)" /> 成分は <InlineMath math="x" /> のべき級数 <InlineMath math="\displaystyle \sum_k(A^k)_{ij}x^k/k!" /> であり、係数は <InlineMath math="n^{k-1}a^k/k!" /> で抑えられる。<InlineMath math="\displaystyle \sum_kn^{k-1}a^k|x|^k/k!" /> は収束するので（指数関数の級数と同様）、各成分の級数は任意の <InlineMath math="x" /> で絶対収束する。</p>
                 <p className="mt-2">(2) (1) より各成分は収束半径が無限大のべき級数なので、項別に微分できる（2-3 実解析 §8.3）。</p>
@@ -166,6 +166,11 @@ export default function DiagonalizableSystems() {
                 <p>対角化できない行列も、ジョルダン標準形（2-1 線形代数学II 第7章）<InlineMath math="J = P^{-1}AP" /> に変換できます。ジョルダン細胞は <InlineMath math="\lambda I + N" />（<InlineMath math="N" /> はべき零）の形をしており、Example 6.2-5 と同じ計算で <InlineMath math="e^{Jx}" /> の成分は <InlineMath math="x^ke^{\lambda x}" /> の形になります。これは §4.2 の重根の場合の解 <InlineMath math="x^ke^{\lambda x}" /> に対応しています。一般の <InlineMath math="e^{Ax}" /> の計算はより進んだ微分方程式論で扱います。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「対角化可能な場合の解法」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「複素固有値の場合」を扱います。
+            </p>
 
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

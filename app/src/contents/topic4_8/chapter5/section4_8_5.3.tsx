@@ -24,7 +24,7 @@ export default function HopfBifurcation() {
             <ContentBox type="example" title="Example 5.3-1 (標準形での確認)">
                 <p><InlineMath math="\dot z = (\mu+i)z+c_1z|z|^2" /> は、<InlineMath math="\alpha(\mu) = \mu,\ \omega = 1" /> で、(H1) と (H2) を満たす。第1リャプノフ係数は <InlineMath math="\ell_1 = \mathrm{Re}\,c_1" /> である。<InlineMath math="c_1 = -1" /> のとき <InlineMath math="\ell_1 = -1<0" /> で、<InlineMath math="c_1 = 1+2i" /> のとき <InlineMath math="\ell_1 = 1>0" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">標準形の極座標表示から、周期軌道の存在が読み取れます。</p>
+            <p className="leading-relaxed">標準形の極座標表示から、周期軌道の存在が読み取れます。極座標では、<InlineMath math="r" /> の方程式が <InlineMath math="\theta" /> を含まないので、<InlineMath math="r" /> が一定の値にとどまる解、すなわち円の形をした周期軌道を、1 変数の方程式の零点として求められます。</p>
 
             <ContentBox type="proposition" title="Proposition 5.3-1 (標準形の周期軌道)">
                 <p>系 <InlineMath math="\dot r = \alpha r+\ell_1r^3,\ \dot\theta = \omega+\beta r^2" />（<InlineMath math="\ell_1\ne0" />）では、<InlineMath math="-\alpha/\ell_1>0" /> のとき、半径 <InlineMath math="r_* = \sqrt{-\alpha/\ell_1}" /> の周期軌道がただ1つ存在し、<InlineMath math="\ell_1<0" /> なら安定、<InlineMath math="\ell_1>0" /> なら不安定である。<InlineMath math="-\alpha/\ell_1\le0" /> のときは、周期軌道は存在しない。</p>
@@ -40,7 +40,7 @@ export default function HopfBifurcation() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">ホップ分岐定理</h2>
-            <p className="leading-relaxed">もとの系の高次の項があっても、標準形の結論は保たれます。</p>
+            <p className="leading-relaxed">もとの系の高次の項があっても、標準形の結論は保たれます。周期軌道が <InlineMath math="\mu" /> のどちらの側に生まれるか、またそれが安定か不安定かは、固有値が虚軸を横切る向き <InlineMath math="\alpha'(0)" /> と、第1リャプノフ係数 <InlineMath math="\ell_1" /> の符号で決まります。</p>
 
             <ContentBox type="theorem" title="Theorem 5.3-1 (ホップ分岐定理)">
                 <p>(H1)(H2)(H3) が成り立つとする。このとき原点の近傍と <InlineMath math="\mu = 0" /> の近傍で、<InlineMath math="\mu\alpha'(0)\ell_1<0" /> の側に、周期軌道 <InlineMath math="\Gamma_\mu" /> がただ1つ存在し、次が成り立つ。</p>

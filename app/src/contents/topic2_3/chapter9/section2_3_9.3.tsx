@@ -43,6 +43,10 @@ export default function PropertiesOfRiemannIntegrals() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 9.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 9.3-1 (線形性の利用)">
                 <p>Example 9.2-2 の結果と線形性により、</p>
                 <BlockMath math="\int_0^1(3x + 2x^2)\,dx = 3\cdot\frac{1}{2} + 2\cdot\frac{1}{3} = \frac{13}{6}" />
@@ -64,17 +68,25 @@ export default function PropertiesOfRiemannIntegrals() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f \le g" /> とする。任意の分割 <InlineMath math="\Delta" /> について、各小区間で <InlineMath math="\inf f \le \inf g" />、<InlineMath math="\sup f \le \sup g" /> であるから、<InlineMath math="L(f, \Delta) \le L(g, \Delta)" />、<InlineMath math="U(f, \Delta) \le U(g, \Delta)" /> が成り立つ。したがって <InlineMath math="\int f \le U(f, \Delta) \le U(g, \Delta)" /> がすべての分割 <InlineMath math="\Delta" /> で成り立ち、<InlineMath math="\int f" /> は <InlineMath math="\{U(g, \Delta)\}" /> の下界である。よって <InlineMath math="\int f \le \inf_{\Delta}U(g, \Delta) = \int g" /> である。</p>
+                <p><InlineMath math="f \le g" /> とする。任意の分割 <InlineMath math="\Delta" /> について、各小区間で <InlineMath math="\inf f \le \inf g" />、<InlineMath math="\sup f \le \sup g" /> であるから、<InlineMath math="L(f, \Delta) \le L(g, \Delta)" />、<InlineMath math="U(f, \Delta) \le U(g, \Delta)" /> が成り立つ。したがって <InlineMath math="\int f \le U(f, \Delta) \le U(g, \Delta)" /> がすべての分割 <InlineMath math="\Delta" /> で成り立ち、<InlineMath math="\int f" /> は <InlineMath math="\{U(g, \Delta)\}" /> の下界である。よって <InlineMath math="\displaystyle \int f \le \inf_{\Delta}U(g, \Delta) = \int g" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 9.3-2 の使い方を、例で見ておきます。
+            </p>
 
             <ContentBox type="example" title="Example 9.3-2 (積分の評価)">
                 <p><InlineMath math="0 \le x \le 1" /> で <InlineMath math="0 \le x^ne^{-x} \le x^n" /> であるから、単調性により</p>
                 <BlockMath math="0 \le \int_0^1x^ne^{-x}\,dx \le \int_0^1x^n\,dx = \frac{1}{n + 1}" />
                 <p className="mt-2">である。特に、<InlineMath math="n \to \infty" /> で <InlineMath math="\displaystyle \int_0^1x^ne^{-x}\,dx \to 0" /> である。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「積分区間の加法性」についての命題を述べます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 9.3-3 (積分区間の加法性)">
                 <p>
@@ -90,6 +102,10 @@ export default function PropertiesOfRiemannIntegrals() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 9.3-3 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 9.3-3 (区分的に定義された関数の積分)">
                 <BlockMath math="\begin{aligned} \int_0^2|x - 1|\,dx &= \int_0^1(1 - x)\,dx + \int_1^2(x - 1)\,dx \\ &= \frac{1}{2} + \frac{1}{2} = 1 \end{aligned}" />
@@ -125,10 +141,18 @@ export default function PropertiesOfRiemannIntegrals() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 9.3-4 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 9.3-4 (絶対値不等式の確認)">
                 <BlockMath math="\left|\int_0^{2\pi}\sin x\,dx\right| = 0" />
                 <p>であり、<InlineMath math="\displaystyle \int_0^{2\pi}|\sin x|\,dx = 4" /> であるから、<InlineMath math="0 \le 4" /> で不等式が成り立つ（等号は成り立たない）。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                続いて、命題「可積分関数の積」に進みます。
+            </p>
 
             <ContentBox type="proposition" title="Proposition 9.3-5 (可積分関数の積)">
                 <p><InlineMath math="f, g" /> が <InlineMath math="[a, b]" /> 上で可積分ならば、積 <InlineMath math="fg" /> も可積分である。</p>
@@ -141,6 +165,10 @@ export default function PropertiesOfRiemannIntegrals() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                続いて、次の定理を示します。
+            </p>
+
             <ContentBox type="theorem" title="Theorem 9.3-1 (積分の平均値の定理)">
                 <p><InlineMath math="f" /> が <InlineMath math="[a, b]" /> 上で連続ならば、<InlineMath math="\displaystyle \int_a^bf(x)\,dx = f(c)(b - a)" /> となる <InlineMath math="c \in [a, b]" /> が存在する。</p>
             </ContentBox>
@@ -152,14 +180,26 @@ export default function PropertiesOfRiemannIntegrals() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 9.3-1 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 9.3-5 (平均値の定理の適用)">
                 <p><InlineMath math="\displaystyle \int_0^1x^2\,dx = \dfrac{1}{3}" /> であるから、<InlineMath math="c^2 = \dfrac{1}{3}" /> となる <InlineMath math="c = \dfrac{1}{\sqrt{3}} \in [0, 1]" /> が存在する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「積の積分に関する注意」について補足しておきます。
+            </p>
 
             <ContentBox type="remark" title="積の積分に関する注意">
                 <p>積分は和と定数倍に関して線形ですが、積については一般に <InlineMath math="\displaystyle \int_a^bfg \ne \int_a^bf\int_a^bg" /> です。たとえば <InlineMath math="f = g = 1" />、<InlineMath math="[a, b] = [0, 2]" /> のとき、左辺は <InlineMath math="2" />、右辺は <InlineMath math="4" /> になります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「リーマン積分の基本性質」について見てきました。最後に、要点をまとめておきます。次の §9.4 では「微分積分学の基本定理の証明」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§9.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

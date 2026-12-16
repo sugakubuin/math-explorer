@@ -96,6 +96,11 @@ export default function StokesTheoremProof() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ストークスの定理の証明」の内容を、次にまとめます。続く §7.3 では「物理学的応用」に進みます。
+            </p>
+
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="(P, 0, 0)" /> に対するストークスの定理は、線積分をパラメータ領域に引き戻して <InlineMath math="uv" /> 平面でグリーンの定理を適用し、被積分関数を <InlineMath math="\mathbf{r}_u \times \mathbf{r}_v" /> の成分で表すことで示される。</li>

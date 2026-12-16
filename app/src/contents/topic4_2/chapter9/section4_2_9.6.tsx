@@ -85,7 +85,7 @@ export default function AbelTheoremAndJacobiInversion() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\omega_1, \ldots, \omega_g" /> は1次独立なので、点 <InlineMath math="a_1, \ldots, a_g" /> を順に選んで行列 <InlineMath math="(\omega_i(a_j))" /> を正則にできる（<InlineMath math="\omega_i(a_j)" /> は <InlineMath math="a_j" /> の局所座標での係数）。<InlineMath math="a_j" /> の近くの点 <InlineMath math="q_j" /> に対し</p>
                 <BlockMath math="G(q_1, \ldots, q_g) = \sum_{j=1}^g\int_{a_j}^{q_j}\omega" />
-                <p>と定める。<InlineMath math="G" /> の <InlineMath math="(a_j)" /> における微分は行列 <InlineMath math="(\omega_i(a_j))" /> だから、逆写像定理（2-2 微分積分学II Theorem 9.2-2）より、<InlineMath math="G" /> の像は <InlineMath math="0" /> の近傍を含む。</p>
+                <p>と定める。<InlineMath math="G" /> の <InlineMath math="(a_j)" /> における微分は行列 <InlineMath math="(\omega_i(a_j))" /> だから、逆写像定理（2-2 微分積分学II の Theorem 9.2-2）より、<InlineMath math="G" /> の像は <InlineMath math="0" /> の近傍を含む。</p>
                 <p><InlineMath math="\xi" /> の代表を <InlineMath math="v \in \mathbb{C}^g" /> とする。十分大きな整数 <InlineMath math="N" /> に対し、<InlineMath math="G(q) = v/N" /> となる <InlineMath math="q = (q_j)" /> がある。除数 <InlineMath math="\displaystyle D = N\sum_j(q_j - a_j) + g\,p_0" /> の次数は <InlineMath math="g" /> なので、Corollary 9.4-1 (3) より <InlineMath math="\ell(D) \ge 1" /> である。よって <InlineMath math="D" /> に線形同値な有効除数 <InlineMath math="p_1 + \cdots + p_g" /> がある。Theorem 9.6-2 の必要性より、<InlineMath math="J(X)" /> で次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} u\Bigl(\sum p_j - g\,p_0\Bigr) &= u(D - g\,p_0) \\ &= N\,G(q) = v \end{aligned}" />
                 <div className="text-right text-slate-500 dark:text-slate-400">

@@ -152,6 +152,11 @@ export default function RelatedDiophantineEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「関連する不定方程式」の内容を、次にまとめます。続く §9.5 では「ピタゴラス数」に進みます。
+            </p>
+
             <ContentBox type="note" title="§9.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="x^2 - dy^2 = -1" /> を負のペル方程式という。<InlineMath math="4 \mid d" /> か、<InlineMath math="d" /> が <InlineMath math="4" /> で割って <InlineMath math="3" /> 余る素因数をもつなら解はない（Proposition 9.4-1）。この条件は十分条件だが必要条件ではない（<InlineMath math="d = 34" />）。</li>

@@ -121,6 +121,11 @@ export default function SecondFundamentalFormDefinition() {
                 <p>第二基本形式は、第一基本形式と異なり、曲面が空間にどのように入っているかに依存する、外的な量です。実際、平面と円柱は、局所等長ですが、第二基本形式は異なります（<InlineMath math="0" /> と <InlineMath math="\mathrm{d}v^2" />）。また、法ベクトルの向きを反転すると、第二基本形式の符号が変わります。この外的な情報と、第一基本形式の内的な情報の関係は、第 5 章のガウス方程式とコダッチ方程式で、明らかになります。次の節では、第二基本形式から、座標によらない線形写像（形状作用素）を作ります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「第二基本形式の定義」の内容を、次にまとめます。続く §4.2 では「形状作用素と主曲率」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>第二基本形式は <InlineMath math="\mathrm{II}(w) = \ell a^2 + 2mab + nb^2" />（<InlineMath math="\ell = \langle \sigma_{uu}, N \rangle" /> など）で、<InlineMath math="-\langle \sigma_i, N_j \rangle" /> とも書ける（Definition 4.1-1、Proposition 4.1-1）。</li>

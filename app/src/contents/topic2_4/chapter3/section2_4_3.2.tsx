@@ -65,20 +65,20 @@ export default function EquivalenceRelations() {
                     <li><strong>推移：</strong> <InlineMath math="a - b = kn" /> かつ <InlineMath math="b - c = ln" /> ならば、<InlineMath math="a - c = (a - b) + (b - c) = (k+l)n" /> となり <InlineMath math="n" /> の倍数。</li>
                 </ul>
                 <p className="mt-4">
-                    この関係は、「時計の計算（13時は1時と同じ）」のように、特定の周期で同じとみなす考え方を正当化します。
+                    この関係は、「時計の計算（13時は1時と同じ）」のように、特定の周期で同じとみなす考え方を正当化する。
                 </p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 3.2-4 (有理数の定義としての同値関係)">
                 <p>
-                    「分数」を集合論的に定義する際にも同値関係が役立ちます。
+                    「分数」を集合論的に定義する際にも同値関係が役立つ。
                     集合 <InlineMath math="X = \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})" /> の元（整数のペア）<InlineMath math="(a, b)" /> と <InlineMath math="(c, d)" /> の間の関係を
                     <BlockMath math="(a, b) \sim (c, d) \iff ad = bc" />
-                    と定義すると、これは同値関係になります。
+                    と定義すると、これは同値関係になる。
                 </p>
                 <p className="mt-4">
-                    これは「<InlineMath math="\frac{a}{b} = \frac{c}{d}" />」という直感を、直積集合上の関係として厳密に表現したものです。
-                    これにより、<InlineMath math="\frac{1}{2}" /> と <InlineMath math="\frac{2}{4}" /> が「異なるペアでありながら、同じ数（有理数）を指している」ことを論理的に説明できます。
+                    これは「<InlineMath math="\frac{a}{b} = \frac{c}{d}" />」という直感を、直積集合上の関係として厳密に表現したものである。
+                    これにより、<InlineMath math="\frac{1}{2}" /> と <InlineMath math="\frac{2}{4}" /> が「異なるペアでありながら、同じ数（有理数）を指している」ことを論理的に説明できる。
                 </p>
             </ContentBox>
 
@@ -122,6 +122,11 @@ export default function EquivalenceRelations() {
                     このように、同値関係は<strong>「別々の場所にいたものを、あるルール（関係）によって同一視して繋ぎ合わせる」</strong>ための接着剤の役割を果たします。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「同値関係の定義と例」の内容を、次にまとめます。続く §3.3 では「同値類と商集合」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§3.2 のまとめ">

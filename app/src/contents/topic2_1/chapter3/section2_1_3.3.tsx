@@ -225,6 +225,11 @@ export default function DimensionTheorem() {
                 <p>Example 2.2-1 の行列 <InlineMath math="A" /> は <InlineMath math="\mathrm{rank}\,A=2" />、<InlineMath math="\dim\mathrm{Ker}(A)=1" /> であり、列数 <InlineMath math="3" /> に対して <InlineMath math="2+1=3" /> が成り立つ。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「次元定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「表現行列」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

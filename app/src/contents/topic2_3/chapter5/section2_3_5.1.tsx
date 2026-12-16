@@ -87,6 +87,10 @@ export default function DefinitionOfUniformContinuity() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Proposition 5.1-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 5.1-2 (一様連続でない関数の例)">
                 <p>
                     関数 <InlineMath math="f(x) = x^2" /> は実数全体 <InlineMath math="\mathbb{R}" /> 上で連続であるが、一様連続ではない。

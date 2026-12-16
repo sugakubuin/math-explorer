@@ -54,7 +54,7 @@ export default function RegressionInference() {
 
             <p className="leading-relaxed">定数以外のすべての係数が <InlineMath math="0" /> という仮説の F 値が、回帰全体の有意性の検定です。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.3-1 (信頼楕円体)">
+            <ContentBox type="corollary" title="Corollary 8.3-1 (信頼楕円体)">
                 <p>次の集合は、<InlineMath math="\beta" /> の信頼係数 <InlineMath math="1 - \alpha" /> の信頼域である。</p>
                 <BlockMath math="\{ \beta : |X (\beta - \hat{\beta})|^2 \leq p \hat{\sigma}^2 F_{p, n-p}(\alpha) \}" />
             </ContentBox>

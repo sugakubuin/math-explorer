@@ -33,7 +33,7 @@ export default function ImmersionsAndEmbeddings() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="F : N \to F(N)" /> はコンパクト空間からハウスドルフ空間への連続な全単射なので、同相写像である（2-5 位相空間論 Theorem 7.3-2）。</p>
+                <p><InlineMath math="F : N \to F(N)" /> はコンパクト空間からハウスドルフ空間への連続な全単射なので、同相写像である（2-5 位相空間論 の Theorem 7.3-2）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

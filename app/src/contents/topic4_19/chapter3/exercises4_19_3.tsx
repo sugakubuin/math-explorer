@@ -13,7 +13,7 @@ export default function Exercises4_19_Chapter3() {
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="3" number={2}>
-                    <p>ブラウン運動の最大値 <InlineMath math="M_t = \max_{s \leq t} B_s" /> について、<InlineMath math="a > 0" /> に対する <InlineMath math="P(M_t \geq a)" /> を終点の分布で表せ。</p>
+                    <p>ブラウン運動の最大値 <InlineMath math="\displaystyle M_t = \max_{s \leq t} B_s" /> について、<InlineMath math="a > 0" /> に対する <InlineMath math="P(M_t \geq a)" /> を終点の分布で表せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="P(M_t \geq a) = 2 P(B_t \geq a) = P(|B_t| \geq a)" /> である（Theorem 3.4-2）。</p>
                     </ExerciseSolution>

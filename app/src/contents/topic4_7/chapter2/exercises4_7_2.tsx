@@ -67,7 +67,7 @@ export default function Exercises4_7_Chapter2() {
                     <p>上半平面 <InlineMath math="\mathbb{H}^2" /> のラプラシアンが <InlineMath math="\Delta f = y^2(f_{xx}+f_{yy})" /> であることを示し、<InlineMath math="f = y^s" />（<InlineMath math="s" /> は実数）が <InlineMath math="\Delta f = s(s-1)f" /> を満たすことを確かめよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g_{ij} = y^{-2}\delta_{ij}" /> で <InlineMath math="\sqrt{\det g} = y^{-2}" />、<InlineMath math="g^{ij} = y^2\delta_{ij}" /> である。Proposition 2.4-2 より</p>
-                        <BlockMath math="\Delta f = y^2\Bigl[\partial_x\bigl(y^{-2}y^2f_x\bigr) + \partial_y\bigl(y^{-2}y^2f_y\bigr)\Bigr] = y^2(f_{xx}+f_{yy})" />
+                        <BlockMath math="\begin{aligned} \Delta f &= y^2\Bigl[\partial_x\bigl(y^{-2}y^2f_x\bigr) + \partial_y\bigl(y^{-2}y^2f_y\bigr)\Bigr] \\ &= y^2(f_{xx}+f_{yy}) \end{aligned}" />
                         <p>である。<InlineMath math="f = y^s" /> では <InlineMath math="f_{xx} = 0" />、<InlineMath math="f_{yy} = s(s-1)y^{s-2}" /> なので、<InlineMath math="\Delta f = s(s-1)y^s = s(s-1)f" /> である。特に <InlineMath math="s = 0,1" /> では <InlineMath math="\Delta f = 0" /> で、<InlineMath math="1" /> と <InlineMath math="y" /> は調和関数である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -93,7 +93,7 @@ export default function Exercises4_7_Chapter2() {
                     <BlockMath math="(\mathcal{L}_Xg)(Y,Z) = g(\nabla_YX,Z) + g(Y,\nabla_ZX)" />
                     <p>特に <InlineMath math="X" /> がキリング場であることは、任意の <InlineMath math="Y,Z" /> について <InlineMath math="g(\nabla_YX,Z) + g(\nabla_ZX,Y) = 0" /> が成り立つことと同値である。</p>
                     <ExerciseSolution>
-                        <p>4-6 多様体論の Theorem 5.4-2 より <InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])" /> である。計量的の条件で <InlineMath math="X\,g(Y,Z) = g(\nabla_XY,Z) + g(Y,\nabla_XZ)" /> とし、ねじれなしより <InlineMath math="[X,Y] = \nabla_XY - \nabla_YX" />、<InlineMath math="[X,Z] = \nabla_XZ - \nabla_ZX" /> を代入する。</p>
+                        <p>4-6 多様体論 の Theorem 5.4-2 より <InlineMath math="(\mathcal{L}_Xg)(Y,Z) = X\,g(Y,Z) - g([X,Y],Z) - g(Y,[X,Z])" /> である。計量的の条件で <InlineMath math="X\,g(Y,Z) = g(\nabla_XY,Z) + g(Y,\nabla_XZ)" /> とし、ねじれなしより <InlineMath math="[X,Y] = \nabla_XY - \nabla_YX" />、<InlineMath math="[X,Z] = \nabla_XZ - \nabla_ZX" /> を代入する。</p>
                         <BlockMath math="\begin{aligned} (\mathcal{L}_Xg)(Y,Z) &= g(\nabla_XY,Z) + g(Y,\nabla_XZ) \\ &\quad - g(\nabla_XY - \nabla_YX,Z) - g(Y,\nabla_XZ - \nabla_ZX) \\ &= g(\nabla_YX,Z) + g(Y,\nabla_ZX) \end{aligned}" />
                         <p>が得られる。後半は、<InlineMath math="\mathcal{L}_Xg = 0" /> がこの式の右辺が <InlineMath math="0" /> であることと同値であることによる。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

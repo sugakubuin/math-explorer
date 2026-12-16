@@ -86,7 +86,7 @@ export default function ContinuityAndDifferentiability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>直方体の指示関数は、一様有界でコンパクトな台をもつ <InlineMath math="C^1" /> 級関数の各点極限である（1変数の関数の積で作れる）。優収束定理より、すべての直方体 <InlineMath math="R" /> で <InlineMath math="\displaystyle \int_R g = 0" /> となる。大きな直方体 <InlineMath math="Q" /> を固定すると、<InlineMath math="\displaystyle \int_E g = 0" /> となるボレル集合 <InlineMath math="E \subset Q" /> の全体は、<InlineMath math="\lambda" /> 系で直方体を含む。<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 Theorem 1.1-1）より、すべてのボレル集合を含む。<InlineMath math="E = Q \cap \{g > 0\}" /> などをとれば <InlineMath math="g = 0" />（a.e.）である。</p>
+                <p>直方体の指示関数は、一様有界でコンパクトな台をもつ <InlineMath math="C^1" /> 級関数の各点極限である（1変数の関数の積で作れる）。優収束定理より、すべての直方体 <InlineMath math="R" /> で <InlineMath math="\displaystyle \int_R g = 0" /> となる。大きな直方体 <InlineMath math="Q" /> を固定すると、<InlineMath math="\displaystyle \int_E g = 0" /> となるボレル集合 <InlineMath math="E \subset Q" /> の全体は、<InlineMath math="\lambda" /> 系で直方体を含む。<InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 の Theorem 1.1-1）より、すべてのボレル集合を含む。<InlineMath math="E = Q \cap \{g > 0\}" /> などをとれば <InlineMath math="g = 0" />（a.e.）である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -98,8 +98,8 @@ export default function ContinuityAndDifferentiability() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="U" /> は、<InlineMath math="f" /> がリプシッツ連続な球の可算個で覆える。球上の <InlineMath math="f" /> は、<InlineMath math="\inf_y (f(y) + L\|x - y\|)" /> により <InlineMath math="\mathbb{R}^n" /> 上の <InlineMath math="L" /> リプシッツ関数に拡張できる。そこで <InlineMath math="f" /> は <InlineMath math="\mathbb{R}^n" /> で <InlineMath math="L" /> リプシッツとする。</p>
-                <p>第1に、単位ベクトル <InlineMath math="v" /> を固定する。<InlineMath math="\displaystyle D_vf(x) = \lim_{t\to0}(f(x + tv) - f(x))/t" /> が存在しない点の集合はボレル集合である。<InlineMath math="v" /> 方向の各直線上で <InlineMath math="f" /> は絶対連続なので、1次元の零集合を除いて微分できる（3-3 測度論 Corollary 6.3-2）。直交変換は体積を変えないので（3-3 測度論 Theorem 5.5-1）、フビニの定理より、この集合は零集合である。</p>
+                <p><InlineMath math="U" /> は、<InlineMath math="f" /> がリプシッツ連続な球の可算個で覆える。球上の <InlineMath math="f" /> は、<InlineMath math="\displaystyle \inf_y (f(y) + L\|x - y\|)" /> により <InlineMath math="\mathbb{R}^n" /> 上の <InlineMath math="L" /> リプシッツ関数に拡張できる。そこで <InlineMath math="f" /> は <InlineMath math="\mathbb{R}^n" /> で <InlineMath math="L" /> リプシッツとする。</p>
+                <p>第1に、単位ベクトル <InlineMath math="v" /> を固定する。<InlineMath math="\displaystyle D_vf(x) = \lim_{t\to0}(f(x + tv) - f(x))/t" /> が存在しない点の集合はボレル集合である。<InlineMath math="v" /> 方向の各直線上で <InlineMath math="f" /> は絶対連続なので、1次元の零集合を除いて微分できる（3-3 測度論 の Corollary 6.3-2）。直交変換は体積を変えないので（3-3 測度論 の Theorem 5.5-1）、フビニの定理より、この集合は零集合である。</p>
                 <p>第2に、コンパクトな台をもつ <InlineMath math="C^1" /> 級の <InlineMath math="\varphi" /> に対し、差分商を平行移動して優収束定理を使うと</p>
                 <BlockMath math="\int (D_vf)\,\varphi\,dx = -\int f\,\langle\nabla\varphi, v\rangle\,dx" />
                 <p>となる。右辺は <InlineMath math="v" /> について1次なので、偏導関数のベクトルを <InlineMath math="\nabla f" /> とすると、<InlineMath math="\int(D_vf - \langle\nabla f, v\rangle)\varphi = 0" /> である。Lemma 3.5-1 より <InlineMath math="D_vf = \langle\nabla f, v\rangle" />（a.e.）となる。</p>

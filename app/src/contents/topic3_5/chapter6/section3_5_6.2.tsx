@@ -115,6 +115,11 @@ export default function DAlembertSolution() {
                 <p>有限伝播速度は双曲型方程式に共通の性質です。一方、熱方程式では初期値をどこか 1 点の近くで変えると、<InlineMath math="t > 0" /> のすべての点で解の値が変わり（§7.2 の熱核は至るところ正）、ラプラス方程式では境界値の変化が領域全体に瞬時に影響します（§8.2）。また、ダランベールの公式では初期値の折れ目や不連続がそのまま特性曲線に沿って伝わり、熱方程式のような平滑化は起こりません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「ダランベールの解（初期値問題）」について見てきました。最後に、要点をまとめておきます。次の §6.3 では「分離変数による境界値問題」を扱います。
+            </p>
+
             <ContentBox type="note" title="§6.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>全直線の初期値問題の解はダランベールの公式 <InlineMath math="\displaystyle \frac{f(x+ct)+f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g" /> で与えられ、一意である。</li>

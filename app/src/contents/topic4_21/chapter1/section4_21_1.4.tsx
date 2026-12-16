@@ -57,7 +57,7 @@ export default function UniversalMachine() {
 
             <p className="leading-relaxed"><InlineMath math="\varphi_e^{(n)}" /> の <InlineMath math="n = 1" /> の場合は、単に <InlineMath math="\varphi_e" /> と書きます。この定理には2つの読み方があります。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.4-1 (万能性)">
+            <ContentBox type="corollary" title="Corollary 1.4-1 (万能性)">
                 <p>チューリング計算可能な部分関数は部分再帰的である。また、2変数の部分再帰関数 <InlineMath math="\Phi(e, x) \simeq \varphi_e(x)" /> があり、これを計算する<b>万能チューリング機械</b>（universal Turing machine）が存在する。</p>
             </ContentBox>
 

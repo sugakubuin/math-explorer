@@ -55,7 +55,7 @@ export default function UniformizationTheorem() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="p" /> が同相に写すシート <InlineMath math="V" /> 上で、<InlineMath math="X" /> のチャート <InlineMath math="\varphi" /> を使い <InlineMath math="\varphi \circ p" /> をチャートとする。座標変換は <InlineMath math="X" /> の座標変換と同じなので正則である。<InlineMath math="p" /> が正則となる構造はこれに限る。被覆変換 <InlineMath math="\sigma" /> は <InlineMath math="p \circ \sigma = p" /> を満たすので、この座標では恒等写像として表され、双正則である。固定点をもつ被覆変換は恒等写像である（3-13 位相幾何学 Proposition 7.1-1）。普遍被覆では <InlineMath math="\Gamma" /> は各ファイバーに推移的に作用するので（3-13 位相幾何学 Theorem 7.1-2）、<InlineMath math="p" /> が誘導する <InlineMath math="\widetilde{X}/\Gamma \to X" /> は全単射である。これは局所的に双正則だから、双正則写像である。</p>
+                <p><InlineMath math="p" /> が同相に写すシート <InlineMath math="V" /> 上で、<InlineMath math="X" /> のチャート <InlineMath math="\varphi" /> を使い <InlineMath math="\varphi \circ p" /> をチャートとする。座標変換は <InlineMath math="X" /> の座標変換と同じなので正則である。<InlineMath math="p" /> が正則となる構造はこれに限る。被覆変換 <InlineMath math="\sigma" /> は <InlineMath math="p \circ \sigma = p" /> を満たすので、この座標では恒等写像として表され、双正則である。固定点をもつ被覆変換は恒等写像である（3-13 位相幾何学 の Proposition 7.1-1）。普遍被覆では <InlineMath math="\Gamma" /> は各ファイバーに推移的に作用するので（3-13 位相幾何学 の Theorem 7.1-2）、<InlineMath math="p" /> が誘導する <InlineMath math="\widetilde{X}/\Gamma \to X" /> は全単射である。これは局所的に双正則だから、双正則写像である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

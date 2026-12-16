@@ -15,7 +15,7 @@ export default function HahnBanachSeparation() {
             <p className="leading-relaxed">まず、閉部分空間とその外の点を区別する汎関数を作ります。</p>
 
             <ContentBox type="theorem" title="Theorem 4.2-1 (点と閉部分空間の分離)">
-                <p><InlineMath math="M" /> をノルム空間 <InlineMath math="X" /> の部分空間、<InlineMath math="x_0 \in X" /> とし、<InlineMath math="\delta = \inf_{m \in M} \|x_0 - m\| > 0" /> とする。このとき <InlineMath math="F \in X^*" /> で次を満たすものが存在する。</p>
+                <p><InlineMath math="M" /> をノルム空間 <InlineMath math="X" /> の部分空間、<InlineMath math="x_0 \in X" /> とし、<InlineMath math="\displaystyle \delta = \inf_{m \in M} \|x_0 - m\| > 0" /> とする。このとき <InlineMath math="F \in X^*" /> で次を満たすものが存在する。</p>
                 <BlockMath math="\|F\| = 1, \quad F|_M = 0, \quad F(x_0) = \delta" />
             </ContentBox>
 
@@ -88,7 +88,7 @@ export default function HahnBanachSeparation() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="B(0,r) \subset C" /> となる <InlineMath math="r" /> をとると <InlineMath math="p_C(x) \le \|x\|/r" /> である。正の斉次性は定義から従う。<InlineMath math="s > p_C(x)" />、<InlineMath math="t > p_C(y)" /> とすると、凸性と <InlineMath math="0 \in C" /> より <InlineMath math="x/s, y/t \in C" /> であり、</p>
                 <BlockMath math="\frac{x + y}{s + t} = \frac{s}{s+t}\cdot\frac{x}{s} + \frac{t}{s+t}\cdot\frac{y}{t} \in C" />
-                <p>なので <InlineMath math="p_C(x+y) \le s + t" /> となる。下限をとれば劣加法性を得る。<InlineMath math="x \in C" /> なら、<InlineMath math="C" /> は開なので <InlineMath math="(1+\varepsilon)x \in C" /> となり <InlineMath math="p_C(x) < 1" /> である。逆に <InlineMath math="p_C(x) < 1" /> なら <InlineMath math="x/t \in C" /> となる <InlineMath math="t < 1" /> があり、<InlineMath math="x = t(x/t) + (1-t)0 \in C" /> である。</p>
+                <p>なので <InlineMath math="p_C(x+y) \le s + t" /> となる。下限をとれば劣加法性（れつかほうせい）を得る。<InlineMath math="x \in C" /> なら、<InlineMath math="C" /> は開なので <InlineMath math="(1+\varepsilon)x \in C" /> となり <InlineMath math="p_C(x) < 1" /> である。逆に <InlineMath math="p_C(x) < 1" /> なら <InlineMath math="x/t \in C" /> となる <InlineMath math="t < 1" /> があり、<InlineMath math="x = t(x/t) + (1-t)0 \in C" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -117,7 +117,7 @@ export default function HahnBanachSeparation() {
             <p className="leading-relaxed">とくに、1点と閉凸集合は分離できます。</p>
 
             <ContentBox type="example" title="Example 4.2-3 (点と閉凸集合)">
-                <p><InlineMath math="B" /> が閉凸集合で <InlineMath math="a \notin B" /> ならば、<InlineMath math="A = \{a\}" /> に (2) を適用して <InlineMath math="F(a) < \inf_B F" /> となる <InlineMath math="F" /> が得られる。したがって閉凸集合は、それを含む閉半空間 <InlineMath math="\{F \ge c\}" /> 全体の共通部分である。</p>
+                <p><InlineMath math="B" /> が閉凸集合で <InlineMath math="a \notin B" /> ならば、<InlineMath math="A = \{a\}" /> に (2) を適用して <InlineMath math="\displaystyle F(a) < \inf_B F" /> となる <InlineMath math="F" /> が得られる。したがって閉凸集合は、それを含む閉半空間 <InlineMath math="\{F \ge c\}" /> 全体の共通部分である。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

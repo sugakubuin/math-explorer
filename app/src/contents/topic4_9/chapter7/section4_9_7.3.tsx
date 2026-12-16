@@ -41,7 +41,7 @@ export default function UniversalCoefficientTheorem() {
             <ContentBox type="proposition" title="Proposition 7.3-1 (Tor と Ext の計算)">
                 <p>(1) <InlineMath math="A" /> が自由ならば、<InlineMath math="\mathrm{Tor}(A, G) = \mathrm{Ext}(A, G) = 0" /> である。</p>
                 <p>(2) <InlineMath math="\mathrm{Tor}(A \oplus A', G) = \mathrm{Tor}(A, G) \oplus \mathrm{Tor}(A', G)" />、<InlineMath math="\mathrm{Ext}" /> も同様である。</p>
-                <p>(3) <InlineMath math="A" /> が有限生成ならば、<InlineMath math="\mathrm{Ext}(A, \mathbb{Z}) \cong \mathrm{Tors}(A)" /> であり、<InlineMath math="\mathrm{Tor}(\mathbb{Z}/m, \mathbb{Z}/n) \cong \mathbb{Z}/\gcd(m, n)" /> である。</p>
+                <p>(3) <InlineMath math="A" /> が有限生成ならば、<InlineMath math="\mathrm{Ext}(A, \mathbb{Z}) \cong \mathrm{Tors}(A)" /> であり（<InlineMath math="\mathrm{Tors}(A)" /> は、有限位数の元全体がなす <InlineMath math="A" /> の捩れ部分群）、<InlineMath math="\mathrm{Tor}(\mathbb{Z}/m, \mathbb{Z}/n) \cong \mathbb{Z}/\gcd(m, n)" /> である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -92,7 +92,7 @@ export default function UniversalCoefficientTheorem() {
 
             <ContentBox type="proof" title="Proof">
                 <p>前の定理と同様に、<InlineMath math="0 \to Z_n \to C_n \to B_{n-1} \to 0" /> に <InlineMath math="- \otimes G" /> をとると、分裂しているので、短完全系列である。両端の複体の微分は0なので、長完全系列は、次の形になる。</p>
-                <BlockMath math="B_n \otimes G \xrightarrow{i_n \otimes 1} Z_n \otimes G \to H_n(X; G) \to B_{n-1} \otimes G \xrightarrow{i_{n-1} \otimes 1} Z_{n-1} \otimes G" />
+                <BlockMath math="\begin{aligned} B_n \otimes G &\xrightarrow{i_n \otimes 1} Z_n \otimes G \to H_n(X; G) \\ &\to B_{n-1} \otimes G \xrightarrow{i_{n-1} \otimes 1} Z_{n-1} \otimes G \end{aligned}" />
                 <p><InlineMath math="\mathrm{coker}(i_n \otimes 1) = H_n \otimes G" />（テンソル積の右完全性）で、<InlineMath math="\ker(i_{n-1} \otimes 1) = \mathrm{Tor}(H_{n-1}, G)" />（自由分解 <InlineMath math="0 \to B_{n-1} \to Z_{n-1} \to H_{n-1} \to 0" />）である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

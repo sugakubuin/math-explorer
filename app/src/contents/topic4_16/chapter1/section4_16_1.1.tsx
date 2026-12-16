@@ -47,7 +47,7 @@ export default function ChineseRemainderStructure() {
 
             <p className="leading-relaxed">環の同型は、単元の群の同型を与えます。環の直積の単元は、各成分がすべて単元である組です。</p>
 
-            <ContentBox type="theorem" title="Corollary 1.1-1 (乗法群の直積分解)">
+            <ContentBox type="corollary" title="Corollary 1.1-1 (乗法群の直積分解)">
                 <p>Theorem 1.1-1 の仮定のもとで、次の群の同型がある。</p>
                 <BlockMath math="(\mathbb{Z}/m\mathbb{Z})^{\times} \cong \prod_{i=1}^{k} (\mathbb{Z}/m_i\mathbb{Z})^{\times}" />
                 <p className="mt-2">特に <InlineMath math="\phi(m) = \phi(m_1) \cdots \phi(m_k)" /> である。</p>

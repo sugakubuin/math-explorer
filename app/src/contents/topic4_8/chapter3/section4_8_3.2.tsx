@@ -85,7 +85,7 @@ export default function HyperbolicEquilibria() {
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>双曲型平衡点は、ヤコビ行列の固有値の実部がすべてゼロでない平衡点で、パラメータの摂動のもとで存続し、不安定次元も変わらない（Definition 3.2-1、Proposition 3.2-1）。</li>
+                    <li>双曲型平衡点は、ヤコビ行列の固有値の実部がすべてゼロでない平衡点で、パラメータの摂動（せつどう）のもとで存続し、不安定次元も変わらない（Definition 3.2-1、Proposition 3.2-1）。</li>
                     <li>沈点では、解は初期値の近傍で指数的に収束する（Proposition 3.2-2）。</li>
                     <li>離散時間の双曲型不動点も同様に存続する（Definition 3.2-2、Proposition 3.2-3）。</li>
                 </ul>

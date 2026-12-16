@@ -55,14 +55,14 @@ export default function BasicPropertiesOfCompactSets() {
             </p>
             <ContentBox type="example" title="Example 7.2-1 (連続像の例)">
                 <p>
-                    実数直線上の連続関数 <InlineMath math="f(x) = \sin x" /> を考えます。
+                    実数直線上の連続関数 <InlineMath math="f(x) = \sin x" /> を考える。
                 </p>
                 <ul className="list-disc list-inside mt-2 ml-4">
                     <li>
-                        閉区間 <InlineMath math="K = [0, 2\pi]" /> はコンパクト集合です。
+                        閉区間 <InlineMath math="K = [0, 2\pi]" /> はコンパクト集合である。
                     </li>
                     <li>
-                        その像は <InlineMath math="f(K) = [-1, 1]" /> となり、これもまたコンパクト（有界閉集合）です。
+                        その像は <InlineMath math="f(K) = [-1, 1]" /> となり、これもまたコンパクト（有界閉集合）である。
                     </li>
                 </ul>
             </ContentBox>
@@ -180,6 +180,11 @@ export default function BasicPropertiesOfCompactSets() {
                     2つ目の主張（Theorem 7.2-2）では、ハウスドルフ性を外すことはできません。無限集合 <InlineMath math="X" /> に余有限位相を入れた空間は T1 ですがハウスドルフでなく（Example 6.1-3）、そこでは任意の部分集合がコンパクトになります。実際、部分集合 <InlineMath math="K" /> の開被覆から、<InlineMath math="K" /> と交わる1つの開集合 <InlineMath math="U_0" /> を選ぶと、<InlineMath math="K \setminus U_0" /> は有限集合ですから、残りの点を覆う有限個の開集合を加えれば有限部分被覆が得られます。一方、余有限位相の閉集合は有限集合か <InlineMath math="X" /> 全体だけですから、無限な真部分集合はコンパクトであっても閉集合ではありません。
                 </p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「コンパクト集合の基本性質」の内容を、次にまとめます。続く §7.3 では「コンパクト空間上の連続写像」に進みます。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">

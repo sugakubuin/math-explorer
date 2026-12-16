@@ -146,6 +146,11 @@ export default function FourierInverseTransformAndInversion() {
                 <p><InlineMath math="f, \hat{f} \in L^1" /> なら、反転公式と <InlineMath math="\check{g}(x) = \frac{1}{2\pi}\hat{g}(-x)" /> から、ほとんどすべての <InlineMath math="x" /> で <InlineMath math="\hat{\hat{f}}(x) = 2\pi f(-x)" /> が成り立ちます。フーリエ変換を4回施すと <InlineMath math="(2\pi)^2" /> 倍の元の関数に戻るわけです。定数 <InlineMath math="2\pi" /> は規格化の流儀によるもので、<InlineMath math="(2\pi)^{-1/2}" /> を変換と逆変換の両方に付ける流儀では <InlineMath math="\hat{\hat{f}}(x) = f(-x)" /> となります。また、Example 3.2-5 のような関数の反転は、§3.4 の <InlineMath math="L^2" /> 理論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「逆フーリエ変換と反転公式」の内容を、次にまとめます。続く §3.3 では「畳み込み定理」に進みます。
+            </p>
+
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>逆フーリエ変換を <InlineMath math="\check{g}(x) = \frac{1}{2\pi}\int g(\xi)e^{ix\xi}d\xi" /> で定める。<InlineMath math="e^{-\varepsilon|\xi|}" /> の逆変換はポアソン核 <InlineMath math="P_\varepsilon" /> である。</li>

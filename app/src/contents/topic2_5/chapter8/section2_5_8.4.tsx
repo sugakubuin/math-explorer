@@ -24,7 +24,7 @@ export default function ComponentsAndLocalConnectedness() {
                     <InlineMath math="x" /> を含むすべての連結部分集合の和集合である。
                 </p>
                 <p className="mt-4">
-                    これは、 <InlineMath math="x" /> を含み包含関係に関して<strong>極大</strong>な連結部分集合であり、その点を含む「最大の連結な塊」を意味します。
+                    これは、 <InlineMath math="x" /> を含み包含関係に関して<strong>極大</strong>な連結部分集合であり、その点を含む「最大の連結な塊」を意味する。
                 </p>
             </ContentBox>
 
@@ -76,11 +76,11 @@ export default function ComponentsAndLocalConnectedness() {
                 <ul className="list-disc list-inside space-y-2 mt-2 ml-4">
                     <li>
                         <strong>連結だが局所連結でない例</strong>： 位相幾何学者の正弦曲線。
-                        全体は1つに繋がっていますが、原点付近の点を包含する小さな開球をとると、振動する細かい線分たちがバラバラに含まれてしまい、連結になりません。
+                        全体は1つに繋がっているが、原点付近の点を包含する小さな開球をとると、振動する細かい線分たちがバラバラに含まれてしまい、連結にならない。
                     </li>
                     <li>
                         <strong>局所連結だが連結でない例</strong>： 2つの離れた開円盤の和集合。
-                        各点の周りでは小さな連結近傍がとれますが、全体としては2つの島に分かれています。
+                        各点の周りでは小さな連結近傍がとれるが、全体としては2つの島に分かれている。
                     </li>
                 </ul>
             </ContentBox>
@@ -128,6 +128,11 @@ export default function ComponentsAndLocalConnectedness() {
             <ContentBox type="remark" title="局所と大域">
                 <p>局所的な性質（局所連結性）が、大域的な構造（連結成分が開集合になること）を規定します。このような「局所から大域へ」の橋渡しは、現代数学における極めて重要なテーマの一つです。連結成分は閉集合であることが常に成り立ちますが、開集合であるとは限らず、局所連結性がその差を埋める条件になっています。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「連結成分と局所連結性」について見てきました。最後に、要点をまとめておきます。次の第9章では「距離空間」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

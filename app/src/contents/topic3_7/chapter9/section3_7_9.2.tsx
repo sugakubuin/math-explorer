@@ -75,7 +75,7 @@ export default function CentralLimitTheoremProof() {
                 <p><InlineMath math="t" /> を固定する。<InlineMath math="\varphi_k" /> を <InlineMath math="X_k" /> の特性関数とすると、Theorem 7.3-4 と Proposition 7.1-1 (4) より <InlineMath math="\displaystyle \varphi_{S_n/s_n}(t) = \prod_{k=1}^n \varphi_k(t/s_n)" /> である。</p>
                 <p className="mt-4"><b>手順 1（各項の最大分散が小さい）</b> 任意の <InlineMath math="\varepsilon > 0" /> について</p>
                 <BlockMath math="\frac{\sigma_k^2}{s_n^2} \le \varepsilon^2 + \frac{E[X_k^2 ; |X_k| > \varepsilon s_n]}{s_n^2}" />
-                <p>なので、リンデベルグ条件より <InlineMath math="\max_{k \le n}\sigma_k^2/s_n^2 \to 0" /> である。</p>
+                <p>なので、リンデベルグ条件より <InlineMath math="\displaystyle \max_{k \le n}\sigma_k^2/s_n^2 \to 0" /> である。</p>
                 <p className="mt-4"><b>手順 2（各因子の 2 次近似）</b> <InlineMath math="b_k = 1 - \sigma_k^2t^2/(2s_n^2)" /> とおく。手順 1 より、<InlineMath math="n" /> が大きければすべての <InlineMath math="k \le n" /> で <InlineMath math="0 \le b_k \le 1" /> である。Lemma 7.2-1（<InlineMath math="n = 2" />）で <InlineMath math="x = tX_k/s_n" /> とおいて期待値をとると、<InlineMath math="E[X_k] = 0" /> より</p>
                 <BlockMath math="\begin{aligned} &|\varphi_k(t/s_n) - b_k| \\ &\le E\Big[\min\Big(\frac{|tX_k|^3}{6s_n^3}, \frac{t^2X_k^2}{s_n^2}\Big)\Big] \end{aligned}" />
                 <p>である。事象 <InlineMath math="\{|X_k| \le \varepsilon s_n\}" /> では最初の項、その補集合では 2 番目の項を使うと</p>
@@ -143,6 +143,11 @@ export default function CentralLimitTheoremProof() {
             <ContentBox type="remark" title="分散が無限大の場合と安定分布">
                 <p>分散が無限大の場合には、中心極限定理は成り立ちません。たとえば、コーシー分布の i.i.d. 列では、Example 7.3-5 で見たように、標本平均 <InlineMath math="S_n/n" /> は <InlineMath math="n" /> によらずもとのコーシー分布に従います。つまり、<InlineMath math="\sqrt{n}" /> ではなく <InlineMath math="n" /> で割ったときに非自明な極限が現れ、その極限は正規分布ではありません。一般に、分布の裾が <InlineMath math="|x|^{-\alpha}" />（<InlineMath math="0 < \alpha < 2" />）のように重い場合、和を <InlineMath math="n^{1/\alpha}" /> で割ったものは<b>安定分布</b>と呼ばれる分布族に収束します。正規分布は <InlineMath math="\alpha = 2" /> の安定分布です。この理論はより進んだ確率論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「特性関数を用いた証明」を学びました。大切な点を次に整理します。続く §9.3 では「正規近似と応用」に進みます。
+            </p>
 
             <ContentBox type="note" title="§9.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

@@ -130,6 +130,11 @@ export default function RussellsParadox() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「ラッセルのパラドックス」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.6 では「公理的集合論の概観（ZF公理系）」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

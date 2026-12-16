@@ -39,7 +39,7 @@ export default function Exercises2_4_Chapter2() {
                     <p>逆写像の定義と、逆写像が存在するための必要十分条件を述べよ。また、<InlineMath math="f: \mathbb{R} \to \mathbb{R}" />、<InlineMath math="f(x) = 2x + 3" /> の逆写像を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="g \circ f = \mathrm{id}_A" /> かつ <InlineMath math="f \circ g = \mathrm{id}_B" /> をみたす <InlineMath math="g: B \to A" /> を <InlineMath math="f" /> の逆写像といい、<InlineMath math="f^{-1}" /> と書く（Definition 2.3-2）。逆写像が存在するための必要十分条件は、<InlineMath math="f" /> が全単射であることである（Theorem 2.3-1）。</p>
-                        <p className="mt-2"><InlineMath math="y = 2x + 3" /> を解いて <InlineMath math="x = \frac{y - 3}{2}" /> なので、<InlineMath math="f^{-1}(y) = \frac{y - 3}{2}" /> である。<InlineMath math="f^{-1}(f(x)) = x" />、<InlineMath math="f(f^{-1}(y)) = y" /> が成り立つ（Example 2.3-3）。</p>
+                        <p className="mt-2"><InlineMath math="y = 2x + 3" /> を解いて <InlineMath math="x = \frac{y - 3}{2}" /> なので、<InlineMath math="f^{-1}(y) = \frac{y - 3}{2}" /> である。<InlineMath math="f^{-1}(f(x)) = x" />、<InlineMath math="f(f^{-1}(y)) = y" /> が成り立つ（Example 2.3-4）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -52,7 +52,7 @@ export default function Exercises2_4_Chapter2() {
                     <ExerciseSolution>
                         <p>Definition 2.3-1 より</p>
                         <BlockMath math="\begin{aligned} (g \circ f)(x) &= (x + 1)^2, \\ (f \circ g)(x) &= x^2 + 1 \end{aligned}" />
-                        <p className="mt-2">である。定義域と終域はともに <InlineMath math="\mathbb{R}" /> だが、<InlineMath math="x = 1" /> で値が <InlineMath math="4" /> と <InlineMath math="2" /> になり異なるので、Definition 2.1-4 より等しくない。合成は一般に可換でない（Example 2.3-1）。</p>
+                        <p className="mt-2">である。定義域と終域はともに <InlineMath math="\mathbb{R}" /> だが、<InlineMath math="x = 1" /> で値が <InlineMath math="4" /> と <InlineMath math="2" /> になり異なるので、Definition 2.1-4 より等しくない。合成は一般に可換でない（Example 2.3-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -97,7 +97,7 @@ export default function Exercises2_4_Chapter2() {
                     <ExerciseSolution>
                         <p>(1) <InlineMath math="f(a) = f(a')" /> とすると <InlineMath math="g(f(a)) = g(f(a'))" /> であり、<InlineMath math="g \circ f" /> の単射性より <InlineMath math="a = a'" /> である。</p>
                         <p className="mt-4">(2) <InlineMath math="c \in C" /> を任意にとる。<InlineMath math="g \circ f" /> が全射なので <InlineMath math="g(f(a)) = c" /> となる <InlineMath math="a" /> があり、<InlineMath math="b = f(a)" /> とすれば <InlineMath math="g(b) = c" /> である。</p>
-                        <p className="mt-2">例：<InlineMath math="A = \{1\}" />、<InlineMath math="B = \{1, 2\}" />、<InlineMath math="C = \{1\}" /> とし、<InlineMath math="f(1) = 1" />、<InlineMath math="g(1) = g(2) = 1" /> とする。<InlineMath math="g \circ f" /> は 1 元集合の間の写像なので単射だが、<InlineMath math="g" /> は単射でない（Example 2.3-2）。</p>
+                        <p className="mt-2">例：<InlineMath math="A = \{1\}" />、<InlineMath math="B = \{1, 2\}" />、<InlineMath math="C = \{1\}" /> とし、<InlineMath math="f(1) = 1" />、<InlineMath math="g(1) = g(2) = 1" /> とする。<InlineMath math="g \circ f" /> は 1 元集合の間の写像なので単射だが、<InlineMath math="g" /> は単射でない（Example 2.3-3）。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

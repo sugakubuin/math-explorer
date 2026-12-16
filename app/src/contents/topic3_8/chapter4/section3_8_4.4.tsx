@@ -127,6 +127,11 @@ export default function GroupExtensions() {
                 <p>有限群の拡大 <InlineMath math="1 \to N \to G \to Q \to 1" /> で <InlineMath math="|N|" /> と <InlineMath math="|Q|" /> が互いに素なら、拡大は必ず分裂します（シューア＝ツァッセンハウスの定理）。Example 4.4-2 や Example 4.4-4 で分裂しない拡大が現れたのは、<InlineMath math="|N|" /> と <InlineMath math="|Q|" /> がともに 2 の冪だったからです。<InlineMath math="N" /> がアーベル群の場合、与えられた作用をもつ拡大の同型類は、群のコホモロジー <InlineMath math="H^2(Q, N)" /> で分類されます。これはホモロジー代数で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「群の拡大」について見てきました。最後に、要点をまとめておきます。次の第5章では「自由群と群の表示」を学びます。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>短完全列 <InlineMath math="1 \to N \to G \to Q \to 1" /> は、正規部分群 <InlineMath math="N" /> と商群 <InlineMath math="Q \cong G/N" /> の組を表し、<InlineMath math="G" /> を拡大という。拡大は <InlineMath math="N" /> と <InlineMath math="Q" /> だけでは決まらない。</li>

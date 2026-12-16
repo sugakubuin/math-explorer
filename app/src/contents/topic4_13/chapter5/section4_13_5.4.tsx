@@ -67,7 +67,7 @@ export default function Divisors() {
 
             <p className="leading-relaxed">次数公式から、射影曲線の上の正則関数は定数だけであることがすぐにわかります。複素解析のリウヴィルの定理にあたる事実です。</p>
 
-            <ContentBox type="theorem" title="Corollary 5.4-1 (正則な関数は定数)">
+            <ContentBox type="corollary" title="Corollary 5.4-1 (正則な関数は定数)">
                 <p><InlineMath math="f \in K" /> がどの点でも極をもたないならば、<InlineMath math="f \in k" /> である。</p>
             </ContentBox>
 

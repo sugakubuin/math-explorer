@@ -136,6 +136,11 @@ export default function SimpleGroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「単純群」を学びました。大切な点を次に整理します。続く §4.4 では「可解群」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>正規部分群が <InlineMath math="\{e\}" /> と自身だけの群（<InlineMath math="\neq \{e\}" />）を単純群という。</li>

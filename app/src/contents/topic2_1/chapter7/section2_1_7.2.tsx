@@ -149,6 +149,11 @@ export default function JordanCellsAndNormalForm() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ジョルダン細胞と標準形の定義」の内容を、次にまとめます。続く §7.3 では「ジョルダン標準形の計算手順」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

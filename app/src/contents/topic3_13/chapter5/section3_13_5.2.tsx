@@ -19,7 +19,7 @@ export default function SectionTorusAndProjectiveSpace() {
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (直積空間の基本群)">
                 <p><InlineMath math="X, Y" /> を位相空間とし、<InlineMath math="x_0 \in X" />、<InlineMath math="y_0 \in Y" /> とする。射影を <InlineMath math="p : X \times Y \to X" />、<InlineMath math="q : X \times Y \to Y" /> とすると、</p>
-                <BlockMath math="\begin{aligned} \Phi : \pi_1(X \times Y, (x_0, y_0)) &\to \pi_1(X, x_0) \times \pi_1(Y, y_0), \ [h] &\mapsto ([p \circ h], [q \circ h]) \end{aligned}" />
+                <BlockMath math="\begin{aligned} \Phi : \pi_1(X \times Y, (x_0, y_0)) &\to \pi_1(X, x_0) \times \pi_1(Y, y_0), \\ [h] &\mapsto ([p \circ h], [q \circ h]) \end{aligned}" />
                 <p>は群の同型写像である。</p>
             </ContentBox>
 
@@ -150,6 +150,11 @@ export default function SectionTorusAndProjectiveSpace() {
             <ContentBox type="remark" title="胞体の次元と基本群">
                 <p>Theorem 4.3-1 と Proposition 5.2-1 から、CW 複体の基本群は、2 次元以下の胞体（2-骨格）だけで決まることがわかります。1-胞体は生成元を、2-胞体は関係式を与え、3 次元以上の胞体は、基本群に影響しません。これは、基本群が「1 次元の穴」だけを見る不変量であることの現れです。<InlineMath math="\mathbb{R}P^n" /> の高次の胞体は、基本群ではなく、ホモロジー群を通して現れます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「トーラスと射影空間」を学びました。大切な点を次に整理します。続く §5.3 では「閉曲面の基本群」に進みます。
+            </p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

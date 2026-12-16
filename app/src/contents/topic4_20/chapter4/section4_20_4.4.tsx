@@ -16,7 +16,7 @@ export default function SteinShrinkage() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">スタインの恒等式</h2>
 
-            <p className="leading-relaxed"><InlineMath math="X" /> は <InlineMath math="N_p(\theta, I)" /> に従い、損失は <InlineMath math="|a - \theta|^2" /> とします。</p>
+            <p className="leading-relaxed"><InlineMath math="X" /> は <InlineMath math="N_p(\theta, I)" /> に従い、損失は <InlineMath math="|a - \theta|^2" /> とします。また、<InlineMath math="C^1" /> 級の写像 <InlineMath math="h = (h_1, \ldots, h_p) : \mathbb{R}^p \to \mathbb{R}^p" /> に対して、偏導関数の和 <InlineMath math="\displaystyle \mathrm{div}\, h = \sum_{j=1}^{p} \frac{\partial h_j}{\partial x_j}" /> を <InlineMath math="h" /> の<b>発散</b>（divergence）とよびます。たとえば <InlineMath math="h(x) = x" /> なら <InlineMath math="\mathrm{div}\, h = p" /> です。</p>
 
             <ContentBox type="lemma" title="Lemma 4.4-1 (スタインの恒等式)">
                 <p><InlineMath math="h : \mathbb{R}^p \to \mathbb{R}^p" /> が <InlineMath math="C^1" /> 級で、<InlineMath math="h" /> と偏導関数が有界ならば、次が成り立つ。</p>

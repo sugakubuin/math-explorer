@@ -75,7 +75,7 @@ export default function ProjectiveCompleteness() {
 
             <p className="leading-relaxed">完備性の一般論と合わせると、射影多様体からの射の像はいつも閉じ、大域的な正則関数は定数になります。第1章で見た、像が閉でも開でもないような現象は起こりません。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.2-1 (射影多様体の像と関数)">
+            <ContentBox type="corollary" title="Corollary 6.2-1 (射影多様体の像と関数)">
                 <p>(1) 射影多様体からの射の像は閉集合である。</p>
                 <p className="mt-2">(2) 既約な射影多様体の正則関数は定数である。</p>
             </ContentBox>
@@ -90,7 +90,7 @@ export default function ProjectiveCompleteness() {
             <p className="leading-relaxed">これらは、個別に方程式を調べなくても、一般論だけから結論できるところに価値があります。2 つ挙げます。</p>
 
             <ContentBox type="example" title="Example 6.2-2 (埋め込みの像)">
-                <p>セグレ埋め込みやヴェロネーゼ埋め込みの像が閉集合であることは、完備性からも直ちにわかります。</p>
+                <p>セグレ埋め込みやヴェロネーゼ埋め込みの像が閉集合であることは、完備性からも直ちにわかる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">消去定理は、高校で学ぶ「2 つの方程式から <InlineMath math="x" /> を消去する」操作の、幾何的な一般化です。計算の道具との関係を補足します。</p>

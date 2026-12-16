@@ -56,7 +56,7 @@ export default function OrderedFields() {
 
             <p className="leading-relaxed">定理の証明では、前順序を極大になるまで大きくしました。その帰結として、「どの順序でも正」という性質が、平方和という代数的な形で書けます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.1-1 (全順序で正の元)">
+            <ContentBox type="corollary" title="Corollary 6.1-1 (全順序で正の元)">
                 <p><InlineMath math="F" /> を形式的実体とする。<InlineMath math="a \in F" /> がすべての順序で <InlineMath math="a \geq 0" /> であることと、<InlineMath math="a" /> が平方の有限和であることは同値である。</p>
             </ContentBox>
 

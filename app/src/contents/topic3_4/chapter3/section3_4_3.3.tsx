@@ -16,7 +16,7 @@ export default function ConvolutionTheoremSection() {
             <h2 className="text-2xl font-bold mt-8 mb-6">畳み込みの定義と <InlineMath math="L^1" /> での性質</h2>
 
             <p className="leading-relaxed">
-                §3.2 の Lemma 3.2-2 で現れた積分 <InlineMath math="\int f(x - y)P_\varepsilon(y)\,dy" /> は、次の畳み込みの一例です。
+                Lemma 3.2-2 で現れた積分 <InlineMath math="\int f(x - y)P_\varepsilon(y)\,dy" /> は、次の畳み込みの一例です。
             </p>
 
             <ContentBox type="definition" title="Definition 3.3-1 (畳み込み)">
@@ -47,7 +47,7 @@ export default function ConvolutionTheoremSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="(x, y) \mapsto f(x - y)g(y)" /> は可測である（測度論）。トネリの定理と、<InlineMath math="x" /> についての平行移動不変性から</p>
-                <BlockMath math="\begin{aligned} \iint|f(x - y)g(y)|\,dx\,dy &= \int|g(y)|\left(\int|f(x - y)|\,dx\right)dy \\ &= \|f\|_1\|g\|_1 < \infty \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\iint|f(x - y)g(y)|\,dx\,dy \\ &\quad = \int|g(y)|\left(\int|f(x - y)|\,dx\right)dy \\ &\quad = \|f\|_1\|g\|_1 < \infty \end{aligned}" />
                 <p>である。よってほとんどすべての <InlineMath math="x" /> で <InlineMath math="\int|f(x-y)g(y)|\,dy < \infty" /> であり、<InlineMath math="\|f * g\|_1 \le \iint|f(x-y)g(y)|\,dx\,dy = \|f\|_1\|g\|_1" /> である。絶対値を外して同じ計算をフビニの定理で行えば <InlineMath math="\int f * g = \int f\int g" /> を得る。</p>
                 <p>(2) <InlineMath math="y \mapsto x - y" /> と置換すると <InlineMath math="(f * g)(x) = \int f(y)g(x - y)\,dy = (g * f)(x)" /> である。結合律は、三重積分 <InlineMath math="\iint f(x - y - z)g(z)h(y)\,dz\,dy" /> が (1) と同じ評価で絶対収束することから、フビニの定理で積分の順序を交換し、変数を置換して示される。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -78,7 +78,7 @@ export default function ConvolutionTheoremSection() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Proposition 3.3-1 の証明と同様に <InlineMath math="(x, y) \mapsto f(x - y)g(y)e^{-ix\xi}" /> は <InlineMath math="\mathbb{R}^2" /> 上可積分なので、フビニの定理で積分の順序を交換できる。<InlineMath math="e^{-ix\xi} = e^{-i(x-y)\xi}e^{-iy\xi}" /> と分けて、内側の積分で <InlineMath math="t = x - y" /> と置換すると</p>
-                <BlockMath math="\begin{aligned} \widehat{f * g}(\xi) &= \int g(y)e^{-iy\xi}\left(\int f(x - y)e^{-i(x-y)\xi}\,dx\right)dy \\ &= \int g(y)e^{-iy\xi}\,\hat{f}(\xi)\,dy = \hat{f}(\xi)\hat{g}(\xi) \end{aligned}" />
+                <BlockMath math="\begin{aligned} &\widehat{f * g}(\xi) \\ &\quad = \int g(y)e^{-iy\xi}\left(\int f(x - y)e^{-i(x-y)\xi}\,dx\right)dy \\ &\quad = \int g(y)e^{-iy\xi}\,\hat{f}(\xi)\,dy \\ &\quad = \hat{f}(\xi)\hat{g}(\xi) \end{aligned}" />
                 <p>となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -138,6 +138,11 @@ export default function ConvolutionTheoremSection() {
             <ContentBox type="remark" title="線形フィルタへの応用">
                 <p>入力信号 <InlineMath math="u(t)" /> に対して、時間をずらしても応答の形が変わらない線形なシステム（線形時不変システム）の出力は、ある関数 <InlineMath math="h" /> との畳み込み <InlineMath math="y = h * u" /> で表されます。<InlineMath math="h" /> はインパルス応答と呼ばれます。畳み込み定理より <InlineMath math="\hat{y}(\xi) = \hat{h}(\xi)\hat{u}(\xi)" /> となり、システムは周波数ごとに入力の成分を <InlineMath math="\hat{h}(\xi)" /> 倍する操作になります。<InlineMath math="\hat{h}" /> を周波数応答といい、高周波で <InlineMath math="\hat{h}" /> が小さいものは低域通過フィルタです。ガウス核やポアソン核による平滑化は、その典型例です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「畳み込み定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §3.4 では「プランシュレルの定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

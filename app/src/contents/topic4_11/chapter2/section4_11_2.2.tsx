@@ -72,7 +72,7 @@ export default function SeparableDegree() {
 
             <p className="leading-relaxed">積公式により、分離次数の性質は単拡大の場合に帰着できます。特に、分離次数は拡大次数を割り切り、その商は <InlineMath math="p" /> の冪になります。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-1 (次数の割り切れ方)">
+            <ContentBox type="corollary" title="Corollary 2.2-1 (次数の割り切れ方)">
                 <p>有限次拡大 <InlineMath math="K/F" /> の非分離次数 <InlineMath math="[K : F]_i" /> は、標数 <InlineMath math="p > 0" /> のとき <InlineMath math="p" /> の冪であり、標数 <InlineMath math="0" /> のとき <InlineMath math="1" /> である。特に <InlineMath math="[K : F]_s" /> は <InlineMath math="[K : F]" /> を割る。</p>
             </ContentBox>
 
@@ -101,7 +101,7 @@ export default function SeparableDegree() {
 
             <p className="leading-relaxed">この判定法を使うと、分離性を次数の計算に置き換えられます。分離性の推移性は、次数の積公式からただちに従います。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.2-2 (分離性の推移性)">
+            <ContentBox type="corollary" title="Corollary 2.2-2 (分離性の推移性)">
                 <p>(1) 代数拡大の塔 <InlineMath math="F \subset E \subset K" /> で <InlineMath math="K/E" /> と <InlineMath math="E/F" /> が分離的なら、<InlineMath math="K/F" /> は分離的である。</p>
                 <p className="mt-2">(2) <InlineMath math="F" /> 上分離的な元で生成される代数拡大は、<InlineMath math="F" /> 上分離的である。</p>
             </ContentBox>

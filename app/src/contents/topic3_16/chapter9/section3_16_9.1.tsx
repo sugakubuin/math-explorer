@@ -10,7 +10,7 @@ export default function CommaCategories() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">コンマ圏</h2>
-            <p className="leading-relaxed">行き先が同じ2つの関手があると、その間を結ぶ射の全体が圏になります。</p>
+            <p className="leading-relaxed">行き先が同じ2つの関手があると、その間を結ぶ射の全体が圏になります。対象は、一方の関手の値から他方の関手の値への射です。射は、その両端を動かす射の組で、間にできる四角形が可換になるものです。</p>
 
             <ContentBox type="definition" title="Definition 9.1-1 (コンマ圏)">
                 <p>関手 <InlineMath math="F \colon \mathcal{A} \to \mathcal{C}" />、<InlineMath math="G \colon \mathcal{B} \to \mathcal{C}" /> に対し、<b>コンマ圏（comma category）</b> <InlineMath math="(F \downarrow G)" /> を次で定める。対象は、<InlineMath math="a \in \mathcal{A}" />、<InlineMath math="b \in \mathcal{B}" /> と射 <InlineMath math="h \colon F a \to G b" /> の組 <InlineMath math="(a, b, h)" /> である。<InlineMath math="(a, b, h)" /> から <InlineMath math="(a', b', h')" /> への射は、<InlineMath math="u \colon a \to a'" /> と <InlineMath math="v \colon b \to b'" /> の組で、次を満たすものである。</p>
@@ -43,7 +43,7 @@ export default function CommaCategories() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">一般随伴関手定理</h2>
-            <p className="leading-relaxed">完備な圏では、始対象に「近い」対象の集まりがあれば、始対象を作れます。</p>
+            <p className="leading-relaxed">完備な圏では、始対象に「近い」対象の集まりがあれば、始対象を作れます。始対象とは、どの対象へもただ 1 つの射が出ている対象でした。候補を集合の大きさに絞れれば、それらの直積をとり、さらに等化子で切り出すことで、射の一意性まで満たす対象が得られます。</p>
 
             <ContentBox type="lemma" title="Lemma 9.1-1 (始対象の構成)">
                 <p>局所小な完備圏 <InlineMath math="\mathcal{E}" /> に、対象の集合 <InlineMath math="\{k_i\}_{i \in I}" /> で、どの対象 <InlineMath math="x" /> にもある <InlineMath math="k_i" /> から射があるものがあれば、<InlineMath math="\mathcal{E}" /> は始対象をもつ。</p>
@@ -70,7 +70,7 @@ export default function CommaCategories() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">解集合条件は、候補を集合の大きさに抑えられることを要求しています。</p>
+            <p className="leading-relaxed">解集合条件は、候補を集合の大きさに抑えられることを要求しています。左随伴 <InlineMath math="F" /> があれば、<InlineMath math="FA" /> と単位の組 1 つだけで解集合になるので、この条件は必要条件でもあります。</p>
 
             <ContentBox type="example" title="Example 9.1-3 (自由群の存在)">
                 <p>忘却関手 <InlineMath math="\mathbf{Grp} \to \mathbf{Set}" /> は極限を保存する。写像 <InlineMath math="g \colon S \to G" /> は、像が生成する部分群を経由する。その部分群の濃度は <InlineMath math="\max(|S|, \aleph_0)" /> 以下なので、そのような群の同型類は集合をなす。よって解集合条件が成り立ち、自由群が存在する。</p>

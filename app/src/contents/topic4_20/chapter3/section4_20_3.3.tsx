@@ -43,7 +43,7 @@ export default function DeltaMethod() {
 
             <p className="leading-relaxed">最尤推定量に使うと、関数の推定量の漸近分散が情報量で書けます。</p>
 
-            <ContentBox type="theorem" title="Corollary 3.3-1 (変換したパラメータの最尤推定量)">
+            <ContentBox type="corollary" title="Corollary 3.3-1 (変換したパラメータの最尤推定量)">
                 <p>最尤推定量の漸近正規性の仮定のもとで、<InlineMath math="g" /> が微分可能ならば次が成り立つ。</p>
                 <BlockMath math="\begin{aligned} & \sqrt{n} \, (g(\hat{\theta}_n) - g(\theta_0)) \\ &\to N(0, J I(\theta_0)^{-1} J^\top) \end{aligned}" />
             </ContentBox>

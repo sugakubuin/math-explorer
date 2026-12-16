@@ -61,7 +61,7 @@ export default function ExponentialMap() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="v \in T_pM" /> に対し、Proposition 3.3-1 (2) より <InlineMath math="d(\exp_p)_0(v) = \frac{d}{dt}\big|_{t=0}\exp_p(tv) = \frac{d}{dt}\big|_{t=0}\gamma_v(t) = v" /> である。逆関数定理（4-6 の Theorem 3.1-1）より、後半を得る。</p>
+                <p><InlineMath math="v \in T_pM" /> に対し、Proposition 3.3-1 (2) より <InlineMath math="d(\exp_p)_0(v) = \frac{d}{dt}\big|_{t=0}\exp_p(tv) = \frac{d}{dt}\big|_{t=0}\gamma_v(t) = v" /> である。逆関数定理（4-6 多様体論 の Theorem 3.1-1）より、後半を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

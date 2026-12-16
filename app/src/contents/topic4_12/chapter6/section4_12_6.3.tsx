@@ -71,7 +71,7 @@ export default function Flatness() {
 
             <p className="leading-relaxed">単項イデアル整域では、調べるイデアルが単項なので、条件は「ねじれがない」という簡単なものになります。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.3-1 (単項イデアル整域の場合)">
+            <ContentBox type="corollary" title="Corollary 6.3-1 (単項イデアル整域の場合)">
                 <p>単項イデアル整域 <InlineMath math="A" /> 上の加群 <InlineMath math="M" /> が平坦であることは、ねじれがないことと同値である。</p>
             </ContentBox>
 

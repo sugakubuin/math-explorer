@@ -46,7 +46,7 @@ export default function WedgeProduct() {
                 <p>(1) 第 <InlineMath math="i" /> 変数と第 <InlineMath math="j" /> 変数（<InlineMath math="i < j" />）以外を固定して省略し、<InlineMath math="f(x, y)" /> と書く。交代性と双線形性より</p>
                 <BlockMath math="\begin{aligned} 0 &= f(v + w, v + w) \\ &= f(v, v) + f(v, w) + f(w, v) + f(w, w) \\ &= f(v, w) + f(w, v) \end{aligned}" />
                 <p>なので <InlineMath math="f(w, v) = -f(v, w)" /> である。</p>
-                <p className="mt-2">(2) <InlineMath math="\rho \in S_k" /> と互換 <InlineMath math="\tau = (a\ b)" /> について、組 <InlineMath math="(v_{\rho\tau(1)}, \ldots, v_{\rho\tau(k)})" /> は組 <InlineMath math="(v_{\rho(1)}, \ldots, v_{\rho(k)})" /> の第 <InlineMath math="a" /> 成分と第 <InlineMath math="b" /> 成分を入れ替えたものなので、(1) より値は <InlineMath math="-1" /> 倍になる。<InlineMath math="\sigma" /> を互換の積 <InlineMath math="\sigma = \tau_1 \cdots \tau_m" /> に書き（2-8 Proposition 7.1-3）、右から順に互換を付け加えていくと、値は <InlineMath math="(-1)^m = \mathrm{sgn}(\sigma)" /> 倍になる。</p>
+                <p className="mt-2">(2) <InlineMath math="\rho \in S_k" /> と互換 <InlineMath math="\tau = (a\ b)" /> について、組 <InlineMath math="(v_{\rho\tau(1)}, \ldots, v_{\rho\tau(k)})" /> は組 <InlineMath math="(v_{\rho(1)}, \ldots, v_{\rho(k)})" /> の第 <InlineMath math="a" /> 成分と第 <InlineMath math="b" /> 成分を入れ替えたものなので、(1) より値は <InlineMath math="-1" /> 倍になる。<InlineMath math="\sigma" /> を互換の積 <InlineMath math="\sigma = \tau_1 \cdots \tau_m" /> に書き（2-8 群論I の Proposition 7.1-3）、右から順に互換を付け加えていくと、値は <InlineMath math="(-1)^m = \mathrm{sgn}(\sigma)" /> 倍になる。</p>
                 <p className="mt-2">(3) 一次従属なら、ある <InlineMath math="v_l" /> が他の一次結合 <InlineMath math="\displaystyle v_l = \sum_{i \neq l} a_i v_i" /> で書ける。第 <InlineMath math="l" /> 変数について線形性で展開すると</p>
                 <BlockMath math="f(v_1, \ldots, v_l, \ldots, v_k) = \sum_{i \neq l} a_i\, f(v_1, \ldots, \underset{l}{v_i}, \ldots, v_k)" />
                 <p>となる。右辺の各項は第 <InlineMath math="i" /> 変数と第 <InlineMath math="l" /> 変数がともに <InlineMath math="v_i" /> なので <InlineMath math="0" /> である。</p>
@@ -64,7 +64,7 @@ export default function WedgeProduct() {
             <ContentBox type="definition" title="Definition 4.1-2 (k 次外積空間とウェッジ積)">
                 <p><InlineMath math="k \geq 2" /> のとき、<InlineMath math="V^{\otimes k}" /> の中で、ある <InlineMath math="i \neq j" /> について <InlineMath math="v_i = v_j" /> となる純粋テンソル <InlineMath math="v_1 \otimes \cdots \otimes v_k" /> 全体で張られる部分空間を <InlineMath math="I^k" /> とし、商空間</p>
                 <BlockMath math="\Lambda^k V = V^{\otimes k} / I^k" />
-                <p>を <InlineMath math="V" /> の<b><InlineMath math="k" /> 次外積空間（<InlineMath math="k" />-th exterior power）</b>という。<InlineMath math="\bigwedge^k V" />、<InlineMath math="\Lambda^k(V)" /> とも書く。<InlineMath math="v_1 \otimes \cdots \otimes v_k" /> の剰余類を</p>
+                <p>を <InlineMath math="V" /> の<b><InlineMath math="k" /> 次外積空間（<InlineMath math="k" />-th exterior power）</b>という。<InlineMath math="\displaystyle \bigwedge^k V" />、<InlineMath math="\Lambda^k(V)" /> とも書く。<InlineMath math="v_1 \otimes \cdots \otimes v_k" /> の剰余類を</p>
                 <BlockMath math="v_1 \wedge \cdots \wedge v_k" />
                 <p>と書き、<InlineMath math="v_1, \ldots, v_k" /> の<b>ウェッジ積（wedge product）</b>または<b>外積（exterior product）</b>という。<InlineMath math="\Lambda^0 V = K" />、<InlineMath math="\Lambda^1 V = V" /> と定める。</p>
             </ContentBox>
@@ -132,6 +132,11 @@ export default function WedgeProduct() {
             <ContentBox type="remark" title="ウェッジ積の幾何的意味">
                 <p><InlineMath math="v \wedge w" /> は、<InlineMath math="v, w" /> が張る平行四辺形に「向き」をつけたものと考えられます。<InlineMath math="v \wedge w = -w \wedge v" /> は向きを逆にすると符号が変わること、<InlineMath math="v \wedge v = 0" /> はつぶれた平行四辺形の面積が <InlineMath math="0" /> であることに対応します。<InlineMath math="v_1 \wedge \cdots \wedge v_k" /> は <InlineMath math="k" /> 個のベクトルが張る向き付き平行体で、§4.3 と Chapter 5 で行列式や体積と結びつきます。この代数は、グラスマンが 1844 年の著書『広延論（Die lineale Ausdehnungslehre）』で導入したもので、外積代数はグラスマン代数とも呼ばれます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「外積（ウェッジ積）」の内容を、次にまとめます。続く §4.2 では「外積代数<InlineMath math="\wedge(V)" />」に進みます。
+            </p>
 
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

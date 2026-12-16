@@ -94,6 +94,11 @@ export default function SecondCountability() {
                 <p className="mt-2">ただし、距離空間においては、C2、可分、リンデレーフの 3 つがすべて同値になります（Theorem 9.4-1）。これが、実数や多変数の解析が扱いやすい理由の根源にあります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「第二可算公理」について見てきました。最後に、要点をまとめておきます。次の第3章では「連続写像」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§2.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

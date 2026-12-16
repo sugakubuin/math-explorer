@@ -19,7 +19,7 @@ export default function Exercises2_3_Chapter7() {
                     <p>関数列の一様収束の定義を述べ、上限を用いた言い換えを述べよ。</p>
                     <ExerciseSolution>
                         <p>任意の <InlineMath math="\varepsilon > 0" /> に対してある <InlineMath math="N" /> が存在し、<InlineMath math="n \geq N" /> ならばすべての <InlineMath math="x \in I" /> について <InlineMath math="|f_n(x) - f(x)| < \varepsilon" /> となるとき、<InlineMath math="f_n" /> は <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するという（Definition 7.2-1）。</p>
-                        <p className="mt-2">これは <InlineMath math="\sup_{x \in I}|f_n(x) - f(x)| \to 0" />（<InlineMath math="n \to \infty" />）と同値である。一様収束すれば各点収束するが、逆は成り立たない（Proposition 7.2-1）。</p>
+                        <p className="mt-2">これは <InlineMath math="\displaystyle \sup_{x \in I}|f_n(x) - f(x)| \to 0" />（<InlineMath math="n \to \infty" />）と同値である。一様収束すれば各点収束するが、逆は成り立たない（Proposition 7.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -41,8 +41,8 @@ export default function Exercises2_3_Chapter7() {
                     <p className="mt-2">(1) <InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に一様収束することを示せ。</p>
                     <p className="mt-2">(2) <InlineMath math="f_n" /> は <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\sup_{x \in [0, 1]}\left|\frac{x}{n}\right| = \frac{1}{n} \to 0" /> なので、Proposition 7.2-1 より一様収束する。</p>
-                        <p className="mt-4">(2) 各 <InlineMath math="x" /> について <InlineMath math="\frac{x}{n} \to 0" /> である。一方、<InlineMath math="x = n" /> とすると <InlineMath math="f_n(n) = 1" /> なので、<InlineMath math="\sup_{x \in \mathbb{R}}|f_n(x)| \geq 1" /> であり、<InlineMath math="0" /> に収束しない。よって一様収束しない（Proposition 7.2-1）。</p>
+                        <p>(1) <InlineMath math="\displaystyle \sup_{x \in [0, 1]}\left|\frac{x}{n}\right| = \frac{1}{n} \to 0" /> なので、Proposition 7.2-1 より一様収束する。</p>
+                        <p className="mt-4">(2) 各 <InlineMath math="x" /> について <InlineMath math="\frac{x}{n} \to 0" /> である。一方、<InlineMath math="x = n" /> とすると <InlineMath math="f_n(n) = 1" /> なので、<InlineMath math="\displaystyle \sup_{x \in \mathbb{R}}|f_n(x)| \geq 1" /> であり、<InlineMath math="0" /> に収束しない。よって一様収束しない（Proposition 7.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -51,8 +51,8 @@ export default function Exercises2_3_Chapter7() {
                     <p className="mt-2">(1) <InlineMath math="[0, \frac{1}{2}]" /> 上で <InlineMath math="0" /> に一様収束する。</p>
                     <p className="mt-2">(2) <InlineMath math="[0, 1)" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しない。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\sup_{x \in [0, 1/2]} x^n = 2^{-n} \to 0" /> なので一様収束する（Proposition 7.2-1）。</p>
-                        <p className="mt-4">(2) 各 <InlineMath math="x \in [0, 1)" /> で <InlineMath math="x^n \to 0" /> である。<InlineMath math="x = 2^{-1/n} \in [0, 1)" /> とすると <InlineMath math="x^n = \frac{1}{2}" /> なので、<InlineMath math="\sup_{x \in [0, 1)} x^n \geq \frac{1}{2}" /> であり、一様収束しない（Example 7.2-3）。</p>
+                        <p>(1) <InlineMath math="\displaystyle \sup_{x \in [0, 1/2]} x^n = 2^{-n} \to 0" /> なので一様収束する（Proposition 7.2-1）。</p>
+                        <p className="mt-4">(2) 各 <InlineMath math="x \in [0, 1)" /> で <InlineMath math="x^n \to 0" /> である。<InlineMath math="x = 2^{-1/n} \in [0, 1)" /> とすると <InlineMath math="x^n = \frac{1}{2}" /> なので、<InlineMath math="\displaystyle \sup_{x \in [0, 1)} x^n \geq \frac{1}{2}" /> であり、一様収束しない（Example 7.2-3）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -70,7 +70,7 @@ export default function Exercises2_3_Chapter7() {
                 <ExerciseProblem chapterId="7" number={7}>
                     <p><InlineMath math="f_n(x) = \frac{\sin nx}{n}" /> は <InlineMath math="\mathbb{R}" /> 上で <InlineMath math="0" /> に一様収束するが、導関数の列 <InlineMath math="\{f_n'\}" /> は <InlineMath math="0" /> に収束しないことを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\sup_{x \in \mathbb{R}}|f_n(x)| = \frac{1}{n} \to 0" /> なので、<InlineMath math="0" /> に一様収束する（Proposition 7.2-1）。</p>
+                        <p><InlineMath math="\displaystyle \sup_{x \in \mathbb{R}}|f_n(x)| = \frac{1}{n} \to 0" /> なので、<InlineMath math="0" /> に一様収束する（Proposition 7.2-1）。</p>
                         <p className="mt-2"><InlineMath math="f_n'(x) = \cos nx" /> である。<InlineMath math="x = 0" /> では <InlineMath math="f_n'(0) = 1" /> であり、<InlineMath math="0" /> に収束しない。<InlineMath math="x = \pi" /> では <InlineMath math="f_n'(\pi) = (-1)^n" /> であり、収束すらしない。極限関数 <InlineMath math="0" /> の導関数は <InlineMath math="0" /> なので、一様収束だけでは微分と極限は交換できない（§7.4 備考）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -91,8 +91,8 @@ export default function Exercises2_3_Chapter7() {
                     <p className="mt-2">(1) <InlineMath math="f" /> と <InlineMath math="g" /> は有界である。</p>
                     <p className="mt-2">(2) <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に <InlineMath math="I" /> 上で一様収束する。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="\varepsilon = 1" /> に対して、<InlineMath math="n \geq N" /> で <InlineMath math="\sup_I|f_n - f| < 1" /> となる <InlineMath math="N" /> をとる（Definition 7.2-1）。<InlineMath math="|f_N| \leq M" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="|f(x)| < M + 1" /> である。<InlineMath math="g" /> も同様である。</p>
-                        <p className="mt-4">(2) (1) より <InlineMath math="|f| \leq A" />、<InlineMath math="|g| \leq B" /> となる定数がある。ある <InlineMath math="N" /> 以降で <InlineMath math="\sup_I|g_n - g| < 1" /> なので、<InlineMath math="n \geq N" /> で <InlineMath math="|g_n| \leq B + 1" /> である。このとき</p>
+                        <p>(1) <InlineMath math="\varepsilon = 1" /> に対して、<InlineMath math="n \geq N" /> で <InlineMath math="\displaystyle \sup_I|f_n - f| < 1" /> となる <InlineMath math="N" /> をとる（Definition 7.2-1）。<InlineMath math="|f_N| \leq M" /> とすると、すべての <InlineMath math="x" /> で <InlineMath math="|f(x)| < M + 1" /> である。<InlineMath math="g" /> も同様である。</p>
+                        <p className="mt-4">(2) (1) より <InlineMath math="|f| \leq A" />、<InlineMath math="|g| \leq B" /> となる定数がある。ある <InlineMath math="N" /> 以降で <InlineMath math="\displaystyle \sup_I|g_n - g| < 1" /> なので、<InlineMath math="n \geq N" /> で <InlineMath math="|g_n| \leq B + 1" /> である。このとき</p>
                         <BlockMath math="\begin{aligned} |f_ng_n - fg| &\leq |f_n - f||g_n| + |f||g_n - g| \\ &\leq (B + 1)\sup_I|f_n - f| + A\sup_I|g_n - g| \end{aligned}" />
                         <p className="mt-2">である。右辺は <InlineMath math="x" /> によらず <InlineMath math="0" /> に収束するので、Proposition 7.2-1 より <InlineMath math="f_ng_n" /> は <InlineMath math="fg" /> に一様収束する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
@@ -104,8 +104,8 @@ export default function Exercises2_3_Chapter7() {
                     <p className="mt-2">(1) <InlineMath math="f_n" /> は <InlineMath math="[0, 1]" /> 上で <InlineMath math="0" /> に各点収束するが、一様収束しない。</p>
                     <p className="mt-2">(2) 任意の <InlineMath math="0 < a < 1" /> について、<InlineMath math="f_n" /> は <InlineMath math="[a, 1]" /> 上で <InlineMath math="0" /> に一様収束する。</p>
                     <ExerciseSolution>
-                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> では <InlineMath math="0 < f_n(x) < \frac{nx}{n^2x^2} = \frac{1}{nx} \to 0" /> である。よって各点収束する。一方 <InlineMath math="f_n\left(\frac{1}{n}\right) = \frac{1}{2}" /> なので <InlineMath math="\sup_{[0, 1]} f_n \geq \frac{1}{2}" /> であり、一様収束しない（Proposition 7.2-1）。</p>
-                        <p className="mt-4">(2) <InlineMath math="x \in [a, 1]" /> について <InlineMath math="0 < f_n(x) < \frac{1}{nx} \leq \frac{1}{na}" /> である。<InlineMath math="\sup_{[a, 1]} f_n \leq \frac{1}{na} \to 0" /> なので一様収束する。</p>
+                        <p>(1) <InlineMath math="f_n(0) = 0" /> である。<InlineMath math="x > 0" /> では <InlineMath math="0 < f_n(x) < \frac{nx}{n^2x^2} = \frac{1}{nx} \to 0" /> である。よって各点収束する。一方 <InlineMath math="f_n\left(\frac{1}{n}\right) = \frac{1}{2}" /> なので <InlineMath math="\displaystyle \sup_{[0, 1]} f_n \geq \frac{1}{2}" /> であり、一様収束しない（Proposition 7.2-1）。</p>
+                        <p className="mt-4">(2) <InlineMath math="x \in [a, 1]" /> について <InlineMath math="0 < f_n(x) < \frac{1}{nx} \leq \frac{1}{na}" /> である。<InlineMath math="\displaystyle \sup_{[a, 1]} f_n \leq \frac{1}{na} \to 0" /> なので一様収束する。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -113,7 +113,7 @@ export default function Exercises2_3_Chapter7() {
                 <ExerciseProblem chapterId="7" number={11}>
                     <p>区間 <InlineMath math="I" /> 上の一様連続関数の列 <InlineMath math="\{f_n\}" /> が <InlineMath math="f" /> に <InlineMath math="I" /> 上で一様収束するならば、<InlineMath math="f" /> も <InlineMath math="I" /> 上で一様連続であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\varepsilon > 0" /> をとる。一様収束より、<InlineMath math="\sup_I|f_N - f| < \frac{\varepsilon}{3}" /> となる <InlineMath math="N" /> がある（Definition 7.2-1）。<InlineMath math="f_N" /> は一様連続なので、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_N(x) - f_N(y)| < \frac{\varepsilon}{3}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 5.1-1）。<InlineMath math="|x - y| < \delta" /> ならば</p>
+                        <p><InlineMath math="\varepsilon > 0" /> をとる。一様収束より、<InlineMath math="\displaystyle \sup_I|f_N - f| < \frac{\varepsilon}{3}" /> となる <InlineMath math="N" /> がある（Definition 7.2-1）。<InlineMath math="f_N" /> は一様連続なので、<InlineMath math="|x - y| < \delta" /> ならば <InlineMath math="|f_N(x) - f_N(y)| < \frac{\varepsilon}{3}" /> となる <InlineMath math="\delta > 0" /> がある（Definition 5.1-1）。<InlineMath math="|x - y| < \delta" /> ならば</p>
                         <BlockMath math="\begin{aligned} |f(x) - f(y)| &\leq |f(x) - f_N(x)| \\ &\quad + |f_N(x) - f_N(y)| + |f_N(y) - f(y)| \\ &< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="\delta" /> は <InlineMath math="x, y" /> によらないので、<InlineMath math="f" /> は一様連続である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>

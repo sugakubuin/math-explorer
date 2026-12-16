@@ -115,7 +115,7 @@ export default function Exercises2_6_Chapter5() {
                         <p>多項式 <InlineMath math="p" /> の次数を <InlineMath math="n" /> とすると、テイラーの公式（多項式では剰余項がない）より</p>
                         <BlockMath math="p(s + \mu) = \sum_{k=0}^{n}\frac{p^{(k)}(\mu)}{k!}s^k" />
                         <p className="mt-2">が成り立つ。Lemma 4.2-1 より</p>
-                        <BlockMath math="p(D)\bigl(xe^{\mu x}\bigr) = e^{\mu x}p(D + \mu)x = e^{\mu x}\sum_{k=0}^{n}\frac{p^{(k)}(\mu)}{k!}D^kx" />
+                        <BlockMath math="\begin{aligned} p(D)\bigl(xe^{\mu x}\bigr) &= e^{\mu x}p(D + \mu)x \\ &= e^{\mu x}\sum_{k=0}^{n}\frac{p^{(k)}(\mu)}{k!}D^kx \end{aligned}" />
                         <p className="mt-2">である。<InlineMath math="D^0x = x" />、<InlineMath math="D^1x = 1" />、<InlineMath math="k \geq 2" /> で <InlineMath math="D^kx = 0" /> なので</p>
                         <BlockMath math="p(D)\bigl(xe^{\mu x}\bigr) = e^{\mu x}\bigl(p(\mu)x + p'(\mu)\bigr) = p'(\mu)e^{\mu x}" />
                         <p className="mt-2">となる。両辺を <InlineMath math="p'(\mu) \neq 0" /> で割れば、<InlineMath math="p(D)y_p = e^{\mu x}" /> を得る。</p>

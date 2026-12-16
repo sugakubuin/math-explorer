@@ -12,7 +12,7 @@ export default function KanExtensions() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">カン拡張の定義</h2>
-            <p className="leading-relaxed">関手 <InlineMath math="K \colon \mathcal{M} \to \mathcal{C}" /> に沿って、<InlineMath math="T \colon \mathcal{M} \to \mathcal{A}" /> を <InlineMath math="\mathcal{C}" /> へ広げます。</p>
+            <p className="leading-relaxed">関手 <InlineMath math="K \colon \mathcal{M} \to \mathcal{C}" /> に沿って、<InlineMath math="T \colon \mathcal{M} \to \mathcal{A}" /> を <InlineMath math="\mathcal{C}" /> へ広げます。<InlineMath math="\mathcal{M}" /> が <InlineMath math="\mathcal{C}" /> の部分圏で、<InlineMath math="K" /> が包含関手の場合を考えると、わかりやすくなります。<InlineMath math="T" /> は部分圏だけで定義された関手で、それを <InlineMath math="\mathcal{C}" /> 全体で定義された関手に広げたいわけです。</p>
 
             <ContentBox type="definition" title="Definition 9.2-1 (カン拡張)">
                 <p><InlineMath math="T" /> の <InlineMath math="K" /> に沿う<b>左カン拡張（left Kan extension）</b>とは、関手 <InlineMath math="L = \mathrm{Lan}_K T \colon \mathcal{C} \to \mathcal{A}" /> と自然変換 <InlineMath math="\eta \colon T \Rightarrow L K" /> の組で、次の性質をもつものである。任意の <InlineMath math="S \colon \mathcal{C} \to \mathcal{A}" /> と <InlineMath math="\alpha \colon T \Rightarrow S K" /> に対し、次を満たす <InlineMath math="\sigma \colon L \Rightarrow S" /> がただ1つ存在する。</p>
@@ -32,7 +32,7 @@ export default function KanExtensions() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">各点公式</h2>
-            <p className="leading-relaxed">行き先が余完備ならば、各対象での値を余極限で書けます。</p>
+            <p className="leading-relaxed">行き先が余完備ならば、各対象での値を余極限で書けます。公式に現れるコンマ圏は、<InlineMath math="c" /> への射 <InlineMath math="K m \to c" /> をもつ <InlineMath math="\mathcal{M}" /> の対象を、その射と組にして集めたものです。<InlineMath math="c" /> での値は、<InlineMath math="c" /> の「手前」にある <InlineMath math="T" /> の値をすべて集めて貼り合わせたもの、と考えられます。</p>
 
             <ContentBox type="theorem" title="Theorem 9.2-1 (カン拡張の各点公式)">
                 <p><InlineMath math="\mathcal{M}" /> が小圏、<InlineMath math="\mathcal{C}" /> が局所小、<InlineMath math="\mathcal{A}" /> が余完備ならば、左カン拡張は存在し、各対象 <InlineMath math="c" /> で次のコンマ圏上の余極限になる。</p>

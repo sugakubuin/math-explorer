@@ -139,6 +139,11 @@ export default function ProductSigmaAlgebra() {
                 <p>ルベーグ可測集合族 <InlineMath math="\mathcal{L}" /> の直積 <InlineMath math="\mathcal{L} \otimes \mathcal{L}" /> は、2次元ルベーグ可測集合族 <InlineMath math="\mathcal{L}_2" />（§5.5）と一致しません。たとえばヴィタリ集合 <InlineMath math="V" />（Theorem 1.5-1）について、<InlineMath math="\{0\} \times V" /> は面積 <InlineMath math="0" /> の直線 <InlineMath math="\{0\} \times \mathbb{R}" /> に含まれるので <InlineMath math="\mathcal{L}_2" /> に属しますが、切り口 <InlineMath math="V" /> が非可測なので、Proposition 5.1-2 より <InlineMath math="\mathcal{L} \otimes \mathcal{L}" /> には属しません（Example 5.4-4）。直積 <InlineMath math="\sigma" />-加法族は一般に完備でないため、§5.4 では完備化した直積測度に対するフビニの定理も扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「直積<InlineMath math="\sigma" />-加法族」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「直積測度」を扱います。
+            </p>
+
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>可測長方形 <InlineMath math="A \times B" /> が生成する <InlineMath math="\sigma" />-加法族を直積 <InlineMath math="\sigma" />-加法族 <InlineMath math="\mathcal{A} \otimes \mathcal{B}" /> という。可測長方形の互いに素な有限和全体は有限加法族である。</li>

@@ -97,6 +97,10 @@ export default function IntermediateValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Corollary 4.3-1 から、ただちに次の系が得られます。
+            </p>
+
             <ContentBox type="corollary" title="Corollary 4.3-2 (連続関数による区間の像)">
                 <p>区間 <InlineMath math="I" /> 上の連続関数 <InlineMath math="f" /> による像 <InlineMath math="f(I)" /> は区間である。</p>
             </ContentBox>
@@ -108,6 +112,10 @@ export default function IntermediateValueTheorem() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Corollary 4.3-2 から、ただちに次の系が得られます。
+            </p>
+
             <ContentBox type="corollary" title="Corollary 4.3-3 (不動点定理)">
                 <p>連続関数 <InlineMath math="f: [a, b] \to [a, b]" /> は不動点、すなわち <InlineMath math="f(x) = x" /> となる <InlineMath math="x \in [a, b]" /> を持つ。</p>
             </ContentBox>
@@ -118,6 +126,10 @@ export default function IntermediateValueTheorem() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Corollary 4.3-3 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 4.3-3 (不動点の存在)">
                 <p><InlineMath math="f(x) = \cos x" /> は <InlineMath math="[0, 1]" /> を <InlineMath math="[\cos 1, 1] \subseteq [0, 1]" />（<InlineMath math="\cos 1 \approx 0.540" />）に写す連続関数であるから、不動点定理により <InlineMath math="\cos x = x" /> をみたす <InlineMath math="x \in [0, 1]" /> が存在する。</p>

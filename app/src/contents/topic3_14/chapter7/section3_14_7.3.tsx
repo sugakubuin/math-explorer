@@ -151,6 +151,11 @@ export default function GlobalGaussBonnetTheorem() {
                 <p>大域版ガウス＝ボンネの定理は、微分幾何（ガウス曲率の積分）と位相幾何（オイラー標数）を結ぶ、最初の深い定理です。曲面をどのように変形しても、ガウス曲率の積分は、<InlineMath math="2\pi\chi" /> から動きません。この定理は、境界のある曲面（Theorem 7.2-1 のように、測地曲率の積分が加わる）や、高次元のコンパクト多様体（チャーン＝ガウス＝ボンネの定理）に一般化されます。また、ベクトル場の特異点の指数の和が <InlineMath math="\chi" /> に等しいというポアンカレ＝ホップの定理とも、関連します。曲面の曲率と位相の関係は、より進んだリーマン幾何学で、さらに深く扱われます。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「大域版ガウス＝ボンネの定理」の説明を終えます。最後に、この節の要点を振り返っておきます。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>オイラー標数 <InlineMath math="\chi = V - E + F" /> は、三角形分割によらない位相不変量で、閉曲面では <InlineMath math="\chi = V - F/2" /> である（Definition 7.3-1、Proposition 7.3-1）。</li>

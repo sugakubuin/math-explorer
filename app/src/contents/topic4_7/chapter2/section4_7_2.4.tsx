@@ -43,7 +43,7 @@ export default function CovariantDerivativeOfTensors() {
 
             <ContentBox type="definition" title="Definition 2.4-2 (共変微分のテンソル場)">
                 <p><InlineMath math="(r,s)" /> テンソル場 <InlineMath math="T" /> に対し、次で定まる <InlineMath math="(r,s+1)" /> テンソル場を <InlineMath math="\nabla T" /> と書く。</p>
-                <BlockMath math="(\nabla T)(\omega^1,\ldots,\omega^r,Y_1,\ldots,Y_s,X) = (\nabla_XT)(\omega^1,\ldots,\omega^r,Y_1,\ldots,Y_s)" />
+                <BlockMath math="\begin{aligned} &(\nabla T)(\omega^1,\ldots,\omega^r,Y_1,\ldots,Y_s,X) \\ &\quad = (\nabla_XT)(\omega^1,\ldots,\omega^r,Y_1,\ldots,Y_s) \end{aligned}" />
                 <p>その成分を、<InlineMath math="\nabla_kT^{i\cdots}_{j\cdots}" /> と書く。たとえば <InlineMath math="(1,1)" /> テンソルでは次のとおりである。</p>
                 <BlockMath math="\nabla_kT^i_j = \frac{\partial T^i_j}{\partial x^k} + \sum_l\Gamma^i_{kl}\,T^l_j - \sum_l\Gamma^l_{kj}\,T^i_l" />
             </ContentBox>
@@ -84,7 +84,7 @@ export default function CovariantDerivativeOfTensors() {
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="(\nabla df)(Y,X) = X(df(Y)) - df(\nabla_XY) = X(Yf) - (\nabla_XY)f" /> である。<InlineMath math="X,Y" /> を入れ替えて引くと、ねじれなしより <InlineMath math="[X,Y]f - [X,Y]f = 0" /> となり、対称である。</p>
                 <p>(2) Proposition 2.3-1 より <InlineMath math="\Gamma^k_{ik} = \tfrac12\sum g^{kl}(\partial_ig_{kl} + \partial_kg_{il} - \partial_lg_{ik}) = \tfrac12\sum g^{kl}\partial_ig_{kl}" /> である（後ろの2項は <InlineMath math="k,l" /> の入れ替えで打ち消し合う）。行列式の微分の公式 <InlineMath math="\partial_i\log\det g = \sum g^{kl}\partial_ig_{kl}" /> より、<InlineMath math="\Gamma^k_{ik} = \partial_i\log\sqrt{\det g}" /> を得る。したがって</p>
-                <BlockMath math="\frac{1}{\sqrt{\det g}}\partial_i\bigl(\sqrt{\det g}\,X^i\bigr) = \partial_iX^i + X^i\,\partial_i\log\sqrt{\det g} = \partial_iX^i + \Gamma^k_{ik}X^i" />
+                <BlockMath math="\begin{aligned} &\frac{1}{\sqrt{\det g}}\partial_i\bigl(\sqrt{\det g}\,X^i\bigr) \\ &\quad = \partial_iX^i + X^i\,\partial_i\log\sqrt{\det g} \\ &\quad = \partial_iX^i + \Gamma^k_{ik}X^i \end{aligned}" />
                 <p>となり、<InlineMath math="\mathrm{div}\,X" /> の成分の式と一致する。<InlineMath math="X = \mathrm{grad}\,f" /> を代入すれば、<InlineMath math="\Delta f" /> の式を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
@@ -120,7 +120,7 @@ export default function CovariantDerivativeOfTensors() {
                 <BlockMath math="\iota_XdV = \sqrt{\det g}\sum_i(-1)^{i-1}X^i\,dx^1\wedge\cdots\wedge\widehat{dx^i}\wedge\cdots\wedge dx^n" />
                 <p>外微分をとると、各項から <InlineMath math="\partial_i(\sqrt{\det g}\,X^i)\,dx^1\wedge\cdots\wedge dx^n" /> が出る。Proposition 2.4-2 (2) より</p>
                 <BlockMath math="d(\iota_XdV) = (\mathrm{div}\,X)\,dV" />
-                <p>である。ストークスの定理（4-6 多様体論の Corollary 7.5-1、閉多様体）より、<InlineMath math="\displaystyle \int_M(\mathrm{div}\,X)\,dV = \int_Md(\iota_XdV) = 0" /> を得る。</p>
+                <p>である。ストークスの定理（4-6 多様体論 の Corollary 7.5-1、閉多様体）より、<InlineMath math="\displaystyle \int_M(\mathrm{div}\,X)\,dV = \int_Md(\iota_XdV) = 0" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

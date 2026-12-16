@@ -68,7 +68,7 @@ export default function GaussianConcentration() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 4.5-3 (正規変数の最大値)">
-                <p><InlineMath math="f(x) = \max_i x_i" /> は <InlineMath math="1" />-リプシッツである。よって <InlineMath math="\max_i X_i" /> は期待値のまわりに集中し、その幅は <InlineMath math="n" /> によらない。期待値自身は <InlineMath math="E e^{\lambda \max X_i} \leq n e^{\lambda^2/2}" /> とイェンセンの不等式より <InlineMath math="\sqrt{2 \log n}" /> 以下である。</p>
+                <p><InlineMath math="\displaystyle f(x) = \max_i x_i" /> は <InlineMath math="1" />-リプシッツである。よって <InlineMath math="\displaystyle \max_i X_i" /> は期待値のまわりに集中し、その幅は <InlineMath math="n" /> によらない。期待値自身は <InlineMath math="E e^{\lambda \max X_i} \leq n e^{\lambda^2/2}" /> とイェンセンの不等式より <InlineMath math="\sqrt{2 \log n}" /> 以下である。</p>
             </ContentBox>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -99,7 +99,7 @@ export default function GaussianConcentration() {
 
             <p className="leading-relaxed">等周不等式を認めると、中央値についての最も鋭い評価が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.5-1 (中央値のまわりの集中)">
+            <ContentBox type="corollary" title="Corollary 4.5-1 (中央値のまわりの集中)">
                 <p><InlineMath math="f" /> が <InlineMath math="L" />-リプシッツで、<InlineMath math="m" /> が <InlineMath math="f(X)" /> の中央値ならば、<InlineMath math="t > 0" /> で次が成り立つ。</p>
                 <BlockMath math="P(f(X) > m + t) \leq 1 - \Phi(t / L)" />
             </ContentBox>

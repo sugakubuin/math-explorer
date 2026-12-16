@@ -24,7 +24,7 @@ export default function ConstructibilityOfRegularPolygons() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="G = \mathrm{Gal}(K/\mathbb{Q})" />、<InlineMath math="|G| = 2^m" /> とする。位数 <InlineMath math="2^k" /> の群は位数 <InlineMath math="2^{k-1}" /> の部分群をもつ（3-8 群論II Theorem 3.2-1）ので、これを繰り返して部分群の列</p>
+                <p><InlineMath math="G = \mathrm{Gal}(K/\mathbb{Q})" />、<InlineMath math="|G| = 2^m" /> とする。位数 <InlineMath math="2^k" /> の群は位数 <InlineMath math="2^{k-1}" /> の部分群をもつ（3-8 群論II の Theorem 3.2-1）ので、これを繰り返して部分群の列</p>
                 <BlockMath math="G = G_0 \supset G_1 \supset \cdots \supset G_m = \{\mathrm{id}\}" />
                 <p>で各 <InlineMath math="[G_i : G_{i+1}] = 2" /> となるものがとれる。<InlineMath math="K_i = K^{G_i}" /> とおくと、ガロアの基本定理より <InlineMath math="\mathbb{Q} = K_0 \subset K_1 \subset \cdots \subset K_m = K" /> で、<InlineMath math="[K_{i+1} : K_i] = [G_i : G_{i+1}] = 2" /> である。</p>
                 <p className="mt-2"><InlineMath math="K_i \subset \mathcal{C}" /> を <InlineMath math="i" /> についての帰納法で示す。<InlineMath math="K_0 = \mathbb{Q} \subset \mathcal{C}" /> である。<InlineMath math="K_i \subset \mathcal{C}" /> とし、<InlineMath math="\beta \in K_{i+1} \setminus K_i" /> をとると、<InlineMath math="K_{i+1} = K_i(\beta)" /> で、<InlineMath math="\beta" /> の最小多項式は <InlineMath math="x^2 + bx + c" />（<InlineMath math="b, c \in K_i" />）の形である。解の公式より <InlineMath math="\beta = (-b \pm \delta)/2" />（<InlineMath math="\delta^2 = b^2 - 4c" />）なので、<InlineMath math="K_{i+1} = K_i(\delta)" /> である。Proposition 1.4-1 より <InlineMath math="\mathcal{C}" /> は平方根で閉じた体なので <InlineMath math="\delta \in \mathcal{C}" /> であり、<InlineMath math="K_{i+1} \subset \mathcal{C}" /> である。</p>

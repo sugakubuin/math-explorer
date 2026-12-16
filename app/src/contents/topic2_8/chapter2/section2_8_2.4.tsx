@@ -154,6 +154,11 @@ export default function IntersectionsAndGeneratedSubgroups() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「部分群の共通部分と生成」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第3章では「剰余類とラグランジュの定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>部分群の任意の族の共通部分は部分群である。二つの部分群の和集合は、一方が他方を含むときに限り部分群になる。</li>

@@ -50,7 +50,7 @@ export default function UniformlyIntegrableMartingales() {
 
             <p className="leading-relaxed">閉じているときの極限が何かは、情報の行き着く先で決まります。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.5-1 (レヴィの収束定理)">
+            <ContentBox type="corollary" title="Corollary 2.5-1 (レヴィの収束定理)">
                 <p><InlineMath math="Z" /> を可積分とし、<InlineMath math="\displaystyle \mathcal{F}_\infty = \sigma(\bigcup_n \mathcal{F}_n)" /> とする。このとき <InlineMath math="E[Z \mid \mathcal{F}_n]" /> は <InlineMath math="E[Z \mid \mathcal{F}_\infty]" /> に、概収束かつ <InlineMath math="L^1" /> 収束する。</p>
             </ContentBox>
 
@@ -63,7 +63,7 @@ export default function UniformlyIntegrableMartingales() {
 
             <p className="leading-relaxed">レヴィの定理を、独立な確率変数の列に適用してみます。</p>
 
-            <ContentBox type="theorem" title="Corollary 2.5-2 (コルモゴロフの0-1法則)">
+            <ContentBox type="corollary" title="Corollary 2.5-2 (コルモゴロフの0-1法則)">
                 <p><InlineMath math="\xi_1, \xi_2, \ldots" /> を独立な確率変数とし、<InlineMath math="A" /> を、どの <InlineMath math="n" /> についても <InlineMath math="\xi_{n+1}, \xi_{n+2}, \ldots" /> だけで定まる事象とする。このとき <InlineMath math="P(A)" /> は <InlineMath math="0" /> か <InlineMath math="1" /> である。</p>
             </ContentBox>
 

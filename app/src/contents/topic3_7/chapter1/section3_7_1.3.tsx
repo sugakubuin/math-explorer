@@ -66,7 +66,7 @@ export default function ProbabilityMeasures() {
                 <p>(3) <InlineMath math="P(A^c) = 1 - P(A)" />。</p>
                 <p>(4) <InlineMath math="A \subset B" /> なら <InlineMath math="P(B \setminus A) = P(B) - P(A)" />、とくに <InlineMath math="P(A) \le P(B)" />（単調性）。</p>
                 <p>(5) 二事象の包除原理：<InlineMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />。</p>
-                <p>(6) 可算劣加法性：任意の事象列について</p>
+                <p>(6) 可算劣加法性（れつかほうせい）：任意の事象列について</p>
                 <BlockMath math="P\Big(\bigcup_{n=1}^\infty A_n\Big) \le \sum_{n=1}^\infty P(A_n)" />
             </ContentBox>
 
@@ -127,7 +127,7 @@ export default function ProbabilityMeasures() {
             <h2 className="text-2xl font-bold mt-8 mb-6">確率測度の連続性</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="\sigma" />-加法性の最も重要な帰結は、単調な事象列について確率と極限が交換できることです。これは 3-3 測度論 Theorem 1.2-1 の確率測度版ですが、全体の確率が有限なので、減少列についても追加の仮定がいりません。
+                <InlineMath math="\sigma" />-加法性の最も重要な帰結は、単調な事象列について確率と極限が交換できることです。これは 3-3 測度論 の Theorem 1.2-1 の確率測度版ですが、全体の確率が有限なので、減少列についても追加の仮定がいりません。
             </p>
 
             <ContentBox type="theorem" title="Theorem 1.3-1 (確率測度の連続性)">
@@ -168,6 +168,11 @@ export default function ProbabilityMeasures() {
             <ContentBox type="remark" title={<span>連続性と <InlineMath math="\sigma" />-加法性</span>}>
                 <p>Theorem 1.3-1 (1) の証明は、<InlineMath math="\sigma" />-加法性を有限加法性と極限に分けたものです。逆に、有限加法的な <InlineMath math="P" /> が (1) の連続性をもてば、互いに素な列 <InlineMath math="A_n" /> に対して <InlineMath math="\displaystyle \bigcup_{k \le n} A_k" /> が増加列なので、<InlineMath math="\sigma" />-加法性が導かれます。つまり、<InlineMath math="\sigma" />-加法性は「有限加法性 + 連続性」と同値です。確率論の極限定理は、ほとんどすべてこの連続性を出発点にしています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「確率測度の定義と基本性質」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「条件付き確率とベイズの定理」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

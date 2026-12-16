@@ -116,6 +116,11 @@ export default function SemidirectProduct() {
                 <p>四元数群 <InlineMath math="Q_8" /> の <InlineMath math="\{1\}" /> でない部分群は、すべて <InlineMath math="-1" /> を含みます（Example 4.1-4 (3)）。よって <InlineMath math="N \cap H = \{1\}" /> となる部分群の組では、どちらかが <InlineMath math="\{1\}" /> であり、<InlineMath math="Q_8" /> は真部分群どうしの半直積として書けません。一方、<InlineMath math="Q_8" /> は正規部分群 <InlineMath math="\{\pm 1\}" /> と、その商 <InlineMath math="Q_8/\{\pm 1\} \cong V_4" /> から「組み立てられて」います。このような、半直積では捉えられない組み立て方を扱うのが、§4.4 の群の拡大です。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「半直積」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「位数<InlineMath math="pq" />の群の分類」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>準同型 <InlineMath math="\varphi : H \to \mathrm{Aut}(N)" /> から、積 <InlineMath math="(n, h)(n', h') = (n\varphi_h(n'), hh')" /> で半直積 <InlineMath math="N \rtimes_\varphi H" /> が作られる。</li>

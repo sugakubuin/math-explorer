@@ -195,6 +195,25 @@ export default function SingularValueDecompositionDefinition() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                特異値は固有値から作りましたが、もとの行列 <InlineMath math="A" /> の固有値とは別のものです。両者の関係を注意しておきます。
+            </p>
+
+            <ContentBox type="remark" title="対称でない行列での特異値と固有値">
+                <p>
+                    <InlineMath math="A" /> が実対称行列なら、<InlineMath math="A^TA = A^2" /> の固有値は <InlineMath math="\lambda_i^2" /> なので、特異値は固有値の絶対値 <InlineMath math="|\lambda_i|" /> に一致します。しかし、対称でない行列では、両者はまったく違うことがあります。たとえば
+                </p>
+                <BlockMath math="A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad A^TA = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}" />
+                <p>
+                    では、<InlineMath math="A" /> の固有値は <InlineMath math="0, 0" /> ですが、特異値は <InlineMath math="1, 0" /> です。固有値がすべて <InlineMath math="0" /> でも、<InlineMath math="A" /> は零行列ではありません。<InlineMath math="A" /> は <InlineMath math="\boldsymbol{e}_2" /> を長さ <InlineMath math="1" /> のベクトル <InlineMath math="\boldsymbol{e}_1" /> に写すからです。行列がベクトルをどれだけ伸ばすかを測るのは、固有値ではなく特異値です。
+                </p>
+            </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「特異値分解の定義と存在」を学びました。大切な点を次に整理します。続く §14.2 では「特異値の計算と幾何的意味」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§14.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

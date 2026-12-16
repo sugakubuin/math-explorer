@@ -81,6 +81,11 @@ export default function FunctionalsAndVariationalProblems() {
                 <p>関数 <InlineMath math="u" /> は各点 <InlineMath math="x" /> での値 <InlineMath math="u(x)" /> という無限個の変数の組と見なせるので、変分問題は無限個の変数についての最適化問題です。有限次元では最小点で勾配が 0 になりました。変分問題でこれに当たる条件は、Chapter 2 で導くオイラー＝ラグランジュ方程式という微分方程式になります。ただし無限次元では、最小点が存在しないこともあります（§1.2）。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「汎関数の定義と例」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「許容関数のクラスと境界条件」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>汎関数とは、関数の集合から実数への写像 <InlineMath math="J[u]" /> である。</li>

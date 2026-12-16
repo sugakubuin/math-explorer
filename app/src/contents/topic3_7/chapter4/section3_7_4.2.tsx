@@ -62,7 +62,7 @@ export default function IndependenceOfRandomVariables() {
             <h2 className="text-2xl font-bold mt-8 mb-6">独立性の判定</h2>
 
             <p className="leading-relaxed">
-                Proposition 4.2-1 の条件はすべてのボレル集合について確かめる必要があり、実用的ではありません。次の定理は、共通部分で閉じた生成系で積の公式を確かめれば十分であることを述べます。証明には、測度論のディンキンの <InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 Theorem 1.1-1）を使います。これは、<InlineMath math="\pi" />-系 <InlineMath math="\mathcal{C}" />（共通部分で閉じた族）を含む <InlineMath math="\lambda" />-系（ディンキン族）は <InlineMath math="\sigma(\mathcal{C})" /> を含む、という主張です。
+                Proposition 4.2-1 の条件はすべてのボレル集合について確かめる必要があり、実用的ではありません。次の定理は、共通部分で閉じた生成系で積の公式を確かめれば十分であることを述べます。証明には、測度論のディンキンの <InlineMath math="\pi" />-<InlineMath math="\lambda" /> 定理（3-3 測度論 の Theorem 1.1-1）を使います。これは、<InlineMath math="\pi" />-系 <InlineMath math="\mathcal{C}" />（共通部分で閉じた族）を含む <InlineMath math="\lambda" />-系（ディンキン族）は <InlineMath math="\sigma(\mathcal{C})" /> を含む、という主張です。
             </p>
 
             <ContentBox type="theorem" title={<span>Theorem 4.2-1 (<InlineMath math="\pi" />-系による判定)</span>}>
@@ -117,9 +117,9 @@ export default function IndependenceOfRandomVariables() {
                 <p>(1) 必要性は Proposition 4.2-1 で <InlineMath math="B_i = \{x_i\}" /> とすればよい。十分性：<InlineMath math="X_i" /> の値の可算集合を <InlineMath math="S_i" /> とすると、ボレル集合 <InlineMath math="B_i" /> について</p>
                 <BlockMath math="\begin{aligned} P(X_1 \in B_1, \ldots, X_n \in B_n) &= \sum_{x_i \in B_i \cap S_i} \prod_{i=1}^n P(X_i = x_i) \\ &= \prod_{i=1}^n P(X_i \in B_i) \end{aligned}" />
                 <p>となる（非負項の和は順序によらず、積に分解できる）。Proposition 4.2-1 より独立である。</p>
-                <p className="mt-4">(2) 結合密度 <InlineMath math="g(x) = f_1(x_1) \cdots f_n(x_n)" /> をもつなら、トネリの定理（3-3 Theorem 5.3-1）より</p>
+                <p className="mt-4">(2) 結合密度 <InlineMath math="g(x) = f_1(x_1) \cdots f_n(x_n)" /> をもつなら、トネリの定理（3-3 測度論 の Theorem 5.3-1）より</p>
                 <BlockMath math="\int_{-\infty}^{x_1}\!\!\cdots\int_{-\infty}^{x_n} g\,dy = \prod_{i=1}^n F_{X_i}(x_i)" />
-                <p>なので、Corollary 4.2-1 より独立である。逆に独立なら、<InlineMath math="(X_1, \ldots, X_n)" /> の分布 <InlineMath math="\mu" /> と、密度 <InlineMath math="g" /> で定まる測度 <InlineMath math="\displaystyle \nu(B) = \int_B g\,dx" /> は、半無限の直方体 <InlineMath math="(-\infty, x_1] \times \cdots \times (-\infty, x_n]" /> の上で一致する。これらの直方体は共通部分で閉じ、<InlineMath math="\mathcal{B}(\mathbb{R}^n)" /> を生成するので、測度の一意性定理（3-3 Theorem 1.2-2）より <InlineMath math="\mu = \nu" /> である。よって <InlineMath math="g" /> は結合密度である。</p>
+                <p>なので、Corollary 4.2-1 より独立である。逆に独立なら、<InlineMath math="(X_1, \ldots, X_n)" /> の分布 <InlineMath math="\mu" /> と、密度 <InlineMath math="g" /> で定まる測度 <InlineMath math="\displaystyle \nu(B) = \int_B g\,dx" /> は、半無限の直方体 <InlineMath math="(-\infty, x_1] \times \cdots \times (-\infty, x_n]" /> の上で一致する。これらの直方体は共通部分で閉じ、<InlineMath math="\mathcal{B}(\mathbb{R}^n)" /> を生成するので、測度の一意性定理（3-3 測度論 の Theorem 1.2-2）より <InlineMath math="\mu = \nu" /> である。よって <InlineMath math="g" /> は結合密度である。</p>
                 <p>最後の主張は、2 つの結合密度 <InlineMath math="f, g" /> がすべてのボレル集合で同じ積分値を与えるなら、ほとんどいたるところ等しいことによる。実際 <InlineMath math="B = \{f > g\}" /> とおくと <InlineMath math="\displaystyle \int_B (f - g)\,dx = 0" /> で被積分関数は <InlineMath math="B" /> 上で正なので、<InlineMath math="B" /> は測度 0 である。<InlineMath math="\{f < g\}" /> も同様である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
@@ -181,6 +181,11 @@ export default function IndependenceOfRandomVariables() {
             <ContentBox type="remark" title="任意の分布の i.i.d. 列の存在">
                 <p>Example 4.2-4 の桁の列を、添字 <InlineMath math="2^{j-1}(2m - 1)" />（<InlineMath math="m = 1, 2, \ldots" />）ごとに無限個の部分列に分けて並べ直すと、互いに独立な一様乱数 <InlineMath math="U_1, U_2, \ldots" /> が作れます。さらに分布関数 <InlineMath math="F" /> の分位点関数 <InlineMath math="F^{-1}" />（Definition 2.2-2）を使って <InlineMath math="X_j = F^{-1}(U_j)" /> とおけば、Lemma 2.2-1 と Proposition 4.2-2 より、分布関数 <InlineMath math="F" /> をもつ i.i.d. 列が得られます。このように、本トピックで i.i.d. 列を仮定することに矛盾はありません。無限個の確率変数の結合分布を一般に構成する理論（コルモゴロフの拡張定理）は、より進んだ確率論で扱います。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「確率変数の独立性」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「独立確率変数の演算」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

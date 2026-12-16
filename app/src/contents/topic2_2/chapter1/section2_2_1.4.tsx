@@ -223,6 +223,11 @@ export default function EpsilonDeltaDifferentiability() {
 
 
 
+
+            <p className="leading-relaxed">
+                この節で扱った「<InlineMath math="\varepsilon" />-<InlineMath math="\delta" />による微分可能性」の内容を、次にまとめます。次の第2章では「平均値の定理」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

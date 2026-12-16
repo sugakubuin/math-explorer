@@ -18,7 +18,7 @@ export default function MotivationForWeakFormulation() {
             </p>
 
             <ContentBox type="example" title="Example 8.3-1 (L 字型領域の角)">
-                <p>極座標 <InlineMath math="(r, \theta)" /> で、扇形 <InlineMath math="S = \{0 < r < 1,\ 0 < \theta < 3\pi/2\}" />（L 字型領域の角の近く）上の関数 <InlineMath math="u = r^{2/3}\sin(2\theta/3)" /> を考える。<InlineMath math="u" /> は <InlineMath math="S" /> で調和で、<InlineMath math="\theta = 0" /> と <InlineMath math="\theta = 3\pi/2" /> の辺上で 0 である（3-5 微分方程式II Example 9.2-2）。</p>
+                <p>極座標 <InlineMath math="(r, \theta)" /> で、扇形 <InlineMath math="S = \{0 < r < 1,\ 0 < \theta < 3\pi/2\}" />（L 字型領域の角の近く）上の関数 <InlineMath math="u = r^{2/3}\sin(2\theta/3)" /> を考える。<InlineMath math="u" /> は <InlineMath math="S" /> で調和で、<InlineMath math="\theta = 0" /> と <InlineMath math="\theta = 3\pi/2" /> の辺上で 0 である（3-5 微分方程式II の Example 9.2-2）。</p>
                 <BlockMath math="|\nabla u|^2 = u_r^2 + \frac{u_\theta^2}{r^2} = \frac{4}{9}r^{-2/3}" />
                 <p>なので</p>
                 <BlockMath math="\int_S|\nabla u|^2\,dx = \frac{3\pi}{2}\int_0^1\frac{4}{9}r^{1/3}\,dr = \frac{3\pi}{2}\cdot\frac{1}{3} = \frac{\pi}{2}" />
@@ -108,8 +108,13 @@ export default function MotivationForWeakFormulation() {
             </p>
 
             <ContentBox type="remark" title="ラックス＝ミルグラムの定理と本コースの位置づけ">
-                <p>ポアンカレの不等式から、<InlineMath math="\langle u, v\rangle = \int\nabla u \cdot \nabla v\,dx" /> は <InlineMath math="H^1_0(\Omega)" /> の内積で、そのノルムは <InlineMath math="\|\cdot\|_{H^1}" /> と同等です。弱形式の右辺 <InlineMath math="\eta \mapsto \int f\eta" /> はこの内積について連続な線形汎関数なので、リースの表現定理（より一般にはラックス＝ミルグラムの定理）により、弱解がただ 1 つ存在します（関数解析）。こうして得た弱解が実際には滑らかであることは、ワイルの補題（3-5 微分方程式II Theorem 9.2-1）などの正則性理論で示されます。この「弱解の存在と正則性」の方法は偏微分方程式の基本であり、最適化理論や、弱形式を有限次元で近似する有限要素法（数値解析）にもつながっています。</p>
+                <p>ポアンカレの不等式から、<InlineMath math="\langle u, v\rangle = \int\nabla u \cdot \nabla v\,dx" /> は <InlineMath math="H^1_0(\Omega)" /> の内積で、そのノルムは <InlineMath math="\|\cdot\|_{H^1}" /> と同等です。弱形式の右辺 <InlineMath math="\eta \mapsto \int f\eta" /> はこの内積について連続な線形汎関数なので、リースの表現定理（より一般にはラックス＝ミルグラムの定理）により、弱解がただ 1 つ存在します（関数解析）。こうして得た弱解が実際には滑らかであることは、ワイルの補題（3-5 微分方程式II の Theorem 9.2-1）などの正則性理論で示されます。この「弱解の存在と正則性」の方法は偏微分方程式の基本であり、最適化理論や、弱形式を有限次元で近似する有限要素法（数値解析）にもつながっています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「弱定式化の動機」を学びました。大切な点を次に整理します。続く §8.4 では「レイリー＝リッツ法」に進みます。
+            </p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

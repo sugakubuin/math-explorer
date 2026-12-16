@@ -58,7 +58,7 @@ export default function FaithfulFlatness() {
 
             <p className="leading-relaxed">この特徴づけを局所化と組み合わせると、平坦な拡大で下降定理が成り立ちます。整拡大の場合とは違う仮定から、同じ結論が得られます。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.4-1 (平坦拡大の下降定理)">
+            <ContentBox type="corollary" title="Corollary 6.4-1 (平坦拡大の下降定理)">
                 <p><InlineMath math="B" /> を平坦 <InlineMath math="A" /> 代数、<InlineMath math="\mathfrak{p}' \subset \mathfrak{p}" /> を <InlineMath math="A" /> の素イデアル、<InlineMath math="\mathfrak{q}" /> を <InlineMath math="\mathfrak{p}" /> の上の素イデアルとする。このとき <InlineMath math="\mathfrak{p}'" /> の上の素イデアル <InlineMath math="\mathfrak{q}' \subset \mathfrak{q}" /> がある。</p>
             </ContentBox>
 
@@ -90,7 +90,7 @@ export default function FaithfulFlatness() {
 
             <p className="leading-relaxed">この定理を使うと、有限性やネーター性が降下します。大きい環で確かめられた性質が、元の環でも成り立つのです。</p>
 
-            <ContentBox type="theorem" title="Corollary 6.4-2 (性質の降下)">
+            <ContentBox type="corollary" title="Corollary 6.4-2 (性質の降下)">
                 <p><InlineMath math="A \to B" /> を忠実平坦とする。</p>
                 <p className="mt-2">(1) <InlineMath math="B \otimes M" /> が有限生成 <InlineMath math="B" /> 加群なら、<InlineMath math="M" /> は有限生成である。</p>
                 <p className="mt-2">(2) イデアル <InlineMath math="I" /> について、<InlineMath math="I B \cap A = I" /> である。</p>

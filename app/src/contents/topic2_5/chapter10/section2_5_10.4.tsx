@@ -124,7 +124,7 @@ export default function BanachFixedPointTheorem() {
             <h2 className="text-2xl font-bold mt-8 mb-6">応用：微分方程式の解の存在</h2>
 
             <p>
-                この定理は、多くの「解の存在証明」の裏方として活躍しています。
+                この定理は、多くの「解の存在証明」の裏方として活躍しています。次の備考では、微分積分学で学ぶ導関数と定積分を使います。必要なのは、連続関数 <InlineMath math="g" /> に対して <InlineMath math="\displaystyle G(x) = \int_{x_0}^{x} g(t)\, dt" /> とおくと <InlineMath math="G'(x) = g(x)" /> となること（微分積分学の基本定理）と、導関数が恒等的に <InlineMath math="0" /> の関数は定数であること（平均値の定理）です。この事実から、微分方程式 <InlineMath math="y' = F(x, y)" /> と初期条件 <InlineMath math="y(x_0) = y_0" /> の組を、積分を使った1つの等式に書き直せます。なじみがなければ、ここは読み飛ばしても以後の内容には影響しません。
             </p>
 
 
@@ -134,6 +134,11 @@ export default function BanachFixedPointTheorem() {
                 <p className="mt-2">の解を求める問題と同値です。右辺を <InlineMath math="y" /> から新しい関数への写像 <InlineMath math="T" /> とみなすと、解は <InlineMath math="T" /> の不動点です。</p>
                 <p className="mt-2"><InlineMath math="F" /> が <InlineMath math="y" /> について定数 <InlineMath math="L" /> のリプシッツ連続性（<InlineMath math="|F(x, y) - F(x, y')| \leq L |y - y'|" />）をもつとき、<InlineMath math="x_0" /> のまわりの十分短い区間 <InlineMath math="[x_0 - h, x_0 + h]" />（<InlineMath math="hL < 1" /> となるようにとる）上の連続関数の空間に一様距離を与えると、<InlineMath math="T" /> は縮小写像になります。Theorem 10.2-2 によりこの空間（の適切な閉部分集合）は完備なので、Theorem 10.4-1 により解が唯一存在することが従います。これが解の存在と一意性に関する<b>ピカール＝リンデレーフの定理</b>の証明の骨格であり、逐次近似 <InlineMath math="y_{n+1} = T(y_n)" /> を <b>ピカールの逐次近似法</b> といいます。詳しい証明は、微分方程式論で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                以上で「バナッハの不動点定理」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §10.5 では「距離空間のコンパクト性と全有界性」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§10.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

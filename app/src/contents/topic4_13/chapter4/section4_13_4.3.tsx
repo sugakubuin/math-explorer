@@ -65,12 +65,12 @@ export default function SingularPoints() {
 
             <p className="leading-relaxed">分離超越基底をとれば、残りの拡大は有限次分離拡大なので、原始元定理により 1 つの元で生成されます。つまり関数体は、1 つの方程式で表せます。幾何の言葉では、どんな多様体も超曲面と双有理同値です。</p>
 
-            <ContentBox type="theorem" title="Corollary 4.3-1 (超曲面との双有理同値)">
+            <ContentBox type="corollary" title="Corollary 4.3-1 (超曲面との双有理同値)">
                 <p><InlineMath math="d" /> 次元の既約な多様体は、<InlineMath math="\mathbb{A}^{d+1}" /> のある超曲面と双有理同値である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="K = k(X)" /> を Theorem 4.3-2 と原始元定理（3-10 体論 の Theorem 2.4-1）により <InlineMath math="K = k(t_1, \ldots, t_d, u)" /> と表す。<InlineMath math="u" /> の最小多項式の分母を払った既約多項式 <InlineMath math="F" /> に対し、<InlineMath math="H = V(F) \subset \mathbb{A}^{d+1}" /> の関数体は <InlineMath math="K" /> である。Theorem 3.4-2 により <InlineMath math="X" /> と <InlineMath math="H" /> は双有理同値である。</p>
+                <p><InlineMath math="K = k(X)" /> を Theorem 4.3-2 と原始元定理（3-10 体論I の Theorem 2.4-1）により <InlineMath math="K = k(t_1, \ldots, t_d, u)" /> と表す。<InlineMath math="u" /> の最小多項式の分母を払った既約多項式 <InlineMath math="F" /> に対し、<InlineMath math="H = V(F) \subset \mathbb{A}^{d+1}" /> の関数体は <InlineMath math="K" /> である。Theorem 3.4-2 により <InlineMath math="X" /> と <InlineMath math="H" /> は双有理同値である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

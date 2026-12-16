@@ -90,7 +90,7 @@ export default function ConditionalDistribution() {
 
             <ContentBox type="proof" title="Proof">
                 <p>(1) <InlineMath math="f_Y(y) > 0" /> なら <InlineMath math="f_{X \mid Y}(\cdot \mid y) = f(\cdot, y)/f_Y(y)" /> は非負で積分が 1 なので、<InlineMath math="\mu(y, \cdot)" /> は確率測度である。</p>
-                <p>(2) トネリの定理（3-3 Theorem 5.3-1）より <InlineMath math="\displaystyle y \mapsto \int_B f(x, y)\,dx" /> と <InlineMath math="f_Y" /> はボレル可測なので、その比と <InlineMath math="\{f_Y > 0\}" /> の指示関数を組み合わせた <InlineMath math="\mu(\cdot, B)" /> もボレル可測である。</p>
+                <p>(2) トネリの定理（3-3 測度論 の Theorem 5.3-1）より <InlineMath math="\displaystyle y \mapsto \int_B f(x, y)\,dx" /> と <InlineMath math="f_Y" /> はボレル可測なので、その比と <InlineMath math="\{f_Y > 0\}" /> の指示関数を組み合わせた <InlineMath math="\mu(\cdot, B)" /> もボレル可測である。</p>
                 <p>(3) <InlineMath math="f_Y(y) = 0" /> なら <InlineMath math="\displaystyle 0 \le \int_B f(x, y)\,dx \le f_Y(y) = 0" /> なので、すべての <InlineMath math="y" /> で <InlineMath math="\displaystyle \int_B f(x, y)\,dx = \mu(y, B) f_Y(y)" />（<InlineMath math="f_Y(y) = 0" /> では両辺 0）である。フビニの定理より</p>
                 <BlockMath math="\begin{aligned} P(X \in B, Y \in C) &= \int_C \Big(\int_B f(x, y)\,dx\Big) dy \\ &= \int_C \mu(y, B) f_Y(y)\,dy \\ &= E[\mu(Y, B) 1_{\{Y \in C\}}] \end{aligned}" />
                 <p>となる。<InlineMath math="\mu(Y, B)" /> は <InlineMath math="\sigma(Y)" />-可測なので、これは条件 (3) である。</p>
@@ -136,6 +136,11 @@ export default function ConditionalDistribution() {
             <ContentBox type="remark" title="正則条件付き分布の存在とベイズ統計">
                 <p><InlineMath math="X" /> の値域が <InlineMath math="\mathbb{R}" />（より一般に完備可分距離空間）であれば、任意の <InlineMath math="Y" /> について正則条件付き分布が存在し、<InlineMath math="Y" /> の分布についてほとんどいたるところ一意に定まります。証明には、有理数での分布関数の値を可算個そろえて選び、分布関数の特徴づけ（Theorem 2.2-3）を使います。詳しくはより進んだ確率論で扱います。ベイズ統計では、パラメータ <InlineMath math="\theta" /> を確率変数とみなし、データ <InlineMath math="D" /> が与えられたときの <InlineMath math="\theta" /> の正則条件付き分布を事後分布とよびます。条件付き密度の公式 <InlineMath math="f(\theta \mid d) = f(d \mid \theta)f(\theta)/f(d)" /> は、ベイズの定理（Theorem 1.4-2）の密度版です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「条件付き分布」の内容を、次にまとめます。次の第6章では「確率変数列の収束」を学びます。
+            </p>
 
             <ContentBox type="note" title="§5.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

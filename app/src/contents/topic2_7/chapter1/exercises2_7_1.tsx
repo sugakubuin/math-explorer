@@ -25,7 +25,7 @@ export default function Exercises2_7_Chapter1() {
                     <ExerciseSolution>
                         <p>整数 <InlineMath math="a, b" /> の両方を割り切る整数を公約数といい、<InlineMath math="a, b" /> の少なくとも一方が <InlineMath math="0" /> でないとき、公約数のうち最大のものを最大公約数 <InlineMath math="\gcd(a, b)" /> という（Definition 1.2-1）。<InlineMath math="a, b" /> の両方の倍数である整数を公倍数といい、<InlineMath math="a, b" /> がともに <InlineMath math="0" /> でないとき、正の公倍数のうち最小のものを最小公倍数 <InlineMath math="\mathrm{lcm}(a, b)" /> という（Definition 1.2-2）。</p>
                         <p className="mt-2"><InlineMath math="84" /> と <InlineMath math="120" /> の正の約数はそれぞれ</p>
-                        <BlockMath math="\begin{aligned} 84 &: 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84, \\ 120 &: 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120 \end{aligned}" />
+                        <BlockMath math="\begin{aligned} 84 &: 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84, \\ 120 &: 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, \\ &\quad\ 20, 24, 30, 40, 60, 120 \end{aligned}" />
                         <p className="mt-2">である。公約数は <InlineMath math="1, 2, 3, 4, 6, 12" /> とその符号を変えたものなので、<InlineMath math="\gcd(84, 120) = 12" /> である。</p>
                         <p className="mt-2"><InlineMath math="84" /> の正の倍数 <InlineMath math="84, 168, 252, 336, 420, 504, 588, 672, 756, 840" /> のうち、<InlineMath math="120" /> で割り切れる最初のものは <InlineMath math="840 = 120 \times 7" /> なので、<InlineMath math="\mathrm{lcm}(84, 120) = 840" /> である。</p>
                         <p className="mt-2"><InlineMath math="12 \times 840 = 10080" />、<InlineMath math="84 \times 120 = 10080" /> なので、Theorem 1.2-1 の等式が成り立っている。</p>

@@ -84,7 +84,7 @@ export default function SectionClassificationOfSurfaces() {
 
             <ContentBox type="theorem" title="Theorem 5.3-1 (閉曲面の基本群)">
                 <p>標準的な閉曲面の基本群は、次で与えられる。</p>
-                <BlockMath math="\pi_1(\Sigma_g) \cong \bigl\langle a_1, b_1, \ldots, a_g, b_g \ \bigm|\ [a_1, b_1][a_2, b_2] \cdots [a_g, b_g] \bigr\rangle" />
+                <BlockMath math="\begin{aligned} \pi_1(\Sigma_g) \cong \bigl\langle\, &a_1, b_1, \ldots, a_g, b_g \\ &\bigm|\ [a_1, b_1][a_2, b_2] \cdots [a_g, b_g] \,\bigr\rangle \end{aligned}" />
                 <BlockMath math="\pi_1(N_h) \cong \bigl\langle a_1, \ldots, a_h \ \bigm|\ a_1^2 a_2^2 \cdots a_h^2 \bigr\rangle" />
                 <p>ここで <InlineMath math="[a, b] = aba^{-1}b^{-1}" /> である。<InlineMath math="g = 0" /> のときは自明群である。</p>
             </ContentBox>
@@ -140,6 +140,11 @@ export default function SectionClassificationOfSurfaces() {
             <ContentBox type="remark" title="閉曲面の分類定理">
                 <p>閉曲面の分類定理は、任意の連結な閉曲面が、<InlineMath math="\Sigma_g" />（<InlineMath math="g \geqq 0" />）または <InlineMath math="N_h" />（<InlineMath math="h \geqq 1" />）のいずれか 1 つと同相であると主張します。証明には、曲面の三角形分割の存在と、多角形の辺の貼り合わせの語を標準形に変形する組合せ的な議論を用います。この証明は本トピックの範囲を超えるため、ここでは扱いません。Theorem 5.3-2 は、標準形に現れる曲面が互いに異なることを保証するもので、分類定理と合わせて、閉曲面が基本群のアーベル化で完全に決まることを意味します。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「閉曲面の基本群」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「結び目群（概要）」を扱います。
+            </p>
 
             <ContentBox type="note" title="§5.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

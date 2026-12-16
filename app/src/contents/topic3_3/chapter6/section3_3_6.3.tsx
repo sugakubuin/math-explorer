@@ -232,6 +232,11 @@ export default function LebesgueDifferentiation() {
                 <p><InlineMath math="C^1" /> 級関数が微分可能であることは定義から明らかですが、Theorem 6.3-3 は単調性という大まかな条件だけから、ほとんど至るところの微分可能性を導きます。一方、連続性だけでは微分可能性はまったく保証されず、ワイエルシュトラス関数 <InlineMath math="\displaystyle \sum_n a^n \cos(b^n \pi x)" />（<InlineMath math="0 < a < 1" />、<InlineMath math="b" /> は奇数で <InlineMath math="ab > 1 + 3\pi/2" />）は、連続でありながらどの点でも微分可能ではありません。Corollary 6.3-2 より、このような関数はどの区間上でも有界変動ではありません。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ルベーグの微分定理」の内容を、次にまとめます。続く §6.4 では「微分積分学の基本定理（ルベーグ版）」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>区間の族から互いに素な区間を選び、拡大して元の集合を覆える（ヴィタリの被覆補題）。これから極大関数の弱型評価 <InlineMath math="\lambda(\{Mf > t\}) \le 3\|f\|_1/t" /> が従う。</li>

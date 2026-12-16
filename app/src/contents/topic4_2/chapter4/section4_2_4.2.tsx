@@ -125,7 +125,7 @@ export default function MobiusTransformations() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>上の形の <InlineMath math="T" /> では <InlineMath math="\mathrm{Im}\,T(z) = (ad-bc)\,\mathrm{Im}\,z/|cz+d|^2 > 0" /> で、逆写像も同じ形だから <InlineMath math="\mathbb{H}" /> の自己同型である。逆に <InlineMath math="F \in \mathrm{Aut}(\mathbb{H})" /> とする。ケーリー変換 <InlineMath math="C(z) = (z-i)/(z+i)" /> は <InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathbb{D}" /> に写し、<InlineMath math="C \circ F \circ C^{-1}" /> は <InlineMath math="\mathrm{Aut}(\mathbb{D})" /> の元でメビウス変換である（3-2 複素解析I Theorem 8.5-1）。よって <InlineMath math="F" /> はメビウス変換で、実軸 <InlineMath math="\cup \{\infty\}" /> を保つ。3点とその像が実数または <InlineMath math="\infty" /> なので、Theorem 4.2-2 の式から係数を実数にとれる。<InlineMath math="F(i) \in \mathbb{H}" /> より <InlineMath math="ad - bc > 0" /> である。</p>
+                <p>上の形の <InlineMath math="T" /> では <InlineMath math="\mathrm{Im}\,T(z) = (ad-bc)\,\mathrm{Im}\,z/|cz+d|^2 > 0" /> で、逆写像も同じ形だから <InlineMath math="\mathbb{H}" /> の自己同型である。逆に <InlineMath math="F \in \mathrm{Aut}(\mathbb{H})" /> とする。ケーリー変換 <InlineMath math="C(z) = (z-i)/(z+i)" /> は <InlineMath math="\mathbb{H}" /> を <InlineMath math="\mathbb{D}" /> に写し、<InlineMath math="C \circ F \circ C^{-1}" /> は <InlineMath math="\mathrm{Aut}(\mathbb{D})" /> の元でメビウス変換である（3-2 複素解析I の Theorem 8.5-1）。よって <InlineMath math="F" /> はメビウス変換で、実軸 <InlineMath math="\cup \{\infty\}" /> を保つ。3点とその像が実数または <InlineMath math="\infty" /> なので、Theorem 4.2-2 の式から係数を実数にとれる。<InlineMath math="F(i) \in \mathbb{H}" /> より <InlineMath math="ad - bc > 0" /> である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

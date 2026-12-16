@@ -11,6 +11,8 @@ export default function RationalMapsAndPeriodicPoints() {
 
             <h2 className="text-2xl font-bold mt-8 mb-6">有理写像</h2>
 
+            <p className="leading-relaxed">多項式は、<InlineMath math="\infty" /> を <InlineMath math="\infty" /> に写すことで、リーマン球面全体の写像に延長できます。分母に多項式を許した場合も、分母が <InlineMath math="0" /> になる点を <InlineMath math="\infty" /> に写すことで、球面全体の写像が得られます。</p>
+
             <ContentBox type="definition" title="Definition 9.1-1 (有理写像と次数)">
                 <p>互いに素な多項式 <InlineMath math="P,Q" /> により、<InlineMath math="R(z) = P(z)/Q(z)" /> と表される写像を<b>有理写像（rational map）</b>といい、リーマン球面 <InlineMath math="\hat{\mathbb{C}} = \mathbb{C}\cup\{\infty\}" /> からそれ自身への正則写像と考える。<InlineMath math="d = \max(\deg P,\deg Q)" /> を <InlineMath math="R" /> の<b>次数（degree）</b>という。</p>
             </ContentBox>
@@ -34,6 +36,8 @@ export default function RationalMapsAndPeriodicPoints() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">周期点と乗数</h2>
+
+            <p className="leading-relaxed">実の力学系では、不動点の安定性を、導関数の絶対値で判定しました。複素の場合も同じく、周期点での導関数の絶対値によって、近くの点が引き寄せられるか、遠ざけられるかが決まります。</p>
 
             <ContentBox type="definition" title="Definition 9.1-2 (周期点と乗数)">
                 <p><InlineMath math="R^n(p) = p" /> となる最小の <InlineMath math="n\ge1" /> を周期とする点 <InlineMath math="p" /> を、<b>周期点（periodic point）</b>という。<InlineMath math="p\in\mathbb{C}" /> のとき、複素数 <InlineMath math="\lambda = (R^n)'(p)" /> を<b>乗数（multiplier）</b>という（<InlineMath math="p = \infty" /> のときは、座標 <InlineMath math="w = 1/z" /> で測る）。周期点は、<InlineMath math="|\lambda|" /> に応じて、次のように分類される。</p>
@@ -70,7 +74,7 @@ export default function RationalMapsAndPeriodicPoints() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="R(z) = \lambda z+O(z^2)" /> なので、定数 <InlineMath math="C" /> と <InlineMath math="r_0>0" /> があって、<InlineMath math="|z|\le r_0" /> で <InlineMath math="|R(z)-\lambda z|\le C|z|^2" /> である。<InlineMath math="|\lambda|<q<\sqrt{|\lambda|}" /> となる <InlineMath math="q" /> をとる（<InlineMath math="|\lambda|<\sqrt{|\lambda|}" /> による）。<InlineMath math="r\le r_0" /> を <InlineMath math="Cr\le q-|\lambda|" /> となるようにとると、<InlineMath math="|z|\le r" /> で <InlineMath math="|R(z)|\le q|z|" /> で、<InlineMath math="R" /> は円板 <InlineMath math="D_r" /> をそれ自身の内部に写し、<InlineMath math="|R^n(z)|\le q^n|z|" /> である。</p>
                 <p><InlineMath math="\varphi_n = \lambda^{-n}R^n" /> とおく。<InlineMath math="D_r" /> 上で、次が成り立つ。</p>
-                <BlockMath math="|\varphi_{n+1}-\varphi_n| = |\lambda|^{-n-1}\bigl|R(R^n)-\lambda R^n\bigr|\le|\lambda|^{-n-1}Cq^{2n}r^2" />
+                <BlockMath math="\begin{aligned} |\varphi_{n+1}-\varphi_n| &= |\lambda|^{-n-1}\bigl|R(R^n)-\lambda R^n\bigr| \\ &\le |\lambda|^{-n-1}Cq^{2n}r^2 \end{aligned}" />
                 <p><InlineMath math="q^2<|\lambda|" /> なので、右辺は等比級数で抑えられ、<InlineMath math="\varphi_n" /> は <InlineMath math="D_r" /> 上で一様収束し、極限 <InlineMath math="\varphi" /> は正則である（ワイエルシュトラスの定理）。<InlineMath math="\varphi_n'(0) = \lambda^{-n}\lambda^n = 1" /> なので、<InlineMath math="\varphi'(0) = 1" /> で、<InlineMath math="\varphi" /> は <InlineMath math="0" /> の近くで単射である。また、<InlineMath math="\varphi_n(R(z)) = \lambda\varphi_{n+1}(z)" /> の極限をとって、<InlineMath math="\varphi\circ R = \lambda\varphi" /> を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -121,6 +121,11 @@ export default function LinearCongruenceEquations() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「1次合同方程式の解法」について見てきました。最後に、要点をまとめておきます。次の第5章では「フェルマーの小定理」を学びます。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="d = \gcd(a, m)" /> とすると、<InlineMath math="ax \equiv b \pmod{m}" /> が解をもつための必要十分条件は <InlineMath math="d \mid b" /> であり、そのとき <InlineMath math="m" /> を法としてちょうど <InlineMath math="d" /> 個の解がある（Theorem 4.4-1）。</li>

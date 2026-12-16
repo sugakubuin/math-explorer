@@ -211,6 +211,11 @@ export default function ProjectionOperators() {
             <ContentBox type="remark" title="射影の幾何学的イメージ">
                 <p>直交射影は、ベクトルに真上から光を当てたときに部分空間の上にできる「影」を取り出す操作と見なせます。影が <InlineMath math="P\boldsymbol{v}" /> であり、元のベクトルから影を引いた <InlineMath math="\boldsymbol{v}-P\boldsymbol{v}" /> が部分空間に垂直な成分です。<InlineMath math="P^2=P" /> は影のさらに影は同じ影であることを、<InlineMath math="P^*=P" /> は影の取り方が左右対称であることを表しています。Chapter 13 では、この射影を並べて行列を分解します。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節で扱った「射影作用素の理論」の内容を、次にまとめます。次の第9章では「正規直交基底」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.5 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

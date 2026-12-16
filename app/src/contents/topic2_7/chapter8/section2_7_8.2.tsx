@@ -119,7 +119,7 @@ export default function InfiniteContinuedFractions() {
 
             <ContentBox type="proof" title="Proof">
                 <p>収束を示す。Theorem 8.1-2 より <InlineMath math="C_k = p_k/q_k" /> であり、Theorem 8.1-3 より</p>
-                <BlockMath math="C_k - C_{k-1} = \frac{p_k q_{k-1} - p_{k-1} q_k}{q_k q_{k-1}} = \frac{(-1)^{k-1}}{q_k q_{k-1}}" />
+                <BlockMath math="\begin{aligned} C_k - C_{k-1} &= \frac{p_k q_{k-1} - p_{k-1} q_k}{q_k q_{k-1}} \\ &= \frac{(-1)^{k-1}}{q_k q_{k-1}} \end{aligned}" />
                 <p className="mt-2">である。Theorem 8.2-1 の証明と同様に <InlineMath math="q_k" /> は正で単調非減少、<InlineMath math="q_k \geq F_{k+1}" /> である。<InlineMath math="m > k" /> について <InlineMath math="C_m - C_k" /> は符号が交互に変わり絶対値が単調非増加な項の和なので、その絶対値は最初の項以下であり</p>
                 <BlockMath math="|C_m - C_k| \leq \frac{1}{q_{k+1} q_k} \leq \frac{1}{F_{k+1}^2}" />
                 <p className="mt-2">となる。右辺は <InlineMath math="k \to \infty" /> で <InlineMath math="0" /> に収束するので <InlineMath math="(C_k)" /> はコーシー列であり、極限 <InlineMath math="\alpha" /> が存在する。</p>
@@ -160,6 +160,11 @@ export default function InfiniteContinuedFractions() {
                 <p className="mt-2">という規則正しい展開をもつことをオイラーが示しました。<InlineMath math="\pi" /> の近似分数 <InlineMath math="355/113" /> は5世紀の中国の祖沖之が「密率」として用いた値で、小数第6位まで正しい驚くべき近似です。これは直後の部分商 <InlineMath math="292" /> が非常に大きいためで、その理由は §8.3 で明らかになります。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「無理数の無限連分数展開」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §8.3 では「近似分数と最良近似」を扱います。
+            </p>
 
             <ContentBox type="note" title="§8.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

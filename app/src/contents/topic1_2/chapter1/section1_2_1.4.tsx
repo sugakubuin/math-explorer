@@ -11,7 +11,7 @@ export default function ContinuousFunctions() {
                 §1.3 で関数の極限を定義したので、グラフが「つながっている」ことを極限の言葉で述べられるようになりました。
                 本節では<b>連続性</b>を定義し、連続関数が四則演算や合成で閉じること、
                 さらに閉区間上では最大値・最小値を持ち、中間の値を必ず取ることを学びます。
-                これらは Chapter 2 の微分可能性の議論（Theorem 2.1-1）の前提になります。
+                これらは第2章の微分可能性の議論（Theorem 2.1-1）の前提になります。
             </p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
@@ -208,20 +208,19 @@ export default function ContinuousFunctions() {
                     この区間は閉かつ有界で、<InlineMath math="f" /> は多項式なので連続である。Theorem 1.4-1 より最大値・最小値は必ず存在する。
                 </p>
                 <p className="mt-2">
-                    実際、端点で <InlineMath math="f(-1) = 0" />、<InlineMath math="f(1) = 0" />、
-                    内部の臨界点 <InlineMath math="x = \pm 1/\sqrt{3}" /> で
-                    <InlineMath math="f(1/\sqrt{3}) = -2\sqrt{3}/9" />、<InlineMath math="f(-1/\sqrt{3}) = 2\sqrt{3}/9" />。
-                    したがって最大値は <InlineMath math="2\sqrt{3}/9" />、最小値は <InlineMath math="-2\sqrt{3}/9" /> である。
+                    実際、最大値は <InlineMath math="x = -1/\sqrt{3}" /> でとる <InlineMath math="f(-1/\sqrt{3}) = 2\sqrt{3}/9" />、
+                    最小値は <InlineMath math="x = 1/\sqrt{3}" /> でとる <InlineMath math="f(1/\sqrt{3}) = -2\sqrt{3}/9" /> である。
+                    これらの点の見つけ方は、§2.7 で微分を使って学ぶ。
                 </p>
                 <p className="mt-2">
-                    同じ関数を開区間 <InlineMath math="(-1,1)" /> に制限すると、値域は
-                    <InlineMath math="(-2\sqrt{3}/9,\, 2\sqrt{3}/9)" /> となり、最大値も最小値も持たない。
-                    端点を含めるかどうかが決定的である。
+                    一方、<InlineMath math="g(x) = x" /> を開区間 <InlineMath math="(-1,1)" /> 上で考えると、値域は <InlineMath math="(-1,1)" /> であり、最大値も最小値も持たない。
+                    <InlineMath math="g" /> は連続であるが、区間が閉じていないので Theorem 1.4-1 は使えない。
                 </p>
             </ContentBox>
 
             <p className="leading-relaxed">
-                同じ関数でも、定義域を開区間にすると最大値が消えます。定理の仮定から「閉」を外すと、結論は保てません。
+                開区間では、最大値・最小値を持つ場合（<InlineMath math="(-1,1)" /> 上の <InlineMath math="x^3 - x" /> は内部の点で最大・最小をとります）も、持たない場合もあります。
+                閉区間なら必ず持つことを保証するのが Theorem 1.4-1 です。定理の仮定から「閉」を外すと、結論は保てません。
             </p>
 
             <ContentBox type="remark" title="閉じていなければ最大値は逃げられる">
@@ -245,8 +244,9 @@ export default function ContinuousFunctions() {
                 <p>
                     <InlineMath math="f" /> を閉区間 <InlineMath math="[a,b]" /> 上の連続関数とし、<InlineMath math="f(a) \neq f(b)" /> とする。
                     このとき、<InlineMath math="f(a)" /> と <InlineMath math="f(b)" /> の間にある任意の値 <InlineMath math="k" /> に対して、
-                    <InlineMath math="f(\xi) = k" /> を満たす <InlineMath math="\xi \in (a,b)" /> が少なくとも 1 つ存在する。
+                    次を満たす <InlineMath math="\xi \in (a,b)" /> が少なくとも 1 つ存在する。
                 </p>
+                <BlockMath math="f(\xi) = k" />
             </ContentBox>
 
             <p className="leading-relaxed">

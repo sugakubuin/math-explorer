@@ -47,6 +47,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 8.3-1 を、具体例で確かめます。
+            </p>
+
             <ContentBox type="example" title="Example 8.3-1 (一様収束の範囲の確認)">
                 <p><InlineMath math="\sum x^n" /> の収束半径は <InlineMath math="1" /> であり、<InlineMath math="0 < r < 1" /> のとき <InlineMath math="[-r, r]" /> 上で一様収束する。しかし、<InlineMath math="(-1, 1)" /> 全体では一様収束しない（Example 8.1-1）。このように、一様収束は収束区間の内部の閉区間で保証され、収束区間全体では一般に成り立たない。</p>
             </ContentBox>
@@ -91,6 +95,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                Theorem 8.3-2 の使い方を、例で見ておきます。
+            </p>
+
             <ContentBox type="example" title="Example 8.3-2 (項別積分による級数)">
                 <p><InlineMath math="|x| < 1" /> のとき</p>
                 <BlockMath math="\dfrac{1}{1 + x^2} = \sum_{n=0}^{\infty}(-1)^nx^{2n}" />
@@ -98,6 +106,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 <BlockMath math="\arctan x = \int_0^x\frac{dt}{1 + t^2} = \sum_{n=0}^{\infty}\frac{(-1)^n}{2n + 1}x^{2n+1}" />
                 <p className="mt-2">(<InlineMath math="|x| < 1" />) を得る。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                次に、「べき級数は無限回微分可能」についての系を述べます。
+            </p>
 
             <ContentBox type="corollary" title="Corollary 8.3-1 (べき級数は無限回微分可能)">
                 <p>
@@ -119,6 +131,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Corollary 8.3-1 を、具体例で確かめます。
+            </p>
 
             <ContentBox type="example" title="Example 8.3-3 (指数関数の特徴づけ)">
                 <BlockMath math="f(x) = \sum_{n=0}^{\infty}\frac{x^n}{n!}" />
@@ -151,6 +167,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 <p className="mt-2">（<InlineMath math="|x - a| < |1 - a|" />）と展開でき、<InlineMath math="(-\infty, 1)" /> 上で実解析的である。一方、<InlineMath math="f(x) = e^{-1/x^2}" /> (<InlineMath math="x \neq 0" />)、<InlineMath math="f(0) = 0" /> は <InlineMath math="C^{\infty}" /> であるが（Example 6.3-6）、<InlineMath math="0" /> で実解析的でない。実際、<InlineMath math="0" /> のまわりでべき級数に展開できるとすると、Corollary 8.3-1 により係数は <InlineMath math="f^{(n)}(0)/n! = 0" /> となり、<InlineMath math="0" /> の近くで <InlineMath math="f \equiv 0" /> となるが、<InlineMath math="x \neq 0" /> で <InlineMath math="f(x) > 0" /> であるから矛盾する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「べき級数の一致」についての命題を述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 8.3-1 (べき級数の一致)">
                 <p>べき級数 <InlineMath math="\sum a_nx^n" /> と <InlineMath math="\sum b_nx^n" /> が、<InlineMath math="0" /> の近傍 <InlineMath math="(-\rho, \rho)" /> で同じ関数を表すならば、すべての <InlineMath math="n" /> について <InlineMath math="a_n = b_n" /> である。</p>
             </ContentBox>
@@ -161,6 +181,10 @@ export default function PowerSeriesIntegrationDifferentiation() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                Proposition 8.3-1 が実際にどう働くかを、次の例で確認します。
+            </p>
 
             <ContentBox type="example" title="Example 8.3-5 (係数比較)">
                 <BlockMath math="\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} - \cdots" />
@@ -174,9 +198,18 @@ export default function PowerSeriesIntegrationDifferentiation() {
                 <p className="mt-2">の係数 <InlineMath math="2,\ -\dfrac{4}{3},\ \dfrac{4}{15}" /> と一致する。Proposition 8.3-1 により、すべての次数で係数が一致し、<InlineMath math="\sin 2x = 2\sin x\cos x" /> が確かめられる。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                例に関連して、「収束区間の端点での挙動」について補足しておきます。
+            </p>
+
             <ContentBox type="remark" title="収束区間の端点での挙動">
                 <p>項別微分・項別積分は収束区間の内部で成り立ちますが、境界点 <InlineMath math="x = \pm R" /> での収束・発散は一般には変わりうることに注意が必要です。たとえば <InlineMath math="\sum x^n" /> と、その項別積分 <InlineMath math="\sum x^{n+1}/(n + 1)" /> では、<InlineMath math="x = -1" /> での振る舞いが異なります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「べき級数の一様収束と項別微積分」を学びました。大切な点を次に整理します。続く §8.4 では「ワイエルシュトラスの近似定理」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

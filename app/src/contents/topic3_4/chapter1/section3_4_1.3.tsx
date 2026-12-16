@@ -71,7 +71,7 @@ export default function ParsevalEqualityAndL2Convergence() {
             </p>
 
             <ContentBox type="lemma" title="Lemma 1.3-1 (三角多項式による一様近似)">
-                <p>周期 <InlineMath math="2\pi" /> の連続関数 <InlineMath math="f" /> と <InlineMath math="\varepsilon > 0" /> に対して、三角多項式 <InlineMath math="P" /> で <InlineMath math="\sup_x|f(x) - P(x)| < \varepsilon" /> となるものが存在する。</p>
+                <p>周期 <InlineMath math="2\pi" /> の連続関数 <InlineMath math="f" /> と <InlineMath math="\varepsilon > 0" /> に対して、三角多項式 <InlineMath math="P" /> で <InlineMath math="\displaystyle \sup_x|f(x) - P(x)| < \varepsilon" /> となるものが存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
@@ -183,6 +183,11 @@ export default function ParsevalEqualityAndL2Convergence() {
             <ContentBox type="remark" title={<span><InlineMath math="L^2" /> 収束と各点収束の違い</span>}>
                 <p><InlineMath math="L^2" /> 収束は誤差の2乗平均が 0 に近づくことであり、個々の点での誤差については何も言いません。実際、<InlineMath math="L^2" /> 収束する関数列からは、ほとんど至るところ収束する部分列が取れるだけです（測度論）。それでも、<InlineMath math="L^2(\mathbb{T})" /> の関数のフーリエ部分和そのものが、ほとんど至るところ <InlineMath math="f" /> に収束することが知られています（カールソンの定理、1966年）。その証明は非常に難しく、本トピックの範囲を超えます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「パーセバルの等式と<InlineMath math="L^2" />収束」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「ギブス現象とフェイェール総和法」を扱います。
+            </p>
 
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

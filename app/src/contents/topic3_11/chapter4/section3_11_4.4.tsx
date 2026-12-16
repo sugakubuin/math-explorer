@@ -163,6 +163,11 @@ export default function SectionPullback() {
                 <p>を意味し、積分の変数変換公式の背後にある事実です。詳しくは微分幾何、多様体論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「プルバック（引き戻し）」について見てきました。最後に、要点をまとめておきます。次の §4.5 では「パフィアン」を扱います。
+            </p>
+
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>交代 <InlineMath math="k" /> 形式の空間 <InlineMath math="\mathcal{A}^k(V)" /> は、<InlineMath math="(\varphi^1 \wedge \cdots \wedge \varphi^k)(v_1, \ldots, v_k) = \det(\varphi^i(v_j))" /> により <InlineMath math="\Lambda^k V^*" /> と同型であり、<InlineMath math="e^I(e_J) = \delta_{IJ}" />。</li>

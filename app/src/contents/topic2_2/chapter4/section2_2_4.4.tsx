@@ -55,7 +55,7 @@ export default function TotalDifferentiabilitySufficientCondition() {
                 <p className="leading-relaxed mt-2">
                     あとは <InlineMath math="\frac{|\varepsilon(h,k)|}{\sqrt{h^2+k^2}} \to 0" /> を示す。
                 </p>
-                <BlockMath math="\begin{aligned} \frac{|\varepsilon(h,k)|}{\sqrt{h^2+k^2}} & \leq \left|\frac{\partial f}{\partial x}(a + \theta_1 h, b) - \frac{\partial f}{\partial x}(a,b)\right| \cdot \frac{|h|}{\sqrt{h^2+k^2}} \\ &\quad + \left|\frac{\partial f}{\partial y}(a+h, b + \theta_2 k) - \frac{\partial f}{\partial y}(a,b)\right| \cdot \frac{|k|}{\sqrt{h^2+k^2}} \end{aligned}" />
+                <BlockMath math="\begin{aligned} \frac{|\varepsilon(h,k)|}{\sqrt{h^2+k^2}} &\leq \left|\frac{\partial f}{\partial x}(a + \theta_1 h, b) - \frac{\partial f}{\partial x}(a,b)\right| \\ &\qquad \cdot \frac{|h|}{\sqrt{h^2+k^2}} \\ &\quad + \left|\frac{\partial f}{\partial y}(a+h, b + \theta_2 k) - \frac{\partial f}{\partial y}(a,b)\right| \\ &\qquad \cdot \frac{|k|}{\sqrt{h^2+k^2}} \end{aligned}" />
                 <p className="leading-relaxed">
                     <InlineMath math="\frac{|h|}{\sqrt{h^2+k^2}} \leq 1" /> および <InlineMath math="\frac{|k|}{\sqrt{h^2+k^2}} \leq 1" /> が常に成り立つ。
                     また、偏導関数の連続性の仮定より、
@@ -139,6 +139,11 @@ export default function TotalDifferentiabilitySufficientCondition() {
             <ContentBox type="remark" title="勾配は等高線に直交する">
                 <p>Theorem 4.4-2 は、<InlineMath math="f" /> が最も増加しない方向（方向微分が <InlineMath math="0" /> となる方向）が <InlineMath math="\nabla f" /> に直交する方向であることを示しています。等高線に沿って動くと <InlineMath math="f" /> は変化しないので、等高線の接線方向は <InlineMath math="\nabla f" /> に直交します。この性質は、Chapter 7 のラグランジュの未定乗数法（条件付き極値）や、Chapter 8 の接線・接平面の計算の基礎になります。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「全微分可能性の判定条件」について見てきました。最後に、要点をまとめておきます。次の第5章では「合成関数の微分」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

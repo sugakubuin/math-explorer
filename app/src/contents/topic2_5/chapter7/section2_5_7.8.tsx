@@ -105,6 +105,11 @@ export default function LocalCompactnessAndCompactification() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「局所コンパクト性と1点コンパクト化」を学びました。大切な点を次に整理します。続く §7.9 では「パラコンパクト性と1の分割」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§7.8 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

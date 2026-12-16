@@ -50,7 +50,7 @@ export default function CompactOperatorsDefinition() {
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="\|f\|_\infty \le 1" /> とする。<InlineMath math="|Kf(s)| \le (b-a)\max|k|" /> なので、<InlineMath math="K(B)" /> は一様有界である。また</p>
                 <BlockMath math="\begin{aligned} &|Kf(s) - Kf(s')| \\ &\quad \le (b-a)\max_t |k(s,t) - k(s',t)| \end{aligned}" />
-                <p>である。<InlineMath math="k" /> は一様連続なので、<InlineMath math="K(B)" /> は同程度連続である。アスコリ＝アルツェラの定理（2-3 実解析 Theorem 7.5-1）より、<InlineMath math="K(B)" /> の閉包はコンパクトである。</p>
+                <p>である。<InlineMath math="k" /> は一様連続なので、<InlineMath math="K(B)" /> は同程度連続である。アスコリ＝アルツェラの定理（2-3 実解析 の Theorem 7.5-1）より、<InlineMath math="K(B)" /> の閉包はコンパクトである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

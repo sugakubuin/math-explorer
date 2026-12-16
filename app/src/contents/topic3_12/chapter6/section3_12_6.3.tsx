@@ -16,7 +16,7 @@ export default function HyperbolicDistanceAndArea() {
             <h2 className="text-2xl font-bold mt-8 mb-6">双曲距離</h2>
 
             <p className="leading-relaxed">
-                上半平面では、高さが小さい所ほど、同じユークリッド的な長さが「長く」測られるようにします。
+                上半平面では、高さが小さい所ほど、同じユークリッド的な長さが「長く」測られるようにします。たとえば、高さ <InlineMath math="y" /> の点の近くにある短い線分は、ユークリッド的な長さを <InlineMath math="y" /> で割った値を、双曲的な長さとみなします。実軸に近づくと <InlineMath math="y" /> は <InlineMath math="0" /> に近づくので、実軸は無限に遠い「境界」になります。
             </p>
 
             <ContentBox type="definition" title="Definition 6.3-1 (双曲計量と距離)">
@@ -32,7 +32,7 @@ export default function HyperbolicDistanceAndArea() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                双曲距離は、複素数の式として具体的に表されます。
+                双曲距離は、複素数の式として具体的に表されます。定義のままでは、2 点を結ぶすべての曲線について長さの下限を考えなければならず、計算に向きません。次の定理は、2 点の座標だけから距離を求める式を与えます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.3-1 (双曲距離の公式)">
@@ -114,7 +114,7 @@ export default function HyperbolicDistanceAndArea() {
             </Figure>
 
             <p className="leading-relaxed">
-                面積は、内角で決まります。
+                面積は、内角で決まります。ユークリッド平面では、内角の和はつねに <InlineMath math="\pi" /> で、相似な三角形は角が等しくても面積が異なりました。双曲平面では、3 つの内角がわかれば、面積がただ 1 つに決まります。
             </p>
 
             <ContentBox type="theorem" title="Theorem 6.3-2 (双曲三角形の面積公式)">
@@ -135,7 +135,7 @@ export default function HyperbolicDistanceAndArea() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                この公式から、双曲幾何の三角形についての重要な性質が従います。
+                この公式から、双曲幾何の三角形についての重要な性質が従います。面積は正なので、内角の和は <InlineMath math="\pi" /> より小さくなければなりません。また、内角はどれも <InlineMath math="0" /> 以上なので、面積は <InlineMath math="\pi" /> を超えません。
             </p>
 
             <ContentBox type="corollary" title="Corollary 6.3-1 (欠損と面積)">

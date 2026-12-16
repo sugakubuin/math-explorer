@@ -14,7 +14,7 @@ export default function QuadricSurfacesAndRuledSurfaces() {
             <h2 className="text-2xl font-bold mt-8 mb-6">二次曲面の標準形</h2>
 
             <p className="leading-relaxed">
-                空間の座標 <InlineMath math="x = (x_1, x_2, x_3)^{\mathsf{T}}" /> について、2 次の部分は 2-1 Definition 12.1-1 の二次形式です。1 次の項と定数項を合わせて 4 次の拡大行列で表します。
+                空間の座標 <InlineMath math="x = (x_1, x_2, x_3)^{\mathsf{T}}" /> について、2 次の部分は 2-1 線形代数学II の Definition 12.1-1 の二次形式です。1 次の項と定数項を合わせて 4 次の拡大行列で表します。
             </p>
 
             <ContentBox type="definition" title="Definition 3.4-1 (二次曲面)">
@@ -28,7 +28,7 @@ export default function QuadricSurfacesAndRuledSurfaces() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                非退化な二次曲面は、合同変換で標準形に直すと 5 種類に分類されます。証明は §3.1 の Theorem 3.1-1 と同じ方法です。
+                非退化な二次曲面は、合同変換で標準形に直すと 5 種類に分類されます。証明は Theorem 3.1-1 と同じ方法です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.4-1 (二次曲面の標準形)">
@@ -41,7 +41,7 @@ export default function QuadricSurfacesAndRuledSurfaces() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>2-1 Theorem 12.3-1 により、直交行列で <InlineMath math="A" /> を <InlineMath math="\mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)" /> に対角化する。座標を回転して、方程式を <InlineMath math="\sum_i\lambda_ix_i^2 + 2\sum_ib_ix_i + c = 0" /> の形にする。</p>
+                <p>2-1 線形代数学II の Theorem 12.3-1 により、直交行列で <InlineMath math="A" /> を <InlineMath math="\mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)" /> に対角化する。座標を回転して、方程式を <InlineMath math="\displaystyle \sum_i\lambda_ix_i^2 + 2\sum_ib_ix_i + c = 0" /> の形にする。</p>
                 <p><b>(i) <InlineMath math="\lambda_1\lambda_2\lambda_3 \neq 0" /> のとき。</b>各変数について平方完成して平行移動すると <InlineMath math="\lambda_1X^2 + \lambda_2Y^2 + \lambda_3Z^2 = k" /> となる。拡大行列は <InlineMath math="\mathrm{diag}(\lambda_1, \lambda_2, \lambda_3, -k)" /> で、行列式 <InlineMath math="-\lambda_1\lambda_2\lambda_3k \neq 0" /> より <InlineMath math="k \neq 0" /> である。両辺に <InlineMath math="1/k" /> をかけて右辺を <InlineMath math="1" /> にする。係数が 3 つとも正なら楕円面、<InlineMath math="2" /> つ正で <InlineMath math="1" /> つ負なら（負の変数を <InlineMath math="z" /> とする）一葉双曲面、<InlineMath math="1" /> つ正で <InlineMath math="2" /> つ負なら右辺を <InlineMath math="-1" /> にして二葉双曲面、3 つとも負なら空集合である。</p>
                 <p><b>(ii) 1 つだけ <InlineMath math="0" /> のとき。</b><InlineMath math="\lambda_3 = 0" /> とし、<InlineMath math="x_1, x_2" /> について平方完成すると <InlineMath math="\lambda_1X^2 + \lambda_2Y^2 + 2e'z + f' = 0" /> となる。拡大行列の行列式は <InlineMath math="-\lambda_1\lambda_2e'^2" /> であるから <InlineMath math="e' \neq 0" /> であり、<InlineMath math="z" /> 方向の平行移動で <InlineMath math="f'" /> を消せる。<InlineMath math="\lambda_1\lambda_2 > 0" /> なら（必要なら <InlineMath math="z" /> の向きを換えて）楕円放物面、<InlineMath math="\lambda_1\lambda_2 < 0" /> なら（<InlineMath math="X, Y" /> を入れ替えて）双曲放物面を得る。</p>
                 <p><b>(iii) <InlineMath math="A" /> の階数が <InlineMath math="1" /> 以下のとき。</b><InlineMath math="\lambda_2 = \lambda_3 = 0" /> として対角化すると、拡大行列の第 2 行 <InlineMath math="(0, 0, 0, b_2)" /> と第 3 行 <InlineMath math="(0, 0, 0, b_3)" /> が比例するので、行列式は <InlineMath math="0" /> であり、非退化ではない。</p>

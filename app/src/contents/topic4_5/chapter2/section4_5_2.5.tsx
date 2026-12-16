@@ -34,7 +34,7 @@ export default function SupportFunctions() {
             <ContentBox type="proposition" title="Proposition 2.5-1 (支持関数の性質)">
                 <p>空でない集合 <InlineMath math="C, D" /> に対し次が成り立つ。</p>
                 <p>(1) <InlineMath math="\lambda > 0" /> で <InlineMath math="\sigma_C(\lambda y) = \lambda\sigma_C(y)" /> である（正斉次性）。</p>
-                <p>(2) <InlineMath math="\sigma_C(y + z) \le \sigma_C(y) + \sigma_C(z)" /> である（劣加法性）。</p>
+                <p>(2) <InlineMath math="\sigma_C(y + z) \le \sigma_C(y) + \sigma_C(z)" /> である（劣加法性、れつかほうせい）。</p>
                 <p>(3) <InlineMath math="\sigma_{C+D} = \sigma_C + \sigma_D" /> である。</p>
                 <p>(4) 次が成り立つ。</p>
                 <BlockMath math="\sigma_C = \sigma_{\overline{C}} = \sigma_{\mathrm{conv}\,C}" />

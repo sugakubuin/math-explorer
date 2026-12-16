@@ -57,7 +57,7 @@ export default function MinimaxAndSaddlePoints() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="f = \delta_X" />、<InlineMath math="g = \sigma_Y" /> とおくと、左辺は <InlineMath math="\inf_x(f(x) + g(Ax))" /> である。<InlineMath math="g" /> は全体で有限なので、Theorem 6.2-1 の仮定は成り立つ。<InlineMath math="f^* = \sigma_X" />、<InlineMath math="g^* = \delta_Y" />（Example 5.3-2）なので、双対問題は</p>
+                <p><InlineMath math="f = \delta_X" />、<InlineMath math="g = \sigma_Y" /> とおくと、左辺は <InlineMath math="\displaystyle \inf_x(f(x) + g(Ax))" /> である。<InlineMath math="g" /> は全体で有限なので、Theorem 6.2-1 の仮定は成り立つ。<InlineMath math="f^* = \sigma_X" />、<InlineMath math="g^* = \delta_Y" />（Example 5.3-2）なので、双対問題は</p>
                 <BlockMath math="\max_{y}\bigl(-\sigma_X(A^\top y) - \delta_Y(-y)\bigr)" />
                 <p>である。<InlineMath math="z = -y \in Y" /> とおくと <InlineMath math="\displaystyle -\sigma_X(-A^\top z) = \min_{x\in X}\langle Ax, z\rangle" /> となり、右辺と一致する。左辺の最小値はコンパクト性から達成されるので、2つの最適解の組は鞍点である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

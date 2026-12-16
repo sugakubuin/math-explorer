@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig2_2_1 } from '../figures/Figures';
 
 export default function DefinitionOfFundamentalGroup() {
     return (
@@ -28,6 +30,10 @@ export default function DefinitionOfFundamentalGroup() {
                 <BlockMath math="F(t, s) = (1 - s)\alpha(t) + s\,\beta(t)" />
                 <p>は <InlineMath math="C" /> の中にあって連続で、<InlineMath math="F(0, s) = \alpha(0)" />、<InlineMath math="F(1, s) = \alpha(1)" /> を満たす。たとえば <InlineMath math="\mathbb{R}^2" /> の 2 つの道 <InlineMath math="\alpha(t) = (t, 0)" /> と <InlineMath math="\beta(t) = (t, t(1 - t))" /> では、<InlineMath math="F(t, s) = (t,\ s\,t(1 - t))" /> が道ホモトピーを与える。</p>
             </ContentBox>
+
+            <Figure label="Figure 2.2-1" caption={<>Example 2.2-1 の道ホモトピー <InlineMath math="F(t, s) = (t,\ s\,t(1 - t))" />。<InlineMath math="s" /> が <InlineMath math="0" /> から <InlineMath math="1" /> に増えると、端点を止めたまま、線分 <InlineMath math="\alpha" /> が放物線の弧 <InlineMath math="\beta" /> に変形する。</>}>
+                <Fig2_2_1 />
+            </Figure>
 
             <p className="leading-relaxed">
                 これまでと同様に、道ホモトピーも同値関係です。この確認は、Proposition 1.1-1 と同じ方法ですが、端点の固定を確認する必要があります。
@@ -117,7 +123,7 @@ export default function DefinitionOfFundamentalGroup() {
             </ContentBox>
 
             <p className="leading-relaxed">
-                次に、これまでの議論を一般の形にまとめます。
+                基本群の演算が、実際に群の公理を満たすことを、次の定理として述べます。
             </p>
 
             <ContentBox type="theorem" title="Theorem 2.2-1 (基本群は群である)">
@@ -178,6 +184,11 @@ export default function DefinitionOfFundamentalGroup() {
             <ContentBox type="remark" title="基本群の歴史と非可換性">
                 <p>基本群は、1895 年にポアンカレが「位相幾何学（Analysis situs）」で導入した最初のホモトピー不変量です（そのため、ポアンカレ群ともよばれます）。ループの結合は、一般には可換ではありません。たとえば、8 の字（2 つの円周を 1 点で貼り合わせた空間）の基本群は、2 つの生成元をもつ非可換な自由群になります（Chapter 4 で扱います）。一方、<InlineMath math="S^1" /> や <InlineMath math="\mathbb{R}^n" /> の基本群は可換です。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「基本群の定義」について見てきました。最後に、要点をまとめておきます。次の §2.3 では「基点の変更」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

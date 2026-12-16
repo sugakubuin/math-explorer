@@ -157,7 +157,7 @@ export default function ParametricCurves() {
             </p>
 
             <ContentBox type="remark" title="曲率と捩率への展開">
-                <p>弧長パラメータ表示 <InlineMath math="\boldsymbol{\gamma}(s)" /> では、単位接ベクトル <InlineMath math="\mathbf{T} = \boldsymbol{\gamma}'(s)" /> の変化の速さ <InlineMath math="|\mathbf{T}'(s)|" /> が曲がり具合（曲率）を表します。空間曲線ではさらに、曲線が平面からねじれる度合い（捩率）が定義されます。フルネ＝セレの公式はこれらを結ぶ関係式であり、曲線や曲面の形の理論は微分幾何で本格的に扱います。本トピックでは弧長を積分の道具として使います。</p>
+                <p>弧長パラメータ表示 <InlineMath math="\boldsymbol{\gamma}(s)" /> では、単位接ベクトル <InlineMath math="\mathbf{T} = \boldsymbol{\gamma}'(s)" /> の変化の速さ <InlineMath math="|\mathbf{T}'(s)|" /> が曲がり具合（曲率）を表します。空間曲線ではさらに、曲線が平面からねじれる度合い（捩率、れいりつ）が定義されます。フルネ＝セレの公式はこれらを結ぶ関係式であり、曲線や曲面の形の理論は微分幾何で本格的に扱います。本トピックでは弧長を積分の道具として使います。</p>
 
             </ContentBox>
 

@@ -268,6 +268,11 @@ export default function VectorCalculusIdentities() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「ベクトル演算の公式」の内容を、次にまとめます。次の第2章では「曲線座標系」を学びます。
+            </p>
+
             <ContentBox type="note" title="§1.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>スカラー三重積は行列式に等しく巡回置換で不変であり、ベクトル三重積は BAC-CAB 則 <InlineMath math="\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B})" /> で展開される。</li>

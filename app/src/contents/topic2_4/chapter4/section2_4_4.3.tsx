@@ -209,6 +209,11 @@ export default function LatticesAndBooleanAlgebras() {
             <ContentBox type="remark" title="ブール代数と集合代数・論理">
                 <p>集合の包含関係 <InlineMath math="(\mathcal{P}(X), \subset)" /> は典型的なブール代数であり、有限ブール代数はすべて、ある有限集合のべき集合と順序同型になることが知られています（ストーンの表現定理の有限版）。命題論理における「または」「かつ」「否定」も同じ構造をもち、集合演算と論理演算の対応（§1.2）は、ブール代数の性質として統一的に理解できます。詳細は数理論理学で扱います。</p>
             </ContentBox>
+
+            <p className="leading-relaxed">
+                この節では「束とブール代数」を学びました。大切な点を次に整理します。続く §4.4 では「整列集合と数学的帰納法の基礎」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

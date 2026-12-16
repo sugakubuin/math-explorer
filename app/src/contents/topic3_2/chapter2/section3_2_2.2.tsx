@@ -143,7 +143,7 @@ export default function LimitsAndContinuity() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.2-4 (一様収束する場合としない場合)">
-                <p><InlineMath math="f_n(z) = z^n" /> は <InlineMath math="D(0, 1)" /> の各点で <InlineMath math="0" /> に収束する（Example 2.2-1）。閉円板 <InlineMath math="\overline{D}(0, 1/2)" /> 上では <InlineMath math="\sup |z^n| = 2^{-n} \to 0" /> なので一様収束する。しかし <InlineMath math="D(0, 1)" /> 上では、<InlineMath math="|z|" /> を <InlineMath math="1" /> に近づければ <InlineMath math="|z^n|" /> はいくらでも <InlineMath math="1" /> に近くなるので <InlineMath math="\sup_{|z| < 1} |z^n| = 1" /> であり、一様収束しない。</p>
+                <p><InlineMath math="f_n(z) = z^n" /> は <InlineMath math="D(0, 1)" /> の各点で <InlineMath math="0" /> に収束する（Example 2.2-1）。閉円板 <InlineMath math="\overline{D}(0, 1/2)" /> 上では <InlineMath math="\sup |z^n| = 2^{-n} \to 0" /> なので一様収束する。しかし <InlineMath math="D(0, 1)" /> 上では、<InlineMath math="|z|" /> を <InlineMath math="1" /> に近づければ <InlineMath math="|z^n|" /> はいくらでも <InlineMath math="1" /> に近くなるので <InlineMath math="\displaystyle \sup_{|z| < 1} |z^n| = 1" /> であり、一様収束しない。</p>
 
             </ContentBox>
 
@@ -157,7 +157,7 @@ export default function LimitsAndContinuity() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="a \in S" /> と <InlineMath math="\varepsilon > 0" /> をとる。一様収束より、ある <InlineMath math="n" /> で <InlineMath math="\sup_S |f_n - f| < \varepsilon/3" /> となる。<InlineMath math="f_n" /> は <InlineMath math="a" /> で連続なので、<InlineMath math="|z - a| < \delta" /> なら <InlineMath math="|f_n(z) - f_n(a)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
+                <p><InlineMath math="a \in S" /> と <InlineMath math="\varepsilon > 0" /> をとる。一様収束より、ある <InlineMath math="n" /> で <InlineMath math="\displaystyle \sup_S |f_n - f| < \varepsilon/3" /> となる。<InlineMath math="f_n" /> は <InlineMath math="a" /> で連続なので、<InlineMath math="|z - a| < \delta" /> なら <InlineMath math="|f_n(z) - f_n(a)| < \varepsilon/3" /> となる <InlineMath math="\delta > 0" /> がある。このとき</p>
                 <BlockMath math="\begin{aligned} |f(z) - f(a)| &\le |f(z) - f_n(z)| + |f_n(z) - f_n(a)| \\ &\quad + |f_n(a) - f(a)| < \varepsilon \end{aligned}" />
                 <p className="mt-2">である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

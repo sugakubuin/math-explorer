@@ -98,7 +98,7 @@ export default function FundamentalTheoremOfAlgebraProof() {
                 <p className="mt-4"><InlineMath math="R = 1 + |a_{n-1}| + \cdots + |a_0|" /> とおき、<InlineMath math="F(t, s) = p\bigl(Rs\,e^{2\pi i t}\bigr)" /> を考える。仮定により <InlineMath math="F" /> は <InlineMath math="\mathbb{C} \setminus \{0\}" /> に値をとる連続写像で、<InlineMath math="F(0, s) = F(1, s)" /> である。Lemma 3.2-1 により、<InlineMath math="n(F(\cdot, 0)) = n(F(\cdot, 1))" /> である。</p>
                 <p className="mt-4"><InlineMath math="s = 0" /> のとき、<InlineMath math="F(\cdot, 0) \equiv a_0 \neq 0" /> は定数であるから、Example 3.2-1 により <InlineMath math="n(F(\cdot, 0)) = 0" /> である。</p>
                 <p className="mt-4"><InlineMath math="s = 1" /> のとき、<InlineMath math="f = F(\cdot, 1)" />、<InlineMath math="g(t) = R^n e^{2\pi i n t}" />（<InlineMath math="z = Re^{2\pi i t}" /> のときの <InlineMath math="z^n" />）とおく。<InlineMath math="R \geqq 1" /> より、<InlineMath math="|z| = R" /> で</p>
-                <BlockMath math="\begin{aligned} |f(t) - g(t)| &= \Bigl|\sum_{k=0}^{n-1} a_k z^k\Bigr| \ &\leqq \sum_{k=0}^{n-1}|a_k|R^k \ &\leqq (R - 1)R^{n-1} < R^n = |g(t)| \end{aligned}" />
+                <BlockMath math="\begin{aligned} |f(t) - g(t)| &= \Bigl|\sum_{k=0}^{n-1} a_k z^k\Bigr| \\ &\leqq \sum_{k=0}^{n-1}|a_k|R^k \\ &\leqq (R - 1)R^{n-1} < R^n = |g(t)| \end{aligned}" />
                 <p>である。Lemma 3.2-2 と Example 3.2-1 により、<InlineMath math="n(F(\cdot, 1)) = n(g) = n" /> である。</p>
                 <p className="mt-4">したがって <InlineMath math="n = 0" /> となり、<InlineMath math="n \geqq 1" /> に矛盾する。よって <InlineMath math="p" /> は根をもつ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -121,6 +121,11 @@ export default function FundamentalTheoremOfAlgebraProof() {
             <ContentBox type="remark" title="位相的証明の核心">
                 <p>この証明の核心は、定数写像の巻き数が <InlineMath math="0" />、<InlineMath math="z^n" /> の巻き数が <InlineMath math="n" /> であり、両者は円周の基本群 <InlineMath math="\mathbb{Z}" /> の異なる元に対応して、連続変形で移り合えない、という点にあります。根をもたないと仮定すると、両者を結ぶ連続変形（<InlineMath math="r" /> を動かす変形）が存在してしまい、矛盾が生じます。この論法は、§3.3 のブラウワーの不動点定理（レトラクションの非存在）と、本質的に同じ構造をしています。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「代数学の基本定理」の内容を、次にまとめます。続く §3.3 では「ブラウワーの不動点定理」に進みます。
+            </p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

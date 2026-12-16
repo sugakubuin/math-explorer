@@ -21,7 +21,7 @@ export default function MarkovPropertyAndMatrix() {
             <ContentBox type="definition" title="Definition 1.1-1 (遷移確率行列)">
                 <p><InlineMath math="S" /> で添字づけられた非負の数の表 <InlineMath math="P = (p(x,y))_{x,y \in S}" /> が、すべての <InlineMath math="x \in S" /> で</p>
                 <BlockMath math="\sum_{y \in S} p(x,y) = 1" />
-                <p className="mt-2">を満たすとき、<InlineMath math="P" /> を<b>遷移確率行列</b>（transition matrix）、または<b>確率行列</b>（stochastic matrix）という。<InlineMath math="p(x,y)" /> を <InlineMath math="x" /> から <InlineMath math="y" /> への<b>遷移確率</b>（transition probability）といい、<InlineMath math="p_{xy}" /> とも書く。</p>
+                <p className="mt-2">を満たすとき、<InlineMath math="P" /> を<b>遷移確率行列</b>（せんいかくりつぎょうれつ、transition matrix）、または<b>確率行列</b>（stochastic matrix）という。<InlineMath math="p(x,y)" /> を <InlineMath math="x" /> から <InlineMath math="y" /> への<b>遷移確率</b>（transition probability）といい、<InlineMath math="p_{xy}" /> とも書く。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 1.1-1 (天気のモデル)">

@@ -108,6 +108,11 @@ export default function GroupsOfOrderPQ() {
                 <p>位数 8 の群は、アーベル群 <InlineMath math="\mathbb{Z}/8\mathbb{Z}" />、<InlineMath math="\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}" />、<InlineMath math="(\mathbb{Z}/2\mathbb{Z})^3" /> と、非可換群 <InlineMath math="D_4" />、<InlineMath math="Q_8" /> の 5 種類です。位数 16 では 14 種類、位数 32 では 51 種類と、<InlineMath math="p" />-群の個数は急速に増えます。このうち <InlineMath math="Q_8" /> は、§4.2 の Remark で見たように半直積に分解できません。こうした群を理解するには、半直積より一般的な「拡大」の考え方が必要になります。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「位数<InlineMath math="pq" />の群の分類」を学びました。大切な点を次に整理します。続く §4.4 では「群の拡大」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong (\mathbb{Z}/n\mathbb{Z})^\times" /> であり、自己同型は <InlineMath math="a" /> 倍写像である。</li>

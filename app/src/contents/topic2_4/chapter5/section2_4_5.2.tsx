@@ -175,6 +175,11 @@ export default function CountableSets() {
                 </p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節では「可算集合の例と証明」を学びました。大切な点を次に整理します。続く §5.3 では「カントールの対角線論法」に進みます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

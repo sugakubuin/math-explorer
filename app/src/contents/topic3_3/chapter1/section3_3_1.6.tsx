@@ -118,7 +118,7 @@ export default function MeasureCompletion() {
                 <p><InlineMath math="A = \mathbb{Q}" /> とし、<InlineMath math="\mathbb{Q} = \{q_1, q_2, \dots\}" /> と並べる。各 <InlineMath math="n" /> について</p>
                 <BlockMath math="U_n = \bigcup_{k=1}^\infty \Bigl(q_k - \frac{1}{2^{k+2} n},\ q_k + \frac{1}{2^{k+2} n}\Bigr)" />
                 <p>とおくと、<InlineMath math="U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む開集合で、<InlineMath math="\displaystyle \lambda(U_n) \le \sum_k 2^{-k-1} / n = 1/(2n) < 1/n" /> である。<InlineMath math="\displaystyle G = \bigcap_n U_n" /> は <InlineMath math="\mathbb{Q}" /> を含む <InlineMath math="G_\delta" /> 集合で、すべての <InlineMath math="n" /> について <InlineMath math="\lambda(G) \le \lambda(U_n) < 1/n" /> なので <InlineMath math="\lambda(G) = 0" />、したがって <InlineMath math="\lambda(G \setminus \mathbb{Q}) = 0" /> である。</p>
-                <p>なお <InlineMath math="G" /> は稠密な開集合の可算共通部分なので、ベールの範疇定理により非可算であることが知られている。したがって <InlineMath math="G \neq \mathbb{Q}" /> であり、差 <InlineMath math="G \setminus \mathbb{Q}" /> は空でないが測度は <InlineMath math="0" /> である。</p>
+                <p>なお <InlineMath math="G" /> は稠密な開集合の可算共通部分なので、ベールの範疇（はんちゅう）定理により非可算であることが知られている。したがって <InlineMath math="G \neq \mathbb{Q}" /> であり、差 <InlineMath math="G \setminus \mathbb{Q}" /> は空でないが測度は <InlineMath math="0" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -129,6 +129,11 @@ export default function MeasureCompletion() {
                 <p>完備な測度空間では、可測関数を零集合上で任意に変更しても可測性が保たれます。そのため「ほとんど至るところで定義された関数」や「ほとんど至るところで等しい関数」を、可測性を気にせずに扱えます。この自由は、第3章の積分論や第4章の <InlineMath math="L^p" /> 空間で、関数を a.e. で同一視するときに役立ちます。</p>
                 <p>一方、完備性は積をとると失われることがあります。<InlineMath math="\mathcal{L}" /> どうしの積 <InlineMath math="\sigma" />-加法族の上の積測度は完備ではなく、その完備化が <InlineMath math="\mathbb{R}^2" /> のルベーグ測度になります。このため、フビニの定理を完備な測度で使うときには、断面の可測性が「ほとんどすべての」点でしか保証されないという注意が必要です（§5.4）。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「測度空間の完備化」を学びました。大切な点を次に整理します。次の第2章では「可測関数」を学びます。
+            </p>
 
             <ContentBox type="note" title="§1.6 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

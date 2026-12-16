@@ -1,6 +1,8 @@
 import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
+import Figure from '../../../components/content/Figure';
+import { Fig5_3_1 } from '../figures/Figures';
 
 export default function HigherOrderDerivativesSchwarz() {
     return (
@@ -107,6 +109,14 @@ export default function HigherOrderDerivativesSchwarz() {
                 </div>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                証明の要は、長方形の4つの頂点での値を符号付きで足した量 <InlineMath math="\Delta(h, k)" /> です。この量は <InlineMath math="x" /> 方向の差の <InlineMath math="y" /> 方向の差とも、<InlineMath math="y" /> 方向の差の <InlineMath math="x" /> 方向の差とも読めるので、平均値の定理を2通りの順序で使えます。その結果、<InlineMath math="f_{xy}" /> を長方形の内部の点 <InlineMath math="P = (a + \theta_1 h, b + \theta_2 k)" /> で、<InlineMath math="f_{yx}" /> を別の内部の点 <InlineMath math="Q = (a + \eta_1 h, b + \eta_2 k)" /> で評価した値が等しくなります。長方形を縮めると <InlineMath math="P" /> と <InlineMath math="Q" /> はどちらも <InlineMath math="(a, b)" /> に近づくので、連続性から結論が出ます。
+            </p>
+
+            <Figure label="Figure 5.3-1" caption={<>シュワルツの定理の証明で使う長方形。<InlineMath math="\Delta(h, k)" /> は、青の頂点（+）での <InlineMath math="f" /> の値の和から、赤の頂点（−）での値の和を引いたもの。<InlineMath math="P" />、<InlineMath math="Q" /> は平均値の定理で現れる内部の点。</>}>
+                <Fig5_3_1 />
+            </Figure>
+
             <p>
                 定理の使い方を、三角関数を含む関数で確かめます。
             </p>
@@ -166,6 +176,11 @@ export default function HigherOrderDerivativesSchwarz() {
                 </p>
             </ContentBox>
 
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「高階偏微分とシュワルツの定理」について見てきました。最後に、要点をまとめておきます。次の §5.4 では「変数変換への応用」を扱います。
+            </p>
 
             {/* まとめ */}
             <ContentBox type="note" title="§5.3 のまとめ">

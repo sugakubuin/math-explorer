@@ -99,7 +99,7 @@ export default function MartingaleBasics() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\tau = \inf\{ k : M_k \geq x \} \wedge n" /> は有界な停止時刻である。<InlineMath math="A = \{ \max_{k \leq n} M_k \geq x \}" /> の上では <InlineMath math="M_{\tau} \geq x" />、<InlineMath math="A" /> の外では <InlineMath math="\tau = n" /> で <InlineMath math="M_{\tau} = M_n" /> である。Theorem 4.3-1 より</p>
+                <p><InlineMath math="\tau = \inf\{ k : M_k \geq x \} \wedge n" /> は有界な停止時刻である。<InlineMath math="\displaystyle A = \{ \max_{k \leq n} M_k \geq x \}" /> の上では <InlineMath math="M_{\tau} \geq x" />、<InlineMath math="A" /> の外では <InlineMath math="\tau = n" /> で <InlineMath math="M_{\tau} = M_n" /> である。Theorem 4.3-1 より</p>
                 <BlockMath math="x P(A) + E[M_n ; A^c] \leq E[M_{\tau}] \leq E[M_n]" />
                 <p className="mt-2">となる。<InlineMath math="E[M_n ; A^c] \geq 0" /> だから結論を得る。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -110,7 +110,7 @@ export default function MartingaleBasics() {
             <p className="leading-relaxed">最大不等式を指数関数と組み合わせると、チェルノフの方法が途中の最大値にも使えます。</p>
 
             <ContentBox type="example" title="Example 4.3-5 (最大値の指数型の評価)">
-                <p><InlineMath math="M_n" /> を <InlineMath math="\pm 1" /> の対称ランダムウォークとする。<InlineMath math="e^{\lambda M_n}" /> は非負の劣マルチンゲールだから、<InlineMath math="x>0" /> で <InlineMath math="P(\max_{k \leq n} M_k \geq x) \leq e^{-\lambda x} (\cosh \lambda)^n" /> である。<InlineMath math="\cosh \lambda \leq e^{\lambda^2/2}" /> と <InlineMath math="\lambda = x/n" /> より、右辺は <InlineMath math="e^{-x^2/(2n)}" /> 以下になる。最終時刻の値と同じ上界が、最大値でも成り立つ。</p>
+                <p><InlineMath math="M_n" /> を <InlineMath math="\pm 1" /> の対称ランダムウォークとする。<InlineMath math="e^{\lambda M_n}" /> は非負の劣マルチンゲールだから、<InlineMath math="x>0" /> で <InlineMath math="\displaystyle P(\max_{k \leq n} M_k \geq x) \leq e^{-\lambda x} (\cosh \lambda)^n" /> である。<InlineMath math="\cosh \lambda \leq e^{\lambda^2/2}" /> と <InlineMath math="\lambda = x/n" /> より、右辺は <InlineMath math="e^{-x^2/(2n)}" /> 以下になる。最終時刻の値と同じ上界が、最大値でも成り立つ。</p>
             </ContentBox>
 
             <p className="leading-relaxed">定理の仮定の意味を、有名な例で確かめます。</p>

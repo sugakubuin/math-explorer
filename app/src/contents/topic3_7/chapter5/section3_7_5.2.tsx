@@ -83,7 +83,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             <h2 className="text-2xl font-bold mt-8 mb-6">存在と一意性</h2>
 
             <p className="leading-relaxed">
-                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、測度論のラドン＝ニコディムの定理（3-3 Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\displaystyle \nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
+                定義が意味をもつためには、条件を満たす <InlineMath math="Z" /> が存在し、本質的に 1 つしかないことを示す必要があります。存在の証明には、測度論のラドン＝ニコディムの定理（3-3 測度論 の Theorem 7.3-1）を使います。これは、測度 <InlineMath math="\mu" /> について絶対連続な有限測度 <InlineMath math="\nu" />（<InlineMath math="\mu(G) = 0 \Rightarrow \nu(G) = 0" />）が、ある非負可測関数 <InlineMath math="Z" /> により <InlineMath math="\displaystyle \nu(G) = \int_G Z\,d\mu" /> と書けるという定理です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 5.2-1 (条件付き期待値の存在と一意性)">
@@ -110,7 +110,7 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             <ContentBox type="proof" title="Proof">
                 <p>(i) <InlineMath math="Z = 1_G" />（<InlineMath math="G \in \sigma(Y)" />）の場合。<InlineMath math="G = \{Y \in B\}" /> となるボレル集合 <InlineMath math="B" /> があるので、<InlineMath math="h = 1_B" /> とすれば <InlineMath math="Z = h(Y)" /> である。</p>
                 <p>(ii) <InlineMath math="Z" /> が値を有限個しかとらない場合。<InlineMath math="\displaystyle Z = \sum_i a_i 1_{G_i}" />（<InlineMath math="G_i \in \sigma(Y)" />）と書けるので、(i) の関数の 1 次結合をとればよい。</p>
-                <p>(iii) 一般の場合。3-3 Theorem 2.3-1 の近似により、<InlineMath math="\sigma(Y)" />-可測で有限個の値をとる <InlineMath math="Z_n" /> を、<InlineMath math="Z_n \to Z" /> が各点で成り立つようにとれる（<InlineMath math="Z^+" /> と <InlineMath math="Z^-" /> をそれぞれ近似する）。(ii) より <InlineMath math="Z_n = h_n(Y)" /> となるボレル関数 <InlineMath math="h_n" /> がある。<InlineMath math="\displaystyle L = \{y : \lim_n h_n(y) \text{ が存在する}\}" /> はボレル集合であり、</p>
+                <p>(iii) 一般の場合。3-3 測度論 の Theorem 2.3-1 の近似により、<InlineMath math="\sigma(Y)" />-可測で有限個の値をとる <InlineMath math="Z_n" /> を、<InlineMath math="Z_n \to Z" /> が各点で成り立つようにとれる（<InlineMath math="Z^+" /> と <InlineMath math="Z^-" /> をそれぞれ近似する）。(ii) より <InlineMath math="Z_n = h_n(Y)" /> となるボレル関数 <InlineMath math="h_n" /> がある。<InlineMath math="\displaystyle L = \{y : \lim_n h_n(y) \text{ が存在する}\}" /> はボレル集合であり、</p>
                 <BlockMath math="h(y) = \begin{cases} \lim_n h_n(y) & (y \in L) \\ 0 & (y \notin L) \end{cases}" />
                 <p>はボレル可測である。各 <InlineMath math="\omega" /> について <InlineMath math="h_n(Y(\omega)) = Z_n(\omega) \to Z(\omega)" /> なので <InlineMath math="Y(\omega) \in L" /> であり、<InlineMath math="h(Y(\omega)) = Z(\omega)" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
@@ -131,6 +131,11 @@ export default function GeneralDefinitionOfConditionalExpectation() {
             <ContentBox type="remark" title="最良の予測としての条件付き期待値">
                 <p><InlineMath math="X" /> が 2 乗可積分なら、<InlineMath math="E[X \mid \mathcal{G}]" /> は、<InlineMath math="\mathcal{G}" />-可測な 2 乗可積分確率変数全体のなす部分空間 <InlineMath math="L^2(\mathcal{G})" /> への、<InlineMath math="X" /> の直交射影になります（Theorem 5.3-4 で示します）。つまり、<InlineMath math="\mathcal{G}" /> の情報だけを使って <InlineMath math="X" /> を予測するとき、2 乗誤差 <InlineMath math="E[(X - W)^2]" /> を最小にする予測 <InlineMath math="W" /> が <InlineMath math="E[X \mid \mathcal{G}]" /> です。条件 (2) は、誤差 <InlineMath math="X - E[X \mid \mathcal{G}]" /> が <InlineMath math="\mathcal{G}" /> の事象の指示関数と直交するという条件として読むことができます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「<InlineMath math="\sigma" />-加法族による一般的定義」を学びました。大切な点を次に整理します。続く §5.3 では「条件付き期待値の性質」に進みます。
+            </p>
 
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

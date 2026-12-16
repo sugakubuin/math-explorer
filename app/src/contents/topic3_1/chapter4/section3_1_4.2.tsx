@@ -79,7 +79,7 @@ export default function GreensTheoremProof() {
                 <p><InlineMath math="D = \{c \le y \le d,\ k_1(y) \le x \le k_2(y)\}" /> とする。フビニの定理で <InlineMath math="x" /> について先に積分すると</p>
                 <BlockMath math="\iint_D \frac{\partial Q}{\partial x}\,dx\,dy = \int_c^d \Big(Q(k_2(y), y) - Q(k_1(y), y)\Big)\,dy" />
                 <p className="mt-2">である。正の向きの境界では、右の境界 <InlineMath math="x = k_2(y)" /> は下から上へ（<InlineMath math="y" /> が <InlineMath math="c" /> から <InlineMath math="d" /> へ）、左の境界 <InlineMath math="x = k_1(y)" /> は上から下へたどられる。上下の水平な線分上では <InlineMath math="dy = 0" /> である。Lemma 4.2-1 の証明と同じ置換積分により</p>
-                <BlockMath math="\oint_{\partial D} Q\,dy = \int_c^d Q(k_2(y), y)\,dy - \int_c^d Q(k_1(y), y)\,dy" />
+                <BlockMath math="\begin{aligned} \oint_{\partial D} Q\,dy &= \int_c^d Q(k_2(y), y)\,dy \\ &\quad - \int_c^d Q(k_1(y), y)\,dy \end{aligned}" />
                 <p className="mt-2">となり、主張を得る。Lemma 4.2-1 と符号が逆になるのは、縦線型では引かれる側の下の境界が <InlineMath math="x" /> の増加方向にたどられるのに対し、横線型では足される側の右の境界が <InlineMath math="y" /> の増加方向にたどられるためである。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

@@ -21,7 +21,7 @@ export default function FundamentalGroupAndCoveringReview() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.2-1 (平面領域の基本群)">
-                <p><InlineMath math="\mathbb{C}" /> と円板 <InlineMath math="\mathbb{D}" /> は凸なので単連結である。<InlineMath math="\mathbb{C} \setminus \{0\}" /> は単位円周に変形できるので <InlineMath math="\pi_1 \cong \mathbb{Z}" /> で、ループの類は原点のまわりの回転数で決まる。2点を除いた平面は2つの円周を1点で貼り合わせた図形に変形できるので、ファン・カンペンの定理（3-13 位相幾何学 Theorem 4.2-1）より、<InlineMath math="\pi_1" /> は2つの生成元をもつ自由群である。</p>
+                <p><InlineMath math="\mathbb{C}" /> と円板 <InlineMath math="\mathbb{D}" /> は凸なので単連結である。<InlineMath math="\mathbb{C} \setminus \{0\}" /> は単位円周に変形できるので <InlineMath math="\pi_1 \cong \mathbb{Z}" /> で、ループの類は原点のまわりの回転数で決まる。2点を除いた平面は2つの円周を1点で貼り合わせた図形に変形できるので、ファン・カンペンの定理（3-13 位相幾何学 の Theorem 4.2-1）より、<InlineMath math="\pi_1" /> は2つの生成元をもつ自由群である。</p>
             </ContentBox>
 
             <Figure label="Figure 2.2-1" caption={<>2 点を除いた平面の基本群の生成元。</>}>
@@ -57,7 +57,7 @@ export default function FundamentalGroupAndCoveringReview() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">同じ方法でホモトピーも持ち上がり、道ホモトピックな道の持ち上げは同じ終点をもちます。さらに次の判定法があります（3-13 位相幾何学 Theorem 6.3-1）。局所弧状連結で単連結な空間 <InlineMath math="Y" /> からの連続写像 <InlineMath math="f : Y \to X" /> は、1点の行き先を指定すれば、一意に <InlineMath math="\widetilde{X}" /> へ持ち上がります。複素解析では、持ち上げは自動的に正則になります。</p>
+            <p className="leading-relaxed">同じ方法でホモトピーも持ち上がり、道ホモトピックな道の持ち上げは同じ終点をもちます。さらに次の判定法があります（3-13 位相幾何学 の Theorem 6.3-1）。局所弧状連結で単連結な空間 <InlineMath math="Y" /> からの連続写像 <InlineMath math="f : Y \to X" /> は、1点の行き先を指定すれば、一意に <InlineMath math="\widetilde{X}" /> へ持ち上がります。複素解析では、持ち上げは自動的に正則になります。</p>
 
             <ContentBox type="proposition" title="Proposition 2.2-1 (正則な持ち上げ)">
                 <p><InlineMath math="D" /> を単連結領域、<InlineMath math="f \in \mathcal{O}(D)" /> は零点をもたないとする。連続な <InlineMath math="g : D \to \mathbb{C}" /> が</p>
@@ -87,7 +87,7 @@ export default function FundamentalGroupAndCoveringReview() {
             <ContentBox type="example" title="Example 2.2-3 (穴あき円板の普遍被覆)">
                 <p>上半平面 <InlineMath math="\mathbb{H} = \{\mathrm{Im}\,\tau > 0\}" /> から穴あき円板 <InlineMath math="\mathbb{D}^* = \mathbb{D} \setminus \{0\}" /> への写像 <InlineMath math="p(\tau) = e^{2\pi i\tau}" /> は普遍被覆である。被覆変換は <InlineMath math="\tau \mapsto \tau + n" />（<InlineMath math="n" /> は整数）で、被覆変換群は <InlineMath math="\mathbb{Z} \cong \pi_1(\mathbb{D}^*)" /> である。</p>
             </ContentBox>
-            <p className="leading-relaxed">一般に、局所的に弧状連結かつ半局所単連結な連結空間は普遍被覆をもち、その被覆変換群は基本群と同型です（3-13 位相幾何学 Theorem 7.2-2、Theorem 7.1-2）。領域やリーマン面はこの条件を満たします。</p>
+            <p className="leading-relaxed">一般に、局所的に弧状連結かつ半局所単連結な連結空間は普遍被覆をもち、その被覆変換群は基本群と同型です（3-13 位相幾何学 の Theorem 7.2-2、Theorem 7.1-2）。領域やリーマン面はこの条件を満たします。</p>
 
             <ContentBox type="example" title="Example 2.2-4 (トーラスの普遍被覆)">
                 <p>格子 <InlineMath math="\Lambda = \mathbb{Z} + \mathbb{Z}i" /> に対し、商写像 <InlineMath math="\mathbb{C} \to \mathbb{C}/\Lambda" /> は普遍被覆である。被覆変換は <InlineMath math="\Lambda" /> の元による平行移動で、基本群は <InlineMath math="\mathbb{Z}^2" /> である。</p>

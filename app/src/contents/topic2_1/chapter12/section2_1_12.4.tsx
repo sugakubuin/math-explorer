@@ -113,6 +113,11 @@ export default function SylvesterLawOfInertia() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「シルベスターの慣性法則」について見てきました。最後に、要点をまとめておきます。次の第13章では「スペクトル分解」を学びます。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§12.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

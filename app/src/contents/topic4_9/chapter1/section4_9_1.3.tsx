@@ -38,13 +38,13 @@ export default function SubcomplexesProductsAndQuotients() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">商CW複体と楔和</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">商CW複体と楔和（くさびわ）</h2>
 
             <p className="leading-relaxed">部分複体を1点につぶすと、新しい空間が得られます。これは、次章以降、相対ホモロジーと結び付くので、重要な構成です。</p>
 
             <ContentBox type="definition" title="Definition 1.3-2 (商空間と楔和)">
                 <p>CW対 <InlineMath math="(X, A)" />（<InlineMath math="A \ne \emptyset" />）に対し、<InlineMath math="A" /> を1点につぶした商空間 <InlineMath math="X/A" /> を考える。<InlineMath math="A" /> に対応する点を <InlineMath math="*" /> と書く。</p>
-                <p>基点 <InlineMath math="x_0 \in X" />、<InlineMath math="y_0 \in Y" />（ともに0次元胞体）をもつ有限 CW 複体 <InlineMath math="X, Y" /> に対し、次の商空間を、<b>楔和（wedge sum）</b>または<b>一点和</b>といい、<InlineMath math="X \vee Y" /> と書く。</p>
+                <p>基点 <InlineMath math="x_0 \in X" />、<InlineMath math="y_0 \in Y" />（ともに0次元胞体）をもつ有限 CW 複体 <InlineMath math="X, Y" /> に対し、次の商空間を、<b>楔和（くさびわ、wedge sum）</b>または<b>一点和</b>といい、<InlineMath math="X \vee Y" /> と書く。</p>
                 <BlockMath math="X \vee Y = (X \sqcup Y) / \{x_0, y_0\}" />
             </ContentBox>
 

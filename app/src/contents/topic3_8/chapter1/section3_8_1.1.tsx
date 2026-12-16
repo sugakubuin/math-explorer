@@ -137,6 +137,11 @@ export default function GroupActionDefinition() {
                 <p>Proposition 1.1-2 により、群の作用を与えることは、群を置換の群として表すことと同じです。忠実な作用なら、<InlineMath math="G" /> は <InlineMath math="S_X" /> の部分群と同型になります。ケーリーの定理はその最初の例です。同じ群でも、作用させる集合を変えると違う姿が見えます。たとえば <InlineMath math="S_4" /> は 4 点への自然な作用のほか、正四面体や立方体の対称性としても現れます（§1.4、§2.3）。置換のかわりに線形写像を使う「線形表現」は、表現論で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「作用の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「軌道（Orbit）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>群 <InlineMath math="G" /> の集合 <InlineMath math="X" /> への左作用は、<InlineMath math="e \cdot x = x" /> と <InlineMath math="(gh) \cdot x = g \cdot (h \cdot x)" /> を満たす写像である。右作用とは逆元を通じて一対一に対応する。</li>

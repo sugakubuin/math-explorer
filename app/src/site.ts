@@ -4,6 +4,7 @@ export const SITE_URL = 'https://mathematics-explorer.netlify.app';
 export const STATIC_PUBLIC_PATHS = [
     '/',
     '/roadmap',
+    '/basics',
     '/about',
     '/privacy',
     '/contact',

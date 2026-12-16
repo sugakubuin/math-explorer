@@ -27,10 +27,10 @@ export default function Section2_2_12_4() {
                 <p className="mt-2"><InlineMath math="P" /> の部分。フビニの定理と微分積分学の基本定理より</p>
                 <BlockMath math="\begin{aligned} &\iint_D\left(-\frac{\partial P}{\partial y}\right)dx\,dy \\ &\quad = -\int_a^b\Big[P(x, y_2(x)) - P(x, y_1(x))\Big]dx \\ &\quad = \int_a^b P(x, y_1(x))\,dx - \int_a^b P(x, y_2(x))\,dx \end{aligned}" />
                 <p className="mt-2">である。一方、<InlineMath math="\partial D" /> は、下側の曲線 <InlineMath math="y = y_1(x)" />（<InlineMath math="x" /> が <InlineMath math="a" /> から <InlineMath math="b" /> へ）、右側の線分 <InlineMath math="x = b" />、上側の曲線 <InlineMath math="y = y_2(x)" />（<InlineMath math="x" /> が <InlineMath math="b" /> から <InlineMath math="a" /> へ）、左側の線分 <InlineMath math="x = a" /> からなる。縦の線分上では <InlineMath math="dx = 0" /> なので <InlineMath math="\displaystyle\int P\,dx = 0" /> であり、</p>
-                <BlockMath math="\oint_{\partial D}P\,dx = \int_a^b P(x, y_1(x))\,dx + \int_b^a P(x, y_2(x))\,dx = -\iint_D\frac{\partial P}{\partial y}\,dx\,dy \tag{1}" />
+                <BlockMath math="\begin{aligned} \oint_{\partial D}P\,dx &= \int_a^b P(x, y_1(x))\,dx \\ &\quad + \int_b^a P(x, y_2(x))\,dx \\ &= -\iint_D\frac{\partial P}{\partial y}\,dx\,dy \end{aligned} \tag{1}" />
                 <p className="mt-2">を得る。</p>
                 <p className="mt-2"><InlineMath math="Q" /> の部分。<InlineMath math="D" /> を横線領域 <InlineMath math="D = \{(x,y) : c \le y \le d,\ x_1(y) \le x \le x_2(y)\}" /> とみて同様に計算する。右側の曲線 <InlineMath math="x = x_2(y)" /> は上向き（<InlineMath math="y" /> が <InlineMath math="c" /> から <InlineMath math="d" /> へ）、左側の曲線 <InlineMath math="x = x_1(y)" /> は下向きにたどり、横の線分上では <InlineMath math="dy = 0" /> であるから</p>
-                <BlockMath math="\oint_{\partial D}Q\,dy = \int_c^d Q(x_2(y), y)\,dy - \int_c^d Q(x_1(y), y)\,dy = \iint_D\frac{\partial Q}{\partial x}\,dx\,dy \tag{2}" />
+                <BlockMath math="\begin{aligned} \oint_{\partial D}Q\,dy &= \int_c^d Q(x_2(y), y)\,dy \\ &\quad - \int_c^d Q(x_1(y), y)\,dy \\ &= \iint_D\frac{\partial Q}{\partial x}\,dx\,dy \end{aligned} \tag{2}" />
                 <p className="mt-2">となる。式 (1) と式 (2) を足せば、この場合の等式が得られる。</p>
                 <p className="mt-2">一般の <InlineMath math="D" /> は、<InlineMath math="D_1, \dots, D_m" /> に分割される。各 <InlineMath math="D_k" /> に上の結果を適用して足し合わせる。二重積分の和は <InlineMath math="D" /> 上の二重積分に等しい。また、隣り合う <InlineMath math="D_k" /> の共通の境界は、それぞれの正の向きで逆向きにたどられるので、線積分の和では打ち消し合い、残るのは <InlineMath math="\partial D" /> 上の線積分だけである。よって等式が成り立つ。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
@@ -122,6 +122,11 @@ export default function Section2_2_12_4() {
                 <BlockMath math="S = \frac{1}{2}\int_0^{2\pi}\frac{3a^2}{4}\sin^2 2t\,dt = \frac{3a^2}{8}\cdot\pi = \frac{3\pi a^2}{8}" />
                 <p className="mt-2">である。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「グリーンの定理」について見てきました。最後に、要点をまとめておきます。
+            </p>
 
             <ContentBox type="note" title="§12.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

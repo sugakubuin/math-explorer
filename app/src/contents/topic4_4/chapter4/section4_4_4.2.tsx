@@ -17,7 +17,7 @@ export default function ClassicalOrthogonalPolynomials() {
             <p className="leading-relaxed">多項式の列を1つの関数の展開係数として定めると、列全体の性質を一度に扱えます。</p>
 
             <ContentBox type="definition" title="Definition 4.2-1 (母関数による定義)">
-                <p>次の左辺を<b>母関数</b>という。展開の係数として、<b>ルジャンドル多項式</b> <InlineMath math="P_n" />、<b>エルミート多項式</b> <InlineMath math="H_n" />、<b>ラゲール多項式</b> <InlineMath math="L_n^{\alpha}" />（<InlineMath math="\alpha > -1" />、陪ラゲール多項式ともいう）を定める。<InlineMath math="\alpha = 0" /> のときは <InlineMath math="L_n" /> と書く。</p>
+                <p>次の左辺を<b>母関数</b>という。展開の係数として、<b>ルジャンドル多項式</b> <InlineMath math="P_n" />、<b>エルミート多項式</b> <InlineMath math="H_n" />、<b>ラゲール多項式</b> <InlineMath math="L_n^{\alpha}" />（<InlineMath math="\alpha > -1" />、陪（ばい）ラゲール多項式ともいう）を定める。<InlineMath math="\alpha = 0" /> のときは <InlineMath math="L_n" /> と書く。</p>
                 <BlockMath math="\begin{aligned} \frac{1}{\sqrt{1-2xt+t^2}} &= \sum_{n=0}^\infty P_n(x)\,t^n \\ e^{2xt-t^2} &= \sum_{n=0}^\infty H_n(x)\,\frac{t^n}{n!} \\ \frac{e^{-xt/(1-t)}}{(1-t)^{\alpha+1}} &= \sum_{n=0}^\infty L_n^{\alpha}(x)\,t^n \end{aligned}" />
             </ContentBox>
 

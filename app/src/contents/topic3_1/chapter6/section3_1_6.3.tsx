@@ -123,6 +123,11 @@ export default function PhysicalApplicationsOfDivergence() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「物理学的応用」の内容を、次にまとめます。続く §6.4 では「立体角と逆二乗則の場」に進みます。
+            </p>
+
             <ContentBox type="note" title="§6.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>連続関数のすべての小球上の積分が <InlineMath math="0" /> ならば、その関数は <InlineMath math="0" /> である（局所化の補題）。</li>

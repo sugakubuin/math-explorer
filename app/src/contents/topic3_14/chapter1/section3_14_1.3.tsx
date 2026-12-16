@@ -146,6 +146,11 @@ export default function TorsionAndBinormalVector() {
                 <p>捩率の符号は、曲線の巻き方向（右巻きか左巻きか）を表します。常螺旋で <InlineMath math="b" /> の符号を変えると巻き方向が逆になり、捩率の符号が変わります。この符号は、鏡映（座標の向きを逆にする変換）で反転しますが、回転と平行移動では変わりません。曲率が鏡映でも不変であることと対照的です。曲率と捩率は、曲線を決める基本的な不変量で、その 2 つの関数が曲線を一意に定める（合同を除いて）ことを、§1.5 の基本定理で示します。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「捩率と従法線ベクトル」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「フルネ＝セレの公式」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>従法線ベクトル <InlineMath math="B = T \times N" /> を加えて、<InlineMath math="\{T, N, B\}" /> は右手系の正規直交基底（フルネ標構）をなす（Definition 1.3-1、Proposition 1.3-1）。</li>

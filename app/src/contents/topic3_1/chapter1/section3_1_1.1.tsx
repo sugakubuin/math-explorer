@@ -192,6 +192,11 @@ export default function ScalarFieldAndGradient() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「スカラー場と勾配（grad）」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §1.2 では「ベクトル場と発散（div）」を扱います。
+            </p>
+
             <ContentBox type="note" title="§1.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>内積はスカラー、外積は両方のベクトルに直交するベクトルであり、外積は右手系で定義される。</li>

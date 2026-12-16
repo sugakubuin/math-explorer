@@ -135,6 +135,11 @@ export default function TypesOfAdjointOperators() {
                 </ContentBox>
 
 
+
+                <p className="leading-relaxed">
+                    ここまでで、この節では「自己随伴・歪自己随伴・ユニタリ作用素」について見てきました。最後に、要点をまとめておきます。次の §10.3 では「正規作用素とスペクトル定理への橋渡し」を扱います。
+                </p>
+
                 {/* まとめ */}
                 <ContentBox type="note" title="§10.2 のまとめ">
                     <ul className="list-disc list-inside space-y-1">

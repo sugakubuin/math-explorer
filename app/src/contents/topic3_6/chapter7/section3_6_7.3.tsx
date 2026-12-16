@@ -109,6 +109,11 @@ export default function MultipleConstraints() {
                 <p>膜を障害物の上に張る問題では、膜の高さ <InlineMath math="u" /> は障害物の高さ <InlineMath math="\psi" /> 以上という制約 <InlineMath math="u \ge \psi" /> を受けます。最小化の解は、膜が障害物に接している部分と離れている部分に分かれ、離れた部分でだけ E-L 方程式が成り立ちます。全体としては、E-L 方程式の代わりに、すべての許容方向 <InlineMath math="v" /> について <InlineMath math="\delta J[u; v - u] \ge 0" /> という<b>変分不等式</b>が成り立ちます。接触部分の境界は未知であり、自由境界問題として偏微分方程式で扱います。</p>
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                以上で「複数制約の場合」の説明を終えます。最後に、この節の要点を振り返っておきます。次の第8章では「多重積分汎関数と楕円型方程式への接続」を学びます。
+            </p>
+
             <ContentBox type="note" title="§7.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>積分制約が <InlineMath math="k" /> 個あり、その第一変分が 1 次独立なら、定数 <InlineMath math="\lambda_1, \ldots, \lambda_k" /> について <InlineMath math="F - \sum\lambda_ig_i" /> の E-L 方程式が成り立つ。</li>

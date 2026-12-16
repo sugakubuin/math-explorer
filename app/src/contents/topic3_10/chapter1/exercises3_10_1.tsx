@@ -29,7 +29,7 @@ export default function Exercises3_10_Chapter1() {
                     <p>代数的な元 <InlineMath math="\alpha" /> の <InlineMath math="F" /> 上の最小多項式の定義を述べよ。また <InlineMath math="\sqrt[3]{2}" /> の <InlineMath math="\mathbb{Q}" /> 上の最小多項式を求めよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="\alpha" /> を根にもつ <InlineMath math="F[x]" /> のモニック多項式のうち、次数が最小のものを最小多項式という（Definition 1.3-1）。</p>
-                        <p className="mt-4"><InlineMath math="x^3 - 2" /> はモニックで <InlineMath math="\sqrt[3]{2}" /> を根にもち、素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）より <InlineMath math="\mathbb{Q}" /> 上既約である。根をもつモニックな既約多項式は最小多項式に限る（Theorem 1.3-1 (3)）ので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\sqrt[3]{2}) = x^3 - 2" /> である。</p>
+                        <p className="mt-4"><InlineMath math="x^3 - 2" /> はモニックで <InlineMath math="\sqrt[3]{2}" /> を根にもち、素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）より <InlineMath math="\mathbb{Q}" /> 上既約である。根をもつモニックな既約多項式は最小多項式に限る（Theorem 1.3-1 (3)）ので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\sqrt[3]{2}) = x^3 - 2" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -115,7 +115,7 @@ export default function Exercises3_10_Chapter1() {
                     <p>代数的数全体の集合 <InlineMath math="\overline{\mathbb{Q}} \subset \mathbb{C}" /> は <InlineMath math="\mathbb{C}" /> の部分体であり、<InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = \infty" /> であることを証明せよ。</p>
                     <ExerciseSolution>
                         <p>Corollary 1.3-1 (2) を <InlineMath math="K = \mathbb{C}" />、<InlineMath math="F = \mathbb{Q}" /> に適用すると、<InlineMath math="\mathbb{Q}" /> 上代数的な複素数全体 <InlineMath math="\overline{\mathbb{Q}}" /> は <InlineMath math="\mathbb{C}" /> の部分体である。</p>
-                        <p className="mt-4">次に、<InlineMath math="n \geq 1" /> について <InlineMath math="\alpha_n = \sqrt[n]{2}" />（正の実数）とする。<InlineMath math="x^n - 2" /> は素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）により <InlineMath math="\mathbb{Q}" /> 上既約なので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\alpha_n) = x^n - 2" /> であり、Theorem 1.3-2 より <InlineMath math="[\mathbb{Q}(\alpha_n) : \mathbb{Q}] = n" /> である。</p>
+                        <p className="mt-4">次に、<InlineMath math="n \geq 1" /> について <InlineMath math="\alpha_n = \sqrt[n]{2}" />（正の実数）とする。<InlineMath math="x^n - 2" /> は素数 <InlineMath math="2" /> についてのアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）により <InlineMath math="\mathbb{Q}" /> 上既約なので、<InlineMath math="\mathrm{min}_\mathbb{Q}(\alpha_n) = x^n - 2" /> であり、Theorem 1.3-2 より <InlineMath math="[\mathbb{Q}(\alpha_n) : \mathbb{Q}] = n" /> である。</p>
                         <p className="mt-4"><InlineMath math="\alpha_n" /> は代数的数なので <InlineMath math="\mathbb{Q}(\alpha_n) \subset \overline{\mathbb{Q}}" /> である。<InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = d" /> が有限なら、Corollary 1.1-1 (1) より <InlineMath math="n = [\mathbb{Q}(\alpha_n) : \mathbb{Q}]" /> は <InlineMath math="d" /> を割り切り、すべての <InlineMath math="n" /> で <InlineMath math="n \leq d" /> となって矛盾する。よって <InlineMath math="[\overline{\mathbb{Q}} : \mathbb{Q}] = \infty" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>

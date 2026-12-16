@@ -12,7 +12,7 @@ export default function Adjunctions() {
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
             <h2 className="text-2xl font-bold mt-8 mb-6">hom 集合による定義</h2>
-            <p className="leading-relaxed">自由と忘却の対応を、一般の関手の組として定式化します。</p>
+            <p className="leading-relaxed">自由と忘却の対応を、一般の関手の組として定式化します。冒頭の例では、自由ベクトル空間を作る関手と、ベクトル空間を集合とみなす忘却関手の組を考えました。線形写像 <InlineMath math="k^{(S)} \to V" /> と写像 <InlineMath math="S \to V" /> が 1 対 1 に対応し、しかもその対応が <InlineMath math="S" /> や <InlineMath math="V" /> の取り替えと両立する、というのが次の定義の中身です。</p>
 
             <ContentBox type="definition" title="Definition 6.1-1 (随伴)">
                 <p>関手 <InlineMath math="F \colon \mathcal{C} \to \mathcal{D}" /> と <InlineMath math="G \colon \mathcal{D} \to \mathcal{C}" /> の<b>随伴（adjunction）</b>とは、対象 <InlineMath math="A \in \mathcal{C}" />、<InlineMath math="B \in \mathcal{D}" /> についての全単射の族</p>
@@ -43,7 +43,7 @@ export default function Adjunctions() {
             <ContentBox type="example" title="Example 6.1-2 (自由ベクトル空間の単位と余単位)">
                 <p>Example 6.1-1 では、<InlineMath math="\eta_S \colon S \to U k^{(S)}" /> は基底の埋め込みである。<InlineMath math="\varepsilon_V \colon k^{(U V)} \to V" /> は、<InlineMath math="V" /> の元を基底とする形式的な一次結合 <InlineMath math="\displaystyle \sum c_i [v_i]" /> を、<InlineMath math="V" /> の中で実際に計算した元 <InlineMath math="\displaystyle \sum c_i v_i" /> に送る。</p>
             </ContentBox>
-            <p className="leading-relaxed">全単射 <InlineMath math="\varphi" /> は、単位と余単位から完全に復元できます。</p>
+            <p className="leading-relaxed">全単射 <InlineMath math="\varphi" /> は、単位と余単位から完全に復元できます。自由ベクトル空間の場合、写像 <InlineMath math="g \colon S \to V" /> から線形写像を作るには、<InlineMath math="g" /> を基底の行き先とみて、線形に拡張すればよいのでした。これは「<InlineMath math="F g" /> で一次結合を写し、余単位で実際に和を計算する」操作として書けます。</p>
 
             <ContentBox type="proposition" title="Proposition 6.1-1 (単位と余単位による表示)">
                 <p>随伴 <InlineMath math="F \dashv G" /> について次が成り立つ。</p>
@@ -60,7 +60,7 @@ export default function Adjunctions() {
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
-            <p className="leading-relaxed">逆に、単位と余単位の組から随伴を作るための条件がわかります。</p>
+            <p className="leading-relaxed">逆に、単位と余単位の組から随伴を作るための条件がわかります。単位と余単位は、一方の関手を施してから他方の関手で戻る射です。そのため、2 つを続けて使ったときに、もとに戻るかどうかが問題になります。</p>
 
             <ContentBox type="theorem" title="Theorem 6.1-1 (三角恒等式)">
                 <p>自然変換 <InlineMath math="\eta \colon \mathrm{Id} \Rightarrow G F" />、<InlineMath math="\varepsilon \colon F G \Rightarrow \mathrm{Id}" /> が随伴 <InlineMath math="F \dashv G" /> の単位と余単位であるための必要十分条件は、次の2つの<b>三角恒等式（triangle identities）</b>が成り立つことである。</p>

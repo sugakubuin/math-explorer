@@ -40,7 +40,7 @@ export default function OperatorConvergence() {
             <p className="leading-relaxed">逆はどちらも成り立ちません。弱収束するが強収束しない例は、右シフトの反復です。</p>
 
             <ContentBox type="example" title="Example 3.4-2 (右シフトの反復)">
-                <p><InlineMath math="\ell^2" /> の右シフト <InlineMath math="S_r" /> の <InlineMath math="n" /> 回反復 <InlineMath math="S_r^n" /> を考える。<InlineMath math="x \ne 0" /> では <InlineMath math="\|S_r^n x\| = \|x\|" /> なので、<InlineMath math="0" /> に強収束しない。一方、測度論のリースの表現定理（3-3 測度論の Theorem 4.6-3）より <InlineMath math="\varphi \in (\ell^2)^*" /> は <InlineMath math="\displaystyle \varphi(y) = \sum y_k \overline{z_k}" />（<InlineMath math="z \in \ell^2" />）と書け、</p>
+                <p><InlineMath math="\ell^2" /> の右シフト <InlineMath math="S_r" /> の <InlineMath math="n" /> 回反復 <InlineMath math="S_r^n" /> を考える。<InlineMath math="x \ne 0" /> では <InlineMath math="\|S_r^n x\| = \|x\|" /> なので、<InlineMath math="0" /> に強収束しない。一方、測度論のリースの表現定理（3-3 測度論 の Theorem 4.6-3）より <InlineMath math="\varphi \in (\ell^2)^*" /> は <InlineMath math="\displaystyle \varphi(y) = \sum y_k \overline{z_k}" />（<InlineMath math="z \in \ell^2" />）と書け、</p>
                 <BlockMath math="|\varphi(S_r^n x)| \le \|x\| \Bigl(\sum_{k > n} |z_k|^2\Bigr)^{1/2} \to 0" />
                 <p>となる。よって <InlineMath math="S_r^n" /> は <InlineMath math="0" /> に弱収束する。</p>
             </ContentBox>
@@ -81,7 +81,7 @@ export default function OperatorConvergence() {
             <p className="leading-relaxed">解析学で基本的な平行移動に、この定理の考え方を使ってみます。</p>
 
             <ContentBox type="example" title="Example 3.4-3 (平行移動の強連続性)">
-                <p><InlineMath math="L^2(\mathbb{R})" /> で <InlineMath math="(\tau_h f)(t) = f(t - h)" /> とする。<InlineMath math="\|\tau_h\| = 1" /> である。<InlineMath math="f \in C_c(\mathbb{R})" />（コンパクト台の連続関数）では一様連続性から <InlineMath math="\tau_h f \to f" /> となり、<InlineMath math="C_c(\mathbb{R})" /> は稠密なので、<InlineMath math="h \to 0" /> で <InlineMath math="\tau_h \to I" /> は強収束する（3-3 測度論 Corollary 4.5-1）。しかし <InlineMath math="\|\tau_h - I\|" /> は <InlineMath math="h \ne 0" /> で <InlineMath math="0" /> に近づかないので、一様収束ではない。</p>
+                <p><InlineMath math="L^2(\mathbb{R})" /> で <InlineMath math="(\tau_h f)(t) = f(t - h)" /> とする。<InlineMath math="\|\tau_h\| = 1" /> である。<InlineMath math="f \in C_c(\mathbb{R})" />（コンパクト台の連続関数）では一様連続性から <InlineMath math="\tau_h f \to f" /> となり、<InlineMath math="C_c(\mathbb{R})" /> は稠密なので、<InlineMath math="h \to 0" /> で <InlineMath math="\tau_h \to I" /> は強収束する（3-3 測度論 の Corollary 4.5-1）。しかし <InlineMath math="\|\tau_h - I\|" /> は <InlineMath math="h \ne 0" /> で <InlineMath math="0" /> に近づかないので、一様収束ではない。</p>
             </ContentBox>
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 

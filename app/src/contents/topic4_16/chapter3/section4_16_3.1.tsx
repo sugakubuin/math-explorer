@@ -88,7 +88,7 @@ export default function PrimeCountingFunction() {
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">命題の証明では、ある数の倍数を除くという、篩の考え方を使いました。除く素数を増やすほど、残る割合は小さくなります。具体的に3個の素数で実行すると、次のようになります。</p>
+            <p className="leading-relaxed">命題の証明では、ある数の倍数を除くという、篩（ふるい）の考え方を使いました。除く素数を増やすほど、残る割合は小さくなります。具体的に3個の素数で実行すると、次のようになります。</p>
 
             <ContentBox type="example" title="Example 3.1-3 (30を使った評価)">
                 <p><InlineMath math="k = 3" />、<InlineMath math="m = 30" /> では <InlineMath math="\phi(30) = 8" /> だから <InlineMath math="\pi(x) \leq 3 + 8 (x/30 + 1)" /> である。大きな <InlineMath math="x" /> では、素数の割合は約 <InlineMath math="0.27" /> 以下になる。</p>

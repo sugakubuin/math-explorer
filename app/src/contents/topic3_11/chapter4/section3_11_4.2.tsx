@@ -14,7 +14,7 @@ export default function SectionExteriorAlgebra() {
             <h2 className="text-2xl font-bold mt-8 mb-6">外積代数の構成</h2>
 
             <p className="leading-relaxed">
-                <InlineMath math="v \wedge v = 0" /> という規則を、テンソル代数の中で一度に課します。環論の言葉では、<InlineMath math="v \otimes v" /> で生成される両側イデアルで割ることになります（3-9 環論 Definition 2.1-1、Definition 2.3-1）。
+                <InlineMath math="v \wedge v = 0" /> という規則を、テンソル代数の中で一度に課します。環論の言葉では、<InlineMath math="v \otimes v" /> で生成される両側イデアルで割ることになります（3-9 環論 の Definition 2.1-1、Definition 2.3-1）。
             </p>
 
             <ContentBox type="definition" title="Definition 4.2-1 (外積代数)">
@@ -70,7 +70,7 @@ export default function SectionExteriorAlgebra() {
                 <p>各項 <InlineMath math="\displaystyle \prod_j \varphi^{\sigma(j)}(v_j)" /> は、各 <InlineMath math="v_j" /> について線形な因子をちょうど一つ含むので多重線形であり、その和 <InlineMath math="D" /> も多重線形である。</p>
                 <p className="mt-2"><InlineMath math="v_a = v_b" />（<InlineMath math="a < b" />）とし、<InlineMath math="\tau = (a\ b)" /> とおく。すべての <InlineMath math="j" /> で <InlineMath math="v_{\tau(j)} = v_j" /> なので、添字 <InlineMath math="j" /> を <InlineMath math="\tau(j)" /> に付け替えると</p>
                 <BlockMath math="\begin{aligned} \prod_j \varphi^{\sigma\tau(j)}(v_j) &= \prod_j \varphi^{\sigma(j)}(v_{\tau(j)}) \\ &= \prod_j \varphi^{\sigma(j)}(v_j) \end{aligned}" />
-                <p>となる。一方 <InlineMath math="\mathrm{sgn}(\sigma\tau) = -\mathrm{sgn}(\sigma)" /> である（2-8 群論I Theorem 7.1-2）。<InlineMath math="\sigma \mapsto \sigma\tau" /> は偶置換全体 <InlineMath math="A_k" /> から奇置換全体への全単射なので、<InlineMath math="D" /> の項は <InlineMath math="\sigma \in A_k" /> の項と <InlineMath math="\sigma\tau" /> の項の組に分かれて打ち消し合い、<InlineMath math="D(v_1, \ldots, v_k) = 0" /> となる。</p>
+                <p>となる。一方 <InlineMath math="\mathrm{sgn}(\sigma\tau) = -\mathrm{sgn}(\sigma)" /> である（2-8 群論I の Theorem 7.1-2）。<InlineMath math="\sigma \mapsto \sigma\tau" /> は偶置換全体 <InlineMath math="A_k" /> から奇置換全体への全単射なので、<InlineMath math="D" /> の項は <InlineMath math="\sigma \in A_k" /> の項と <InlineMath math="\sigma\tau" /> の項の組に分かれて打ち消し合い、<InlineMath math="D(v_1, \ldots, v_k) = 0" /> となる。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -152,6 +152,11 @@ export default function SectionExteriorAlgebra() {
             <ContentBox type="remark" title="交代テンソルとの関係とグラスマン変数">
                 <p>標数 <InlineMath math="0" /> では、交代化 <InlineMath math="\mathrm{Alt} : V^{\otimes k} \to A^k(V)" />（§3.3）は <InlineMath math="I^k" /> を <InlineMath math="0" /> に送り、同型 <InlineMath math="\Lambda^k V \cong A^k(V)" /> を誘導します。実際、<InlineMath math="v_i = v_j" /> となる純粋テンソル <InlineMath math="x" /> は互換 <InlineMath math="(i\ j)" /> で不変なので <InlineMath math="\mathrm{Alt}(x) = -\mathrm{Alt}(x)" />、すなわち <InlineMath math="\mathrm{Alt}(x) = 0" /> です。そのため、外積代数を交代テンソルの空間として実現し、ウェッジ積を <InlineMath math="\mathrm{Alt}(\omega \otimes \eta)" /> の定数倍で定義する流儀もあります（定数の取り方は文献により異なります）。本書の商空間による定義は、標数によらず使え、定数の問題も生じません。また物理学では、<InlineMath math="\theta_i \theta_j = -\theta_j \theta_i" /> を満たすグラスマン変数としてフェルミ粒子の記述に外積代数が現れます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「外積代数<InlineMath math="\wedge(V)" />」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §4.3 では「行列式と外積」を扱います。
+            </p>
 
             <ContentBox type="note" title="§4.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

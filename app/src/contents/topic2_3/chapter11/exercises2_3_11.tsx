@@ -90,7 +90,7 @@ export default function Exercises2_3_Chapter11() {
                         <p>(1) <InlineMath math="0 \leq \frac{x^n}{1 + x} \leq x^n" /> なので、積分の単調性（Proposition 9.3-2）より</p>
                         <BlockMath math="0 \leq \int_0^1 \frac{x^n}{1 + x}\,dx \leq \int_0^1 x^n\,dx = \frac{1}{n + 1} \to 0" />
                         <p className="mt-2">である。極限は <InlineMath math="0" /> である。</p>
-                        <p className="mt-4">(2) <InlineMath math="x \in [0, 1]" /> について <InlineMath math="0 \leq 1 - e^{-x^2/n} \leq 1 - e^{-1/n}" /> なので、<InlineMath math="\sup_{[0, 1]}|e^{-x^2/n} - 1| \leq 1 - e^{-1/n} \to 0" /> である。Proposition 11.1-1 より</p>
+                        <p className="mt-4">(2) <InlineMath math="x \in [0, 1]" /> について <InlineMath math="0 \leq 1 - e^{-x^2/n} \leq 1 - e^{-1/n}" /> なので、<InlineMath math="\displaystyle \sup_{[0, 1]}|e^{-x^2/n} - 1| \leq 1 - e^{-1/n} \to 0" /> である。Proposition 11.1-1 より</p>
                         <BlockMath math="\left|\int_0^1 e^{-x^2/n}\,dx - 1\right| \leq 1 - e^{-1/n} \to 0" />
                         <p className="mt-2">なので、極限は <InlineMath math="1" /> である（Example 11.1-2）。</p>
                     </ExerciseSolution>

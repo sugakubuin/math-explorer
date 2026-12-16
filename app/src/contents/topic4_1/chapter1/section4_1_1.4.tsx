@@ -69,7 +69,7 @@ export default function EquivalenceOfNorms() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="y \in X \setminus M" /> をとり、<InlineMath math="\delta = \inf_{m \in M} \|y - m\|" /> とおく。<InlineMath math="M" /> は閉なので <InlineMath math="\delta > 0" /> である。<InlineMath math="\delta/\theta > \delta" /> なので、<InlineMath math="\|y - m_0\| \le \delta/\theta" /> となる <InlineMath math="m_0 \in M" /> がある。<InlineMath math="x = (y - m_0)/\|y - m_0\|" /> とおく。任意の <InlineMath math="m \in M" /> に対して</p>
+                <p><InlineMath math="y \in X \setminus M" /> をとり、<InlineMath math="\displaystyle \delta = \inf_{m \in M} \|y - m\|" /> とおく。<InlineMath math="M" /> は閉なので <InlineMath math="\delta > 0" /> である。<InlineMath math="\delta/\theta > \delta" /> なので、<InlineMath math="\|y - m_0\| \le \delta/\theta" /> となる <InlineMath math="m_0 \in M" /> がある。<InlineMath math="x = (y - m_0)/\|y - m_0\|" /> とおく。任意の <InlineMath math="m \in M" /> に対して</p>
                 <BlockMath math="\begin{aligned} \|x - m\| &= \frac{\bigl\| y - (m_0 + \|y - m_0\| m) \bigr\|}{\|y - m_0\|} \\ &\ge \frac{\delta}{\|y - m_0\|} \ge \theta \end{aligned}" />
                 <p>となる。ここで <InlineMath math="m_0 + \|y - m_0\| m \in M" /> を使った。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">

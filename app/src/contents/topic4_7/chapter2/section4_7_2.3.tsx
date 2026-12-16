@@ -14,7 +14,7 @@ export default function ChristoffelSymbols() {
 
             <ContentBox type="proposition" title="Proposition 2.3-1 (クリストッフェルの公式)">
                 <p>レビ＝チビタ接続のクリストッフェル記号は、次で与えられる。</p>
-                <BlockMath math="\Gamma^k_{ij} = \frac12\sum_lg^{kl}\Bigl(\frac{\partial g_{jl}}{\partial x^i} + \frac{\partial g_{il}}{\partial x^j} - \frac{\partial g_{ij}}{\partial x^l}\Bigr)" />
+                <BlockMath math="\begin{aligned} \Gamma^k_{ij} = \frac12\sum_lg^{kl}\Bigl(&\frac{\partial g_{jl}}{\partial x^i} + \frac{\partial g_{il}}{\partial x^j} \\ &- \frac{\partial g_{ij}}{\partial x^l}\Bigr) \end{aligned}" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

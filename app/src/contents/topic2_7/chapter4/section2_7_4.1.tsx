@@ -193,6 +193,11 @@ export default function CongruenceDefinitionAndArithmetic() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「合同の定義と計算規則」の内容を、次にまとめます。続く §4.2 では「剰余類と環構造」に進みます。
+            </p>
+
             <ContentBox type="note" title="§4.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li><InlineMath math="m \mid (a - b)" /> のとき <InlineMath math="a \equiv b \pmod{m}" /> と書き、これは <InlineMath math="a" /> と <InlineMath math="b" /> を <InlineMath math="m" /> で割った余りが等しいことと同値である（Proposition 4.1-1）。</li>

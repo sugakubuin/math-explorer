@@ -60,7 +60,7 @@ export default function ConvergentsAndBestApproximation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>Theorem 8.2-1 より、<InlineMath math="x" /> は <InlineMath math="p_k/q_k" /> と <InlineMath math="p_{k+1}/q_{k+1}" /> の間にあるので</p>
-                <BlockMath math="\left| x - \frac{p_k}{q_k} \right| + \left| x - \frac{p_{k+1}}{q_{k+1}} \right| = \left| \frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k} \right| = \frac{1}{q_k q_{k+1}}" />
+                <BlockMath math="\begin{aligned} &\left| x - \frac{p_k}{q_k} \right| + \left| x - \frac{p_{k+1}}{q_{k+1}} \right| \\ &\quad = \left| \frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k} \right| = \frac{1}{q_k q_{k+1}} \end{aligned}" />
                 <p className="mt-2">である（最後の等号は Theorem 8.1-3）。両方が主張の不等式をみたさないと仮定すると、左辺は <InlineMath math="1/(2q_k^2) + 1/(2q_{k+1}^2)" /> 以上である。相加平均と相乗平均の不等式より</p>
                 <BlockMath math="\frac{1}{2q_k^2} + \frac{1}{2q_{k+1}^2} \geq \frac{1}{q_k q_{k+1}}" />
                 <p className="mt-2">であり、等号は <InlineMath math="q_k = q_{k+1}" /> のときに限る。したがって等号が成り立たなければならず、<InlineMath math="q_k = q_{k+1}" /> かつ二つの誤差はどちらもちょうど <InlineMath math="1/(2q_k^2)" /> である。すると <InlineMath math="x = p_k/q_k \pm 1/(2q_k^2)" /> は有理数となり、<InlineMath math="x" /> が無理数であることに反する。</p>
@@ -165,7 +165,7 @@ export default function ConvergentsAndBestApproximation() {
 
             <ContentBox type="proof" title="Proof">
                 <p>連立方程式 <InlineMath math="p = u p_k + v p_{k+1}" />、<InlineMath math="q = u q_k + v q_{k+1}" /> を <InlineMath math="u, v" /> について解くと</p>
-                <BlockMath math="u = \frac{p q_{k+1} - q p_{k+1}}{p_k q_{k+1} - p_{k+1} q_k}, \quad v = \frac{q p_k - p q_k}{p_k q_{k+1} - p_{k+1} q_k}" />
+                <BlockMath math="\begin{aligned} u &= \frac{p q_{k+1} - q p_{k+1}}{p_k q_{k+1} - p_{k+1} q_k}, \\ v &= \frac{q p_k - p q_k}{p_k q_{k+1} - p_{k+1} q_k} \end{aligned}" />
                 <p className="mt-2">であり、Theorem 8.1-3 より分母は <InlineMath math="\pm 1" /> なので、<InlineMath math="u, v" /> は整数である。</p>
                 <p className="mt-2"><InlineMath math="v = 0" /> の場合：<InlineMath math="q = u q_k > 0" /> より <InlineMath math="u \geq 1" /> であり、<InlineMath math="|qx - p| = u|q_k x - p_k| \geq |q_k x - p_k|" /> である。等号は <InlineMath math="u = 1" />、すなわち <InlineMath math="(p, q) = (p_k, q_k)" /> のときに限る。</p>
                 <p className="mt-2"><InlineMath math="u = 0" /> の場合：<InlineMath math="q = v q_{k+1}" /> で <InlineMath math="q > 0" /> より <InlineMath math="v \geq 1" /> となり、<InlineMath math="q \geq q_{k+1}" /> となって仮定に反する。</p>
@@ -249,6 +249,11 @@ export default function ConvergentsAndBestApproximation() {
                 <p className="mt-2">です。<InlineMath math="1/4" /> は「4年に1回閏年」というユリウス暦の規則、<InlineMath math="8/33" /> は「33年に8回閏年」という一部の暦法で採用された規則にあたります。現在のグレゴリオ暦は「400年に97回」（<InlineMath math="97/400 = 0.2425" />）で、近似分数ではありませんが、10進法で扱いやすいように選ばれています。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節では「近似分数と最良近似」を学びました。大切な点を次に整理します。続く §8.4 では「周期連分数と二次無理数」に進みます。
+            </p>
 
             <ContentBox type="note" title="§8.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

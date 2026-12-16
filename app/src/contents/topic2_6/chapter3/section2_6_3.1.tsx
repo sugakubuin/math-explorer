@@ -38,7 +38,7 @@ export default function LinearEquationsAndSolutionSpace() {
             </p>
 
             <ContentBox type="remark" title="線形方程式の存在と一意性">
-                <p>係数 <InlineMath math="p_k" /> と <InlineMath math="q" /> が区間 <InlineMath math="I" /> 上で連続ならば、<InlineMath math="x_0 \in I" /> と任意の値 <InlineMath math="\eta_0, \ldots, \eta_{n-1}" /> に対し、初期条件 <InlineMath math="y^{(k)}(x_0) = \eta_k" />（<InlineMath math="0 \leq k \leq n - 1" />）をみたす解が <InlineMath math="I" /> 全体でただ一つ存在します。これは §3.4 の Corollary 3.4-2 で証明します。その証明は Chapter 2 の方法だけを使い、§3.1〜§3.3 の結果には依存しないので、ここで先に使っても循環論法にはなりません。</p>
+                <p>係数 <InlineMath math="p_k" /> と <InlineMath math="q" /> が区間 <InlineMath math="I" /> 上で連続ならば、<InlineMath math="x_0 \in I" /> と任意の値 <InlineMath math="\eta_0, \ldots, \eta_{n-1}" /> に対し、初期条件 <InlineMath math="y^{(k)}(x_0) = \eta_k" />（<InlineMath math="0 \leq k \leq n - 1" />）をみたす解が <InlineMath math="I" /> 全体でただ一つ存在します。これは Corollary 3.4-2 で証明します。その証明は Chapter 2 の方法だけを使い、§3.1〜§3.3 の結果には依存しないので、ここで先に使っても循環論法にはなりません。</p>
 
             </ContentBox>
 
@@ -126,6 +126,11 @@ export default function LinearEquationsAndSolutionSpace() {
                 <p>解空間が <InlineMath math="n" /> 次元であることから、<InlineMath math="n" /> 個の一次独立な解 <InlineMath math="\phi_1, \ldots, \phi_n" /> を見つければ、すべての解が <InlineMath math="c_1\phi_1 + \cdots + c_n\phi_n" /> と書けることがわかります。<InlineMath math="n" /> 階の方程式の一般解が <InlineMath math="n" /> 個の任意定数を含む（Definition 1.1-2）ことの、厳密な裏づけです。逆に、<InlineMath math="n" /> 個より少ない解ではすべての解を表せず、<InlineMath math="n" /> 個より多い解は必ず一次従属になります。一次独立性を具体的に判定する方法は、§3.2 のロンスキアンで与えます。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「斉次線形方程式と解空間」について見てきました。最後に、要点をまとめておきます。次の §3.2 では「ロンスキアンと基本解系」を扱います。
+            </p>
 
             <ContentBox type="note" title="§3.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

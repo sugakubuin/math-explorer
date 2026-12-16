@@ -110,6 +110,11 @@ export default function ChainRuleProof() {
             </ContentBox>
 
 
+
+            <p className="leading-relaxed">
+                以上で「連鎖律の証明」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「ヤコビ行列と連鎖律」を扱います。
+            </p>
+
             {/* まとめ */}
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

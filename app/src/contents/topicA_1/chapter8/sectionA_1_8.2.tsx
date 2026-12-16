@@ -52,7 +52,7 @@ export default function HallMarriageTheorem() {
 
             <p className="leading-relaxed">ホール条件は、次数がそろっていれば自動的に成り立ちます。</p>
 
-            <ContentBox type="theorem" title="Corollary 8.2-1 (正則二部グラフ)">
+            <ContentBox type="corollary" title="Corollary 8.2-1 (正則二部グラフ)">
                 <p><InlineMath math="k \geq 1" /> について、<InlineMath math="k" /> 正則な二部グラフは完全マッチングを持つ。</p>
             </ContentBox>
 

@@ -80,6 +80,10 @@ export default function CauchySequencesAndCompletion() {
                 <p className="mt-2">となるため、同値である。この2つは実数としての「<InlineMath math="0" />」に対応する。</p>
             </ContentBox>
 
+            <p className="leading-relaxed">
+                次に、「コーシー列の同値関係」についての命題を述べます。
+            </p>
+
             <ContentBox type="proposition" title="Proposition 1.3-1 (コーシー列の同値関係)">
                 <p>Definition 1.3-2 の関係 <InlineMath math="\sim" /> は、有理コーシー列の全体 <InlineMath math="C" /> における同値関係である。</p>
             </ContentBox>
@@ -119,7 +123,7 @@ export default function CauchySequencesAndCompletion() {
             </ContentBox>
 
             <p>
-                同値関係や商集合については、集合論の講義で詳しく学ぶので、今はなんとなくの理解で大丈夫です。
+                同値関係や商集合は、集合論で詳しく扱います。ここでは、「同値なものを1つにまとめて、新しい1つの対象とみなす操作」と理解しておけば十分です。
                 このように「商空間（完備化空間）」として作られた実数の集合 <InlineMath math="\mathbb{R}" /> についても、四則演算や順序を自然に定義でき、それが体の公理を満たすことを証明できます。
             </p>
 
@@ -168,6 +172,11 @@ export default function CauchySequencesAndCompletion() {
             <ContentBox type="remark" title="完備化の考え方">
                 <p>実数をコーシー列の同値類として構成する手法は、距離空間の完備化と呼ばれる一般的な構成の原型です。この考え方は 5.3 節の一様連続関数の延長、位相空間論や関数解析（バナッハ空間の構成）で繰り返し現れます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                ここまでで、この節では「コーシー列による構成」について見てきました。最後に、要点をまとめておきます。次の §1.4 では「2つの構成の同値性」を扱います。
+            </p>
 
             {/* Summary Box */}
             <ContentBox type="note" title="§1.3 のまとめ">

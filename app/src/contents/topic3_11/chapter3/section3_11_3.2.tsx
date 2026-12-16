@@ -14,7 +14,7 @@ export default function TensorAlgebra() {
             <h2 className="text-2xl font-bold mt-8 mb-6">テンソル代数の定義</h2>
 
             <p className="leading-relaxed">
-                以下で <InlineMath math="K" /> 上の代数というときは、3-9 環論 Definition 12.3-1 の <InlineMath math="K" />-多元環、すなわち単位元をもつ環 <InlineMath math="A" /> であって <InlineMath math="K" /> 上のベクトル空間でもあり、乗法が双線形（<InlineMath math="a(xy) = (ax)y = x(ay)" />）であるものを指します。行列環 <InlineMath math="M_n(K)" /> や多項式環 <InlineMath math="K[x]" /> が典型例です。テンソル積 <InlineMath math="V^{\otimes k} \otimes V^{\otimes l} \cong V^{\otimes (k + l)}" />（Proposition 2.3-3 の結合律）を乗法とみなして、次の代数を作ります。
+                以下で <InlineMath math="K" /> 上の代数というときは、3-9 環論 の Definition 12.3-1 の <InlineMath math="K" />-多元環、すなわち単位元をもつ環 <InlineMath math="A" /> であって <InlineMath math="K" /> 上のベクトル空間でもあり、乗法が双線形（<InlineMath math="a(xy) = (ax)y = x(ay)" />）であるものを指します。行列環 <InlineMath math="M_n(K)" /> や多項式環 <InlineMath math="K[x]" /> が典型例です。テンソル積 <InlineMath math="V^{\otimes k} \otimes V^{\otimes l} \cong V^{\otimes (k + l)}" />（Proposition 2.3-3 の結合律）を乗法とみなして、次の代数を作ります。
             </p>
 
             <ContentBox type="definition" title="Definition 3.2-1 (テンソル代数)">
@@ -64,7 +64,7 @@ export default function TensorAlgebra() {
             <h2 className="text-2xl font-bold mt-8 mb-6">テンソル代数の普遍性</h2>
 
             <p className="leading-relaxed">
-                テンソル代数では、<InlineMath math="V" /> の元どうしの積に結合律以外の関係式が何も課されていません。このことは、<InlineMath math="V" /> から任意の代数への線形写像が、テンソル代数からの代数準同型に一意に延長できるという普遍性として表現されます。多項式環で「変数の行き先を決めれば代入写像が決まる」（3-9 Theorem 4.2-1）のと同じ形です。
+                テンソル代数では、<InlineMath math="V" /> の元どうしの積に結合律以外の関係式が何も課されていません。このことは、<InlineMath math="V" /> から任意の代数への線形写像が、テンソル代数からの代数準同型に一意に延長できるという普遍性として表現されます。多項式環で「変数の行き先を決めれば代入写像が決まる」（3-9 環論 の Theorem 4.2-1）のと同じ形です。
             </p>
 
             <ContentBox type="theorem" title="Theorem 3.2-1 (テンソル代数の普遍性)">
@@ -103,7 +103,7 @@ export default function TensorAlgebra() {
                 <p><InlineMath math="V = K^n" /> とすると、<InlineMath math="V^{\otimes k}" /> の基底 <InlineMath math="e_{i_1} \otimes \cdots \otimes e_{i_k}" /> は、文字 <InlineMath math="x_1, \ldots, x_n" /> の長さ <InlineMath math="k" /> の語 <InlineMath math="x_{i_1} x_{i_2} \cdots x_{i_k}" /> と対応し、積は語の連結になる。したがって <InlineMath math="T(K^n)" /> は、語を基底とし連結を積とする<b>非可換多項式環</b> <InlineMath math="K\langle x_1, \ldots, x_n \rangle" /> と同型である。</p>
                 <p className="mt-2">次に <InlineMath math="n = 2" /> とし、Theorem 3.2-1 で <InlineMath math="e_i \mapsto x_i" /> から作った準同型 <InlineMath math="\tilde{f} : T(K^2) \to K[x_1, x_2]" /> を考える。<InlineMath math="2" /> 次の部分では、<InlineMath math="4" /> 個の基底</p>
                 <BlockMath math="e_1 \otimes e_1, \quad e_1 \otimes e_2, \quad e_2 \otimes e_1, \quad e_2 \otimes e_2" />
-                <p>がそれぞれ <InlineMath math="x_1^2, x_1 x_2, x_1 x_2, x_2^2" /> に移る。像は <InlineMath math="3" /> 次元で、核は <InlineMath math="e_1 \otimes e_2 - e_2 \otimes e_1" /> の張る <InlineMath math="1" /> 次元空間である。<InlineMath math="T(V)" /> を <InlineMath math="e_i \otimes e_j - e_j \otimes e_i" /> の生成する両側イデアル（3-9 Definition 2.1-1）で割ると、変数が可換になり多項式環 <InlineMath math="K[x_1, \ldots, x_n]" /> が得られる。</p>
+                <p>がそれぞれ <InlineMath math="x_1^2, x_1 x_2, x_1 x_2, x_2^2" /> に移る。像は <InlineMath math="3" /> 次元で、核は <InlineMath math="e_1 \otimes e_2 - e_2 \otimes e_1" /> の張る <InlineMath math="1" /> 次元空間である。<InlineMath math="T(V)" /> を <InlineMath math="e_i \otimes e_j - e_j \otimes e_i" /> の生成する両側イデアル（3-9 環論 の Definition 2.1-1）で割ると、変数が可換になり多項式環 <InlineMath math="K[x_1, \ldots, x_n]" /> が得られる。</p>
             </ContentBox>
 
             <p className="leading-relaxed">
@@ -119,6 +119,11 @@ export default function TensorAlgebra() {
                 </ul>
                 <p className="mt-2">対称代数とクリフォード代数はより進んだ多重線形代数学で詳しく扱います。それぞれの代数の普遍性は、Theorem 3.2-1 の普遍性から「関係式を満たす写像に限る」ことで導かれます。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                この節で扱った「テンソル代数<InlineMath math="T(V)" />」の内容を、次にまとめます。続く §3.3 では「対称テンソルと交代テンソル」に進みます。
+            </p>
 
             <ContentBox type="note" title="§3.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

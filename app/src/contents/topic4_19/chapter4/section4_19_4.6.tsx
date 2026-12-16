@@ -56,7 +56,7 @@ export default function SDEExistence() {
                 <p>一意性。<InlineMath math="X, Y" /> を解とし、<InlineMath math="|X|" /> か <InlineMath math="|Y|" /> が <InlineMath math="n" /> に達する時刻を <InlineMath math="\tau" /> とする。<InlineMath math="g(t) = E|X - Y|^2" /> の時刻 <InlineMath math="\min(t,\tau)" /> の値は、コーシー・シュワルツの不等式と等長性より <InlineMath math="\displaystyle 2 K^2 (T+1) \int_0^t g \, ds" /> 以下である。グロンウォールの不等式より <InlineMath math="g = 0" /> で、<InlineMath math="n \to \infty" /> とすればよい。道の連続性より区別できない。</p>
                 <p className="mt-2">存在。<InlineMath math="X^0 = \xi" /> とし、次のように定める。</p>
                 <BlockMath math="X_t^{n+1} = \xi + \int_0^t b(s, X_s^n) \, ds + \int_0^t \sigma(s, X_s^n) \, dB_s" />
-                <p className="mt-2"><InlineMath math="D_n(t) = E \sup_{s \leq t} |X_s^{n+1} - X_s^n|^2" /> とする。ドゥーブの不等式より、定数 <InlineMath math="C" /> があって <InlineMath math="\displaystyle D_n(t) \leq C \int_0^t D_{n-1}(s) \, ds" /> である。<InlineMath math="D_0" /> は有界だから、<InlineMath math="D_n(T)" /> は <InlineMath math="(CT)^n / n!" /> の定数倍以下である。</p>
+                <p className="mt-2"><InlineMath math="\displaystyle D_n(t) = E \sup_{s \leq t} |X_s^{n+1} - X_s^n|^2" /> とする。ドゥーブの不等式より、定数 <InlineMath math="C" /> があって <InlineMath math="\displaystyle D_n(t) \leq C \int_0^t D_{n-1}(s) \, ds" /> である。<InlineMath math="D_0" /> は有界だから、<InlineMath math="D_n(T)" /> は <InlineMath math="(CT)^n / n!" /> の定数倍以下である。</p>
                 <p className="mt-2">チェビシェフの不等式とボレル・カンテリの補題より、<InlineMath math="X^n" /> はほとんど確実に一様収束する。<InlineMath math="L^2" /> の意味でも収束するので、方程式の両辺の極限がとれて、極限は解である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />

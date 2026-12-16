@@ -118,6 +118,11 @@ export default function ExtendedEuclideanAlgorithm() {
 
             </ContentBox>
 
+
+            <p className="leading-relaxed">
+                この節で扱った「拡張ユークリッド法のアルゴリズム」の内容を、次にまとめます。続く §2.4 では「互いに素な整数の性質」に進みます。
+            </p>
+
             <ContentBox type="note" title="§2.3 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>拡張ユークリッド法は、互除法の商 <InlineMath math="q_k" /> を使って <InlineMath math="s_{k+1} = s_{k-1} - q_k s_k" />、<InlineMath math="t_{k+1} = t_{k-1} - q_k t_k" /> を同時に計算する手順である。</li>

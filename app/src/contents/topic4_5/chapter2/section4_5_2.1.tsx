@@ -17,7 +17,7 @@ export default function ProjectionOntoConvexSets() {
             <p className="leading-relaxed">線形代数学では、部分空間への直交射影が基本的な道具です。これを閉凸集合に広げます。</p>
 
             <ContentBox type="theorem" title="Theorem 2.1-1 (射影定理)">
-                <p><InlineMath math="C \subset \mathbb{R}^n" /> を空でない閉凸集合、<InlineMath math="x \in \mathbb{R}^n" /> とする。<InlineMath math="\|x - p\| = \inf_{y\in C}\|x - y\|" /> を満たす <InlineMath math="p \in C" /> がただ1つ存在する。</p>
+                <p><InlineMath math="C \subset \mathbb{R}^n" /> を空でない閉凸集合、<InlineMath math="x \in \mathbb{R}^n" /> とする。<InlineMath math="\displaystyle \|x - p\| = \inf_{y\in C}\|x - y\|" /> を満たす <InlineMath math="p \in C" /> がただ1つ存在する。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

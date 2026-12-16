@@ -20,7 +20,7 @@ export default function SolvableGroups() {
             <ContentBox type="definition" title="Definition 7.1-1 (可解群)">
                 <p>群 <InlineMath math="G" /> の部分群の列</p>
                 <BlockMath math="G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}" />
-                <p>で、各 <InlineMath math="i" /> について <InlineMath math="G_{i+1} \trianglelefteq G_i" /> かつ <InlineMath math="G_i/G_{i+1}" /> がアーベル群であるものが存在するとき、<InlineMath math="G" /> を<b>可解群（solvable group）</b>といい、このような列を<b>可解列</b>という。導来列 <InlineMath math="G^{(k)}" /> がいずれ <InlineMath math="\{e\}" /> になるという定義と同値である（2-8 群論I Theorem 4.4-1）。</p>
+                <p>で、各 <InlineMath math="i" /> について <InlineMath math="G_{i+1} \trianglelefteq G_i" /> かつ <InlineMath math="G_i/G_{i+1}" /> がアーベル群であるものが存在するとき、<InlineMath math="G" /> を<b>可解群（solvable group）</b>といい、このような列を<b>可解列</b>という。導来列 <InlineMath math="G^{(k)}" /> がいずれ <InlineMath math="\{e\}" /> になるという定義と同値である（2-8 群論I の Theorem 4.4-1）。</p>
             </ContentBox>
 
             <ContentBox type="example" title="Example 7.1-1 (可解群の例)">
@@ -42,8 +42,8 @@ export default function SolvableGroups() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>(1)(2) は 3-8 群論II Theorem 6.3-2（可解群と拡大）による。部分群については 2-8 群論I Proposition 4.4-3 による。</p>
-                <p className="mt-2">(3) 有限群は組成列（各因子が単純群である正規列）をもつ（3-8 群論II Theorem 6.1-1）。<InlineMath math="G" /> が可解なら、組成因子はすべて素数位数の巡回群である（3-8 群論II Theorem 6.3-1）。よって組成列が求める可解列である。</p>
+                <p>(1)(2) は 3-8 群論II の Theorem 6.3-2（可解群と拡大）による。部分群については 2-8 群論I の Proposition 4.4-3 による。</p>
+                <p className="mt-2">(3) 有限群は組成列（各因子が単純群である正規列）をもつ（3-8 群論II の Theorem 6.1-1）。<InlineMath math="G" /> が可解なら、組成因子はすべて素数位数の巡回群である（3-8 群論II の Theorem 6.3-1）。よって組成列が求める可解列である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 
@@ -97,7 +97,7 @@ export default function SolvableGroups() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="G = S_n" /> または <InlineMath math="A_n" /> とし、可解列 <InlineMath math="G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}" /> があると仮定する。3-巡回置換は偶置換なので、<InlineMath math="G_0" /> はすべての 3-巡回置換を含む。<InlineMath math="G_i" /> がすべての 3-巡回置換を含むなら、<InlineMath math="G_{i+1} \trianglelefteq G_i" /> で <InlineMath math="G_i/G_{i+1}" /> はアーベル群なので、Lemma 7.1-1 より <InlineMath math="G_{i+1}" /> もすべての 3-巡回置換を含む。帰納的に <InlineMath math="G_r = \{e\}" /> が 3-巡回置換を含むことになり、矛盾する。別証明は 2-8 群論I Corollary 7.2-1 にある。</p>
+                <p><InlineMath math="G = S_n" /> または <InlineMath math="A_n" /> とし、可解列 <InlineMath math="G = G_0 \supset G_1 \supset \cdots \supset G_r = \{e\}" /> があると仮定する。3-巡回置換は偶置換なので、<InlineMath math="G_0" /> はすべての 3-巡回置換を含む。<InlineMath math="G_i" /> がすべての 3-巡回置換を含むなら、<InlineMath math="G_{i+1} \trianglelefteq G_i" /> で <InlineMath math="G_i/G_{i+1}" /> はアーベル群なので、Lemma 7.1-1 より <InlineMath math="G_{i+1}" /> もすべての 3-巡回置換を含む。帰納的に <InlineMath math="G_r = \{e\}" /> が 3-巡回置換を含むことになり、矛盾する。別証明は 2-8 群論I の Corollary 7.2-1 にある。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400"><InlineMath math="\square" /></div>
             </ContentBox>
 

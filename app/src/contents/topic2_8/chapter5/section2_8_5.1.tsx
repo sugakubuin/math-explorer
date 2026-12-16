@@ -102,7 +102,7 @@ export default function HomomorphismsDefinition() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 5.1-4 (像と核の計算)">
-                <p>(1) <InlineMath math="\det : GL_n(\mathbb{R}) \to \mathbb{R}^{\times}" /> の核は <InlineMath math="SL_n(\mathbb{R})" /> である。像は <InlineMath math="\mathbb{R}^{\times}" /> 全体であり、<InlineMath math="t \neq 0" /> に対して対角行列 <InlineMath math="\mathrm{diag}(t, 1, \ldots, 1)" /> の行列式が <InlineMath math="t" /> になる。</p>
+                <p>(1) <InlineMath math="\det : GL_n(\mathbb{R}) \to \mathbb{R}^{\times}" /> の核は <InlineMath math="SL_n(\mathbb{R})" /> である。像は <InlineMath math="\mathbb{R}^{\times}" /> 全体であり、<InlineMath math="t \neq 0" /> に対して対角行列 <InlineMath math="\mathrm{diag}(t, 1, \ldots, 1)" />（対角成分が順に <InlineMath math="t, 1, \ldots, 1" /> で、それ以外の成分が <InlineMath math="0" /> の行列。一般に <InlineMath math="\mathrm{diag}(a_1, \ldots, a_n)" /> は対角成分が <InlineMath math="a_1, \ldots, a_n" /> の対角行列を表す）の行列式が <InlineMath math="t" /> になる。</p>
                 <p className="mt-2">(2) <InlineMath math="\pi : \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}" /> の核は <InlineMath math="\{a \mid \overline{a} = \overline{0}\} = n\mathbb{Z}" />、像は <InlineMath math="\mathbb{Z}/n\mathbb{Z}" /> 全体である。</p>
                 <p className="mt-2">(3) <InlineMath math="f : \mathbb{C}^{\times} \to \mathbb{R}^{\times}" />、<InlineMath math="f(z) = |z|" /> は <InlineMath math="|zw| = |z||w|" /> より準同型である。核は単位円 <InlineMath math="S^1" />、像は正の実数全体 <InlineMath math="\mathbb{R}_{>0}" /> である。</p>
 
@@ -162,6 +162,11 @@ export default function HomomorphismsDefinition() {
                 <p>対数関数 <InlineMath math="\log : (\mathbb{R}_{>0}, \times) \to (\mathbb{R}, +)" /> は <InlineMath math="\log(xy) = \log x + \log y" /> をみたす準同型です。17 世紀にネイピアが対数を発明すると、大きな数の掛け算を足し算に変えて計算できるようになり、天文学の計算が飛躍的に楽になりました。計算尺は、対数目盛りの長さを足すことで掛け算を行う道具です。準同型という見方は、こうした「難しい演算を易しい演算に移す」発想を一般化したものです。</p>
 
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「準同型写像の定義」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §5.2 では「核と正規部分群」を扱います。
+            </p>
 
             <ContentBox type="note" title="§5.1 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

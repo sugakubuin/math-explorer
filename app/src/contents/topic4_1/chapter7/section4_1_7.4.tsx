@@ -58,7 +58,7 @@ export default function CompleteOrthonormalSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>正規直交な部分集合全体を包含関係で順序づけると、全順序部分集合の合併も正規直交である。ツォルンの補題（2-4 集合論 Theorem 6.2-1）より極大元があり、極大性は完全性を意味する。可分の場合は、稠密な列から順に1次従属なものを除くと、稠密な部分空間を張る1次独立な列が得られる。Proposition 7.3-1 で直交化すれば、Theorem 7.4-1 (2) より完全である。</p>
+                <p>正規直交な部分集合全体を包含関係で順序づけると、全順序部分集合の合併も正規直交である。ツォルンの補題（2-4 素朴集合論 の Theorem 6.2-1）より極大元があり、極大性は完全性を意味する。可分の場合は、稠密な列から順に1次従属なものを除くと、稠密な部分空間を張る1次独立な列が得られる。Proposition 7.3-1 で直交化すれば、Theorem 7.4-1 (2) より完全である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
@@ -109,7 +109,7 @@ export default function CompleteOrthonormalSystems() {
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>コンパクトな台をもつ連続関数は <InlineMath math="L^2(0,2\pi)" /> で稠密である（3-3 測度論 Theorem 4.5-2）。そのような関数は周期的な連続関数に拡張でき、Lemma 7.4-1 により三角多項式で一様に、したがって <InlineMath math="L^2" /> でも近似できる。よって <InlineMath math="(e_n)" /> の張る空間は稠密で、Theorem 7.4-1 より完全である。</p>
+                <p>コンパクトな台をもつ連続関数は <InlineMath math="L^2(0,2\pi)" /> で稠密である（3-3 測度論 の Theorem 4.5-2）。そのような関数は周期的な連続関数に拡張でき、Lemma 7.4-1 により三角多項式で一様に、したがって <InlineMath math="L^2" /> でも近似できる。よって <InlineMath math="(e_n)" /> の張る空間は稠密で、Theorem 7.4-1 より完全である。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

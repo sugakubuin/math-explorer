@@ -98,7 +98,7 @@ export default function ContinuousRandomVariables() {
             </ContentBox>
 
             <ContentBox type="example" title="Example 2.4-4 (正規化と標準正規分布の値)">
-                <p>ガウス積分 <InlineMath math="\displaystyle \int_{-\infty}^\infty e^{-t^2/2}\,dt = \sqrt{2\pi}" />（3-3 測度論 Example 5.4-1 で、極座標とフビニの定理を用いて計算した）に、置換 <InlineMath math="t = (x - \mu)/\sigma" /> を施すと</p>
+                <p>ガウス積分 <InlineMath math="\displaystyle \int_{-\infty}^\infty e^{-t^2/2}\,dt = \sqrt{2\pi}" />（3-3 測度論 の Example 5.4-1 で、極座標とフビニの定理を用いて計算した）に、置換 <InlineMath math="t = (x - \mu)/\sigma" /> を施すと</p>
                 <BlockMath math="\begin{aligned} &\int_{-\infty}^\infty \frac{1}{\sqrt{2\pi}\,\sigma}e^{-(x-\mu)^2/(2\sigma^2)}\,dx \\ &\quad = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-t^2/2}\,dt = 1 \end{aligned}" />
                 <p>となり、<InlineMath math="f" /> は密度である。<InlineMath math="\Phi" /> は初等関数で表せないので数値表で与えられ、<InlineMath math="\Phi(1) \approx 0.841" />、<InlineMath math="\Phi(1.96) \approx 0.975" /> である。<InlineMath math="\phi" /> は偶関数なので <InlineMath math="\Phi(-x) = 1 - \Phi(x)" /> であり、たとえば</p>
                 <BlockMath math="P(-1.96 \le Z \le 1.96) = 2\Phi(1.96) - 1 \approx 0.95" />
@@ -131,7 +131,7 @@ export default function ContinuousRandomVariables() {
 
             <ContentBox type="proof" title="Proof">
                 <p><InlineMath math="g'" /> は連続で 0 にならないので、<InlineMath math="g" /> は狭義単調であり、<InlineMath math="h" /> も <InlineMath math="C^1" /> 級で <InlineMath math="h'(y) = 1/g'(h(y))" /> である。<InlineMath math="X \notin I" /> となる零集合を除いて <InlineMath math="Y" /> は定義され、<InlineMath math="g" /> が連続なので <InlineMath math="Y" /> は確率変数である。</p>
-                <p>右辺の関数を <InlineMath math="q" /> とおき、確率測度 <InlineMath math="\displaystyle \nu(B) = \int_B q(y)\,dy" /> を考える。1 次元の変数変換公式（3-3 測度論 Theorem 5.5-2）を <InlineMath math="h : J \to I" /> に適用すると、ボレル集合 <InlineMath math="C \subset J" /> について</p>
+                <p>右辺の関数を <InlineMath math="q" /> とおき、確率測度 <InlineMath math="\displaystyle \nu(B) = \int_B q(y)\,dy" /> を考える。1 次元の変数変換公式（3-3 測度論 の Theorem 5.5-2）を <InlineMath math="h : J \to I" /> に適用すると、ボレル集合 <InlineMath math="C \subset J" /> について</p>
                 <BlockMath math="\int_{h(C)} f_X(x)\,dx = \int_C f_X(h(y))\,|h'(y)|\,dy" />
                 <p>が成り立つ。<InlineMath math="C = J" /> とすると <InlineMath math="\nu(\mathbb{R}) = P(X \in I) = 1" /> なので <InlineMath math="\nu" /> は確率測度である。<InlineMath math="C = J \cap (-\infty, y]" /> とすると、<InlineMath math="\{Y \le y\} = \{X \in h(C)\}" />（零集合を除く）なので</p>
                 <BlockMath math="P(Y \le y) = \int_{h(C)} f_X(x)\,dx = \nu((-\infty, y])" />
@@ -164,6 +164,11 @@ export default function ContinuousRandomVariables() {
             <ContentBox type="remark" title="離散型でも連続型でもない分布">
                 <p>カントール関数（3-3 測度論 §6.5）は連続で単調非減少、<InlineMath math="0" /> から <InlineMath math="1" /> まで増加するので、Theorem 2.2-3 により分布関数です。連続なので 1 点の確率はすべて 0 で、離散型ではありません。一方、その導関数はほとんどいたるところ 0 なので、密度をもつ連続型でもありません。このような分布を<b>特異分布</b>といいます。また、確率 <InlineMath math="1/2" /> で 0 をとり、確率 <InlineMath math="1/2" /> で <InlineMath math="\mathrm{Exp}(1)" /> に従う値をとる、といった混合分布もあります。ルベーグ分解定理（3-3 測度論 §7.4）によれば、どんな分布も離散部分・絶対連続部分・特異部分の和に分けられます。§3.1 の期待値を積分 <InlineMath math="\int X\,dP" /> で定義するのは、これらすべてを一つの枠組みで扱うためです。</p>
             </ContentBox>
+
+
+            <p className="leading-relaxed">
+                以上で「連続型確率変数と確率密度関数」の説明を終えます。最後に、この節の要点を振り返っておきます。次の §2.5 では「多次元確率変数と周辺分布」を扱います。
+            </p>
 
             <ContentBox type="note" title="§2.4 のまとめ">
                 <ul className="list-disc list-inside space-y-1">

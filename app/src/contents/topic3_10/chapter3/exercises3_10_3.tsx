@@ -43,7 +43,7 @@ export default function Exercises3_10_Chapter3() {
                         <p><InlineMath math="\theta = \sqrt[4]{2}" />（正の実数）とすると、<InlineMath math="x^4 - 2" /> の根は <InlineMath math="\pm\theta, \pm i\theta" /> である。よって分解体は</p>
                         <BlockMath math="K = \mathbb{Q}(\theta, -\theta, i\theta, -i\theta) = \mathbb{Q}(\theta, i)" />
                         <p>である（<InlineMath math="i = (i\theta)/\theta" />）。</p>
-                        <p className="mt-4"><InlineMath math="x^4 - 2" /> はアイゼンシュタインの判定法（3-9 環論 Theorem 8.4-1）で既約なので <InlineMath math="[\mathbb{Q}(\theta) : \mathbb{Q}] = 4" /> である。<InlineMath math="\mathbb{Q}(\theta) \subset \mathbb{R}" /> は <InlineMath math="i" /> を含まないので、<InlineMath math="x^2 + 1" /> は <InlineMath math="\mathbb{Q}(\theta)" /> 上既約で <InlineMath math="[K : \mathbb{Q}(\theta)] = 2" /> である。連鎖律（Theorem 1.1-1）より <InlineMath math="[K : \mathbb{Q}] = 8" /> である。</p>
+                        <p className="mt-4"><InlineMath math="x^4 - 2" /> はアイゼンシュタインの判定法（3-9 環論 の Theorem 8.4-1）で既約なので <InlineMath math="[\mathbb{Q}(\theta) : \mathbb{Q}] = 4" /> である。<InlineMath math="\mathbb{Q}(\theta) \subset \mathbb{R}" /> は <InlineMath math="i" /> を含まないので、<InlineMath math="x^2 + 1" /> は <InlineMath math="\mathbb{Q}(\theta)" /> 上既約で <InlineMath math="[K : \mathbb{Q}(\theta)] = 2" /> である。連鎖律（Theorem 1.1-1）より <InlineMath math="[K : \mathbb{Q}] = 8" /> である。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 

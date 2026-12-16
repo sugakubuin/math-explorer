@@ -110,7 +110,7 @@ export default function Exercises3_2_Chapter7() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="7" number={10}>
-                    <p><InlineMath math="p(z) = z^n + a_{n-1}z^{n-1} + \cdots + a_1 z + a_0" />（<InlineMath math="n \ge 1" />）とし、<InlineMath math="M = \max_k |a_k|" /> とする。<InlineMath math="p" /> のすべての根は <InlineMath math="|z| < 1 + M" /> を満たすことを示せ。</p>
+                    <p><InlineMath math="p(z) = z^n + a_{n-1}z^{n-1} + \cdots + a_1 z + a_0" />（<InlineMath math="n \ge 1" />）とし、<InlineMath math="\displaystyle M = \max_k |a_k|" /> とする。<InlineMath math="p" /> のすべての根は <InlineMath math="|z| < 1 + M" /> を満たすことを示せ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="M = 0" /> なら <InlineMath math="p(z) = z^n" /> であり、根は <InlineMath math="0" /> だけなので成り立つ。<InlineMath math="M > 0" /> とし、<InlineMath math="R = 1 + M > 1" /> とおく。<InlineMath math="g(z) = a_{n-1}z^{n-1} + \cdots + a_0" /> とすると、<InlineMath math="|z| = R" /> 上で</p>
                         <BlockMath math="\begin{aligned} |g(z)| &\le M(R^{n-1} + \cdots + R + 1) \\ &= M\frac{R^n - 1}{R - 1} < \frac{MR^n}{R - 1} = R^n = |z^n| \end{aligned}" />
@@ -123,7 +123,7 @@ export default function Exercises3_2_Chapter7() {
                 <ExerciseProblem chapterId="7" number={11}>
                     <p><InlineMath math="P" />、<InlineMath math="Q" /> を多項式とし、<InlineMath math="Q \neq 0" />、<InlineMath math="\deg Q \ge \deg P + 2" /> とする。有理関数 <InlineMath math="f = P/Q" /> の、<InlineMath math="\mathbb{C}" /> 内のすべての極における留数の和は <InlineMath math="0" /> であることを示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="f" /> の極は <InlineMath math="Q" /> の根の一部であり、有限個 <InlineMath math="c_1, \ldots, c_k" /> である。<InlineMath math="Q(z) = bz^q + \cdots" />（<InlineMath math="b \neq 0" />、<InlineMath math="q = \deg Q" />）、<InlineMath math="p = \deg P \le q - 2" /> とする。<InlineMath math="|z| \to \infty" /> のとき <InlineMath math="|z^q/Q(z)| \to 1/|b|" />、<InlineMath math="|P(z)/z^p|" /> は有界なので、ある <InlineMath math="K > 0" /> と <InlineMath math="R_0 > \max_j |c_j|" /> があって、<InlineMath math="|z| \ge R_0" /> で</p>
+                        <p><InlineMath math="f" /> の極は <InlineMath math="Q" /> の根の一部であり、有限個 <InlineMath math="c_1, \ldots, c_k" /> である。<InlineMath math="Q(z) = bz^q + \cdots" />（<InlineMath math="b \neq 0" />、<InlineMath math="q = \deg Q" />）、<InlineMath math="p = \deg P \le q - 2" /> とする。<InlineMath math="|z| \to \infty" /> のとき <InlineMath math="|z^q/Q(z)| \to 1/|b|" />、<InlineMath math="|P(z)/z^p|" /> は有界なので、ある <InlineMath math="K > 0" /> と <InlineMath math="\displaystyle R_0 > \max_j |c_j|" /> があって、<InlineMath math="|z| \ge R_0" /> で</p>
                         <BlockMath math="|f(z)| \le \frac{K}{|z|^{q-p}} \le \frac{K}{|z|^2}" />
                         <p className="mt-2">が成り立つ（<InlineMath math="|z| \ge R_0 \ge 1" /> とする）。</p>
                         <p className="mt-2"><InlineMath math="R \ge R_0" /> に対し、Corollary 7.2-1 より</p>

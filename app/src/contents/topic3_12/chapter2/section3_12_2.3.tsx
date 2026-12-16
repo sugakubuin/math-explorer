@@ -53,7 +53,7 @@ export default function AffineSpacesAndAffineMaps() {
             <ContentBox type="proof" title="Proof">
                 <p>別の基点 <InlineMath math="O'" /> を用いると、<InlineMath math="\overrightarrow{O'P_i} = \overrightarrow{O'O} + \overrightarrow{OP_i}" /> であるから</p>
                 <BlockMath math="O' + \sum_i \lambda_i\overrightarrow{O'P_i} = O' + \Bigl(\sum_i \lambda_i\Bigr)\overrightarrow{O'O} + \sum_i \lambda_i\overrightarrow{OP_i}" />
-                <p>で、<InlineMath math="\sum_i \lambda_i = 1" /> より右辺は <InlineMath math="O' + \overrightarrow{O'O} + \sum_i \lambda_i\overrightarrow{OP_i} = O + \sum_i \lambda_i\overrightarrow{OP_i}" /> に等しい。</p>
+                <p>で、<InlineMath math="\displaystyle \sum_i \lambda_i = 1" /> より右辺は <InlineMath math="\displaystyle O' + \overrightarrow{O'O} + \sum_i \lambda_i\overrightarrow{OP_i} = O + \sum_i \lambda_i\overrightarrow{OP_i}" /> に等しい。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
