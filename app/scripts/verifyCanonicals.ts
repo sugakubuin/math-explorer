@@ -79,8 +79,15 @@ function checkRedirects(locs: string[]) {
     }
 
     const splat = byFrom.get('/*');
-    if (!splat || splat[1] !== '/spa-shell.html' || splat[2] !== '200') {
-        fail('未生成ルートの rewrite が /* → /spa-shell.html 200 ではありません');
+    if (!splat || splat[1] !== '/spa-shell.html' || splat[2] !== '404') {
+        fail('未生成ルートの rewrite が /* → /spa-shell.html 404 ではありません');
+    }
+    // 実在するのにプリレンダーしない画面が、catch-all で 404 にならないこと
+    for (const required of ['/roadmap/1-1/flow', '/roadmap/1-1/definitions', '/roadmap/1-1/propositions/quiz']) {
+        const rule = byFrom.get(required);
+        if (!rule || rule[1] !== '/spa-shell.html' || rule[2] !== '200') {
+            fail(`${required} の rewrite（/spa-shell.html 200）が _redirects にありません`);
+        }
     }
 }
 

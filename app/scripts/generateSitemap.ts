@@ -79,8 +79,34 @@ function createSitemap(paths: string[]) {
 }
 
 /**
+ * プリレンダーしない、実在する画面の経路。SPA シェルを 200 で返す。
+ * ここに無い未生成の経路は、最後の catch-all で 404 にする（ソフト 404 を避けるため）。
+ *  - フロー: すべてのトピック
+ *  - トピックページ: 内容のないトピック（内容のあるトピックはプリレンダー済み）
+ *  - 定義・命題の一覧とクイズ: 内容のあるトピック
+ */
+function collectClientOnlyPaths(): string[] {
+    const paths: string[] = [];
+    for (const stage of roadmapData) {
+        for (const topic of stage.topics) {
+            const slug = topicSlug(topic.id);
+            paths.push(`/roadmap/${slug}/flow`);
+            if (!hasTopicContent(topic.id)) {
+                paths.push(`/roadmap/${slug}`);
+                continue;
+            }
+            for (const kind of ['definitions', 'propositions']) {
+                paths.push(`/roadmap/${slug}/${kind}`, `/roadmap/${slug}/${kind}/quiz`);
+            }
+        }
+    }
+    return paths;
+}
+
+/**
  * flat 出力（/about → about.html）を、末尾スラッシュなしの URL で 200 にする。
- * プリレンダーしていない経路は spa-shell.html（canonical なし）へ落とす。
+ * プリレンダーしない実在の画面は spa-shell.html（canonical なし）を 200 で返し、
+ * それ以外の経路は同じシェルを 404 で返す（画面側が「見つかりません」を表示する）。
  */
 function createRedirects(paths: string[]) {
     const lines = [
@@ -94,7 +120,10 @@ function createRedirects(paths: string[]) {
         }
         lines.push(`${pathname}  ${pathname}.html  200`);
     }
-    lines.push('/*  /spa-shell.html  200');
+    for (const pathname of collectClientOnlyPaths()) {
+        lines.push(`${pathname}  /spa-shell.html  200`);
+    }
+    lines.push('/*  /spa-shell.html  404');
     lines.push('');
     fs.writeFileSync(redirectsPath, lines.join('\n'));
     console.log(`Redirects written: ${redirectsPath}`);
