@@ -42,7 +42,7 @@ export default function PontryaginThomTheorem() {
             <ContentBox type="theorem" title="Theorem 6.4-2 (ホップの次数定理)">
                 <p><InlineMath math="M" /> を、<InlineMath math="n" /> 次元の、向き付けられた連結な閉多様体とするとき、写像度は、全単射を与える。</p>
                 <BlockMath math="\deg : [M, S^n] \to \mathbb{Z}" />
-                <p>特に、2つの滑らかな写像 <InlineMath math="f, g : M \to S^n" /> が、滑らかにホモトピックであることと、<InlineMath math="\deg f = \deg g" /> であることは、同値である（Theorem 5.2-4）。</p>
+                <p>特に、2つの滑らかな写像 <InlineMath math="f, g : M \to S^n" /> が、滑らかにホモトピックであることと、<InlineMath math="\deg f = \deg g" /> であることは、同値である（Theorem 5.2-2）。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">

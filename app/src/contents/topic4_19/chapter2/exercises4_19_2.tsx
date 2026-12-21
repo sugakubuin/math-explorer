@@ -15,13 +15,13 @@ export default function Exercises4_19_Chapter2() {
                 <ExerciseProblem chapterId="2" number={2}>
                     <p>離散時間の有界な停止時刻に関する任意抽出定理を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="X" /> が劣マルチンゲールで、停止時刻が <InlineMath math="\sigma \leq \tau \leq N" /> を満たすならば、<InlineMath math="E[X_\tau \mid \mathcal{F}_\sigma] \geq X_\sigma" /> である。マルチンゲールならば等号が成り立つ（Theorem 2.3-1）。</p>
+                        <p><InlineMath math="X" /> が劣マルチンゲールで、停止時刻が <InlineMath math="\sigma \leq \tau \leq N" /> を満たすならば、<InlineMath math="E[X_\tau \mid \mathcal{F}_\sigma] \geq X_\sigma" /> である。マルチンゲールならば等号が成り立つ（Theorem 2.2-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="2" number={3}>
                     <p>離散時間のマルチンゲールについて、一様可積分性と同値な条件を2つ述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="L^1" /> 収束すること、およびある可積分な確率変数 <InlineMath math="Z" /> により <InlineMath math="M_n = E[Z \mid \mathcal{F}_n]" /> と書けることである（Theorem 2.5-1）。</p>
+                        <p><InlineMath math="L^1" /> 収束すること、およびある可積分な確率変数 <InlineMath math="Z" /> により <InlineMath math="M_n = E[Z \mid \mathcal{F}_n]" /> と書けることである（Theorem 2.4-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
@@ -48,7 +48,7 @@ export default function Exercises4_19_Chapter2() {
                     <ExerciseSolution>
                         <p><InlineMath math="S_k^2" /> は非負の劣マルチンゲールである。ドゥーブの最大不等式より</p>
                         <BlockMath math="P(\max_{k \leq 100} S_k^2 \geq 400) \leq \frac{E[S_{100}^2]}{400}" />
-                        <p className="mt-2">で、右辺は <InlineMath math="100/400 = 0.25" /> である（Theorem 2.3-2）。</p>
+                        <p className="mt-2">で、右辺は <InlineMath math="100/400 = 0.25" /> である（Theorem 2.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="2" number={7}>
@@ -56,7 +56,7 @@ export default function Exercises4_19_Chapter2() {
                     <ExerciseSolution>
                         <p><InlineMath math="n" /> 回後の玉の総数は <InlineMath math="n + 2" /> で、赤玉は <InlineMath math="(n+2) X_n" /> 個である。次に赤を引く確率は <InlineMath math="X_n" /> だから</p>
                         <BlockMath math="E[X_{n+1} \mid \mathcal{F}_n] = \frac{(n+2) X_n + X_n}{n+3} = X_n" />
-                        <p className="mt-2">となる。非負のマルチンゲールなので、概収束する（Corollary 2.4-1）。</p>
+                        <p className="mt-2">となる。非負のマルチンゲールなので、概収束する（Corollary 2.3-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>
@@ -85,7 +85,7 @@ export default function Exercises4_19_Chapter2() {
                 <ExerciseProblem chapterId="2" number={10}>
                     <p><InlineMath math="M_0 = 0" /> で、増分が定数 <InlineMath math="c" /> 以下の大きさに抑えられたマルチンゲール <InlineMath math="M_n" /> を考える。確率 <InlineMath math="1" /> で、<InlineMath math="M_n" /> は有限な値に収束するか、下極限が <InlineMath math="-\infty" /> かつ上極限が <InlineMath math="\infty" /> となることを証明せよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="K > 0" /> とし、<InlineMath math="\tau" /> を <InlineMath math="M_n \leq -K" /> となる最初の時刻とする。停止した過程に <InlineMath math="K + c" /> を加えたものは非負のマルチンゲールだから収束する（Corollary 2.4-1）。したがって <InlineMath math="\tau = \infty" /> の上で <InlineMath math="M_n" /> は収束する。<InlineMath math="K" /> を整数にわたって動かすと、下に有界な道の上で <InlineMath math="M_n" /> は有限な値に収束する。<InlineMath math="-M" /> に同じ議論を使うと、上に有界な道の上でも収束する。よって収束しない道は、下にも上にも有界でなく、下極限は <InlineMath math="-\infty" />、上極限は <InlineMath math="\infty" /> である。</p>
+                        <p><InlineMath math="K > 0" /> とし、<InlineMath math="\tau" /> を <InlineMath math="M_n \leq -K" /> となる最初の時刻とする。停止した過程に <InlineMath math="K + c" /> を加えたものは非負のマルチンゲールだから収束する（Corollary 2.3-1）。したがって <InlineMath math="\tau = \infty" /> の上で <InlineMath math="M_n" /> は収束する。<InlineMath math="K" /> を整数にわたって動かすと、下に有界な道の上で <InlineMath math="M_n" /> は有限な値に収束する。<InlineMath math="-M" /> に同じ議論を使うと、上に有界な道の上でも収束する。よって収束しない道は、下にも上にも有界でなく、下極限は <InlineMath math="-\infty" />、上極限は <InlineMath math="\infty" /> である。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -5,7 +5,7 @@ import ContentBox from '../../../components/content/ContentBox';
 export default function ApplicationsOfDegree() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
-            <p className="leading-relaxed">写像度は、一見すると位相的な量ですが、解析学や代数学の古典的な定理を、驚くほど簡単に証明します。本節では、代数学の基本定理、毛玉の定理、ブラウワーの不動点定理を、写像度から導きます。最後に、写像度がホモトピー類を完全に分類するという、ホップの次数定理の主張を述べます。</p>
+            <p className="leading-relaxed">写像度は、一見すると位相的な量ですが、解析学や代数学の古典的な定理を、驚くほど簡単に証明します。本節では、代数学の基本定理を写像度から導き、対蹠写像の写像度を計算して、毛玉の定理やブラウワーの不動点定理との関係を確かめます。最後に、写像度がホモトピー類を完全に分類するという、ホップの次数定理の主張を述べます。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -46,9 +46,9 @@ export default function ApplicationsOfDegree() {
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">毛玉の定理と不動点定理</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">対蹠写像の写像度と毛玉の定理</h2>
 
-            <p className="leading-relaxed">球面から球面への写像で、恒等写像と対蹠写像の写像度が異なることから、偶数次元球面上のベクトル場が、必ず零点をもつことが従います。まず、対蹠写像の写像度を計算します。</p>
+            <p className="leading-relaxed">球面から球面への写像で、恒等写像と対蹠写像の写像度が異なることが、偶数次元球面上のベクトル場が必ず零点をもつことの鍵になります。まず、対蹠写像の写像度を、正則値の逆像の符号から計算します。</p>
 
             <ContentBox type="proposition" title="Proposition 5.2-1 (対蹠写像の写像度)">
                 <p>対蹠写像 <InlineMath math="a : S^n \to S^n" />、<InlineMath math="a(x) = -x" /> の写像度は、<InlineMath math="(-1)^{n+1}" /> である。</p>
@@ -67,44 +67,15 @@ export default function ApplicationsOfDegree() {
                 <p><InlineMath math="n = 1" /> のとき、対蹠写像は、<InlineMath math="z \mapsto -z" /> で、角度 <InlineMath math="\pi" /> の回転である。回転は、恒等写像に滑らかにホモトピックなので、写像度は <InlineMath math="1 = (-1)^{1+1}" /> である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">偶数次元球面では、<InlineMath math="(-1)^{n+1} = -1" /> で、恒等写像の写像度 <InlineMath math="1" /> と異なります。これを使って、毛玉の定理を示します。</p>
+            <p className="leading-relaxed">偶数次元球面では、<InlineMath math="(-1)^{n+1} = -1" /> で、恒等写像の写像度 <InlineMath math="1" /> と異なります。この事実が、偶数次元球面上の連続なベクトル場は必ず零点をもつという、毛玉の定理の核心です。毛玉の定理自体は、4-9 代数的トポロジー の Theorem 4.3-1 で、ホモロジーの写像度を使って証明しているので、ここでは繰り返しません。</p>
 
-            <ContentBox type="theorem" title="Theorem 5.2-2 (毛玉の定理)">
-                <p><InlineMath math="n" /> が偶数のとき、<InlineMath math="S^n" /> 上の連続なベクトル場は、必ず零点をもつ。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>零点をもたない連続なベクトル場 <InlineMath math="v" /> があるとする。<InlineMath math="\mu = \min |v| > 0" /> とおく。Theorem 2.4-1 により、<InlineMath math="\mathbb{R}^{n+1}" /> に値をもつ滑らかな写像 <InlineMath math="g : S^n \to \mathbb{R}^{n+1}" /> で、<InlineMath math="|g - v| < \mu / 2" /> を満たすものをとる。<InlineMath math="\tilde{v}(x) = g(x) - \langle g(x), x \rangle x" /> は、滑らかな接ベクトル場で、<InlineMath math="v(x) \perp x" /> より <InlineMath math="|\tilde{v} - v| = |P(g - v)| < \mu / 2" />（<InlineMath math="P" /> は <InlineMath math="x^{\perp}" /> への直交射影）となる。したがって <InlineMath math="\tilde{v}" /> も零点をもたない。<InlineMath math="\hat{v} = \tilde{v} / |\tilde{v}|" /> とおき、<InlineMath math="H(x, t) = \cos(\pi t)\, x + \sin(\pi t)\, \hat{v}(x)" /> を定める。<InlineMath math="\hat{v}(x) \perp x" /> より <InlineMath math="|H(x, t)| = 1" /> で、<InlineMath math="H" /> は、<InlineMath math="S^n \to S^n" /> の滑らかなホモトピー、<InlineMath math="H(\cdot, 0) = \mathrm{id}" />、<InlineMath math="H(\cdot, 1) = -\mathrm{id} = a" /> である。Theorem 5.1-1 より <InlineMath math="1 = \deg \mathrm{id} = \deg a = (-1)^{n+1} = -1" /> となり、矛盾する。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">奇数次元の球面では、状況が異なります。</p>
+            <p className="leading-relaxed">一方、奇数次元の球面では、状況が異なります。</p>
 
             <ContentBox type="example" title="Example 5.2-3 (奇数次元球面のベクトル場)">
-                <p><InlineMath math="n = 2m - 1" /> が奇数のとき、<InlineMath math="S^{2m-1} \subset \mathbb{C}^m" /> で、<InlineMath math="v(z) = iz" /> は、零点をもたない滑らかなベクトル場である（<InlineMath math="\langle iz, z \rangle_{\mathbb{R}} = 0" /> より接ベクトル）。この場合、<InlineMath math="(-1)^{n+1} = 1" /> で、矛盾は生じない。</p>
+                <p><InlineMath math="n = 2m - 1" /> が奇数のとき、<InlineMath math="S^{2m-1} \subset \mathbb{C}^m" /> で、<InlineMath math="v(z) = iz" /> は、零点をもたない滑らかなベクトル場である（<InlineMath math="\langle iz, z \rangle_{\mathbb{R}} = 0" /> より接ベクトル）。この場合、<InlineMath math="(-1)^{n+1} = 1" /> で、恒等写像と対蹠写像の写像度が一致するので、偶数次元の場合の議論は適用できない。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">写像度の別の応用として、ブラウワーの不動点定理があります。</p>
-
-            <ContentBox type="theorem" title="Theorem 5.2-3 (ブラウワーの不動点定理)">
-                <p>閉円板 <InlineMath math="D^n" /> から自分自身への連続写像は、不動点をもつ。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p>まず、<InlineMath math="f" /> を滑らかとして示す。不動点をもたないとする。各 <InlineMath math="x" /> について、<InlineMath math="x" /> から <InlineMath math="f(x)" /> を通る半直線が、<InlineMath math="S^{n-1}" /> と交わる、<InlineMath math="f(x)" /> の側の点を <InlineMath math="r(x)" /> とする。<InlineMath math="r(x)" /> は、二次方程式の根の公式から、<InlineMath math="x" /> について滑らかで、<InlineMath math="r|_{S^{n-1}} = \mathrm{id}" /> である。したがって、<InlineMath math="r : D^n \to S^{n-1}" /> は、滑らかな写像で、<InlineMath math="\mathrm{id}_{S^{n-1}}" /> を拡張する。これは、Example 5.1-4 に矛盾する。</p>
-                <p>連続な <InlineMath math="f" /> の場合は、<InlineMath math="F(x) = f(x / \max(1, |x|))" /> により <InlineMath math="\mathbb{R}^n" /> 全体の連続写像に拡張し、Theorem 2.4-1 により、滑らかな <InlineMath math="G : \mathbb{R}^n \to \mathbb{R}^n" /> で、<InlineMath math="|G - F| < \varepsilon" /> となるものをとる。<InlineMath math="g = G / (1 + \varepsilon)" /> は、<InlineMath math="D^n" /> から <InlineMath math="D^n" /> への滑らかな写像で、<InlineMath math="|g - f| < 2\varepsilon" /> を満たす。滑らかな場合から、<InlineMath math="g(x_\varepsilon) = x_\varepsilon" /> となる <InlineMath math="x_\varepsilon" /> が存在する。コンパクト性により、<InlineMath math="\varepsilon \to 0" /> の部分列で <InlineMath math="x_\varepsilon \to x_*" /> となり、<InlineMath math="|f(x_\varepsilon) - x_\varepsilon| < 2\varepsilon" /> から、<InlineMath math="f(x_*) = x_*" /> を得る。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">2次元の円板で、この定理を確かめます。</p>
-
-            <ContentBox type="example" title="Example 5.2-4 (2次元の例)">
-                <p><InlineMath math="D^2" /> の回転 <InlineMath math="f(z) = e^{i\theta} z" /> は、原点を不動点にもつ。<InlineMath math="f(z) = \dfrac{z + 1}{2}" /> は、<InlineMath math="z = 1" /> を不動点にもつ。どちらも、Theorem 5.2-3 の主張を満たしている。</p>
-            </ContentBox>
+            <p className="leading-relaxed">写像度の別の応用として、ブラウワーの不動点定理があります。これは、円板から境界の球面への恒等写像を拡張するレトラクションが存在しないこと（Example 5.1-4）に帰着します。定理の証明は、4-9 代数的トポロジー の Theorem 4.3-2 で与えているので、ここでは繰り返しません。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
@@ -112,7 +83,7 @@ export default function ApplicationsOfDegree() {
 
             <p className="leading-relaxed">写像度は、ホモトピー不変量ですが、球面への写像の場合には、ホモトピー類を完全に分類します。これが、ホップの次数定理です。ここでは主張を述べ、証明は、ポントリャーギン＝サームの構成を使って、§6.4 で与えます。</p>
 
-            <ContentBox type="theorem" title="Theorem 5.2-4 (ホップの次数定理)">
+            <ContentBox type="theorem" title="Theorem 5.2-2 (ホップの次数定理)">
                 <p><InlineMath math="M" /> を、<InlineMath math="n" /> 次元の、向き付けられた連結な閉多様体とし、<InlineMath math="f, g : M \to S^n" /> を、滑らかな写像とする。このとき、<InlineMath math="f" /> と <InlineMath math="g" /> が滑らかにホモトピックであることと、<InlineMath math="\deg f = \deg g" /> であることは、同値である。</p>
             </ContentBox>
 
@@ -125,14 +96,14 @@ export default function ApplicationsOfDegree() {
 
             <p className="leading-relaxed">次数定理を、トーラスに適用します。</p>
 
-            <ContentBox type="example" title="Example 5.2-5 (トーラスから球面への写像)">
+            <ContentBox type="example" title="Example 5.2-4 (トーラスから球面への写像)">
                 <p><InlineMath math="T^2 \to S^2" /> の、滑らかなホモトピー類は、写像度 <InlineMath math="d \in \mathbb{Z}" /> で分類される。たとえば、<InlineMath math="T^2 \to T^2 / (S^1 \vee S^1) \cong S^2" /> は、写像度 <InlineMath math="1" /> で（連続写像は、滑らかな写像に近似できる）、定値写像は <InlineMath math="0" /> である。</p>
             </ContentBox>
 
             <p className="leading-relaxed">最後に、応用の意味を確認します。</p>
 
             <ContentBox type="remark" title="写像度の応用と次数定理の意味">
-                <p>代数学の基本定理の、この証明は、複素関数論の議論（リウヴィルの定理や偏角の原理）を使わず、写像度だけで完結します。毛玉の定理の証明も、<InlineMath math="\mathrm{id}" /> と <InlineMath math="a" /> の写像度の違いという、1点に集約されます。ホップの次数定理は、「球面への写像のホモトピー類は、整数1つで決まる」ことを述べ、<InlineMath math="[M, S^n] \cong \mathbb{Z}" /> という、ホモトピー集合の計算を与えます。ただし、本節のホップの次数定理の証明は、§6.4 へ送りました。また、ブラウワーの不動点定理の連続の場合は、近似の議論を概略で述べています。</p>
+                <p>代数学の基本定理の、この証明は、複素関数論の議論（リウヴィルの定理や偏角の原理）を使わず、写像度だけで完結します。毛玉の定理も、<InlineMath math="\mathrm{id}" /> と <InlineMath math="a" /> の写像度の違いという、1点に集約されます（4-9 代数的トポロジー の Theorem 4.3-1）。ホップの次数定理は、「球面への写像のホモトピー類は、整数1つで決まる」ことを述べ、<InlineMath math="[M, S^n] \cong \mathbb{Z}" /> という、ホモトピー集合の計算を与えます。ただし、本節のホップの次数定理の証明は、§6.4 へ送りました。</p>
             </ContentBox>
 
             <p className="leading-relaxed">本節の内容をまとめます。</p>
@@ -140,8 +111,8 @@ export default function ApplicationsOfDegree() {
             <ContentBox type="note" title="§5.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
                     <li>多項式は、リーマン球面の自己写像で、写像度が次数 <InlineMath math="n" /> に等しい。零点がなければ写像度は <InlineMath math="0" /> になり、代数学の基本定理が従う。</li>
-                    <li>対蹠写像の写像度は <InlineMath math="(-1)^{n+1}" /> で、偶数次元球面では、恒等写像とホモトピックでない。これから毛玉の定理が従う。</li>
-                    <li>円板から球面への恒等写像の拡張が存在しないことから、ブラウワーの不動点定理が従う。ホップの次数定理は、球面への写像のホモトピー類が、写像度で決まることを述べる。</li>
+                    <li>対蹠写像の写像度は <InlineMath math="(-1)^{n+1}" /> で、偶数次元球面では、恒等写像とホモトピックでない。これが毛玉の定理（4-9 代数的トポロジー の Theorem 4.3-1）の核心である。</li>
+                    <li>円板から境界の球面への恒等写像の拡張が存在しないこと（Example 5.1-4）から、ブラウワーの不動点定理（4-9 代数的トポロジー の Theorem 4.3-2）が従う。ホップの次数定理は、球面への写像のホモトピー類が、写像度で決まることを述べる。</li>
                 </ul>
             </ContentBox>
         </section>

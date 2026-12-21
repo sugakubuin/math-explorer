@@ -12,6 +12,12 @@ import TopicIdCard from '../components/topic/TopicIdCard';
 import { clearFindTarget, peekFindTarget } from '../components/layout/searchTarget';
 import allContentBoxData from 'virtual:content-box-data';
 import { topicSlug, topicIdFromSlug } from '../site';
+import {
+    findNormalizedIndex,
+    matchesNormalizedTokens,
+    prepareSearchTokens,
+    splitSearchTokens,
+} from '../utils/searchMatch';
 // Dynamic Import Loading Strategy will handle routing components based on IDs.
 
 /** h2 の表示内容を、$...$ 付きの文字列に戻す。KaTeX の HTML を目次へコピーすると MathML 側の TeX がそのまま出ることがある。 */
@@ -51,6 +57,7 @@ type TermHit = {
     element: HTMLElement;
     textNode: Text | null;
     index: number;
+    length: number;
 };
 
 type HighlightRegistryLike = {
@@ -72,12 +79,12 @@ function clearTermHighlight() {
     });
 }
 
-function applyTermHighlight(hit: TermHit, length: number) {
+function applyTermHighlight(hit: TermHit) {
     clearTermHighlight();
     const api = highlightRegistry();
     if (hit.textNode && hit.index >= 0 && api) {
         try {
-            const end = Math.min(hit.textNode.length, hit.index + Math.max(length, 1));
+            const end = Math.min(hit.textNode.length, hit.index + Math.max(hit.length, 1));
             if (end > hit.index) {
                 const range = document.createRange();
                 range.setStart(hit.textNode, hit.index);
@@ -106,10 +113,23 @@ function visibleText(el: HTMLElement): string {
     return out;
 }
 
+function earliestTokenMatch(text: string, tokens: string[]): { index: number; length: number } | null {
+    let best: { index: number; length: number } | null = null;
+    for (const token of tokens) {
+        const index = findNormalizedIndex(text, token);
+        if (index === -1) continue;
+        if (!best || index < best.index) {
+            best = { index, length: token.length };
+        }
+    }
+    return best;
+}
+
 /** 本文中で用語が最初に現れる位置。数式（KaTeX）の中は対象にしない。 */
 function findTermHit(root: HTMLElement, term: string): TermHit | null {
-    const q = term.trim().toLowerCase();
-    if (!q) return null;
+    const tokens = splitSearchTokens(term);
+    const normalizedTokens = prepareSearchTokens(term);
+    if (tokens.length === 0 || normalizedTokens.length === 0) return null;
 
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let current = walker.nextNode();
@@ -118,25 +138,27 @@ function findTermHit(root: HTMLElement, term: string): TermHit | null {
         const parent = textNode.parentElement;
         if (parent && !parent.closest(TERM_SKIP)) {
             const text = textNode.textContent ?? '';
-            const index = text.toLowerCase().indexOf(q);
-            if (index !== -1) {
+            const match = earliestTokenMatch(text, tokens);
+            if (match) {
                 const element = (parent.closest('b, strong, h1, h2, h3, h4, p, li, td, th') as HTMLElement | null) ?? parent;
-                return { element, textNode, index };
+                if (matchesNormalizedTokens(visibleText(element), normalizedTokens)) {
+                    return { element, textNode, index: match.index, length: match.length };
+                }
             }
         }
         current = walker.nextNode();
     }
 
     const candidates = Array.from(root.querySelectorAll<HTMLElement>('b, strong, h1, h2, h3, h4, p, li'));
-    const matched = candidates.filter((el) => !el.closest(TERM_SKIP) && visibleText(el).toLowerCase().includes(q));
+    const matched = candidates.filter((el) => !el.closest(TERM_SKIP) && matchesNormalizedTokens(visibleText(el), normalizedTokens));
     const innermost = matched.find((el) => !matched.some((other) => other !== el && el.contains(other)));
     if (!innermost) return null;
-    return { element: innermost, textNode: null, index: -1 };
+    return { element: innermost, textNode: null, index: -1, length: tokens[0].length };
 }
 
-function termScrollTop(hit: TermHit, length: number): number | null {
+function termScrollTop(hit: TermHit): number | null {
     if (hit.textNode && hit.index >= 0) {
-        const end = Math.min(hit.textNode.length, hit.index + Math.max(length, 1));
+        const end = Math.min(hit.textNode.length, hit.index + Math.max(hit.length, 1));
         if (end > hit.index) {
             const range = document.createRange();
             range.setStart(hit.textNode, hit.index);
@@ -480,8 +502,8 @@ export default function SectionPage() {
             if (root.querySelector('.animate-spin')) return;
             const hit = locate();
             if (!hit) return;
-            applyTermHighlight(hit, findTerm.length);
-            const y = termScrollTop(hit, findTerm.length);
+            applyTermHighlight(hit);
+            const y = termScrollTop(hit);
             if (y === null) return;
             const target = Math.max(0, y - SCROLL_OFFSET);
             if (Math.abs(window.scrollY - target) > 24) {

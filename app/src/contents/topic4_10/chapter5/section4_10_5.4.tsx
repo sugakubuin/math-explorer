@@ -72,10 +72,10 @@ export default function PoincareHopfTheorem() {
             <p className="leading-relaxed">偶数次元の球面で、この系を使います。</p>
 
             <ContentBox type="example" title="Example 5.4-3 (偶数次元球面)">
-                <p><InlineMath math="n" /> が偶数のとき、<InlineMath math="\chi(S^n) = 1 + (-1)^n = 2 \ne 0" /> なので、<InlineMath math="S^n" /> は、零点をもたないベクトル場をもたない（Theorem 5.2-2 の別証明）。<InlineMath math="n" /> が奇数のとき、<InlineMath math="\chi(S^n) = 0" /> で、実際に、Example 5.2-3 の回転場が存在する。</p>
+                <p><InlineMath math="n" /> が偶数のとき、<InlineMath math="\chi(S^n) = 1 + (-1)^n = 2 \ne 0" /> なので、<InlineMath math="S^n" /> は、零点をもたないベクトル場をもたない（毛玉の定理の別証明。4-9 代数的トポロジー の Theorem 4.3-1 を参照）。<InlineMath math="n" /> が奇数のとき、<InlineMath math="\chi(S^n) = 0" /> で、実際に、Example 5.2-3 の回転場が存在する。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">逆も成り立ちます。証明には、ホップの次数定理（Theorem 5.2-4）を使います。</p>
+            <p className="leading-relaxed">逆も成り立ちます。証明には、ホップの次数定理（Theorem 5.2-2）を使います。</p>
 
             <ContentBox type="theorem" title="Theorem 5.4-2 (ホップの定理)">
                 <p><InlineMath math="M" /> を、<InlineMath math="n \ge 2" /> 次元の、向き付けられた連結な閉多様体とする。<InlineMath math="M" /> が、零点をもたない滑らかなベクトル場をもつことと、<InlineMath math="\chi(M) = 0" /> は、同値である。</p>
@@ -83,7 +83,7 @@ export default function PoincareHopfTheorem() {
 
             <ContentBox type="proof" title="Proof (概略)">
                 <p>必要性は、Corollary 5.4-1 による。十分性を示す。<InlineMath math="\chi(M) = 0" /> とし、非退化な零点だけをもつベクトル場 <InlineMath math="v" /> をとる（Lemma 4.4-1）。零点を <InlineMath math="p_1, \dots, p_m" /> とする。Lemma 5.1-1 の流れを使って、各 <InlineMath math="p_i" /> を、1つの座標球体 <InlineMath math="B" /> の中に集めるように、<InlineMath math="v" /> を、微分同相の族で引き戻して取り替える。<InlineMath math="v" /> は、<InlineMath math="B" /> の外には零点をもたず、<InlineMath math="B" /> 内の指数の総和は、Theorem 5.4-1 により <InlineMath math="\chi(M) = 0" /> である。したがって、Theorem 5.3-1 より、<InlineMath math="\deg(v / |v|\, |_{\partial B}) = 0" /> である。</p>
-                <p><InlineMath math="v / |v| : \partial B \to S^{n-1}" /> は、写像度 <InlineMath math="0" /> なので、Theorem 5.2-4 により、定値写像に滑らかにホモトピックである。したがって、<InlineMath math="B" /> 内で、境界の値を保ったまま、零点をもたないベクトル場に取り替えられる（ホモトピーを、<InlineMath math="B" /> の動径方向にそって使う）。</p>
+                <p><InlineMath math="v / |v| : \partial B \to S^{n-1}" /> は、写像度 <InlineMath math="0" /> なので、Theorem 5.2-2 により、定値写像に滑らかにホモトピックである。したがって、<InlineMath math="B" /> 内で、境界の値を保ったまま、零点をもたないベクトル場に取り替えられる（ホモトピーを、<InlineMath math="B" /> の動径方向にそって使う）。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>

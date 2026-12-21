@@ -129,7 +129,7 @@ export default function TopologicalClassification() {
             <p className="leading-relaxed">ここで、関連する話題を補足します。</p>
 
             <ContentBox type="remark" title="位相と複素構造の違い">
-                <p>種数 <InlineMath math="0" /> の面の複素構造は、リーマン球面のただ1つです。一方、種数 <InlineMath math="1" /> では格子の形 <InlineMath math="\tau = \omega_2/\omega_1" /> に応じて、互いに双正則でないトーラスが連続的に存在します。種数 <InlineMath math="g \ge 2" /> では、複素構造の自由度は複素 <InlineMath math="3g - 3" /> 次元であることをリーマンが見積もりました。この自由度を調べる理論がモジュライ理論です。</p>
+                <p>種数 <InlineMath math="0" /> の面の複素構造は、リーマン球面のただ1つです。一方、種数 <InlineMath math="1" /> では格子の形 <InlineMath math="\tau = \omega_2/\omega_1" /> に応じて、互いに双正則でないトーラスが連続的に存在します。種数 <InlineMath math="g \ge 2" /> では、複素構造の自由度は複素 <InlineMath math="3g - 3" /> 次元であることをリーマンが見積もりました。この自由度を調べる理論がモジュライ理論です。なお、Theorem 3.4-1 の完全な証明は、4-10 微分トポロジー の Theorem 7.1-1（モース理論による証明）で与えられます。</p>
             </ContentBox>
             <p className="leading-relaxed">最後に、本節の要点をまとめます。</p>
 

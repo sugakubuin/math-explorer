@@ -66,7 +66,7 @@ export default function Exercises4_19_Chapter6() {
                     <ExerciseSolution>
                         <p>任意の停止時刻 <InlineMath math="\tau \leq N" /> をとる。有界な停止時刻の任意抽出定理より</p>
                         <BlockMath math="Z_\tau \leq E[Z_N \mid \mathcal{F}_\tau]" />
-                        <p className="mt-2">である（Theorem 2.3-1）。期待値をとると <InlineMath math="E Z_\tau \leq E Z_N" /> となる。<InlineMath math="N" /> 自身も停止時刻だから、最大値は <InlineMath math="\tau = N" /> で達成される。</p>
+                        <p className="mt-2">である（Theorem 2.2-1）。期待値をとると <InlineMath math="E Z_\tau \leq E Z_N" /> となる。<InlineMath math="N" /> 自身も停止時刻だから、最大値は <InlineMath math="\tau = N" /> で達成される。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

@@ -107,7 +107,7 @@ export default function SolutionsOverFiniteFields() {
             <p className="leading-relaxed">主な項と、平方根の大きさの誤差という形は、大きな一般論の最初の例です。その歴史に触れておきます。</p>
 
             <ContentBox type="remark" title="ヴェイユ予想">
-                <p>有限体上の種数 <InlineMath math="g" /> の非特異射影曲線の点の個数は、<InlineMath math="q + 1" /> との差が <InlineMath math="2 g \sqrt{q}" /> 以下です（ハッセ・ヴェイユの限界）。高次元への一般化がヴェイユ予想で、ドリーニュによって解決されました。</p>
+                <p>有限体上の種数 <InlineMath math="g" /> の非特異射影曲線の点の個数は、<InlineMath math="q + 1" /> との差が <InlineMath math="2 g \sqrt{q}" /> 以下です（ハッセ・ヴェイユの限界）。高次元への一般化がヴェイユ予想で、ドリーニュによって解決されました。なお、二次ガウス和の値の決定と平方剰余の相互法則への応用は、4-16 整数論II の §2.3 で扱っています。</p>
             </ContentBox>
 
             <p className="leading-relaxed">この節では、解の個数の合同式と、指標の和による評価を学びました。次の節では、有限体の情報通信への応用を扱います。</p>

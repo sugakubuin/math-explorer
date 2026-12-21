@@ -17,9 +17,9 @@ export default function Exercises4_10_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={2}>
-                    <p>ホップの次数定理の主張を述べよ。（Theorem 5.2-4）</p>
+                    <p>ホップの次数定理の主張を述べよ。（Theorem 5.2-2）</p>
                     <ExerciseSolution>
-                        <p>連続写像 <InlineMath math="f, g : S^n \to S^n" /> は、<InlineMath math="\deg f = \deg g" /> のときに限り、ホモトピックである（Theorem 5.2-4）。</p>
+                        <p>連続写像 <InlineMath math="f, g : S^n \to S^n" /> は、<InlineMath math="\deg f = \deg g" /> のときに限り、ホモトピックである（Theorem 5.2-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
 
@@ -64,7 +64,7 @@ export default function Exercises4_10_Chapter5() {
                 <ExerciseProblem chapterId="5" number={7}>
                     <p>偶数次元球面 <InlineMath math="S^{2k}" /> 上には、零点をもたない連続なベクトル場が存在しないことを、ポアンカレ＝ホップの定理から導け。また、<InlineMath math="S^{2k+1}" /> 上には、零点をもたないベクトル場が存在することを、具体的に示せ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="\chi(S^{2k}) = 2 \ne 0" /> である。零点をもたない滑らかなベクトル場があれば、零点の指数の総和は空和 <InlineMath math="0" /> となり、ポアンカレ＝ホップの定理（Theorem 5.4-1）に反する。連続なベクトル場は、滑らかなもので近似できるので、同様に存在しない（Corollary 5.4-1、Theorem 5.2-2）。</p>
+                        <p><InlineMath math="\chi(S^{2k}) = 2 \ne 0" /> である。零点をもたない滑らかなベクトル場があれば、零点の指数の総和は空和 <InlineMath math="0" /> となり、ポアンカレ＝ホップの定理（Theorem 5.4-1）に反する。連続なベクトル場は、滑らかなもので近似できるので、同様に存在しない（Corollary 2.5-1、Corollary 5.4-1）。</p>
                         <p><InlineMath math="S^{2k+1} \subset \mathbb{R}^{2k+2}" /> 上では、<InlineMath math="v(x) = (-x_2, x_1, -x_4, x_3, \dots, -x_{2k+2}, x_{2k+1})" /> を考える。<InlineMath math="\langle v(x), x \rangle = 0" /> なので接ベクトルで、<InlineMath math="|v(x)| = |x| = 1" /> より零点をもたない。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
@@ -84,7 +84,7 @@ export default function Exercises4_10_Chapter5() {
                 </ExerciseProblem>
 
                 <ExerciseProblem chapterId="5" number={9}>
-                    <p>円板 <InlineMath math="D^{n+1}" /> から、境界 <InlineMath math="S^n" /> への、滑らかなレトラクション（<InlineMath math="r|_{S^n} = \mathrm{id}" />）は存在しないことを証明せよ。（Theorem 5.2-3）</p>
+                    <p>円板 <InlineMath math="D^{n+1}" /> から、境界 <InlineMath math="S^n" /> への、滑らかなレトラクション（<InlineMath math="r|_{S^n} = \mathrm{id}" />）は存在しないことを証明せよ。（Example 5.1-4）</p>
                     <ExerciseSolution>
                         <p>そのような <InlineMath math="r" /> が存在したとする。<InlineMath math="h_t : S^n \to S^n" /> を、<InlineMath math="h_t(x) = r(tx)" />（<InlineMath math="0 \le t \le 1" />）で定める。これは、<InlineMath math="r" /> が滑らかで、<InlineMath math="tx \in D^{n+1}" /> なので、滑らかなホモトピーである。</p>
                         <p><InlineMath math="h_1 = r|_{S^n} = \mathrm{id}" />、<InlineMath math="h_0 \equiv r(0)" /> は定値写像である。定値写像は、定値と異なる点が正則値（逆像が空集合）で、写像度は <InlineMath math="0" /> である。恒等写像の写像度は <InlineMath math="1" /> である（各点の逆像が1点で、微分が恒等）。</p>

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, X, ChevronRight, ChevronsRight, Filter } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -7,9 +7,14 @@ import { searchIndex } from '../../data/searchIndex';
 import MathText from '../math/MathText';
 import { stashFindTarget } from './searchTarget';
 import { topicSlug, topicIdFromSlug } from '../../site';
+import {
+    findNormalizedMatchRanges,
+    matchesNormalizedTokens,
+    prepareSearchTokens,
+    splitSearchTokens,
+} from '../../utils/searchMatch';
 
-const getTopicBadgeColor = (topicId: string): string => {
-    const stageId = getStageByTopicId(topicId)?.id;
+const getStageBadgeColor = (stageId: string): string => {
     switch (stageId) {
         case 'stage-1': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300';
         case 'stage-2': return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300';
@@ -21,7 +26,24 @@ const getTopicBadgeColor = (topicId: string): string => {
     }
 };
 
+const getTopicBadgeColor = (topicId: string): string => {
+    return getStageBadgeColor(getStageByTopicId(topicId)?.id ?? '');
+};
+
+const getStageDotColor = (stageId: string): string => {
+    switch (stageId) {
+        case 'stage-1': return 'bg-blue-500';
+        case 'stage-2': return 'bg-emerald-500';
+        case 'stage-3': return 'bg-amber-500';
+        case 'stage-4': return 'bg-violet-500';
+        case 'stage-5': return 'bg-rose-500';
+        case 'stage-applied': return 'bg-indigo-500';
+        default: return 'bg-slate-400';
+    }
+};
+
 interface SearchResult {
+    stageId: string;
     topicId: string;
     topicTitle: string;
     chapterId: string;
@@ -33,6 +55,8 @@ interface SearchResult {
     matchTags?: string[];
 }
 
+const STAGE_IDS = new Set(roadmapData.map((stage) => stage.id));
+
 /** roadmapData を平坦化して全セクション一覧を作る（初回のみ） */
 function buildIndex(): Omit<SearchResult, 'matchField'>[] {
     const entries: Omit<SearchResult, 'matchField'>[] = [];
@@ -42,6 +66,7 @@ function buildIndex(): Omit<SearchResult, 'matchField'>[] {
                 for (const section of chapter.sections) {
                     const key = `${topic.id}|${chapter.id}|${section.id}`;
                     entries.push({
+                        stageId: stage.id,
                         topicId: topic.id,
                         topicTitle: topic.title,
                         chapterId: chapter.id,
@@ -72,7 +97,7 @@ export default function SearchBar({
     onResultSelect?: () => void;
 }) {
     const [isOpen, setIsOpen] = useState(false);
-    const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
+    const [selectedFilter, setSelectedFilter] = useState<string>('all');
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -82,55 +107,72 @@ export default function SearchBar({
     const index = useMemo(() => buildIndex(), []);
 
     const results = useMemo<SearchResult[]>(() => {
-        const q = query.trim().toLowerCase();
-        if (q.length === 0) return [];
+        const tokens = prepareSearchTokens(query);
+        if (tokens.length === 0) return [];
 
         const matched: SearchResult[] = [];
         for (const entry of index) {
             if (matched.length >= MAX_RESULTS) break;
 
-            // 分野フィルター (Topic)
-            if (selectedTopicId !== 'all' && entry.topicId !== selectedTopicId) {
-                continue;
+            // 分野フィルター (Stage / Topic)
+            if (selectedFilter !== 'all') {
+                if (STAGE_IDS.has(selectedFilter)) {
+                    if (entry.stageId !== selectedFilter) continue;
+                } else if (entry.topicId !== selectedFilter) {
+                    continue;
+                }
             }
 
             const tags = (entry as any).tags as string[] || [];
-            const matchedTags = tags.filter(t => t.toLowerCase().includes(q));
+            const matchedTags = tags.filter(t => matchesNormalizedTokens(t, tokens));
 
-            if (entry.sectionTitle.toLowerCase().includes(q)) {
+            if (matchesNormalizedTokens(entry.sectionTitle, tokens)) {
                 matched.push({ ...entry, matchField: 'title' });
             } else if (matchedTags.length > 0) {
                 matched.push({ ...entry, matchField: 'tag', matchTags: matchedTags });
-            } else if (entry.sectionDescription.toLowerCase().includes(q)) {
+            } else if (matchesNormalizedTokens(entry.sectionDescription, tokens)) {
                 matched.push({ ...entry, matchField: 'description' });
-            } else if (entry.chapterTitle.toLowerCase().includes(q)) {
+            } else if (matchesNormalizedTokens(entry.chapterTitle, tokens)) {
                 matched.push({ ...entry, matchField: 'title' });
-            } else if (entry.topicTitle.toLowerCase().includes(q)) {
+            } else if (matchesNormalizedTokens(entry.topicTitle, tokens)) {
                 matched.push({ ...entry, matchField: 'title' });
             }
         }
         return matched;
-    }, [query, index, selectedTopicId]);
+    }, [query, index, selectedFilter]);
 
     const currentTopicId = useMemo(() => {
         const match = location.pathname.match(/\/roadmap\/([^/]+)/);
         return match ? topicIdFromSlug(match[1]) ?? null : null;
     }, [location.pathname]);
 
-    const topics = useMemo(() => {
-        const all = roadmapData.flatMap(s => s.topics.map(t => ({ id: t.id, title: t.title })));
-        if (!currentTopicId) return all;
-
-        const current = all.filter(t => t.id === currentTopicId);
-        const others = all.filter(t => t.id !== currentTopicId);
-        return [...current, ...others];
+    const currentStageId = useMemo(() => {
+        return currentTopicId ? getStageByTopicId(currentTopicId)?.id ?? null : null;
     }, [currentTopicId]);
 
+    const stages = useMemo(() => {
+        const grouped = roadmapData.map((stage) => {
+            const topics = stage.topics.map((topic) => ({ id: topic.id, title: topic.title }));
+            if (!currentTopicId) return { id: stage.id, title: stage.title, topics };
+
+            const current = topics.filter((topic) => topic.id === currentTopicId);
+            const others = topics.filter((topic) => topic.id !== currentTopicId);
+            return { id: stage.id, title: stage.title, topics: [...current, ...others] };
+        });
+
+        if (!currentStageId) return grouped;
+        const current = grouped.filter((stage) => stage.id === currentStageId);
+        const others = grouped.filter((stage) => stage.id !== currentStageId);
+        return [...current, ...others];
+    }, [currentTopicId, currentStageId]);
+
     const placeholder = useMemo(() => {
-        if (selectedTopicId === 'all') return 'セクションを検索…';
-        const topic = topics.find(t => t.id === selectedTopicId);
+        if (selectedFilter === 'all') return 'セクションを検索…';
+        const stage = roadmapData.find((item) => item.id === selectedFilter);
+        if (stage) return `${stage.title} から検索…`;
+        const topic = roadmapData.flatMap((item) => item.topics).find((item) => item.id === selectedFilter);
         return topic ? `${topic.id} ${topic.title} から検索…` : 'セクションを検索…';
-    }, [selectedTopicId, topics]);
+    }, [selectedFilter]);
 
     const open = useCallback(() => {
         setIsOpen(true);
@@ -197,17 +239,28 @@ export default function SearchBar({
 
     /** クエリ文字列にマッチした箇所をハイライト */
     const highlight = (text: string) => {
-        const q = query.trim();
-        if (!q) return text;
-        const idx = text.toLowerCase().indexOf(q.toLowerCase());
-        if (idx === -1) return text;
-        return (
-            <>
-                {text.slice(0, idx)}
-                <span className="text-primary font-semibold">{text.slice(idx, idx + q.length)}</span>
-                {text.slice(idx + q.length)}
-            </>
-        );
+        const tokens = splitSearchTokens(query);
+        if (tokens.length === 0) return text;
+        const ranges = findNormalizedMatchRanges(text, tokens);
+        if (ranges.length === 0) return text;
+
+        const parts: ReactNode[] = [];
+        let cursor = 0;
+        ranges.forEach((range, i) => {
+            if (range.start > cursor) {
+                parts.push(text.slice(cursor, range.start));
+            }
+            parts.push(
+                <span key={i} className="text-primary font-semibold">
+                    {text.slice(range.start, range.end)}
+                </span>,
+            );
+            cursor = range.end;
+        });
+        if (cursor < text.length) {
+            parts.push(text.slice(cursor));
+        }
+        return <>{parts}</>;
     };
 
     /* ── モバイル版 ── */
@@ -223,7 +276,7 @@ export default function SearchBar({
                         value={query}
                         onChange={(e) => onQueryChange(e.target.value)}
                         placeholder={placeholder}
-                        className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none"
+                        className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none"
                     />
                     {query.length > 0 && (
                         <button
@@ -249,47 +302,72 @@ export default function SearchBar({
                     </button>
                 </div>
 
-                {/* Topic Filters (Mobile) */}
+                {/* Stage / Topic Filters (Mobile) */}
                 <AnimatePresence>
                     {isFilterOpen && (
                         <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="mt-2 flex flex-col gap-1 max-h-[200px] overflow-y-auto no-scrollbar border-t border-slate-100 dark:border-slate-800 pt-2"
+                            className="mt-2 flex flex-col gap-1 max-h-[280px] overflow-y-auto no-scrollbar border-t border-slate-100 dark:border-slate-800 pt-2"
                         >
                             <button
+                                type="button"
                                 onClick={() => {
-                                    setSelectedTopicId('all');
+                                    setSelectedFilter('all');
                                     setIsFilterOpen(false);
                                 }}
-                                className={`px-4 py-2 text-left text-[11px] font-bold transition-all ${selectedTopicId === 'all'
+                                className={`px-4 py-2 text-left text-[11px] font-bold transition-all ${selectedFilter === 'all'
                                         ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                                         : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                                     }`}
                             >
                                 すべての分野
                             </button>
-                            {topics.map((topic) => (
-                                <button
-                                    key={topic.id}
-                                    onClick={() => {
-                                        setSelectedTopicId(topic.id);
-                                        setIsFilterOpen(false);
-                                    }}
-                                    className={`px-4 py-2 text-left text-[11px] font-medium transition-all flex items-center justify-between ${selectedTopicId === topic.id
-                                            ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
-                                        }`}
-                                >
-                                    <span className="truncate flex items-center gap-1.5">
-                                        <span className={`font-mono font-bold px-1 py-0.5 rounded text-[9px] flex-shrink-0 ${getTopicBadgeColor(topic.id)}`}>{topic.id}</span>
-                                        <MathText text={topic.title} />
-                                    </span>
-                                    {topic.id === currentTopicId && (
-                                        <span className="ml-2 text-[9px] bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded leading-none">現在地</span>
-                                    )}
-                                </button>
+                            {stages.map((stage) => (
+                                <div key={stage.id} className="flex flex-col gap-0.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedFilter(stage.id);
+                                            setIsFilterOpen(false);
+                                        }}
+                                        className={`px-4 py-2 text-left text-[11px] font-bold transition-all flex items-center justify-between ${selectedFilter === stage.id
+                                                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                                                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                            }`}
+                                    >
+                                        <span className="truncate flex items-center gap-1.5">
+                                            <span className={`inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 ${getStageDotColor(stage.id)}`} />
+                                            <MathText text={stage.title} />
+                                        </span>
+                                        {stage.id === currentStageId && (
+                                            <span className="ml-2 text-[9px] bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded leading-none">現在地</span>
+                                        )}
+                                    </button>
+                                    {stage.topics.map((topic) => (
+                                        <button
+                                            type="button"
+                                            key={topic.id}
+                                            onClick={() => {
+                                                setSelectedFilter(topic.id);
+                                                setIsFilterOpen(false);
+                                            }}
+                                            className={`pl-7 pr-4 py-2 text-left text-[11px] font-medium transition-all flex items-center justify-between ${selectedFilter === topic.id
+                                                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                                                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                                }`}
+                                        >
+                                            <span className="truncate flex items-center gap-1.5">
+                                                <span className={`font-mono font-bold px-1 py-0.5 rounded text-[9px] flex-shrink-0 ${getTopicBadgeColor(topic.id)}`}>{topic.id}</span>
+                                                <MathText text={topic.title} />
+                                            </span>
+                                            {topic.id === currentTopicId && (
+                                                <span className="ml-2 text-[9px] bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded leading-none">現在地</span>
+                                            )}
+                                        </button>
+                                    ))}
+                                </div>
                             ))}
                         </motion.div>
                     )}
@@ -381,7 +459,7 @@ export default function SearchBar({
                                         text-slate-700 dark:text-slate-200
                                         placeholder:text-slate-400
                                         focus:outline-none focus:ring-2 focus:ring-primary/40
-                                    text-sm transition-colors ${query ? 'pr-24' : 'pr-16'}`}
+                                    text-base transition-colors ${query ? 'pr-24' : 'pr-16'}`}
                                 />
                                 {query.length > 0 && (
                                     <button
@@ -398,7 +476,7 @@ export default function SearchBar({
                                 <button
                                     type="button"
                                     onClick={() => setIsFilterOpen(!isFilterOpen)}
-                                    className={`absolute right-8 top-1/2 -translate-y-1/2 p-1 rounded-md transition-all ${selectedTopicId !== 'all' || isFilterOpen
+                                    className={`absolute right-8 top-1/2 -translate-y-1/2 p-1 rounded-md transition-all ${selectedFilter !== 'all' || isFilterOpen
                                             ? 'text-primary'
                                             : 'text-slate-400 hover:text-slate-600'
                                         }`}
@@ -425,40 +503,64 @@ export default function SearchBar({
                                         initial={{ opacity: 0, height: 0 }}
                                         animate={{ opacity: 1, height: 'auto' }}
                                         exit={{ opacity: 0, height: 0 }}
-                                        className="absolute right-0 top-full mt-2 w-[400px] bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-[110] overflow-hidden flex flex-col"
+                                        className="absolute right-0 top-full mt-2 w-[440px] bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-[110] overflow-hidden flex flex-col"
                                     >
                                         <div className="flex border-b border-slate-100 dark:border-slate-800">
                                             {isFilterOpen && (
-                                                <div className="w-[160px] flex-shrink-0 border-r border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 max-h-[300px] overflow-y-auto no-scrollbar">
-                                                    <div className="p-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">トピック</div>
+                                                <div className="w-[200px] flex-shrink-0 border-r border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 max-h-[300px] overflow-y-auto no-scrollbar">
+                                                    <div className="p-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">分野</div>
                                                     <button
-                                                        onClick={() => setSelectedTopicId('all')}
-                                                        className={`w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedTopicId === 'all'
+                                                        type="button"
+                                                        onClick={() => setSelectedFilter('all')}
+                                                        className={`w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === 'all'
                                                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
                                                                 : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                                                             }`}
                                                     >
                                                         すべて
                                                     </button>
-                                                    {topics.map((topic) => (
-                                                        <button
-                                                            key={topic.id}
-                                                            onClick={() => {
-                                                                setSelectedTopicId(topic.id);
-                                                            }}
-                                                            className={`w-full text-left px-3 py-2 text-[11px] font-medium transition-all group ${selectedTopicId === topic.id
-                                                                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
-                                                                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
-                                                                }`}
-                                                        >
-                                                            <div className="truncate flex items-center gap-1.5">
-                                                            <span className={`font-mono font-bold px-1 py-0.5 rounded text-[9px] flex-shrink-0 ${getTopicBadgeColor(topic.id)}`}>{topic.id}</span>
-                                                            <span className="truncate"><MathText text={topic.title} /></span>
+                                                    {stages.map((stage) => (
+                                                        <div key={stage.id}>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setSelectedFilter(stage.id)}
+                                                                className={`w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === stage.id
+                                                                        ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
+                                                                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                                                                    }`}
+                                                            >
+                                                                <div className="truncate flex items-center gap-1.5">
+                                                                    <span className={`font-bold px-1 py-0.5 rounded text-[9px] flex-shrink-0 ${getStageBadgeColor(stage.id)}`}>
+                                                                        {stage.id === 'stage-applied' ? '応用' : stage.id.replace('stage-', 'S')}
+                                                                    </span>
+                                                                    <span className="truncate"><MathText text={stage.title} /></span>
+                                                                </div>
+                                                                {stage.id === currentStageId && (
+                                                                    <div className="text-[9px] text-amber-600 dark:text-amber-400 mt-0.5 font-bold">現在地</div>
+                                                                )}
+                                                            </button>
+                                                            {stage.topics.map((topic) => (
+                                                                <button
+                                                                    type="button"
+                                                                    key={topic.id}
+                                                                    onClick={() => {
+                                                                        setSelectedFilter(topic.id);
+                                                                    }}
+                                                                    className={`w-full text-left pl-5 pr-3 py-1.5 text-[11px] font-medium transition-all group ${selectedFilter === topic.id
+                                                                            ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
+                                                                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                                                                        }`}
+                                                                >
+                                                                    <div className="truncate flex items-center gap-1.5">
+                                                                        <span className={`font-mono font-bold px-1 py-0.5 rounded text-[9px] flex-shrink-0 ${getTopicBadgeColor(topic.id)}`}>{topic.id}</span>
+                                                                        <span className="truncate"><MathText text={topic.title} /></span>
+                                                                    </div>
+                                                                    {topic.id === currentTopicId && (
+                                                                        <div className="text-[9px] text-amber-600 dark:text-amber-400 mt-0.5 font-bold">現在地</div>
+                                                                    )}
+                                                                </button>
+                                                            ))}
                                                         </div>
-                                                            {topic.id === currentTopicId && (
-                                                                <div className="text-[9px] text-amber-600 dark:text-amber-400 mt-0.5 font-bold">現在地</div>
-                                                            )}
-                                                        </button>
                                                     ))}
                                                 </div>
                                             )}
@@ -506,7 +608,7 @@ export default function SearchBar({
                                                 ) : (
                                                     <div className="p-8 text-center text-slate-400 text-[11px]">
                                                         {isFilterOpen
-                                                            ? 'トピックを選択してください'
+                                                            ? 'Stage またはトピックを選択してください'
                                                             : 'キーワードを入力してください'}
                                                     </div>
                                                 )}

@@ -9,7 +9,7 @@ export default function Exercises4_19_Chapter5() {
                 <ExerciseProblem chapterId="5" number={1}>
                     <p>強度 <InlineMath math="\lambda" /> のポアソン過程の定義を述べよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="N_0 = 0" /> の計数過程で、独立な増分をもち、<InlineMath math="s < t" /> の増分が平均 <InlineMath math="\lambda(t-s)" /> のポアソン分布に従うものである（Definition 5.4-1）。</p>
+                        <p><InlineMath math="N_0 = 0" /> の計数過程で、独立な増分をもち、<InlineMath math="s < t" /> の増分が平均 <InlineMath math="\lambda(t-s)" /> のポアソン分布に従うものである（4-17 マルコフ連鎖論 の Definition 6.1-1）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
                 <ExerciseProblem chapterId="5" number={2}>
@@ -55,7 +55,7 @@ export default function Exercises4_19_Chapter5() {
                 <ExerciseProblem chapterId="5" number={7}>
                     <p>強度 <InlineMath math="2" /> で、跳びが <InlineMath math="\pm 1" /> を確率 <InlineMath math="1/2" /> ずつでとる複合ポアソン過程 <InlineMath math="Y" /> について、<InlineMath math="Y_3" /> の分散と特性関数を求めよ。</p>
                     <ExerciseSolution>
-                        <p><InlineMath math="E J^2 = 1" /> だから、分散は <InlineMath math="\lambda t E J^2 = 6" /> である。<InlineMath math="E e^{i \xi J} = \cos \xi" /> より、特性関数は <InlineMath math="\exp(6 (\cos \xi - 1))" /> である（Theorem 5.5-1）。</p>
+                        <p><InlineMath math="E J^2 = 1" /> だから、分散は <InlineMath math="\lambda t E J^2 = 6" /> である。<InlineMath math="E e^{i \xi J} = \cos \xi" /> より、特性関数は <InlineMath math="\exp(6 (\cos \xi - 1))" /> である（Theorem 5.4-2）。</p>
                     </ExerciseSolution>
                 </ExerciseProblem>
             </ExerciseCategory>

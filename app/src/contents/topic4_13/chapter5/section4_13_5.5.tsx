@@ -185,7 +185,7 @@ export default function RiemannRoch() {
             <p className="leading-relaxed">リーマン＝ロッホの定理は、関数の存在を保証する定理として、曲線の理論の中心にあります。ここで使った微分と、微分積分の微分形式との関係に触れておきます。</p>
 
             <ContentBox type="remark" title="微分形式との関係">
-                <p>ヴェイユ微分は、有理微分形式 <InlineMath math="f dx" /> の留数の和を一般化したものとして知られています。</p>
+                <p>ヴェイユ微分は、有理微分形式 <InlineMath math="f dx" /> の留数の和を一般化したものとして知られています。なお、コンパクトリーマン面の場合のリーマン＝ロッホの定理は、4-2 複素解析II の第9章で扱っています。</p>
             </ContentBox>
 
             <p className="leading-relaxed">この章では、曲線の点と関数の関係を、位数、交点数、除数を通して調べました。次の章では再び一般の次元に戻り、多様体の大域的な性質を扱います。</p>

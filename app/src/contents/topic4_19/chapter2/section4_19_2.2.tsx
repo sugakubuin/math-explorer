@@ -1,130 +1,120 @@
-import { InlineMath } from 'react-katex';
+import { BlockMath, InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import ContentBox from '../../../components/content/ContentBox';
-import Figure from '../../../components/content/Figure';
-import { Fig4195 } from '../figures/Figures';
 
-export default function StoppingTimes() {
+export default function OptionalSampling() {
     return (
         <section className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200">
 
-            <p className="leading-relaxed">賭けをいつやめるかは、自由に決めてよい要素です。ただし、将来の結果を見てから「やめた」ことにするのは許されません。この当然の制約を式にしたものが、§1.4で定義した停止時刻です。</p>
+            <p className="leading-relaxed">公平な賭けを、都合のよい時刻でやめれば得ができるでしょうか。やめる時刻が停止時刻で、しかも有界ならば、答えは否定的です。停止時刻での所持金の平均は、出発点の値のままです。</p>
 
-            <p className="leading-relaxed">この節では、停止時刻どうしを組み合わせても停止時刻になること、連続時間の道が集合に到達する時刻の扱い、そして停止した過程の性質を調べます。これらは、次の節の任意抽出定理を述べるための準備です。</p>
-
-            <hr className="my-8 border-slate-200 dark:border-slate-700" />
-
-            <h2 className="text-2xl font-bold mt-8 mb-6">停止時刻の性質</h2>
-
-            <p className="leading-relaxed">離散時間では、<InlineMath math="\{ \tau \leq n \} \in \mathcal{F}_n" /> は <InlineMath math="\{ \tau = n \} \in \mathcal{F}_n" /> がすべての <InlineMath math="n" /> で成り立つことと同じです。</p>
-
-            <ContentBox type="proposition" title="Proposition 2.2-1 (停止時刻の基本性質)">
-                <p><InlineMath math="\sigma, \tau" /> を停止時刻とする。<InlineMath math="\min(\sigma, \tau)" /> と <InlineMath math="\max(\sigma, \tau)" /> は停止時刻であり、<InlineMath math="\mathcal{F}_\tau" /> はシグマ加法族である。<InlineMath math="\sigma \leq \tau" /> ならば <InlineMath math="\mathcal{F}_\sigma \subset \mathcal{F}_\tau" /> が成り立つ。</p>
-            </ContentBox>
-
-            <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\{ \min(\sigma, \tau) \leq t \}" /> は <InlineMath math="\{ \sigma \leq t \} \cup \{ \tau \leq t \}" />、最大値の場合は共通部分だから、<InlineMath math="\mathcal{F}_t" /> に属する。<InlineMath math="A \in \mathcal{F}_\tau" /> ならば、<InlineMath math="A^c \cap \{ \tau \leq t \}" /> は <InlineMath math="\{ \tau \leq t \}" /> から <InlineMath math="A \cap \{ \tau \leq t \}" /> を除いた集合だから、<InlineMath math="A^c" /> も <InlineMath math="\mathcal{F}_\tau" /> に属する。可算和は明らかに保たれる。<InlineMath math="\sigma \leq \tau" />、<InlineMath math="A \in \mathcal{F}_\sigma" /> ならば、<InlineMath math="A \cap \{ \tau \leq t \} = (A \cap \{ \sigma \leq t \}) \cap \{ \tau \leq t \} \in \mathcal{F}_t" /> である。</p>
-                <div className="text-right text-slate-500 dark:text-slate-400">
-                    <InlineMath math="\square" />
-                </div>
-            </ContentBox>
-
-            <p className="leading-relaxed">この性質の使い道として最も多いのが、有界でない停止時刻を途中で打ち切る操作です。</p>
-
-            <ContentBox type="example" title="Example 2.2-1 (打ち切った到達時刻)">
-                <p><InlineMath math="\tau" /> を <InlineMath math="S_n" /> が初めて <InlineMath math="3" /> に達する時刻とすると、<InlineMath math="\min(\tau, 100)" /> は停止時刻で、<InlineMath math="100" /> 以下である。「<InlineMath math="3" /> に達したらやめるが、遅くとも <InlineMath math="100" /> 回でやめる」という規則に当たる。</p>
-            </ContentBox>
-
-            <p className="leading-relaxed">有界な停止時刻にすることは、次の節の定理を使うための基本的な工夫です。次に、連続時間の到達時刻を調べます。</p>
+            <p className="leading-relaxed">この事実を任意抽出定理といいます。定理の応用は広く、到達確率や平均到達時間の計算、過程の最大値の評価などがその代表です。この節では離散時間で証明したあと、近似によって連続時間に拡張します。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">到達時刻</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">離散時間の任意抽出定理</h2>
 
-            <p className="leading-relaxed">連続時間で道が集合に初めて入る時刻は、集合が開か閉かで扱いが変わります。開集合の場合には、少し大きい情報系が必要になります。</p>
+            <p className="leading-relaxed">前の節の変換の考え方を使うと、証明は短くすみます。4-18 確率論II の Theorem 4.3-1 は、期待値の形の定理でした。次の定理は、それを、2つの停止時刻の間の条件付き期待値の形に強めたものです。</p>
 
-            <ContentBox type="definition" title="Definition 2.2-1 (右からのフィルトレーション)">
-                <p><InlineMath math="\displaystyle \mathcal{F}_{t+} = \bigcap_{u > t} \mathcal{F}_u" /> と定める。すべての <InlineMath math="t" /> で <InlineMath math="\mathcal{F}_{t+} = \mathcal{F}_t" /> であるフィルトレーションは<b>右連続</b>であるという。</p>
-            </ContentBox>
-
-            <ContentBox type="example" title="Example 2.2-2 (直後に分かる事象)">
-                <p>公平な硬貨を1回投げた結果を <InlineMath math="\varepsilon = \pm 1" /> とし、<InlineMath math="X_t = \varepsilon t" /> とする。自然なフィルトレーションは、<InlineMath math="\mathcal{F}_0" /> が自明で、<InlineMath math="t > 0" /> では <InlineMath math="\sigma(\varepsilon)" /> である。よって <InlineMath math="\mathcal{F}_{0+} = \sigma(\varepsilon)" /> は <InlineMath math="\mathcal{F}_0" /> より大きい。</p>
-            </ContentBox>
-
-            <p className="leading-relaxed">到達時刻が停止時刻かどうかは、この違いに注意して述べる必要があります。</p>
-
-            <ContentBox type="proposition" title="Proposition 2.2-2 (到達時刻)">
-                <p><InlineMath math="X" /> を道が連続な適合過程、<InlineMath math="\tau_A = \inf \{ t \geq 0 : X_t \in A \}" /> とする。<InlineMath math="A" /> が閉集合ならば <InlineMath math="\tau_A" /> は停止時刻である。<InlineMath math="A" /> が開集合ならば、<InlineMath math="\tau_A" /> はフィルトレーション <InlineMath math="(\mathcal{F}_{t+})" /> の停止時刻である。</p>
+            <ContentBox type="theorem" title="Theorem 2.2-1 (任意抽出定理（離散時間）)">
+                <p><InlineMath math="X" /> を離散時間の劣マルチンゲール、<InlineMath math="\sigma \leq \tau \leq N" /> を停止時刻とする。このとき次が成り立つ。</p>
+                <BlockMath math="E[X_\tau \mid \mathcal{F}_\sigma] \geq X_\sigma" />
+                <p className="mt-2"><InlineMath math="X" /> がマルチンゲールならば等号が成り立つ。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p>閉集合の場合、道の連続性より、<InlineMath math="\tau_A \leq t" /> は、<InlineMath math="A" /> との距離 <InlineMath math="d(X_s, A)" /> の、<InlineMath math="[0,t]" /> の有理数と <InlineMath math="t" /> にわたる下限が <InlineMath math="0" /> であることと同じである。右辺は <InlineMath math="\mathcal{F}_t" /> の事象である。開集合の場合、道の連続性より <InlineMath math="\{ \tau_A < t \}" /> は、有理数 <InlineMath math="s < t" /> について <InlineMath math="\{ X_s \in A \}" /> の和をとったもので、<InlineMath math="\mathcal{F}_t" /> に属する。<InlineMath math="\{ \tau_A \leq t \}" /> は、<InlineMath math="u > t" /> の有理数について <InlineMath math="\{ \tau_A < u \}" /> の共通部分だから <InlineMath math="\mathcal{F}_{t+}" /> に属する。</p>
+                <p><InlineMath math="|X_\tau| \leq |X_0| + \cdots + |X_N|" /> より可積分である。<InlineMath math="A \in \mathcal{F}_\sigma" /> とし、<InlineMath math="H_k = 1_A 1_{\{ \sigma < k \leq \tau \}}" /> とおく。<InlineMath math="A \cap \{ \sigma \leq k - 1 \}" /> と <InlineMath math="\{ \tau \geq k \}" /> はともに <InlineMath math="\mathcal{F}_{k-1}" /> に属するので、Proposition 2.1-1 より <InlineMath math="H \cdot X" /> は劣マルチンゲールである。<InlineMath math="(H \cdot X)_N = 1_A (X_\tau - X_\sigma)" /> だから、<InlineMath math="E[1_A (X_\tau - X_\sigma)] \geq 0" /> である。マルチンゲールの場合は <InlineMath math="-X" /> にも適用する。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">典型的な例は、過程がある区間から出る時刻です。</p>
+            <p className="leading-relaxed">この定理を使うと、古典的な確率の問題が数行で解けます。到達確率は 4-18 確率論II で求めたので、ここでは、平均到達時間を求めます。</p>
 
-            <ContentBox type="example" title="Example 2.2-3 (区間からの脱出)">
-                <p><InlineMath math="X" /> が連続で <InlineMath math="X_0 = 0" /> のとき、<InlineMath math="\tau = \inf \{ t : |X_t| \geq 1 \}" /> は、閉集合 <InlineMath math="|x| \geq 1" /> への到達時刻だから停止時刻である。連続性より、<InlineMath math="\tau < \infty" /> ならば <InlineMath math="|X_\tau| = 1" /> となる。</p>
+            <ContentBox type="example" title="Example 2.2-1 (平均到達時間)">
+                <p><InlineMath math="S_n" /> を <InlineMath math="-a" /> か <InlineMath math="b" /> に初めて達する時刻 <InlineMath math="\tau" /> で止める（<InlineMath math="a, b" /> は正の整数）。<InlineMath math="\tau < \infty" /> a.s. で、<InlineMath math="b" /> に達する確率が <InlineMath math="a/(a+b)" /> であることは、4-18 確率論II の Example 4.3-4 で示した。<InlineMath math="S_n^2 - n" /> はマルチンゲールだから、<InlineMath math="\min(\tau, n)" /> に定理を使うと <InlineMath math="E[\min(\tau, n)] = E[S_{\min(\tau, n)}^2]" /> である。右辺は <InlineMath math="\max(a, b)^2" /> 以下で有界だから、単調収束定理より <InlineMath math="n \to \infty" /> として <InlineMath math="E \tau = E S_\tau^2" /> を得る。<InlineMath math="S_\tau = b" /> の確率が <InlineMath math="a/(a+b)" />、<InlineMath math="S_\tau = -a" /> の確率が <InlineMath math="b/(a+b)" /> だから、<InlineMath math="E \tau = b^2 \cdot \frac{a}{a+b} + a^2 \cdot \frac{b}{a+b} = ab" /> である。</p>
             </ContentBox>
 
-            <p className="leading-relaxed">道が連続であれば、到達した瞬間の値は境界の値です。跳びがある場合には、境界を飛び越えることがあるので注意が必要です。</p>
+            <p className="leading-relaxed">停止時刻が有界でない場合も、<InlineMath math="\min(\tau, n)" /> に適用してから極限をとる、という手順が基本です。極限の交換には何らかの条件が必要で、その一般的な形は§2.4で扱います。</p>
 
             <hr className="my-8 border-slate-200 dark:border-slate-700" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-6">停止した過程</h2>
+            <h2 className="text-2xl font-bold mt-8 mb-6">ドゥーブの最大不等式</h2>
 
-            <p className="leading-relaxed">停止時刻で値を固定した過程 <InlineMath math="X_t^\tau = X_{\min(t, \tau)}" /> を、<b>停止した過程</b>（stopped process）といいます。まず可測性を確かめます。</p>
+            <p className="leading-relaxed">劣マルチンゲールでは、途中の最大値が最後の値だけで抑えられます。チェビシェフの不等式を道全体に広げた形です。次の定理の第1の不等式は、4-18 確率論II の Theorem 4.3-2 を、事象の上の期待値の形に強めたもので、第2の不等式は、そこからヘルダーの不等式で導かれる、<InlineMath math="p" /> 乗の積分の評価です。</p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-3 (停止した値の可測性)">
-                <p><InlineMath math="X" /> を道が右連続な適合過程、<InlineMath math="\tau" /> を停止時刻とする。<InlineMath math="X_{\min(t, \tau)}" /> は <InlineMath math="\mathcal{F}_t" /> 可測である。また <InlineMath math="\tau < \infty" /> の上の <InlineMath math="X_\tau" /> は <InlineMath math="\mathcal{F}_\tau" /> 可測である。</p>
+            <ContentBox type="theorem" title="Theorem 2.2-2 (ドゥーブの最大不等式)">
+                <p><InlineMath math="X" /> を非負の劣マルチンゲールとし、<InlineMath math="\displaystyle X_n^* = \max_{k \leq n} X_k" /> とする。<InlineMath math="\lambda > 0" /> と <InlineMath math="p > 1" /> について次が成り立つ。</p>
+                <BlockMath math="\lambda P(X_n^* \geq \lambda) \leq E[X_n 1_{\{ X_n^* \geq \lambda \}}]" />
+                <BlockMath math="E[(X_n^*)^p] \leq \Big( \frac{p}{p-1} \Big)^p E[X_n^p]" />
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="\rho = \min(t, \tau)" /> とし、<InlineMath math="\rho_n = \min(t, \lceil 2^n \rho \rceil 2^{-n})" /> とする。<InlineMath math="\rho_n" /> は有限個の値をとり、<InlineMath math="\rho" /> に右から近づく。<InlineMath math="s < t" /> について <InlineMath math="\{ \rho_n \leq s \} = \{ \rho \leq \lfloor 2^n s \rfloor 2^{-n} \} \in \mathcal{F}_s" /> だから停止時刻である。<InlineMath math="X_{\rho_n}" /> は有限個の値の場合分けで <InlineMath math="\mathcal{F}_t" /> 可測で、右連続性より <InlineMath math="X_\rho" /> に収束する。後半は、<InlineMath math="\{ X_\tau \in B \} \cap \{ \tau \leq t \} = \{ X_\rho \in B \} \cap \{ \tau \leq t \} \in \mathcal{F}_t" /> から従う。</p>
+                <p><InlineMath math="\tau" /> を <InlineMath math="X_k \geq \lambda" /> となる最初の時刻と <InlineMath math="n" /> の小さいほうとする。<InlineMath math="A = \{ X_n^* \geq \lambda \}" /> は <InlineMath math="\mathcal{F}_\tau" /> に属し、<InlineMath math="A" /> 上で <InlineMath math="X_\tau \geq \lambda" /> である。任意抽出定理より <InlineMath math="\lambda P(A) \leq E[X_\tau 1_A] \leq E[X_n 1_A]" /> を得る。</p>
+                <p className="mt-2">次に <InlineMath math="Y = \min(X_n^*, K)" /> とする。<InlineMath math="E[Y^p]" /> は <InlineMath math="p \lambda^{p-1} P(Y \geq \lambda)" /> の積分に等しい。第1の不等式と積分の順序交換より <InlineMath math="E[Y^p] \leq \frac{p}{p-1} E[X_n Y^{p-1}]" /> となる。ヘルダーの不等式より右辺は <InlineMath math="\frac{p}{p-1} (E X_n^p)^{1/p} (E Y^p)^{1 - 1/p}" /> 以下である。両辺を整理して <InlineMath math="K \to \infty" /> とする。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">この可測性があるので、停止時刻での値の条件付き期待値を考えることができます。離散時間では、停止した過程がマルチンゲールであることもすぐに分かります。</p>
+            <p className="leading-relaxed">最もよく使うのは、指数が2の場合です。</p>
 
-            <p className="leading-relaxed">具体的な場合で、停止した過程がどのような道になるかを見ておきます。</p>
-
-            <ContentBox type="example" title="Example 2.2-4 (目標額でやめる賭け)">
-                <p><InlineMath math="S_n" /> を <InlineMath math="\tau = \inf \{ n : S_n = 3 \}" /> で停止すると、到達後はずっと <InlineMath math="3" /> になる。到達前は <InlineMath math="2" /> 以下の値を自由に動く。</p>
+            <ContentBox type="example" title="Example 2.2-2 (2次の場合)">
+                <p><InlineMath math="M" /> がマルチンゲールならば <InlineMath math="|M|" /> は劣マルチンゲールで、<InlineMath math="p = 2" /> として <InlineMath math="\displaystyle E[\max_{k \leq n} M_k^2] \leq 4 E[M_n^2]" /> を得る。ランダムウォークでは、右辺は <InlineMath math="4n" /> である。</p>
             </ContentBox>
 
-            <Figure label="Figure 2.2-1" caption={<>水準に達した時点で値を固定した、停止した過程。</>}>
-                <Fig4195 />
-            </Figure>
+            <p className="leading-relaxed">道が右連続な連続時間の場合も、有限個の時刻の集合を細かくしていけば、同じ不等式が <InlineMath math="[0,T]" /> 上の上限について成り立ちます。第4章で確率積分の連続性を示すときに使います。</p>
 
-            <ContentBox type="proposition" title="Proposition 2.2-4 (停止したマルチンゲール)">
-                <p>離散時間で、<InlineMath math="M" /> がマルチンゲールで <InlineMath math="\tau" /> が停止時刻ならば、停止した過程 <InlineMath math="M^\tau" /> もマルチンゲールである。劣マルチンゲールについても同じである。</p>
+            <hr className="my-8 border-slate-200 dark:border-slate-700" />
+
+            <h2 className="text-2xl font-bold mt-8 mb-6">連続時間の任意抽出定理</h2>
+
+            <p className="leading-relaxed">連続時間では停止時刻を近似します。極限をとるために、条件付き期待値の族が一様可積分であることを使います。</p>
+
+            <ContentBox type="lemma" title="Lemma 2.2-1 (条件付き期待値の一様可積分性)">
+                <p><InlineMath math="Z" /> が可積分ならば、部分シグマ加法族 <InlineMath math="\mathcal{G}" /> をすべて動かした族 <InlineMath math="E[Z \mid \mathcal{G}]" /> は一様可積分である。</p>
             </ContentBox>
 
             <ContentBox type="proof" title="Proof">
-                <p><InlineMath math="H_k = 1_{\{ \tau \geq k \}}" /> は <InlineMath math="\{ \tau \leq k - 1 \}" /> の補集合の定義関数だから <InlineMath math="\mathcal{F}_{k-1}" /> 可測である。<InlineMath math="M_{\min(n, \tau)} = M_0 + (H \cdot M)_n" /> と書けるので、Proposition 2.1-2 が適用できる。</p>
+                <p><InlineMath math="Y = E[Z \mid \mathcal{G}]" /> とする。<InlineMath math="A = \{ |Y| > M \}" /> は <InlineMath math="\mathcal{G}" /> の事象だから <InlineMath math="E[|Y| 1_A] \leq E[|Z| 1_A]" /> である。<InlineMath math="P(A) \leq E|Z| / M" /> は <InlineMath math="\mathcal{G}" /> によらず小さくなるので、積分の絶対連続性より右辺は一様に <InlineMath math="0" /> に近づく。</p>
                 <div className="text-right text-slate-500 dark:text-slate-400">
                     <InlineMath math="\square" />
                 </div>
             </ContentBox>
 
-            <p className="leading-relaxed">「停止する」とは、ある時刻から賭け金を <InlineMath math="0" /> にすることにほかなりません。これだけで、次の節の定理の半分が得られたことになります。</p>
+            <p className="leading-relaxed">補題を使って、定理を連続時間に拡張します。</p>
 
-            <ContentBox type="remark" title="平均は停止しても変わらないか">
-                <p><InlineMath math="E[M_{\min(n, \tau)}] = E[M_0]" /> はつねに成り立ちます。しかし <InlineMath math="n \to \infty" /> の極限をとって <InlineMath math="E[M_\tau] = E[M_0]" /> とできるとは限りません。上の例では <InlineMath math="M_\tau = 3" /> がつねに成り立ち、出発点 <InlineMath math="0" /> と一致しません。</p>
+            <ContentBox type="theorem" title="Theorem 2.2-3 (任意抽出定理（連続時間）)">
+                <p><InlineMath math="M" /> を道が右連続なマルチンゲール、<InlineMath math="\sigma \leq \tau \leq T" /> を停止時刻とする。このとき次が成り立つ。</p>
+                <BlockMath math="E[M_\tau \mid \mathcal{F}_\sigma] = M_\sigma" />
             </ContentBox>
 
-            <p className="leading-relaxed">停止時刻は、偶然の時刻を扱うための基本の言葉です。</p>
+            <ContentBox type="proof" title="Proof">
+                <p><InlineMath math="\tau_n = \min(T, \lceil 2^n \tau \rceil 2^{-n})" /> は有限個の値をとる停止時刻で、<InlineMath math="\tau" /> に右から近づく。離散時間の定理より <InlineMath math="M_{\tau_n} = E[M_T \mid \mathcal{F}_{\tau_n}]" /> である。Lemma 2.2-1 より族は一様可積分で、右連続性より <InlineMath math="M_{\tau_n} \to M_\tau" /> だから、ヴィタリの収束定理より <InlineMath math="L^1" /> 収束する。<InlineMath math="A \in \mathcal{F}_\tau \subset \mathcal{F}_{\tau_n}" /> について <InlineMath math="E[M_T 1_A] = E[M_{\tau_n} 1_A]" /> の極限をとり、<InlineMath math="E[M_T \mid \mathcal{F}_\tau] = M_\tau" /> を得る。<InlineMath math="\sigma" /> にも同じ等式を使い、タワー性を適用する。</p>
+                <div className="text-right text-slate-500 dark:text-slate-400">
+                    <InlineMath math="\square" />
+                </div>
+            </ContentBox>
+
+            <p className="leading-relaxed">系として、道が右連続なマルチンゲールを停止した過程は、再びマルチンゲールになります。<InlineMath math="\sigma = \min(s, \tau)" /> と <InlineMath math="\min(t, \tau)" /> に定理を使い、<InlineMath math="\tau > s" /> の部分と <InlineMath math="\tau \leq s" /> の部分に分けて確かめられます。</p>
+
+            <ContentBox type="example" title="Example 2.2-3 (指数マルチンゲールの停止)">
+                <p><InlineMath math="M_n = \exp(\theta S_n) / (\cosh \theta)^n" /> はマルチンゲールである。<InlineMath math="S_n" /> が <InlineMath math="1" /> に達する時刻 <InlineMath math="\tau" /> で停止すると、<InlineMath math="\theta > 0" /> では値が有界で、<InlineMath math="E[(\cosh \theta)^{-\tau}] = e^{-\theta}" /> が得られる。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">最後に、定理の仮定が欠かせないことを確認します。</p>
+
+            <ContentBox type="remark" title="条件が崩れる例">
+                <p>ランダムウォークが <InlineMath math="1" /> に達する時刻 <InlineMath math="\tau" /> は確率 <InlineMath math="1" /> で有限ですが、<InlineMath math="E[S_\tau] = 1" /> は <InlineMath math="S_0 = 0" /> と一致しません。途中で大きな損失を抱える可能性を許すことが、必勝法の代償です。上の例の式で <InlineMath math="\theta \to 0" /> とすると <InlineMath math="P(\tau < \infty) = 1" /> が確かめられます。</p>
+            </ContentBox>
+
+            <p className="leading-relaxed">任意抽出定理と最大不等式は、確率積分の章でも中心的な道具になります。</p>
 
             <ContentBox type="note" title="§2.2 のまとめ">
                 <ul className="list-disc list-inside space-y-1">
-                    <li>停止時刻の最小値と最大値は停止時刻で、大きい時刻ほど情報が多い。</li>
-                    <li>閉集合への到達時刻は停止時刻、開集合の場合は右連続化した情報系の停止時刻である。</li>
-                    <li>離散時間のマルチンゲールは、停止してもマルチンゲールである。</li>
+                    <li>有界な停止時刻では、条件付き期待値の関係がそのまま成り立つ。</li>
+                    <li>ドゥーブの不等式は、途中の最大値を終端の値で抑える。</li>
+                    <li>連続時間の場合は、停止時刻の近似と一様可積分性で示す。</li>
                 </ul>
             </ContentBox>
         </section>

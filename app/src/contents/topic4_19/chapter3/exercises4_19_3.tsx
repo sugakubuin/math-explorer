@@ -62,7 +62,7 @@ export default function Exercises4_19_Chapter3() {
                     <p>ブラウン運動について、確率 <InlineMath math="1" /> で <InlineMath math="\displaystyle \limsup_{t \to \infty} B_t / \sqrt{t} = \infty" /> が成り立つことを証明せよ。</p>
                     <ExerciseSolution>
                         <p><InlineMath math="K > 0" /> とする。<InlineMath math="B_n \geq K \sqrt{n}" /> の確率は、すべての <InlineMath math="n" /> で <InlineMath math="p = P(Z \geq K) > 0" /> である。無限回起こる事象の確率は、各事象の確率の上極限以上だから、<InlineMath math="p" /> 以上である。</p>
-                        <p className="mt-2">事象 <InlineMath math="\displaystyle E_K = \{ \limsup B_n / \sqrt{n} \geq K \}" /> は、独立な増分 <InlineMath math="B_k - B_{k-1}" /> の最初の有限個を変えても変わらない。<InlineMath math="B_n" /> の変化は有界で、<InlineMath math="\sqrt{n}" /> で割ると <InlineMath math="0" /> に近づくからである。0-1法則より <InlineMath math="P(E_K)" /> は <InlineMath math="0" /> か <InlineMath math="1" /> で、<InlineMath math="p > 0" /> 以上だから <InlineMath math="1" /> である（Corollary 2.5-2）。<InlineMath math="K" /> を整数にわたって動かせばよい。</p>
+                        <p className="mt-2">事象 <InlineMath math="\displaystyle E_K = \{ \limsup B_n / \sqrt{n} \geq K \}" /> は、独立な増分 <InlineMath math="B_k - B_{k-1}" /> の最初の有限個を変えても変わらない。<InlineMath math="B_n" /> の変化は有界で、<InlineMath math="\sqrt{n}" /> で割ると <InlineMath math="0" /> に近づくからである。0-1法則より <InlineMath math="P(E_K)" /> は <InlineMath math="0" /> か <InlineMath math="1" /> で、<InlineMath math="p > 0" /> 以上だから <InlineMath math="1" /> である（Corollary 2.4-2）。<InlineMath math="K" /> を整数にわたって動かせばよい。</p>
                         <p className="text-right"><InlineMath math="\square" /></p>
                     </ExerciseSolution>
                 </ExerciseProblem>

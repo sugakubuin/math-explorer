@@ -78,7 +78,7 @@ export default function Content4_14_3_3() {
             </Figure>
 
             <ContentBox type="remark" title="位相幾何学からみた被覆">
-                <p>位相幾何学の言葉では、<InlineMath math="n \geq 3" /> のとき <InlineMath math="\mathrm{Spin}(n)" /> は単連結であり、<InlineMath math="SO(n)" /> の普遍被覆になります。このことは、<InlineMath math="SO(n)" /> の基本群が位数 <InlineMath math="2" /> であることと同じ内容です。本章では、代数的な意味の二重被覆と、具体的な道の存在だけを使います。</p>
+                <p>空間が単連結であるとは、どの閉曲線も1点に連続に縮められることをいい、普遍被覆とは、単連結な被覆空間のことです。位相幾何学の言葉では、<InlineMath math="n \geq 3" /> のとき <InlineMath math="\mathrm{Spin}(n)" /> は単連結であり、<InlineMath math="SO(n)" /> の普遍被覆になります。このことは、<InlineMath math="SO(n)" /> の基本群が位数 <InlineMath math="2" /> であることと同じ内容です。本章では、代数的な意味の二重被覆と、具体的な道の存在だけを使います。</p>
             </ContentBox>
 
             <p className="leading-relaxed">次の節では、低い次元のスピン群が、よく知られた行列の群に一致することを確かめます。</p>
