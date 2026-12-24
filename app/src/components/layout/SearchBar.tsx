@@ -98,6 +98,7 @@ export default function SearchBar({
 }) {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedFilter, setSelectedFilter] = useState<string>('all');
+    const [expandedStageId, setExpandedStageId] = useState<string | null>(null);
     const [isFilterOpen, setIsFilterOpen] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -165,6 +166,22 @@ export default function SearchBar({
         const others = grouped.filter((stage) => stage.id !== currentStageId);
         return [...current, ...others];
     }, [currentTopicId, currentStageId]);
+
+    const selectedStageId = STAGE_IDS.has(selectedFilter)
+        ? selectedFilter
+        : selectedFilter !== 'all'
+            ? getStageByTopicId(selectedFilter)?.id ?? null
+            : null;
+
+    const openFilter = useCallback(() => {
+        setIsFilterOpen((open) => {
+            const next = !open;
+            if (next) {
+                setExpandedStageId(selectedStageId ?? currentStageId);
+            }
+            return next;
+        });
+    }, [selectedStageId, currentStageId]);
 
     const placeholder = useMemo(() => {
         if (selectedFilter === 'all') return 'セクションを検索…';
@@ -266,7 +283,7 @@ export default function SearchBar({
     /* ── モバイル版 ── */
     if (isMobile) {
         return (
-            <div className="px-1 py-2" ref={containerRef}>
+            <div className="px-1 py-2 whitespace-normal" ref={containerRef}>
                 <div className="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2">
                     <Search className="h-4 w-4 shrink-0 text-slate-400" />
                     <input
@@ -291,7 +308,7 @@ export default function SearchBar({
                     )}
                     <button
                         type="button"
-                        onClick={() => setIsFilterOpen(!isFilterOpen)}
+                        onClick={openFilter}
                         className={`shrink-0 rounded-md p-2 transition-all ${isFilterOpen
                                 ? 'bg-primary/10 text-primary'
                                 : 'text-slate-400 hover:text-slate-600'
@@ -306,33 +323,36 @@ export default function SearchBar({
                 <AnimatePresence>
                     {isFilterOpen && (
                         <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
                             className="mt-2 flex flex-col gap-1 max-h-[280px] overflow-y-auto no-scrollbar border-t border-slate-100 dark:border-slate-800 pt-2"
                         >
                             <button
                                 type="button"
                                 onClick={() => {
                                     setSelectedFilter('all');
+                                    setExpandedStageId(null);
                                     setIsFilterOpen(false);
                                 }}
-                                className={`px-4 py-2 text-left text-[11px] font-bold transition-all ${selectedFilter === 'all'
+                                className={`block w-full px-4 py-2 text-left text-[11px] font-bold transition-all ${selectedFilter === 'all'
                                         ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                                         : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                                     }`}
                             >
                                 すべての分野
                             </button>
-                            {stages.map((stage) => (
+                            {stages.map((stage) => {
+                                const topicsVisible = expandedStageId === stage.id;
+                                return (
                                 <div key={stage.id} className="flex flex-col gap-0.5">
                                     <button
                                         type="button"
                                         onClick={() => {
                                             setSelectedFilter(stage.id);
-                                            setIsFilterOpen(false);
+                                            setExpandedStageId(stage.id);
                                         }}
-                                        className={`px-4 py-2 text-left text-[11px] font-bold transition-all flex items-center justify-between ${selectedFilter === stage.id
+                                        className={`block w-full px-4 py-2 text-left text-[11px] font-bold transition-all flex items-center justify-between ${selectedFilter === stage.id
                                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                                                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                                             }`}
@@ -345,15 +365,16 @@ export default function SearchBar({
                                             <span className="ml-2 text-[9px] bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded leading-none">現在地</span>
                                         )}
                                     </button>
-                                    {stage.topics.map((topic) => (
+                                    {topicsVisible && stage.topics.map((topic) => (
                                         <button
                                             type="button"
                                             key={topic.id}
                                             onClick={() => {
                                                 setSelectedFilter(topic.id);
+                                                setExpandedStageId(stage.id);
                                                 setIsFilterOpen(false);
                                             }}
-                                            className={`pl-7 pr-4 py-2 text-left text-[11px] font-medium transition-all flex items-center justify-between ${selectedFilter === topic.id
+                                            className={`block w-full pl-7 pr-4 py-2 text-left text-[11px] font-medium transition-all flex items-center justify-between ${selectedFilter === topic.id
                                                     ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                                                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                                                 }`}
@@ -368,18 +389,19 @@ export default function SearchBar({
                                         </button>
                                     ))}
                                 </div>
-                            ))}
+                                );
+                            })}
                         </motion.div>
                     )}
                 </AnimatePresence>
 
                 {results.length > 0 && (
-                    <div className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <div className="mt-2 flex max-h-64 flex-col overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                         {results.map((r, i) => (
                             <button
                                 key={`${r.topicId}-${r.chapterId}-${r.sectionId}-${i}`}
                                 onClick={() => handleSelect(r)}
-                                className="w-full text-left px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors border-b last:border-b-0 border-slate-100 dark:border-slate-700"
+                                className="block w-full shrink-0 text-left px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors border-b last:border-b-0 border-slate-100 dark:border-slate-700"
                             >
                                 <div className="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1 mb-0.5">
                                     <span><MathText text={r.topicTitle} /></span>
@@ -420,7 +442,7 @@ export default function SearchBar({
 
     /* ── デスクトップ版 ── */
     return (
-        <div className="relative" ref={containerRef}>
+        <div className="relative whitespace-normal" ref={containerRef}>
             {/* トリガーボタン */}
             <AnimatePresence mode="wait">
                 {!isOpen ? (
@@ -475,7 +497,7 @@ export default function SearchBar({
                                 )}
                                 <button
                                     type="button"
-                                    onClick={() => setIsFilterOpen(!isFilterOpen)}
+                                    onClick={openFilter}
                                     className={`absolute right-8 top-1/2 -translate-y-1/2 p-1 rounded-md transition-all ${selectedFilter !== 'all' || isFilterOpen
                                             ? 'text-primary'
                                             : 'text-slate-400 hover:text-slate-600'
@@ -500,10 +522,10 @@ export default function SearchBar({
                             <AnimatePresence>
                                 {(query.trim().length > 0 || isFilterOpen) && (
                                     <motion.div
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        className="absolute right-0 top-full mt-2 w-[440px] bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-[110] overflow-hidden flex flex-col"
+                                        initial={{ opacity: 0, y: -4 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -4 }}
+                                        className="absolute right-0 top-full mt-2 w-[440px] bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-[110] overflow-hidden flex flex-col whitespace-normal"
                                     >
                                         <div className="flex border-b border-slate-100 dark:border-slate-800">
                                             {isFilterOpen && (
@@ -511,20 +533,28 @@ export default function SearchBar({
                                                     <div className="p-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">分野</div>
                                                     <button
                                                         type="button"
-                                                        onClick={() => setSelectedFilter('all')}
-                                                        className={`w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === 'all'
+                                                        onClick={() => {
+                                                            setSelectedFilter('all');
+                                                            setExpandedStageId(null);
+                                                        }}
+                                                        className={`block w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === 'all'
                                                                 ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
                                                                 : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                                                             }`}
                                                     >
                                                         すべて
                                                     </button>
-                                                    {stages.map((stage) => (
+                                                    {stages.map((stage) => {
+                                                        const topicsVisible = expandedStageId === stage.id;
+                                                        return (
                                                         <div key={stage.id}>
                                                             <button
                                                                 type="button"
-                                                                onClick={() => setSelectedFilter(stage.id)}
-                                                                className={`w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === stage.id
+                                                                onClick={() => {
+                                                                    setSelectedFilter(stage.id);
+                                                                    setExpandedStageId(stage.id);
+                                                                }}
+                                                                className={`block w-full text-left px-3 py-2 text-[11px] font-bold transition-all ${selectedFilter === stage.id
                                                                         ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
                                                                         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                                                                     }`}
@@ -539,14 +569,15 @@ export default function SearchBar({
                                                                     <div className="text-[9px] text-amber-600 dark:text-amber-400 mt-0.5 font-bold">現在地</div>
                                                                 )}
                                                             </button>
-                                                            {stage.topics.map((topic) => (
+                                                            {topicsVisible && stage.topics.map((topic) => (
                                                                 <button
                                                                     type="button"
                                                                     key={topic.id}
                                                                     onClick={() => {
                                                                         setSelectedFilter(topic.id);
+                                                                        setExpandedStageId(stage.id);
                                                                     }}
-                                                                    className={`w-full text-left pl-5 pr-3 py-1.5 text-[11px] font-medium transition-all group ${selectedFilter === topic.id
+                                                                    className={`block w-full text-left pl-5 pr-3 py-1.5 text-[11px] font-medium transition-all group ${selectedFilter === topic.id
                                                                             ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-2 border-blue-600'
                                                                             : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                                                                         }`}
@@ -561,18 +592,19 @@ export default function SearchBar({
                                                                 </button>
                                                             ))}
                                                         </div>
-                                                    ))}
+                                                        );
+                                                    })}
                                                 </div>
                                             )}
 
-                                            <div className="flex-1 max-h-[300px] overflow-y-auto bg-white dark:bg-slate-900">
+                                            <div className="flex min-h-0 flex-1 max-h-[300px] flex-col overflow-y-auto bg-white dark:bg-slate-900">
                                                 {query.trim().length > 0 ? (
                                                     results.length > 0 ? (
                                                         results.map((r, i) => (
                                                             <button
                                                                 key={`${r.topicId}-${r.chapterId}-${r.sectionId}-${i}`}
                                                                 onClick={() => handleSelect(r)}
-                                                                className="w-full text-left px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors
+                                                                className="block w-full shrink-0 text-left px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors
                                                                     border-b last:border-b-0 border-slate-100 dark:border-slate-800
                                                                     group cursor-pointer"
                                                             >

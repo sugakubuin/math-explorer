@@ -63,32 +63,22 @@ const fallbackTheme: StageTheme = {
     shadow: 'drop-shadow-[0_2px_6px_rgba(15,23,42,0.1)] dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]',
 };
 
-const sizeStyles: Record<TopicIdCardSize, { wrapper: string; box: string }> = {
-    lg: {
-        wrapper: 'px-[5px]',
-        box: 'h-12 md:h-14 min-w-[4.75rem] md:min-w-[5.25rem] px-5 rounded-[4px] text-[1.65rem] md:text-[1.85rem]',
-    },
-    md: {
-        wrapper: 'px-[4px]',
-        box: 'h-10 md:h-11 min-w-[3.75rem] md:min-w-[4rem] px-4 rounded-[3px] text-[1.25rem] md:text-[1.35rem]',
-    },
-    sm: {
-        wrapper: 'px-[3px]',
-        box: 'h-7.5 min-w-[2.9rem] px-3 rounded-[3px] text-[0.95rem] sm:text-[1rem]',
-    },
+const sizeStyles: Record<TopicIdCardSize, string> = {
+    lg: 'h-12 md:h-14 min-w-[4.75rem] md:min-w-[5.25rem] px-4 md:px-4.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm text-[31px] md:text-[36px]',
+    md: 'h-10 md:h-11 min-w-[3.75rem] md:min-w-[4rem] px-3.5 rounded-tl-xl rounded-br-xl rounded-tr-[3px] rounded-bl-[3px] text-[26px] md:text-[28px]',
+    sm: 'h-7.5 min-w-[3rem] px-2.5 rounded-tl-lg rounded-br-lg rounded-tr-[2px] rounded-bl-[2px] text-[20px]',
 };
 
 export default function TopicIdCard({ id, size = 'md' }: { id: string; size?: TopicIdCardSize }) {
     const stageId = getStageByTopicId(id)?.id;
     const theme = (stageId && stageStyles[stageId]) || fallbackTheme;
-    const sizeStyle = sizeStyles[size];
     const separatorIndex = id.indexOf('-');
     const hasSeparator = separatorIndex > 0 && separatorIndex < id.length - 1;
 
     return (
-        <span className={`inline-flex shrink-0 select-none ${sizeStyle.wrapper} ${theme.shadow}`}>
+        <span className={`inline-flex shrink-0 select-none ${theme.shadow}`}>
             <span
-                className={`relative isolate inline-flex items-center justify-center overflow-hidden -skew-x-12 border bg-gradient-to-br ${theme.surface} ${theme.border} ${theme.text} ${sizeStyle.box}`}
+                className={`relative isolate inline-flex items-center justify-center overflow-hidden border bg-gradient-to-br ${theme.surface} ${theme.border} ${theme.text} ${sizeStyles[size]}`}
             >
                 {/* 左上からの淡いハイライト */}
                 <span
@@ -98,11 +88,11 @@ export default function TopicIdCard({ id, size = 'md' }: { id: string; size?: To
                 {/* 上辺の繊細な光沢ライン */}
                 <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-white/25"
+                    className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-white/25"
                 />
                 <span
-                    className="relative z-10 inline-flex items-baseline skew-x-12 font-extrabold tabular-nums tracking-[0.04em] leading-none"
-                    style={{ fontFamily: "'Barlow Condensed', 'Inter', system-ui, -apple-system, sans-serif" }}
+                    className="relative z-10 inline-flex items-baseline font-bold lining-nums tabular-nums tracking-[0.04em] leading-none"
+                    style={{ fontFamily: "'Oswald', 'Inter', system-ui, -apple-system, sans-serif" }}
                 >
                     {hasSeparator ? (
                         <>
